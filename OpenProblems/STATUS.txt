@@ -2,6 +2,13 @@
 
 闭合自相似曲线的无条件分类、任意光滑闭流的四分之一次长度上界或反例，以及整条闭曲线能否在两个时刻严格位于一条直线的两侧，这三项仍待完整解决。
 
+整曲线迁移已有两种方法独立复算的正间隙候选。对同一条闭曲线，在物理时间约 23.7，两种数值计算给出的晚期最低点都比初始最高点高约 0.005。已严格验证初始最高点与固定终点多项式最低点之间的间隙大于 0.004891。若再证明真实流与该多项式的终点高度误差小于 0.004891，即可确认整曲线越线。当前这个误差界尚未取得。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3aeace07bfb63fdf56228ca898636cf564e322de/OpenProblems/Migration/Research/PositiveNumericalCandidate/README.md
+
+已对同一初值的真实自由弹性流验证较早的时间窗。到物理时间 0.00001989，各时刻的竖直投影包含同一区间；初始曲线与至 0.000322032 的时间片不可能发生向上严格越线。另用八个材料点验证，在物理时间 0 至 0.00000014 的每个凸包内，都包含同一半径大于 0.0078 的圆盘。这些时窗距离候选终点 23.7 尚远。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f11cbff1e2ed3673d7ec1d7e5eacb5f46215884a/OpenProblems/Migration/Research/NormalVariationRate/NormalVariationRate.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/a168d9f2e8ebe163853814355e956f50461e8c50/OpenProblems/Migration/Research/MaterialDisplacement/MaterialDisplacement.md
+
 闭合自相似解。已经构造四条恰有两个简单拐点的纯膨胀曲线，分别有 2、4、7、9 个横截自交点，绕数分别为 1、−1、2、−2。这四种形状两两不同。另有一个六重旋转对称的嵌入例，恰有 12 个简单拐点。具体参数根和自交数用严格区间运算验证；Lean 已验证射击条件推出闭合弹性流，并对六重对称例验证了真实射击导数及首段弧长上的几何性质。无条件的完整分类仍待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/18a13f3d1d9e2c0f3faad6c8e4778723bde2f084/OpenProblems/SolitonClassification/Research/TwoInflectionProfiles/TwoInflectionProfiles.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/1219abccf06163e835a2fc7764ce5f412a55252a/OpenProblems/SolitonClassification/Research/SixfoldShootingBounds/SixfoldShootingBounds.md
