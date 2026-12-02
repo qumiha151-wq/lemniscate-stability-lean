@@ -1,3 +1,4 @@
+import SolitonClassification.IntegralCurvatureCircle
 import SolitonClassification.RamifiedIsolatedOrdinaryEnd
 import SolitonClassification.EllipticRotatingObstruction
 import SolitonClassification.RationalCurvatureCircle
