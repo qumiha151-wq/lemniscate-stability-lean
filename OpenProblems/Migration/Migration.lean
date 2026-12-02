@@ -1,3 +1,4 @@
+import Migration.StationaryTriangleHull
 import Migration.PhysicalMaterialSpiral
 import Migration.DegenerateTransitLines
 import Migration.TransitTurningContacts
