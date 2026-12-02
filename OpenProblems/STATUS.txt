@@ -1,3 +1,29 @@
+2026 年 12 月 2 日　Miura–Wheeler 公开问题的进展
+
+弧长质心可以逃向无穷远。CentroidEscape 给出了光滑闭自由弹性流的具体例子，质心的横坐标趋于正无穷，存在性已经 Lean 验证。原有的伯努利双扭线稳定性证明单独保存在仓库中。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5c8c62f47fe6d97b40324bce2c98b2ab5247d1a5/OpenProblems/CentroidEscape/VerifiedCertificate/9ef471f7e818029931ad20abaa1119a08819b718/assembly/sources/CentroidEscape/FullCandidate_v1_41fda1193ab84b01_Certificate.lean
+
+闭合自相似解的完整分类仍开放。SolitonClassification 已用 Lean 证明：若曲率芽在删去闭离散集的复弧长平面上有亚纯覆盖延拓，且每个可达分支绕每个孤立例外点的轨道有限，则曲线为圆或伯努利双扭线，均允许多重覆盖。若真实曲率在实弧长上满足以整函数为系数的首一多项式关系，则必为圆。这后一条定理从方程推出曲率的延拓，只需要多项式关系在具有有限聚点的实参数集上成立。对旋转系数非零的情形，只要曲率平方在避开实轴的某个闭可数集之外有单值亚纯延拓，就能证明曲线为圆。这里的各项延拓条件都有独立的 Lean 定义。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/33bdd2d0fa24c29b4d7cbccc156be98ceaf616dd/OpenProblems/SolitonClassification/Research/FiniteMonodromyCurvature/FiniteMonodromyCurvature.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/50a360f8137d18b7a5eafdf79e6047ca26f6f91b/OpenProblems/SolitonClassification/SolitonClassification/EntireIntegralCircle.lean
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5a7048d6a24a90bd1f2669da2513f991a18c7cd3/OpenProblems/SolitonClassification/SolitonClassification/RotatingSquareCurvature.lean
+
+上述分类现有一个直接用曲率方程表述的结果。只要存在一条非零多项式关系，其系数是整个复弧长平面上的亚纯函数，并且该关系在趋于某个有限实参数的一列不同弧长上成立，闭合自相似曲线就只能是圆或伯努利双扭线，允许多重覆盖。证明从多项式关系推出物理曲率的单值亚纯延拓。系数可有任意多个孤立极点，首项可在任意闭离散集上消失。这个定理也已通过 Lean 验证。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/ea8eb0cc1eb898870faa1b98cbb66196a90a5d81/OpenProblems/SolitonClassification/Research/AlgebraicProfileCurvature/AlgebraicProfileCurvature.md
+
+长度问题仍开放：尚无所有闭流的 O(t^0.25) 上界，也未构造违反该上界的闭流。LengthGrowth 给出一个独立于初始曲线的光滑缓变函数 w(t)>0，满足 w(t)→0 且 ∫₁^∞ w(t)² dt/t 有限。每条闭流在某列二进时刻上都有 L(t)/(√t w(t))→0。该定理的完整论证见数学文稿，Lean 验证了其中直接由流方程得到的有限和估计与耗散计数。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2d58b012d7c3c8ce8e2c454e2644b462ebcbbc93/OpenProblems/LengthGrowth/Research/SaturationGeometry/UniversalHalfEnvelope.md
+
+整条闭曲线能否从一条直线的一侧完全迁移到另一侧，仍开放。Migration 的两自交点旋转解说明：选定的三个材料点中，任意两个都能同时越过任意给定的直线，并到达两侧任意远的位置。与此同时，这三个点在每个时刻所成的三角形都包含以同一个旋转中心为圆心、半径为当时伸缩尺度乘 3/20 的圆盘。该条曲线因此不能整体迁移。材料点位置由有理区间证书核验，凸包和几何结论有独立的 Lean 证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/ea05c5898fdd9390509065204197312bbbf39936/OpenProblems/Migration/Research/MaterialPaths/ThreeStationaryLabels.md
+
+原问题与外部文献：Miura 与 Wheeler 的原文第 1.2 节列出了这些问题。Andrews 与 Wheeler 的预印本构造了无穷多个几何不同的纯膨胀解。Novaga 的预印本给出了一个保证整曲线不发生迁移的低能量条件。
+https://arxiv.org/html/2404.12619v3#S1.SS2
+https://arxiv.org/abs/2601.21227
+https://arxiv.org/abs/2611.07242
+
+历次进展
+
 2026 年 11 月 28 日　Miura–Wheeler 第 1.2 节的问题与验证状态
 
 已解决：存在弧长质心趋于无穷远的光滑闭合自由弹性流。Lean 构造的例子满足实际演化方程，其质心的横坐标趋于正无穷。证明位于 CentroidEscape。双扭线稳定性见仓库原有项目。
