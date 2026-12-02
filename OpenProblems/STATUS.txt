@@ -1,7 +1,18 @@
 2026 年 12 月 3 日　Miura–Wheeler 公开问题的进展
 
+闭合自相似曲线的无条件分类、任意光滑闭流的四分之一次长度上界或反例，以及整条闭曲线能否在两个时刻严格位于一条直线的两侧，这三项仍待完整解决。
+
 弧长质心可以逃向无穷远。CentroidEscape 给出了光滑闭自由弹性流的具体例子，质心的横坐标趋于正无穷，存在性已经 Lean 验证。原有的伯努利双扭线稳定性证明单独保存在仓库中。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5c8c62f47fe6d97b40324bce2c98b2ab5247d1a5/OpenProblems/CentroidEscape/VerifiedCertificate/9ef471f7e818029931ad20abaa1119a08819b718/assembly/sources/CentroidEscape/FullCandidate_v1_41fda1193ab84b01_Certificate.lean
+
+Andrews 与 Wheeler 的论文构造了无穷多个纯膨胀的闭合自相似解。从论文的基本弧估计可以推出，对每个充分大的整数 m，相应曲线都是嵌入的非凸曲线，且恰有 2m 个简单拐点。不同的拐点数区分了这些曲线的形状。Lean 已验证参数圆上的拼接、基本弧的单射性判据和扇形分离。将这些引理应用到论文构造的微分方程解族，以及由此得到的嵌入性和拐点总数，目前是书面证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/42603ad1032db2e4b8da36f6e25ef1dfe95311db/OpenProblems/SolitonClassification/Research/EmbeddedJellyfish/EmbeddedJellyfish.md
+
+对每一条光滑闭自相似曲线、每个实弧长点以及平面上的每一个实单位方向，曲线位置在该方向上的投影与带符号曲率具有完全相同的 Taylor 收敛半径。只要一个位置投影在一点的收敛半径达到 √17·L/2，或者这个投影在 |Im z|<2L 的整条带内存在单值全纯延拓，就能断定曲线是圆的覆叠。对曲率没有全平面单值亚纯延拓的解，在最大条带上边界的某一垂直半径上，曲率实部的带符号积分的绝对值无界。以上均已通过 Lean 检查。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/6aae4da9d8c5dec492e12556de28c95698049e4c/OpenProblems/SolitonClassification/Research/ProjectedPositionRadius/ProjectedPositionRadius.md
+
+只观察同一条曲线的一个非零方向也能得到亚纯分类。若一个位置投影在半宽 2L 的条带上单值亚纯，曲线只能是圆或伯努利双扭线的覆叠。另一项判据只需一个实聚点：若投影的位置或速度在那里满足非平凡多项式关系，且系数在整个复弧长平面单值亚纯，结论相同。已构造的两个横截自交点的旋转曲线在每个非零实方向的位置和速度投影都不满足这种代数关系。三项结论均已通过 Lean 内核。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/4cbb87cbf6a6a373c9faba6d2edaf863650f3177/OpenProblems/SolitonClassification/Research/PositionProjectionClassification/PositionProjectionClassification.md
 
 相似解分类有一条只用两个弧长周期的判据。设 L 是闭曲线的一周弧长。若实际带符号曲率能在复弧长条带 |Im z|<2L 内单值亚纯延拓，则曲线只能是圆或伯努利双扭线的覆叠；若在该条带内全纯，则只能是圆。在任一实弧长点，若曲率 Taylor 级数的收敛半径达到 √17·L/2，也能推出圆。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/6356fc73072b4432f2c4a72ca5718dacbfb019a4/OpenProblems/SolitonClassification/SolitonClassification/PhysicalTwoPeriodBoundary.lean
@@ -21,6 +32,13 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/ea8eb0cc1eb898870
 已给出一个超越曲率的实例。存在一条恰有两个横截自交点的闭合旋转膨胀解，其实际带符号曲率在复弧长平面的全局亚纯函数域上超越。若该曲率在一个闭离散集的补集上具有亚纯覆盖延拓，则至少有一个孤立点，绕它不同圈数能在同一普通点产生无穷多个两两不同的曲率芽。这个延拓假设对具体实例是否成立，尚待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2f5a8f6fb2d4ee3fdffa1d1439d787e3c89957c6/OpenProblems/SolitonClassification/Research/TranscendentalRotatingCurvature/TranscendentalRotatingCurvature.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/189511c1d41d4d05c9841e46d1addd7b9e774c31/OpenProblems/SolitonClassification/Research/LogarithmicCurvatureGerms/LogarithmicCurvatureGerms.md
+
+若同一条流的长度与弯曲能量之积无界，沿着它达到新高的一列时刻，在适当缩放、选定基点并取子列后，时空极限为静止的直线或具有无限弯曲能量的矩形弹性曲线。在另一项估计中，当曲率及其一阶弧长导数满足共同尺度 r 的界，而且每个波的峰值在形成期间始终至少为 1/r 时，形成 n 个指定转角的曲率波需要消耗至少 c·n/r 的弯曲能量，其中 c 取决于这些界和指定转角。两个结论均有书面推导。Lean 已验证固定材料弧上的精确能量通量公式以及合并各波持续时间的求和不等式。如何从一般初值控制所有尺度仍待证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/dd58e9180ca2bdefc90b5efa15eadaecbce1cad6/OpenProblems/LengthGrowth/Research/WaveFormation/SpacetimeRecordLimits.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/dd58e9180ca2bdefc90b5efa15eadaecbce1cad6/OpenProblems/LengthGrowth/Research/WaveFormation/WaveFormationDissipation.md
+
+长度问题另有一项关于守恒量的书面分类。若位置、单位切向、曲率及有限阶弧长导数构成的光滑局部积分，对某一固定绕数下的所有闭合自由弹性流均守恒，那么该积分在所有闭合浸入曲线上均为绕数的常数倍。Lean 已验证其中的图坐标演化方程和缩放检测引理。这个结论没有给出一般初值的四分之一次长度上界。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/c4c2244a8ec1384967167fa5949626fba360efc3/OpenProblems/LengthGrowth/Research/LocalConservationLaws/LocalConservationLaws.md
 
 长度增长另有一个沿同一条流的充分条件。若从 T 起，弯曲能量沿曲率法向 kN 的二阶变分始终非负，则 LE¹⁰ 单调不增，并有 L(t)=O(t^(5/11))；若能量始终有正下界，每个充分晚的 [T,2T] 中都有这一二阶变分严格为负的时刻。这两项均已 Lean 验证。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/896d0d0d639247ebceba3568952a6304d7fd39f2/OpenProblems/LengthGrowth/Research/SaturationGeometry/FiniteOrderRecordGrowth.md
