@@ -1,3 +1,4 @@
+import SolitonClassification.SixfoldClosedExpander
 import SolitonClassification.SixfoldInitialSector
 import SolitonClassification.AxisReturnCertificate
 import SolitonClassification.JellyfishWedgeSigns

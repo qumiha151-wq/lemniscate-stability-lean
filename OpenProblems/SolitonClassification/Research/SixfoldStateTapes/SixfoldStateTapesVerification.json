@@ -1,0 +1,358 @@
+{
+  "audited_declarations": 150818,
+  "previous_declarations": 143561,
+  "base_commit": "1219abccf06163e835a2fc7764ce5f412a55252a",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "formal_scope": "The Lean kernel proves existence of a noncircular closed homothetically expanding profile with a sixfold rotational symmetry and total signed turning 2\u03c0. It proves local uniqueness of the seed, curvature and half-arc length jointly in the specified parameter box, and it constructs its pure-normal free elastic evolution. The full physical state trace, the center residual and all nine entries of the actual shooting Jacobian have been verified with fixed-mesh integer enclosures. The embeddedness and exact inflection count of this solution were certified separately with Arb.",
+  "records": [
+    {
+      "module": "SolitonClassification.SixfoldTapeSegment",
+      "source_sha256": "310ef01a2c067bdfc6b5d57c512f76042ec8868a40af821a5bef5e398a63e8d5",
+      "object_sha256": "f18c9ca995b172eeece63dfd99dc8b7297c6f9ad108d73e9783d669ebea91232",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldInitialSector": "b4f8dcc79687bcabb199f55eeb574650f2f834032b50729ee574abe5bb936d1c",
+        "SolitonClassification.Reflected.Trace": "56b5163b41d0e8d720aefb8e8047c698b11b133e86b38449837be686d0ec73c8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldTapeBounds",
+      "source_sha256": "68d265d64b385832d4d105c379a8c674089efb82db0318c1953bbd8cd8f21a0e",
+      "object_sha256": "0a23e581fe0b1e8c8d76bddb4915b978dcf0c58b80fbb66e8e04dc8d8509a591",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldTapeSegment": "f18c9ca995b172eeece63dfd99dc8b7297c6f9ad108d73e9783d669ebea91232",
+        "Mathlib.Analysis.Real.Pi.Bounds": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldTimeColumn",
+      "source_sha256": "27f83c5ef185379e3afb9c1db340d188de1a7f2e6c414bfb452afe232f5882f5",
+      "object_sha256": "1746c5f740a14062f92b01494f4e16bc52413d5966812837131b20a63181dd8b",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldTapeBounds": "0a23e581fe0b1e8c8d76bddb4915b978dcf0c58b80fbb66e8e04dc8d8509a591"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldVariationStep",
+      "source_sha256": "84f0897d559b46688eacd816917253a6cc87bbff03cc7d437e0654f991214483",
+      "object_sha256": "c28fc400c90b01f5e527155a0512d0b79fb4ca5b79f78012ddf24b9d3eeeb444",
+      "imports_sha256": {
+        "SolitonClassification.Reflected.Trace": "56b5163b41d0e8d720aefb8e8047c698b11b133e86b38449837be686d0ec73c8",
+        "SolitonClassification.Rotating.VariationDataCertificate": "501f324ce2baa4c099ce033f1864cb6609038421ff632b311adb274898ab9add",
+        "SolitonClassification.Rotating.UniversalVariationOrder22": "4252914db2c2c3672cd65683f048e3f7e430d2738ebd75fdc78e221c5bb2c836"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldFinalVariationBoxes",
+      "source_sha256": "562d902c36a950005cb8afba808d3c3b943b87d2fa3e256e7d5856b3c6517437",
+      "object_sha256": "184b78c04933ae7f04f7eb7cf0a802b9066404567de1eb67ef27a78e2b8e278d",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationStep": "c28fc400c90b01f5e527155a0512d0b79fb4ca5b79f78012ddf24b9d3eeeb444"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldActualColumnEntries",
+      "source_sha256": "0ed58fd7c96950101338fe4262c4da1becd5abeca5ba35dee2231b0491ea1022",
+      "object_sha256": "7e0c32a9b75c75844bc8584722ab4a2699dff0eb195beec9e226c87a42d3f120",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldTimeColumn": "1746c5f740a14062f92b01494f4e16bc52413d5966812837131b20a63181dd8b",
+        "SolitonClassification.SixfoldFinalVariationBoxes": "184b78c04933ae7f04f7eb7cf0a802b9066404567de1eb67ef27a78e2b8e278d"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterStep",
+      "source_sha256": "64f92e39c84879db7ba1785573c5d8d08c89be1614cff44efdc1d18f095f1bcc",
+      "object_sha256": "88c54306e13d18ceb33f8f6556facf35338b7de7ffe9241a49dc093254a42491",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldTapeSegment": "f18c9ca995b172eeece63dfd99dc8b7297c6f9ad108d73e9783d669ebea91232"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterB000",
+      "source_sha256": "27c3bb3fd83f57dc3d75c5b1818fa0c99dd1b36048475ea76b948f9b6a65a5d1",
+      "object_sha256": "108b76104f48f88a32020322ec77f46de24bea9329492f3a7a9930bae5d105b4",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldCenterStep": "88c54306e13d18ceb33f8f6556facf35338b7de7ffe9241a49dc093254a42491"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterB012",
+      "source_sha256": "17d08d3c2659808b1bd269649b6b5fe13cebe10813fac7323e30a3b0bdd81331",
+      "object_sha256": "fe0e32148f7a55eb06365d0712050d6738c0fe689a1f305ff487f6298dd5c6ed",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldCenterStep": "88c54306e13d18ceb33f8f6556facf35338b7de7ffe9241a49dc093254a42491"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterB066",
+      "source_sha256": "02f389e8067c5878bc251da618745278d1f339a3f36bbe26b12ff08e2f24f9e4",
+      "object_sha256": "f0c993e3a25ca5b1a9f716f2f70acd98aeb1d897f8f13080e6206db34fe5b7d2",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldCenterStep": "88c54306e13d18ceb33f8f6556facf35338b7de7ffe9241a49dc093254a42491"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterB120",
+      "source_sha256": "ecb84c609b412e7dd82ae8e8e169d53500e78e1d0fabbca760ed06243a116861",
+      "object_sha256": "e6271cf2db98fa7d66762917c58e83d6da4a950807ad17d026b7a6068b44df65",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldCenterStep": "88c54306e13d18ceb33f8f6556facf35338b7de7ffe9241a49dc093254a42491"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterB174",
+      "source_sha256": "0a60bd4101beff9def1a2056928b184605cf9a3d82ebce5256b66eb52e7cca5d",
+      "object_sha256": "e8f34fa40721ffae85a1c2d0ede1e060bc207696a12a424f340440115b163860",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldCenterStep": "88c54306e13d18ceb33f8f6556facf35338b7de7ffe9241a49dc093254a42491"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterB228",
+      "source_sha256": "7d12b5ade4d4aaee290fc67d95f2939966f891da9513e3081a287ef7efea5af6",
+      "object_sha256": "206a05d20850f80156ab239f5ba1b2a90670f8a1fb23e68ed8d1e84f577be10d",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldCenterStep": "88c54306e13d18ceb33f8f6556facf35338b7de7ffe9241a49dc093254a42491"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterB282",
+      "source_sha256": "7b6b0d2520dfc17be2152d87c974005f54c98673c3b48008e96700cdd60fe9a0",
+      "object_sha256": "42bbda7300a8d0a2ef58adcc162d3c98086a3028fee9a9e91d185a033d2f2d84",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldCenterStep": "88c54306e13d18ceb33f8f6556facf35338b7de7ffe9241a49dc093254a42491"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldCenterTrajectory",
+      "source_sha256": "9cb999163c616dfa4e01faf239fd81fe7d942f74b724363ccdc88e4d7cfde61c",
+      "object_sha256": "1e66f0d906ead06a99ad6577d32aef3e104bfbdc48d20748ea24fa46f53fad77",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldTapeBounds": "0a23e581fe0b1e8c8d76bddb4915b978dcf0c58b80fbb66e8e04dc8d8509a591",
+        "SolitonClassification.SixfoldCenterB000": "108b76104f48f88a32020322ec77f46de24bea9329492f3a7a9930bae5d105b4",
+        "SolitonClassification.SixfoldCenterB012": "fe0e32148f7a55eb06365d0712050d6738c0fe689a1f305ff487f6298dd5c6ed",
+        "SolitonClassification.SixfoldCenterB066": "f0c993e3a25ca5b1a9f716f2f70acd98aeb1d897f8f13080e6206db34fe5b7d2",
+        "SolitonClassification.SixfoldCenterB120": "e6271cf2db98fa7d66762917c58e83d6da4a950807ad17d026b7a6068b44df65",
+        "SolitonClassification.SixfoldCenterB174": "e8f34fa40721ffae85a1c2d0ede1e060bc207696a12a424f340440115b163860",
+        "SolitonClassification.SixfoldCenterB228": "206a05d20850f80156ab239f5ba1b2a90670f8a1fb23e68ed8d1e84f577be10d",
+        "SolitonClassification.SixfoldCenterB282": "42bbda7300a8d0a2ef58adcc162d3c98086a3028fee9a9e91d185a033d2f2d84"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadStep",
+      "source_sha256": "626556860bb4fc5b41f7dfda7150aea2352054c8cb61e7b8919cc1fbe1de1bd5",
+      "object_sha256": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldTapeSegment": "f18c9ca995b172eeece63dfd99dc8b7297c6f9ad108d73e9783d669ebea91232"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadB000",
+      "source_sha256": "72eb68794caa68eaeb8e6b096b2b7a6d47fb6b58958e6c877a5a26d4cf041b57",
+      "object_sha256": "ce2cff82904f963f2b0c98749ab92b549abff7670bb8833070b1b1c8b3dc2bf8",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldBroadStep": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadB012",
+      "source_sha256": "233f7a38df9a7fdb502176a7ae389b9fc5baafe96c40a3acbb8dbddf57151efa",
+      "object_sha256": "e8024bec5ee46d36919a593f63ea25f9978545f893c3ff3c34b5f1d2c5539a08",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldBroadStep": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadB066",
+      "source_sha256": "de94d8d9c03c456a531df27db378d570017ab2727f5f4f4fb615a75fd5798b7a",
+      "object_sha256": "f17a9a1dba4b34bd8de5cdb9b0f56ed6a4e1af787952d9b704e07ca019aefd22",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldBroadStep": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadB120",
+      "source_sha256": "573ec10735d2d834d2f821859112e54348ea5b9550790b4489e0866e910054a1",
+      "object_sha256": "74a4f216cae61bac1cdb165dd731ccdc1cc9ec63d79933bb2801025825ac255e",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldBroadStep": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadB174",
+      "source_sha256": "4ebd6918dfa4ad6bd51a753b6c9d10aa45d17cb4f0cda7636b88a540547e3960",
+      "object_sha256": "0fcb448fa38cab4f6cdd388e193f465e3a686c30ac6d2f13241ae2df686dad13",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldBroadStep": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadB228",
+      "source_sha256": "bca4220887e3251d2a2b8956badb06244e1e13548fdda2b3041cdb4e6fa48d80",
+      "object_sha256": "a65494bcfcb336c6d281b54e8be8c1c760196e3126f959cb089ed599693df5d5",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldBroadStep": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadB282",
+      "source_sha256": "3f0d7ba967b6e604c85e3bb618b8f5594c36a16272fede28fabb369cfe21c12b",
+      "object_sha256": "855988e687902b97bf88f14b0e58a03b0eeab6bad1f05af863c8046bca095da9",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldBroadStep": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldBroadTrajectory",
+      "source_sha256": "c4966dba44f3eb7801cc81e91b5ef6703885fd4891ae3f41de701b0674486eb7",
+      "object_sha256": "62b62cb172ffe8f2d147f1a3aad8f07283c377fe9794028547ba2c90b49c41d0",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldTapeBounds": "0a23e581fe0b1e8c8d76bddb4915b978dcf0c58b80fbb66e8e04dc8d8509a591",
+        "SolitonClassification.SixfoldBroadB000": "ce2cff82904f963f2b0c98749ab92b549abff7670bb8833070b1b1c8b3dc2bf8",
+        "SolitonClassification.SixfoldBroadB012": "e8024bec5ee46d36919a593f63ea25f9978545f893c3ff3c34b5f1d2c5539a08",
+        "SolitonClassification.SixfoldBroadB066": "f17a9a1dba4b34bd8de5cdb9b0f56ed6a4e1af787952d9b704e07ca019aefd22",
+        "SolitonClassification.SixfoldBroadB120": "74a4f216cae61bac1cdb165dd731ccdc1cc9ec63d79933bb2801025825ac255e",
+        "SolitonClassification.SixfoldBroadB174": "0fcb448fa38cab4f6cdd388e193f465e3a686c30ac6d2f13241ae2df686dad13",
+        "SolitonClassification.SixfoldBroadB228": "a65494bcfcb336c6d281b54e8be8c1c760196e3126f959cb089ed599693df5d5",
+        "SolitonClassification.SixfoldBroadB282": "855988e687902b97bf88f14b0e58a03b0eeab6bad1f05af863c8046bca095da9"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldFinalClock",
+      "source_sha256": "bb5b2c2ad1b0beb45955de3bca808099748227d3fb07931b4a1635b417c4785d",
+      "object_sha256": "23de66cda5b75355bfeea614bbbcc71a6f9908f97a783b9d2634f10de41904a9",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldTapeBounds": "0a23e581fe0b1e8c8d76bddb4915b978dcf0c58b80fbb66e8e04dc8d8509a591",
+        "SolitonClassification.SixfoldFinalVariationBoxes": "184b78c04933ae7f04f7eb7cf0a802b9066404567de1eb67ef27a78e2b8e278d",
+        "SolitonClassification.SixfoldBroadStep": "6c08778340635dea903151ae2722b2bcc8c968587772b2d2f23a67d83a494ee8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldVariationChain",
+      "source_sha256": "60115217bf8c0a4811c674f5d916d8c4582a3504934524ef634b188bf742b214",
+      "object_sha256": "22b3d50ddbfd027b3b448b1ec4cb306df9c06fa2a1749d6cc26f79023349fc5f",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationStep": "c28fc400c90b01f5e527155a0512d0b79fb4ca5b79f78012ddf24b9d3eeeb444",
+        "SolitonClassification.SixfoldTapeSegment": "f18c9ca995b172eeece63dfd99dc8b7297c6f9ad108d73e9783d669ebea91232"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldColumnsB000",
+      "source_sha256": "2e328dd3bd03cc44484d0fe525197cc5adff100799bd53a359762cffe485df5d",
+      "object_sha256": "5ba33afb10e729412c23b185761e5b3c2cf35ab417bb141315c6667d2d5d7a60",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationChain": "22b3d50ddbfd027b3b448b1ec4cb306df9c06fa2a1749d6cc26f79023349fc5f",
+        "SolitonClassification.SixfoldBroadB000": "ce2cff82904f963f2b0c98749ab92b549abff7670bb8833070b1b1c8b3dc2bf8"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldMovingTrace",
+      "source_sha256": "c5df9b1cd68178d7f4029c79e7535c4f03e2109bcd7ac1014bc0384bc4dc1121",
+      "object_sha256": "1ed6b589cf9714fe617d9dcd96c11a09868db4585d7f4064a490db3f3075c4ac",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldFinalClock": "23de66cda5b75355bfeea614bbbcc71a6f9908f97a783b9d2634f10de41904a9",
+        "SolitonClassification.SixfoldTimeColumn": "1746c5f740a14062f92b01494f4e16bc52413d5966812837131b20a63181dd8b",
+        "SolitonClassification.SixfoldFinalVariationBoxes": "184b78c04933ae7f04f7eb7cf0a802b9066404567de1eb67ef27a78e2b8e278d",
+        "SolitonClassification.SixfoldColumnsB000": "5ba33afb10e729412c23b185761e5b3c2cf35ab417bb141315c6667d2d5d7a60"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldColumnsB012",
+      "source_sha256": "fc678bb3e70f2f5df1866436f7440dbf1b1141cdc29e20d7f52c89924bb7d5ec",
+      "object_sha256": "dc186dfd0b779d7301c0be415e8693fee9541a9fdfa3353eb076afc1b26c63d0",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationChain": "22b3d50ddbfd027b3b448b1ec4cb306df9c06fa2a1749d6cc26f79023349fc5f",
+        "SolitonClassification.SixfoldBroadB012": "e8024bec5ee46d36919a593f63ea25f9978545f893c3ff3c34b5f1d2c5539a08"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldColumnsB066",
+      "source_sha256": "bd665c2228371510677d7e7c2f4650996cb86f5e049820bff7db50442c0868f1",
+      "object_sha256": "4ef19754e97cb12d0e0b8245c50163fe294a02ae54538ece1fb50122389de9d2",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationChain": "22b3d50ddbfd027b3b448b1ec4cb306df9c06fa2a1749d6cc26f79023349fc5f",
+        "SolitonClassification.SixfoldBroadB066": "f17a9a1dba4b34bd8de5cdb9b0f56ed6a4e1af787952d9b704e07ca019aefd22"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldColumnsB120",
+      "source_sha256": "f73455d22ae409921826d4023ca45a944c18cfe71421cda8ed650472e98db195",
+      "object_sha256": "5337f7f053199f135bb2fb3284a40d4e2a5dd6d664f33308572331eb59b5d0f7",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationChain": "22b3d50ddbfd027b3b448b1ec4cb306df9c06fa2a1749d6cc26f79023349fc5f",
+        "SolitonClassification.SixfoldBroadB120": "74a4f216cae61bac1cdb165dd731ccdc1cc9ec63d79933bb2801025825ac255e"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldColumnsB174",
+      "source_sha256": "72b4d2ed8e302936f4cee2240783f2ffada8ebb154cc76bf430fbc06f399844a",
+      "object_sha256": "b8ca24e13f0d7a7841af67b1de7c1b73b019a6aedd4db8026498293bfd60b7b0",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationChain": "22b3d50ddbfd027b3b448b1ec4cb306df9c06fa2a1749d6cc26f79023349fc5f",
+        "SolitonClassification.SixfoldBroadB174": "0fcb448fa38cab4f6cdd388e193f465e3a686c30ac6d2f13241ae2df686dad13"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldColumnsB228",
+      "source_sha256": "f33120de36d968967560b0af70845f4764af1d174d88eb4f5975f24a052a45fc",
+      "object_sha256": "12b64322074fd2bcb4ebaa04ed7cfb3fec6f28d3fd6ee2fed71ea9ecaaaf6599",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationChain": "22b3d50ddbfd027b3b448b1ec4cb306df9c06fa2a1749d6cc26f79023349fc5f",
+        "SolitonClassification.SixfoldBroadB228": "a65494bcfcb336c6d281b54e8be8c1c760196e3126f959cb089ed599693df5d5"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldColumnsB282",
+      "source_sha256": "38d7c04e2453a99c9331f7aea39cc116d272f410786fe742a5fd62fddfb1d91e",
+      "object_sha256": "91f3f26cf481a6c6bf91d6a351507f4c5c7422adcdc24c909857aa26b4c10dd2",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldVariationChain": "22b3d50ddbfd027b3b448b1ec4cb306df9c06fa2a1749d6cc26f79023349fc5f",
+        "SolitonClassification.SixfoldBroadB282": "855988e687902b97bf88f14b0e58a03b0eeab6bad1f05af863c8046bca095da9"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldActualColumns",
+      "source_sha256": "727148a6a31a95b3bec9b902f24568bbcda743db7a007b607cc8fb96d306fbe6",
+      "object_sha256": "2b228ef8caa9abe5d23a58bb8007d56119fe42f38271f9ac68a1518dcf74dccd",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldMovingTrace": "1ed6b589cf9714fe617d9dcd96c11a09868db4585d7f4064a490db3f3075c4ac",
+        "SolitonClassification.SixfoldFinalClock": "23de66cda5b75355bfeea614bbbcc71a6f9908f97a783b9d2634f10de41904a9",
+        "SolitonClassification.SixfoldTimeColumn": "1746c5f740a14062f92b01494f4e16bc52413d5966812837131b20a63181dd8b",
+        "SolitonClassification.SixfoldFinalVariationBoxes": "184b78c04933ae7f04f7eb7cf0a802b9066404567de1eb67ef27a78e2b8e278d",
+        "SolitonClassification.SixfoldColumnsB000": "5ba33afb10e729412c23b185761e5b3c2cf35ab417bb141315c6667d2d5d7a60",
+        "SolitonClassification.SixfoldColumnsB012": "dc186dfd0b779d7301c0be415e8693fee9541a9fdfa3353eb076afc1b26c63d0",
+        "SolitonClassification.SixfoldColumnsB066": "4ef19754e97cb12d0e0b8245c50163fe294a02ae54538ece1fb50122389de9d2",
+        "SolitonClassification.SixfoldColumnsB120": "5337f7f053199f135bb2fb3284a40d4e2a5dd6d664f33308572331eb59b5d0f7",
+        "SolitonClassification.SixfoldColumnsB174": "b8ca24e13f0d7a7841af67b1de7c1b73b019a6aedd4db8026498293bfd60b7b0",
+        "SolitonClassification.SixfoldColumnsB228": "12b64322074fd2bcb4ebaa04ed7cfb3fec6f28d3fd6ee2fed71ea9ecaaaf6599",
+        "SolitonClassification.SixfoldColumnsB282": "91f3f26cf481a6c6bf91d6a351507f4c5c7422adcdc24c909857aa26b4c10dd2"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldClosedExpander",
+      "source_sha256": "7a3e1abbc976e4fb5e35def8d2e9d5660a45a4c84f80585572317868bd7d3549",
+      "object_sha256": "3303a2deecd4c3d00c375bc7972c3b9a27dc4cc03f4a224e6c4aad12659541a6",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldActualColumnEntries": "7e0c32a9b75c75844bc8584722ab4a2699dff0eb195beec9e226c87a42d3f120",
+        "SolitonClassification.SixfoldCenterTrajectory": "1e66f0d906ead06a99ad6577d32aef3e104bfbdc48d20748ea24fa46f53fad77",
+        "SolitonClassification.SixfoldBroadTrajectory": "62b62cb172ffe8f2d147f1a3aad8f07283c377fe9794028547ba2c90b49c41d0",
+        "SolitonClassification.SixfoldActualColumns": "2b228ef8caa9abe5d23a58bb8007d56119fe42f38271f9ac68a1518dcf74dccd"
+      }
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "92aaaed38f49046cb6ab82b2783f3249f390698bec7969a53041ce664d95bf16",
+      "object_sha256": "17d9d76b41018163ead3634379a7de648e35d67237c727d84c9f7728463f3aac",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "object_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 150818 declarations; standard axioms only.\n"
+    }
+  ]
+}
