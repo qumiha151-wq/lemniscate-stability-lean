@@ -1,0 +1,84 @@
+{
+  "audited_declarations": 143250,
+  "previous_declarations": 143193,
+  "base_commit": "2f5a8f6fb2d4ee3fdffa1d1439d787e3c89957c6",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "formal_scope": "For a genuinely rotating noncircular closed elastic similarity curve carried by a specified meromorphic continuation cover, its closed exceptional set has an accumulation point or one isolated value carries a logarithmic branch with infinitely many distinct actual scalar curvature germs on every isolating disk.",
+  "records": [
+    {
+      "module": "SolitonClassification.LogarithmicCurvatureBranch",
+      "source_sha256": "53a49a0a04f7deee01c757d37db29a3da062783bcc6de5c135bc1812acc5b9c7",
+      "object_sha256": "850e4b9ed8bae737c92135120491fe182120d5541bb2fd599e7bf4042e41a23c",
+      "imports_sha256": {
+        "SolitonClassification.ContinuationWinding": "97428c75dccfa8f25fd625c47850172de5f3c5c4454b64776944b9467b4121d3",
+        "SolitonClassification.ContinuationAtlas": "d9166d5d1e4eaf0129e4201210c26d7c974801b9827324f64a6b000b60c81185"
+      }
+    },
+    {
+      "module": "SolitonClassification.LogarithmicCurvatureDescent",
+      "source_sha256": "0ef957d604260ed370298461c6a14f9fa37ee84d80651d47296a9b6b318d5feb",
+      "object_sha256": "5625b42b5de21241e332e4c3eb1bc359374ba3dd3740ff4c9d8eba128c30d755",
+      "imports_sha256": {
+        "SolitonClassification.LogarithmicCurvatureBranch": "850e4b9ed8bae737c92135120491fe182120d5541bb2fd599e7bf4042e41a23c"
+      }
+    },
+    {
+      "module": "SolitonClassification.LogarithmicCoverLifts",
+      "source_sha256": "63b816561d3affcbe5dc3d754561ace3964d7ba3faea313dba0f1e6c76611522",
+      "object_sha256": "0d9b4e73872665bdc6179fe659ea369ea68b2839f5a94ed0003d2e18634dacd7",
+      "imports_sha256": {
+        "SolitonClassification.LogarithmicCurvatureDescent": "5625b42b5de21241e332e4c3eb1bc359374ba3dd3740ff4c9d8eba128c30d755",
+        "SolitonClassification.RotatingWindingObstruction": "a5ba4fbe5133caff6c570fca6cb9bd34c3e6b293b31b69f5d54814c19fa68a33"
+      }
+    },
+    {
+      "module": "SolitonClassification.PhysicalInfiniteScalarWinding",
+      "source_sha256": "5e5c3304851fbc25b7860f4ff8bd510c07572aff898c71d705666f8be3956457",
+      "object_sha256": "6e08a13fb605302ffe5346d183b9ea08e1f334f6894809a40f98e799cf9ee15b",
+      "imports_sha256": {
+        "SolitonClassification.LogarithmicCoverLifts": "0d9b4e73872665bdc6179fe659ea369ea68b2839f5a94ed0003d2e18634dacd7"
+      }
+    },
+    {
+      "module": "SolitonClassification.LogarithmicGermDichotomy",
+      "source_sha256": "3f10627d84111856dd558f616e22162a05784d4b20a5a942edbf8977603291d8",
+      "object_sha256": "a96a4fcd604aee85c61702703c83f3113f020bf404f9e62f1d1b97bd807afb09",
+      "imports_sha256": {
+        "SolitonClassification.LogarithmicCurvatureDescent": "5625b42b5de21241e332e4c3eb1bc359374ba3dd3740ff4c9d8eba128c30d755"
+      }
+    },
+    {
+      "module": "SolitonClassification.OrdinaryScalarWindingGerms",
+      "source_sha256": "2ba06078ce8fb897220cf2db2cc735ed9fb4978d55c22155407aa5096163a3fe",
+      "object_sha256": "b6d3c0101b81373393a48713884c7403839b57b9654da4f480c05a9dbe39d1f9",
+      "imports_sha256": {
+        "SolitonClassification.LogarithmicGermDichotomy": "a96a4fcd604aee85c61702703c83f3113f020bf404f9e62f1d1b97bd807afb09"
+      }
+    },
+    {
+      "module": "SolitonClassification.TwoCrossingScalarWinding",
+      "source_sha256": "a379830b239321bb25e045ffadf88030d6a6dba956991eedc84c4545a081257f",
+      "object_sha256": "62c552cebece9e6df7294f48ec9cd0c08328d27f844da8cbf190120ad89fe269",
+      "imports_sha256": {
+        "SolitonClassification.PhysicalInfiniteScalarWinding": "6e08a13fb605302ffe5346d183b9ea08e1f334f6894809a40f98e799cf9ee15b",
+        "SolitonClassification.OrdinaryScalarWindingGerms": "b6d3c0101b81373393a48713884c7403839b57b9654da4f480c05a9dbe39d1f9"
+      }
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "a5b52df66ed1ada594f626059ffb6053a64ee13c39bdba29d3849c7e7ca19461",
+      "object_sha256": "0cfca5311cd756503a327ab1f0edfea96c59a98e3cb8f98b89cc20e67b5805aa",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "object_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 143250 declarations; standard axioms only.\n"
+    }
+  ]
+}
