@@ -15,9 +15,10 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/fbd39943ae064c440
 长度增长。对每一条给定的全局光滑闭流，长度满足四分之一次上界，当且仅当该流沿途各时间片的弯曲能量在法向图坐标中的 Morse 指数有统一上界。这个指数是能量二阶变分为负的独立方向的最大个数。等价性已有书面证明。Lean 验证了局部平移变分恒等式和二阶变分下界。任意初值下该指数是否有界仍待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7612c4f4796c9f3c01cd0cd56021fe1830dfeb5b/OpenProblems/LengthGrowth/Research/RectangularMorseIndex/MorseIndexAndLength.md
 
-整曲线迁移。对一个经严格验证闭合的初值，两种数值方法在物理时间约 23.57 得到向上的分离间隙，均约为 0.01536。初始曲线最高点与指定终点多项式最低点之间的间隙已严格证得大于 0.01534468。真实流的误差认证已走完开头七个连续时间段，但尚未到达候选终点。若能把终点高度误差控制在这个间隙之内，才得到原问题要求的例子。
+整曲线迁移。对一个经严格验证闭合的初值，两种数值方法在物理时间约 23.57 得到向上的分离间隙，均约为 0.01536。初始曲线最高点与指定终点多项式最低点之间的间隙已严格证得大于 0.01534468。全部 227 个时间段的近似轨迹已作连续时空验证，角度方程残差的空间 L² 范数对时间的积分小于 0.00000494479。真实流与近似轨迹之间的误差已在开头七个连续时间段获得控制；候选终点的位置误差仍待证明。若能把终点高度误差控制在这个间隙之内，才得到原问题要求的例子。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/beddfa6f2ac9df7263d9d71777edd11f525ca26e/OpenProblems/Migration/Research/ClosedAngleCandidate/README.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3c3a99bd98d4fc517e5c0b236f27ea83dfe36d3e/OpenProblems/Migration/Research/AngularTimeSlab/Results.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2578ed090295de4a30f7543673fc759c8268cce2/OpenProblems/Migration/Research/AngularTrajectoryResidual/WholePathValidation.md
 
 整曲线迁移已有两种方法独立复算的正间隙候选。对同一条闭曲线，在物理时间约 23.7，两种数值计算给出的晚期最低点都比初始最高点高约 0.005。已严格验证初始最高点与固定终点多项式最低点之间的间隙大于 0.004891。若再证明真实流与该多项式的终点高度误差小于 0.004891，即可确认整曲线越线。当前这个误差界尚未取得。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3aeace07bfb63fdf56228ca898636cf564e322de/OpenProblems/Migration/Research/PositiveNumericalCandidate/README.md
