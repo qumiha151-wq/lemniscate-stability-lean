@@ -1,3 +1,4 @@
+import SolitonClassification.NearSixfoldFamilies
 import SolitonClassification.AxisRootBlocks0
 import SolitonClassification.AxisRootBlocks1
 import SolitonClassification.AxisRootBlocks2
