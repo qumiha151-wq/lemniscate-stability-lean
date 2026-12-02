@@ -1,0 +1,96 @@
+{
+  "previous_declarations": 2906,
+  "audited_declarations": 2928,
+  "base_commit": "e8648a24abc6968f7e49c910865adb4bc01932fd",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "previous_root_sha256": "513cfc5d9f6d3e8221a42201fb68b66ff913d11fa81641563e63a46a3a6579ff",
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.SmoothForceMass",
+      "source_sha256": "a894b74be10fe52fef3c7d78ee36c198f3e45a216deebb82455d33700a1035ea",
+      "olean_sha256": "83cfbea5f4be3e5ca10f1855461f5c6ae1816f2860558edc0e59ef3f805e2df1",
+      "exit": 0,
+      "log": "",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.AngularSpeedTail": "1ded31df2ba922662004fdc7b4c02940aadad9f6e1b58c71c70ef16b261caf46"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MaterialForceInterpolation",
+      "source_sha256": "23457d31ba70cb952ea5fbce01b1bda54d7297de08b5b9f5a383c2b4124d12b5",
+      "olean_sha256": "7c74ea0fbe75d34ae7cf4509c1015603997ae4de6747a773ee315f438127beef",
+      "exit": 0,
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.material_force_slice_interpolation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.ForceAngularSpeed": "87a6dabff1c4378f90793a37574862d3fdb32814a720afd0d33ad8f5f183af8b",
+        "LengthGrowth.ActualFlow.StripForceWindow": "a68a949423e003d2f5f174db90199b476354d9640ad7afc4afc5a7644f424425"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MaterialForceSpeedBudget",
+      "source_sha256": "cb877add1e50b2b00abd25a97dd73fa13901617c010c568ca7f370fc7d08706e",
+      "olean_sha256": "cc84d92c353b437a5c4c62ca7ec7052e17222dbd3bdf04e01806076a35708169",
+      "exit": 0,
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.material_force_le_speedEnvelope' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.ActualFlow.ForwardImmersion.materialSpeedEnvelope_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.MaterialForceInterpolation": "7c74ea0fbe75d34ae7cf4509c1015603997ae4de6747a773ee315f438127beef",
+        "LengthGrowth.ActualFlow.SmoothForceMass": "83cfbea5f4be3e5ca10f1855461f5c6ae1816f2860558edc0e59ef3f805e2df1"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MaterialForceSpeedTail",
+      "source_sha256": "9cb89f8fd73b27c7bb6f4f44e6e84d3b0e58de1c31b80d5eef75563a5a939c84",
+      "olean_sha256": "4941ef3bec99f9e4f4d7b040b97e4915efac93f34c7e68a9fb9144fbc95034bf",
+      "exit": 0,
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.material_force_speed_tail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.MaterialForceSpeedBudget": "cc84d92c353b437a5c4c62ca7ec7052e17222dbd3bdf04e01806076a35708169"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GlobalMaterialForceSpeed",
+      "source_sha256": "3419c1d777372ff510ea49eea61d0be50fbe2f861bcc39830e38501fb5acdec8",
+      "olean_sha256": "387a588f1bbbe5b479a90af2155cd9a7b71b959972f33e45075168c3339e0cc8",
+      "exit": 0,
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.global_material_force_speed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.MaterialForceSpeedTail": "4941ef3bec99f9e4f4d7b040b97e4915efac93f34c7e68a9fb9144fbc95034bf",
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition": "18f09252d5f9e276927dbce9993b202f749f580c04b81ca73cf64c117f4250bb"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MaterialForceMaximum",
+      "source_sha256": "7ecbb8f0a44134b7b49728efae71fdf76cb7514b247984ca31522c8c21a0157b",
+      "olean_sha256": "c8065c4fcc794185d0f20de8cd33cf14776551725fb5ccb16bacb4cef217ab18",
+      "exit": 0,
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.materialForceMaximum_twelve_sevenths' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.GlobalMaterialForceSpeed": "387a588f1bbbe5b479a90af2155cd9a7b71b959972f33e45075168c3339e0cc8"
+      }
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "4a620566bf40a6ece17a9cc81ef34c0b750846486bd56a4d1816ca9e3f238f6e",
+      "olean_sha256": "da55c8b5e974c582001a5938091dbc57464d105c3d703ee1311a8a5dd94bea73",
+      "exit": 0,
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "exit": 0,
+      "log": "Length-growth audit passed: 2928 declarations; standard axioms only.\n"
+    }
+  ],
+  "formal_scope": [
+    "Compact-period integration preserves joint smoothness in time. The two actual force masses are smooth at positive times.",
+    "An explicit common majorant controls the speed of every material point and belongs to L^(12/7) on every positive tail.",
+    "A smooth majorant defined on the whole real time axis bounds the speeds for all t>=0 and belongs to L^(12/7) on (0,infinity).",
+    "The actual maximum absolute material speed is continuous on [0,infinity) and its 12/7 power is integrable on (0,infinity)."
+  ]
+}
