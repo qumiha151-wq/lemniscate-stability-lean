@@ -1,3 +1,4 @@
+import SolitonClassification.SixfoldEmbeddedExpander
 import SolitonClassification.SixfoldClosedExpander
 import SolitonClassification.SixfoldInitialSector
 import SolitonClassification.AxisReturnCertificate
