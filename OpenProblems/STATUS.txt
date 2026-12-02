@@ -1,4 +1,4 @@
-2026 年 12 月 2 日　Miura–Wheeler 公开问题的进展
+2026 年 12 月 3 日　Miura–Wheeler 公开问题的进展
 
 弧长质心可以逃向无穷远。CentroidEscape 给出了光滑闭自由弹性流的具体例子，质心的横坐标趋于正无穷，存在性已经 Lean 验证。原有的伯努利双扭线稳定性证明单独保存在仓库中。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5c8c62f47fe6d97b40324bce2c98b2ab5247d1a5/OpenProblems/CentroidEscape/VerifiedCertificate/9ef471f7e818029931ad20abaa1119a08819b718/assembly/sources/CentroidEscape/FullCandidate_v1_41fda1193ab84b01_Certificate.lean
@@ -21,11 +21,26 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2d58b012d7c3c8ce8
 对任意容纳实际曲线的半宽 r 的条带，已用 Lean 证明 r⁵D ≥ 2⁻¹⁶⁰，其中 D 是弹性力平方的弧长积分。沿每条光滑闭自由弹性流，对任何给定的 A>0、s>0，t>s 时还能放入半宽 A t^(1/5) 条带的时间集合满足 ∫ dt/t < ∞。每个足够晚的区间 [s,2s] 都有一个时刻，同时排除所有方向和位置的这种条带。该结论给出曲线宽度的下界。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3766249a4087acc6013990a2294efc34c71db959/OpenProblems/LengthGrowth/Research/PhysicalWidth/FifthPowerWidth.md
 
+长度的一个充分条件也已用 Lean 证明。令 U=EL，其中 E 是弯曲能，L 是长度。若在每个充分高的新纪录时刻，整条曲线都能放入一个半宽 r 的条带，使 Er ≤ M U^α，其中 M 为常数且 α<2/5，则沿该流有 L(t) ≤ C(1+t)^(1/4)。目前尚不知道任意闭流是否满足该条件。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7a10a28a1a33924750af96f1380a7aa819fc0d5f/OpenProblems/LengthGrowth/Research/PhysicalWidth/WidthRecordCriterion.md
+
+同一结论有一个可只检查局部曲线段的版本。每段弧可以使用不同方向、不同半宽的条带。若其中曲率的有符号积分的绝对值至少为 2πn，则这一段的弹性力平方积分至少为 n·2⁻¹⁶⁰/r⁵。不相交弧段的下界可以相加。已在实际材料坐标下通过 Lean 验证。长条带中即使净转角为零，切向沿条带轴明显折返也有同阶耗散下界。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7fe6ae73d06205567ff803bb2b670d78abb50c3d/OpenProblems/LengthGrowth/Research/PhysicalWidth/LocalTurnDissipation.md
+
 整条闭曲线能否从一条直线的一侧完全迁移到另一侧，仍开放。Migration 的两自交点旋转解说明：选定的三个材料点中，任意两个都能同时越过任意给定的直线，并到达两侧任意远的位置。与此同时，这三个点在每个时刻所成的三角形都包含以同一个旋转中心为圆心、半径为当时伸缩尺度乘 3/20 的圆盘。该条曲线因此不能整体迁移。材料点位置由有理区间证书核验，凸包和几何结论有独立的 Lean 证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/ea05c5898fdd9390509065204197312bbbf39936/OpenProblems/Migration/Research/MaterialPaths/ThreeStationaryLabels.md
 
 若整段流始终是凸区域的正向简单边界，且一条直线严格分隔首尾两条曲线，那么末面积必大于初面积的 10/3。Lean 已验证实际流上仿射函数平方的有向矩导数、非负曲率下的单调性和最后的数值不等式。将边界矩认作普通区域面积矩，以及从任意平面凸体得到所需协方差界，使用链接文稿中的数学证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/33cb3a1baa25c8115f32414131f02fec6bad2707/OpenProblems/Migration/Research/ConvexArea/ConvexAreaMoments.md
+
+原文引言还提到开曲线能否有非直线平移解。对完备浸入，已有完整的肯定答案。所构造的解曲率无界。对曲率全局有界的非零速度平移解，已证明其像只能是直线。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bf563fada82223418791974f88ab7775a4bf570e/OpenProblems/OpenTranslators/STATUS.txt
+
+还有一个一般流的迁移时间估计。任取 A,B>0，除去一组对数测度有限的起始时刻 s，从 s 到 s+B s^(47/60) 的每一条曲线的凸包，都包含同一个半径为 A s^(1/5) 的闭圆盘。若 σ(s) 是以后第一次可能与 s 时刻的凸包分离所需的时间（永不分离取无穷），则在每条正起始时间的尾区间上，σ(s)^(-60/47) 的时间积分有限。迁移项目用 Lean 验证了实际速度、位移和公共圆盘之间的不等式，以及尾积分比较。应用极大函数定理和最后的组合见数学证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bf563fada82223418791974f88ab7775a4bf570e/OpenProblems/Migration/Research/SharedHullWindows/WidthMotionClock.md
+
+速度输入也在独立的长度项目中经过 Lean 验证。对每条光滑闭自由弹性流，每一时刻取所有材料点法向速度的最大绝对值 m(t)，则从零到无穷的积分 ∫ m(t)^(12/7) dt 有限。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3d90b75ed1f0ba2b5881355e330b66d8b0a3207c/OpenProblems/LengthGrowth/Research/ForcePersistence/MaterialForceSpeedTail.md
 
 原问题与外部文献：Miura 与 Wheeler 的原文第 1.2 节列出了这些问题。Andrews 与 Wheeler 的预印本构造了无穷多个几何不同的纯膨胀解。Novaga 的预印本给出了一个保证整曲线不发生迁移的低能量条件。
 https://arxiv.org/html/2404.12619v3#S1.SS2
