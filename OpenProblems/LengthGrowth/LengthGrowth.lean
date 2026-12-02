@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.StripHairpinDirection
 import LengthGrowth.ActualFlow.MaterialForceMaximum
 import LengthGrowth.ActualFlow.StripLocalTurnRecords
 import LengthGrowth.ActualFlow.SubcriticalWidthQuarterGrowth
