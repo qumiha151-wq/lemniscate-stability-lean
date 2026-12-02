@@ -1,3 +1,5 @@
+import Migration.PhysicalAffineArea
+import Migration.ConvexAreaGap
 import Migration.StationaryTriangleHull
 import Migration.PhysicalMaterialSpiral
 import Migration.DegenerateTransitLines
