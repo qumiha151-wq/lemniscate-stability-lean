@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.WaveFormationFlux
 import LengthGrowth.ActualFlow.GraphConservationChecks
 import LengthGrowth.ActualFlow.HessianTimeBudget
 import LengthGrowth.ActualFlow.StripHairpinDirection
