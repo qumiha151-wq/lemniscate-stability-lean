@@ -2,6 +2,20 @@
 
 闭合自相似曲线的无条件分类、任意光滑闭流的四分之一次长度上界或反例，以及整条闭曲线能否在两个时刻严格位于一条直线的两侧，这三项仍待完整解决。
 
+闭合自相似解。已经构造四条恰有两个简单拐点的纯膨胀曲线，分别有 2、4、7、9 个横截自交点，绕数分别为 1、−1、2、−2。这四种形状两两不同。另有一个六重旋转对称的嵌入例，恰有 12 个简单拐点。具体参数根和自交数用严格区间运算验证；Lean 已验证射击条件推出闭合弹性流，并对六重对称例验证了真实射击导数及首段弧长上的几何性质。无条件的完整分类仍待证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/18a13f3d1d9e2c0f3faad6c8e4778723bde2f084/OpenProblems/SolitonClassification/Research/TwoInflectionProfiles/TwoInflectionProfiles.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/1219abccf06163e835a2fc7764ce5f412a55252a/OpenProblems/SolitonClassification/Research/SixfoldShootingBounds/SixfoldShootingBounds.md
+
+长度增长。对每一条给定的全局光滑闭流，长度满足四分之一次上界，当且仅当该流沿途各时间片的弯曲能量在法向图坐标中的 Morse 指数有统一上界。这个指数是能量二阶变分为负的独立方向的最大个数。等价性已有书面证明。Lean 验证了局部平移变分恒等式和二阶变分下界。任意初值下该指数是否有界仍待证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7612c4f4796c9f3c01cd0cd56021fe1830dfeb5b/OpenProblems/LengthGrowth/Research/RectangularMorseIndex/MorseIndexAndLength.md
+
+整曲线迁移。对解析初始闭浸入曲线，如果在某个正时刻整条曲线的最低点已经触及初始最高点所在的水平线，且全曲线在其上方或线上，则有一条任意接近的光滑初始曲线能在同一时刻严格越线。Lean 已验证在给定终端平滑估计时，对两个完整图像的这一推论。真实几何流的平滑估计已有书面证明。另有一种按近似轨道的法向速度误差计算真实终点误差的方法。仍需严格验证一条满足接触或严格越线条件的真实轨道。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/63d8c18b8393cc832056f977f921ccb1d0d420bc/OpenProblems/Migration/Research/WeakContact/WeakContact.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/63d8c18b8393cc832056f977f921ccb1d0d420bc/OpenProblems/Migration/Research/WeakContact/ForcedPath.md
+
+对一条较早的具体迁移候选，严格区间运算确认它的初始最高点和最低点各有且只有一个，两者最初均上升，最高点升得更快。Lean 验证了支撑点的速度公式。对该候选的初始极短时间段另有严格的演化误差界。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/60d7c85326cfadff99881f3620431b9a6bf09f50/OpenProblems/Migration/Research/MaterialSupportVelocity/SupportAndSlabs.md
+
 弧长质心可以逃向无穷远。CentroidEscape 给出了光滑闭自由弹性流的具体例子，质心的横坐标趋于正无穷，存在性已经 Lean 验证。原有的伯努利双扭线稳定性证明单独保存在仓库中。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5c8c62f47fe6d97b40324bce2c98b2ab5247d1a5/OpenProblems/CentroidEscape/VerifiedCertificate/9ef471f7e818029931ad20abaa1119a08819b718/assembly/sources/CentroidEscape/FullCandidate_v1_41fda1193ab84b01_Certificate.lean
 
