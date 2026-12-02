@@ -1,3 +1,5 @@
+import SolitonClassification.EntirePowerCircle
+import SolitonClassification.PeriodicLeadingCircle
 import SolitonClassification.IntegralCurvatureCircle
 import SolitonClassification.RamifiedIsolatedOrdinaryEnd
 import SolitonClassification.EllipticRotatingObstruction

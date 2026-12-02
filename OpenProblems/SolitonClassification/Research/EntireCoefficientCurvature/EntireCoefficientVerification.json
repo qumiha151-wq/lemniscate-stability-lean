@@ -1,0 +1,194 @@
+{
+  "audited_declarations": 142890,
+  "previous_declarations": 142749,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "formal_scope": "Covered circles from monic entire coefficients, from a positive entire curvature power, and from entire coefficients whose leading zeros contain no full horizontal period orbit.",
+  "records": [
+    {
+      "module": "SolitonClassification.ComplexStressField",
+      "source_sha256": "e771c8f4b67f2798c81d7fa74332ec4593184ada8537572b8471e59c525197f9",
+      "object_sha256": "33134026cf13ed917ff5a5a751484226ca54c201112ac7e01ad189cd3ff46d70",
+      "imports_sha256": {
+        "Mathlib.Analysis.Complex.Basic": "0bf6347c2d1b295f8746dce5ad1a6b90629987116dc2d76dbc3374571ea1daea",
+        "Mathlib.Data.Fin.VecNotation": "626b61e4bdb77d08bc1d4d3fd2cbc47a483bf15fb4ef9c02e8d77dd7aa332fb1",
+        "Mathlib.Analysis.Calculus.Deriv.Basic": "36a5530ef1cc0a6b7784dc27008385de3a6db1b80cf79987ade3e89eb6105704"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressUniqueness",
+      "source_sha256": "94c348a79f3679ca09731445a023fd5d87d1b2a478b8e5c2fde4fb58b7a3d1a3",
+      "object_sha256": "9b1551a3676902835aabfadab346f0f3451855b20a22a1eb18c33dca7b0ad866",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressField": "33134026cf13ed917ff5a5a751484226ca54c201112ac7e01ad189cd3ff46d70",
+        "Mathlib.Analysis.ODE.ExistUnique": "a331f36896f0e9f5a588b6698e851e6e4677b1716291a3f8aaa3a4f9d6b1900c",
+        "Mathlib.Analysis.Complex.RealDeriv": "ad4dec54954622c3a8717a273a05fb0743eb22c6218263472b14098293a38fc2",
+        "Mathlib.Analysis.Analytic.IsolatedZeros": "f24ed7a14e8e84d8077cf16092c4e0a3afed6f029ed0e39e18030cecb8935501",
+        "Mathlib.Analysis.Analytic.Uniqueness": "6e5c3dde1113fcdff30a00fa55c552e96f1b65949e7b83f8d717f1cdd86f29c5",
+        "Mathlib.Tactic.FinCases": "8f3dfc361bde73e4dfcb36faeb341849e935e7b4fd479776cdd79384bfaab469"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressDiskGluing",
+      "source_sha256": "23eca93b44f6835857a2b1b1be4c0e6195f48463b10d6e60f752f58d278948e1",
+      "object_sha256": "1c4d1f52985f7edbbd3a2b3e6d4ce443cd8978cc268151e04020567ef348facf",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressUniqueness": "9b1551a3676902835aabfadab346f0f3451855b20a22a1eb18c33dca7b0ad866",
+        "Mathlib.Analysis.Normed.Module.Ball.Pointwise": "0112916fb5674bb6c79c6807f7443e62dbc0d6d4f40d1f7e1cb674fecc56ac8a",
+        "Mathlib.Analysis.Normed.Module.Convex": "5911fd2308d43eee3391b2c13f05390cd75b16f6aab22d20a6904f5b9e98c74f",
+        "Mathlib.Analysis.Normed.Affine.AddTorsor": "d2a84c848283c0f62a9409a8be637467adb31564c7192762308291eebbe1338f"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressRadiusBounds",
+      "source_sha256": "a414ac3ce32d31aa1d70a193f01552ba24dead8fbf4555d9f4d4f7179f3e9079",
+      "object_sha256": "1233454a4ceca1bcb57f334ae87363e118604bc1f9c00715078c099414bc7d2d",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressField": "33134026cf13ed917ff5a5a751484226ca54c201112ac7e01ad189cd3ff46d70",
+        "Mathlib.Analysis.ODE.Gronwall": "a9afcb53607b113aea972ece2480e55b1a6e70d1f3be6ab8c2a6977300199583",
+        "Mathlib.Analysis.Complex.RealDeriv": "ad4dec54954622c3a8717a273a05fb0743eb22c6218263472b14098293a38fc2",
+        "Mathlib.Tactic.FinCases": "8f3dfc361bde73e4dfcb36faeb341849e935e7b4fd479776cdd79384bfaab469",
+        "Mathlib.Tactic.Linarith": "f87d414cd6ee07958edb9eb1ccb405173ee00e2df9dbbbffdb526a485c92d322",
+        "Mathlib.Tactic.NormNum": "f6be00ff19229f44a6a58dff006a3896f6da3dee197d730fb566889c0c532843",
+        "Mathlib.Tactic.Ring": "0d6d9cfc5fb5f47b125e7a85bb0126257337c279edd7a735f4c5aaf810e38061"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressContinuation",
+      "source_sha256": "da2c073622dd3a8d8ec24da4f478a77dba04983cb5db7dbfba018aba4144660a",
+      "object_sha256": "b520898c9f98292c89f818c3da41cbfe4990e995ea3d6f558531f29e46791040",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressDiskGluing": "1c4d1f52985f7edbbd3a2b3e6d4ce443cd8978cc268151e04020567ef348facf",
+        "SolitonClassification.ComplexStressRadiusBounds": "1233454a4ceca1bcb57f334ae87363e118604bc1f9c00715078c099414bc7d2d"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressRealProfile",
+      "source_sha256": "2bc481d1fc176a1549e5a0c34bb9a771911fb161fa1516ecea0345f5c3f32fbe",
+      "object_sha256": "fd03b635086087f1d96f8794707a1540eee26e9f6662310333c52fe94a73ef84",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressUniqueness": "9b1551a3676902835aabfadab346f0f3451855b20a22a1eb18c33dca7b0ad866",
+        "SolitonClassification.OneSignCurvature": "7282cca49a4e0965513059c0efb94273b9876671b66b9a0c22e083c8609e689a",
+        "Mathlib.Analysis.Calculus.Deriv.Prod": "66369efaa1b71bc9d13e274caeb77be69d482e6a4dcd2a030a05db88e6ac7863"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressMonicBound",
+      "source_sha256": "8736b5058d4d9c2bbf786da4f9a6262842a621afb340867481858fda6b347977",
+      "object_sha256": "9b893931fc5dcd5288ef1116bb2099d2df08cbe2a2c4e88d4d194a9d75aebfb4",
+      "imports_sha256": {
+        "SolitonClassification.IntegralCurvatureRegularity": "b285bdca2abb89849c0637bbe019f8e4e31231e65608250ac0a5467a3e27430d",
+        "Mathlib.Analysis.Complex.CauchyIntegral": "e7b9ac4d017486a2e6dc7fcc08d22f1fcd24562fae3bb2e5f68718c31e58f50e"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressMonicContinuation",
+      "source_sha256": "9168243928b6695f8064c6cc74951be8f4602e8990b846b92d92291b7a19601c",
+      "object_sha256": "2a72b2b1fa56328ea6dab70bfb6b6e59e66c6c511e2e1f7eea54908f7e786a22",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressContinuation": "b520898c9f98292c89f818c3da41cbfe4990e995ea3d6f558531f29e46791040",
+        "SolitonClassification.ComplexStressRealProfile": "fd03b635086087f1d96f8794707a1540eee26e9f6662310333c52fe94a73ef84",
+        "SolitonClassification.ComplexStressMonicBound": "9b893931fc5dcd5288ef1116bb2099d2df08cbe2a2c4e88d4d194a9d75aebfb4"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressQuadratic",
+      "source_sha256": "cefaabf4753fedbf8c9e664c3f8dcc68cdfa9a18fbaa4d91188e9660ada3720a",
+      "object_sha256": "3442b042cd09f307dd7dc18fe1af144441c4c7f9d75fd0b8721dc57f76f779ad",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressField": "33134026cf13ed917ff5a5a751484226ca54c201112ac7e01ad189cd3ff46d70",
+        "Mathlib.Analysis.Normed.Ring.InfiniteSum": "dcd23b6fa7bbf97cbb98234b1dc7d59cd00c977fdc32063ed96e43baf3dcd29d",
+        "Mathlib.Algebra.BigOperators.NatAntidiagonal": "62ceef64ba2f9fcb8012f847aeb170eac47b0e18ce9f5fa091b33e3308dee131"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressLift",
+      "source_sha256": "efb0a1a9dc8ce81b244417eb1a1738e962dd3fc5ef00881fac8f1f9b1a9d627c",
+      "object_sha256": "32e503cb4eba72b4d9e12f15bc1736fcb13ad43694ad84f7525aaa442c739b0d",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressQuadratic": "3442b042cd09f307dd7dc18fe1af144441c4c7f9d75fd0b8721dc57f76f779ad",
+        "Mathlib.Tactic.FinCases": "8f3dfc361bde73e4dfcb36faeb341849e935e7b4fd479776cdd79384bfaab469"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressSeries",
+      "source_sha256": "5c55bbd2abcae2807430796d791597d8b72d25d690a3e2429a6d52290df1a9db",
+      "object_sha256": "6fb323275ba8fc43db8ef5842758b9058acdc680c448cefea0cc2f9218031636",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressField": "33134026cf13ed917ff5a5a751484226ca54c201112ac7e01ad189cd3ff46d70",
+        "Mathlib.Analysis.Calculus.SmoothSeries": "27211090feb06de92d4173acc2f6e8965ce15cd15741323dec0483abdd37ba1d",
+        "Mathlib.Analysis.SpecificLimits.Normed": "7721c1f83b2b69fa12ded16b3b3b428f04ac73a9084099e24201dea2b790cd8d",
+        "Mathlib.Analysis.Calculus.Deriv.Pow": "444bf5335090f1b9711726211ecf70dca0c40cec55793beea874f3f2a4ae7339"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressTrajectory",
+      "source_sha256": "0b210741a92fc589020e8834bbd5c7d93b38b045d23c9fae2d4e880a4982413a",
+      "object_sha256": "94581393b07c4c93f64d2d3257891e28e7edb55fa798a6f6b110747ca4f7f50f",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressSeries": "6fb323275ba8fc43db8ef5842758b9058acdc680c448cefea0cc2f9218031636",
+        "SolitonClassification.ComplexStressQuadratic": "3442b042cd09f307dd7dc18fe1af144441c4c7f9d75fd0b8721dc57f76f779ad"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressLocalExistence",
+      "source_sha256": "4cbe46643d5e99dfb87ba8862ca0fdfaa076a8a17f2a33b8122589ed2ee45f02",
+      "object_sha256": "f04789a83341f17fb1eea0e75953aaed2577e91da466232c4491a8b036ee4070",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressLift": "32e503cb4eba72b4d9e12f15bc1736fcb13ad43694ad84f7525aaa442c739b0d",
+        "SolitonClassification.ComplexStressTrajectory": "94581393b07c4c93f64d2d3257891e28e7edb55fa798a6f6b110747ca4f7f50f",
+        "Mathlib.Analysis.Calculus.MeanValue": "adabdacc0c2946ac83aa8303afe0be0d97173c101fcb4bffb229b95b20207c48",
+        "Mathlib.Analysis.Calculus.Deriv.Prod": "66369efaa1b71bc9d13e274caeb77be69d482e6a4dcd2a030a05db88e6ac7863",
+        "Mathlib.Analysis.Complex.CauchyIntegral": "e7b9ac4d017486a2e6dc7fcc08d22f1fcd24562fae3bb2e5f68718c31e58f50e"
+      }
+    },
+    {
+      "module": "SolitonClassification.EntireIntegralCircle",
+      "source_sha256": "4a804be1d284ce3aa6e13d112f2a9a192a957dbe392e5dbe0019bbcb9fa914bd",
+      "object_sha256": "7b2ca0bbe52a6ad3ff332c07d1bb868a3019a5f419e91d71718c0181c7ed547d",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressMonicContinuation": "2a72b2b1fa56328ea6dab70bfb6b6e59e66c6c511e2e1f7eea54908f7e786a22",
+        "SolitonClassification.ComplexStressLocalExistence": "f04789a83341f17fb1eea0e75953aaed2577e91da466232c4491a8b036ee4070"
+      }
+    },
+    {
+      "module": "SolitonClassification.EntirePowerCircle",
+      "source_sha256": "40732e3e4b3d2cf4961ba6c2991cd8259e9bd3aae807dc652e50e426b19f192a",
+      "object_sha256": "31dc938f76882e9e73694d9a0820d480d4d29a01333789e85425aa12c86d911a",
+      "imports_sha256": {
+        "SolitonClassification.EntireIntegralCircle": "7b2ca0bbe52a6ad3ff332c07d1bb868a3019a5f419e91d71718c0181c7ed547d"
+      }
+    },
+    {
+      "module": "SolitonClassification.ComplexStressLeadingCharts",
+      "source_sha256": "71f41384d867831d68b6f294a42b47034c96980d8d79d866c1b919059fe1ee21",
+      "object_sha256": "aebf849f2a582fae368b8aaeb3c1371bc50b03369530b68fbd3e2fbb4a0a6aa3",
+      "imports_sha256": {
+        "SolitonClassification.EntireIntegralCircle": "7b2ca0bbe52a6ad3ff332c07d1bb868a3019a5f419e91d71718c0181c7ed547d"
+      }
+    },
+    {
+      "module": "SolitonClassification.PeriodicLeadingCircle",
+      "source_sha256": "c124fb5b5e2805e7ff99451fe893c5d958b9588834ef4c2659150212a1e47751",
+      "object_sha256": "bb316380f1106467cb8e2128807d85366b5c139110bf48a60bd75ff8e0a35058",
+      "imports_sha256": {
+        "SolitonClassification.ComplexStressLeadingCharts": "aebf849f2a582fae368b8aaeb3c1371bc50b03369530b68fbd3e2fbb4a0a6aa3"
+      }
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "3e6e95819b25863437cb2302730cd41d4c56d4f6e9080e738f881da5bda04495",
+      "object_sha256": "b28634fd0c8e87f46610e9989dc7c5aecd13ac343f53a127989b8a7a9f13bdf1",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "object_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 142890 declarations; standard axioms only.\n"
+    }
+  ]
+}
