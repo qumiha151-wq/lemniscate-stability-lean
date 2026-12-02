@@ -3,6 +3,13 @@
 弧长质心可以逃向无穷远。CentroidEscape 给出了光滑闭自由弹性流的具体例子，质心的横坐标趋于正无穷，存在性已经 Lean 验证。原有的伯努利双扭线稳定性证明单独保存在仓库中。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5c8c62f47fe6d97b40324bce2c98b2ab5247d1a5/OpenProblems/CentroidEscape/VerifiedCertificate/9ef471f7e818029931ad20abaa1119a08819b718/assembly/sources/CentroidEscape/FullCandidate_v1_41fda1193ab84b01_Certificate.lean
 
+相似解分类有一条只用两个弧长周期的判据。设 L 是闭曲线的一周弧长。若实际带符号曲率能在复弧长条带 |Im z|<2L 内单值亚纯延拓，则曲线只能是圆或伯努利双扭线的覆叠；若在该条带内全纯，则只能是圆。在任一实弧长点，若曲率 Taylor 级数的收敛半径达到 √17·L/2，也能推出圆。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/6356fc73072b4432f2c4a72ca5718dacbfb019a4/OpenProblems/SolitonClassification/SolitonClassification/PhysicalTwoPeriodBoundary.lean
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/6356fc73072b4432f2c4a72ca5718dacbfb019a4/OpenProblems/SolitonClassification/SolitonClassification/SingleTaylorDiskCircle.lean
+
+对上述两个几何家族以外的每条闭相似曲线，存在 0<R<2L 和一周中的实弧长 t，使曲率在整个 |Im z|<R 内全纯，但在 t+iR 与 t−iR 处都无法接上来自条带内侧的亚纯函数芽，也无法接上覆盖整个去心邻域且相容的有限循环分支。在同一 t 处，曲率 Taylor 半径恰为 R。已构造的两个横截自交点的旋转解满足全部结论。其余形状仍待作几何分类。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/6356fc73072b4432f2c4a72ca5718dacbfb019a4/OpenProblems/SolitonClassification/Research/PhysicalStripBoundary/PhysicalStripBoundary.md
+
 闭合自相似解的完整分类仍开放。SolitonClassification 已用 Lean 证明：若曲率芽在删去闭离散集的复弧长平面上有亚纯覆盖延拓，且每个可达分支绕每个孤立例外点的轨道有限，则曲线为圆或伯努利双扭线，均允许多重覆盖。若真实曲率在实弧长上满足以整函数为系数的首一多项式关系，则必为圆。这后一条定理从方程推出曲率的延拓，只需要多项式关系在具有有限聚点的实参数集上成立。对旋转系数非零的情形，只要曲率平方在避开实轴的某个闭可数集之外有单值亚纯延拓，就能证明曲线为圆。这里的各项延拓条件都有独立的 Lean 定义。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/33bdd2d0fa24c29b4d7cbccc156be98ceaf616dd/OpenProblems/SolitonClassification/Research/FiniteMonodromyCurvature/FiniteMonodromyCurvature.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/50a360f8137d18b7a5eafdf79e6047ca26f6f91b/OpenProblems/SolitonClassification/SolitonClassification/EntireIntegralCircle.lean
@@ -14,6 +21,9 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/ea8eb0cc1eb898870
 已给出一个超越曲率的实例。存在一条恰有两个横截自交点的闭合旋转膨胀解，其实际带符号曲率在复弧长平面的全局亚纯函数域上超越。若该曲率在一个闭离散集的补集上具有亚纯覆盖延拓，则至少有一个孤立点，绕它不同圈数能在同一普通点产生无穷多个两两不同的曲率芽。这个延拓假设对具体实例是否成立，尚待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2f5a8f6fb2d4ee3fdffa1d1439d787e3c89957c6/OpenProblems/SolitonClassification/Research/TranscendentalRotatingCurvature/TranscendentalRotatingCurvature.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/189511c1d41d4d05c9841e46d1addd7b9e774c31/OpenProblems/SolitonClassification/Research/LogarithmicCurvatureGerms/LogarithmicCurvatureGerms.md
+
+长度增长另有一个沿同一条流的充分条件。若从 T 起，弯曲能量沿曲率法向 kN 的二阶变分始终非负，则 LE¹⁰ 单调不增，并有 L(t)=O(t^(5/11))；若能量始终有正下界，每个充分晚的 [T,2T] 中都有这一二阶变分严格为负的时刻。这两项均已 Lean 验证。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/896d0d0d639247ebceba3568952a6304d7fd39f2/OpenProblems/LengthGrowth/Research/SaturationGeometry/FiniteOrderRecordGrowth.md
 
 长度问题仍开放：尚无所有闭流的 O(t^0.25) 上界，也未构造违反该上界的闭流。LengthGrowth 给出一个独立于初始曲线的光滑缓变函数 w(t)>0，满足 w(t)→0 且 ∫₁^∞ w(t)² dt/t 有限。每条闭流在某列二进时刻上都有 L(t)/(√t w(t))→0。该定理的完整论证见数学文稿，Lean 验证了其中直接由流方程得到的有限和估计与耗散计数。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2d58b012d7c3c8ce8e2c454e2644b462ebcbbc93/OpenProblems/LengthGrowth/Research/SaturationGeometry/UniversalHalfEnvelope.md
