@@ -1,3 +1,4 @@
+import SolitonClassification.ProjectedPositionRadius
 import SolitonClassification.PhysicalCurvatureRadius
 import SolitonClassification.TwoCrossingFiniteStrip
 import SolitonClassification.TwoCrossingScalarWinding
