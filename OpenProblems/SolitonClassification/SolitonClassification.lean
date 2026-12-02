@@ -1,3 +1,4 @@
+import SolitonClassification.RotatingSquareCurvature
 import SolitonClassification.FiniteMonodromyClassification
 import SolitonClassification.EntirePowerCircle
 import SolitonClassification.PeriodicLeadingCircle
