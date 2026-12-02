@@ -1,0 +1,99 @@
+{
+  "previous_declarations": 2871,
+  "audited_declarations": 2906,
+  "base_commit": "7a10a28a1a33924750af96f1380a7aa819fc0d5f",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "previous_root_sha256": "14edd2fe3ea59105804ee6b3e9958da5f8ee0627b7dc4b72f4aa569b6f6a76d7",
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.StripTurnWindows",
+      "source_sha256": "d9bc1b41a7315cef238e7b7c7cba6465de9409d0f5b9b999dcb4f3fca36a596e",
+      "olean_sha256": "945ef152c04c18febd03937d17f33754f72c6086245afbf3b0d7677b6f42e8b1",
+      "exit": 0,
+      "log": "",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.StripFifthPower": "d8c5ed57eaee66f0302fa9d9dfc6c11a7d7d7d8417d5ec015f8a969df3f42089",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue": "00f6384bbac8151062ff23dbda101f48abf1885bc68533120d7587b57763e3a8"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StripTurnDirection",
+      "source_sha256": "21469e1528f0d895662a8944338465d493892b8b3a45d51179f971097a155440",
+      "olean_sha256": "fd1ce49e7d710545d180040a4137bd2e903d874ff1a2dcb02be300baaf9f87a8",
+      "exit": 0,
+      "log": "",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.StripTurnWindows": "945ef152c04c18febd03937d17f33754f72c6086245afbf3b0d7677b6f42e8b1"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StripTurnCounting",
+      "source_sha256": "f18b0f2f84521f0266b31361f446eb82671c02b99aa1f4ae7f9ac972a5080c37",
+      "olean_sha256": "1c9fc0bc72122e172e47786ee06ff335e8b2d2edb8d557c62a5fd7ada8b9c7f7",
+      "exit": 0,
+      "log": "",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.StripTurnDirection": "fd1ce49e7d710545d180040a4137bd2e903d874ff1a2dcb02be300baaf9f87a8"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StripTurningNumber",
+      "source_sha256": "0fd70bc92c4c480f4bc3cf8bfa8f3f2d6e2a82bc49533629509d6b912b961c5e",
+      "olean_sha256": "71a21cc221e7d08a9805ddb4179c6a7818d23a7d514150691fabc7063ed8d2dd",
+      "exit": 0,
+      "log": "'LengthGrowth.ClosedFrenetCurve.local_full_turn_strip_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.ClosedFrenetCurve.counting_strip_turn_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.ClosedFrenetCurve.curvature_turn_count_strip_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.ClosedFrenetCurve.closed_turning_number_strip_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.StripTurnCounting": "1c9fc0bc72122e172e47786ee06ff335e8b2d2edb8d557c62a5fd7ada8b9c7f7",
+        "LengthGrowth.ActualFlow.DefectTurningGap": "70af3d651233f1ea090228b2c46f95a0e5bb982a03043be729368edc0f9870ac",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg": "706dc313a481f81ec4bc3b0e0429c56ad989e699dbd00968a28573c6b9b7b7f2"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StripMaterialTurns",
+      "source_sha256": "ac1aabeba5826e7a70803f48dd1850fd3267bd119f35927fa456a251048eca21",
+      "olean_sha256": "bf71f3fa9263354671b0dddaa2acc9100489dd79c02b3153ef0ee57e532cd6d0",
+      "exit": 0,
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.material_turn_count_strip_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.StripTurningNumber": "71a21cc221e7d08a9805ddb4179c6a7818d23a7d514150691fabc7063ed8d2dd",
+        "LengthGrowth.ActualFlow.FifthRootWidthFlow": "d08e5cae8a6cd672b6f41a52c83f46bb6130ea7955d7fc9703f31a6360908421"
+      }
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StripLocalTurnRecords",
+      "source_sha256": "08672a1201e8bac2a0ed0781c50d7c1e810bf174e9903e7280b0f785fe4dd1d6",
+      "olean_sha256": "d2549395b1b9669bfe507a15b04d6dacd6e8c9dbe9e126f90998247e567abbb4",
+      "exit": 0,
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.dissipation_bounds_local_turn_charge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.ActualFlow.ForwardImmersion.local_turn_charge_at_product_record' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.ActualFlow.ForwardImmersion.quarter_bound_of_local_turn_charges' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "direct_imports_sha256": {
+        "LengthGrowth.ActualFlow.StripMaterialTurns": "bf71f3fa9263354671b0dddaa2acc9100489dd79c02b3153ef0ee57e532cd6d0",
+        "LengthGrowth.ActualFlow.MacroscopicTurningRecords": "891392c08f0b32573fe9acfad62264d5ea818edc6673d7f2824b23c5a05581e3"
+      }
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "513cfc5d9f6d3e8221a42201fb68b66ff913d11fa81641563e63a46a3a6579ff",
+      "olean_sha256": "c2337d8787a02aae9e2bdc349ad8463e766e27c6e0a5bf80ab0913a92fc00b7b",
+      "exit": 0,
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "exit": 0,
+      "log": "Length-growth audit passed: 2906 declarations; standard axioms only.\n"
+    }
+  ],
+  "formal_scope": [
+    "A unit-width arc whose tangent covers the unit circle costs at least 2^(-160) in squared force.",
+    "Each full net turn detected from the actual curvature integral contributes its own dissipation cost.",
+    "The local bound holds on an actual material interval at arbitrary half-width and time.",
+    "Disjoint arcs can be confined to strips of distinct widths and directions, with total charge sum(n_i/r_i^5) <= 2^160 D.",
+    "At every positive energy-length record, Q (E L)^2 <= 2^161 E^5. A local-charge criterion implies the fourth-root upper length bound."
+  ]
+}
