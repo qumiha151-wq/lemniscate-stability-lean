@@ -1,3 +1,6 @@
+import Migration.HeightCapPerturbation
+import Migration.NormalJacobiEnergy
+import Migration.PathResidualTransfer
 import Migration.MaterialSupportVelocity
 import Migration.CartesianSlabKernel
 import Migration.WidthMotionClock
