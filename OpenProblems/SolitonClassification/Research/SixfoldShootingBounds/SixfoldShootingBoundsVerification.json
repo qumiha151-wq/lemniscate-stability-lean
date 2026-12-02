@@ -1,0 +1,60 @@
+{
+  "audited_declarations": 143561,
+  "previous_declarations": 143487,
+  "base_commit": "18a13f3d1d9e2c0f3faad6c8e4778723bde2f084",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "formal_scope": "For the fixed sixfold homothetic expander the Lean kernel proves strict differentiability of the actual shooting map, its physical five-coordinate variational equations, its moving-time column, the rational preconditioner bounds and the implication from three concrete numerical checks to a unique physical shooting root and the pure-normal flow. It directly verifies the initial sector and tube through arclength 1/16 for the entire enlarged parameter box. The remaining full-interval tube, center residuals, and endpoint variations are validated by external Arb arithmetic.",
+  "records": [
+    {
+      "module": "SolitonClassification.AxisShootingDerivative",
+      "source_sha256": "f9fa776fa2c858633e288ccfcf889f55c5e8b56d6c00f408d4bb870a29571791",
+      "object_sha256": "1c4859fa06d84122c7da638160c70e66337870603b5b618ebcbf470df24ed1f9",
+      "imports_sha256": {
+        "SolitonClassification.AxisReturnCertificate": "2843f137ac33928020379370c95e53ea0a3900384cfa20c9c93e21763b0d8bd9",
+        "SolitonClassification.Rotating.FlowBootstrapGeometry": "332df45bc235ab8754fc0fc76e904be0c73be14a24a171f147c28644b71f041c",
+        "SolitonClassification.Rotating.FlowVariationalODE": "718619d396cd05fab6087511c72c888f6bae83c1c956997a550e6d83cd5303eb"
+      }
+    },
+    {
+      "module": "SolitonClassification.AxisPhysicalVariations",
+      "source_sha256": "766f50b3978748f4ad435ceebed94766f416ad8886a90c0e3a7021296b20c5ff",
+      "object_sha256": "4b715a754319449bc818d645ff9b66ed757c2cdbbfaadb27564cd333581d4534",
+      "imports_sha256": {
+        "SolitonClassification.AxisShootingDerivative": "1c4859fa06d84122c7da638160c70e66337870603b5b618ebcbf470df24ed1f9"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldShootingBox",
+      "source_sha256": "ddab2df87f15cd75863dcf152a6b2caae5ef4de0041505d0b91ecec9030b524f",
+      "object_sha256": "28b77d5d9d9ec15f0f35e41dcc62b11a8d41b76b96c7864fc096a6c16749acee",
+      "imports_sha256": {
+        "SolitonClassification.AxisPhysicalVariations": "4b715a754319449bc818d645ff9b66ed757c2cdbbfaadb27564cd333581d4534"
+      }
+    },
+    {
+      "module": "SolitonClassification.SixfoldInitialSector",
+      "source_sha256": "7491deb4d150fa400238c6ef41d99acc1544a87c5be11db61b17a25495ba7e03",
+      "object_sha256": "b4f8dcc79687bcabb199f55eeb574650f2f834032b50729ee574abe5bb936d1c",
+      "imports_sha256": {
+        "SolitonClassification.SixfoldShootingBox": "28b77d5d9d9ec15f0f35e41dcc62b11a8d41b76b96c7864fc096a6c16749acee",
+        "SolitonClassification.Rotating.FlowTube": "b7437bd0cd5a99c05b8081a64ae7fc05d7de10a423fad033f9f711d45dbb3b4d"
+      }
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "20caff678621aadad354af0cab36512849fa25701557c365b2a251c9978e17d4",
+      "object_sha256": "761ee5ed0f6a7cb22cb6c0ab0a30068f4eed61b904fc82b499e1d4d8d5181195",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "object_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 143561 declarations; standard axioms only.\n"
+    }
+  ]
+}
