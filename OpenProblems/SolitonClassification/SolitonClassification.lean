@@ -1,3 +1,4 @@
+import SolitonClassification.RotatingWindingObstruction
 import SolitonClassification.AlgebraicProfileClassification
 import SolitonClassification.RotatingSquareCurvature
 import SolitonClassification.FiniteMonodromyClassification

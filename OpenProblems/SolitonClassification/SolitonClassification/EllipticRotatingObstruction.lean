@@ -47,6 +47,14 @@ private theorem seed_shape (P : Seed) (s : ℝ) :
   dsimp only [frenetSeed,ClosedUnitFrenetCurve.normalSupport,ClosedUnitFrenetCurve.tangentSupport]
   linarith only [eq]
 
+/-- The Frenet representation of the measured physical seed uses its actual Cartesian
+coordinates, signed curvature and arclength period. -/
+theorem Seed.exists_frenet_data (P : Seed) : ∃c:ClosedUnitFrenetCurve,
+    c.x=P.I.x ∧ c.y=P.I.y ∧ c.k=P.I.k ∧ c.period=P.L ∧
+    ∀s,c.positionForce s= -(1:ℝ)*c.normalSupport s-P.b*c.tangentSupport s+
+      0*c.ty s-0*c.tx s :=
+  ⟨frenetSeed P,rfl,rfl,rfl,rfl,seed_shape P⟩
+
 theorem genuinely_rotating_curvature_not_meromorphic {P : Seed} (ev : PrimitiveEvolution P) :
     ¬GlobalMeromorphicTrace P.I.k := by
   intro e
