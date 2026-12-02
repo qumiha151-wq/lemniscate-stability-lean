@@ -1,3 +1,5 @@
+import LengthGrowth.ActualFlow.RectangularJacobiFields
+import LengthGrowth.ActualFlow.GraphHessianCoercivity
 import LengthGrowth.ActualFlow.WaveFormationFlux
 import LengthGrowth.ActualFlow.GraphConservationChecks
 import LengthGrowth.ActualFlow.HessianTimeBudget
