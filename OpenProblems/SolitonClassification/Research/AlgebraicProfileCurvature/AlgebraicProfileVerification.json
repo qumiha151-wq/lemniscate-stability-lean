@@ -1,0 +1,128 @@
+{
+  "audited_declarations": 143161,
+  "previous_declarations": 143066,
+  "base_commit": "5a7048d6a24a90bd1f2669da2513f991a18c7cd3",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "formal_scope": "A nontrivial polynomial relation in the physical signed curvature with globally meromorphic coefficients on any accumulating real arclength set forces a covered circle or covered Bernoulli lemniscate. For a periodic physical support profile this algebraic condition is equivalent to a global meromorphic trace.",
+  "records": [
+    {
+      "module": "SolitonClassification.SimpleRootGraph",
+      "source_sha256": "3614aaecbb0d80c8fe4b95829c61af5423e3345a50ef44e9cad8ed02d1e48798",
+      "object_sha256": "ee3f6fde1411dfe185ab1530c95e81a85bf336645b4068c820d3c268ec603882",
+      "imports_sha256": {
+        "Mathlib.Analysis.Calculus.ImplicitContDiff": "2717a39d3d4bee3610872a9b62469e7508ee26234eedc4f5f7f4ef19d9a32099",
+        "Mathlib.Analysis.Complex.CauchyIntegral": "e7b9ac4d017486a2e6dc7fcc08d22f1fcd24562fae3bb2e5f68718c31e58f50e"
+      }
+    },
+    {
+      "module": "SolitonClassification.RootProjection",
+      "source_sha256": "ee06cf7c7c4e1349bb38d9c57618d61ed75ff9e5afa03dcf2da5b1c4b6c277b2",
+      "object_sha256": "4dbd8fe0e16749e482769bdfab5cdb3c861df114ad98abed483c1b2a2f2fcd2d",
+      "imports_sha256": {
+        "Mathlib.Topology.Covering.Basic": "a7a5a9ab6944e5c34aa495fac7f24172425a5e681d0d3be5aebcf84ff9d10769",
+        "Mathlib.Topology.Maps.Proper.CompactlyGenerated": "300975fe0179fc86712c0e929e7cf6d0c79ef7c1cc5ceaf724a92343abd6c5cf",
+        "Mathlib.Analysis.Complex.Basic": "0bf6347c2d1b295f8746dce5ad1a6b90629987116dc2d76dbc3374571ea1daea"
+      }
+    },
+    {
+      "module": "SolitonClassification.RegularRootCurvature",
+      "source_sha256": "550c733430794d6a3d796bacdc8e0dc40f3d5897f39547ed1f15e35e1b45dd11",
+      "object_sha256": "b6f017878d93bfe4bef57834a0a80cd237cd4b353c53da4281e47f33f271a5ba",
+      "imports_sha256": {
+        "SolitonClassification.SimpleRootGraph": "ee3f6fde1411dfe185ab1530c95e81a85bf336645b4068c820d3c268ec603882",
+        "SolitonClassification.RootProjection": "4dbd8fe0e16749e482769bdfab5cdb3c861df114ad98abed483c1b2a2f2fcd2d",
+        "SolitonClassification.FiniteMonodromyClassification": "cbf494fa6a5fb89c6cd2c321411ce7a36ceed842052230e94a32b3f58d309605"
+      }
+    },
+    {
+      "module": "SolitonClassification.MonicRootCurvature",
+      "source_sha256": "7131d4317e4238701828d7fd3d8f61d81373b430e30581cc68ea82626549d81d",
+      "object_sha256": "797f835bae0646ac753ea4d5ef83b51842935e9a09d121cea704cc88c8bcdcbc",
+      "imports_sha256": {
+        "SolitonClassification.RegularRootCurvature": "b6f017878d93bfe4bef57834a0a80cd237cd4b353c53da4281e47f33f271a5ba",
+        "Mathlib.Analysis.Calculus.Deriv.Polynomial": "6eacc7d42e79a0878bf92ae38782cea88ec0cefb633fe02801858d401dca56a0"
+      }
+    },
+    {
+      "module": "SolitonClassification.MeromorphicTraceField",
+      "source_sha256": "03a9ad96a238a57abce9c3c45cfac0b22075caee479c3ab49b7e811c9a7eb0e1",
+      "object_sha256": "5aa7bd44b6ba7b21f5953bd54dbebbb7e31d0bb59fb88b0b520c1d9524c59f15",
+      "imports_sha256": {
+        "SolitonClassification.ContinuationRealTrace": "4f61c1272e2f1361ecb82e55d90d2efbfc3265cc2f479d0609dd5bf4b0020c6d",
+        "Mathlib.Order.Filter.FilterProduct": "73a210de156c83fa7679a5efe1ac9cf5f9787b53e751517dbe8a8d0256609507",
+        "Mathlib.Algebra.Field.Subfield.Basic": "d8b16d0018d0baa8673559fefd8c49d820cfd5ed21196f77b1b1c4597baa934e",
+        "Mathlib.Analysis.Meromorphic.IsolatedZeros": "3cfb6cd69f3f2cf19f5dcabaa3358476831b45d259226f94c36648e051605779"
+      }
+    },
+    {
+      "module": "SolitonClassification.MeromorphicRootPolynomial",
+      "source_sha256": "bdaad6cf08c02cd220563e233e7f1135b6415ce117c5b2b185048d8a8efa92d1",
+      "object_sha256": "6468ba07dba9814116d2e1aa496e96e019097ad1e52070fd760dcfb44c7a6011",
+      "imports_sha256": {
+        "SolitonClassification.MeromorphicTraceField": "5aa7bd44b6ba7b21f5953bd54dbebbb7e31d0bb59fb88b0b520c1d9524c59f15",
+        "Mathlib.FieldTheory.Separable": "b12c3235938002d82899524a09a3263c2dcdc7333b06afc4e4c8b9185ab34843",
+        "Mathlib.RingTheory.Algebraic.Integral": "ae8a347dfacd8cf8ea6ca0cfb7d1296451c8def6cfa0d339fb53f56df65057e0",
+        "Mathlib.Algebra.Polynomial.Degree.Support": "da2077a9c70a4db50d354d4b021df58b1a720c9a2cd8a50490568377c093323a",
+        "Mathlib.Algebra.CharP.Algebra": "88581f70a06f728374febbd45bf2a8cc06b364935eecb12aab9a31dadc7b71bc"
+      }
+    },
+    {
+      "module": "SolitonClassification.MeromorphicAlgebraicTrace",
+      "source_sha256": "0eb483b5ff853d410e60d21a0a9343e48ab32e8a58ff5d4f39d75f7ceed850f9",
+      "object_sha256": "8e685cb69258f52b49215163a77ee21ae1059c8589ccef1f92ad5153b28e2656",
+      "imports_sha256": {
+        "SolitonClassification.MonicRootCurvature": "797f835bae0646ac753ea4d5ef83b51842935e9a09d121cea704cc88c8bcdcbc",
+        "SolitonClassification.MeromorphicRootPolynomial": "6468ba07dba9814116d2e1aa496e96e019097ad1e52070fd760dcfb44c7a6011"
+      }
+    },
+    {
+      "module": "SolitonClassification.MeromorphicMinimalLift",
+      "source_sha256": "13b32b54a450295460ad33e00eaa9e1245b91240007c8f8c174c5620c6b587e3",
+      "object_sha256": "b54b42c323b9fce33ab7357b9b6a9cdca988b87dc144c7615c3fba2ed01599aa",
+      "imports_sha256": {
+        "SolitonClassification.MeromorphicRootPolynomial": "6468ba07dba9814116d2e1aa496e96e019097ad1e52070fd760dcfb44c7a6011"
+      }
+    },
+    {
+      "module": "SolitonClassification.MeromorphicMinimalRelation",
+      "source_sha256": "150938c7200b9007d783d8752405720e03f6fc5f5cb31de122b4c63eda6a7fa5",
+      "object_sha256": "13ca812a83ba7440e1cd7509973d220ee97a0e5f2f5eb249420b29968068dc67",
+      "imports_sha256": {
+        "SolitonClassification.MeromorphicMinimalLift": "b54b42c323b9fce33ab7357b9b6a9cdca988b87dc144c7615c3fba2ed01599aa"
+      }
+    },
+    {
+      "module": "SolitonClassification.MeromorphicCoefficientSeed",
+      "source_sha256": "dad44240c43fc6261ad0f38c44ce4560febadee1b4b623c8ae69870c893d82cc",
+      "object_sha256": "7f6cbd9cc8eeba771e756b4d29f35fce0bc7fa38916cc86b28e9c7d25ac5c5ff",
+      "imports_sha256": {
+        "SolitonClassification.MeromorphicMinimalRelation": "13ca812a83ba7440e1cd7509973d220ee97a0e5f2f5eb249420b29968068dc67"
+      }
+    },
+    {
+      "module": "SolitonClassification.AlgebraicProfileClassification",
+      "source_sha256": "0f5512f7e97d256b94aa997b7c30b7a160cd3a40be0976ebac0c5de6277fb99d",
+      "object_sha256": "17a7307cd735e57a9207afe436e3041fe63e10593e063f3dcbda04dc163ceaaa",
+      "imports_sha256": {
+        "SolitonClassification.MeromorphicAlgebraicTrace": "8e685cb69258f52b49215163a77ee21ae1059c8589ccef1f92ad5153b28e2656",
+        "SolitonClassification.MeromorphicCoefficientSeed": "7f6cbd9cc8eeba771e756b4d29f35fce0bc7fa38916cc86b28e9c7d25ac5c5ff"
+      }
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "b20e30c874f981bdb3cb6471e7e3ed06a90e96cbdd9509d6a3553e338a12f15f",
+      "object_sha256": "597dc442e4617c6a8f5246efb8c681951532150c2bf16f069e65eb1f72934174",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "object_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 143161 declarations; standard axioms only.\n"
+    }
+  ]
+}
