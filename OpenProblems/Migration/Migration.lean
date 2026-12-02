@@ -1,3 +1,4 @@
+import Migration.WidthMotionClock
 import Migration.PhysicalAffineArea
 import Migration.ConvexAreaGap
 import Migration.StationaryTriangleHull
