@@ -1,3 +1,4 @@
+import SolitonClassification.TwoCrossingFiniteStrip
 import SolitonClassification.TwoCrossingScalarWinding
 import SolitonClassification.RotatingWindingObstruction
 import SolitonClassification.AlgebraicProfileClassification

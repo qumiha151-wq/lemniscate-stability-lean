@@ -1,0 +1,132 @@
+{
+  "audited_declarations": 143292,
+  "previous_declarations": 143250,
+  "base_commit": "189511c1d41d4d05c9841e46d1addd7b9e774c31",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "formal_scope": "A closed elastic similarity immersion with single-valued meromorphic signed curvature on the horizontal strip of half-width 68 full arclength periods is a covered circle or a covered Bernoulli lemniscate. Holomorphic curvature on a strip of half-width 34 periods forces a covered circle.",
+  "records": [
+    {
+      "module": "SolitonClassification.PeriodDiskAlgebra",
+      "source_sha256": "ca77a24c20ec6b5da70361e83ad3b0adbc4dec3d4bd011ac6503bb945eff2a83",
+      "object_sha256": "549bf50d45b6fa4a93a4c14d856d3a46e6db06604dc0434106b0fd4638c09c3a",
+      "imports_sha256": {
+        "Mathlib.Analysis.Complex.Basic": "0bf6347c2d1b295f8746dce5ad1a6b90629987116dc2d76dbc3374571ea1daea",
+        "Mathlib.Analysis.Real.Sqrt": "2fe25b99eee8ed6abe2c640c973778ef93990f04977c75895426fabe4f34cf2f",
+        "Mathlib.Tactic.LinearCombination": "1d86ffa954ebec9523134d235223fb004c4b7a220ee1f13aac76bedbe986f74f",
+        "Mathlib.Tactic.Positivity": "11440b335f1cd98c125aeae637daaf01c5c90386929d40a15db7bfeea47ace8a",
+        "Mathlib.Tactic.GCongr": "50e9b88eddc4fe6df36ea981a93cc9164daf90eb12a412047dec8f7b4ed815ab"
+      }
+    },
+    {
+      "module": "SolitonClassification.PeriodDiskEstimate",
+      "source_sha256": "cf5d881c4fb606fc4038d376fbc82a8035917561528a042a987878d902641b31",
+      "object_sha256": "df37c0aeb11c23e3b769313d43ef0e0dbdd83c7f0359b931eba6bf1c666ec9cd",
+      "imports_sha256": {
+        "SolitonClassification.PeriodDiskAlgebra": "549bf50d45b6fa4a93a4c14d856d3a46e6db06604dc0434106b0fd4638c09c3a",
+        "SolitonClassification.MeromorphicOrdinaryPole": "4b5e2d4196f81026067156cfdd23e5b33f28588d0f9091337db11e4d0b2f42a3",
+        "Mathlib.Analysis.Complex.Liouville": "55756b8dfa5650c4d2144e824f80354f1951666837e71367738e7508d06143e0"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripProfileScales",
+      "source_sha256": "7b7431651314159c1c62b99097e4fe459cbd1c5d4844b3ab06920cd23a2371a3",
+      "object_sha256": "df1780c48ec7ce3f178f8749f96a3e345a435137111e5a362be6c30ba93f304f",
+      "imports_sha256": {
+        "SolitonClassification.RotationPitch": "8320209c17e4a0dda4f2f4b1e945d7072fdcd4f9b4a3085c94bf2a1b63aba653",
+        "SolitonClassification.LowBendingProfileRigidity": "1a6164a0de6fae52f36fb916c1b8f972814b588bf1e729de05b2eebfa9cd700f",
+        "Mathlib.Analysis.Calculus.MeanValue": "adabdacc0c2946ac83aa8303afe0be0d97173c101fcb4bffb229b95b20207c48"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripArclengthDomain",
+      "source_sha256": "ae3c44025b95bc0ba5b3a6fd8311675a83649122924eaac886b83654a002f619",
+      "object_sha256": "7de15aa98fce5c0ddccee0c0f75cfe921fbceb9c37892d56710847a53b37b4e3",
+      "imports_sha256": {
+        "SolitonClassification.MeromorphicClosedProfile": "c2998fd8e605556a8a76c96df1a552336ab3bd31a8c5f4d200a7b14637ce0314",
+        "SolitonClassification.ContinuationGerms": "b1b6cc0b60f2c9d7462609727b1da0c76db660ed9d612aa2d3497f92142d88df"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripHolomorphicRigidity",
+      "source_sha256": "feea4558cd489b5c6b0eb0cc7c943240e285923dd1b1a49c271648b7df4970bd",
+      "object_sha256": "d5ec33c751dfa4746a13c30cd5eeaaf8bf435c1a90c20c540ebe9532f08b26e3",
+      "imports_sha256": {
+        "SolitonClassification.PeriodDiskEstimate": "df37c0aeb11c23e3b769313d43ef0e0dbdd83c7f0359b931eba6bf1c666ec9cd",
+        "SolitonClassification.StripProfileScales": "df1780c48ec7ce3f178f8749f96a3e345a435137111e5a362be6c30ba93f304f",
+        "SolitonClassification.StripArclengthDomain": "7de15aa98fce5c0ddccee0c0f75cfe921fbceb9c37892d56710847a53b37b4e3"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripPoleSymmetry",
+      "source_sha256": "7f5a05071fe6a396805a40c65c0906294d6bb1c8fb2f1968a45e912da3e0dc21",
+      "object_sha256": "2a91f348baa6fe7955c904c8ffc7e17c24c26c695203379ff3c1c22b1f7166b9",
+      "imports_sha256": {
+        "SolitonClassification.StripArclengthDomain": "7de15aa98fce5c0ddccee0c0f75cfe921fbceb9c37892d56710847a53b37b4e3",
+        "SolitonClassification.ContinuationRealTrace": "4f61c1272e2f1361ecb82e55d90d2efbfc3265cc2f479d0609dd5bf4b0020c6d"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripTranslateExtension",
+      "source_sha256": "ec3ec56dfb4777c98c4b87eb27ddf7077b7395f01ba3d513c08c8bb4b89d62ee",
+      "object_sha256": "60bad3eb6367ff333d968760a49a24f637ed45c5761b0912914d7a029499b50a",
+      "imports_sha256": {
+        "SolitonClassification.StripArclengthDomain": "7de15aa98fce5c0ddccee0c0f75cfe921fbceb9c37892d56710847a53b37b4e3",
+        "Mathlib.Algebra.Order.Round": "739860f32413b42491d8c778f1ef52cb0876504579a040b400a65e7ee262af27"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripPolePeriod",
+      "source_sha256": "7d3579612b4e20d6d2800c520da28c3f7b735c98899c94c8231ca9b35e6b14e7",
+      "object_sha256": "03c3a8b17422e0291b75a83e88dfef931354bd6b391334e8ae39f12580432274",
+      "imports_sha256": {
+        "SolitonClassification.StripPoleSymmetry": "2a91f348baa6fe7955c904c8ffc7e17c24c26c695203379ff3c1c22b1f7166b9",
+        "SolitonClassification.StripTranslateExtension": "60bad3eb6367ff333d968760a49a24f637ed45c5761b0912914d7a029499b50a"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripResidual",
+      "source_sha256": "ebc2a75b94f32726debd87524a378ddf2e7e5d8774a667c8f5ad294fd37c5f59",
+      "object_sha256": "ed4390564dde824aa0dae89802469ffcd2866538814f141707f146d6dadca6d3",
+      "imports_sha256": {
+        "SolitonClassification.StripArclengthDomain": "7de15aa98fce5c0ddccee0c0f75cfe921fbceb9c37892d56710847a53b37b4e3",
+        "SolitonClassification.ContinuationRealTrace": "4f61c1272e2f1361ecb82e55d90d2efbfc3265cc2f479d0609dd5bf4b0020c6d",
+        "SolitonClassification.MeromorphicScalarEquation": "2c5a02116f4ddfca09eb766d5e23d3a8966932a9855878e9c3e38daa7efa3f9a"
+      }
+    },
+    {
+      "module": "SolitonClassification.FiniteStripClassification",
+      "source_sha256": "9774f1265b1ccd1e43eabaac88139295851d2ed114d3343ac028eba5e8c1da74",
+      "object_sha256": "3654c0bb06d6c26add3dee66caeb30a6d1c33ed75f1c736caeab53b74155da54",
+      "imports_sha256": {
+        "SolitonClassification.StripHolomorphicRigidity": "d5ec33c751dfa4746a13c30cd5eeaaf8bf435c1a90c20c540ebe9532f08b26e3",
+        "SolitonClassification.StripPolePeriod": "03c3a8b17422e0291b75a83e88dfef931354bd6b391334e8ae39f12580432274",
+        "SolitonClassification.StripResidual": "ed4390564dde824aa0dae89802469ffcd2866538814f141707f146d6dadca6d3"
+      }
+    },
+    {
+      "module": "SolitonClassification.TwoCrossingFiniteStrip",
+      "source_sha256": "73aa6e1a2e24339cca650f357ac61122ed6a28035d3ac34406805ab757539d79",
+      "object_sha256": "9a1ee2bf6a024fcd47826e7210e1c0ef8bdba5e13f909f996789dcc2a569048a",
+      "imports_sha256": {
+        "SolitonClassification.FiniteStripClassification": "3654c0bb06d6c26add3dee66caeb30a6d1c33ed75f1c736caeab53b74155da54",
+        "SolitonClassification.EllipticRotatingObstruction": "c6190647f73524cefc4162e956b0f99d7c73747457a083d50b24a57861962c3e"
+      }
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "965bf4ebdb1c2e1597264022da6fc9c27c41e0d56f6d801758898e678e59ddb3",
+      "object_sha256": "d9c32b163ff9dc4dd93ee09bfb341528dc3dd9e65f9cdd1d289d3c190e77fa45",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "object_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 143292 declarations; standard axioms only.\n"
+    }
+  ]
+}
