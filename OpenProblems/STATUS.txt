@@ -11,11 +11,21 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5a7048d6a24a90bd1
 上述分类现有一个直接用曲率方程表述的结果。只要存在一条非零多项式关系，其系数是整个复弧长平面上的亚纯函数，并且该关系在趋于某个有限实参数的一列不同弧长上成立，闭合自相似曲线就只能是圆或伯努利双扭线，允许多重覆盖。证明从多项式关系推出物理曲率的单值亚纯延拓。系数可有任意多个孤立极点，首项可在任意闭离散集上消失。这个定理也已通过 Lean 验证。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/ea8eb0cc1eb898870faa1b98cbb66196a90a5d81/OpenProblems/SolitonClassification/Research/AlgebraicProfileCurvature/AlgebraicProfileCurvature.md
 
+已给出一个超越曲率的实例。存在一条恰有两个横截自交点的闭合旋转膨胀解，其实际带符号曲率在复弧长平面的全局亚纯函数域上超越。若该曲率在一个闭离散集的补集上具有亚纯覆盖延拓，则至少有一个孤立点，绕它不同圈数能在同一普通点产生无穷多个两两不同的曲率芽。这个延拓假设对具体实例是否成立，尚待证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2f5a8f6fb2d4ee3fdffa1d1439d787e3c89957c6/OpenProblems/SolitonClassification/Research/TranscendentalRotatingCurvature/TranscendentalRotatingCurvature.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/189511c1d41d4d05c9841e46d1addd7b9e774c31/OpenProblems/SolitonClassification/Research/LogarithmicCurvatureGerms/LogarithmicCurvatureGerms.md
+
 长度问题仍开放：尚无所有闭流的 O(t^0.25) 上界，也未构造违反该上界的闭流。LengthGrowth 给出一个独立于初始曲线的光滑缓变函数 w(t)>0，满足 w(t)→0 且 ∫₁^∞ w(t)² dt/t 有限。每条闭流在某列二进时刻上都有 L(t)/(√t w(t))→0。该定理的完整论证见数学文稿，Lean 验证了其中直接由流方程得到的有限和估计与耗散计数。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2d58b012d7c3c8ce8e2c454e2644b462ebcbbc93/OpenProblems/LengthGrowth/Research/SaturationGeometry/UniversalHalfEnvelope.md
 
+对任意容纳实际曲线的半宽 r 的条带，已用 Lean 证明 r⁵D ≥ 2⁻¹⁶⁰，其中 D 是弹性力平方的弧长积分。沿每条光滑闭自由弹性流，对任何给定的 A>0、s>0，t>s 时还能放入半宽 A t^(1/5) 条带的时间集合满足 ∫ dt/t < ∞。每个足够晚的区间 [s,2s] 都有一个时刻，同时排除所有方向和位置的这种条带。该结论给出曲线宽度的下界。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3766249a4087acc6013990a2294efc34c71db959/OpenProblems/LengthGrowth/Research/PhysicalWidth/FifthPowerWidth.md
+
 整条闭曲线能否从一条直线的一侧完全迁移到另一侧，仍开放。Migration 的两自交点旋转解说明：选定的三个材料点中，任意两个都能同时越过任意给定的直线，并到达两侧任意远的位置。与此同时，这三个点在每个时刻所成的三角形都包含以同一个旋转中心为圆心、半径为当时伸缩尺度乘 3/20 的圆盘。该条曲线因此不能整体迁移。材料点位置由有理区间证书核验，凸包和几何结论有独立的 Lean 证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/ea05c5898fdd9390509065204197312bbbf39936/OpenProblems/Migration/Research/MaterialPaths/ThreeStationaryLabels.md
+
+若整段流始终是凸区域的正向简单边界，且一条直线严格分隔首尾两条曲线，那么末面积必大于初面积的 10/3。Lean 已验证实际流上仿射函数平方的有向矩导数、非负曲率下的单调性和最后的数值不等式。将边界矩认作普通区域面积矩，以及从任意平面凸体得到所需协方差界，使用链接文稿中的数学证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/33cb3a1baa25c8115f32414131f02fec6bad2707/OpenProblems/Migration/Research/ConvexArea/ConvexAreaMoments.md
 
 原问题与外部文献：Miura 与 Wheeler 的原文第 1.2 节列出了这些问题。Andrews 与 Wheeler 的预印本构造了无穷多个几何不同的纯膨胀解。Novaga 的预印本给出了一个保证整曲线不发生迁移的低能量条件。
 https://arxiv.org/html/2404.12619v3#S1.SS2
