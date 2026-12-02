@@ -2,6 +2,23 @@
 
 闭合自相似曲线的无条件分类、任意光滑闭流的四分之一次长度上界或反例，以及整条闭曲线能否在两个时刻严格位于一条直线的两侧，这三项仍待完整解决。
 
+弧长质心可以逃向无穷远。CentroidEscape 给出了光滑闭自由弹性流的具体例子，质心的横坐标趋于正无穷，存在性已经 Lean 验证。原有的伯努利双扭线稳定性证明单独保存在仓库中。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5c8c62f47fe6d97b40324bce2c98b2ab5247d1a5/OpenProblems/CentroidEscape/VerifiedCertificate/9ef471f7e818029931ad20abaa1119a08819b718/assembly/sources/CentroidEscape/FullCandidate_v1_41fda1193ab84b01_Certificate.lean
+
+闭合自相似解。在一条六重对称的嵌入膨胀曲线附近，每个满足 |δ−π/6| ≤ 2⁻²³ 的转角都有唯一的局部射击参数。曲线闭合当且仅当 δ/π 是有理数。若 δ/π=p/q 为最简分数，则基本周期包含 2q 个半弧，绕数为 p，恰有 2q 个简单拐点。δ=π/6 给出嵌入例。整个局部结论已通过 Lean 内核。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/137dff1f7aa6ef5594ea283c67f5f2e3f6bd05be/OpenProblems/SolitonClassification/Research/RationalSeamFamily/RationalSeamFamily.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2e0b6df19b8b31ce02f37b3485caae1adf1078e5/OpenProblems/SolitonClassification/SolitonClassification/SixfoldEmbeddedExpander.lean
+
+从伯努利双扭线出发的另一族纯膨胀解，对每个固定非零整数绕数都给出无穷多条两两不同、不是重复覆叠的闭曲线，拐点数无界。依据是零转角两侧的真实射击根、第一段上唯一简单拐点及有理转角的反射拼接。书面证明附可重放的严格区间证书。这一族使用的区间计算尚未全部移入 Lean 内核。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/fbd39943ae064c4404917e436a8c401ec8fbb132/OpenProblems/SolitonClassification/Research/ZeroAngleBranch/ZeroAngleBranch.md
+
+长度增长。对每一条给定的全局光滑闭流，长度满足四分之一次上界，当且仅当该流沿途各时间片的弯曲能量在法向图坐标中的 Morse 指数有统一上界。这个指数是能量二阶变分为负的独立方向的最大个数。等价性已有书面证明。Lean 验证了局部平移变分恒等式和二阶变分下界。任意初值下该指数是否有界仍待证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7612c4f4796c9f3c01cd0cd56021fe1830dfeb5b/OpenProblems/LengthGrowth/Research/RectangularMorseIndex/MorseIndexAndLength.md
+
+整曲线迁移。对一个经严格验证闭合的初值，两种数值方法在物理时间约 23.57 得到向上的分离间隙，均约为 0.01536。初始曲线最高点与指定终点多项式最低点之间的间隙已严格证得大于 0.01534468。真实流的误差认证已走完开头七个连续时间段，但尚未到达候选终点。若能把终点高度误差控制在这个间隙之内，才得到原问题要求的例子。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/beddfa6f2ac9df7263d9d71777edd11f525ca26e/OpenProblems/Migration/Research/ClosedAngleCandidate/README.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3c3a99bd98d4fc517e5c0b236f27ea83dfe36d3e/OpenProblems/Migration/Research/AngularTimeSlab/Results.md
+
 整曲线迁移已有两种方法独立复算的正间隙候选。对同一条闭曲线，在物理时间约 23.7，两种数值计算给出的晚期最低点都比初始最高点高约 0.005。已严格验证初始最高点与固定终点多项式最低点之间的间隙大于 0.004891。若再证明真实流与该多项式的终点高度误差小于 0.004891，即可确认整曲线越线。当前这个误差界尚未取得。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3aeace07bfb63fdf56228ca898636cf564e322de/OpenProblems/Migration/Research/PositiveNumericalCandidate/README.md
 
@@ -9,12 +26,9 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3aeace07bfb63fdf5
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f11cbff1e2ed3673d7ec1d7e5eacb5f46215884a/OpenProblems/Migration/Research/NormalVariationRate/NormalVariationRate.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/a168d9f2e8ebe163853814355e956f50461e8c50/OpenProblems/Migration/Research/MaterialDisplacement/MaterialDisplacement.md
 
-闭合自相似解。已经构造四条恰有两个简单拐点的纯膨胀曲线，分别有 2、4、7、9 个横截自交点，绕数分别为 1、−1、2、−2。这四种形状两两不同。另有一个六重旋转对称的嵌入例，恰有 12 个简单拐点。具体参数根和自交数用严格区间运算验证；Lean 已验证射击条件推出闭合弹性流，并对六重对称例验证了真实射击导数及首段弧长上的几何性质。无条件的完整分类仍待证明。
+另有四条恰有两个简单拐点的纯膨胀曲线，分别有 2、4、7、9 个横截自交点，绕数分别为 1、−1、2、−2。这四种形状两两不同。几何计数已用严格区间运算验证。实际射击根的 Lean 证明已归约到明确的整数检查，仓库中附全部可再生的网格源码；长轨道的部分网格已通过 Lean 内核。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/18a13f3d1d9e2c0f3faad6c8e4778723bde2f084/OpenProblems/SolitonClassification/Research/TwoInflectionProfiles/TwoInflectionProfiles.md
-https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/1219abccf06163e835a2fc7764ce5f412a55252a/OpenProblems/SolitonClassification/Research/SixfoldShootingBounds/SixfoldShootingBounds.md
-
-长度增长。对每一条给定的全局光滑闭流，长度满足四分之一次上界，当且仅当该流沿途各时间片的弯曲能量在法向图坐标中的 Morse 指数有统一上界。这个指数是能量二阶变分为负的独立方向的最大个数。等价性已有书面证明。Lean 验证了局部平移变分恒等式和二阶变分下界。任意初值下该指数是否有界仍待证明。
-https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7612c4f4796c9f3c01cd0cd56021fe1830dfeb5b/OpenProblems/LengthGrowth/Research/RectangularMorseIndex/MorseIndexAndLength.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f773773741441c5f529974acb1e1d054102cfc76/OpenProblems/SolitonClassification/Research/FourAxisReplay/FourAxisReplay.md
 
 整曲线迁移。对解析初始闭浸入曲线，如果在某个正时刻整条曲线的最低点已经触及初始最高点所在的水平线，且全曲线在其上方或线上，则有一条任意接近的光滑初始曲线能在同一时刻严格越线。Lean 已验证在给定终端平滑估计时，对两个完整图像的这一推论。真实几何流的平滑估计已有书面证明。另有一种按近似轨道的法向速度误差计算真实终点误差的方法。仍需严格验证一条满足接触或严格越线条件的真实轨道。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/63d8c18b8393cc832056f977f921ccb1d0d420bc/OpenProblems/Migration/Research/WeakContact/WeakContact.md
@@ -22,9 +36,6 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/63d8c18b8393cc832
 
 对一条较早的具体迁移候选，严格区间运算确认它的初始最高点和最低点各有且只有一个，两者最初均上升，最高点升得更快。Lean 验证了支撑点的速度公式。对该候选的初始极短时间段另有严格的演化误差界。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/60d7c85326cfadff99881f3620431b9a6bf09f50/OpenProblems/Migration/Research/MaterialSupportVelocity/SupportAndSlabs.md
-
-弧长质心可以逃向无穷远。CentroidEscape 给出了光滑闭自由弹性流的具体例子，质心的横坐标趋于正无穷，存在性已经 Lean 验证。原有的伯努利双扭线稳定性证明单独保存在仓库中。
-https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5c8c62f47fe6d97b40324bce2c98b2ab5247d1a5/OpenProblems/CentroidEscape/VerifiedCertificate/9ef471f7e818029931ad20abaa1119a08819b718/assembly/sources/CentroidEscape/FullCandidate_v1_41fda1193ab84b01_Certificate.lean
 
 Andrews 与 Wheeler 的论文构造了无穷多个纯膨胀的闭合自相似解。从论文的基本弧估计可以推出，对每个充分大的整数 m，相应曲线都是嵌入的非凸曲线，且恰有 2m 个简单拐点。不同的拐点数区分了这些曲线的形状。Lean 已验证参数圆上的拼接、基本弧的单射性判据和扇形分离。将这些引理应用到论文构造的微分方程解族，以及由此得到的嵌入性和拐点总数，目前是书面证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/42603ad1032db2e4b8da36f6e25ef1dfe95311db/OpenProblems/SolitonClassification/Research/EmbeddedJellyfish/EmbeddedJellyfish.md
