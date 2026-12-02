@@ -1,0 +1,193 @@
+{
+  "audited_declarations": 143372,
+  "previous_declarations": 143292,
+  "base_commit": "12e67f3d972e22ff86ed69799699719f367d4695",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "formal_scope": "A single-valued meromorphic curvature on the strip of half-width two periods already classifies a closed elastic similarity curve as a covered circle or a Bernoulli lemniscate. Every other physical profile has a finite maximal holomorphic strip and a conjugate pair of obstructions before two periods in imaginary arclength.",
+  "records": [
+    {
+      "module": "SolitonClassification.StripReflectionExtension",
+      "source_sha256": "1cdc4c328daa00d4aaa8e871c9b8bce55fa402a98fca234929141c99c84d10da",
+      "object_sha256": "9ffa820000fd2106fe2e07639d5cc2e88282c07113db4a9577c8ef3a0d499f9e",
+      "imports_sha256": {
+        "SolitonClassification.StripPolePeriod": "03c3a8b17422e0291b75a83e88dfef931354bd6b391334e8ae39f12580432274"
+      }
+    },
+    {
+      "module": "SolitonClassification.AnyStripPole",
+      "source_sha256": "88195dc9010b784f5c6ad4dde676c14abb67f4fe615229348aa1362ca8ec8761",
+      "object_sha256": "21551f856bf623cf1f64f7e60b9ac5a2b9e83aec24fe9af283b2f23048bfdbf7",
+      "imports_sha256": {
+        "SolitonClassification.StripReflectionExtension": "9ffa820000fd2106fe2e07639d5cc2e88282c07113db4a9577c8ef3a0d499f9e",
+        "SolitonClassification.FiniteStripClassification": "3654c0bb06d6c26add3dee66caeb30a6d1c33ed75f1c736caeab53b74155da54"
+      }
+    },
+    {
+      "module": "SolitonClassification.BoundaryPowerCover",
+      "source_sha256": "48eb2b96e61203c939c37f387ca674743fdb5847c0bb71b9fc3299c501fc4237",
+      "object_sha256": "85e600f2702448af8a6e56d35012bbba3b672586ceb3844dbcfa92a03860c961",
+      "imports_sha256": {
+        "SolitonClassification.AnyStripPole": "21551f856bf623cf1f64f7e60b9ac5a2b9e83aec24fe9af283b2f23048bfdbf7",
+        "SolitonClassification.RamifiedIsolatedContinuation": "6e93280f8c322e20fe2a5145a55afff7a258dfed01c3089fefda67a6bf51ea49"
+      }
+    },
+    {
+      "module": "SolitonClassification.PeriodicStripOscillation",
+      "source_sha256": "78b17ef889f8e96714407ea595a280eca91a524a3fe19988dc24dd5e457f7143",
+      "object_sha256": "b7ff1d6e71ca0be839e8207ecae328e1150c0f68954a61ad0855cc3302e70ede",
+      "imports_sha256": {
+        "SolitonClassification.LowBendingArclength": "d9214d64bc82ea2241541b18f94f8a66beaf0af248faa6ee1b708deae9dd7458"
+      }
+    },
+    {
+      "module": "SolitonClassification.TwoPeriodHolomorphic",
+      "source_sha256": "87a810a8eb4353be0fb808ccf3713bcbcbb47be90600dd7b3bb7d81a27a94101",
+      "object_sha256": "c527ae1c74a9d932a87adb05438c3c749ba98a70fcfec7dfac5cf0a028de08fc",
+      "imports_sha256": {
+        "SolitonClassification.PeriodicStripOscillation": "b7ff1d6e71ca0be839e8207ecae328e1150c0f68954a61ad0855cc3302e70ede",
+        "SolitonClassification.StripHolomorphicRigidity": "d5ec33c751dfa4746a13c30cd5eeaaf8bf435c1a90c20c540ebe9532f08b26e3",
+        "SolitonClassification.StripResidual": "ed4390564dde824aa0dae89802469ffcd2866538814f141707f146d6dadca6d3"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripMaximalTrace",
+      "source_sha256": "4bd344efe71c9b785e910f86aaf6df68015a3d96504e692650fbfe368eb971fb",
+      "object_sha256": "90f6dd90b8f11966f95616373354d522ee8e82d0ef368c6f63674a473260e667",
+      "imports_sha256": {
+        "SolitonClassification.StripPoleSymmetry": "2a91f348baa6fe7955c904c8ffc7e17c24c26c695203379ff3c1c22b1f7166b9"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripBoundaryCharts",
+      "source_sha256": "aef3a945f9e359125785de1e9a378252b608e5178671a74748fd06063f806a97",
+      "object_sha256": "8bd26922b35c77786b64fa16592fff5caed245656134def64195ba5fdffa64c2",
+      "imports_sha256": {
+        "SolitonClassification.StripMaximalTrace": "90f6dd90b8f11966f95616373354d522ee8e82d0ef368c6f63674a473260e667",
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas": "6fb5a959a0c7322b0f7f0f95044b76652dc2b2c6cfa7951812601615b80a6cb3"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripBoundaryGluing",
+      "source_sha256": "f5bd6c8ded634e4c321de4b2157afc42c774523f41b6aa1034c3ecc7c2798a55",
+      "object_sha256": "71616efd3074a38a067d85ed472c4126c90d926d2d4cbcf580e5406f67e88ea8",
+      "imports_sha256": {
+        "SolitonClassification.StripBoundaryCharts": "8bd26922b35c77786b64fa16592fff5caed245656134def64195ba5fdffa64c2"
+      }
+    },
+    {
+      "module": "SolitonClassification.MaximalStripBoundary",
+      "source_sha256": "b481b02a9e31099a71f76e305d2451fb35d51e526580acab00c1d3c4af3c2cc9",
+      "object_sha256": "0b6f2e493783bcbfb7b901f458c3e8fd14d33c0836f1b20846ff68d269ee6a96",
+      "imports_sha256": {
+        "SolitonClassification.StripBoundaryGluing": "71616efd3074a38a067d85ed472c4126c90d926d2d4cbcf580e5406f67e88ea8"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripPositiveWidth",
+      "source_sha256": "69bdde3fa44ccc61c5d85e4102f146d952507f8b9fe052ca0f22e8626b532457",
+      "object_sha256": "6e24cfeeba93d0578660507135fe978a94d44ac75077e48d7a29b73c78ed260d",
+      "imports_sha256": {
+        "SolitonClassification.StripBoundaryCharts": "8bd26922b35c77786b64fa16592fff5caed245656134def64195ba5fdffa64c2",
+        "SolitonClassification.EntireIntegralCircle": "7b2ca0bbe52a6ad3ff332c07d1bb868a3019a5f419e91d71718c0181c7ed547d"
+      }
+    },
+    {
+      "module": "SolitonClassification.PeriodStripClassification",
+      "source_sha256": "34be3342a8973e06ddeda50abbfb982ee4f6d74276dfa5892b1bd6b45e1aa402",
+      "object_sha256": "9a472140f8a8eb74c01e45ff8eafb7e6f1efdc3d5d080dedbfb8136a665f37c9",
+      "imports_sha256": {
+        "SolitonClassification.AnyStripPole": "21551f856bf623cf1f64f7e60b9ac5a2b9e83aec24fe9af283b2f23048bfdbf7",
+        "SolitonClassification.TwoCrossingFiniteStrip": "9a1ee2bf6a024fcd47826e7210e1c0ef8bdba5e13f909f996789dcc2a569048a"
+      }
+    },
+    {
+      "module": "SolitonClassification.PhysicalStripBoundary",
+      "source_sha256": "cb27167e3fb983a598231cbeedf9b1f6337664b087ae6ced04a2657b5755eded",
+      "object_sha256": "84399b0bf09757bbc7d421697a892e244faebc91093752cd8ecfe8f5d3be2574",
+      "imports_sha256": {
+        "SolitonClassification.MaximalStripBoundary": "0b6f2e493783bcbfb7b901f458c3e8fd14d33c0836f1b20846ff68d269ee6a96",
+        "SolitonClassification.StripPositiveWidth": "6e24cfeeba93d0578660507135fe978a94d44ac75077e48d7a29b73c78ed260d",
+        "SolitonClassification.PeriodStripClassification": "9a472140f8a8eb74c01e45ff8eafb7e6f1efdc3d5d080dedbfb8136a665f37c9"
+      }
+    },
+    {
+      "module": "SolitonClassification.PhysicalTwoPeriodBoundary",
+      "source_sha256": "4a89b779c55cfc1d509717e099ca3abb772df71212900c5a0ffa3a5bb9616058",
+      "object_sha256": "493e954c3baea2a13ee3ac5b4a8d5140da61c68d7df02e583eed6cae880111cb",
+      "imports_sha256": {
+        "SolitonClassification.BoundaryPowerCover": "85e600f2702448af8a6e56d35012bbba3b672586ceb3844dbcfa92a03860c961",
+        "SolitonClassification.TwoPeriodHolomorphic": "c527ae1c74a9d932a87adb05438c3c749ba98a70fcfec7dfac5cf0a028de08fc",
+        "SolitonClassification.PhysicalStripBoundary": "84399b0bf09757bbc7d421697a892e244faebc91093752cd8ecfe8f5d3be2574"
+      }
+    },
+    {
+      "module": "SolitonClassification.PeriodicCurvatureDisk",
+      "source_sha256": "03462f4d0b1c235dda99c0930a9e0c747f0a9a5060782657b1af2a3bbd8f0c53",
+      "object_sha256": "6b6a920a596bfdf0c2902129d7e2185db4b798f2872a87b10bbda431281b956f",
+      "imports_sha256": {
+        "SolitonClassification.PhysicalTwoPeriodBoundary": "493e954c3baea2a13ee3ac5b4a8d5140da61c68d7df02e583eed6cae880111cb"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripTaylorSeries",
+      "source_sha256": "d36d82f2977634a729040c91ada2424c8b843a6b7d87fb4a61f10ee8c0fcc504",
+      "object_sha256": "8fd538c04fd2158ed5f352c59d4c453b1fe9e49e7cb3760ede896791609a3c36",
+      "imports_sha256": {
+        "SolitonClassification.PhysicalStripBoundary": "84399b0bf09757bbc7d421697a892e244faebc91093752cd8ecfe8f5d3be2574",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs": "62ef53cc568ab11f36033fee6e858009fb8b11af93c5628370513e632dd17a95"
+      }
+    },
+    {
+      "module": "SolitonClassification.SingleTaylorDiskCircle",
+      "source_sha256": "a8423ca67f8680c59bcd285dda748bcbb934a2dae617c908f5491de6ea1a3d83",
+      "object_sha256": "2c52913a3774c4991f0db2937f9ed1e3aefe8a4533f56af9f38f566b56d093b9",
+      "imports_sha256": {
+        "SolitonClassification.PeriodicCurvatureDisk": "6b6a920a596bfdf0c2902129d7e2185db4b798f2872a87b10bbda431281b956f",
+        "SolitonClassification.StripTaylorSeries": "8fd538c04fd2158ed5f352c59d4c453b1fe9e49e7cb3760ede896791609a3c36"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripTaylorRadius",
+      "source_sha256": "96398ebb820f991d2acb4d917dad413c62a3b190d3888f160cd0b9c56c543963",
+      "object_sha256": "e0cc088085fcefc731f93cfe717cc958cc1b008dbb3b9f35c3dc1b2b8f5f135d",
+      "imports_sha256": {
+        "SolitonClassification.StripTaylorSeries": "8fd538c04fd2158ed5f352c59d4c453b1fe9e49e7cb3760ede896791609a3c36"
+      }
+    },
+    {
+      "module": "SolitonClassification.StripTaylorGrowth",
+      "source_sha256": "07c39010b3248caa6855bd5e1d07dba173b65e1850b2487114fe459ffb0a4172",
+      "object_sha256": "849fe69a184ed98117d2ced22ae78b9b269e00ecaac52199abc90b0f993a4eab",
+      "imports_sha256": {
+        "SolitonClassification.StripTaylorRadius": "e0cc088085fcefc731f93cfe717cc958cc1b008dbb3b9f35c3dc1b2b8f5f135d",
+        "Mathlib.Analysis.Analytic.RadiusLiminf": "5543867b1d4062929254613f4cd6055642dea520f1ea2613f1dd102c05e50af4",
+        "Mathlib.Topology.Instances.ENNReal.Lemmas": "7c95c686c2f1754479daf16a58662a1d1b2c4dc054de259582296c7814f081bd"
+      }
+    },
+    {
+      "module": "SolitonClassification.PhysicalCurvatureRadius",
+      "source_sha256": "7c0ac3e1245b4206c59e3f33a1a28d920378d5f99e2cd71aa74c1b9227b0ff6e",
+      "object_sha256": "23eec223d293adf8fc422df0e4203883348ea69868a97778da49b88ef7eefdb7",
+      "imports_sha256": {
+        "SolitonClassification.SingleTaylorDiskCircle": "2c52913a3774c4991f0db2937f9ed1e3aefe8a4533f56af9f38f566b56d093b9",
+        "SolitonClassification.StripTaylorGrowth": "849fe69a184ed98117d2ced22ae78b9b269e00ecaac52199abc90b0f993a4eab"
+      }
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "ac458c2697b29d2187e6d7c7863155e90bdf1666000eba2b071e5e9ef421ffe2",
+      "object_sha256": "d85ac35b09e85f7a5c99c142b8d6dd9648de09a30c3c467e910f72e47821d15a",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "object_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 143372 declarations; standard axioms only.\n"
+    }
+  ]
+}

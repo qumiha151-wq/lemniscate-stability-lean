@@ -1,3 +1,4 @@
+import SolitonClassification.PhysicalCurvatureRadius
 import SolitonClassification.TwoCrossingFiniteStrip
 import SolitonClassification.TwoCrossingScalarWinding
 import SolitonClassification.RotatingWindingObstruction
