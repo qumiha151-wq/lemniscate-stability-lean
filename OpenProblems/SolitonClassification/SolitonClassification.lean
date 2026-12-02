@@ -1,3 +1,7 @@
+import SolitonClassification.AxisRootBlocks0
+import SolitonClassification.AxisRootBlocks1
+import SolitonClassification.AxisRootBlocks2
+import SolitonClassification.AxisRootBlocks3
 import SolitonClassification.SixfoldEmbeddedExpander
 import SolitonClassification.SixfoldClosedExpander
 import SolitonClassification.SixfoldInitialSector
