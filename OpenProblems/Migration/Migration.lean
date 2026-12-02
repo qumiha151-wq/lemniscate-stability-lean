@@ -1,3 +1,6 @@
+import Migration.PhysicalMaterialSpiral
+import Migration.DegenerateTransitLines
+import Migration.TransitTurningContacts
 import Migration.ForceLobeMigration
 import Migration.IntrinsicForceMotion
 import Migration.IntrinsicBendingPast
