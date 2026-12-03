@@ -1,3 +1,5 @@
+import Migration.ClockJacobiFallback
+import Migration.AngularHeatGauge
 import Migration.RiccatiEarlyFallback
 import Migration.MaterialJacobiTransport
 import Migration.RiccatiCertifiedRows

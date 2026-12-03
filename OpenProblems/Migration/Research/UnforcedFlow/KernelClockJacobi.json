@@ -1,0 +1,81 @@
+{
+  "baseline_commit": "603aa6817b96019702f14e7f41aff98d366eb949",
+  "previous_declarations": 2282,
+  "audited_declarations": 2359,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.ClockJacobiGrowth",
+      "source_sha256": "8d64c25ea964448cfcf7a4114223b36064e122ee08972927aa5d7718624d5539",
+      "olean_sha256": "5f3bdd2dc69aef42574cd2d3a87de9f993eeed3e30d67b1eef7651ac83b9a037",
+      "direct_imports": {
+        "Migration.MaterialJacobiTransport": "b41e8ec4a4fc9777069520527537bd15f1d0a14e972a47ac7e23a44d3f11deff"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.clockedLaunchNorm_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ClockJacobiSlab",
+      "source_sha256": "91922318a1ad831f815a27ad6df88111c9051a286f7157536f1a70c7e121bcc3",
+      "olean_sha256": "3a3d66655dda5796c794e8f29c047cda7fa52948569768bed99f309820ffb284",
+      "direct_imports": {
+        "Migration.ClockJacobiGrowth": "5f3bdd2dc69aef42574cd2d3a87de9f993eeed3e30d67b1eef7651ac83b9a037",
+        "Migration.JacobiTransportArithmetic": "d13ad1f034386fae0758a9bab35be20c6170809eda10e424ee21cf8e8bf7bb6e"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.ClockSlabGeometry.step' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ClockJacobiCertified",
+      "source_sha256": "836fbad459147b1fd21e9f27555a0647466e65f207ff5d45d5bd5cce4fbbcb4b",
+      "olean_sha256": "54bb6c6327a0434501ed460f3a0b70ddee92fb55fa0f86f373688e13cc53d3c8",
+      "direct_imports": {
+        "Migration.ClockJacobiSlab": "3a3d66655dda5796c794e8f29c047cda7fa52948569768bed99f309820ffb284",
+        "Migration.JacobiTransportCertified": "b8bb0157d690c11a1f9bef10b00cd02b91669fdaeebfea3a244979e77fbf5153"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.clockedLaunch_terminal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ClockJacobiFallback",
+      "source_sha256": "49882524f9a77815a2c16069a3a3161a64133582dd949ef21bf9ec2fe2dcb9d3",
+      "olean_sha256": "cf2dd8e8b758fc2d69056b48e7d049219905fe5eeff7e4cb5026f571b38f7860",
+      "direct_imports": {
+        "Migration.ClockJacobiCertified": "54bb6c6327a0434501ed460f3a0b70ddee92fb55fa0f86f373688e13cc53d3c8",
+        "Migration.RiccatiEarlyFallback": "7ee91473aab922af9c827ad531bc1d51fd97ae4ac648a58c89ffdf7c0498bbd8"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.clockedLaunch_mixed_terminal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.GaugedMaterialJacobi",
+      "source_sha256": "fcbb9996e533c3f45cbed617c62bf6c2282677e1be4e95a7a79b8630293db21c",
+      "olean_sha256": "1785a5b5e5fa6e56a04bd57c7083721c521a60afddceac4147e867d4e48713e2",
+      "direct_imports": {
+        "Migration.MaterialJacobiTransport": "b41e8ec4a4fc9777069520527537bd15f1d0a14e972a47ac7e23a44d3f11deff"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.launchNormal_gauged_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.AngularHeatGauge",
+      "source_sha256": "179af590a4c35e287cb15d4f77c8aa52f11d8ae03fa383437807365df1b27194",
+      "olean_sha256": "14fee1f8afac016758d4bb1239c46a1ccbc081c7e3e029c51ed08736e50a23ac",
+      "direct_imports": {
+        "Migration.GaugedMaterialJacobi": "1785a5b5e5fa6e56a04bd57c7083721c521a60afddceac4147e867d4e48713e2"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.angular_heat_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "b29de7b3a15eb60947f5ef3b95d79f9022c842235c7c840cffac6fa30779284c",
+      "olean_sha256": "4860f701e5e44f377bcb8052109db61e2fd6b3370eb7d02eec0d069bd14482a0",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 2359 declarations; standard axioms only.\n"
+    }
+  ]
+}
