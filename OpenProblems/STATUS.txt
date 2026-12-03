@@ -17,9 +17,12 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f58ff16e6ef38e314
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/423673fd9aa65f0e17036d173caac1cce43ac82b/OpenProblems/SolitonClassification/SolitonClassification/ZeroAngleClosedFamilies.lean
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bd20ebaa458093f2e371f98666cc52ce57193b78/OpenProblems/SolitonClassification/Research/ZeroAngleBranch/KernelCertificate.md
 
-取固定非零绕数 p 与单位膨胀系数。当分母 q 增大时，上述曲线的图像以至多 C(p)/q 的 Hausdorff 距离趋于半径 (15/2)^(1/4) 的闭圆盘。这一显式上界已经 Lean 验证。一周的弧长除以 q 有明确的正极限；归一化弧长测度的极限也有书面证明。固定绕数仍不足以为这一族共用一个长度增长常数。
-https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/1ed55bd6617d1564b25b3505f5f0f1aefa2f6879/OpenProblems/SolitonClassification/SolitonClassification/ZeroBranchDisk.lean
-https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/8e1297003caa3b655dc6318e1e38b30942e54756/OpenProblems/SolitonClassification/Research/BernoulliDiskLimit/DiskLimit.md
+取固定非零绕数 p 并把膨胀系数归一化为 1。随着既约分母 q 增大，这一族闭曲线的图像趋于半径 (15/2)^(1/4) 的闭圆盘。对所有充分大的 q，Hausdorff 距离介于 |p|π/(3q) 与 C(p)/q 之间。上下两界均通过 Lean。另有一周弧长及弧长测度的极限。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/83c02e650d8ca70eac363d83b1c08b02d22394d3/OpenProblems/SolitonClassification/Research/ZeroAngleBranch/ImageHole.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/83c02e650d8ca70eac363d83b1c08b02d22394d3/OpenProblems/SolitonClassification/SolitonClassification/ZeroAngleImageHole.lean
+
+伯努利双扭线附近的局部分类已有书面证明和严格区间证书。若一条归一化闭合自相似曲线在整个周期内的曲率、曲率导数和两个位置分量都接近双扭线的对应轨道，则它的旋转率为零，且属于上述分支。证明允许任意绕数与覆盖次数。固定覆盖次数时，双扭线在归一化常速闭合自相似解中局部孤立。完整的局部分类尚待 Lean 核验。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/c0c357465304b93f57a0841b5abb93a6a08187c5/OpenProblems/SolitonClassification/Research/BernoulliReturnClassification/BernoulliLocalClassification.md
 
 长度增长。对每一条给定的全局光滑闭流，长度满足四分之一次上界，当且仅当该流沿途各时间片的弯曲能量在法向图坐标中的 Morse 指数有统一上界。这个指数是能量二阶变分为负的独立方向的最大个数。等价性已有书面证明。Lean 验证了局部平移变分恒等式和二阶变分下界。任意初值下该指数是否有界仍待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7612c4f4796c9f3c01cd0cd56021fe1830dfeb5b/OpenProblems/LengthGrowth/Research/RectangularMorseIndex/MorseIndexAndLength.md
@@ -28,13 +31,21 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7612c4f4796c9f3c0
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f16f500614c00462f1bb4693364e61c5669ccb9a/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/IncreasingRecordIndex.lean
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f16f500614c00462f1bb4693364e61c5669ccb9a/OpenProblems/LengthGrowth/Research/LocalMorseIndex/IndexUpperBound.md
 
-整曲线迁移。对一个经严格验证闭合的初值，两种数值方法在物理时间约 23.57 得到向上的分离间隙，均约为 0.01536。对全部 227 段近似角度轨迹，已严格控制角度方程残差、尺度和竖直重心。按该角度轨迹连续积分，终点最低高度大于 0.2368489292，精确闭合初始曲线的最高高度至多为 0.221498412084，两者严格相差超过 0.0153505171497。真实流的误差控制已经覆盖开头七段，候选终点的位置误差仍待证明。
+已构造光滑闭自由弹性流，使弯曲能量法向二阶变分的负方向数在演化中增加。另有零绕数例子，在 EL 严格增加的时段内有任意多个负方向持续存在。这些例子的构造见书面证明。相应的 Fourier 平移恒等式已通过 Lean。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/537dcd951f7f18cea2a80eea506b0bed536c23a5/OpenProblems/LengthGrowth/Research/LocalMorseIndex/IndexCreationNearCircles.md
+
+整曲线迁移。对一个经严格验证闭合的初值，两种数值方法在物理时间约 23.57 得到向上的分离间隙，均约为 0.01536。对全部 227 段近似角度轨迹，已严格控制角度方程残差、尺度和竖直重心。按该角度轨迹连续积分，终点最低高度大于 0.2368489292，精确闭合初始曲线的最高高度至多为 0.221498412084，两者严格相差超过 0.0153505171497。已从这个精确闭合初值控制真实流经过开头连续 22 段，归一化时间达到 5.113639120879143×10⁻¹²。候选终点的归一化时间约为 0.0011286。终点时刻的真实位置误差仍待证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f93a847fa63e170fa6eb5792db959e719dbd2a1b/OpenProblems/Migration/Research/AngularTrajectoryResidual/TrueAngularPrefix.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/beddfa6f2ac9df7263d9d71777edd11f525ca26e/OpenProblems/Migration/Research/ClosedAngleCandidate/README.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3c3a99bd98d4fc517e5c0b236f27ea83dfe36d3e/OpenProblems/Migration/Research/AngularTimeSlab/Results.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2578ed090295de4a30f7543673fc759c8268cce2/OpenProblems/Migration/Research/AngularTrajectoryResidual/WholePathValidation.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/db5f36929913de3c47bcb57f934d6b4918ae2637/OpenProblems/Migration/Research/AngularTrajectoryResidual/IntegratedHeight.md
 另已在终点前长约 0.0000116932 的归一化时间窗内证明，近似曲线的全部最低高度都超过精确初值的最高高度至少 0.00909558。若能在窗内任一时刻证实真实高度误差小于相应间隙，就能证明原问题中的严格迁移。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/d0a83884afba0a046a2b0e110b29da3a601dde59/OpenProblems/Migration/Research/AngularTrajectoryResidual/TimeWindow.md
+
+Lean 已严格证明一个判断整条曲线越线的定理。若一条参考曲线高于初始最高点至少 0.0108，且能通过一个曲率绝对值至多 0.71、法向变形长度至多 0.00455 的连续光滑变形到达真实终点曲线，则存在一条把两个完整时间切片严格分开的水平线。这里按实际弧长计算变形长度。对第二条参考轨迹，已复算出其终点高度间隙超过 0.01083673。真实终点的变形长度仍需验证。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/fef26db323cc2ca7089411b10d014c79461c09f9/OpenProblems/Migration/Migration/GeometryTerminalLine.lean
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/fef26db323cc2ca7089411b10d014c79461c09f9/OpenProblems/Migration/Research/AngularTrajectoryResidual/MeanSquareHeight.md
 
 整曲线迁移已有两种方法独立复算的正间隙候选。对同一条闭曲线，在物理时间约 23.7，两种数值计算给出的晚期最低点都比初始最高点高约 0.005。已严格验证初始最高点与固定终点多项式最低点之间的间隙大于 0.004891。若再证明真实流与该多项式的终点高度误差小于 0.004891，即可确认整曲线越线。当前这个误差界尚未取得。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3aeace07bfb63fdf56228ca898636cf564e322de/OpenProblems/Migration/Research/PositiveNumericalCandidate/README.md
