@@ -6,4 +6,5 @@ package penalized_migration
 require length_growth_reduction from "../LengthGrowth"
 
 @[default_target]
-lean_lib PenalizedMigration
+lean_lib PenalizedMigration where
+  globs := #[.andSubmodules `PenalizedMigration]

@@ -1,0 +1,7 @@
+# Lean theorem for the explicit positive penalty
+
+`PenalizedMigration.ExplicitPenalty.explicit_penalty_migration` takes the actual material flow predicate `IsPenalized` at $\mu=2^{-66}$, an observation time in the certified interval, and the two numerical bounds on the heights of the rotated and translated base flow. The base predicates are the geometric inputs proved by the external comparison. The Lean theorem derives the claim for the specified scaled immersion itself at each $\lambda>0$. [Lean source](../../PenalizedMigration/ExplicitPenalty.lean) · [Base geometric comparison](README.md) · [Kernel audit](ExplicitPenaltyKernel.json)
+
+Put $r=2^{-33}/\sqrt{\lambda}$. The formally checked conclusions include the penalized equation with coefficient $\lambda$, the positive observation time $2^{-132}T/\lambda^2$, and the corresponding lower and upper time limits. At every initial parameter its height is at least $0.003501587915999999\,r$. At every terminal parameter its height is at most $-0.007335134858823704\,r$. These inequalities imply the actual `Crosses` predicate for the same scaled flow. [Rational endpoint bounds](independent_result.json)
+
+From the PenalizedMigration project run `lake build PenalizedMigration.ExplicitPenalty`. The default library build also covers the submodule. The source was checked against the compiled public base module, with only `propext`, `Classical.choice`, and `Quot.sound` in the printed axiom reports.
