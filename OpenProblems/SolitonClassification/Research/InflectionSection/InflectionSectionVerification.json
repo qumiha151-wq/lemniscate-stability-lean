@@ -1,0 +1,54 @@
+{
+  "base_commit": "796e78901a55e725f8a0621b84cd039946a8f77b",
+  "base_manifest_sha256": "03074e8fd12426ee044a41612533459ebd7ca06618c0cbb6b163dc28c8b92904",
+  "previous_declarations": 250739,
+  "audited_declarations": 250770,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "SolitonClassification.OrientedInflectionSection",
+      "source_sha256": "619dcef1d7d8caa2626ba869fca1c1d4d004043047a07f603855e71d1a313b53",
+      "olean_sha256": "7d1498663b6add101a6567d1cab4a5f7cca60ff6a94c2090cfe163e0da78685c",
+      "direct_imports": {
+        "SolitonClassification.SmoothClosedDeterminant": "5740e1ccff1ffed2db45790397b944cee9810671051281f6752b15eb4fd89cff"
+      },
+      "log": "'ClosedSimilarity.InflectionSection.upward' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.InflectionSection.downward' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.InflectionReturnCoordinates",
+      "source_sha256": "6c62454c096dd7d1ee4b5ce55a83801066b2670a2bcba1f0f9bbbaa36176b7ee",
+      "olean_sha256": "84c0612f8385f1b1c2ac42e0d70176cd35e7deecd0a6515403d6da8849a229d3",
+      "direct_imports": {
+        "SolitonClassification.OrientedInflectionSection": "7d1498663b6add101a6567d1cab4a5f7cca60ff6a94c2090cfe163e0da78685c",
+        "SolitonClassification.InflectionJetRates": "40c22b8411c5c105af87924fb9a545e1263cc167ce438af5ddf1a8ea5e374a1d"
+      },
+      "log": "'ClosedSimilarity.InflectionSection.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.InflectionSection.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.InflectionSection.same_mark' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.CanonicalInflection",
+      "source_sha256": "22a5cc092dcf06f73e2da0eb2b68b86bbdc6af79db761f42e62639ef8a87e469",
+      "olean_sha256": "1a1227668a75510e6d986850b453af7ba0e0389e29a65132bce555392883a88b",
+      "direct_imports": {
+        "SolitonClassification.InflectionReturnCoordinates": "84c0612f8385f1b1c2ac42e0d70176cd35e7deecd0a6515403d6da8849a229d3"
+      },
+      "log": "'ClosedSimilarity.InflectionSection.exists_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.InflectionSection.maximal_state_unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "5f0da7bc38359c1a8512f325cc1e1dc03610ca3c01a8837c2063c8d39d6c1444",
+      "olean_sha256": "562c23afa1198b5e24bc7a26091b77902339089eac245f0ee65f6c6499d97bc6",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 250770 declarations; standard axioms only."
+    }
+  ],
+  "scope": "Every noncircular periodic profile of nonnegative angular rate crosses the positive-slope inflection section. Lean verifies a canonical maximizing mark and rational coordinates from four signed curvature derivatives that realize and identify every whole-line section trajectory. The written proof gives a globally subanalytic model for the inequivalent shapes under each energy cap and a finite or real-analytic-family alternative, including at fixed pitch; it gives a terminating scheme to bound section transversality."
+}
