@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.FourierTranslationTrace
 import LengthGrowth.ActualFlow.IncreasingRecordIndex
 import LengthGrowth.ActualFlow.IndexPartition
 import LengthGrowth.ActualFlow.RectangularJacobiFields
