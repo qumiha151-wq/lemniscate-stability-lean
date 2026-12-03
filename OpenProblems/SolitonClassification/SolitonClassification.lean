@@ -1,3 +1,5 @@
+import SolitonClassification.FiftyCentreWindings
+import SolitonClassification.MovingRotationAnnulus
 import SolitonClassification.RationalRotationFiftyGap
 import SolitonClassification.RationalRotationFiftyPencil
 import SolitonClassification.CanonicalInflection
