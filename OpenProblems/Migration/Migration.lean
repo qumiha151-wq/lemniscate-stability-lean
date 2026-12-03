@@ -1,3 +1,4 @@
+import Migration.ClosedReferenceDefect
 import Migration.NormalPathSupLine
 import Migration.HeightDeficitWindow
 import Migration.GeometryTerminalLine
