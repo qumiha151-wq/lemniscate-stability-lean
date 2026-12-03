@@ -1,3 +1,6 @@
+import Migration.HeightDeficitWindow
+import Migration.GeometryTerminalLine
+import Migration.NormalJacobiTwoDerivatives
 import Migration.AngularSchurSlab
 import Migration.CenteredArcMotion
 import Migration.HeightCapPerturbation
