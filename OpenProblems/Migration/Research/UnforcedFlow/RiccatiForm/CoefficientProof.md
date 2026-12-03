@@ -43,6 +43,12 @@ The fixed geometric reference, curvature enclosures, source estimates, smoothing
 
 ## Reproduction
 
+A fresh repository checkout contains all inputs for this alternative spectral proof. From this directory run the command below to reconstruct the 181 witness archives, the original angular path, and the six original tables. The decoder checks the archived chunks, the hashes of the 362 integer witness arrays and every reconstructed witness file. The independently implemented ordinary-polynomial computation matched all 543 integer coefficient sums on these 181 slabs. [Input decoder](witness_archive.py) · [Archived spectral inputs](WitnessData/index.json) · [Independent check](IndependentProductVerification.json)
+
+~~~sh
+python witness_archive.py --to FROZEN
+~~~
+
 With the original coefficient and geometry files in `FROZEN`, run from this directory. The first invocation builds all 181 ideal certificates. The last command checks the committed Lean table against the certificates and the authenticated geometry inputs. The independent multiplication accepts a list of slab indices.
 
 ~~~sh
