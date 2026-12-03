@@ -1,0 +1,170 @@
+{
+  "previous_declarations": 2910,
+  "audited_declarations": 3091,
+  "base_commit": "7686a568d3933d81dc321a10f14f767503cbb45b",
+  "records": [
+    {
+      "module": "Migration.FourierInputRounding",
+      "source_sha256": "a15e6b046222b26d0dd0b147c8e0e6a448444912b3cd6a58f8d776b7494fedb0",
+      "olean_sha256": "eb817609df0961fd160da5e54261de97548f9c8f0b22a872de6778755697745c",
+      "direct_imports": {
+        "Migration.RiccatiRoundingTransfer": "7745f42b6dd76dbd4b98cdbc31b7a260bf853dcb1c96bbcf3054e0e6b62dd777"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.field_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.field_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierRawData",
+      "source_sha256": "252315e65ef5be1aa6356d0557f7f627d46600747e1d86f3cd75558c093c72ea",
+      "olean_sha256": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058",
+      "direct_imports": {},
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierRawFields",
+      "source_sha256": "ad50b54d9f949907eb30da23a06291a1da6af2a3a4a0b2dd92cbadd04d474372",
+      "olean_sha256": "4fa5378c1d67706b01f97da34c5274acc233a75dc0af161fa25bc0bad2bc53e9",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058",
+        "Migration.FourierInputRounding": "eb817609df0961fd160da5e54261de97548f9c8f0b22a872de6778755697745c"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.agrees_of_fits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierRawSeries",
+      "source_sha256": "c67880422f5b60240e7a40b360c416174224e167a9054dc02c4b3e61239dde7d",
+      "olean_sha256": "efe5e6cba3b2517546d9d4c96874091c43f6e01218efc07055e44e8295ae8fc6",
+      "direct_imports": {
+        "Migration.FourierRawFields": "4fa5378c1d67706b01f97da34c5274acc233a75dc0af161fa25bc0bad2bc53e9"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.rawField_values' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierSourceDerivative",
+      "source_sha256": "6a6f8d96f135bd1c26ecdfb35cdeb0afb062565411f31a330002a8c442208e11",
+      "olean_sha256": "a491bd8fa65981e9a1aac2c18643111e3221e06806d851cbf8f7b6da466233b6",
+      "direct_imports": {
+        "Migration.FourierRawSeries": "efe5e6cba3b2517546d9d4c96874091c43f6e01218efc07055e44e8295ae8fc6",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs": "62ef53cc568ab11f36033fee6e858009fb8b11af93c5628370513e632dd17a95",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv": "f873c4d301d0e7d160de9405b772d468093b94d31db0e8e300bce62b7e9a57a5"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.rawField_actual_derivative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierSource224Angle",
+      "source_sha256": "a3aa8c745279aff690790fdbeb8597d108449e552a1113c78cdde1eb0dcc7293",
+      "olean_sha256": "d964cce8cd9d5b4365f45ecb2e62cb93feff6d328c7716f4a4e02c2bf1c8f42a",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierSource224WitnessC",
+      "source_sha256": "ab174dab24a57c9d60cb5387f552d8e280f7400f1d57f6ad3fcd327be2062e38",
+      "olean_sha256": "100516da57735f001a490d1c10982601ae31f0735080350de4a67d5847ae76e9",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierSource224WitnessB",
+      "source_sha256": "3106a1362132330ad8af8faef3d9f4406fe48f8b3bd01f46ce6b54b81e7fa9d9",
+      "olean_sha256": "6e5aaefde18ea5f5a693d154d2509a10c514b24e58e711af267d60445f3d168e",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierSource224WitnessA",
+      "source_sha256": "7623b04946e97ee40ae8e7f6da51405f6eb7629105f9cfbba4fd3aeaecf18d2e",
+      "olean_sha256": "e873f2ffb67c42352effcbff924340b3f5a05df9bf69d718e914c31a3e2cb8fe",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierSource224Bounds",
+      "source_sha256": "9e7ad77285fe4aabbde75a9ecd5b28369c47a53227600a32e26811c9ad862c6f",
+      "olean_sha256": "02fc7f27628853d6bfb99635a525528fc4953d85e6ecd1bc21e8e88737fc9ea0",
+      "direct_imports": {
+        "Migration.FourierRawFields": "4fa5378c1d67706b01f97da34c5274acc233a75dc0af161fa25bc0bad2bc53e9",
+        "Migration.RiccatiRoundingRows08": "c7f863c95852198e2747d2d996f48e533c06ac07817667fc38414864643c9769",
+        "Migration.FourierSource224Angle": "d964cce8cd9d5b4365f45ecb2e62cb93feff6d328c7716f4a4e02c2bf1c8f42a",
+        "Migration.FourierSource224WitnessC": "100516da57735f001a490d1c10982601ae31f0735080350de4a67d5847ae76e9",
+        "Migration.FourierSource224WitnessB": "6e5aaefde18ea5f5a693d154d2509a10c514b24e58e711af267d60445f3d168e",
+        "Migration.FourierSource224WitnessA": "e873f2ffb67c42352effcbff924340b3f5a05df9bf69d718e914c31a3e2cb8fe"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source224.raw_matrix_margin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierSource225Angle",
+      "source_sha256": "074d1b996b1b9c5c870cb67367bab80c1031d2f57e0be62e66465b0653832096",
+      "olean_sha256": "d3572cf9f39126f4cbc1018ae75229e8645a5d6eb3a3dc86e8bf1e17235dff57",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierSource225WitnessC",
+      "source_sha256": "008a94e93cbb2bf436e29607601a19788c829a20f5327dafcd3f0b492286efbf",
+      "olean_sha256": "ae5c361cea174000ac7136600a820d865808faa28ed0a297a21f71a25e36700e",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierSource225WitnessB",
+      "source_sha256": "23fe93fe34dc9b07bf37384bda819857d7e6f0311c810ddf6f2d82be791b2900",
+      "olean_sha256": "d785c2c09a926711a8abcd6dc5a3761efb3f421c37bfba6749db85c6f1ca9083",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierSource225WitnessA",
+      "source_sha256": "efc948e7ac0d8baf58f86be6718b490e1edf70cb18e9904656c5fda7590d5ee0",
+      "olean_sha256": "eaf1455f888681740962996e00cdafc82047c149e39aa0a0fac5ed6a5ef0c11e",
+      "direct_imports": {
+        "Migration.FourierRawData": "7dc2448500d2eccc2cc3e389667d3c4f7a203e917386fb4fa5aefaa81b282058"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FourierSource225Bounds",
+      "source_sha256": "5dd5745a87b38c42da68809e92b74d41aaf2d0811625449c3b53ce43afc20c91",
+      "olean_sha256": "00fe9f4e3b12007919f551d19e98adb5278dee8a1e3532ca6e267c6230ea9971",
+      "direct_imports": {
+        "Migration.FourierRawFields": "4fa5378c1d67706b01f97da34c5274acc233a75dc0af161fa25bc0bad2bc53e9",
+        "Migration.RiccatiRoundingRows08": "c7f863c95852198e2747d2d996f48e533c06ac07817667fc38414864643c9769",
+        "Migration.FourierSource225Angle": "d3572cf9f39126f4cbc1018ae75229e8645a5d6eb3a3dc86e8bf1e17235dff57",
+        "Migration.FourierSource225WitnessC": "ae5c361cea174000ac7136600a820d865808faa28ed0a297a21f71a25e36700e",
+        "Migration.FourierSource225WitnessB": "d785c2c09a926711a8abcd6dc5a3761efb3f421c37bfba6749db85c6f1ca9083",
+        "Migration.FourierSource225WitnessA": "eaf1455f888681740962996e00cdafc82047c149e39aa0a0fac5ed6a5ef0c11e"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source225.raw_matrix_margin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "49e9bc2efd1169e2cb34e6259a26c1c038e5b804d07c64ad8f1f5dd5a52a1675",
+      "olean_sha256": "60c12472eec555803b133d8ff86dcbc4e52d3dd62a655a927fb31800b954a7f3",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 3091 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
