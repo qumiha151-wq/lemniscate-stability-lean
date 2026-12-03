@@ -5,6 +5,13 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/48e7345de424d3a22
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/48e7345de424d3a22c5b0486e69eef90d23d715f/OpenProblems/Migration/Research/UnforcedFlow/README.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/d1f6d68ce6f23c4d22bee55c133482a6475a6895/OpenProblems/Migration/Migration/NormalPathSupLine.lean
 
+原文还提到 Huisken 最初提出的带长度惩罚的闭曲线问题。对于每个给定的正惩罚系数，也存在一条从横轴上方整体迁移到下方的光滑闭曲线。证明先用有限时间连续依赖保留自由流例子的严格间隙，再用缩放得到指定系数。PenalizedMigration 有自己的 Lean 入口，其中真实流的缩放与间隙传递已通过内核。自由流的数值证明和参数连续依赖的分析论证见两份书面证明。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/1d7c8eb4a9aee893e282e58faa7c2e9675bb0d25/OpenProblems/PenalizedMigration/README.md
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/1d7c8eb4a9aee893e282e58faa7c2e9675bb0d25/OpenProblems/PenalizedMigration/PenalizedMigration.lean
+
+自由流例子全部 454 个时间段的标量误差递推也已通过 Lean。定理保留每段的源项与增长率假设，给出所有中间节点及末端的误差上界。逐段建立这些假设以及光滑解的比较，仍使用书面论证与外部数值证书。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/8a832948c2c51c11057e3125d87295fd09c415ba/OpenProblems/Migration/Research/UnforcedFlow/JacobiTransportCertificate/README.md
+
 弧长质心可以逃向无穷远。这一存在性结论已有完整 Lean 验证。伯努利双扭线稳定性的原有证明另存。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/actions/runs/43214648337
 
@@ -516,8 +523,8 @@ OpenTranslators/: COMPLETE existence of an actual eternal nonstraight
   This addresses the broad complete-immersion existence formulation.
 
 Each populated directory is a separate Lake project with its own root
-module and enforced axiom audit. Build it from that directory. No proof
-module imports a different open-problem project.
+module and enforced axiom audit. Build it from that directory. PenalizedMigration has a separate Lake target and reuses the material-curve
+geometry and scaling definitions in LengthGrowth.
 
 Literature checked:
 Andrews--Wheeler, Jellyfish exist, arXiv:2601.21227: infinitely many new
