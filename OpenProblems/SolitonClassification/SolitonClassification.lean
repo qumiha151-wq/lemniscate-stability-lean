@@ -1,3 +1,4 @@
+import SolitonClassification.ZeroAngleImageHole
 import SolitonClassification.ZeroAngleRadialResponse
 import SolitonClassification.NearSixfoldAnnulus
 import SolitonClassification.NearSixfoldDoublePoints
