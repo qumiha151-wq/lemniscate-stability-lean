@@ -1,3 +1,4 @@
+import SolitonClassification.ExcursionPeriodic
 import SolitonClassification.ThreeQuarterCurvature
 import SolitonClassification.AxisClosedExpander0
 import SolitonClassification.InflectionPitchWindow

@@ -1,0 +1,63 @@
+{
+  "base_commit": "2a381f843c2e00665a6752498c5a1d4971c95f4d",
+  "previous_declarations": 175799,
+  "audited_declarations": 175834,
+  "records": [
+    {
+      "module": "SolitonClassification.ExcursionWindow",
+      "source_sha256": "eeafc5d2dc8083f50cffc758845a2bfa287ff71441662edf18eaf2faccaa1e65",
+      "olean_sha256": "4fd671e7fc123ccd62462ba8f9d2ce252cd9d44d2a41109cfe03090e260c31ae",
+      "direct_imports": {
+        "SolitonClassification.InflectionPitchWindow": "3e885a0c505f7a14a39415cac6fde6e8c3509d21306b9fffea9abaf943d7467e",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "da8ef4c75b31e2d29e090171623eefe2b110a8c894e66257f2121982495869c0"
+      },
+      "log": "'ClosedSimilarity.ExcursionWindow.corrected_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ExcursionTaylor",
+      "source_sha256": "80846e67bcb940e77b34396b42e6829c352ddcc9a108cc359a1db49c6b4df0b5",
+      "olean_sha256": "fbd9acb24e3aa5e9f14872bc570f7f325c6648eeb0a12c8725dcceafdc6d4968",
+      "direct_imports": {
+        "SolitonClassification.ExcursionWindow": "4fd671e7fc123ccd62462ba8f9d2ce252cd9d44d2a41109cfe03090e260c31ae"
+      },
+      "log": "'ClosedSimilarity.ExcursionWindow.taylor_both' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ExcursionLocal",
+      "source_sha256": "2f57bac3d1d9f1f13ee71351852e4cdaa9390f17f7d214c8bdbaf732ebfa52f7",
+      "olean_sha256": "838e9806b676baef850417bc6c805ade80b5c4fb6e8419b97044b99ddae6eab9",
+      "direct_imports": {
+        "SolitonClassification.ExcursionTaylor": "fbd9acb24e3aa5e9f14872bc570f7f325c6648eeb0a12c8725dcceafdc6d4968"
+      },
+      "log": "'ClosedSimilarity.ExcursionWindow.local_window' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ExcursionPeriodic",
+      "source_sha256": "8ee6aac4aee07e278e82696fd988ea73c03b9ebcbe39c795230a0b02241d1f52",
+      "olean_sha256": "d4f7397ad93ed96f03f369caf4ba3c388c9853ffdde19127bd7ca565cb86d3d9",
+      "direct_imports": {
+        "SolitonClassification.ExcursionLocal": "838e9806b676baef850417bc6c805ade80b5c4fb6e8419b97044b99ddae6eab9",
+        "SolitonClassification.ThreeQuarterTrapping": "5422c67906092d68a21618f76b7d064e7a05c712702d4f3337a657b07327b2ad",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic": "974625ece8b0dfdf12caa97aeec1b9d3b9d63a00aecde6a59fe83e958a94f86b"
+      },
+      "log": "'ClosedSimilarity.ExcursionWindow.periodic_halfspace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ExcursionWindow.periodic_two_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ExcursionWindow.closed_signed_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "18c4bf3f31a239258a88e788a39f7fbb4403f983f7d694e64190b4db48e75716",
+      "olean_sha256": "5088ad39216f3e9aa9d1b1a61399d2b5b6953ed7ba812a31a6316e34148fc186",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 175834 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
