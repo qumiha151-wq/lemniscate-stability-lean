@@ -2,6 +2,8 @@
 
 For each $\lambda>0$ there is a smooth regular closed immersed planar curve initially in $\{y>0\}$ whose length-penalized elastic flow lies entirely in $\{y<0\}$ at a positive time. Here the energy is $\frac12\int k^2\,ds+\lambda L$. A constant rescaling of time and of the penalty converts the statement to the convention with bending energy $\int k^2\,ds$. This is the closed-curve version of Huisken's original question, as distinguished in Section 1.2 of Miura and Wheeler. The proof uses the strictly migrating **free** elastic flow as its input. [Free-flow example and full comparison](../Migration/Research/UnforcedFlow/CertifiedMigration.md) · [Miura and Wheeler](https://arxiv.org/html/2404.12619v3#S1.SS2) · [Earlier open-curve result](https://doi.org/10.1093/imrn/rnaf148)
 
+The free example itself works for all $0\le\mu\le 2^{-66}$. For a prescribed $\lambda>0$, apply the rigid motion in the free certificate and scale the resulting initial immersion by $2^{-33}/\sqrt{\lambda}$. Two rational replays bound the added terms in all 454 comparison intervals. One gives a separation of at least $0.010836722774823703$ at $\mu=2^{-66}$ before that last dilation. The corresponding separation for $\lambda$ is multiplied by the same spatial scale. [Explicit construction, analytic estimates and two replays](Research/ExplicitPenalty/README.md)
+
 ## Persistence at a fixed physical time
 
 Apply the rigid motion from the free-flow certificate. Let $X$ be its solution and $T$ its certified positive observation time. Its initial height is bounded below by $9/40-0.221498412084000001>0$. The entire image at $T$ is at height at most $9/40-0.232335145964438823+0.000000006941009449<-0.007$. Use exactly this initial immersion for all sufficiently small parameters $\mu$ in the normal-velocity law
@@ -22,7 +24,7 @@ Fix one of the positive parameters $\mu$ just obtained and let $X_\mu$ be its fl
 $$
  V_Y=-k_{ss}(Y)-k(Y)^3/2+(\mu/r^2)k(Y).
 $$
-Choosing $r=\sqrt{\mu/\lambda}$ gives the prescribed $\lambda$. Positive spatial dilation preserves the strict height signs, and the new observation time is $r^4 T>0$. This is an existence result. The small reference penalty is selected by continuous dependence.
+Choosing $r=\sqrt{\mu/\lambda}$ gives the prescribed $\lambda$. Positive spatial dilation preserves the strict height signs, and the new observation time is $r^4 T>0$. The continuity argument selects a positive reference penalty. The separate interval proof also permits the explicit choice $\mu=2^{-66}$.
 
 ## Lean verification
 

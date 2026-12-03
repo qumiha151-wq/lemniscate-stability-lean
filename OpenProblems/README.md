@@ -7,7 +7,7 @@
 | 伯努利双扭线的稳定性 | 已有证明保存在仓库根目录。 | [原有 Lean 项目](../Lemniscate.lean) |
 | 弧长质心能否逃向无穷远？ | 能。存在一条光滑闭自由弹性流，其弧长质心的横坐标趋于正无穷。具体例子的存在性已获完整 Lean 核验。 | [质心逃逸的验证记录](CentroidEscape/FullVerification.txt) |
 | 闭曲线能否在自由弹性流下整体迁移到直线另一侧？ | 给出计算机辅助证明。初始整条曲线与后来整条曲线在竖直方向至少相隔 0.01083672。Lean 已核验分隔判据和全部 454 步的标量误差累计。真实流的逐段估计使用书面分析与外部数值证书。 | [自由流迁移证明](Migration/Research/UnforcedFlow/CertifiedMigration.md) · [454 步的 Lean 核验](Migration/Research/UnforcedFlow/JacobiTransportCertificate/README.md) |
-| 带正长度惩罚的闭曲线能否整体迁移？ | 对每个给定的正惩罚系数，都能从自由流例子推出闭曲线例子。真实曲线的缩放和严格间隙传递已获 Lean 核验，有限时间参数连续依赖有书面证明。 | [带长度惩罚的独立项目](PenalizedMigration/README.md) |
+| 带正长度惩罚的闭曲线能否整体迁移？ | 能。对每个给定的正惩罚系数，已经写出一个具体的光滑闭曲线初值。两套有理数复算均验证了整条曲线的严格分隔。真实曲线的缩放已通过 Lean，逐段演化的证明仍使用分析推导与外部证书。 | [显式初值和逐段验证](PenalizedMigration/Research/ExplicitPenalty/README.md) · [独立 Lean 项目](PenalizedMigration/README.md) |
 | 哪些闭曲线会自相似地演化？ | **全局分类仍未解决。** 已验证无穷多个闭合膨胀解。在伯努利双扭线及另外五个解附近得到局部分类。每条非圆闭合剖面的曲率须在不同位置越过显式的正、负阈值。 | [无穷族的 Lean 定理](SolitonClassification/SolitonClassification/ZeroAngleClosedFamilies.lean) · [局部分类](SolitonClassification/Research/BernoulliReturnClassification/TrappedProfiles.md) · [曲率阈值](SolitonClassification/Research/CurvatureExcursion/WholeOrbitExcursion.md) |
 | 每条光滑闭自由弹性流的长度都满足 $L(t)=O(t^{1/4})$ 吗？ | **一般情形仍未解决。** 在初始长度与曲率满足明确条件时，Lean 已验证这一上界。尚无对所有初值成立的证明，也没有找到一条违反上界的流。 | [长度增长项目](LengthGrowth/STATUS.txt) |
 
