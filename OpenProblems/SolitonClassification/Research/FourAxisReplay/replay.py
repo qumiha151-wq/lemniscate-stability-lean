@@ -36,8 +36,18 @@ def main():
         if not (destination/'AxisJointSteps.lean').is_file():p.error('Classification project not found.')
         for name,data in payload.items():
             file=destination/name
-            if file.exists() and file.read_bytes().replace(b'\r\n',b'\n')!=data:
-                p.error(f'Existing module differs: {file}')
+            if not file.is_file():
+                continue
+            actual = file.read_bytes().replace(b'\r\n', b'\n')
+            if actual == data:
+                continue
+            if name.startswith('AxisMesh') and 'Wide' in name:
+                old_step = b'Joint.single tick_ok ' + b' '.join([b'(by decide +kernel)'] * 6)
+                shared_step = b'Joint.fused tick_ok ' + b' '.join([b'(by decide +kernel)'] * 4)
+                shared = data.replace(b'import SolitonClassification.AxisJointSteps', b'import SolitonClassification.AxisSharedSeries').replace(old_step, shared_step)
+                if old_step in data and actual == shared:
+                    continue
+            p.error(f'Existing module differs: {file}')
         for name,data in payload.items():
             file=destination/name
             if not file.exists():file.write_bytes(data)

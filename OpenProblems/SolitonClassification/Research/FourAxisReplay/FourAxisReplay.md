@@ -9,9 +9,15 @@ The [four two-inflection profiles](../TwoInflectionProfiles/TwoInflectionProfile
 | 2 | 1102 | 1102 | (2^{-35}) | 0.063812 |
 | −2 | 1208 | 1208 | (2^{-36}) | 0.034543 |
 
-For each row, the maximum norm is over initial displacement, initial curvature and half-arc length. The centre trace uses order 26, and the broad trace uses order 20 for the state and both initial-value derivatives. The last broad step uses an interval of lengths. The third column of the shooting derivative uses the actual terminal vector field. All four rows have a strict contraction margin. The remaining source verification for each row consists precisely of arithmetic on its separate centre and broad fragments.
+For each row, the maximum norm is over initial displacement, initial curvature and half-arc length. The centre trace uses order 26, and the broad trace uses order 20 for the state and both initial-value derivatives. The last broad step uses an interval of lengths. The third column of the shooting derivative uses the actual terminal vector field. All four rows have a strict contraction margin. The four `root_of_blocks` implications transfer a center chain and a broad chain to existence and local uniqueness of the physical root, total turning, geometric closure, and a pure-normal free-elastic evolution.
 
-The classification root imports four verified `root_of_blocks` implications. They take the arithmetic fragments as hypotheses. The conclusions assert the existence and local uniqueness of an actual root, the specified total turning, a closed physical expanding profile and its pure-normal geometric flow. Each of the eight first fragments (four centre and four broad) was independently kernel checked. The table reports exact-integer replay of the entire trajectories. The package does not claim a completed end-to-end kernel audit of every long trajectory. [Example of the physical conclusion](../../SolitonClassification/AxisRootProfile0.lean) · [First row's chain assembly](../../SolitonClassification/AxisRootBlocks0.lean)
+## End-to-end kernel results
+
+The classification entry imports the following physical theorems, each checked with all its arithmetic hypotheses discharged. A final moving-time cell follows the listed fixed broad cells.
+
+- Turning +1: `761` center cells and `760` broad cells. [Lean theorem](../../SolitonClassification/AxisClosedExpander0.lean) · [Object and dependency hashes](Profile0Verification.json)
+
+The installer accepts either the original exact polynomial arithmetic or the checked shared-state Taylor certificate for a broad cell. Both give the same cell statements.
 
 ## Reproduce one or all four rows
 
