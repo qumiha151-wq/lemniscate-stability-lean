@@ -1,0 +1,86 @@
+{
+  "base_commit": "e43c74c4ab997afe3d2854bffb9ac60378f54680",
+  "base_manifest_sha256": "da01abc33b13902f1d9bb973fbc30bbe1e9b86724616b87b9c981f99a1bd47d4",
+  "previous_declarations": 250692,
+  "audited_declarations": 250739,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "SolitonClassification.ClosedCurveScalarFit",
+      "source_sha256": "f9168f4ffc4bd3d5a155751771bd52dfc3208e6f20f14b125aa5292ea9ed2e37",
+      "olean_sha256": "abdc23ddf703093efa2f671461ad0054fb5a671e6fc2eebd8a6c22790634d0e9",
+      "direct_imports": {
+        "SolitonClassification.SmoothAnchorRecognition": "3854aa53481b086de5a229eeb0b00d8263f3bdd1687b0dafee01161b6b73056b",
+        "SolitonClassification.NoClosedTranslators": "d912506d1b8399acfb66f0db7fd95ee5949a3345fb49baec3801920296f0a2b9"
+      },
+      "log": "'ClosedSimilarity.IntrinsicRecognition.positive_of_closed_scalar_fit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.GeneralStressModel",
+      "source_sha256": "3f158ffc82ff5e8bd33a5311adfe2417a05757b655743b1ff1002a4a202a5c65",
+      "olean_sha256": "806e13590fc3f6f86c2fe3aa8bed8cfc54a769643e8001f1cba5acf624fb4cd2",
+      "direct_imports": {
+        "SolitonClassification.StressGermAnchors": "f84e87a28dce209cc3a4af865f8408e6457d2b5fe947c5c11c402ce8bb6e0516",
+        "SolitonClassification.EntireIntegralCircle": "7b2ca0bbe52a6ad3ff332c07d1bb868a3019a5f419e91d71718c0181c7ed547d"
+      },
+      "log": "'ClosedSimilarity.IntrinsicRecognition.realizes_general_stress' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.IntrinsicRecognition.general_stress_analytic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.AnalyticStressReference",
+      "source_sha256": "2d09e58c7a1e87b57f5fe6fd02e43f3f6c2fb87f0746c4b110a0428f929bf2c4",
+      "olean_sha256": "b3999b79497456d5b580e48291c310ba9bbb60b3b88146498b0be0ef5671fee6",
+      "direct_imports": {
+        "SolitonClassification.GeneralStressModel": "806e13590fc3f6f86c2fe3aa8bed8cfc54a769643e8001f1cba5acf624fb4cd2",
+        "SolitonClassification.BoundaryRateRecognition": "18e268f6039c128f1a3efa001970f6a81c119f3c1b52427b29605f22f3fae2b2",
+        "Mathlib.Analysis.Analytic.Order": "cd23a68a60f856f289be46da78a81f773d5710b07d43856f552b407e6e096a49"
+      },
+      "log": "'ClosedSimilarity.IntrinsicRecognition.general_anchor_reference' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.IntrinsicRecognition.analytic_row_minors' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.GeneralStressContinuation",
+      "source_sha256": "aba5e55b67356dbc2f180f8f29c9f412b488735fe775294420c72ac54d9fd882",
+      "olean_sha256": "c6409e5277180669419daaeebdf433d4b85838a1ac3f798e27211463f6c5af05",
+      "direct_imports": {
+        "SolitonClassification.AnalyticStressReference": "b3999b79497456d5b580e48291c310ba9bbb60b3b88146498b0be0ef5671fee6"
+      },
+      "log": "'ClosedSimilarity.IntrinsicRecognition.general_agreement_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.PeriodicRegularAnchor",
+      "source_sha256": "b9144373cca5491ae4418cb05732c871e7bdc32542b98dc7f24921c5cfef5dee",
+      "olean_sha256": "54f118f39942222e9a6cd3fae72e3774707548679d60e9277be882ee9b092440",
+      "direct_imports": {
+        "SolitonClassification.ClosedCurveScalarFit": "abdc23ddf703093efa2f671461ad0054fb5a671e6fc2eebd8a6c22790634d0e9",
+        "SolitonClassification.EntireCurvatureRigidity": "70014b47b74fa68949ed706d4cbaf360aae85e8ca0cdc3a367aa0833cf2be579"
+      },
+      "log": "'ClosedSimilarity.IntrinsicRecognition.smooth_regular_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.SmoothClosedDeterminant",
+      "source_sha256": "0624d94e3f0687f41c65d04906928fa91e15983cb52962653f96b102fd8b388c",
+      "olean_sha256": "5740e1ccff1ffed2db45790397b944cee9810671051281f6752b15eb4fd89cff",
+      "direct_imports": {
+        "SolitonClassification.GeneralStressContinuation": "c6409e5277180669419daaeebdf433d4b85838a1ac3f798e27211463f6c5af05",
+        "SolitonClassification.PeriodicRegularAnchor": "54f118f39942222e9a6cd3fae72e3774707548679d60e9277be882ee9b092440"
+      },
+      "log": "'ClosedSimilarity.IntrinsicRecognition.smooth_periodic_determinant_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.IntrinsicRecognition.smooth_closed_position_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "54a8f1f5d903e2aa03d69661c988f85d327e445bd0f616a89d8f69d404dbbf79",
+      "olean_sha256": "a5bcc12a596c758fccf7c691a277f7890abcffa7f8b0056b3f7c16c3821c78b2",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 250739 declarations; standard axioms only."
+    }
+  ],
+  "scope": "For every given smooth closed unit-speed immersed plane curve, including multiple covers of circles, vanishing of a single sixth-order determinant of the signed curvature is equivalent to the positive-dilation similarity law on its original position coordinates. For periodic curvature with no given geometric closure the same determinant characterizes scalar fits with unrestricted real rates. Both equivalences and all continuation steps are kernel theorems."
+}

@@ -1,3 +1,4 @@
+import SolitonClassification.SmoothClosedDeterminant
 import SolitonClassification.AxisClosedExpander3
 import SolitonClassification.SmoothAnchorRecognition
 import SolitonClassification.AnalyticSolitonTest
