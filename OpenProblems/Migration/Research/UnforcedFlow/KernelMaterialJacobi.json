@@ -1,0 +1,80 @@
+{
+  "baseline_commit": "4607aa1395f235bc786968e5799621c86597a50c",
+  "previous_declarations": 2206,
+  "audited_declarations": 2260,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.MaterialVelocityFrame",
+      "source_sha256": "6a730f6272eaa3cb39fb16628068b9fdd40ae8f3643bf30933c4f085880d8eee",
+      "olean_sha256": "cce5e3d06b0a54211abc33886ab467d6ff43f49f9ccbcb3f6b66457d355a2f86",
+      "direct_imports": {
+        "Migration.PhysicalSlabLoad": "cb880ded191ee483de30c7b248e6a1cb92a32b847b2e78770deca5e263358153"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.material_curvature_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialForceVariation",
+      "source_sha256": "82e780b217b3ebac895e82ff8656c1ef1b8a3c7437840fc1105a53a61dc13728",
+      "olean_sha256": "ab15af88fe91fa1bdbf38167985a320da30faa22f798693539b91113d63b1562",
+      "direct_imports": {
+        "Migration.MaterialVelocityFrame": "cce5e3d06b0a54211abc33886ab467d6ff43f49f9ccbcb3f6b66457d355a2f86"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.material_force_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialJacobiPairing",
+      "source_sha256": "3ffc830b82bb7690ce36c92db98a469f21a8537d4477e486b6a0aad4d5ffb3cd",
+      "olean_sha256": "a6ce72db4f91f31e7fc9c1d515c73c8f104616351b161222f842b2326a329a03",
+      "direct_imports": {
+        "Migration.GeometricForceVariation": "2f2f8603541ba560cdf36d904f70525bbd61b4ea7b57209dcc872950c04530fa",
+        "Migration.SublevelMaterialCurve": "ed0e50e73d9fdf269aa4dcab25542b9e07735108c90b8018e1a6d4bb80f2ba95"
+      },
+      "log": "'MigrationGeometry.Flow.PeriodicRegularPosition.material_jacobi_pairing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialJacobiIdentity",
+      "source_sha256": "98efd34e1c5543a32dc2ff25357ca22f9afb4d451c4f79b6df70371675c99b4e",
+      "olean_sha256": "f5213b980e44c4a21bdefa325cf27c469d639b6be7a53c80c7309c5e5d0403f6",
+      "direct_imports": {
+        "Migration.MaterialForceVariation": "ab15af88fe91fa1bdbf38167985a320da30faa22f798693539b91113d63b1562"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.launchNormal_material_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialJacobiEnergy",
+      "source_sha256": "04b889477a8fc56c975de3d730fb7ea81b2e36290f88f36173f9a05aea504f77",
+      "olean_sha256": "16317ffcb802a4b1ccc2785834e04ae4a34d6e38860a6dd636d8fae18a72d74e",
+      "direct_imports": {
+        "Migration.MaterialJacobiIdentity": "f5213b980e44c4a21bdefa325cf27c469d639b6be7a53c80c7309c5e5d0403f6",
+        "Migration.MaterialJacobiPairing": "a6ce72db4f91f31e7fc9c1d515c73c8f104616351b161222f842b2326a329a03"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.physicalLaunchEnergy_material_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialJacobiTransport",
+      "source_sha256": "8f0589b43a7d075beddc602edf15a4816619c30366b148931da0a79ef37b54e2",
+      "olean_sha256": "b41e8ec4a4fc9777069520527537bd15f1d0a14e972a47ac7e23a44d3f11deff",
+      "direct_imports": {
+        "Migration.MaterialJacobiEnergy": "16317ffcb802a4b1ccc2785834e04ae4a34d6e38860a6dd636d8fae18a72d74e"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.materialJacobiSlab_recurrence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "f7182e12120236cdb0bc9ae1b52dcca63b6d5aa567d0fdd8d4af69389a010a05",
+      "olean_sha256": "a5e8952d19686490d0ca3756fcc94213d98f404428316b9b435ec621fdb0fd80",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 2260 declarations; standard axioms only.\n"
+    }
+  ]
+}
