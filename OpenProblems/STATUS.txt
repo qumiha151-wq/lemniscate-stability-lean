@@ -24,8 +24,9 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/8e1297003caa3b655
 长度增长。对每一条给定的全局光滑闭流，长度满足四分之一次上界，当且仅当该流沿途各时间片的弯曲能量在法向图坐标中的 Morse 指数有统一上界。这个指数是能量二阶变分为负的独立方向的最大个数。等价性已有书面证明。Lean 验证了局部平移变分恒等式和二阶变分下界。任意初值下该指数是否有界仍待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7612c4f4796c9f3c01cd0cd56021fe1830dfeb5b/OpenProblems/LengthGrowth/Research/RectangularMorseIndex/MorseIndexAndLength.md
 
-在 EL 的导数非负时，负二阶变分方向的最大个数 I 满足 I ≤ 2+267√(EL)。平方根的增长阶即使固定非零绕数也不能减小。反过来，若去掉导数符号条件，即使同时固定长度、弯曲能量与绕数，也存在 I 任意大的严格凸闭曲线。仓库给出书面证明，并分别标注已经形式化的步骤。
-https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/c5fe5c62d90ec4bdb6291e890e5d28d3ba2cb2ad/OpenProblems/LengthGrowth/Research/LocalMorseIndex/IndexUpperBound.md
+在每个正时刻，只要 EL 的导数非负，弯曲能量的法向二阶变分的负方向数 I 就满足 I ≤ 2+267√(EL)。这一估计已从真实闭曲线、真实流方程和弧长积分起完整通过 Lean。书面证明还给出固定绕数时平方根阶的最优性，并构造同时固定长度、能量和绕数而负指数任意大的严格凸曲线。任意单条流沿时间是否都有有界的 EL，仍待解决。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f16f500614c00462f1bb4693364e61c5669ccb9a/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/IncreasingRecordIndex.lean
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f16f500614c00462f1bb4693364e61c5669ccb9a/OpenProblems/LengthGrowth/Research/LocalMorseIndex/IndexUpperBound.md
 
 整曲线迁移。对一个经严格验证闭合的初值，两种数值方法在物理时间约 23.57 得到向上的分离间隙，均约为 0.01536。对全部 227 段近似角度轨迹，已严格控制角度方程残差、尺度和竖直重心。按该角度轨迹连续积分，终点最低高度大于 0.2368489292，精确闭合初始曲线的最高高度至多为 0.221498412084，两者严格相差超过 0.0153505171497。真实流的误差控制已经覆盖开头七段，候选终点的位置误差仍待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/beddfa6f2ac9df7263d9d71777edd11f525ca26e/OpenProblems/Migration/Research/ClosedAngleCandidate/README.md
