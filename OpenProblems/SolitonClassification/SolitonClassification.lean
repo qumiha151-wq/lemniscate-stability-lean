@@ -1,3 +1,4 @@
+import SolitonClassification.SixthOrderCurvatureTest
 import SolitonClassification.MarkedJetMap
 import SolitonClassification.SharpInflectionExamples
 import SolitonClassification.AxisClosedExpander2
