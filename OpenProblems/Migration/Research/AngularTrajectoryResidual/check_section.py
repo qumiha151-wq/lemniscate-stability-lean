@@ -26,9 +26,15 @@ def check():
         abs(bounds['old_min_upper']-bounds['old_center_polynomial']).upper())+bounds['old_center_error']
     scale_cost=bounds['log_scale_difference'].expm1()*distance_to_center
     angular_cost=2*bounds['exact_new_rho_upper']*bounds['angular_L2_difference']
-    height_gap=(bounds['old_min_lower']-bounds['initial_max_upper']-bounds['center_diff']-scale_cost-angular_cost)
+    # The stored Chebyshev center derivative uses the polynomial log radius.
+    # Its continuously integrated radius can be larger by this factor.
+    # Every summand in the archived center comparison bound is nonnegative.
+    old_log_error=arb(4402)/10**12
+    center_cost=old_log_error.exp()*bounds['center_diff']
+    height_gap=(bounds['old_min_lower']-bounds['initial_max_upper']-center_cost-scale_cost-angular_cost)
     assert curvature<arb(7)/10
     assert height_gap>arb(108)/10000
+    assert height_gap>arb(1083673)/10**8
     subtotal=arb(1695)/10**6*(2*arb.pi()).sqrt()
     assert subtotal < arb(425)/100000
     g=arb(108)/10000
