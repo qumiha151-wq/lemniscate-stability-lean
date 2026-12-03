@@ -1,3 +1,4 @@
+import Migration.FourierSource226Weights
 import Migration.RiccatiProductWidths
 import Migration.FourierSource225Bounds
 import Migration.FourierSource224Bounds
