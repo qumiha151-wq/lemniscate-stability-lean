@@ -1,3 +1,4 @@
+import Migration.RiccatiMixedCertificate
 import Migration.ClockJacobiFallback
 import Migration.AngularHeatGauge
 import Migration.RiccatiEarlyFallback
