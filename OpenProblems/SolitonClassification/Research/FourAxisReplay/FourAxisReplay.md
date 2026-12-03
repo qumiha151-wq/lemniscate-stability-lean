@@ -16,8 +16,9 @@ For each row, the maximum norm is over initial displacement, initial curvature a
 The classification entry imports the following physical theorems, each checked with all its arithmetic hypotheses discharged. A final moving-time cell follows the listed fixed broad cells.
 
 - Turning +1: `761` center cells and `760` broad cells. [Lean theorem](../../SolitonClassification/AxisClosedExpander0.lean) · [Object and dependency hashes](Profile0Verification.json)
+- Turning -1: `871` center cells and `870` broad cells. [Lean theorem](../../SolitonClassification/AxisClosedExpander1.lean) · [Object and dependency hashes](Profile1Verification.json)
 
-The installer accepts either the original exact polynomial arithmetic or the checked shared-state Taylor certificate for a broad cell. Both give the same cell statements.
+The installer accepts the original exact polynomial arithmetic and the checked shared-state Taylor certificate for broad cells. It also checks packed coefficient certificates for center and broad cells against the regenerated shooting trace. All variants prove the same cell statements.
 
 ## Reproduce one or all four rows
 

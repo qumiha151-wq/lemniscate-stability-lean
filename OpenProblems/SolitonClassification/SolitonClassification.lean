@@ -1,3 +1,4 @@
+import SolitonClassification.AxisClosedExpander1
 import SolitonClassification.CurvatureMomentGram
 import SolitonClassification.MeanCurvatureWindows
 import SolitonClassification.MeanCurvatureMoments
