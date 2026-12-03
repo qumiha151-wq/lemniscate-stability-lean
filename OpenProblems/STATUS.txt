@@ -9,23 +9,31 @@ https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/5c8c62f47fe6d97b4
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/137dff1f7aa6ef5594ea283c67f5f2e3f6bd05be/OpenProblems/SolitonClassification/Research/RationalSeamFamily/RationalSeamFamily.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2e0b6df19b8b31ce02f37b3485caae1adf1078e5/OpenProblems/SolitonClassification/SolitonClassification/SixfoldEmbeddedExpander.lean
 
-同一六重对称分支的横截自交点和相切点已有精确计数公式，且没有三重交点。对不同最简分数 p/q 趋于 1/6 的序列，横截自交点数除以 q² 有共同极限，严格位于 0.233 和 0.246 之间。这是书面证明，附基于 Lean 已核验轨道包围的有理数复算。
+六重对称附近，无理转角比的整条轨迹稠密于两个接缝半径之间的闭圆环。若转角比为正既约分数 p/q，则至少 q(p−1) 个不同位置各有两个不同原像。这两项结论均已通过 Lean。另有完整横截自交点与相切点的书面计数；当 p/q 趋于 1/6 时，横截自交点数除以 q² 的极限位于 0.233 与 0.246 之间。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/1ed55bd6617d1564b25b3505f5f0f1aefa2f6879/OpenProblems/SolitonClassification/Research/BernoulliDiskLimit/KernelResults.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/f58ff16e6ef38e314d8eab7b58be450fcf00211a/OpenProblems/SolitonClassification/Research/CountingCrossings/CountingCrossings.md
 
-从伯努利双扭线出发的另一族纯膨胀解，对每个固定非零整数绕数都给出无穷多条两两不同、不是重复覆叠的闭曲线，拐点数无界。依据是零转角两侧的真实射击根、第一段上唯一简单拐点及有理转角的反射拼接。书面证明附可重放的严格区间证书。这一族使用的区间计算尚未全部移入 Lean 内核。
-https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/fbd39943ae064c4404917e436a8c401ec8fbb132/OpenProblems/SolitonClassification/Research/ZeroAngleBranch/ZeroAngleBranch.md
+从伯努利双扭线出发，对每个固定非零整数绕数 p，存在无穷多条几何不同的闭合纯膨胀曲线。对任意与 |p| 互素且 q ≥ 262144|p| 的正整数 q，构造给出最小周期恰含 2q 段基本弧的曲线，一周恰有 2q 个简单拐点。零转角的真实解与标准伯努利双扭线逐点一致。从实际射击根、最短周期，到自由弹性流与拐点数，上述结论均已通过 Lean 内核。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/423673fd9aa65f0e17036d173caac1cce43ac82b/OpenProblems/SolitonClassification/SolitonClassification/ZeroAngleClosedFamilies.lean
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bd20ebaa458093f2e371f98666cc52ce57193b78/OpenProblems/SolitonClassification/Research/ZeroAngleBranch/KernelCertificate.md
 
-固定非零绕数 p，让分母 q 增大，取膨胀系数为一。这些闭曲线的图像在 Hausdorff 距离下趋于半径 (15/2)^(1/4) 的闭圆盘，长度除以 q 有明确的正极限。因而即使绕数固定，所有这类曲线也不能共用一个四分之一次增长常数。单条流的增长阶问题仍然开放。此处的圆盘、长度和归一化弧长测度极限均有书面证明。
+取固定非零绕数 p 与单位膨胀系数。当分母 q 增大时，上述曲线的图像以至多 C(p)/q 的 Hausdorff 距离趋于半径 (15/2)^(1/4) 的闭圆盘。这一显式上界已经 Lean 验证。一周的弧长除以 q 有明确的正极限；归一化弧长测度的极限也有书面证明。固定绕数仍不足以为这一族共用一个长度增长常数。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/1ed55bd6617d1564b25b3505f5f0f1aefa2f6879/OpenProblems/SolitonClassification/SolitonClassification/ZeroBranchDisk.lean
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/8e1297003caa3b655dc6318e1e38b30942e54756/OpenProblems/SolitonClassification/Research/BernoulliDiskLimit/DiskLimit.md
 
 长度增长。对每一条给定的全局光滑闭流，长度满足四分之一次上界，当且仅当该流沿途各时间片的弯曲能量在法向图坐标中的 Morse 指数有统一上界。这个指数是能量二阶变分为负的独立方向的最大个数。等价性已有书面证明。Lean 验证了局部平移变分恒等式和二阶变分下界。任意初值下该指数是否有界仍待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7612c4f4796c9f3c01cd0cd56021fe1830dfeb5b/OpenProblems/LengthGrowth/Research/RectangularMorseIndex/MorseIndexAndLength.md
+
+在 EL 的导数非负时，负二阶变分方向的最大个数 I 满足 I ≤ 2+267√(EL)。平方根的增长阶即使固定非零绕数也不能减小。反过来，若去掉导数符号条件，即使同时固定长度、弯曲能量与绕数，也存在 I 任意大的严格凸闭曲线。仓库给出书面证明，并分别标注已经形式化的步骤。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/c5fe5c62d90ec4bdb6291e890e5d28d3ba2cb2ad/OpenProblems/LengthGrowth/Research/LocalMorseIndex/IndexUpperBound.md
 
 整曲线迁移。对一个经严格验证闭合的初值，两种数值方法在物理时间约 23.57 得到向上的分离间隙，均约为 0.01536。对全部 227 段近似角度轨迹，已严格控制角度方程残差、尺度和竖直重心。按该角度轨迹连续积分，终点最低高度大于 0.2368489292，精确闭合初始曲线的最高高度至多为 0.221498412084，两者严格相差超过 0.0153505171497。真实流的误差控制已经覆盖开头七段，候选终点的位置误差仍待证明。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/beddfa6f2ac9df7263d9d71777edd11f525ca26e/OpenProblems/Migration/Research/ClosedAngleCandidate/README.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3c3a99bd98d4fc517e5c0b236f27ea83dfe36d3e/OpenProblems/Migration/Research/AngularTimeSlab/Results.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/2578ed090295de4a30f7543673fc759c8268cce2/OpenProblems/Migration/Research/AngularTrajectoryResidual/WholePathValidation.md
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/db5f36929913de3c47bcb57f934d6b4918ae2637/OpenProblems/Migration/Research/AngularTrajectoryResidual/IntegratedHeight.md
+另已在终点前长约 0.0000116932 的归一化时间窗内证明，近似曲线的全部最低高度都超过精确初值的最高高度至少 0.00909558。若能在窗内任一时刻证实真实高度误差小于相应间隙，就能证明原问题中的严格迁移。
+https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/d0a83884afba0a046a2b0e110b29da3a601dde59/OpenProblems/Migration/Research/AngularTrajectoryResidual/TimeWindow.md
 
 整曲线迁移已有两种方法独立复算的正间隙候选。对同一条闭曲线，在物理时间约 23.7，两种数值计算给出的晚期最低点都比初始最高点高约 0.005。已严格验证初始最高点与固定终点多项式最低点之间的间隙大于 0.004891。若再证明真实流与该多项式的终点高度误差小于 0.004891，即可确认整曲线越线。当前这个误差界尚未取得。
 https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/3aeace07bfb63fdf56228ca898636cf564e322de/OpenProblems/Migration/Research/PositiveNumericalCandidate/README.md
