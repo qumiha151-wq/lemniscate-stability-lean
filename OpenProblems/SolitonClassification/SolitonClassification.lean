@@ -1,3 +1,4 @@
+import SolitonClassification.InflectionPitchWindow
 import SolitonClassification.FiveReflectedReturnBounds
 import SolitonClassification.BernoulliCycleDrift
 import SolitonClassification.ZeroAngleImageHole
