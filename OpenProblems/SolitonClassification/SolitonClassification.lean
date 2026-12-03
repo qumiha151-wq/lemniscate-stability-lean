@@ -1,3 +1,4 @@
+import SolitonClassification.ZeroAngleRadialResponse
 import SolitonClassification.NearSixfoldAnnulus
 import SolitonClassification.NearSixfoldDoublePoints
 import SolitonClassification.ZeroBranchDisk
