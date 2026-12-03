@@ -1,3 +1,4 @@
+import SolitonClassification.DensePackedPhysical
 import SolitonClassification.ExcursionPeriodic
 import SolitonClassification.ThreeQuarterCurvature
 import SolitonClassification.AxisClosedExpander0

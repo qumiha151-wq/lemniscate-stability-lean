@@ -32,6 +32,8 @@ def main():
         assert hashlib.sha256(data).hexdigest()==expected[name],name
     print(f'{len(payload)} exact Lean sources reproduced.',flush=True)
     if args.install:
+        from packed_leaf import Replay
+        packed_replay = Replay(source, out)
         destination=source.parents[1]/'SolitonClassification'
         if not (destination/'AxisJointSteps.lean').is_file():p.error('Classification project not found.')
         for name,data in payload.items():
@@ -46,6 +48,10 @@ def main():
                 shared_step = b'Joint.fused tick_ok ' + b' '.join([b'(by decide +kernel)'] * 4)
                 shared = data.replace(b'import SolitonClassification.AxisJointSteps', b'import SolitonClassification.AxisSharedSeries').replace(old_step, shared_step)
                 if old_step in data and actual == shared:
+                    continue
+            if actual.startswith(b'import SolitonClassification.AxisPackedPhysical\n') and name.startswith('AxisMesh'):
+                packed = packed_replay.convert(file.stem, data.decode()).encode()
+                if actual == packed:
                     continue
             p.error(f'Existing module differs: {file}')
         for name,data in payload.items():

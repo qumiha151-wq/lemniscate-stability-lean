@@ -1,0 +1,162 @@
+{
+  "base_commit": "89beb407b6943efdfb833c90e84dc7273c7edd1d",
+  "base_manifest_sha256": "6418cae8085b894d24181e1775d2e0bc21d6c31156a8169c4f3ed4477e5f309e",
+  "previous_declarations": 175834,
+  "audited_declarations": 176157,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "name": "SolitonClassification.AxisPackedDigits",
+      "source_sha256": "28be6d1a71ca7dab668e4d4f95a3afec0faecaaf3135094455c3c96d844b277c",
+      "olean_sha256": "acee4a87fc384596407dfc26a4906f7557b8c98475a362fc9fde4a110ad4e804",
+      "direct_imports": {
+        "SolitonClassification.AxisJointSteps": "141c11952c7c3df3f93754783d65da3f335abc818cc2ae46d564190c9b827bda"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.PackedDigits.read_product' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "SolitonClassification.AxisPackedRadius",
+      "source_sha256": "305c7b5f136bd01bfd25ceed4acf9aab8b25487b41aa362cf8fcac1fb3f7b7be",
+      "olean_sha256": "c6a1a1add6280b8d98689c806aeffd25ecab0ebe06f06ee8c0ab4474482ee6f8",
+      "direct_imports": {
+        "SolitonClassification.AxisPackedDigits": "acee4a87fc384596407dfc26a4906f7557b8c98475a362fc9fde4a110ad4e804"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.PackedDigits.ball_product' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "SolitonClassification.AxisPackedRecursion",
+      "source_sha256": "9399efc0ecbd5248a2b012361914f9a7b563306fd1745ad9b0af4f4e79e4f7c1",
+      "olean_sha256": "8b761d2f2d5511496e7ab1982d6b28c915a909e7f52626d9645f122a133620b1",
+      "direct_imports": {
+        "SolitonClassification.AxisPackedRadius": "c6a1a1add6280b8d98689c806aeffd25ecab0ebe06f06ee8c0ab4474482ee6f8"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.PackedDigits.coeff_decode' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "name": "SolitonClassification.AxisPackedSound",
+      "source_sha256": "b28654a4135278b0fad6a2cbaf47598c028fa77ffe7a1da6a77da1340cb8a39d",
+      "olean_sha256": "cf153fad198b9d18267028dfdb91ffa7c85902607e3083dcba5c4015a0d09177",
+      "direct_imports": {
+        "SolitonClassification.AxisPackedRecursion": "8b761d2f2d5511496e7ab1982d6b28c915a909e7f52626d9645f122a133620b1"
+      },
+      "log": ""
+    },
+    {
+      "name": "SolitonClassification.AxisPackedState",
+      "source_sha256": "1a27cd779c278a66eea01d0738c0ceb2eda93f4e9d7f0f8d8a5c774ea282cfd8",
+      "olean_sha256": "475cfcac22faf11729025390fe9ba5b6cd1af49b29923fe23c30ce818b8eda75",
+      "direct_imports": {
+        "SolitonClassification.AxisPackedSound": "cf153fad198b9d18267028dfdb91ffa7c85902607e3083dcba5c4015a0d09177"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.PackedDigits.state_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "SolitonClassification.AxisPackedColumn",
+      "source_sha256": "7b4480d528d734746de1b417d3face2547140d9c2f1ed91e333ff814276557c4",
+      "olean_sha256": "69a0ae4886fd11643ee9f37d412f2d0d24bc74cd9964a47feeda4032e84a1d3a",
+      "direct_imports": {
+        "SolitonClassification.AxisPackedState": "475cfcac22faf11729025390fe9ba5b6cd1af49b29923fe23c30ce818b8eda75"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.PackedDigits.column_coefficients' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "name": "SolitonClassification.AxisPackedEndpoint",
+      "source_sha256": "3baf7df6382e1197d4f9938d02d0f0a249e6447d4490855d172fa7bc51f6546e",
+      "olean_sha256": "00585b28c17eaeb1891c87ba2a57a6e739ded08075a55101798118b344068659",
+      "direct_imports": {
+        "SolitonClassification.AxisPackedColumn": "69a0ae4886fd11643ee9f37d412f2d0d24bc74cd9964a47feeda4032e84a1d3a"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.PackedDigits.state_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.AxisReturn.PackedDigits.column_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "SolitonClassification.AxisPackedPhysical",
+      "source_sha256": "5a1224f0514f275ec64fcf88990c7fcaa52fa8524bb1c252cb84537c5ac1da95",
+      "olean_sha256": "dbc666d7ef4e4a92e43c750979d9ec8cd70af82d2e30176c7c0fa61871b14356",
+      "direct_imports": {
+        "SolitonClassification.AxisPackedEndpoint": "00585b28c17eaeb1891c87ba2a57a6e739ded08075a55101798118b344068659"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.PackedDigits.precise_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.AxisReturn.PackedDigits.joint' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "SolitonClassification.DensePackedPhysical",
+      "source_sha256": "402be15ab5c96b6ffb3b88557d76adb288e8b79243f76fd48687d363d8ecd15f",
+      "olean_sha256": "deba98b7da7b1ee44c32e17a3f41ba24e5f199d09039177e04e39579b7537206",
+      "direct_imports": {
+        "SolitonClassification.AxisPackedPhysical": "dbc666d7ef4e4a92e43c750979d9ec8cd70af82d2e30176c7c0fa61871b14356"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.DensePackedPhysical.Sample0.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DensePackedPhysical.Sample1.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DensePackedPhysical.Sample2.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DensePackedPhysical.Sample3.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "name": "SolitonClassification",
+      "source_sha256": "113d7a80a581f99412ed91965501f898daa4583a1ac00682a9003cee3967eec2",
+      "olean_sha256": "231b93c19e20e67417d9d1fe3fd779730ba05070d5608928580f2b5d8e911cbd",
+      "log": ""
+    },
+    {
+      "name": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 176157 declarations; standard axioms only."
+    }
+  ],
+  "comparisons": {
+    "DenseStandard": {
+      "wall_seconds": 268.4370000001509,
+      "cpu_seconds": 171.578125,
+      "source_sha256": "dd31ee1b2b8083a7851883789b52d67eb4c51942b4d9712e13900f5d60daaa16",
+      "olean_sha256": "c2e875dbabbb547f04eab5e979d4f50374deb0174e9943ab9c4a2c7107f6088b",
+      "bytes": 10238,
+      "olean_bytes": 761712,
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.DenseStandard.Sample0.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DenseStandard.Sample1.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DenseStandard.Sample2.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DenseStandard.Sample3.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "DenseFused": {
+      "wall_seconds": 157.46900000004098,
+      "cpu_seconds": 121.3125,
+      "source_sha256": "63f0269f9ab26bf30b75f86f0bd7cf2a70d0556b4086b00626478998f0c373f4",
+      "olean_sha256": "fed3c0686c73e8b2a629ce732f9c9b8a9f5b0cea3e1801e8becadb83387e7185",
+      "bytes": 10068,
+      "olean_bytes": 757528,
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.DenseFused.Sample0.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DenseFused.Sample1.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DenseFused.Sample2.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DenseFused.Sample3.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "DensePackedPhysical": {
+      "wall_seconds": 75.40599999995902,
+      "cpu_seconds": 72.078125,
+      "source_sha256": "402be15ab5c96b6ffb3b88557d76adb288e8b79243f76fd48687d363d8ecd15f",
+      "olean_sha256": "deba98b7da7b1ee44c32e17a3f41ba24e5f199d09039177e04e39579b7537206",
+      "bytes": 72932,
+      "olean_bytes": 1338552,
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.DensePackedPhysical.Sample0.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DensePackedPhysical.Sample1.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DensePackedPhysical.Sample2.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.DensePackedPhysical.Sample3.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "Fast28": {
+      "wall_seconds": 545.5,
+      "cpu_seconds": 458.671875,
+      "source_sha256": "6911042909cca685e2524b7b5d19ea42a1a36500e855adced2e6fcc04e5f110b",
+      "olean_sha256": "2bb3f6092135f4cc35a031bc417456e310440f8d016c9994e76ced3ae16ffaef",
+      "bytes": 33296,
+      "olean_bytes": 2347576,
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.Fast28.block' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Packed28": {
+      "wall_seconds": 228.2029999999795,
+      "cpu_seconds": 206.765625,
+      "source_sha256": "d1abc9803ff3d8e0a91d8bb1ef9582f9ed83d6507868d65bd504fd54294e0124",
+      "olean_sha256": "354ad2f7b7b9c86bf776f605a0fbd970958eec10209d724c0abc934b7f3506f6",
+      "bytes": 441189,
+      "olean_bytes": 6017520,
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.Packed28.block' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "PackedCenter4": {
+      "wall_seconds": 68.5789999999106,
+      "cpu_seconds": 65.0625,
+      "source_sha256": "5de9d64d3bd84d577c0512196abfab924bfa63c789665b7015bcb7c77f08657c",
+      "olean_sha256": "0b0e0284e0b398612294f6d71f8b8835a1172e26fe19796402b09713abd41ce0",
+      "bytes": 21516,
+      "olean_bytes": 437960,
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.PackedCenter4.block' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}
