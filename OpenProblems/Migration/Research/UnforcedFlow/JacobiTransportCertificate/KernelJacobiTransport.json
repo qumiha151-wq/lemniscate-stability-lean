@@ -1,0 +1,57 @@
+{
+  "baseline_commit": "a2bca3ef58a6c3cddb884217df0cc9f4fc2840ee",
+  "previous_declarations": 1977,
+  "audited_declarations": 2045,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "certificate": {
+    "intervals": 454,
+    "subdivision": 64,
+    "scale": 10000000000000000000000000000000000000000,
+    "upper_numerator": 14408756135625479947076721029757,
+    "terminal_upper_decimal": "0.0000000014408756135625479947076721029757",
+    "maximum_dose_numerator": 8150227944303291175721517252596567740677,
+    "maximum_dose_denominator": 34028236692093846346337460743176821145600,
+    "original_sha256": {
+      "correct_early_geometry.json": "ff3d69ed5f73c3748fbcfea3801f1cc7698a1bf7c54beacf318d1a2202d04093",
+      "riccati_certified.json": "54d45a016b5f1dda59e197d04fabb3b8b37211f4c9e424e0eef0cef9bd2a87f4",
+      "cheb_adapt.json": "1faeef9783f7c08485c2e8eb2ee37680acde0abf5c4b6bb90dda7af946fe65e6",
+      "radau_tight.json": "3a8fc587da3e6562291cfc8b723337be4a7d50ea564e2053b2b48f5faa5626aa"
+    }
+  },
+  "records": [
+    {
+      "module": "Migration.JacobiTransportArithmetic",
+      "source_sha256": "9ed6a72bdb3ed840700ecbb27ae20fdab14f95e8eea29ab26c7b12be29234464",
+      "olean_sha256": "d13ad1f034386fae0758a9bab35be20c6170809eda10e424ee21cf8e8bf7bb6e",
+      "direct_imports": {
+        "Migration.NormalJacobiTwoDerivatives": "5e4269ce26c459bd12e7091ec6c73729a36f8aec77abc3a968ed2d0d0da01540"
+      },
+      "log": "'MigrationGeometry.JacobiTransport.trace_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.JacobiTransportCertified",
+      "source_sha256": "9454bb6947661dfcc118f636e011c23f9515df6809bafc7cf742ca14c4fd0fc7",
+      "olean_sha256": "b8bb0157d690c11a1f9bef10b00cd02b91669fdaeebfea3a244979e77fbf5153",
+      "direct_imports": {
+        "Migration.JacobiTransportArithmetic": "d13ad1f034386fae0758a9bab35be20c6170809eda10e424ee21cf8e8bf7bb6e"
+      },
+      "log": "'MigrationGeometry.JacobiTransport.certified_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.JacobiTransport.certified_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "48bd2099b8d389fbd17d88ee83be7b0d439e00af149993144d4fda0cb5748d34",
+      "olean_sha256": "99c8f0048603abfd4c4f5705cc098c21b316251c6f8e4c3204c07a070ee56b89",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 2045 declarations; standard axioms only.\n"
+    }
+  ]
+}
