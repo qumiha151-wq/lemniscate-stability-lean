@@ -34,7 +34,7 @@ For a smooth nonconstant periodic signed curvature, Lean proves a finite-derivat
 
 Together, the vanishing of $W$, the pointwise test, and the positive-rate anchor are necessary and sufficient for the given curvature to be that of a periodic positive-dilation similarity support. With positive period $L$ and $\int_0^L k\,ds=2\pi m$ for an integer $m$, Lean constructs a smooth periodic unit-speed immersion, proves that its curvature equals the input, and verifies its similarity equation about a fixed center. The anchor and pointwise tests involve derivatives of the given curve alone. [Formal recognition and curve construction](../../SolitonClassification/SixthOrderCurvatureTest.lean) · [Global coefficient recovery](../../SolitonClassification/GlobalRowsFit.lean) · [Kernel verification](SixthOrderVerification.json)
 
-The two-condition statement at the start also removes the pointwise rank test. The continuation argument below gives the proof of that refinement on paper. The Lean theorem uses the explicit pointwise test.
+Lean also proves the two-condition statement at the start for every smooth nonconstant periodic curvature. The continuation argument derives the pointwise rank wherever it is needed. The formal result allows a period of zero, so it characterizes whole-line supports as well. The closing theorem uses a positive period and integral total turning. [Smooth single-anchor recognition and closed immersion](../../SolitonClassification/SmoothAnchorRecognition.lean) · [Continuation across an inflection](../../SolitonClassification/StressGermContinuation.lean) · [Kernel verification](SmoothAnchorVerification.json)
 
 ## A smooth determinant lemma
 

@@ -1,3 +1,4 @@
+import SolitonClassification.SmoothAnchorRecognition
 import SolitonClassification.AnalyticSolitonTest
 import SolitonClassification.SixJetPeriod
 import SolitonClassification.SixthOrderCurvatureTest
