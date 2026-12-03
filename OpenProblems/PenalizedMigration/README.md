@@ -1,0 +1,35 @@
+# Whole-curve migration for every positive length penalty
+
+For each $\lambda>0$ there is a smooth regular closed immersed planar curve initially in $\{y>0\}$ whose length-penalized elastic flow lies entirely in $\{y<0\}$ at a positive time. Here the energy is $\frac12\int k^2\,ds+\lambda L$. A constant rescaling of time and of the penalty converts the statement to the convention with bending energy $\int k^2\,ds$. This is the closed-curve version of Huisken's original question, as distinguished in Section 1.2 of Miura and Wheeler. The proof uses the strictly migrating **free** elastic flow as its input. [Free-flow example and full comparison](../Migration/Research/UnforcedFlow/CertifiedMigration.md) · [Miura and Wheeler](https://arxiv.org/html/2404.12619v3#S1.SS2) · [Earlier open-curve result](https://doi.org/10.1093/imrn/rnaf148)
+
+## Persistence at a fixed physical time
+
+Apply the rigid motion from the free-flow certificate. Let $X$ be its solution and $T$ its certified positive observation time. Its initial height is bounded below by $9/40-0.221498412084000001>0$. The entire image at $T$ is at height at most $9/40-0.232335145964438823+0.000000006941009449<-0.007$. Use exactly this initial immersion for all sufficiently small parameters $\mu$ in the normal-velocity law
+$$
+V_\mu=-k_{ss}-k^3/2+\mu k .
+$$
+For a sufficiently small positive $\mu$, the terminal curve at this same $T$, after reparametrization, is uniformly within $0.003$ of $X(T)$. In particular, both strict half-plane conditions hold.
+
+Here is the dependence on $\mu$ used in this step. Over a short segment of the regular reference flow, write nearby *parametrized* immersions, modulo a diffeomorphism of the parameter circle near the identity, as $Y=X+hN_X$. The projection along each material chart is available on the parameter circle even if the planar immersion has a self-intersection. The geometric evolution is equivalent to the scalar equation obtained by taking the normal component against $N_Y$ and dividing by $\langle N_X,N_Y\rangle$, which stays positive for small $h$ in $C^1$. The leading term is $-|Y_u|^{-4}\partial_u^4h$. Indeed the coefficient of $h_{uuuu}$ in $k_{ss}(Y)$ is $\langle N_X,N_Y\rangle |Y_u|^{-4}$. The remaining terms are smooth in $\mu,u,t,h,h_u,h_{uu},h_{uuu}$ on this chart, and $\mu k$ has order two.
+
+In parabolic Hölder spaces on a periodic parameter circle the derivative of the initial-value map in $h$ at the reference graph is a uniformly parabolic fourth-order operator together with its initial trace. Its linear initial-value problem is invertible on a sufficiently short interval. The inverse function theorem with $\mu$ as an extra real argument gives continuous dependence on both $\mu$ and the incoming graph. Equivalently one can use the inverse-function proof in parabolic Sobolev spaces of sufficiently high order and embed the solutions into continuous functions. The parameter enters as a smooth lower-order term, so the same isomorphism in the unknown graph applies. A finite succession of such neighborhoods covers the fixed compact reference time interval $[0,T]$. The output trace of each interval supplies the next initial graph. This gives continuity at the common target time, where the uniform error can be made smaller than $0.003$. Global smooth existence for each positive constant parameter also holds for smooth closed curves. [Quasilinear parabolic theory on closed manifolds](https://arxiv.org/abs/1010.0733) · [Special parabolic gauge and closed-curve existence](https://arxiv.org/abs/2009.12870)
+
+To obtain matched pure-normal material labels, integrate the scalar reparametrization ODE that cancels the tangential velocity of each graph solution, with the same identity map at the initial time. The tangential velocity and speed vary continuously in the parameter in sufficiently high spatial norms, and speed has a positive lower bound along the reference time interval. Continuous dependence for this ordinary differential equation therefore gives the same terminal convergence in the pure normal gauges used by the Lean statement.
+
+## Scaling to the prescribed coefficient
+
+Fix one of the positive parameters $\mu$ just obtained and let $X_\mu$ be its flow. For $r>0$ put $Y(t,u)=rX_\mu(t/r^4,u)$. Its normal velocity is multiplied by $r^{-3}$, its curvature by $r^{-1}$, and its second arclength curvature derivative by $r^{-3}$. Consequently
+$$
+ V_Y=-k_{ss}(Y)-k(Y)^3/2+(\mu/r^2)k(Y).
+$$
+Choosing $r=\sqrt{\mu/\lambda}$ gives the prescribed $\lambda$. Positive spatial dilation preserves the strict height signs, and the new observation time is $r^4 T>0$. This is an existence result. The small reference penalty is selected by continuous dependence.
+
+## Lean verification
+
+This folder is a separate Lake project. It uses the neighboring LengthGrowth project's material-coordinate definitions of an immersion, arclength force, and dilation. The Lean file defines the positive-penalty equation, derives its exact scaling on actual parametrized flows, and proves the full two-image transfer for a family satisfying finite-time continuous dependence. The parabolic continuity argument above and the free-flow certificate supply its analytic hypotheses in the mathematical proof. [Lean theorem](PenalizedMigration.lean)
+
+From this directory run
+
+~~~
+lake build
+~~~
