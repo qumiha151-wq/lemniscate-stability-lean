@@ -1,3 +1,4 @@
+import Migration.RiccatiEarlyFallback
 import Migration.MaterialJacobiTransport
 import Migration.RiccatiCertifiedRows
 import Migration.PhysicalSlabLoad
