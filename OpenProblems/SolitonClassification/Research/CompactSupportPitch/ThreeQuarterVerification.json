@@ -1,0 +1,67 @@
+{
+  "base_commit": "96b9a757f914d8a07ed5963480b1f6861b4b05f3",
+  "base_manifest_sha256": "1788860820b193b63268d946528e7d069e2c554fb3fcf57b7ab9e0056008e20b",
+  "previous_declarations": 175748,
+  "audited_declarations": 175799,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "SolitonClassification.ThreeQuarterBarrier",
+      "source_sha256": "bc2fddfb350012d8dd0e6e6ff05b3a59a94f4761052dad8e44f0f23dddb8be7f",
+      "olean_sha256": "2947d1ec32583aa8f41ffc53009d9c6a7c590138617c8adf4ab853658ba9c1d9",
+      "direct_imports": {
+        "SolitonClassification.SolitonDilation": "e3c5164cc045338393b398fd3ae2f68bf8f89c6f9ca88c5f44d185dfb15ec04e",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue": "00f6384bbac8151062ff23dbda101f48abf1885bc68533120d7587b57763e3a8",
+        "Mathlib.Tactic.LinearCombination": "1d86ffa954ebec9523134d235223fb004c4b7a220ee1f13aac76bedbe986f74f"
+      },
+      "log": "'ClosedSimilarity.ThreeQuarter.compact_invariant_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ThreeQuarter.potential_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ThreeQuarterTrapping",
+      "source_sha256": "ee95e414a80c2035bd530ad8c52c436a6dd7869e5483ab8d77116dea165c6a32",
+      "olean_sha256": "5422c67906092d68a21618f76b7d064e7a05c712702d4f3337a657b07327b2ad",
+      "direct_imports": {
+        "SolitonClassification.ThreeQuarterBarrier": "2947d1ec32583aa8f41ffc53009d9c6a7c590138617c8adf4ab853658ba9c1d9",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue": "00f6384bbac8151062ff23dbda101f48abf1885bc68533120d7587b57763e3a8"
+      },
+      "log": "'ClosedSimilarity.ThreeQuarter.flat_segment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ThreeQuarter.compact_physical_halfspace' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ThreeQuarterComplete",
+      "source_sha256": "7e22c2fb381e851b6734dc10e34e6e32ed712b26f047643ebcadac25d2346031",
+      "olean_sha256": "f08b13c0800dac3e6f072bcefa5af738fe75ef0b39dc78eb0dcb3541485b7ccf",
+      "direct_imports": {
+        "SolitonClassification.ThreeQuarterTrapping": "5422c67906092d68a21618f76b7d064e7a05c712702d4f3337a657b07327b2ad",
+        "SolitonClassification.SupportCutoff": "74dc167fcdd2ed4a74abbfe505665509f787cdf975b8229140f66fa1ce2d1c39"
+      },
+      "log": "'ClosedSimilarity.ThreeQuarter.complete_halfspace' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ThreeQuarterCurvature",
+      "source_sha256": "23f2c02104f553527eaad50457c828986acc9d0e3b720f2e8aebdfa4a1581ab4",
+      "olean_sha256": "48076973bf4252d2e046cb280ad0717d52a2e07d1426e467ed419aee41df00e1",
+      "direct_imports": {
+        "SolitonClassification.ThreeQuarterComplete": "f08b13c0800dac3e6f072bcefa5af738fe75ef0b39dc78eb0dcb3541485b7ccf",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "da8ef4c75b31e2d29e090171623eefe2b110a8c894e66257f2121982495869c0"
+      },
+      "log": "'ClosedSimilarity.ThreeQuarter.complete_geometric_halfspace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ThreeQuarter.two_curvature_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "3ca97180bfedfed8b3484fc2247bee2c289133348924bc8e3d24d1ca7308dd91",
+      "olean_sha256": "234fcd33bacd5e73cabdbd0197184ec305fec76748f6371377f8ad390b24a4fc",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 175799 declarations; standard axioms only."
+    }
+  ],
+  "scope": "The actual four-state ODE with bounded radius and curvature has a circle as its sole whole-line orbit in either three-quarter curvature half-space. The one-sided limit and the compact-class extra margin also have mathematical proofs."
+}
