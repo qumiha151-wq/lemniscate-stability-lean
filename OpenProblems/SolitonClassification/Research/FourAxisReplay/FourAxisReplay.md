@@ -17,6 +17,7 @@ The classification entry imports the following physical theorems, each checked w
 
 - Turning +1: `761` center cells and `760` broad cells. [Lean theorem](../../SolitonClassification/AxisClosedExpander0.lean) · [Object and dependency hashes](Profile0Verification.json)
 - Turning -1: `871` center cells and `870` broad cells. [Lean theorem](../../SolitonClassification/AxisClosedExpander1.lean) · [Object and dependency hashes](Profile1Verification.json)
+- Turning +2: `1102` center cells and `1101` broad cells. [Lean theorem](../../SolitonClassification/AxisClosedExpander2.lean) · [Object and dependency hashes](Profile2Verification.json)
 
 The installer accepts the original exact polynomial arithmetic and the checked shared-state Taylor certificate for broad cells. It also checks packed coefficient certificates for center and broad cells against the regenerated shooting trace. All variants prove the same cell statements.
 
