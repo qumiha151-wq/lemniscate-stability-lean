@@ -1,0 +1,52 @@
+{
+  "base_commit": "470662b7d2a571f08e19c298bdb83522c103e13c",
+  "previous_declarations": 2418,
+  "audited_declarations": 2437,
+  "records": [
+    {
+      "module": "Migration.BiharmonicCircle",
+      "source_sha256": "49a37dd392cf7427c9d339490b20055c637a791196c0a2d563ac82610513a77a",
+      "olean_sha256": "498ebe2ffb214c40fc91d0351fe96025ae3cafd3dfe9a17dce8f809454f3de85",
+      "direct_imports": {
+        "Mathlib.Analysis.Fourier.AddCircle": "88471b5074c6f8b2811a33989404d173eeae76cd5f8cc5e32b3aaccfe2f2c733",
+        "Migration.AngularHeatGauge": "14fee1f8afac016758d4bb1239c46a1ccbc081c7e3e029c51ed08736e50a23ac"
+      },
+      "log": "'MigrationGeometry.BiharmonicCircle.heat_second' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.BiharmonicInterpolation",
+      "source_sha256": "c44005ce7076aaffdf03f76f25a0e66c6f67352fd4c9c4be82e9c2b9f195f54f",
+      "olean_sha256": "30896b8c095ec030e3fd320039a8a4c67feb0c5910fc2894c52c7f821568e441",
+      "direct_imports": {
+        "Migration.BiharmonicCircle": "498ebe2ffb214c40fc91d0351fe96025ae3cafd3dfe9a17dce8f809454f3de85"
+      },
+      "log": "'MigrationGeometry.BiharmonicCircle.weighted_first_derivative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.BiharmonicUniform",
+      "source_sha256": "59b4956564486fba7f4cca753d70f8eaa8af6dcf0b3b336d5b0f75f613493f84",
+      "olean_sha256": "4818a0b57f660a29f690e2f6f10204969497c7e671ea8ea167d0e111ffde6e68",
+      "direct_imports": {
+        "Migration.BiharmonicInterpolation": "30896b8c095ec030e3fd320039a8a4c67feb0c5910fc2894c52c7f821568e441"
+      },
+      "log": "'MigrationGeometry.BiharmonicCircle.angular_heat_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "960f8b0b6826cb4068a9551536afdf6ce3c1b848dc76e2cd48912c25f4df9df2",
+      "olean_sha256": "7b54641dfb00d4902ff8d3e1e9115c33d4d7d498a1f0b59a10b40d25448735a5",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 2437 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
