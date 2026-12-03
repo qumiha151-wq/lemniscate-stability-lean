@@ -1,0 +1,69 @@
+{
+  "baseline_commit": "73f7612c72a3dee896793ab829ac6d6e50d21b09",
+  "previous_declarations": 2076,
+  "audited_declarations": 2152,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.PhysicalTimeJacobi",
+      "source_sha256": "c068c6081cde01918ac74960054327891874e6fdc3c86913d9c7ce1b4590bc8a",
+      "olean_sha256": "a63ffc1bdfa8fbc73df06e38447231277c7327f1e56babeb836c614c3c16f39a",
+      "direct_imports": {
+        "Migration.GeometricJacobiPairing": "5d6836578ee94ebdf789ae8b27f0051b13c037578571105c1a6b68d03dd9a5b1"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.launchNormal_physical_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.PhysicalJacobiEnergy",
+      "source_sha256": "e03a4c74cff23eb86e7440fab56cd6acabcfe89fe640ac4896e36633b6f41b6e",
+      "olean_sha256": "55b3c7b742e3ce7837dd563d44dd3453b40910eaadd69b8715e6b2c11157e673",
+      "direct_imports": {
+        "Migration.PhysicalTimeJacobi": "a63ffc1bdfa8fbc73df06e38447231277c7327f1e56babeb836c614c3c16f39a"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.physicalLaunchEnergy_hasDerivAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.PhysicalRestart",
+      "source_sha256": "d2bab1741a2a45fae1a2fc2a965f48310bdd580eb711c4bc939435ef316ff1ba",
+      "olean_sha256": "3236e82d15a5fa587927397887f27bbb6e8c0474bf223fd1755519f4a8fca24b",
+      "direct_imports": {
+        "Migration.PhysicalJacobiEnergy": "55b3c7b742e3ce7837dd563d44dd3453b40910eaadd69b8715e6b2c11157e673"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.launchNormal_restart' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.Flow.SmoothPeriodicImmersion.physicalLaunchEnergy_relabel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.PhysicalJacobiTransfer",
+      "source_sha256": "13d66871bb267f53c4f16ee5745c2138b5c990ab9b2deeb9aff468ca75e8392c",
+      "olean_sha256": "b37a597f6a4da7ed81e3e1e78c006c61bca201ff728be14f87ea294549a87678",
+      "direct_imports": {
+        "Migration.PhysicalRestart": "3236e82d15a5fa587927397887f27bbb6e8c0474bf223fd1755519f4a8fca24b"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.physicalLaunchNorm_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.PhysicalSlabLoad",
+      "source_sha256": "b119af932648e789ff65395f058a01120ea26c1cfa7b9738c561447e5ed20233",
+      "olean_sha256": "cb880ded191ee483de30c7b248e6a1cb92a32b847b2e78770deca5e263358153",
+      "direct_imports": {
+        "Migration.PhysicalJacobiTransfer": "b37a597f6a4da7ed81e3e1e78c006c61bca201ff728be14f87ea294549a87678"
+      },
+      "log": "'MigrationGeometry.Flow.SmoothPeriodicImmersion.physicalJacobiSlab_recurrence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "2e7986fe4e0284e0e9c287472268d6645645f65038c2d73fad3a5ba7c46fb772",
+      "olean_sha256": "ba4ad944bf43b512892fb662621416097177db4e26bc0c4ec64353a08a4952d4",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 2152 declarations; standard axioms only.\n"
+    }
+  ]
+}
