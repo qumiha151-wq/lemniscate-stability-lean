@@ -1,3 +1,5 @@
+import SolitonClassification.AnalyticSolitonTest
+import SolitonClassification.SixJetPeriod
 import SolitonClassification.SixthOrderCurvatureTest
 import SolitonClassification.MarkedJetMap
 import SolitonClassification.SharpInflectionExamples
