@@ -1,3 +1,5 @@
+import SolitonClassification.MeanCurvatureWindows
+import SolitonClassification.MeanCurvatureMoments
 import SolitonClassification.DensePackedPhysical
 import SolitonClassification.ExcursionPeriodic
 import SolitonClassification.ThreeQuarterCurvature
