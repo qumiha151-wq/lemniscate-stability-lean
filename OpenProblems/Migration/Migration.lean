@@ -1,3 +1,4 @@
+import Migration.NormalPathSupLine
 import Migration.HeightDeficitWindow
 import Migration.GeometryTerminalLine
 import Migration.NormalJacobiTwoDerivatives
