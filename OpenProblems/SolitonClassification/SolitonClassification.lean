@@ -1,3 +1,4 @@
+import SolitonClassification.PhysicalCurvatureSampling
 import SolitonClassification.RadialBranchMatching
 import SolitonClassification.MirrorCurvaturePhases
 import SolitonClassification.AxisClosedExpander1
