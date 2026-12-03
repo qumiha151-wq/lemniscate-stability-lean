@@ -1,0 +1,69 @@
+{
+  "base_commit": "1d5cd5464392487109fad3fc70ee0f7079b62c21",
+  "previous_declarations": 2152,
+  "audited_declarations": 2206,
+  "records": [
+    {
+      "module": "Migration.RiccatiSpectralBound",
+      "source_sha256": "81d2f7c1a2fad7dce2e74adfffa3de64bca17c7187abc65af155afe74decbb31",
+      "olean_sha256": "5566044fd2446587958c5b60a500b1643b2e032a63b9dfbbd6bb704b029c2c80",
+      "direct_imports": {
+        "Migration.NormalJacobiTwoDerivatives": "5e4269ce26c459bd12e7091ec6c73729a36f8aec77abc3a968ed2d0d0da01540"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.periodic_riccati_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RiccatiCurvatureTube",
+      "source_sha256": "03e4890f5884194bc60fbe00996de0504d161d592eedb3e9585808c11f05d42e",
+      "olean_sha256": "d647cd5f09f7283b8a256f33c9c7936d6c886fa08554e1c722cd9f657aa6f035",
+      "direct_imports": {
+        "Migration.RiccatiSpectralBound": "5566044fd2446587958c5b60a500b1643b2e032a63b9dfbbd6bb704b029c2c80"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.riccati_curvature_tube' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RiccatiTubeLoss",
+      "source_sha256": "9ce462b20bacef5be4b199b5c521991f818d1be5879b7457cadbc11ed8bde4bc",
+      "olean_sha256": "d2e3f60c698b366e0e2b25cfd84d1c1ac53bfb01f8bddb2e27f1a7a6e6a260e8",
+      "direct_imports": {
+        "Migration.RiccatiCurvatureTube": "d647cd5f09f7283b8a256f33c9c7936d6c886fa08554e1c722cd9f657aa6f035"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.riccati_tube_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RiccatiIntegerRows",
+      "source_sha256": "fa1fd320cac25bffaa31933dbbc09b6021c7a21a265fdaf7ccdf5d84b5fc5e03",
+      "olean_sha256": "bea0b368c2a5bdf9eaf9c6e067cbc4ab62c83bbd4fde9556ae9da679116d7f6c",
+      "direct_imports": {
+        "Migration.RiccatiTubeLoss": "d2e3f60c698b366e0e2b25cfd84d1c1ac53bfb01f8bddb2e27f1a7a6e6a260e8"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.RiccatiRows.physical_coefficients' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RiccatiCertifiedRows",
+      "source_sha256": "919e781ee67f4dc442dba809c8c32c7e082b4d4cbb3c087089134f1204c47353",
+      "olean_sha256": "72c8cf21318ea09a818c88874b4fd2671acc7324e0f3cf48a818e98eb0ab2a47",
+      "direct_imports": {
+        "Migration.RiccatiIntegerRows": "bea0b368c2a5bdf9eaf9c6e067cbc4ab62c83bbd4fde9556ae9da679116d7f6c"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.RiccatiRows.certified_tube_coefficients' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "00b96f0d7b41149dd3e8f91cbaf0a63c7cd4fbf4d1bff70e5643d8768591fd12",
+      "olean_sha256": "99e72105233d0e2f3008d4513d89b1ab5176d0075725527ac41aeaca9a7b00f5",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 2206 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
