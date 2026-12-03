@@ -1,3 +1,6 @@
+import SolitonClassification.NearSixfoldAnnulus
+import SolitonClassification.NearSixfoldDoublePoints
+import SolitonClassification.ZeroBranchDisk
 import SolitonClassification.ZeroAngleClosedFamilies
 import SolitonClassification.ZeroAngleFamilyOrientation
 import SolitonClassification.ZeroAngleVerified

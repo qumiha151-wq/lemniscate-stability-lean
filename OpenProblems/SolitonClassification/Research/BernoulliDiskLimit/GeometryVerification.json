@@ -1,0 +1,245 @@
+{
+  "base_commit": "423673fd9aa65f0e17036d173caac1cce43ac82b",
+  "previous_declarations": 161850,
+  "audited_declarations": 161942,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "SolitonClassification.RationalSeamMotion",
+      "source_sha256": "8077fd4b1ab9d11b49fcc6197ca3a50f0da3b8431ec8937371e5bf212ebfa386",
+      "olean_sha256": "1da2d0fc1748faf2e608b7b6521998ebb6b47c06dda9b522c256fa102583b5bb",
+      "imports": {
+        "SolitonClassification.RationalSeamCurvature": "ac32af58cd945330282a4786ec6e60a61e69233c8c5fc24de9709187920c51df",
+        "SolitonClassification.SixfoldSeamMotion": "5bfbc4fbd6ecc2373f2dd1a7863d05322a79acfcaff7d5898819b7d2a320818d",
+        "SolitonClassification.SixfoldSectorGluing": "7c62dcfc5ea8c3f548da5956d7b3b6edcf1d416d95bf0febb18f22a3208fc86f"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.plotted_int_shift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.MirrorAxisCollision",
+      "source_sha256": "e4beddf0f69f26527e5d5d33164930d8ca17aa427c0dcda37eb01835f18321f7",
+      "olean_sha256": "6f840a9eda2f2eebcc5aa6c13735d5e1f1020e3603fb55e72ae0227f87765b1c",
+      "imports": {
+        "SolitonClassification.SixfoldSectorGluing": "7c62dcfc5ea8c3f548da5956d7b3b6edcf1d416d95bf0febb18f22a3208fc86f",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Log": "eeb197338fa6e778d86e8b51962cd9d5cc28b02747abe1e1c89d52879a7104ec"
+      },
+      "log": "'ClosedSimilarity.SixfoldSector.mirror_axis_collision' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.SeamRotationGrid",
+      "source_sha256": "ce54e4a844137b55f7889d5bd173d1bdcc6926d79f93cdccea30ffd778ffe580",
+      "olean_sha256": "2a82db8cf3243c3846e423b02a6f727ab98f0eb4f559c3456898950f90037710",
+      "imports": {
+        "SolitonClassification.MirrorAxisCollision": "6f840a9eda2f2eebcc5aa6c13735d5e1f1020e3603fb55e72ae0227f87765b1c",
+        "Mathlib.Data.Int.GCD": "93d32a7b03bbeb54e2a131d047d0ee3484ba097ab396f81563928467791d5643"
+      },
+      "log": "'ClosedSimilarity.SeamAnnulus.rational_twist_grid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.EquispacedCircleApprox",
+      "source_sha256": "332a50b43f809b97288219e29a057b04ba159e86768b9afa353e3f777933febf",
+      "olean_sha256": "5fe708772bb165f812747a4cd29dd1a0c572c1c5815b40187ca53af61794b6c7",
+      "imports": {
+        "SolitonClassification.MirrorAxisCollision": "6f840a9eda2f2eebcc5aa6c13735d5e1f1020e3603fb55e72ae0227f87765b1c",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds": "db312b8cac9b48885647c21b94e69583768e64f92a43a0532758c23ffa1e010d",
+        "Mathlib.Algebra.Order.Round": "739860f32413b42491d8c778f1ef52cb0876504579a040b400a65e7ee262af27"
+      },
+      "log": "'ClosedSimilarity.SeamAnnulus.equispaced_circle_approx' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.SeamAnnulusApprox",
+      "source_sha256": "1b926336b2f198767a284dde16572a3e351965088b0e0dc0e74751cc84b37f84",
+      "olean_sha256": "656b8a4066d9a411baa74d07af07030358ae680d9f640ec928a408ec12e692f0",
+      "imports": {
+        "SolitonClassification.EquispacedCircleApprox": "5fe708772bb165f812747a4cd29dd1a0c572c1c5815b40187ca53af61794b6c7",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance": "4dd83e72c3ae0134c72638b7bb42f79092e656e5c187028fd6d02946fde8526c"
+      },
+      "log": "'ClosedSimilarity.SeamAnnulus.annulus_hausdorff_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.SeamAnnulus.hausdorff_to_disk_le' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.RationalSeamAnnulusLimit",
+      "source_sha256": "edecef59b36922290f3c1004655005f48798e9df11e863c8d3c1056d95301319",
+      "olean_sha256": "1e55282098643ddb869e833786a713e76dafabbba8de5719d4150d3562bed036",
+      "imports": {
+        "SolitonClassification.SeamRotationGrid": "2a82db8cf3243c3846e423b02a6f727ab98f0eb4f559c3456898950f90037710",
+        "SolitonClassification.SeamAnnulusApprox": "656b8a4066d9a411baa74d07af07030358ae680d9f640ec928a408ec12e692f0"
+      },
+      "log": "'ClosedSimilarity.SeamAnnulus.hausdorff_of_rational_arc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.SeamAnnulus.tendsto_disk_of_annulus_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.IrrationalSeamAnnulus",
+      "source_sha256": "8224be42ce7ee08eeab88b0747f1906ab1d36b93e3ca61e9ce2f5264ab1d451a",
+      "olean_sha256": "2bd56fd5ff2ea22874ffb676784c828b947dd759233ba6872f7d582e3c99567e",
+      "imports": {
+        "SolitonClassification.RationalSeamAnnulusLimit": "1e55282098643ddb869e833786a713e76dafabbba8de5719d4150d3562bed036",
+        "Mathlib.Topology.Instances.AddCircle.DenseSubgroup": "c25548cea5ca7732e6cdbfb3a8847678d4fb9845a585f482e06bccbf0b60c80a",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle": "2280f33f00a9bbe8ba3761de0b8aefffa5d77d2a96641830993a415ddf9dfb2f"
+      },
+      "log": "'ClosedSimilarity.SeamAnnulus.closure_eq_annulus_of_irrational_seam' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.SeamAnnulus.irrational_half_arc_annulus' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.RadialEarlyK",
+      "source_sha256": "d93a18b972952790212ba09796d7537087d453cdf09d906b7f56805b0e937724",
+      "olean_sha256": "fdb541a8f61d93bfbe9618213cacde6857015016e3f065a96d49aca71e443f44",
+      "imports": {
+        "SolitonClassification.SixfoldActualCurvature": "53012a3ca3760d27d1bee06fadc173774aaaa843e638593124dacb40e07fd1f9"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.radialEarlyK' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.RadialEarlyP",
+      "source_sha256": "347f7e64da3495364f123597b13a54eee5666937036a8a652b35c8101cc6b28c",
+      "olean_sha256": "dad73b126bd0797729e196241771f195c8b9e74798e75a821f548d2c2ee08eda",
+      "imports": {
+        "SolitonClassification.SixfoldActualCurvature": "53012a3ca3760d27d1bee06fadc173774aaaa843e638593124dacb40e07fd1f9"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.radialEarlyP' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.RadialMiddleQ",
+      "source_sha256": "ca18ac774f48959269b1f4ae9792d5e90902e76758dea625c5b2916fcf2b7666",
+      "olean_sha256": "6cf50d0aff76ad7f20cd956ec1c338389f4a8fb16f49c15aeca7a97c7fc483cd",
+      "imports": {
+        "SolitonClassification.SixfoldActualCurvature": "53012a3ca3760d27d1bee06fadc173774aaaa843e638593124dacb40e07fd1f9"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.radialMiddleQ' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.RadialLateK",
+      "source_sha256": "2f303030ccf09283d41a6a183a8c0884975cb08223394868833bbcb008b06281",
+      "olean_sha256": "dddf24441d367de742414a53b2448eeacf28c41e245a575dad502bbc6cd30af0",
+      "imports": {
+        "SolitonClassification.RadialMiddleQ": "6cf50d0aff76ad7f20cd956ec1c338389f4a8fb16f49c15aeca7a97c7fc483cd"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.radialLateK' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.RadialLateP",
+      "source_sha256": "99757c2826cc32287a10a26aba74e0341fe270ef6e4629ea2c8654bcd5880e6b",
+      "olean_sha256": "c99430e1c7bbca574b96cf93f520801d351c8ca98b35cdffc24076b719dcf830",
+      "imports": {
+        "SolitonClassification.RadialMiddleQ": "6cf50d0aff76ad7f20cd956ec1c338389f4a8fb16f49c15aeca7a97c7fc483cd"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.radialLateP' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.NearSixfoldRadius",
+      "source_sha256": "3be639287b72397e784a2332269d7a23be6a0f0b173e84d2bd95731e0a447d5d",
+      "olean_sha256": "c083529fc6ad4cab9ad9136933d8595637fce108ef2edab86d4a47d7d31d8c6f",
+      "imports": {
+        "SolitonClassification.RadialEarlyK": "fdb541a8f61d93bfbe9618213cacde6857015016e3f065a96d49aca71e443f44",
+        "SolitonClassification.RadialEarlyP": "dad73b126bd0797729e196241771f195c8b9e74798e75a821f548d2c2ee08eda",
+        "SolitonClassification.RadialLateK": "dddf24441d367de742414a53b2448eeacf28c41e245a575dad502bbc6cd30af0",
+        "SolitonClassification.RadialLateP": "c99430e1c7bbca574b96cf93f520801d351c8ca98b35cdffc24076b719dcf830",
+        "SolitonClassification.NearSixfoldReturns": "fa7fa4a62641cb62868626bf9e10a3289f3212f9a5ed6efe17b075210d949741"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.negative_interior_support' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.radial_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.DistinctMirrorRadii",
+      "source_sha256": "1af9edfde98287acd4b3b4e0e2f09ffe1ca5a63e2c29d41db94e06cf1588e5af",
+      "olean_sha256": "77c6b3607a92ea04341578dfb024b7366e10f7c381ea7df5445d72d957cc6146",
+      "imports": {
+        "SolitonClassification.MirrorAxisCollision": "6f840a9eda2f2eebcc5aa6c13735d5e1f1020e3603fb55e72ae0227f87765b1c",
+        "SolitonClassification.RationalSeamMotion": "1da2d0fc1748faf2e608b7b6521998ebb6b47c06dda9b522c256fa102583b5bb"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.distinct_mirror_lines' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.plotted_norm_squared' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.NearSixfoldAnnulus",
+      "source_sha256": "eaae4e83b7e768b153e5be3bc295bfe180922dc726ec4e9481006c8778984e83",
+      "olean_sha256": "e76dbe9244476583b013063a15fcb8f654cff48bc3a89d8f871a406f8ddc9b0f",
+      "imports": {
+        "SolitonClassification.NearSixfoldFamilies": "c03ac99941f3a0b3cbc7a2156417292232c948939e806e7bd1ddb0c7a33c3b70",
+        "SolitonClassification.RationalSeamMotion": "1da2d0fc1748faf2e608b7b6521998ebb6b47c06dda9b522c256fa102583b5bb",
+        "SolitonClassification.IrrationalSeamAnnulus": "2bd56fd5ff2ea22874ffb676784c828b947dd759233ba6872f7d582e3c99567e",
+        "SolitonClassification.NearSixfoldRadius": "c083529fc6ad4cab9ad9136933d8595637fce108ef2edab86d4a47d7d31d8c6f",
+        "SolitonClassification.DistinctMirrorRadii": "77c6b3607a92ea04341578dfb024b7366e10f7c381ea7df5445d72d957cc6146"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.irrational_seam_branch_annulus' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.Sixfold.Tape.irrational_annulus_seam_radii' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.RationalSeamOrbit",
+      "source_sha256": "186af91a531ed2a1fa595b19e957a4144463d57ba86db39a5f05581d3a169b48",
+      "olean_sha256": "454e5d9f5a36db2b89a2b5d4f12829304336aea5b6bb56092e052dbe392a8943",
+      "imports": {
+        "SolitonClassification.RationalSeamMotion": "1da2d0fc1748faf2e608b7b6521998ebb6b47c06dda9b522c256fa102583b5bb",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Log": "eeb197338fa6e778d86e8b51962cd9d5cc28b02747abe1e1c89d52879a7104ec",
+        "Mathlib.RingTheory.Coprime.Lemmas": "e4bb8ce82a7987c55403a5d43627225efcae7ea01fd803a5c4c61e7fc4a07b59"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.nonzero_rotation_orbit_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.RationalSeamIntersections",
+      "source_sha256": "5e012fe1f9d44476104e1143a41114078379a7ee3fb452aada828aa9bbfe24a6",
+      "olean_sha256": "debfa37216cf2c6c7c4dc8bed96bdcb663a074e100d15ea58cca93d1550f8430",
+      "imports": {
+        "SolitonClassification.MirrorAxisCollision": "6f840a9eda2f2eebcc5aa6c13735d5e1f1020e3603fb55e72ae0227f87765b1c",
+        "SolitonClassification.RationalSeamMotion": "1da2d0fc1748faf2e608b7b6521998ebb6b47c06dda9b522c256fa102583b5bb",
+        "SolitonClassification.SixfoldActualHalfArc": "e727975a2b8e1726cfec939c73a53b74df7a7644b09e693084ad284ac40e5bdd",
+        "Mathlib.Data.Int.GCD": "93d32a7b03bbeb54e2a131d047d0ee3484ba097ab396f81563928467791d5643"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.intermediate_mirror_self_intersection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.NearSixfoldDoublePoints",
+      "source_sha256": "11f9933024369299541a2d9f9662157213f9e808463b0e249ef4fd960fc39d94",
+      "olean_sha256": "99d8ea865e9b2995bf0d5941e26ec1edc86707afe5924716a71fdaf08a086891",
+      "imports": {
+        "SolitonClassification.DistinctMirrorRadii": "77c6b3607a92ea04341578dfb024b7366e10f7c381ea7df5445d72d957cc6146",
+        "SolitonClassification.NearSixfoldRadius": "c083529fc6ad4cab9ad9136933d8595637fce108ef2edab86d4a47d7d31d8c6f",
+        "SolitonClassification.RationalSeamOrbit": "454e5d9f5a36db2b89a2b5d4f12829304336aea5b6bb56092e052dbe392a8943",
+        "SolitonClassification.RationalSeamIntersections": "debfa37216cf2c6c7c4dc8bed96bdcb663a074e100d15ea58cca93d1550f8430"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.Sixfold.Tape.many_double_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.NormalizedHalfArcRadius",
+      "source_sha256": "73751d22af8df3ed01dc730f0645bae4c7e0152b975e30679252f739657b2f09",
+      "olean_sha256": "2c04aa6701b1e3087afd8535b09b32af33b5e1fc50b526c74894ab4b9d2ec1bd",
+      "imports": {
+        "SolitonClassification.SixfoldSeamMotion": "5bfbc4fbd6ecc2373f2dd1a7863d05322a79acfcaff7d5898819b7d2a320818d",
+        "SolitonClassification.SixfoldSectorGluing": "7c62dcfc5ea8c3f548da5956d7b3b6edcf1d416d95bf0febb18f22a3208fc86f",
+        "SolitonClassification.Rotating.FlowJoint": "6a9c191b2ba6be724e6c626489ea04400cf0656f839c231356e8f922d82a5654"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.normalized_half_arc_radii' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification.SeamDiskPerturbation",
+      "source_sha256": "3404cabdf3db0b8fb5b112b48782d8be64d41e6461ab9801eedbbed89eb5c05b",
+      "olean_sha256": "401c4caec5567b4204cf50a46128246779e79b2d66f4956077a2598e737a0beb",
+      "imports": {
+        "SolitonClassification.RationalSeamAnnulusLimit": "1e55282098643ddb869e833786a713e76dafabbba8de5719d4150d3562bed036"
+      },
+      "log": "'ClosedSimilarity.SeamAnnulus.disk_hausdorff_of_arc_approx' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ZeroBranchDisk",
+      "source_sha256": "f5ebd786c320ae6958280bc4f8a94eee310ae262a028bab4dba76a42239445c8",
+      "olean_sha256": "e34c19e102f9b6a5715f5bc893be4947408fcb78e61850bffc602ee9245a925b",
+      "imports": {
+        "SolitonClassification.ZeroAngleVerified": "7511f5a68063abadd61e9fc72685a4cc1f0e1c5f3dfd99f57a5010715e391aab",
+        "SolitonClassification.NormalizedHalfArcRadius": "2c04aa6701b1e3087afd8535b09b32af33b5e1fc50b526c74894ab4b9d2ec1bd",
+        "SolitonClassification.SeamDiskPerturbation": "401c4caec5567b4204cf50a46128246779e79b2d66f4956077a2598e737a0beb",
+        "SolitonClassification.RationalSeamMotion": "1da2d0fc1748faf2e608b7b6521998ebb6b47c06dda9b522c256fa102583b5bb"
+      },
+      "log": "'ClosedSimilarity.AxisReturn.ZeroAngle.rational_branch_disk_distance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.AxisReturn.ZeroAngle.fixed_winding_disk_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "4b9dd6f096f282bc76437825ce6f83bbafa26a9bd9a3aaeea1a312cdb5836584",
+      "olean_sha256": "e8749b052789c57b7d681bd31601408fc6fbceb3814e9b61676573699fcd9f2e",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 161942 declarations; standard axioms only.\n"
+    }
+  ]
+}
