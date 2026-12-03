@@ -1,0 +1,35 @@
+# Position winding and the linear size of the central hole
+
+Consider the [primitive closed pure expanders](FixedWinding.md) of turning number \(p\) and denominator \(q\) from the branch through the Bernoulli lemniscate. For all sufficiently small nonzero \(\theta=p\pi/q\), the full image avoids the expansion center. Its winding about that center, with the profile orientation fixed by its signed tangent turning, is
+\[
+  p-\operatorname{sign}(p)q .
+\]
+The nearest distance to the center is \(c|\theta|+O(\theta^2)\), with \(1/5<c<5/4\). In particular the [Hausdorff disk convergence](../BernoulliDiskLimit/DiskLimit.md) at any fixed nonzero turning number has exact order \(1/q\). Along each such sequence there are at least \((3/4-o(1))q^2\) distinct spatial points with a pair of transverse preimages. The count allows points with additional preimages. These statements have written proofs below. The only numerical sign in them uses [exact rational interval arithmetic](check_center_winding.py) on the committed Lean shooting boxes.
+
+## The closest point and its first variation
+
+Write \(P,Q\) for the normal and tangential support coordinates. For arclength \(s\) along the first arc,
+\[
+ P'=-kQ,\qquad Q'=1+kP,\qquad (|X|^2)'=2Q .
+\]
+For the Bernoulli arc at \(\theta=0\), the previously verified explicit formula gives \(P=-5k^3/18,\ Q=5kk'/6\). Its curvature decreases strictly from \(3/d\) to \(-3/d\) on the open arc and has one simple zero at \(s_0=L_0/2\), where \(d=(15/2)^{1/4}\). The only zeros of \(Q\) on the closed interval are its two seams and \(s_0\). At the seams \(Q'=-2\), while \(Q'(s_0)=1\).
+
+The polynomial physical shooting equations are analytic in their inputs throughout the verified tube. Their actual terminal Jacobian is invertible by [the kernel certificate](KernelCertificate.md), so the root, duration and trajectory depend analytically on \(\theta\) locally. After using normalized time on the compact half-arc, the implicit function theorem and compactness away from the three zeros show that, for \(|\theta|\) small, only the two seams and a single analytic interior point \(s_c(\theta)\) have \(Q=0\). The derivative signs persist. Thus the radius strictly decreases and then strictly increases, and the global minimum is \(|P(s_c(\theta))|\). Every reflected or rotated copy has this same minimum.
+
+The moving-time term in the derivative of \(P(s_c(\theta))\) vanishes at \(\theta=0\), because \(P'(s_0)=-k(s_0)Q(s_0)=0\). If \(J\) is the true shooting Jacobian at zero angle, then the derivative of the seed \((d,k_0,L)\) with respect to \(\theta\) is \(J^{-1}(0,0,1)^{\mathsf T}\). Denote its first two entries by \(d',k_0'\). If \(V_d,V_k\) are the two fixed-time state sensitivity columns, then the derivative to be bounded is
+\[
+  c=(V_d(s_0))_P\,d'+(V_k(s_0))_P\,k_0' .
+\]
+The [rational checker](check_center_winding.py) uses the matrix center and error in the released [terminal bounds](../../SolitonClassification/ZeroAngleTerminal.lean) and the two [actual column enclosures at node 278](../../SolitonClassification/ZeroWide256.lean). It applies cofactors in the final row of \(J\) to bound the desired column of the inverse. Each whole column at node 278 has sup norm less than 3. That node represents half the upper-box duration, so it differs from \(s_0\) by at most \(2^{-16}\). The variational ODE has operator norm at most 17 in the verified tube. In either time direction Grönwall bounds the difference of the whole column from its node value by \(3(\exp(17/65536)-1)\), which is at most \(3x/(1-x)\) with \(x=17/65536\). With these enlargements the rational inequalities yield \(1/5<c<5/4\). The positive sign determines which side of the center is traversed. Analyticity gives the claimed expansion, and distance from the disk's center gives the matching lower Hausdorff bound.
+
+## Polar-angle lift
+
+After a fixed rotation of physical coordinates the complex position is \(z=(-P+iQ)e^{i\phi}\), where \(\phi'=k,\ \phi(0)=0,\ \phi(L)=\theta\). Its argument derivative away from zero equals \(-P/|z|^2\). Before \(s_c\), \(Q<0\), and the argument of \(-P+iQ\) starts at zero and remains in \((-\pi,0)\). After \(s_c\), \(Q>0\). The initial and terminal signs \(P(0)<0<P(L)\) persist from the Bernoulli arc. For \(\theta>0\), \(P(s_c)>0\), so the support argument crosses the negative real axis and lifts to \(-\pi\) at the terminal seam. For \(\theta<0\), \(P(s_c)<0\), so the support argument crosses the positive real axis and ends at \(+\pi\). The lifted physical polar angle thus runs from zero to \(\psi(L)=\theta-\operatorname{sign}(\theta)\pi\) on the first arc. Reflection at the terminal seam doubles this net increment. Repeating the reflected pair \(q\) times proves the position winding formula.
+
+## Transverse crossings of intermediate mirrors
+
+At the Bernoulli midpoint the lifted tangent angle \(\phi\) is \(3\pi/4\); the explicit formula is \(\phi=-3\arctan(\cos u)\) with \(u=\pi\) there. The angle at the perturbed minimum therefore tends to \(-\pi/4\) on the positive side and \(3\pi/4\) on the negative side. For \(\theta>0\) consider the arc from the minimum to the terminal seam; for \(\theta<0\) consider the arc from the initial seam to the minimum. On either chosen arc the radius is strictly monotone, and the absolute net polar angle tends to \(3\pi/4\).
+
+On the chosen open arc \(P\) has constant nonzero sign for sufficiently small \(|\theta|\). To see this, let \(s_k\) be the unique inflection. Its zero is simple at \(\theta=0\), so both \(s_c\) and \(s_k\) vary analytically from \(s_0\) and differ by \(O(|\theta|)\). Between them \(k,Q=O(|\theta|)\) by the mean value theorem; hence \(P\) changes by only \(O(|\theta|^3)\) there. At \(s_c\) the signed leading term is \(c\theta\). For \(\theta>0\), beyond both \(s_c,s_k\), \(P'=-kQ>0\). For \(\theta<0\), before both \(s_c,s_k\), \(P'=-kQ>0\), so \(P\) stays negative to the left. These observations also cover either possible ordering of \(s_c,s_k\).
+
+The symmetry group supplies reflection in every line of angle \(j\pi/q\) with the initial seam as reference: the powers of rotation through \(2p\pi/q\) are the complete \(q\)-element rotation group. The chosen polar interval contains \((3/4-o(1))q\) strict intermediate grid angles as \(\theta\to0,\ q\to\infty\). Each such angle is attained within the chosen open arc. At this point \(Q\ne0\) and \(P\ne0\), so neither the radial nor angular component of the tangent vanishes. Reflection in the line provides a different transverse branch through the same point. The two labels belong to opposite half-arcs modulo the primitive period because the selected parameter lies strictly between seams. There are \(q\) distinct rotated copies at this radius, and grid points from different chosen angles have different radii. This proves the stated lower bound. At any strictly intermediate radius there are at most two inverse labels on the whole first arc, so allowing both rotations and reflection gives at most four labels for any spatial point at that radius.
