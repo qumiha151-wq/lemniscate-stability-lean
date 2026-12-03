@@ -1,3 +1,5 @@
+import Migration.GeometricJacobiPairing
+import Migration.SimpsonEndpoint
 import Migration.JacobiTransportCertified
 import Migration.ClosedReferenceDefect
 import Migration.NormalPathSupLine
