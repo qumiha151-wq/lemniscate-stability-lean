@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.IncreasingRecordIndex
 import LengthGrowth.ActualFlow.IndexPartition
 import LengthGrowth.ActualFlow.RectangularJacobiFields
 import LengthGrowth.ActualFlow.GraphHessianCoercivity
