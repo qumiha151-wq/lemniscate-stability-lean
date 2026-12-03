@@ -1,0 +1,64 @@
+{
+  "base_commit": "f5188a7eef7265eeaa657025768ef363402c7370",
+  "base_manifest_sha256": "93c64a337366a42fe37a9ac89ade7773aaaffbed52735ae61312a1db6144a6cb",
+  "previous_declarations": 193884,
+  "audited_declarations": 193911,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "SolitonClassification.RadialTurnJets",
+      "source_sha256": "d399d23cdb7c84773a703e81fea710387d7c80809d704bdbc32264044ea8fced",
+      "olean_sha256": "5be6810e395355ba88841e78764da24fc77f7d1a80299c4cb424075a49f8a32e",
+      "direct_imports": {
+        "SolitonClassification.OneSignCurvature": "7282cca49a4e0965513059c0efb94273b9876671b66b9a0c22e083c8609e689a",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs": "62ef53cc568ab11f36033fee6e858009fb8b11af93c5628370513e632dd17a95"
+      },
+      "log": "'ClosedSimilarity.RadialTurns.flat_radius_and_curvature_jets' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.RadialTurnReflection",
+      "source_sha256": "073ab0ac9990a3feb7b476f5b665a428285b237a8d6092e4d8e4828dd8351022",
+      "olean_sha256": "f7269c8d0884d8b52f7d012e9a537b84564a68a423d36ba30b24e1b63e037ef2",
+      "direct_imports": {
+        "SolitonClassification.RadialTurnJets": "5be6810e395355ba88841e78764da24fc77f7d1a80299c4cb424075a49f8a32e",
+        "SolitonClassification.ReflectedMarker": "f30f5034baa235e4f738df841d2db16546baf2c1277a5522a900ebbfb0b5b830"
+      },
+      "log": "'ClosedSimilarity.RadialTurns.pure_turn_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.RadialTurns.flat_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.RadialBranchMatching",
+      "source_sha256": "0ccfc3a16f8216832b3745cefdaa95a5d86df4d7429921306420dd2462a41c15",
+      "olean_sha256": "f5315b2eabe4c1d84f7cf91b81bcf7bbe48c67da6a19f2cb3bd92d2291a9fe5c",
+      "direct_imports": {
+        "SolitonClassification.RadialTurnReflection": "f7269c8d0884d8b52f7d012e9a537b84564a68a423d36ba30b24e1b63e037ef2"
+      },
+      "log": "'ClosedSimilarity.RadialTurns.rigidity_of_matching_radial_branches' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.RadialTurns.rigidity_of_matching_normal_support' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.MirrorCurvaturePhases",
+      "source_sha256": "12311b8e3e1022093e1e67999c043c1be861b3d231f5c65597012e8fa6d30256",
+      "olean_sha256": "fcf2109b66dd70681c1fa79da584bb856b9291be3b30cc9c00daa4aa9838e705",
+      "direct_imports": {
+        "SolitonClassification.ScalarReflection": "167849e25f7567a575d78b193b9222de2005ae7050539ddfcaeae539891e83bb"
+      },
+      "log": "'ClosedSimilarity.ScalarReconstruction.no_mirror_phase_of_rotation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "47369f0dd12cdea57d5c22bf7c7abc4d29750b9049ee281b83218a637ce5c4ce",
+      "olean_sha256": "f6995d50b72fddc0a7c3be06def7d084036a68b214e0b9c4068834b07231a839",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 193911 declarations; standard axioms only."
+    }
+  ],
+  "scope": "Physical seventh-order radial and fifth-order curvature derivatives, global support uniqueness and reflection, and rigidity from a regular differentiable opposite-branch pairing are kernel theorems. Construction of the equal-radius pairing at arbitrary turns and its asymptotic expansion are proved in the accompanying note."
+}
