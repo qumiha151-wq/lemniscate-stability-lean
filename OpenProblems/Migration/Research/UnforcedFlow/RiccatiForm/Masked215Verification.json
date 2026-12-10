@@ -1,0 +1,147 @@
+{
+  "base_commit": "4011327d76b9189e1f25ae44956f34d0912cc9f6",
+  "previous_declarations": 10762,
+  "audited_declarations": 10888,
+  "records": [
+    {
+      "module": "Migration.FourierDigitMask",
+      "source_sha256": "9ffcecd544c5f57d947d6fb8d0f2267f9e2c0a73fd1cc5fb1f10aab73e65875b",
+      "olean_sha256": "f51b325c86fe980ce5ef0326c0e23f9350d2ddc65ee36ca73ac77d33198a347c",
+      "direct_imports": {
+        "Migration.BalancedFourier": "c69b708d6257efe573be6df5c88b6c373ea6e4716a8faed0e838281995430bfe"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.CrossRaw.digit_mask' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierFastNorm",
+      "source_sha256": "a7c58690f33a5b086d73d5d5927700a57d24b3bc7d4931afb61074df27e9634a",
+      "olean_sha256": "d876ecea90df19338bdda03f441caa0a1f55f21c70f8a2b42a5c8b5ef6b15b9c",
+      "direct_imports": {
+        "Migration.FourierDigitMask": "f51b325c86fe980ce5ef0326c0e23f9350d2ddc65ee36ca73ac77d33198a347c",
+        "Mathlib.Data.Nat.ModEq": "dae75de9f3ceebd4012a24162360881c110028f71b44b1568de1092a4222c5db"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.CrossRaw.norm_eq_fast' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierFastWeight",
+      "source_sha256": "e5a71b1420b291d08e3c693d5f5c04473f38dc68d402fda2d1ca56b5a7da86cf",
+      "olean_sha256": "369970b6137d727a3f4109f97cd6c787f4b6a0360fa390c768936e831070ea2c",
+      "direct_imports": {
+        "Migration.FourierFastNorm": "d876ecea90df19338bdda03f441caa0a1f55f21c70f8a2b42a5c8b5ef6b15b9c",
+        "Migration.FourierPackedDiagonalSource": "8c58bb6bf2cfe3818f78acf96e87609d5b342d939de752afed22f371fd4516b4"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.CrossRaw.weight_using_masks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierZero170to175",
+      "source_sha256": "f4aaff2a0e6051375d39b3b1f08d8d06d8cb303e1628f6fdb2d1b1840359cd8a",
+      "olean_sha256": "862f706d386f2e9a313ea87a51aada9c86409f3afb4ede7c3b0c596092e01d56",
+      "direct_imports": {
+        "Migration.FourierBatch170to226": "2e334e4b11efa9f67613c74f92a84391fdf692a27594e58906b7d9c54b456ff3",
+        "Migration.FourierRegisteredSpectrum": "91d25cc05f5cc39225a709a15116b31095e3419a1e3da4f27ddbeeee05b97c07"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.SourceBatch170to226.all_zero' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierSpectrum170to226",
+      "source_sha256": "906ed613e53a211ac63b5b92e9f9ee4de88267ba2bb9b93baf426127d375c19b",
+      "olean_sha256": "4bb8d656014c5239af1bc38f6d84f221e9704066447dd58d3a521c7e9f9716c1",
+      "direct_imports": {
+        "Migration.FourierZero170to175": "862f706d386f2e9a313ea87a51aada9c86409f3afb4ede7c3b0c596092e01d56"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.SourceBatch170to226.registered_spectrum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierCross219",
+      "source_sha256": "79ba3f6385fd1551021ff017a8034cadba093578d9fb8161e0a0a858b6d51c1f",
+      "olean_sha256": "12fcb47bfb4b39671222bdca12498841f223e25435f474eb599ba3ba810822de",
+      "direct_imports": {
+        "Migration.FourierFastWeight": "369970b6137d727a3f4109f97cd6c787f4b6a0360fa390c768936e831070ea2c",
+        "Migration.FourierCross225Pointwise": "8fb01890535c6562bd6d0b2641e75ffe07f2be8219d5c48bdc74afdf65246859",
+        "Migration.FourierZeroCoverage176to226": "edefa91ffa88c3e39162e16e04650d96c27c2f39b25f0d2f2ca4256b2b30bc3c"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source219.raw_cross_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierCross218",
+      "source_sha256": "17a9147cc21f2ef2a293f69693a25f0fc0c2896e59e1486c0e9bdea3eb5f7663",
+      "olean_sha256": "70536f4ead0565722b690b3803f2dd7a32cf7750479b319dd477034c19b1e5d8",
+      "direct_imports": {
+        "Migration.FourierFastWeight": "369970b6137d727a3f4109f97cd6c787f4b6a0360fa390c768936e831070ea2c",
+        "Migration.FourierCross225Pointwise": "8fb01890535c6562bd6d0b2641e75ffe07f2be8219d5c48bdc74afdf65246859",
+        "Migration.FourierZeroCoverage176to226": "edefa91ffa88c3e39162e16e04650d96c27c2f39b25f0d2f2ca4256b2b30bc3c"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source218.raw_cross_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierCross217",
+      "source_sha256": "7d1635fccf7ca61342ba0f05f46da29d45d6e1237fe8a0b743ee3b772354c204",
+      "olean_sha256": "689c45ecdcd50ae41be1aafe4b6503e989882d08df6d6701c585173fc529ab5a",
+      "direct_imports": {
+        "Migration.FourierFastWeight": "369970b6137d727a3f4109f97cd6c787f4b6a0360fa390c768936e831070ea2c",
+        "Migration.FourierCross225Pointwise": "8fb01890535c6562bd6d0b2641e75ffe07f2be8219d5c48bdc74afdf65246859",
+        "Migration.FourierZeroCoverage176to226": "edefa91ffa88c3e39162e16e04650d96c27c2f39b25f0d2f2ca4256b2b30bc3c"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source217.raw_cross_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierCross216",
+      "source_sha256": "5f7ca524999f7fa1b424d26618f73e4f7d10ad8911de889aafd4aed4ad2779d6",
+      "olean_sha256": "93b223bca4cc89973ab40f503758a314455d894c4017bc27cdb4fe61c49d5c1f",
+      "direct_imports": {
+        "Migration.FourierFastWeight": "369970b6137d727a3f4109f97cd6c787f4b6a0360fa390c768936e831070ea2c",
+        "Migration.FourierCross225Pointwise": "8fb01890535c6562bd6d0b2641e75ffe07f2be8219d5c48bdc74afdf65246859",
+        "Migration.FourierZeroCoverage176to226": "edefa91ffa88c3e39162e16e04650d96c27c2f39b25f0d2f2ca4256b2b30bc3c"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source216.raw_cross_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierCross215",
+      "source_sha256": "e51bbce5f2d84e4de915bf9d32b4c91c0faa791cc53239cb250e98d7ebb2bf7e",
+      "olean_sha256": "beae4f9f044fe7d5d60bce7f11a829b5d29590feb8ae9b1e7463905013e25afd",
+      "direct_imports": {
+        "Migration.FourierFastWeight": "369970b6137d727a3f4109f97cd6c787f4b6a0360fa390c768936e831070ea2c",
+        "Migration.FourierCross225Pointwise": "8fb01890535c6562bd6d0b2641e75ffe07f2be8219d5c48bdc74afdf65246859",
+        "Migration.FourierZeroCoverage176to226": "edefa91ffa88c3e39162e16e04650d96c27c2f39b25f0d2f2ca4256b2b30bc3c"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source215.raw_cross_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierDiagonals225",
+      "source_sha256": "f1af1ee63327ad388c002dec425cd061abe9041536d8865ae9a7983e6da6971c",
+      "olean_sha256": "3d68ae57c35b12cfc9308fcb9167342c67aed46cc4b0cabf960a3828c90a9dee",
+      "direct_imports": {
+        "Migration.FourierFastWeight": "369970b6137d727a3f4109f97cd6c787f4b6a0360fa390c768936e831070ea2c",
+        "Migration.FourierCross225Pointwise": "8fb01890535c6562bd6d0b2641e75ffe07f2be8219d5c48bdc74afdf65246859",
+        "Migration.FourierRegisteredSpectrum": "91d25cc05f5cc39225a709a15116b31095e3419a1e3da4f27ddbeeee05b97c07"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source225.top_weight_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FourierSpectrum225",
+      "source_sha256": "3f3b1fadb61322346ce2fb090ee160df6f8f84b9c2aff84e91826476bcd60545",
+      "olean_sha256": "3f1aa46357ec03a95dfcf913d768973986d7b15d42908f1d42c72e8d9ab9ccd8",
+      "direct_imports": {
+        "Migration.FourierDiagonals225": "3d68ae57c35b12cfc9308fcb9167342c67aed46cc4b0cabf960a3828c90a9dee"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Source225.periodic_spectrum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "0518ea1a12f354773d0cfc109f32937db93bb60e28c5b03077a4dd03ca0589d4",
+      "olean_sha256": "86f0baf9199fea87920c4012a09bfed8cafe13f301b45845b8db889ae90d2854",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 10888 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

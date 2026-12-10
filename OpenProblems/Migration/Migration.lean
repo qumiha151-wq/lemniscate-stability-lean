@@ -1,3 +1,12 @@
+import Migration.FourierZero170to175
+import Migration.FourierSpectrum170to226
+import Migration.FourierCross219
+import Migration.FourierCross218
+import Migration.FourierCross217
+import Migration.FourierCross216
+import Migration.FourierCross215
+import Migration.FourierDiagonals225
+import Migration.FourierSpectrum225
 import Migration.RestartRealAngle
 import Migration.RestartDuhamelStrong
 import Migration.FourierCross223
