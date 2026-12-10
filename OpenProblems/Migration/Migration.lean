@@ -1,3 +1,4 @@
+import Migration.RestartDuhamelMatchedCurve
 import Migration.RestartFieldBridge
 import Migration.RestartDuhamelNative
 import Migration.RestartDuhamelFromPDE

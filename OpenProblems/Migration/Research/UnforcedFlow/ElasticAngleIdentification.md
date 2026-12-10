@@ -1,0 +1,11 @@
+# Identifying the Fourier trajectory of an elastic curve
+
+Start with a smooth immersion whose normal velocity is the negative elastic force. Write its unit tangent as \(e^{i\theta}\). Use a uniform arclength coordinate \(x\) of period \(2\pi\), with \(\rho=L/(2\pi)\). On a closed native time interval let the lifted tangent angle be periodic and have the regularity in the [closed-slab theorem](FourierProjection.md). The physical clock satisfies \(dt/d\tau=\rho^4\).
+
+Set \(v=\theta_x,\ w=\theta_{xx},\ H=w^2-v^4/2\). Choose the periodic primitive \(P\) by \(P_x=H-\langle H\rangle,\ \langle P\rangle=0\), and use tangential velocity \((P-vw)/\rho^3\). In these coordinates the **actual Fourier coefficients** \(x_n=(1+n^2)\widehat\theta_n\) satisfy the Picard integral equation for their own initial values. The theorem starts from geometric normal velocity, uniform speed, the angle lift, clock, gauge, and regularity of the spatial fields. It derives both the pointwise angular PDE and every modal differential and integral identity. [Geometric endpoint theorem](../../Migration/RestartDuhamelMatchedCurve.lean)
+
+In detail, differentiation of the true unit normal gives the angular time derivative. Differentiation of the spatial lift gives all the angular derivatives in the physical force gradient. The clock produces the term \(-\theta_{xxxx}-(5/2)v^2w+vP\). [Derivation in the lifted uniform gauge](../../Migration/RestartDuhamelLiftedGauge.lean)
+
+The closed-slab realization puts the weighted coefficients in the summable path space. Fourier inversion then identifies the reconstructed angle with the original periodic angle at every point. The Fourier coefficient of each nonlinear product and that of the normalized primitive are obtained from the spatial fields. Finally, projection followed by integration in time yields the Picard identity up to both endpoints. [Classical angular endpoint](../../Migration/RestartDuhamelMatched.lean) · [Spatial nonlinear identification](AngularFieldReconstruction.md)
+
+For the closed migration example, the forward family must still be placed in these coordinates and the physical interval estimates must be connected to every restart. The theorem gives a geometric identification step applicable whenever its stated coordinate and regularity hypotheses hold.
