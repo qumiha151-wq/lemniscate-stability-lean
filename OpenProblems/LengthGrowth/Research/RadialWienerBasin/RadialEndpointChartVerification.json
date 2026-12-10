@@ -1,0 +1,88 @@
+{
+  "base_commit": "74d29051bcfc84832887ae342506200c23068872",
+  "previous_declarations": 3545,
+  "audited_declarations": 3599,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.RadialTransversality",
+      "source_sha256": "9e523e97dc9bcfa4004a4fd5d9a2b2022c39fd506ee3e026b5e82b1d259ea3b8",
+      "olean_sha256": "3e30a4a91eee801222ba2b2b0ab812ad6ce07b8e494512dee8334b723c8eff35",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialLengthLimit": "90996d71eede7f8d4e9666d1bd793804f8c1458a2080575f89f0f97f12a4db93"
+      },
+      "log": "'LengthGrowth.RadialWiener.material_chart_margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RadialWiener.material_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialPhaseUpdate",
+      "source_sha256": "e14d7ad0b054baec87cfac4b9dc333b546c954d4900b8509a53221411d50694c",
+      "olean_sha256": "56ca462c23438eb5dbec3e9150118abe5fa998ca69e1f4ed3718e54becb9636d",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialPolarGeometry": "3024686d80e2646b10ff8ab443b08bea8ab15d1fcad1747d9ffebd66b0d9bbd5",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv": "e00dc0eeb2dd62833b3c7010a30ffcc46f09f4d8eb792ca92ea021bf21e1f205"
+      },
+      "log": "'LengthGrowth.RadialWiener.smooth_phase_update' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialPhaseInverse",
+      "source_sha256": "68052f980ac7cbb6aa9a597d8b333fc2767e62d3457e2816b27235b17af123e6",
+      "olean_sha256": "97eabb39f1e2e85c71c7455efa21c9fad0e4ec6e2a63bc607f4fbd324d7ffb35",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialPhaseUpdate": "56ca462c23438eb5dbec3e9150118abe5fa998ca69e1f4ed3718e54becb9636d",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff": "c2aec675b92ba90fd9d6ab571c1dbccfc27b42b4e3ae675c619b63bda1cb3d95",
+        "LengthGrowth.ActualFlow.ArclengthCoordinate": "396b62c054a3e58078ba4e25515c672461286fba10b7f9f318fa18990e86384c"
+      },
+      "log": "'LengthGrowth.RadialWiener.joint_smooth_phase_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialEndpointWindow",
+      "source_sha256": "b61903c581e378e0591c47de8a53cd5b9b5cacef7ec2b96ccb597b7082bd9e89",
+      "olean_sha256": "45e694cbfb2e7bbc1a78b59bcb5860139c59fd9a090d14946063615768a07ead",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialTransversality": "3e30a4a91eee801222ba2b2b0ab812ad6ce07b8e494512dee8334b723c8eff35",
+        "LengthGrowth.ActualFlow.RadialPhaseInverse": "97eabb39f1e2e85c71c7455efa21c9fad0e4ec6e2a63bc607f4fbd324d7ffb35",
+        "Mathlib.Algebra.Order.ToIntervalMod": "66697070a4d8a4078939f68db4f58bd229af860dbf3e1b93b54b69e57cb18d6b",
+        "Mathlib.Analysis.InnerProductSpace.Calculus": "3302b7d79d08283b2aea712cd9ac1eb947bf7bd071197288e0c83caff17cc3e4"
+      },
+      "log": "'LengthGrowth.RadialWiener.endpoint_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RadialWiener.phase_derivative_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialEndpointContinuation",
+      "source_sha256": "2fe21d197e3b255b7206ef4317d345171289c4e73c21c1d0c11239c779b22a1c",
+      "olean_sha256": "6131babff194e48be3799a9fdd2ef9000d07a7a81c01929729dbb4e6ad1c98fd",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialEndpointWindow": "45e694cbfb2e7bbc1a78b59bcb5860139c59fd9a090d14946063615768a07ead"
+      },
+      "log": "'LengthGrowth.RadialWiener.extend_material_polar_chart' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialForwardEndpoint",
+      "source_sha256": "8f716ab0808588a9476e154fafbf828f856d2332eedc42dffedebeb8b13b0d85",
+      "olean_sha256": "927e0b4e00df155f47875a136d6e3873b411598efa200ba1af0c0908699cbd4a",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialEndpointContinuation": "6131babff194e48be3799a9fdd2ef9000d07a7a81c01929729dbb4e6ad1c98fd",
+        "LengthGrowth.ActualFlow.ForwardGeometry": "a2f31d835f07b80358ad3cd452a576b3d6eda57789747038b0780ba18cd6f00f"
+      },
+      "log": "'LengthGrowth.RadialWiener.forward_chart_across_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "001b355bc4dfa5689425a7a25108bae7bd9635bfec07c4c70c505c0986e5a96f",
+      "olean_sha256": "6198e4a24d77806a2b2a35b161e9b429265e9a5fda71536a4f9906c7b5fd7485",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 3599 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "RadialEndpointChart.md": "76a01c6d0ea4e434c081a2ab17e8ea440e242d1a95370e2dfada429cbde8c94e"
+  }
+}
