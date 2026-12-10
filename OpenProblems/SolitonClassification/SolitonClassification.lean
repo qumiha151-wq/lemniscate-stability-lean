@@ -1,3 +1,4 @@
+import SolitonClassification.AlignedTurning
 import SolitonClassification.MaterialShortening
 import SolitonClassification.ReturnTurnBound
 import SolitonClassification.OppositeForceCrossing
