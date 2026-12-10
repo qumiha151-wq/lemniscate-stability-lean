@@ -1,3 +1,5 @@
+import Migration.FourierCross225Pointwise
+import Migration.FourierCross224
 import Migration.FourierRegisteredSpectrum
 import Migration.FourierRealSourceMargin
 import Migration.FourierBatch176to226
