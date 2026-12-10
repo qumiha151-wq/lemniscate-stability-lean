@@ -1,3 +1,4 @@
+import SolitonClassification.NashCircleGenerators
 import SolitonClassification.NashAllTurnsRigidity
 import SolitonClassification.JointAllTurnsRigidity
 import SolitonClassification.JointOneTurnRigidity
