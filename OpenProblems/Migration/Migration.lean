@@ -1,3 +1,4 @@
+import Migration.GeometricFullComparison
 import Migration.FourierPhysicalSegment197to226
 import Migration.FourierFallbackWiener
 import Migration.FourierSharedMatrix150
