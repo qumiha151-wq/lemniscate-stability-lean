@@ -1,0 +1,15 @@
+import Migration.FourierRawData
+
+namespace MigrationGeometry.NormalJacobi.Rounding.Input.Source186
+
+def vSpec : Spec := ⟨1,41666,4096,144115188075855872,4398046511104⟩
+def wSpec : Spec := ⟨2,41666,4096,144115188075855872,4398046511104⟩
+def jSpec : Spec := ⟨3,41666,4096,144115188075855872,4398046511104⟩
+def cSpec : Spec := ⟨0,41666,4096,4398046511104,4398046511104⟩
+def bSpec : Spec := ⟨0,41666,4096,4398046511104,4398046511104⟩
+def aSpec : Spec := ⟨0,41666,4096,4398046511104,4398046511104⟩
+def dcSpec : Spec := ⟨1,41666,4096,4398046511104,4398046511104⟩
+def dbSpec : Spec := ⟨1,41666,4096,4398046511104,4398046511104⟩
+def daSpec : Spec := ⟨1,41666,4096,4398046511104,4398046511104⟩
+
+end MigrationGeometry.NormalJacobi.Rounding.Input.Source186
