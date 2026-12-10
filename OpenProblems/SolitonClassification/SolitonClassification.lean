@@ -1,3 +1,4 @@
+import SolitonClassification.CenteredLeafStress
 import SolitonClassification.AlignedTurning
 import SolitonClassification.MaterialShortening
 import SolitonClassification.ReturnTurnBound
