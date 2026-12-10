@@ -1,0 +1,58 @@
+{
+  "base_commit": "926bd1591bf42ce9e702e4b145ffaa10a72898e6",
+  "previous_declarations": 13130,
+  "audited_declarations": 13184,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.RestartMaterialInverse",
+      "source_sha256": "8fcc279132be333a2cde5b946f6c98f7c54f0c457d99c3f2adccd0ee3af22cc1",
+      "olean_sha256": "ab4dd82fdd0bda8e01b896fc9b57fef9d06ba6a5543e2f25a4dd639ef3bbe15a",
+      "direct_imports": {
+        "Migration.RestartMaterialPrimitive": "50f4a1072e3396c348f0f154f9cb1c957e2d8a54e5aea8281cedd6e0a8c8d9b6",
+        "Migration.LowDefectMaterialModes": "1bf849a3cc67cda3063e8798305a1c7daecf9dd3aba03cb42a732df4e1439582",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff": "c2aec675b92ba90fd9d6ab571c1dbccfc27b42b4e3ae675c619b63bda1cb3d95"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialGauge.invArc_joint_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartMaterialUniform",
+      "source_sha256": "669a4b7d49cef22f8a70fc4683b6429f24aef8c4dda21a84fc5c52bc30621a51",
+      "olean_sha256": "8f07ccd8589eb0d3988864e8e6ecde7be52c269a1d612968a7798a037a8c4c39",
+      "direct_imports": {
+        "Migration.RestartMaterialInverse": "ab4dd82fdd0bda8e01b896fc9b57fef9d06ba6a5543e2f25a4dd639ef3bbe15a",
+        "Migration.RestartMaterialNormal": "15d48e50c4562ec87bb3caa113afa269466a6d3b574213f360d8b04253f35891"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialGauge.uniformMap_speed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.MaterialGauge.uniformMap_elastic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartMaterialNormalized",
+      "source_sha256": "ead358bd6ceda7927721864377ae9b35970fb91f079d9bf3f56d8e953bbff573",
+      "olean_sha256": "f6bbac37de81eab9ec23cebc66b62f391788eb4eb831cd6395df25bb139f6c53",
+      "direct_imports": {
+        "Migration.RestartMaterialUniform": "8f07ccd8589eb0d3988864e8e6ecde7be52c269a1d612968a7798a037a8c4c39",
+        "Migration.RestartGaugePhase": "14f807a79431d211cab13789fdc98e28aaee43f8e9096f937863d4a9863a17ae"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialGauge.normalized_immersion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "512b3c73e00d48a27e1469206819c300f746434125da66f42cbaa9eebbf09148",
+      "olean_sha256": "8d35bc8c5f504ae06ff10ee2e3ed3172abb1a22799d69dc37e23d7d3212c5db9",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 13184 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "MaterialSpacetimeInverse.md": "a429d24442c3d52a674bdbea714a39c2ab7c52bdf4306497c8908e35fe51d81a"
+  }
+}
