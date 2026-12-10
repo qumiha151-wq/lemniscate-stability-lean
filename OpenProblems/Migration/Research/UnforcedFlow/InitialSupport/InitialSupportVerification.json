@@ -1,0 +1,56 @@
+{
+  "base_commit": "34e0e951886f34894874255e9edb4da9e47ef4b4",
+  "previous_declarations": 19893,
+  "audited_declarations": 19905,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.ReferenceTangentComparison",
+      "source_sha256": "ad403c21ea915501a57466ddd8c71704e14e12892ff28098217e6ee15303d57e",
+      "olean_sha256": "2f2b713bbcfb2cf21139e085bfb9b999938b82baa1213ee2bc5e5cd1a0ef1972",
+      "direct_imports": {
+        "Migration.ReferenceGeometry": "18f8c20361b38bbe384651c6733333e1c0fcdfc21cb59a05de5176af4b5a662c"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.tangent_comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ReferenceHeightMean",
+      "source_sha256": "5668f0c8f2291bd5b90f6d22836e57b78ae83a612ccd950f4e6b0aadb74111f3",
+      "olean_sha256": "dbd4d13b60a5dc87cef69b6eaf2fe6ed378dc8d9d7d42a58625cc95eae8954a6",
+      "direct_imports": {
+        "Migration.ReferenceTangentComparison": "2f2b713bbcfb2cf21139e085bfb9b999938b82baa1213ee2bc5e5cd1a0ef1972"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.height_integral_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.zero_mean_range' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ReferenceSupportComparison",
+      "source_sha256": "5f60488c563e6ad9690fe5dcba5c51e70c15095987bd54bbd9b367460598e0dd",
+      "olean_sha256": "4fd0e9e98b4521b694cd1510e1f526d3e1a08540bb15153704b42893ad02566f",
+      "direct_imports": {
+        "Migration.ReferenceHeightMean": "dbd4d13b60a5dc87cef69b6eaf2fe6ed378dc8d9d7d42a58625cc95eae8954a6"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.support_of_tests' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "e7bf1915b4deff2420e028014b37110582fdab709fa4e9bfcaa17157161c4268",
+      "olean_sha256": "a001d8a6274aac37dfd0ed0605e288797fb505ebf9068af3f5c18c978d3b3247",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 19905 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "InitialSupport.md": "dfd6ca3988e5df06e36bb21f163f15b26dab6e2a6eb4368ac23f74363bd05497",
+    "certificate.py": "5fc263159262b7d36ca1776e0c28735a8d5134ee2ff63386bb49fa738e8123e2",
+    "support_witness.json": "c9f976096c9fcc23dbdda9f5b9907b9e6914bda0fb7f9d1bb5850480636ae8ea"
+  }
+}
