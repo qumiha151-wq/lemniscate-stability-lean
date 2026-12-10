@@ -1,3 +1,4 @@
+import Migration.RestartFieldBridge
 import Migration.RestartDuhamelNative
 import Migration.RestartDuhamelFromPDE
 import Migration.FourierZero170to175

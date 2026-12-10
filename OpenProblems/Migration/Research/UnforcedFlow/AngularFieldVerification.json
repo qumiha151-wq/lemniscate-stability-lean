@@ -1,0 +1,96 @@
+{
+  "base_commit": "0f314af65441db786e5338328091a7a1b2186867",
+  "previous_declarations": 10967,
+  "audited_declarations": 11033,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.RestartFieldProduct",
+      "source_sha256": "af50b1dc5e608a2e3a06d4e43648d59f10c4f9e63ab43faf7d52c0b1875770f3",
+      "olean_sha256": "462554436e7d043c42139474d8eee1914db8873b7f59840fc6fb45ab2a93f665",
+      "direct_imports": {
+        "Migration.RestartRealAngle": "ad42361fd6d0d659cf33c5b39e7bc33ccb426d94703b4074156fe097be20bdb0"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Field.field_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartFieldDifferential",
+      "source_sha256": "fd20f1a24220b827441ee5b6c65091d4f4431154eb7447e7df670780166e8170",
+      "olean_sha256": "b97e997b78d59ceb09b0d8610782dc61bacbf403c9df11d105d9a1b448712b2e",
+      "direct_imports": {
+        "Migration.RestartFieldProduct": "462554436e7d043c42139474d8eee1914db8873b7f59840fc6fb45ab2a93f665",
+        "Mathlib.Analysis.Calculus.SmoothSeries": "27211090feb06de92d4173acc2f6e8965ce15cd15741323dec0483abdd37ba1d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Field.first_angle_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Field.second_angle_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartFieldCoefficient",
+      "source_sha256": "3f288349cd92fc259a17ac13e1387b4d1a6a6cf38aa2716085553737e85dc527",
+      "olean_sha256": "b393310323187d92e9256061c021d2fbf3f971d269a078884fad200c6b136717",
+      "direct_imports": {
+        "Migration.RestartFieldProduct": "462554436e7d043c42139474d8eee1914db8873b7f59840fc6fb45ab2a93f665",
+        "Mathlib.Analysis.Fourier.AddCircle": "88471b5074c6f8b2811a33989404d173eeae76cd5f8cc5e32b3aaccfe2f2c733",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence": "bc2ae74dc87df3f34a4fb382b8233c8e8e267013da7126941acf3bcd659277e3"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Field.coeff_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartFieldPrimitive",
+      "source_sha256": "c3a69271be5e2c55362797f3f3fc38ef16538277999d9e1eeecae2a5c13a2b48",
+      "olean_sha256": "585b14633483005ab836e83b822045a9d0a4213820b41276200d58df51edd5fc",
+      "direct_imports": {
+        "Migration.RestartFieldDifferential": "b97e997b78d59ceb09b0d8610782dc61bacbf403c9df11d105d9a1b448712b2e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Field.primitive_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Field.polynomial_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartFieldAngular",
+      "source_sha256": "bf5ba34bd6ebad92d804c5c4ffb54b8456d1631e2bb220db660ae9524621064f",
+      "olean_sha256": "fd2042d1a4efc321fa5be3e4ced9b2ebdd9e282ba9c10c5a5207745ff86fa7c2",
+      "direct_imports": {
+        "Migration.RestartFieldCoefficient": "b393310323187d92e9256061c021d2fbf3f971d269a078884fad200c6b136717",
+        "Migration.RestartFieldPrimitive": "585b14633483005ab836e83b822045a9d0a4213820b41276200d58df51edd5fc"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Field.coeff_physical_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartFieldInversion",
+      "source_sha256": "adc60b3a8af0647e5c9587b0ca86d535cdbf68de31cf852dc4b53a7de161f05d",
+      "olean_sha256": "f3b8238d3a8003bb682e4a430e111d141058bb558b5dc34b06322278da92318d",
+      "direct_imports": {
+        "Migration.RestartFieldCoefficient": "b393310323187d92e9256061c021d2fbf3f971d269a078884fad200c6b136717",
+        "Migration.RestartFieldDifferential": "b97e997b78d59ceb09b0d8610782dc61bacbf403c9df11d105d9a1b448712b2e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Field.angle_of_weighted_coeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartFieldBridge",
+      "source_sha256": "f185671ab465bf06793fd8dc203f165acbd4de2f4784f705f27c21863124d517",
+      "olean_sha256": "da1b87e073726e82dabce830b8e7ac132fa36a014bbc62b07f34d49091848035",
+      "direct_imports": {
+        "Migration.RestartFieldInversion": "f3b8238d3a8003bb682e4a430e111d141058bb558b5dc34b06322278da92318d",
+        "Migration.RestartFieldAngular": "fd2042d1a4efc321fa5be3e4ced9b2ebdd9e282ba9c10c5a5207745ff86fa7c2"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Field.coeff_rhs_of_angle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "a73bd30133d71c698132584fb0e1a94f3c6fc2824ab492cc87d1358c7c2d766b",
+      "olean_sha256": "0178b7f30162e3d7a3491e0c7ee51cbf499bb6bf168cfe2f288394d22740bd55",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 11033 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "AngularFieldReconstruction.md": "370e78612b36d17315409b1be920831d853f6a191852bb9392c841f1b3fac5ca"
+  }
+}
