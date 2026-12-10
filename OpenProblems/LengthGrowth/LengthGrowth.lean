@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.ClosedStressAlignment
 import LengthGrowth.ActualFlow.RadialIntrinsicBasin
 import LengthGrowth.ActualFlow.RadialRawLength
 import LengthGrowth.ActualFlow.RadialRawSharp

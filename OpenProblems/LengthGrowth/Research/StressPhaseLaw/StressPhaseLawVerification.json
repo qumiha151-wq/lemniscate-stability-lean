@@ -1,0 +1,56 @@
+{
+  "base_commit": "3dafa723bbfdec16b1fa4fde170b8110313d0aef",
+  "previous_declarations": 3899,
+  "audited_declarations": 3923,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.StressPhaseMoments",
+      "source_sha256": "4aa5b2b6dcc9d66a0093f08b1f7a451ffb83057a5ec86d3263e733352f9ef242",
+      "olean_sha256": "e8be20308846aa684b67747abbf71c38fedab4fd4c1d599043b19284382c435f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ArclengthIntegrals": "03bd5b149ef0635cccb167abd1adcda0db7732a8d67791ff9de2f189b3d818e9",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt": "e92f0fcd284199729e59612543b16abd6f0dbf1c2b7bbfa4d07c2cc32d490ddf"
+      },
+      "log": "'LengthGrowth.StressPhase.polynomial_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.StressPhase.phase_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StressPhaseAlignment",
+      "source_sha256": "f8991d73f3de4b8fc72fb9a64c69e3d4b1d8ba1d56c76c5684c2bffd87dad687",
+      "olean_sha256": "9f4a0c1a8d649c4647ec876dd896e772328864bf7c80474f98850db21abe0c47",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.StressPhaseMoments": "e8be20308846aa684b67747abbf71c38fedab4fd4c1d599043b19284382c435f",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "da8ef4c75b31e2d29e090171623eefe2b110a8c894e66257f2121982495869c0"
+      },
+      "log": "'LengthGrowth.StressPhase.flux_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ClosedStressAlignment",
+      "source_sha256": "632da22c9c388c54589f010edb93ddcc01926681a8a2e1247a348a5afa95769a",
+      "olean_sha256": "60470f880fd821b1b852b903d81704d417582f18869c8f37b58c4fd2ff424adf",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.StressPhaseAlignment": "9f4a0c1a8d649c4647ec876dd896e772328864bf7c80474f98850db21abe0c47"
+      },
+      "log": "'LengthGrowth.StressPhase.closed_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "6e2dbdab6263139f796c20c3b94fc9192f143530ae17ffa4dd9bac298418a4d1",
+      "olean_sha256": "5bb99fc0740a2fb4b6b762835e22e43bcdae45b5a8b8c1b2df981d609dde06ae",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 3923 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "StressPhaseLaw.md": "6f202362d0c2bed38d674730518992eaf01c18e31597d4e4696418246f286559"
+  }
+}
