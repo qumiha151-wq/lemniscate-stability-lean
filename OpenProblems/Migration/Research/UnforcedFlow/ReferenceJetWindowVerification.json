@@ -1,0 +1,84 @@
+{
+  "base_commit": "5eb10e7771775d9bf629ef0ba8ee2b270039e356",
+  "previous_declarations": 22530,
+  "audited_declarations": 22577,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.ProjectionJets",
+      "source_sha256": "096742e6fdf5958db06ed87f9fa6634f131e94ccf0f790d439d25fb47917ccfb",
+      "olean_sha256": "93a06d028fa65b7fcd7a751ee77a308e7268cde6ebbf8d0b34812cbbe5face1a",
+      "direct_imports": {
+        "Migration.ProjectedAngleError": "b20ff0eefd510dff06aa13be0dee631bb2a099a17b5900745cfee6e443bc75b7"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ProjectedAngle.inverseDensity_derivative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ReferenceThirdSlope",
+      "source_sha256": "896286bfa0a780277e527ce679627c1cdf729bdcf382f72f061c2d1a266ed23a",
+      "olean_sha256": "ddf80a0fcebd132a01ab3f5b67b7b0fafbe0c9dbf5358530e8ffda2900182512",
+      "direct_imports": {
+        "Migration.ReferenceSlopeBounds": "79e22ec63a0348a29dfd23042050ec20c7902900b4f211eb55422da839ff1e55"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.second_lipschitz' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ReferenceLabelDensity",
+      "source_sha256": "37a85bec71e3c373f4b17444c8c065ef101c68023367d2a9d30fdaede0a7589d",
+      "olean_sha256": "9f56a0764877f4cc5385225838dd46bb5dd0e52c7738541a2d6f90154bd2d8c1",
+      "direct_imports": {
+        "Migration.ProjectionJets": "93a06d028fa65b7fcd7a751ee77a308e7268cde6ebbf8d0b34812cbbe5face1a",
+        "Migration.ReferenceLaunchPhaseBounds": "026a478a31436ff3e35e6256b26db1eec7720622f1bbb80642fe241109a45651"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.launchLabel_density' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ReferencePhaseCurvature",
+      "source_sha256": "d59917b76b2f4ae50ce041632a542c5f82a6e6bf17649e16a0449700d6c994ba",
+      "olean_sha256": "b883e90b06626f6659db85cadf3a0c0f7c485bf90e640677e925ca66cf750a1e",
+      "direct_imports": {
+        "Migration.ReferenceLabelDensity": "9f56a0764877f4cc5385225838dd46bb5dd0e52c7738541a2d6f90154bd2d8c1",
+        "Migration.ReferenceThirdSlope": "ddf80a0fcebd132a01ab3f5b67b7b0fafbe0c9dbf5358530e8ffda2900182512"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.launch_phase_second_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.GeometricJetWindow",
+      "source_sha256": "3160c2d8e8ed43dd7a08959030bbe9da380fe0d0e80a385db065bef4d35b2688",
+      "olean_sha256": "2b23226c5479a24a77dcb4fddb1914f47e8cc5ff6e96b01fa19759f49f2838a8",
+      "direct_imports": {
+        "Migration.GeometricClockRecovery": "fddabe586e137d482e7caf437706226a7af116e5222bc206c5a18267facb7e58"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.OneSided.Realization.positive_jet_window' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ReferencePositiveWindow",
+      "source_sha256": "459d07fd4a2da8f53040193b984aba9fc8bd1a1e4d344a26f9dbdef2a4691ea8",
+      "olean_sha256": "552f1b97ddd0563751942f9dc1e9d9d754b84270e6088dbe8dc997a31137ab88",
+      "direct_imports": {
+        "Migration.GeometricJetWindow": "2b23226c5479a24a77dcb4fddb1914f47e8cc5ff6e96b01fa19759f49f2838a8",
+        "Migration.ReferencePhaseCurvature": "b883e90b06626f6659db85cadf3a0c0f7c485bf90e640677e925ca66cf750a1e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.realization_initial_window' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "bf2ed10ccdbd472993a7ca3148513dc49bc54aace14a8626efda51b20f514d62",
+      "olean_sha256": "f17ecae4365cb0220b4a907fdef1ad0f72c210568c4ca48b3c44f715b6d7823c",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 22577 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "ReferenceJetWindow.md": "0e680a837e61d08d6a7cd12a60608d43b169b5dc3fb758ea508f5cf3224b7b79"
+  }
+}
