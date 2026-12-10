@@ -1,3 +1,9 @@
+import Migration.FourierPhysicalSegment197to226
+import Migration.FourierFallbackWiener
+import Migration.FourierSharedMatrix150
+import Migration.FourierSharedMatrix149
+import Migration.FourierBucketBlocks
+import Migration.FourierIntegerLiteral
 import Migration.ReferenceForward
 import Migration.MaterialImmersionOrbit
 import Migration.MaterialInteriorOrbit
