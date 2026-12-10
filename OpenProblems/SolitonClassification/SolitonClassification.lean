@@ -1,3 +1,4 @@
+import SolitonClassification.JointAllTurnsRigidity
 import SolitonClassification.JointOneTurnRigidity
 import SolitonClassification.SplitFourthMoment
 import SolitonClassification.OneTurnThreshold
