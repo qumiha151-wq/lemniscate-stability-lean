@@ -1,3 +1,4 @@
+import Migration.FourierRegisteredSpectrum
 import Migration.FourierRealSourceMargin
 import Migration.FourierBatch176to226
 import Migration.CrossRawMatrix226
