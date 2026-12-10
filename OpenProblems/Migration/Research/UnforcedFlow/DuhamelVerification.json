@@ -1,0 +1,75 @@
+{
+  "base_commit": "510a11aeea285dd96c75096e7a8f9ad4bf8d779a",
+  "previous_declarations": 9707,
+  "audited_declarations": 9775,
+  "records": [
+    {
+      "module": "Migration.RestartDuhamel",
+      "source_sha256": "da3f80f8e9463adc472f1dd413c68ce41785e6c643eea2cb67c6fa1cbd86bc8a",
+      "olean_sha256": "51dee61633b1fc98d68e03e3d4347b879fc015db7368c7179a523683a366862f",
+      "direct_imports": {
+        "Migration.CartesianSlabKernel": "ac21d479ba2ef5b4ff997b617aaeead43e01c035af9b0dbedc2428e54e135941",
+        "Mathlib.Analysis.Normed.Lp.lpSpace": "ea19c295b6e84396217df4a86fb6dd8c00068d010148eb5f0d078f434e6695a1",
+        "Mathlib.Analysis.Complex.RealDeriv": "ad4dec54954622c3a8717a273a05fb0743eb22c6218263472b14098293a38fc2",
+        "Mathlib.Topology.ContinuousMap.Compact": "a6f815180d0f9acb18ce620e5f7e27fae3fd5ae23f80a12763dde7ce0a17aa5b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelChange",
+      "source_sha256": "2a31e857efb638d99e78befede8f60d683c95a5a80ef80059d9315000a7801c1",
+      "olean_sha256": "6c5f00a07ec2fbcbab6a308642f297a90a4fd50d0e70a36f5c0a15263bc6aba5",
+      "direct_imports": {
+        "Migration.RestartDuhamel": "51dee61633b1fc98d68e03e3d4347b879fc015db7368c7179a523683a366862f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.lift_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelProduct",
+      "source_sha256": "6a9d01f4d063b9b6e7f8b443a124fc039b5c63c0efff62e7af371434fa42dccc",
+      "olean_sha256": "bc11f20590f475e353750d132c450f30ddd4332181401a05054e729b16012d1d",
+      "direct_imports": {
+        "Migration.RestartDuhamel": "51dee61633b1fc98d68e03e3d4347b879fc015db7368c7179a523683a366862f",
+        "Mathlib.Analysis.Normed.Ring.InfiniteSum": "dcd23b6fa7bbf97cbb98234b1dc7d59cd00c977fdc32063ed96e43baf3dcd29d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.product_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelNonlinearity",
+      "source_sha256": "88422e956e00fb67cb5e6ea00b20c9dda49bb62563b37cef4a09c1e26e5d68b7",
+      "olean_sha256": "3d306e7005a5a9d2474fdd75be25889cc78a7546edae68990ccc671ce41b7893",
+      "direct_imports": {
+        "Migration.RestartDuhamelProduct": "bc11f20590f475e353750d132c450f30ddd4332181401a05054e729b16012d1d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.rhs_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelExistence",
+      "source_sha256": "243b6414db71deb286554165fe2d30514c6d0a5d5052bd1ad04e8c199c6f9fa1",
+      "olean_sha256": "afa88393c9d961a37d13acce913c6df085d3f9cb64154fe757354ef552a52753",
+      "direct_imports": {
+        "Migration.RestartDuhamelNonlinearity": "3d306e7005a5a9d2474fdd75be25889cc78a7546edae68990ccc671ce41b7893",
+        "Migration.RestartDuhamelChange": "6c5f00a07ec2fbcbab6a308642f297a90a4fd50d0e70a36f5c0a15263bc6aba5",
+        "Mathlib.Topology.MetricSpace.Contracting": "c9c4f25d68ddb9b46907dc9240797cac80e7e0e36284b4b2188b95bf5ba0c850"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.local_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.short_time' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.dependence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "e1643a0756017e16f21d2536c5ae7275f45413faeab41f150e6497ea935798c3",
+      "olean_sha256": "b80f103c477fea7a0ad727f131554a886869bde4f1a2c9b79a790f5b64bfd2b0",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 9775 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
