@@ -1,3 +1,6 @@
+import SolitonClassification.MaterialShortening
+import SolitonClassification.ReturnTurnBound
+import SolitonClassification.OppositeForceCrossing
 import SolitonClassification.OpposedBending
 import SolitonClassification.MultipleVisitBending
 import SolitonClassification.ZeroTurnCircleRigidity
