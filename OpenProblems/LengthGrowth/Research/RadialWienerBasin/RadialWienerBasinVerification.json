@@ -1,0 +1,105 @@
+{
+  "base_commit": "1d5e51c495facded3b4796800effe722ffe8ac80",
+  "previous_declarations": 3226,
+  "audited_declarations": 3321,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.RadialWienerMultiplier",
+      "source_sha256": "2e65c1cf776281d1b951567a0bfbdebb666787d2a79a1190f5e0137d1b5b05bf",
+      "olean_sha256": "318cf2c0cbe8e7968640c8f83c53ad498e0bbd2769e397619e16b38c550a2fd8",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RotationalCell": "a3b0ff979dd43ab95193892de745fe6204ff4598e5fed309987ce56a34eebb43",
+        "Mathlib.Algebra.BigOperators.Ring.Finset": "5613bc8df4c5c18fae2618177b5c3019bc6d278c41fe8789bd7d721ab60be156"
+      },
+      "log": "'LengthGrowth.RadialWiener.tuple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialWienerConvolution",
+      "source_sha256": "e8d162e61ce920db99faa08463bef7242816e1843a14081fe3402ad6a2423826",
+      "olean_sha256": "4bec0a5a09170d15c95fe8fb721131d7dca60baf13e41939be3e38c7d9c7a978",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialWienerMultiplier": "318cf2c0cbe8e7968640c8f83c53ad498e0bbd2769e397619e16b38c550a2fd8"
+      },
+      "log": "'LengthGrowth.RadialWiener.finite_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialWienerSeries",
+      "source_sha256": "155c1cdedd411bc4e6efeaf49ebea9290af8e821bcb3a36eae75cfb06e40da86",
+      "olean_sha256": "303222ef7c1a2c68a66815ca4d1726b89b8bbe6a27547793d59a829f3941317f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialWienerConvolution": "4bec0a5a09170d15c95fe8fb721131d7dca60baf13e41939be3e38c7d9c7a978",
+        "Mathlib.Analysis.Normed.Ring.InfiniteSum": "dcd23b6fa7bbf97cbb98234b1dc7d59cd00c977fdc32063ed96e43baf3dcd29d"
+      },
+      "log": "'LengthGrowth.RadialWiener.series_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialJetPolynomial",
+      "source_sha256": "e80106050e39bfd5edc59f16940e2a79e667ee3070ee007da2c4fc4af3589642",
+      "olean_sha256": "3afa638d04227732f51d6594267ae52171b16de0a55dabd10a945a5142d80a25",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.GraphConservationChecks": "868da62d37986b75c8f3525a50ac791aca70c07a6284caa05da35f31a866bc24"
+      },
+      "log": "'LengthGrowth.RadialWiener.jet_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialForceFormula",
+      "source_sha256": "20f7076fc9540babed08161e118bf589f7ee3026c37511f27ef18695c3cea76c",
+      "olean_sha256": "e4e3c74833b1f40dc63c14ddec0d11ca4fbfef4a7642321aaa7cf0a4e727f9cb",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialJetPolynomial": "3afa638d04227732f51d6594267ae52171b16de0a55dabd10a945a5142d80a25"
+      },
+      "log": "'LengthGrowth.RadialWiener.radial_force_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialPolarGeometry",
+      "source_sha256": "650d4076328860f1d209170b1fff7978695341d951050085d165f2c3c9b88f36",
+      "olean_sha256": "3024686d80e2646b10ff8ab443b08bea8ab15d1fcad1747d9ffebd66b0d9bbd5",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialForceFormula": "e4e3c74833b1f40dc63c14ddec0d11ca4fbfef4a7642321aaa7cf0a4e727f9cb"
+      },
+      "log": "'LengthGrowth.RadialWiener.polar_actual_force' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialPhysicalRate",
+      "source_sha256": "3a315fb2757f0b35f289875ae42dc4b4c2ea1d237d40b6a62dcbb525bd38282c",
+      "olean_sha256": "9c91d298bece6c9f0d326de19a4ee392202e0e0f31abc256096763197dcde415",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialPolarGeometry": "3024686d80e2646b10ff8ab443b08bea8ab15d1fcad1747d9ffebd66b0d9bbd5",
+        "LengthGrowth.ActualFlow.IntrinsicScaling": "85341260c6b36c5adf50ec22f939cace7d829f78b880f7c7681f885510e7182b"
+      },
+      "log": "'LengthGrowth.RadialWiener.radial_pde_of_normal_motion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialModeBudget",
+      "source_sha256": "86e064fa2d9294ebef91ba2fac9e3f4b090f46c8d0fd47d23ebfdd9e64894994",
+      "olean_sha256": "1836d9c4aed2d41ab5e3718924bd97bc2712e65dba7e0be6ad428ae74fadf347",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialWienerSeries": "303222ef7c1a2c68a66815ca4d1726b89b8bbe6a27547793d59a829f3941317f",
+        "Mathlib.Analysis.InnerProductSpace.Calculus": "3302b7d79d08283b2aea712cd9ac1eb947bf7bd071197288e0c83caff17cc3e4",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt": "e92f0fcd284199729e59612543b16abd6f0dbf1c2b7bbfa4d07c2cc32d490ddf",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "da8ef4c75b31e2d29e090171623eefe2b110a8c894e66257f2121982495869c0"
+      },
+      "log": "'LengthGrowth.RadialWiener.complex_mode_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "b2f4936aa85541ad82ae094e73a6bacb3e370965736ca858accf4d12d7ac58dd",
+      "olean_sha256": "a81d548f9e7d892e56467d27a196044b5947694ad10b16f082f988afe3fa6209",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 3321 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "RadialWienerBasin.md": "25821b38d3889954ed0fc8b6ac6d63c827c561e4c994e536baa90416bc4db448"
+  }
+}
