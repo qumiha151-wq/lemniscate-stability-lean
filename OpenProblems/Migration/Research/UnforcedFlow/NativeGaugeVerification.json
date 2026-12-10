@@ -1,0 +1,152 @@
+{
+  "base_commit": "6b53b7ad9d46507205c0a1fbcda6bfdff7ffba4a",
+  "previous_declarations": 12487,
+  "audited_declarations": 12646,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.RestartShrinkingSpectrum",
+      "source_sha256": "eb2d2101831f3b665948b57bc34563263692a8abc581ca473bef465951d75666",
+      "olean_sha256": "985207810b1bd1553211b6da3859a8c63543d4bf991abd2d24b883437d3fc81f",
+      "direct_imports": {
+        "Migration.RestartDuhamelFromPDE": "e951f469716caf856d42840a1ff237622273c6823a65fd91fb9a041ded66371d",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries": "f4d63ca1c20ec8a8c49a967e52bbf39c073a1abfa09cec76091ba0002458a673"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.tendsto_prefix_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartShrinkingBall",
+      "source_sha256": "0f4701011723c2faae1b1d8f62436373c621417455275eda75d989c62206cdf2",
+      "olean_sha256": "a4596c62e00d8c9690e70db60294bfef08e314cfa7190e8f1c2f689e80ed0267",
+      "direct_imports": {
+        "Migration.RestartShrinkingSpectrum": "985207810b1bd1553211b6da3859a8c63543d4bf991abd2d24b883437d3fc81f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PhysicalModes.SmoothSlab.trajectory_common_interval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartPrefixPicard",
+      "source_sha256": "9aaa845163adc086904c0ee9c2d588bc9c2e497c74243b892257fb51679b266b",
+      "olean_sha256": "edb52e08f737e28f9e6918431c0ea4c080ccf3ffcf1f7de1c275ecfca7ebe8ae",
+      "direct_imports": {
+        "Migration.RestartShrinkingSpectrum": "985207810b1bd1553211b6da3859a8c63543d4bf991abd2d24b883437d3fc81f",
+        "Migration.RestartFieldProduct": "462554436e7d043c42139474d8eee1914db8873b7f59840fc6fb45ab2a93f665"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.prefix_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartCommonSolution",
+      "source_sha256": "dbe0a5e48bd765151ef8a077939c677bbf843921ba764fff226d605b107d6284",
+      "olean_sha256": "6dd6fa2ab3f2f278bfbec6f2df4e0ba5ef2c679f7272850c8abd37ad9948e64d",
+      "direct_imports": {
+        "Migration.RestartShrinkingBall": "a4596c62e00d8c9690e70db60294bfef08e314cfa7190e8f1c2f689e80ed0267",
+        "Migration.RestartPrefixPicard": "edb52e08f737e28f9e6918431c0ea4c080ccf3ffcf1f7de1c275ecfca7ebe8ae",
+        "Migration.RestartFieldInversion": "f3b8238d3a8003bb682e4a430e111d141058bb558b5dc34b06322278da92318d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PhysicalModes.SmoothSlab.common_physical_angle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugeMetric",
+      "source_sha256": "158200ff8c627d0fa23d49ba53c9edddde48db8f94abb6e1cca9b195dbba2726",
+      "olean_sha256": "6c98a1e140c270f8207be524cd00e580d73877a39bc615d55c7ed65380c750d9",
+      "direct_imports": {
+        "Migration.RestartDuhamelNative": "15a59c56eb117553be60e42e985cbc48ddf976268e9546e1ebbc4767589f0c5c"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.primitive_raw_deriv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugeMean",
+      "source_sha256": "b2262cb2b259f87dcfa29ec13c54da6a61b43e4c7c331b9d5898867325c0bd6a",
+      "olean_sha256": "bc41072620e9601e2d4e29c8460f9a73fe9125c722e53f501c65471efaab0835",
+      "direct_imports": {
+        "Migration.RestartGaugeMetric": "6c98a1e140c270f8207be524cd00e580d73877a39bc615d55c7ed65380c750d9"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.radius_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.NativeGauge.primitive_deriv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.NativeGauge.mean_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugeLift",
+      "source_sha256": "08474475b55869b54d0c1aba6b995fdda889dbf27a49e2b7b76ae691f06e2e77",
+      "olean_sha256": "d67065ba8de669fc382e6bda390eeff21e005bc3a0b7cde0b02e2f3ebd60a0b0",
+      "direct_imports": {
+        "Migration.RestartGaugeMean": "bc41072620e9601e2d4e29c8460f9a73fe9125c722e53f501c65471efaab0835"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.native_angle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugeComplex",
+      "source_sha256": "a4d0be3784887ecd24abeda4d30f62db913f32380c081f9b4c83b43690641ced",
+      "olean_sha256": "e8eb1a82b7fb16da30d6b30c2f3fd18eb1dc3658c7fead10d0c26d5fd98be246",
+      "direct_imports": {
+        "Migration.RestartGaugeLift": "d67065ba8de669fc382e6bda390eeff21e005bc3a0b7cde0b02e2f3ebd60a0b0",
+        "Migration.RestartFieldAngular": "fd2042d1a4efc321fa5be3e4ced9b2ebdd9e282ba9c10c5a5207745ff86fa7c2"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.complex_primitive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugeShift",
+      "source_sha256": "38e80790988a60e054289782288d39854c57e8ec826f157263167174e92fa40a",
+      "olean_sha256": "32ce75eb9e21947939b836ae25e1bce38e473756826d3ca2c7b6b8dd1f1ecf8e",
+      "direct_imports": {
+        "Migration.RestartGaugeMean": "bc41072620e9601e2d4e29c8460f9a73fe9125c722e53f501c65471efaab0835"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.shift_flow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugePhase",
+      "source_sha256": "905a5726fad5499ced9800e6969a8d173d335ba2db56a8791e989003f5a946ab",
+      "olean_sha256": "14f807a79431d211cab13789fdc98e28aaee43f8e9096f937863d4a9863a17ae",
+      "direct_imports": {
+        "Migration.RestartGaugeShift": "32ce75eb9e21947939b836ae25e1bce38e473756826d3ca2c7b6b8dd1f1ecf8e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.exists_zero_tangent_gauge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugeMatched",
+      "source_sha256": "c415ab8cba13c3d2836e8d125b48850933a7bb96861519304a3f9f71899bd74e",
+      "olean_sha256": "89c56d1ae1fe2e59cbb9489078e99cd81abe25e7ab66b374c85591ac15cbbd44",
+      "direct_imports": {
+        "Migration.RestartGaugeComplex": "e8eb1a82b7fb16da30d6b30c2f3fd18eb1dc3658c7fead10d0c26d5fd98be246",
+        "Migration.RestartDuhamelMatchedCurve": "04dfb004635f854ff67dff650497b77a193b223dcbe9407b648f27d9406e79e7"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.GaugedLaunch.fixed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugeUnique",
+      "source_sha256": "7b70269206c38d8e74f26ca2665622a53f691a7fd88abe54eb7286a5d404c9ab",
+      "olean_sha256": "aecdd204ba6fe052594ccfc9f2bdeac687aea48f0d2329ceddb6fb4866089ade",
+      "direct_imports": {
+        "Migration.RestartGaugeMatched": "89c56d1ae1fe2e59cbb9489078e99cd81abe25e7ab66b374c85591ac15cbbd44",
+        "Migration.RestartCommonSolution": "6dd6fa2ab3f2f278bfbec6f2df4e0ba5ef2c679f7272850c8abd37ad9948e64d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.GaugedLaunch.common_angle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartGaugeEndpoint",
+      "source_sha256": "be60919705553e923713f31d5afe8468cf6f563077f4042b9a3be8b95754c134",
+      "olean_sha256": "0b0347ec8f259578beacf726e0211cc80ddf74ec4895b7c65e456678a73788f4",
+      "direct_imports": {
+        "Migration.RestartGaugeUnique": "aecdd204ba6fe052594ccfc9f2bdeac687aea48f0d2329ceddb6fb4866089ade"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.NativeGauge.GaugedLaunch.common_from_physical_initial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "b9f3baf1bce91777faa8d5a89371ff7f6a71727957a4dfec3a9b3d9f0427d3bd",
+      "olean_sha256": "3070e16d20d5c4b9a32cb87cac633870171a8035b0da8601022bb8b12c0d80b5",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 12646 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "NativeGauge.md": "037dbf423354deb1ee32e421860721d7c63162f01fe1b59fef81a71de03a6ed1",
+    "ShrinkingSpectrum.md": "3bbe99a470c4fcc952a102396571641ac94ea2ea58225d8fceb90a5aa7ebc914"
+  }
+}
