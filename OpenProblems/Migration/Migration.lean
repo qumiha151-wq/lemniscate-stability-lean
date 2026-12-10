@@ -1,3 +1,6 @@
+import Migration.FourierPhysicalSegment178to226
+import Migration.FourierEarlyChart
+import Migration.FourierEarlySquareSource
 import Migration.ReferenceArclengthCertified
 import Migration.InitialMeanFinal
 import Migration.FourierPhysicalSegment185to226
