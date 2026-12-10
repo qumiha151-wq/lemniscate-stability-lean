@@ -1,3 +1,4 @@
+import SolitonClassification.OpposedBending
 import SolitonClassification.MultipleVisitBending
 import SolitonClassification.ZeroTurnCircleRigidity
 import SolitonClassification.NashCircleGenerators
