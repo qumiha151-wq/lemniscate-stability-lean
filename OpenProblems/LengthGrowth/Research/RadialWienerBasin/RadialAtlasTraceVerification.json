@@ -1,0 +1,107 @@
+{
+  "base_commit": "1163996239c846fc1425fcc1960c9ec1d30c6f95",
+  "previous_declarations": 3712,
+  "audited_declarations": 3781,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.RadialGlobalPhase",
+      "source_sha256": "bdd2807c33894a2cec7ad7114c6066636c8a188b8750c3f96bd1bc27831ca556",
+      "olean_sha256": "f5fb5f391bc269646e0cf79619dcf937b7eb88b62419cd6874991f4bd436f63f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialPhaseUpdate": "56ca462c23438eb5dbec3e9150118abe5fa998ca69e1f4ed3718e54becb9636d",
+        "Mathlib.Topology.Homotopy.Lifting": "c33237e720216473f5b015293f23f16740eaacdfa9f864a3dc289757b304851d",
+        "Mathlib.Analysis.Convex.Contractible": "373db27a024e93410c3d28476607d261c1ca76c43b22dcd27445e82e646c4117",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle": "2280f33f00a9bbe8ba3761de0b8aefffa5d77d2a96641830993a415ddf9dfb2f"
+      },
+      "log": "'LengthGrowth.RadialWiener.global_lift_with_drift' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialPhysicalLift",
+      "source_sha256": "0d385069ae5aaf354c8fe9cfb488ab4076309721f69670fbc1f334c95ec644de",
+      "olean_sha256": "ae3b6eeb89ce272d2910fb44053eb05dd91cd9451da388118c56b6f18499ef3f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialGlobalPhase": "f5fb5f391bc269646e0cf79619dcf937b7eb88b62419cd6874991f4bd436f63f"
+      },
+      "log": "'LengthGrowth.RadialWiener.physical_global_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialBoundaryInverse",
+      "source_sha256": "35ce2d9be2ed02302e2621e923943384675a56c0d5e14eaa9fa067f224ce7335",
+      "olean_sha256": "4ac1c7d1057258d8185e04c6400dd05581d89dbe67ad15500b9b669939f518e1",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialPhaseInverse": "97eabb39f1e2e85c71c7455efa21c9fad0e4ec6e2a63bc607f4fbd324d7ffb35"
+      },
+      "log": "'LengthGrowth.RadialWiener.inverse_continuous_on_time' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialSlabAtlas",
+      "source_sha256": "964cae0ec40b3778adfbd35f1540c7881329f05f927e40fb9c118e541051f6eb",
+      "olean_sha256": "e0869c4d1ed83471decf7a17f4b6fed3ab01642b829d236bd674be4f7b7c7505",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialPhysicalLift": "ae3b6eeb89ce272d2910fb44053eb05dd91cd9451da388118c56b6f18499ef3f",
+        "LengthGrowth.ActualFlow.RadialBoundaryInverse": "4ac1c7d1057258d8185e04c6400dd05581d89dbe67ad15500b9b669939f518e1",
+        "LengthGrowth.ActualFlow.RadialForwardEndpoint": "927e0b4e00df155f47875a136d6e3873b411598efa200ba1af0c0908699cbd4a"
+      },
+      "log": "'LengthGrowth.RadialWiener.material_slab_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialAngleJetIdentity",
+      "source_sha256": "0b4f4e7912bf556916d723677f41b49e638e0093a011b1f46152a91c9b716006",
+      "olean_sha256": "b0ca6ed1b178fba5ba4d2178dfab916314ab2588fffa8ca5468130be6d3afc44",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialEndpointWindow": "45e694cbfb2e7bbc1a78b59bcb5860139c59fd9a090d14946063615768a07ead"
+      },
+      "log": "'LengthGrowth.RadialWiener.phase_derivative_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialBoundaryJets",
+      "source_sha256": "da6f08000214ae42f563407605c90955c4363f49482f1e2c41df72c99b23c0ca",
+      "olean_sha256": "8d6bf8ac773eb120fd96e3e36ab2e489b3675bfa5fbb306eb2199f2190a14f70",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialBoundaryInverse": "4ac1c7d1057258d8185e04c6400dd05581d89dbe67ad15500b9b669939f518e1",
+        "LengthGrowth.ActualFlow.FamilyRegularity": "2a9ae1f6ce5a316867600b55389b4a1fdf0bb4f340ef041430793074e824245d"
+      },
+      "log": "'LengthGrowth.RadialWiener.regularJets.outer' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialBoundaryComposition",
+      "source_sha256": "5c8aca989ec910f4b31c03afdf75d7cb23522bcc52ff038eb5d35347f3fd70ba",
+      "olean_sha256": "37e6afc120356cddbda7c0c88ce6b5dcfc005ffe6d7966d824fac3d148506e10",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialBoundaryJets": "8d6bf8ac773eb120fd96e3e36ab2e489b3675bfa5fbb306eb2199f2190a14f70"
+      },
+      "log": "'LengthGrowth.RadialWiener.regularJets.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RadialSlabJetTrace",
+      "source_sha256": "3014055b2b7674e7b0a52b25fc1466d0bbf85bd3c7d566f37eab73ee85c800cc",
+      "olean_sha256": "cea0dfa1f68ea22b87e44aea13e31f07988af9b289081c48459e31d515df4f60",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RadialBoundaryComposition": "37e6afc120356cddbda7c0c88ce6b5dcfc005ffe6d7966d824fac3d148506e10",
+        "LengthGrowth.ActualFlow.RadialSlabAtlas": "e0869c4d1ed83471decf7a17f4b6fed3ab01642b829d236bd674be4f7b7c7505",
+        "LengthGrowth.ActualFlow.RadialAngleJetIdentity": "b0ca6ed1b178fba5ba4d2178dfab916314ab2588fffa8ca5468130be6d3afc44"
+      },
+      "log": "'LengthGrowth.RadialWiener.closed_radial_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "356a11412fc9a87c986b7c0cd6d0d780e8ba1874a699b8bfc894155606cf4e28",
+      "olean_sha256": "1e426c90b980d83d7e29a6a1b0664b88f475af8d14560d7d658da6e922d01a02",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 3781 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "RadialAtlasTrace.md": "3e8c7ae13adfd5d80dd78b776e6b8b9ea3490679f9c5762608439347eeb2676d"
+  }
+}
