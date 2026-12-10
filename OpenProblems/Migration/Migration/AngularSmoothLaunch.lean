@@ -1,0 +1,92 @@
+import Migration.AngularSmoothSpectrum
+import Migration.AngularMomentData
+import Migration.AngularRealSlices
+
+noncomputable section
+open Set
+open scoped ContDiff ComplexConjugate
+namespace MigrationGeometry.RestartDuhamel.AngleRecovery
+open AngularReality PhysicalModes Weighted
+
+private theorem re_jet (f : ℝ → ℂ) (s : ContDiff ℝ ∞ f) (j : ℕ) :
+    iteratedDeriv j (fun u => (f u).re)=(fun u => (iteratedDeriv j f u).re) := by
+  induction j with
+  | zero => simp only [iteratedDeriv_zero]
+  | succ j ih =>
+    rw [iteratedDeriv_succ,ih,iteratedDeriv_succ]
+    funext u
+    have smoothJet (k : ℕ) : ContDiff ℝ ∞ (iteratedDeriv k f) := by
+      induction k with
+      | zero => simpa using s
+      | succ k step => rw [iteratedDeriv_succ]; exact (contDiff_infty_iff_deriv.mp step).2
+    exact (Complex.reCLM.hasFDerivAt.comp_hasDerivAt u
+      (((smoothJet j).differentiable (by simp) u).hasDerivAt)).deriv
+
+/-- The classical native phase evolution from smooth real data has all
+spatial derivatives on the same positive interval, jointly up to launch. -/
+theorem all_orders_launch (f : ℝ → ℝ) (per : Function.Periodic f period) (sm : ContDiff ℝ ∞ f) :
+    ∃ (h : ℝ) (θ : ℝ → ℝ → ℝ), 0<h ∧ θ 0=f ∧
+      (∀ t, ContDiff ℝ ∞ (θ t) ∧ Function.Periodic (θ t) period) ∧
+      (∀ j,Continuous (fun z : ℝ×ℝ => iteratedDeriv j (θ z.1) z.2)) ∧
+      ∀ t ∈ Ioo 0 h, ∀ s, HasDerivAt (fun z => θ z s) (phaseRate (θ t) s) t := by
+  let g := fun s => (f s:ℂ)
+  have pg : Function.Periodic g period := fun s => congrArg Complex.ofReal (per s)
+  have sg : ContDiff ℝ ∞ g := Complex.ofRealCLM.contDiff.comp sm
+  let d := phaseData g pg (sg.of_le (by decide))
+  have rd (n : ℤ) : conj (d (-n))=d n := by
+    simp only [d,phaseData_apply,Complex.real_smul,map_mul,Complex.conj_ofReal,Int.cast_neg,neg_sq]
+    rw [coeff_integral,coeff_integral,Complex.real_smul,Complex.real_smul,map_mul,Complex.conj_ofReal,
+      ←intervalIntegral.intervalIntegral_conj]
+    congr 2
+    apply intervalIntegral.integral_congr
+    intro s _
+    simp only [g,character,neg_neg,fourier_neg,map_mul,Complex.conj_ofReal]
+  obtain ⟨h,hh,x,⟨_,fixed⟩,_,sym⟩ := short_time_conjugate d rd
+  let θ := nativePhase hh x
+  let P := projIcc 0 h hh.le
+  have cp : Continuous P := continuous_projIcc
+  have mx := all_moments hh d x (smooth_data_moments g pg sg) fixed
+  have ma (j : ℕ) : HasMoment j (Field.angleSpectrum x) := (mx j).multiplier _ _
+  obtain ⟨smooth,jets⟩ := field_jets ma
+  have rep (t : Icc (0:ℝ) h) : Field.field (Field.angleSpectrum x) t=reconstructedAngle x t :=
+    funext (Field.angle_field x t)
+  simp only [rep] at smooth jets
+  have cs := fun t => (smooth t).of_le (show (4:WithTop ℕ∞)≤∞ by decide)
+  have realV := reconstructedAngle_im_zero x sym
+  have initial : reconstructedAngle x ⟨0,le_rfl,hh.le⟩=g := by
+    symm
+    apply Field.angle_of_weighted_coeff x _ g sg.continuous pg
+    intro n
+    have e := congrArg (fun z : Spectrum h => z n ⟨0,le_rfl,hh.le⟩) fixed.symm
+    change _=(Real.exp (-(0:ℝ)*(n:ℝ)^4):ℂ)*d n+(1+(n:ℝ)^2:ℝ) • mode n _ 0 at e
+    apply Eq.trans _ (phaseData_apply g pg (sg.of_le (by decide)) n)
+    simpa only [neg_zero,zero_mul,Real.exp_zero,Complex.ofReal_one,one_mul,mode,
+      intervalIntegral.integral_same,smul_zero,add_zero] using e
+  refine ⟨h,θ,hh,?_,?_,?_,?_⟩
+  · funext s
+    change (reconstructedAngle x (projIcc 0 h hh.le 0) s).re=f s
+    rw [projIcc_of_mem hh.le (show (0:ℝ)∈Icc 0 h from ⟨le_rfl,hh.le⟩),initial]
+    rfl
+  · intro t
+    exact ⟨Complex.reCLM.contDiff.comp (smooth (P t)),(nativePhase_regular hh x realV cs t).2.2⟩
+  · intro j
+    have c := Complex.continuous_re.comp ((jets j).comp ((cp.comp continuous_fst).prodMk continuous_snd))
+    apply c.congr
+    intro z
+    exact (congrFun (re_jet _ (smooth (P z.1)) j) z.2).symm
+  · obtain ⟨y,fy⟩ := fixed_fourth_spectrum hh d x (phaseData_fourth g pg sg) fixed
+    intro t ht s
+    have time := Field.strong_time_rate hh d x y fixed fy ht s
+    apply (Complex.reCLM.hasFDerivAt.comp_hasDerivAt t time).congr_deriv
+    obtain ⟨R,smθ,_⟩ := nativePhase_regular hh x realV cs t
+    have jj := Field.spatial_four_jets x y fy (P t)
+    have four : iteratedDeriv 4 (reconstructedAngle x (P t))=Field.field y (P t) := by
+      simp only [iteratedDeriv_succ,iteratedDeriv_zero]
+      rw [show deriv (reconstructedAngle x (P t))=_ from funext (fun s => (Field.first_angle_deriv x _ s).deriv),
+        show deriv (Field.field (Field.tangentRate x) (P t))=_ from funext (fun s => (Field.second_angle_deriv x _ s).deriv),
+        show deriv (Field.field (Field.secondRate x) (P t))=_ from funext (fun s => (jj s).1.deriv)]
+      exact funext (fun s => (jj s).2.deriv)
+    exact congrArg Complex.re (spectral_phase_rate x y (P t) (θ t) smθ R four s)
+
+end MigrationGeometry.RestartDuhamel.AngleRecovery
+#print axioms MigrationGeometry.RestartDuhamel.AngleRecovery.all_orders_launch
