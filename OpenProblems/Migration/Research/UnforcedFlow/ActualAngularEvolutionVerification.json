@@ -1,0 +1,124 @@
+{
+  "base_commit": "de611767bd6ea27b5a21db5d8e4b8b9d02a975a6",
+  "previous_declarations": 14955,
+  "audited_declarations": 15080,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.MaterialAngleLift",
+      "source_sha256": "5397a57f765aa25e6a72a421ebe48875318e14ba2d2c383413f9265d6a197845",
+      "olean_sha256": "00b790f06dc394177a4bd1ae5625fddf4c1f01a9e7c8c19f327a33b11adb8891",
+      "direct_imports": {
+        "Migration.RestartMaterialPrimitive": "50f4a1072e3396c348f0f154f9cb1c957e2d8a54e5aea8281cedd6e0a8c8d9b6",
+        "Migration.RestartDuhamelGeometricRate": "e1835baff75518bf534de26172da10356ee66dcd82145e53d8e4c32c536ddcfc"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialAngle.angle_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialAnglePeriod",
+      "source_sha256": "376d85a44f70ba5f401c8e76bdfe588e07467332308fa672e05b831bb1bcfa8a",
+      "olean_sha256": "c566a98ec72cdad0ef77ed37e537b9e382253885ca1611249ef2cef613c6f3cc",
+      "direct_imports": {
+        "Migration.MaterialAngleLift": "00b790f06dc394177a4bd1ae5625fddf4c1f01a9e7c8c19f327a33b11adb8891",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg": "706dc313a481f81ec4bc3b0e0429c56ad989e699dbd00968a28573c6b9b7b7f2"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialAngle.exists_periodic_lift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialInitialAngle",
+      "source_sha256": "ff6ac478e717841e77df546e35e5c7db2456aca775c4188c9d80486ead42dea1",
+      "olean_sha256": "73aa8ab7f600bd890bba79c94d1345b7aedda5cc3ade765a32fba318eee2d9d4",
+      "direct_imports": {
+        "Migration.MaterialAnglePeriod": "c566a98ec72cdad0ef77ed37e537b9e382253885ca1611249ef2cef613c6f3cc"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialAngle.angle_at_launch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialNativeClock",
+      "source_sha256": "a2fa627349abbe3c8c7f0b767b49c80f35914962aab258add316bbc6ae80fee4",
+      "olean_sha256": "3120246a9e04b035833863385f3757232daff0954f35d6134a6a92b59902b46f",
+      "direct_imports": {
+        "Migration.RestartGaugeMetric": "6c98a1e140c270f8207be524cd00e580d73877a39bc615d55c7ed65380c750d9"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialClock.exists_inverse' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialAngleSampling",
+      "source_sha256": "30f5bdacd9bb761de2e7c803185de43fd9fcb10318c55828d1e0a6639802b2dc",
+      "olean_sha256": "44c51a66cc0fa323d6b29e6bc403931ca1727827a23c41dd2799954cebd5fce1",
+      "direct_imports": {
+        "Migration.MaterialAnglePeriod": "c566a98ec72cdad0ef77ed37e537b9e382253885ca1611249ef2cef613c6f3cc",
+        "Migration.RestartGaugeEndpoint": "0b0347ec8f259578beacf726e0211cc80ddf74ec4895b7c65e456678a73788f4"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialAngle.sampledSlab' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialFixedFromClock",
+      "source_sha256": "44a8033fc5e97899a95309021306faec53ac8db0ca66d96cf2e50cf8d064933b",
+      "olean_sha256": "45344ee973c3dfae4220bdfb41efc07776cda66ae1e55dd57260a4058383f748",
+      "direct_imports": {
+        "Migration.MaterialAngleSampling": "44c51a66cc0fa323d6b29e6bc403931ca1727827a23c41dd2799954cebd5fce1",
+        "Migration.MaterialInitialAngle": "73aa8ab7f600bd890bba79c94d1345b7aedda5cc3ade765a32fba318eee2d9d4",
+        "Migration.MaterialNativeClock": "3120246a9e04b035833863385f3757232daff0954f35d6134a6a92b59902b46f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialAngle.fixed_from_clock' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialImmersionOrbit",
+      "source_sha256": "bbeed46578efe0436de6eca5704ae95d070f7551e45417181d969e7be17e6ffd",
+      "olean_sha256": "a4097a7d24f64d7a9d5bb957602df631bc0c8e214505211c74d4798b0f19d50b",
+      "direct_imports": {
+        "Migration.MaterialFixedFromClock": "45344ee973c3dfae4220bdfb41efc07776cda66ae1e55dd57260a4058383f748",
+        "Migration.RestartMaterialNormalized": "f6bbac37de81eab9ec23cebc66b62f391788eb4eb831cd6395df25bb139f6c53"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialOrbit.of_initial_angle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.MaterialOrbit.of_zero_turning' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialInteriorClock",
+      "source_sha256": "f472fda9447308d4b5005511f6d274ae9801495d1a9b75f105b9550ec0a0314c",
+      "olean_sha256": "39a736ce0d79ab44eca0003b0fe55538800532e6551af0ffb283669fdaa970e4",
+      "direct_imports": {
+        "Migration.MaterialFixedFromClock": "45344ee973c3dfae4220bdfb41efc07776cda66ae1e55dd57260a4058383f748"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialAngle.fixed_from_clock_interior' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialInteriorGauge",
+      "source_sha256": "487b7c1de401f16f1937b7d1e35f6b1dda7a08a55e71be0fa4399d7dd9506e4b",
+      "olean_sha256": "29ada4ab571cc6019b16c02e2ce31fc92c70c0012726c81a42a3602bc4048c8d",
+      "direct_imports": {
+        "Migration.MaterialInteriorClock": "39a736ce0d79ab44eca0003b0fe55538800532e6551af0ffb283669fdaa970e4",
+        "Migration.RestartMaterialNormalized": "f6bbac37de81eab9ec23cebc66b62f391788eb4eb831cd6395df25bb139f6c53"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialGauge.normalized_interior' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.MaterialInteriorOrbit",
+      "source_sha256": "fe2fa729432f84e3b661763745a1c8a19d4f544aa27a51969bb6233c2ba4486c",
+      "olean_sha256": "436fdb1b7e85715027d78ed0442ee908c3b7855a0413570f626f5e060662db62",
+      "direct_imports": {
+        "Migration.MaterialInteriorGauge": "29ada4ab571cc6019b16c02e2ce31fc92c70c0012726c81a42a3602bc4048c8d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.MaterialOrbit.Forward.of_initial_angle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.MaterialOrbit.Forward.of_zero_turning' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "7775040bb738a20100a851a484d68f9c7a2720d23e6e52bb74183e735cb43b4d",
+      "olean_sha256": "ce7adcb3c1b3390d76717953a1f2cef2cc45b3291a905a8c5a268b43ae3c5099",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 15080 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "ActualAngularEvolution.md": "6f894b793b49803cacec4a18838377ae333dd74874e494838334298f2fab40bc"
+  }
+}
