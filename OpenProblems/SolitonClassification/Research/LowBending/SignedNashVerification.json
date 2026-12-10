@@ -1,0 +1,107 @@
+{
+  "previous_declarations": 250844,
+  "audited_declarations": 250878,
+  "base_commit": "92f5947daaf2851300ce5c860cfeb3a5a62fda15",
+  "records": [
+    {
+      "module": "SolitonClassification.ThresholdWithoutFirstBand",
+      "source_sha256": "53ce022d69b1dbeb5efdf3de505a24dc81a0ccad17798a3645ba31b4dc7a6578",
+      "olean_sha256": "345d69cf469cd6addd63c75683041a2423c1235a125f6fce4d436f2a91aa103f",
+      "imports_sha256": {
+        "SolitonClassification.PhysicalJointThreshold": "d064394d27f5b1147d0ea89676e3eda2429cc6cb3a985d0ff45ab0c3897eb32a"
+      },
+      "wall_seconds": 87.26,
+      "log": "'ClosedSimilarity.OneTurnThreshold.no_first_band_needed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.SharpNashLobe",
+      "source_sha256": "ce716b6fd9ec6c0e59dd3bbf4d83b069b1a13ec5e85f6842797610c42aa43f74",
+      "olean_sha256": "91e22ddd41bceb8e3b8581987c243b9384fcdf7b8fcaac9b3037826c675906b9",
+      "imports_sha256": {
+        "SolitonClassification.SplitFourthMoment": "868b2ad893f8120e8fddad96265b02f389bf3ba70fa1a5bd92b5a2d1c8a60b64"
+      },
+      "wall_seconds": 68.41,
+      "log": "'ClosedSimilarity.LowBending.BendingSublevel.positive_nash_direction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "mathlib_imports_sha256": {
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic": "00d51c7b2f5392cacd9197f4ca8cec897f12085b4570dc1126ee77aeb5480cee"
+      }
+    },
+    {
+      "module": "SolitonClassification.SharpNashPair",
+      "source_sha256": "dbdeab9bd59ffd624391f2a2228f4918871650f653e94ef7f8069e2bbc84963a",
+      "olean_sha256": "d9cc6f8ecff67b648f427dccd4b2037f605d0b2e15a5601102fe987e11ff7722",
+      "imports_sha256": {
+        "SolitonClassification.SharpNashLobe": "91e22ddd41bceb8e3b8581987c243b9384fcdf7b8fcaac9b3037826c675906b9",
+        "SolitonClassification.OneTurnThreshold": "73480470bab8ac4d553bf79ce3750d34aa67e1c15823e4907418a1b83ff7fd6e"
+      },
+      "wall_seconds": 80.45,
+      "log": "'ClosedSimilarity.LowBending.BendingSublevel.nash_pair_of_peaks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.SharpNashPeriodic",
+      "source_sha256": "99f55e824a2e0109b2a69eb1047f0d6b15806e9b60c54f862d2fe637f51a5716",
+      "olean_sha256": "f29fb27f4c0c001417a400e6ccfc599079bb7b34a16748aabdec130322cd0283",
+      "imports_sha256": {
+        "SolitonClassification.SharpNashPair": "d9cc6f8ecff67b648f427dccd4b2037f605d0b2e15a5601102fe987e11ff7722"
+      },
+      "wall_seconds": 68.38,
+      "log": "'ClosedSimilarity.LowBending.BendingSublevel.periodic_nash_pair' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.NashPhysicalThreshold",
+      "source_sha256": "aa862006042974312e790a5a632b51664ce0cac38ac41970af0ecff83cde4a24",
+      "olean_sha256": "5d4dc301b3381e0db896ab7375abd0d56043b292d79dce609cf813d0cc2ad2ba",
+      "imports_sha256": {
+        "SolitonClassification.ThresholdWithoutFirstBand": "345d69cf469cd6addd63c75683041a2423c1235a125f6fce4d436f2a91aa103f",
+        "SolitonClassification.SharpNashPeriodic": "f29fb27f4c0c001417a400e6ccfc599079bb7b34a16748aabdec130322cd0283"
+      },
+      "wall_seconds": 80.84,
+      "log": "'ClosedSimilarity.LowBending.ClosedFrenetCurve.nash_bending_one_turn_strict' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.NashOneTurnRigidity",
+      "source_sha256": "5a2f999bc00eb39a8dec67b661774869c2883e8f2800ed4458896c82d4c5cbda",
+      "olean_sha256": "40da4783b06972edb501ed9f64722457e0d2054a270c9d255511b27a80e672bd",
+      "imports_sha256": {
+        "SolitonClassification.NashPhysicalThreshold": "5d4dc301b3381e0db896ab7375abd0d56043b292d79dce609cf813d0cc2ad2ba",
+        "SolitonClassification.LowBendingProfileRigidity": "1a6164a0de6fae52f36fb916c1b8f972814b588bf1e729de05b2eebfa9cd700f"
+      },
+      "wall_seconds": 104.67,
+      "log": "'ClosedSimilarity.ClosedUnitFrenetCurve.nash_one_turn_similarity_rigidity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.NashAllTurnsRigidity",
+      "source_sha256": "0f31e6ae89c1f4ba45712f3312f5405c5d6cb0b3e99d428d8d3469f4d2c660fc",
+      "olean_sha256": "19f6ecaf75cf691b3b852dcd151722cdb6686f7d44f9a0440628e3ab5f2bd3ae",
+      "imports_sha256": {
+        "SolitonClassification.ZeroTurnAngleFloor": "bf29b79551706e72dedab4d7ee508f30415380944161241b2a3f3aeb7ae750d7",
+        "SolitonClassification.NashOneTurnRigidity": "40da4783b06972edb501ed9f64722457e0d2054a270c9d255511b27a80e672bd"
+      },
+      "wall_seconds": 75.53,
+      "log": "'ClosedSimilarity.ClosedUnitFrenetCurve.nash_below_pi_fourth_rigidity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "986c2f8ce78967c99ccaf6b320cd0d1882ac6cff38daa88858f318c7f4ca0568",
+      "olean_sha256": "51e10938652c680e11fd4f09e4288de499adef7afacafcf65416864cad233fb1",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 250878 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
