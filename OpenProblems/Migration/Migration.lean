@@ -1,3 +1,5 @@
+import Migration.RestartMaterialNormal
+import Migration.RestartMaterialPrimitive
 import Migration.FourierVerified220to226
 import Migration.FourierImmersionDilation
 import Migration.RestartGaugePhase
