@@ -1,0 +1,83 @@
+{
+  "base_commit": "89925661c65f9821adfdda8e1960fdd43bd83c3a",
+  "previous_declarations": 22577,
+  "audited_declarations": 22623,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.AngularFlux",
+      "source_sha256": "862b7c68f6e89856ccfc7fc81b12884b10a881a574d740315f21ce184a3a780f",
+      "olean_sha256": "acae7fd38f098b3233d783e034483e2a8b215716077dae95cf8ad56dee3d8773",
+      "direct_imports": {
+        "Migration.AngleVelocityRecovery": "a1527b753d3d957e6d49b488cb8c0da7f1fa210cdd91b849625cd45e0b79627d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.velocity_spatial_derivative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.AngularConservation",
+      "source_sha256": "c10a4dd3c105d75a5eaec2cfb2a197acf77348b46a1f5ebffca89a6875226c35",
+      "olean_sha256": "3591f7d739a9fad66b2cd14bde6be36077f3303c59d0167d5522ee4b55102fde",
+      "direct_imports": {
+        "Migration.AngularFlux": "acae7fd38f098b3233d783e034483e2a8b215716077dae95cf8ad56dee3d8773"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.primitive_time' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.AngularClosedTrace",
+      "source_sha256": "d9a795a011d62d6f916605aa60c8d58c50e03312c30d67f8eba26072dac3c600",
+      "olean_sha256": "2916e3cf63a9d668114f7e76a628e6a1d8a2512ac93c302687aaa1f69056a6dd",
+      "direct_imports": {
+        "Migration.AngularConservation": "3591f7d739a9fad66b2cd14bde6be36077f3303c59d0167d5522ee4b55102fde"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.reconstruct_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.AngularReconstructedVelocity",
+      "source_sha256": "8b3058a5f5bb2f082af234ee3fb012fc4356a7313d781ba8ed458c917d4d4482",
+      "olean_sha256": "a8285835809d4823c5555cbc24b1379ba515cebe6595e8331594a20b7c4d1645",
+      "direct_imports": {
+        "Migration.AngularClosedTrace": "2916e3cf63a9d668114f7e76a628e6a1d8a2512ac93c302687aaa1f69056a6dd",
+        "Migration.ProjectedInitialAngle": "1a26f5f536a29511d6da957b02e31c8dc6d60c5c4f446a193e8f14ffb7c05592"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.reconstructed_normal_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.AngularPlaneEvolution",
+      "source_sha256": "eefbc71a6f49a39653c8881b835498f0bde482cdc8d43af5453bf557a4e735a9",
+      "olean_sha256": "ef96a287e2188e8503af5bbe46ca645be89ef141afa6d1300ea74855851fb4aa",
+      "direct_imports": {
+        "Migration.AngularReconstructedVelocity": "a8285835809d4823c5555cbc24b1379ba515cebe6595e8331594a20b7c4d1645"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.plane_evolution' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.AngularPhysicalEvolution",
+      "source_sha256": "a63d36b6a72c7edfc1e33633efca680d9a193ef68b82f5a08971af038ce0106f",
+      "olean_sha256": "be80e37a7e6cd37d0610a65615f905c6eaa34ef816c6b129291ef0ff2d4130e2",
+      "direct_imports": {
+        "Migration.AngularPlaneEvolution": "ef96a287e2188e8503af5bbe46ca645be89ef141afa6d1300ea74855851fb4aa",
+        "Migration.MaterialContinuousClock": "f49ba2f87673bdc3c1648f51621aefd31d2ca90ae75ec57db663e8b42f6c513a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.physical_evolution' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "9d0fe45fd2fa4a83e170b5f11e43554abee3262480941cc6a7582e3bf5d11c4b",
+      "olean_sha256": "b72d2b31225768ab436c69ae7901b9af63ba3d27a01130a3b8f9de49fa26454e",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 22623 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "AngularPhysicalEvolution.md": "18f338400baa7f7ad88dfc24a256db7efd4f6a048b9b3add9210bdbe75fef857"
+  }
+}
