@@ -1,0 +1,85 @@
+{
+  "base_commit": "6b377e912cae85583e451d7a556b017989323b5a",
+  "previous_declarations": 10888,
+  "audited_declarations": 10967,
+  "records": [
+    {
+      "module": "Migration.RestartDuhamelModes",
+      "source_sha256": "0b83f29336c78a64ca1467a9fe7ded42ed9b8d680cfeb69476a93060ceb843dc",
+      "olean_sha256": "3990bd4f12d8dd6b9a4b9f05bfc8ecd95c2e0a3865a6d7a89b24a36c3c116830",
+      "direct_imports": {
+        "Migration.RestartDuhamelStrong": "536c9f78edfae41225e49504ffa30a5ee93c48c24981b02c3c41c6c5f2673fc7",
+        "Mathlib.Analysis.Fourier.AddCircle": "88471b5074c6f8b2811a33989404d173eeae76cd5f8cc5e32b3aaccfe2f2c733",
+        "Mathlib.Analysis.Calculus.ParametricIntegral": "588f3b52cd79f16dcd58c898c754a2d1d326eaf258742793525186196a1dfe11"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PhysicalModes.coeff_time' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.PhysicalModes.coeff_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelProjection",
+      "source_sha256": "39b8eca69f2dd7275637d3c7ae8cad38c0c0a13fee9e98d9bf25e9b36ab06735",
+      "olean_sha256": "655d7b0c2193fd28777850012aeb711f74f4296e1b68fe5237959c133a50c89e",
+      "direct_imports": {
+        "Migration.RestartDuhamelModes": "3990bd4f12d8dd6b9a4b9f05bfc8ecd95c2e0a3865a6d7a89b24a36c3c116830",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs": "62ef53cc568ab11f36033fee6e858009fb8b11af93c5628370513e632dd17a95",
+        "Mathlib.Analysis.Calculus.Deriv.Shift": "44cf4e413c6c59caccae9d64a53f0365808e676b8dd0de96e2fe2f917cdc1c59"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PhysicalModes.project_pde' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelSlab",
+      "source_sha256": "f913215a7780a5b9c310ac2a03c5d41b71f365b32a39b39816ad322e19758c84",
+      "olean_sha256": "9137e93b84b299af1599c5d5d628ff89bb55a1f0a01cd6d55b15274a02c8ae7f",
+      "direct_imports": {
+        "Migration.RestartDuhamelProjection": "655d7b0c2193fd28777850012aeb711f74f4296e1b68fe5237959c133a50c89e",
+        "Mathlib.Analysis.PSeries": "fa31f537b0777fc18414e34aa03b83947d051835f30f7d02c8460d469d583d3b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PhysicalModes.SmoothSlab.spectrum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelFromPDE",
+      "source_sha256": "f0404784586cb854232b2f008e1ad3f6532aeca77124e0173d7f74893c2d9caa",
+      "olean_sha256": "e951f469716caf856d42840a1ff237622273c6823a65fd91fb9a041ded66371d",
+      "direct_imports": {
+        "Migration.RestartDuhamelSlab": "9137e93b84b299af1599c5d5d628ff89bb55a1f0a01cd6d55b15274a02c8ae7f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PhysicalModes.SmoothSlab.fixed_of_pde' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelGeometricRate",
+      "source_sha256": "3b0f7245a72f57dd1fbe6cb174a7ec73d34ccc2a44fc1fdec7e3cc145d73467f",
+      "olean_sha256": "e1835baff75518bf534de26172da10356ee66dcd82145e53d8e4c32c536ddcfc",
+      "direct_imports": {
+        "Migration.GaugedMaterialJacobi": "1785a5b5e5fa6e56a04bd57c7083721c521a60afddceac4147e867d4e48713e2",
+        "Migration.EquiarclengthTube": "504106f76609d26f27ad2220e388798bb2f24333bdb21c81e7700059acfbec7e",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs": "62ef53cc568ab11f36033fee6e858009fb8b11af93c5628370513e632dd17a95"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.GeometricRate.physical_angle_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RestartDuhamelNative",
+      "source_sha256": "c08f66cfd81d16e42b71ac4b3822ac14eff73baf1304383c87507465b82caf55",
+      "olean_sha256": "15a59c56eb117553be60e42e985cbc48ddf976268e9546e1ebbc4767589f0c5c",
+      "direct_imports": {
+        "Migration.RestartDuhamelGeometricRate": "e1835baff75518bf534de26172da10356ee66dcd82145e53d8e4c32c536ddcfc"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.GeometricRate.native_angle_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "25c0b7ab5f068cecf24e39af406fbe5bcb8fc52aae286f91ba69475074dc0351",
+      "olean_sha256": "8392fba74bcb3adb75513a2e032b2f86606b4b4996e7030c0349c1e3f12ba449",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 10967 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
