@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.CurvaturePhaseDefect
 import LengthGrowth.ActualFlow.RotationalPropagation
 import LengthGrowth.ActualFlow.RotationalCell
 import LengthGrowth.ActualFlow.SimilarityWork
