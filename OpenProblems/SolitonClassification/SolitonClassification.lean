@@ -1,3 +1,4 @@
+import SolitonClassification.Resonance
 import SolitonClassification.InnerLimit
 import SolitonClassification.TwoExtrema
 import SolitonClassification.DiameterReturn
