@@ -29,7 +29,9 @@ The entry is [LengthGrowth.lean](../../LengthGrowth.lean). Each of the following
 
 The end result of the last module is **conditional**. In Part II, $a'$ belongs to the weighted space in Section 6, hence is integrable by Cauchy–Schwarz with $e^{-\eta\tau/2}$. The endpoint speed error is $a'$. Also $a(\tau)$ has a finite limit, which justifies the use of the offset limit in the physical-time module. The smooth evolution statements can be applied after any positive similarity time, with the corresponding fixed dilation, or directly to the smooth part as in the manuscript.
 
-The existence of the profile with the checked properties, implementation of the inverse estimates on the actual moving Sobolev spaces, regularity and assembly into a smooth closed immersion are **not yet proved end to end in Lean**. The project makes no unconditional Lean claim that the counterexample exists.
+[Matching the profile](Matching.md) now proves existence on the entire line and the exact zero count from nominal finite data, including a proof of the terminal matrix accuracy. The [additional audit](MatchingVerification.json) records 24 modules.
+
+Construction of the finite input to this theorem, implementation of the inverse estimates on the actual moving Sobolev spaces, regularity and assembly into a smooth closed immersion are **not yet proved end to end in Lean**. The project makes no unconditional Lean claim that the counterexample exists.
 
 ## Prescribed turning number
 

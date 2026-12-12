@@ -1,0 +1,1552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{mathrsfs,amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,titlesec,needspace}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{AB4021}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Three shapes at high stress in the planar free elastic flow}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}PLANAR FREE ELASTIC FLOW}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}Symmetry and closure}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft\enspace/\enspace December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt plus 2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth
+ \resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{tocdepth}{1}
+\renewcommand{\thesection}{\Roman{section}}
+\allowdisplaybreaks[1]
+\displaywidowpenalty=9000
+
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@2.7em{#1\hfil}}
+\makeatother
+\begin{document}
+{\sffamily\color{ink}\bfseries\fontsize{23}{27}\selectfont
+Three shapes at high stress in the\par planar free elastic flow\par}
+\vspace{3mm}
+{\sffamily\color{teal}\large Mirror symmetry from the closing equations}
+\medskip
+
+\textbf{Proposed theorem.}
+Consider smooth closed planar similarity profiles of the free elastic flow, counted over their shortest geometric period. Normalize their generator by $a^2+b^2=1$, $a>0$, with $b$ the rotation component. Put
+\[
+ S=\tfrac12 k^2 T + k_s N_{\mathrm{left}},\qquad A^2=\max |S|.
+\]
+Fix a positive turning number $N$ and $0<\delta<t_*^2$ with the selected axis ratio $t_*\simeq0.38035$. For all sufficiently large $A$ with $\min |S|\ge\delta A^2$, every such profile has a mirror and $b=0$. For each sufficiently large $M$ coprime to $N$, there are exactly three shapes with $2M$ inflections, up to similarities including reflections and reparametrization. The lower stress requirement may be relaxed as in Part VII.
+
+\textbf{Method.}
+A section label reduces the remaining closure problem to a periodic scalar equation. Its oscillation is exponentially small. Near the first complex singularity of the limiting ellipse, two scattering calculations identify distinct nonzero coefficients. A change in energy that is smaller than the main displacement governs the interaction of repeated passages. The resulting finite recurrence has positive coefficients once a common phase is removed.
+\tableofcontents
+
+\textbf{Scope and prerequisites.}
+This research draft extends the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{classification with a mirror} and uses its construction of three distinct profiles, the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{selection of the limiting ellipse} and the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/StressGap.md}{stress gap}. The seven parts are linked notes. Section and equation numbers are local to each part. Parts III and VI include the error analysis of two finite integer checks for the same oscillator. Parts V and VII identify the Lean results. The geometric classification and complex matching have not been fully formalized or peer reviewed.
+\clearpage\section{The scalar closing equation}\label{secMirrorDefect}
+We study the part of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes} where the limiting ellipse is noncircular. We \textbf{do not assume a reflection}. The rotation parameter is an unknown and is recovered along with the shape. The main point is to reduce the remaining classification to zeros of one real function rather than zeros of several exponentially small errors. The reduction also gives an exponential estimate for differences of geometric integrals, including differences between the two known elliptic shapes.
+
+Normalize the generator to $a^2+b^2=1$, $a>0$. Use positive turning and count shapes up to similarities, including reflections, and reparametrization. Fix a positive integer $n$. The least support period under consideration has stress direction increment $n\pi$ and fast phase increment $mP$, where $\gcd(m,n)=1$. As in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes}, these integers correspond to a primitive closed curve of turning $N$ with $2M$ inflections by
+\[
+\fitmath{(N,M)=
+ \begin{cases}
+   (n/2,m)& n\ \text{even},\\
+   (n,2m)& n\ \text{odd}.
+ \end{cases}}
+\]
+The scale in this note is $R=\sqrt{mP}$, \textbf{independent of the member of a given pair}. Here $P$ is the period of the unit oscillator. Write $\varepsilon=R^{-2}$.
+
+\Needspace{5\baselineskip}\subsection{Theorem}
+
+For each fixed $n$ and all sufficiently large coprime $m$ there are two real analytic functions $\beta_m(s),\lambda_m(s)$ on the circle $\mathbb R/\pi\mathbb Z$. Both are odd, have period $\pi/m$, and extend holomorphically with uniform bounds to $|\operatorname{Im}s|<\rho_0$ for some $\rho_0>0$ independent of $m$.
+
+
+\textbf{1.} The shapes with noncircular, nondegenerate elliptic limit correspond bijectively to the roots of
+   \[
+\fitmath{\lambda_m(s)=0,\qquad 0\le s\le\frac{\pi}{2m}.} \tag{1}
+\]
+   The representative with this marking has $b=\varepsilon^2\beta_m(s)$. Reflection can change its sign. The two endpoints are exactly the shapes with a mirror. Interior roots are pure expanders precisely when $\beta_m(s)=0$ as well. Thus for a fixed pair the number of these shapes is finite unless $\lambda_m$ vanishes identically, in which case there is a full interval of pairwise distinct shapes.
+
+\textbf{2.} For $0<\rho<\rho_0$ write
+   \[
+\fitmath{\lambda_m(s)=\sum_{j\ge1} d_{j,m}\sin(2mj s).}
+\]
+   If there are at least $k$ distinct additional shapes, then for $1\le j\le k$
+   \[
+\fitmath{|d_{j,m}|\le C_{k,\rho}\exp[-2\rho m(k+1)].} \tag{2}
+\]
+   The same assertion holds for the coefficients of $\beta_m$ if at least $k$ additional shapes are pure expanders. In particular, a sufficiently large first harmonic relative to the indicated second-harmonic scale suffices for completeness of the two mirror shapes.
+
+\textbf{3.} For the same $(n,m)$, \textbf{any two} of the shapes in (1) differ by at most $C_\rho e^{-2\rho m}$ in their length divided by $R$, bending energy divided by $R^3$, and signed area divided by $R^2$. This assertion also holds for a class of analytic integral observables specified in Section 5.
+
+The limiting description in part 1 has the following precise scope. All the constructed solutions have $\min|S|/\max|S|\to t_*^2$, where $t_*$ is the axis ratio in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{SelectedEccentricity}. Conversely, fix $0<\delta<t_*^2$. Among primitive profiles with bounded turning, sufficiently large maximum stress and $\min|S|/\max|S|\ge\delta$, (1) exhausts everything outside the known short-period families. This last assertion uses the selection and exact period results, and the constants may depend on the fixed turning bound and $\delta$. By \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/StressGap.md}{StressGap} one may instead impose the bound $\min|S|>K A^{2/3}$ there for a sufficiently large fixed $K$, with $A^2=\max|S|$.
+
+No lower bound on a nonzero harmonic is asserted. In particular, the theorem does not exclude interior roots of (1).
+
+\Needspace{5\baselineskip}\subsection{1. Coordinates and the three corrected quantities}
+
+We use Sections 1–3 of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{SelectedEccentricity}, with their choice of the origin of the fast phase. In complex notation put
+\[
+\fitmath{Y=X/R,\qquad \Pi=\sqrt w\,S/|S|,\qquad w=|S|/R^2,\qquad
+ z=Y/\Pi=x+iy,\qquad \psi=\arg\Pi,\qquad d(s_{\rm arc}/R)=\sqrt w\,d\sigma .}
+\]
+The stress is $S=(k^2/2)T+k_{s_{\rm arc}}N_{\rm left}$. Let $U''=-U^3/2$, $U(0)=\sqrt2$, $U'(0)=0$, $u=U^2/2$, $v=U'$, $\gamma=\overline u$, $c=3\gamma$, $\omega=\sqrt{\gamma/3}$, where bars on scalar phase functions mean period averages. The variables satisfy $k/R=\sqrt w\,U(\phi)$, $k_{s_{\rm arc}}/R^2=w v(\phi)$. With $d=a+ib$, $L=\operatorname{Re}(dz)v+\operatorname{Im}(dz)u$, the exact slow field and phase speed are
+\[
+\fitmath{(Y,\Pi)_\sigma=F_b=(\Pi(u-iv),\ \Pi(-v/2-iu)L),\qquad
+       \phi_\sigma=w/\varepsilon+UL/2.} \tag{3}
+\]
+The phase mean of $F_b$ is $(\gamma\Pi,-dY/3)$. In real coordinates all coefficients are real analytic in the state on $w>0$. Below, complexification always means analytic continuation of real coordinates, including the real-coordinate polynomials for norms and determinants.
+
+Use the oscillator coordinates
+\[
+\fitmath{\Pi=e^{i\theta}B(\cos\xi+it\sin\xi),\qquad
+ Y=\sqrt c\,e^{i\theta} B(\sin\xi-it\cos\xi),\qquad B>0,\quad 0<t<1.}
+\]
+The two scalars
+\[
+\fitmath{E=|\Pi|^2+|Y|^2/c=B^2(1+t^2),\qquad
+ J=\det(Y,\Pi)=\sqrt c\,B^2t}
+\]
+are coordinates in place of $B,t$, since $J/E=\sqrt c\,t/(1+t^2)$ is strictly increasing with positive derivative. The uncorrected complex quantity
+\[
+\fitmath{\mathcal E=c\Pi^2+Y^2=cB^2(1-t^2)e^{2i\theta}}
+\]
+specifies $\theta$ modulo $\pi$. Modulo the overall sign of $(Y,\Pi)$ the phase $\xi$ is also defined modulo $\pi$, as is
+\[
+\fitmath{\alpha=\xi+\frac{1-t^2}{2(1+t^2)}\sin(2\xi).}
+\]
+Indeed, after finding $\theta$, the real and imaginary parts of $e^{-i\theta}\Pi/B$ recover $\xi$ up to that sign. The derivative $\partial_\xi\alpha=2w/E$ is positive. In the averaged evolution at $b=0$, $\xi_\sigma=\omega$ and $E,J,\theta$ are constant. With clock $h=\varepsilon\phi$ the averaged speed is $\alpha_h=2\omega/E$.
+
+We need the following two-order observation. For $Q=E,J,\mathcal E$ let $\mathcal D_b$ denote differentiation along (3) with the leading term $(w/\varepsilon)\partial_\phi$ omitted. At $b=0$ the mean of $\mathcal D_0 Q$ vanishes. Let $Q_1,Q_2$ be zero-mean primitives given by
+\[
+\fitmath{w\partial_\phi Q_1=-\mathcal D_0Q,\qquad
+             w\partial_\phi Q_2=-\mathcal D_0 Q_1.}
+\]
+For the second primitive, $\phi\mapsto P/2-\phi$ preserves $u,v$ and negates $U$. Hence $\mathcal D_0$ commutes with pullback by this transformation and $Q_1$ is odd under it, proving the required vanishing average. Define
+\[
+\fitmath{Q_c=Q+\varepsilon Q_1+\varepsilon^2 Q_2 .}
+\]
+In particular $\mathcal E_c=\mathcal C$ is exactly the correction used in (5) of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{SelectedEccentricity}, by uniqueness of the two primitives. The real quantities $E_c,J_c$ are rotation invariant and $\mathcal E_c$ has rotation weight two. Under the reversing transformation
+\[
+\fitmath{(Y,\Pi,\phi)\longmapsto(-\overline Y,\overline\Pi,-\phi)}
+\]
+the first two are even and the last is conjugated. Here the bars denote complex conjugation. This follows from anticommutation of $\mathcal D_0$ and $\partial_\phi$ with this pullback and uniqueness of the zero-mean primitives. In particular $\overline{\mathcal D_0 E_2},\overline{\mathcal D_0 J_2}$, with phase averaging now understood, are odd under the slow reversal. They are rotation invariant. Their integrals in $d\sigma$ vanish along any integer number of half revolutions of the averaged oscillator, by $\xi\mapsto-\xi$ and periodicity.
+
+In the rest of the proof set $b=\varepsilon^2\beta$, $a=\sqrt{1-b^2}$. With a bounded parameter $\beta$, uniformly in compact subsets as above,
+\[
+\fitmath{(Q_c)_\sigma=\varepsilon^2
+          \left(\mathcal D_0 Q_2+\beta\,\partial_b\mathcal D_bQ|_{b=0}
+                          +O(\varepsilon)\right).} \tag{4}
+\]
+This follows by direct differentiation. The phase means of the terms multiplying $\beta$ for $E,J,\mathcal E$ are, respectively,
+\[
+\fitmath{-2J/3,\qquad -|Y|^2/3,\qquad -2ic\Pi Y/3 .} \tag{5}
+\]
+The last one integrates to zero on every averaged half revolution since $(Y^2)_\sigma=2\gamma Y\Pi$ there.
+
+Use exact coordinates
+\[
+\fitmath{(\alpha,e,j,\vartheta)
+             =(\alpha,E_c,J_c,\tfrac12\arg\mathcal E_c).}
+\]
+They are nonsingular for small $\varepsilon$ near any compact family of the stated ellipses by the inverse function theorem, uniformly in the phase. The argument coordinate is taken modulo $\pi$ and increments use its continuous lift. In particular $(\vartheta)_\sigma$ is one half the imaginary part of $(\mathcal E_c)_\sigma/\mathcal E_c$. At $\phi=0\bmod P$ reversal acts as
+\[
+\fitmath{\mathcal R(\alpha,e,j,\vartheta)=(-\alpha,e,j,-\vartheta).}
+\]
+On lifts we can work with $\alpha\in\mathbb R$ since the slow fields are periodic in this coordinate of period $\pi$. They are independent of $\vartheta$ by rotation equivariance.
+
+\Needspace{5\baselineskip}\subsection{2. An auxiliary return with one scalar error}
+
+Let $F$ be the exact map for one phase increment $P$, from $\phi=0\bmod P$ back to that section, in the coordinates just defined. The total time in the clock $h$ for $m$ steps is one. Define
+\[
+\fitmath{T_\lambda(\alpha,e,j,\vartheta)
+       =(\alpha,e,j+\varepsilon^2\lambda/(2m),\vartheta),\qquad
+   G_{\beta,\lambda}=T_\lambda F T_\lambda .}
+\]
+The auxiliary translations do not alter the differential equation between sections. In particular $\lambda=0$ is exactly the original problem. The two translations are split equally to ensure the exact identity
+\[
+\fitmath{\mathcal R G_{\beta,\lambda}\mathcal R
+                         =G_{-\beta,-\lambda}^{-1}.} \tag{6}
+\]
+For $F$ this is time reversal in (3) with complex conjugation of the generator. For the translation it follows because $j$ is even under $\mathcal R$.
+
+Starting at $(\alpha_0,e_0,j_0,0)$ let the subscript $i$ denote the $i$th iterate of $G_{\beta,\lambda}$. At fixed $s$ use the five unknowns $\alpha_0,e_0,j_0,\beta,\lambda$. The equations imposed are
+\[
+\fitmath{\begin{aligned}
+     &\frac1m\sum_{i=0}^{m-1}(\alpha_i-i n\pi/m)=s,\qquad
+                     \alpha_m-\alpha_0=n\pi,\\
+     & \frac{e_m-e_0}{\varepsilon^2}=0,\qquad
+       \frac{j_m-j_0}{\varepsilon^2}=0,\qquad
+       \frac{\vartheta_m}{\varepsilon^2}=0.                            \end{aligned}} \tag{7}
+\]
+Thus the slow phase label is an average of the list and changes by a constant under cyclic permutation. Using just the first point's slow phase would not have this property.
+
+We claim there is a unique solution of (7) close to
+\[
+\fitmath{\alpha_0=s,\qquad e_0=E_*=\frac{2\omega}{n\pi},\qquad
+    j_0=\frac{\sqrt c E_*t_*}{1+t_*^2},\qquad \beta=\lambda=0} \tag{8}
+\]
+for all large $m$. The neighbourhoods can be fixed, uniformly for $s$ real modulo $\pi$, and the solution is analytic on a complex strip of fixed width about the real $s$ axis. The components, with $\alpha_0-s$ replacing $\alpha_0$, are bounded there independently of $m$.
+
+\Needspace{4\baselineskip}\subsubsection*{Convergence of the equations}
+
+We give the estimates explaining both the division by $\varepsilon^2$ and the uniform strip. On each continuous segment the exact equation in $h$ has right side
+\[
+\fitmath{F_b/(w+\varepsilon UL/2)}
+\]
+for $(Y,\Pi)$. There is a fixed compact neighbourhood of the real initial set (8) whose unperturbed averaged solutions on $0\le h\le1$ lie in a compact set of nondegenerate noncircular ellipses with $w$ bounded below. One may take a slightly larger such set for estimates. All inversions and divisions mentioned above have bounded derivatives in fixed complex neighbourhoods of these sets. This follows from compactness, nonvanishing denominators and the nonsingular real coordinate changes. For lifted angles the estimates concern bounded intervals, or use a finite set of overlapping charts. The corrected coordinates differ from their $\varepsilon=0$ versions by $O(\varepsilon)$ with their state derivatives in the same neighbourhoods, shrinking the neighbourhoods once. Each artificial translation therefore changes the original state by $O(\varepsilon^2/m)$ in these local charts with compatible lifts.
+
+The periodic part of the leading vector field in $h$ minus its phase mean has a bounded phase primitive with bounded state derivatives. Integrating its derivative along the path costs $O(\varepsilon)$ in total error since $\phi=h/\varepsilon$, the continuous pieces have uniformly bounded first derivatives, and the sum of the jump sizes is $O(\varepsilon^2)$. In detail the endpoint terms telescope except at the translations, where the primitive difference is at most a constant times the jump size. The same argument applies to all the leading observables in (4) divided by $w$, and to the angular derivative after division by $\varepsilon^2$. The vector field remainder before averaging is $O(\varepsilon)$. The integral equation with these bounds and Gronwall thus gives uniform $O(\varepsilon)$ convergence to averaged motion, up to an exit from the enlarged set, which the bound excludes. These estimates work on a fixed small complex neighbourhood of the real input set as well. The coefficients are holomorphic in the complexified state and parameters, with real fast phase, and the averaged solutions stay inside the larger neighbourhood by continuous dependence. Holomorphic dependence for the finite-time flows follows, for example, by uniform Picard iteration on short intervals. The uniform error bounds on this neighbourhood imply first derivative convergence on a smaller one by Cauchy's formula. The first equation of (7) uses the ordinary equally spaced Riemann sum of the limiting linear function of $h$.
+
+Consequently the first two left sides before subtraction of the target values converge to
+\[
+\fitmath{\alpha_0+\tfrac12(2\omega/e_0-n\pi),\qquad 2\omega/e_0 .}
+\]
+For the last three equations one applies (4), adding exactly $\lambda$ in the fourth equation from the translations. For identifying the derivative matrix, restrict the limit to $e_0=E_*$. The averaged interval now contains exactly $n$ half revolutions. Reversal of the two real mean terms, (5), and (9) of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{SelectedEccentricity} give the remaining three limits
+\[
+\fitmath{-\frac{2 n\pi j_0}{3\omega}\beta,\qquad
+       \lambda-\frac{n\pi c E_*}{6\omega}\beta,\qquad
+       \frac{n\pi}{4\omega\sqrt c\,B^4t^2}\,
+                 \mathscr Q\left(\frac{c(1-t^2)^2}{4t^2}\right).} \tag{9}
+\]
+Here $B,t$ correspond to $E_*,j_0$ and $\mathscr Q$ is the affine polynomial in (1) of that paper. In the second expression the mean of $|Y|^2$ over a half revolution is $c E_*/2$. In the last expression the complex drift is divided by the constant $\mathcal E$ along the limiting orbit and its imaginary part is halved. There is no residual $\beta$ dependence there by (5). The artificial translations have no effect on $\vartheta$ by definition.
+
+The phase-speed equation fixes $e_0$ transversely and the mean equation fixes $\alpha_0$. On this slice the first two expressions in (9) fix $\beta,\lambda$ transversely since $j_0>0$, and the last fixes $j_0$ transversely because $\mathscr Q$ has positive slope, $0<t_*<1$, and $j_0$ increases with $t$. Thus the full limiting Jacobian is invertible at (8). The convergence including derivatives just proved yields the claim by the implicit function theorem. More explicitly, work in the unknowns with $\alpha_0-s$ in place of $\alpha_0$. The limiting root is constant in $s$, and the derivative matrices there have uniformly bounded inverses. On a fixed small complex ball around it, multiplication of the equations by the inverse limiting matrix and subtraction from the identity gives a contraction of norm at most $1/2$ in the derivative, uniformly for all large $m$ and $s$ in a sufficiently narrow fixed strip. The displacement of the center tends uniformly to zero. Iteration gives a unique root on that ball, holomorphic in $s$. This also gives uniform convergence of the roots to (8) and reality for real $s$.
+
+\Needspace{5\baselineskip}\subsection{3. Symmetry, cyclic shift and exhaustiveness}
+
+Write $\beta_m(s),\lambda_m(s)$ for the last two parameters on this solution. Adding $\pi$ to every $\alpha_i$ adds $\pi$ to $s$, leaving these parameters unchanged. For a cyclic shift by one step, extend the list by
+\[
+\fitmath{\alpha_{i+m}=\alpha_i+n\pi,\qquad
+    (e_{i+m},j_{i+m},\vartheta_{i+m})=(e_i,j_i,\vartheta_i).}
+\]
+This is a trajectory of the same map by (7). Change the common angle origin to make the new initial $\vartheta$ zero. The mean label increases by $n\pi/m$. The shifted solution remains in the uniqueness neighbourhood for its new label, by convergence to the averaged orbit along the entire list. Hence both parameters have period $n\pi/m$ and therefore period $\pi/m$. Reversal as in (6) sends the list to the reversed list with $\alpha_i$ changed to $-\alpha_{-i}$, and similarly for $\vartheta$. The mean label changes to $-s$ since $\alpha_i-i n\pi/m$ is periodic in the integer index. Both parameters change sign. This proves the asserted parity and periods, which also hold in the complex strip by continuation.
+
+If $\lambda_m(s)=0$, concatenating the continuous segments gives an actual solution. Equality of the corrected quantities and the return of the slow phase imply $(Y,\Pi)_{\rm end}=(-1)^n(Y,\Pi)_{\rm start}$. Indeed in the original angles we have a lift of $\xi$ advancing by $n\pi$ and a lift of $\theta$ returning without a turn, since the change of angle from the correction is a small single-valued periodic function. Thus the lifted increment of $\arg\Pi$ is $n\pi$, and the frame has the same increment since the angle from $\Pi$ to $T$ is a periodic real function of $\phi$ in $[-\pi/2,\pi/2]$. The support closes geometrically over one interval for $n$ even and two for $n$ odd. The phase is increasing, and the number of curvature zeros is twice the number of phase periods, all simple. Coprimality gives both primitivity and the least support period. Indeed any smaller geometric period would divide both $M$ and $N$, and a proper support divisor would divide $m$ and have rotation $n\pi$ divided by that divisor count. In the latter case one must also exclude a nonintegral half turn. This follows either from Section 2 of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes}, or from the following observation. A support return preserves $E,J$ and $\alpha\bmod\pi$, which are unaffected by spatial rotation. The lift increment of $\alpha$ between repeated support states must therefore be an integer multiple of $\pi$, excluding a proper divisor by $\gcd(m,n)=1$. Convergence to (8) and the averaged motion implies the claimed stress ratio.
+
+Conversely, take any sequence of the non-short solutions under the hypotheses of the theorem with maximal stress tending to infinity. Pass to a subsequence fixing $n$. By \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{SelectedEccentricity} the least support interval has the stated $(n,m)$, $m\to\infty$, and tends, in the maximum-stress scaling, to $n$ half revolutions of an ellipse of ratio $t_*$. In that scaling $mP/A^2$ tends to $n\pi(1+t_*^2)/(2\omega)$ by integration of $w\,d\sigma$. Therefore rescaling by $R$ as here gives exactly the size $E_*$ in (8). Also $\beta=b/\varepsilon^2\to0$ by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ExponentialPitch.md}{ExponentialPitch}. Choose an initial phase section and rotate the plane to set $\vartheta_0=0$. The lifts of $\alpha,\vartheta$ have increments $n\pi,0$ by convergence and the exact support return. With $\lambda=0$ this list solves (7) at its mean label, and its initial data converge to (8) relative to this label. Uniqueness applies. This sequential argument gives exhaustiveness above a fixed threshold.
+
+For fixed positive turning, changes of the initial section preserving orientation are cyclic shifts. The choice of $\vartheta_0=0$ removes rotations up to overall sign, and that sign is an allowed rotation. Reversing the arclength while reflecting the plane acts by (6) up to these choices. These are all identifications. To justify the normalization for arbitrary similar images, use the analytic lifting argument of Section 3 of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes}. The difference of two similarity generators for one image is an affine field $(\mu I+\nu i)X+v$ tangent to it everywhere. If $\mu\ne0$, at a point of maximum distance from the zero of that field its radial component is nonzero, impossible. If $\mu=0$, only a circle or a line can admit a nonzero such tangent field, also excluded here. Thus the generators coincide after transformation and the normalization fixes size and center. The possible section labels of one shape are precisely $s$ modulo $\pi/m$ and its negative. A reflected parametrization agrees with an orientation-preserving identification exactly when $s=-s\bmod \pi/m$. This gives precisely the two endpoint mirror marks in (1) and proves the bijection. In particular the oddness of $\beta_m$ at both endpoints is consistent with exact dilation there.
+
+\Needspace{5\baselineskip}\subsection{4. Higher harmonics required by additional shapes}
+
+For either of the odd functions $f=\lambda_m,\beta_m$, uniform boundedness on the strip and translation of the Fourier integral to imaginary height $\pm\rho$ give
+\[
+\fitmath{|d_{j,m}|\le C_\rho e^{-2\rho m j}.}
+\]
+The statement for $\beta_m$ uses its own sine coefficients. For $0<s<\pi/(2m)$ put $x=\cos(2ms)$. Dividing by $\sin(2ms)$ gives
+\[
+\fitmath{\frac{f(s)}{\sin(2ms)}
+              =\sum_{j\ge1} d_{j,m}\,U_{j-1}^{\rm Ch}(x),}
+\]
+where $U^{\rm Ch}_{j-1}(\cos q)=\sin(jq)/\sin q$. These are polynomials of respective degrees $j-1$. For fixed $k$, the tail from $j=k+1$ on has $C^{k-1}[-1,1]$ norm at most $C_{k,\rho}e^{-2\rho m(k+1)}$ for large $m$. For instance, the recurrence $U_{i+1}^{\rm Ch}=2x U_i^{\rm Ch}-U_{i-1}^{\rm Ch}$ bounds the sum of absolute coefficients by $3^{i+1}$ and differentiating up to $k-1$ times adds at most a polynomial factor in $i$. This suffices by the exponential bound.
+
+With $k$ distinct interior roots, the polynomial of degree at most $k-1$ from the first $k$ terms interpolates the negative of that tail at $k$ points in $(-1,1)$. Its coefficients are bounded by the stated tail norm times a constant depending only on $k$, \textbf{without any lower bound on root separation}. Indeed the Newton divided differences of order $r$ are bounded by the supremum of the $r$th derivative divided by $r!$ by repeated Rolle's theorem, and the monic factors in the interpolation formula have roots in $[-1,1]$. Changing the fixed polynomial basis now proves (2). In the first harmonic case the absence of interior zeros also follows immediately from
+\[
+\fitmath{|d_{1,m}|>\sum_{j\ge2}j|d_{j,m}|.}
+\]
+Analyticity on a neighbourhood of the entire real circle implies that infinitely many distinct roots for fixed $m$ force an identically zero function.
+
+\Needspace{5\baselineskip}\subsection{5. Integral quantities independent of the mark to exponential accuracy}
+
+Let $D$ be a scalar observable, analytic in the slow state, invariant under simultaneous plane rotations of $(Y,\Pi)$, and depending periodically on the real fast phase. Assume uniform bounds in a fixed complex neighbourhood of the limiting states and parameters. For example, polynomials in the real components of the rotated-frame data, including $u,v,U$ as coefficients, are allowed. To avoid orientation ambiguity for an observable that changes under reflection, evaluate it at the chosen representative in (1).
+
+On the solution of (7) define the integral as the sum over all $m$ continuous segments, each with differential
+\[
+\fitmath{d\tau=\frac{\sqrt w}{w+\varepsilon UL/2}\,dh,
+                  \qquad \tau=s_{\rm arc}/R .}
+\]
+No contribution is assigned to the auxiliary translations. The sum is bounded holomorphic in the same strip, shrinking it once if necessary, since the total $h$ length is one and the uniform bounds of Section 2 hold. It has period $\pi/m$ by cyclic permutation of the list and rotation invariance. All its nonconstant Fourier modes have total absolute sum at most $C_\rho e^{-2\rho m}$, as in Section 4. Its values at any two roots differ by at most twice this bound. At a root the sum is the genuine support integral.
+
+Taking $D=1$, $D=w u$ and $D=\det(Y,T)/2$ gives respectively the normalized length, bending and signed area contributions. The tangent is $T=(u-iv)\Pi/\sqrt w$. For a geometric period multiply the support integral by one or two according to the parity of $n$. The signed area is oriented with positive turning and uses the usual integral with multiplicity. All three quantities are unaffected by reflection combined with parameter reversal. This proves the third assertion.
+
+This argument uses no assumed symmetry to create the auxiliary family. It gives neither a sign for the first Fourier coefficient nor an identity forcing it to vanish. Passing to any fixed algebraic order in $1/m$ alone cannot distinguish the integral values just estimated.
+\clearpage\section{The limiting complex strip}\label{secComplexStrip}
+In \hyperref[secMirrorDefect]{Part I} one can take \textbf{any}
+\[
+\fitmath{0<\rho<\rho_*=\operatorname{atanh}(t_*)-
+                                             \frac{t_*}{1+t_*^2}}
+\]
+in all the exponential bounds, with constants and lower thresholds on $m$ depending on the chosen width. In particular, if there is an additional shape along a subsequence then along it
+\[
+\fitmath{\limsup_{m\to\infty}\frac1m\log |d_{1,m}|\le -4\rho_*}
+\]
+for the first sine coefficient of the scalar error, with $\log0=-\infty$. This is an upper bound only.
+
+\Needspace{5\baselineskip}\subsection{The inverse angle}
+
+At fixed real $0<t<1$ write $\eta=(1-t^2)/(1+t^2)$ and $v_*=\operatorname{atanh}t$. The holomorphic map
+\[
+\fitmath{\alpha(\xi)=\xi+\eta\sin(2\xi)/2}
+\]
+has derivative of positive real part on $|\operatorname{Im}\xi|<v_*$, since $\eta\cosh(2v_*)=1$. In particular it is univalent there, by integrating the derivative along line segments. For $0<v<v_*$ the image of the horizontal line $\operatorname{Im}\xi=v$ lies at imaginary height at least
+\[
+\fitmath{v-\tfrac12\eta\sinh(2v),}
+\]
+and the negative line satisfies the opposite bound. The function on the right increases to $v_*-t/(1+t^2)$, which is therefore positive. Every point between these two bounds has a preimage in $|\operatorname{Im}\xi|<v$. For example, continuously replace $\eta$ by $r\eta$, $0\le r\le1$, starting with the identity. A preimage stays in the strip by the boundary estimates, stays bounded because the sine perturbation is bounded in the strip, and continues by nonvanishing of the derivative. This proves that the inverse exists holomorphically throughout the indicated image strip.
+
+The upper critical point $\xi_*=\pi/2+i v_*$ maps to $\pi/2+i(v_*-t/(1+t^2))$. The derivative vanishes simply there and the inverse has a square-root branch point, approached along the vertical through $\pi/2$. The lower point is the complex conjugate. These are genuine singularities of the \textbf{limiting inverse angle}. This does not identify singularities of the exact functions $\lambda_m,\beta_m$.
+
+\Needspace{5\baselineskip}\subsection{Continuation of the return construction}
+
+Fix $\rho<\rho'<\rho''<\rho_*$ with $\rho>0$. At the limiting parameters (8) of \hyperref[secMirrorDefect]{Part I} the entire averaged trajectory for $|\operatorname{Im}s|\le\rho''$ is obtained by taking $\alpha=s+n\pi h$, $0\le h\le1$. Its complexified values lie in a compact family modulo $\pi$, with $\xi$ in a closed substrip of $|\operatorname{Im}\xi|<v_*$. In particular
+\[
+\fitmath{w=B^2(\cos^2\xi+t_*^2\sin^2\xi)
+            =\tfrac12 E_*\partial_\xi\alpha}
+\]
+has positive real part bounded below. Both $\Pi$ and the independent complexification of its conjugate are nonzero. Thus all expressions in (3)–(5) of that paper are holomorphic there. The two complexifications of $\mathcal E$ and its conjugate also stay nonzero since their product is $c^2 B^4(1-t_*^2)^2$. For clarity the angle correction in the complexified coordinates is
+\[
+\fitmath{\vartheta-\theta=\frac1{4i}\left[
+       \log(\mathcal E_c/\mathcal E)-
+       \log(\mathcal E_c^-/\mathcal E^-)\right],}
+\]
+where the minus superscript denotes continuation of the conjugate and both logarithms use the branch near one. Thus one need not choose a global argument in the ambient complex space. The real scalars $E,J$ continue by their polynomial formulas, and the inverse from $E,J$ to $B,t$ is regular at the limiting pair. The inverse angle at nearby parameters exists on a neighbourhood of the same compact trajectory by the implicit function theorem and uniqueness of the local continuations.
+
+One can therefore perform the uniform averaging and the implicit construction on $|\operatorname{Im}s|\le\rho'$ with a fixed small complex neighbourhood of the limiting unknowns. In detail, use the coordinates $\alpha,e,j,\vartheta$ there as a small analytic perturbation of the uncorrected coordinates. The local state inversions needed at the sections are uniformly nonsingular by the preceding compactness, and the continuous evolution may be computed in the original coordinates with the lifted angles followed along it. The limiting Jacobian in (7) is nonsingular also at complex $s$ in this strip. Its first two equations are unchanged and (9) on the fixed-size slice follows there by analytic continuation in $s$, with the same transverse derivatives. All error estimates in Section 2 of that paper use uniform bounds on fixed complex neighbourhoods of these trajectories, which are now available. The contraction construction gives the same real root on the real axis by local uniqueness. Translation of the Fourier integrals to height $\rho$ proves the stated rates, including for the three geometric integrals. For other observables the same width requires holomorphy and uniform bounds near this larger family.
+\clearpage\section{Nonvanishing of the first inner mode}\label{secInnerObstruction}
+This is a local result about a singular scaling of the complexified profile equation. In this scaling a possible exact integration by a convergent Laurent change of phase can be ruled out. We prove factorial growth with nonzero limiting coefficients at both first Fourier frequencies. The proof uses a \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/verify_inner_modes.py}{finite integer calculation} for one periodic scalar equation. All infinite tails are estimated below.
+
+The two Fourier coefficients here concern the \textbf{inner formal phase}, not the auxiliary closure function of \hyperref[secMirrorDefect]{Part I}. Identifying the latter with inner data would require a matching argument across the complex singularity. No such identification is assumed or proved here.
+
+\Needspace{5\baselineskip}\subsection{1. Singular scaling and a scalar equation}
+
+Use (3) of \hyperref[secMirrorDefect]{Part I}, continuing the complex conjugates of $Y,\Pi$ as independent variables $Y^-,\Pi^-$. At the upper critical point of \hyperref[secComplexStrip]{Part II},
+\[
+\fitmath{\xi_*=\pi/2+i\operatorname{atanh}t,\qquad
+             \Pi=0,\quad \Pi^-\ne0,\quad Y\ne0}
+\]
+in the averaged motion. Indeed $\cos\xi_*=-it/\sqrt{1-t^2}$ and $\sin\xi_*=1/\sqrt{1-t^2}$. In particular $\Pi$ has a simple zero in $\xi$ and $w=\Pi\Pi^-$ vanishes to order one there. A displacement of order $\sqrt\varepsilon$ in $\xi$ corresponds to order $\varepsilon$ in the averaged phase clock.
+
+Write $\ell=\sqrt\varepsilon$, $\Pi=\ell p$, $\Pi^-=r$, and rescale the $\sigma$ derivative by multiplying it by $\ell$, denoting the result by a dot. The origin of this local independent variable is immaterial. Put
+\[
+\fitmath{h=v-iu,\qquad g=u+iv,\qquad G=Uh/2,\qquad f=(3v/2+iu)h.}
+\]
+Here $u=U^2/2,\ v=U'$, with prime denoting the $\phi$ derivative of the unit oscillator. In the limit $\ell\to0,\ d\to1$ the positions $Y,Y^-$ are constant. Denote $-Y/2$ by $C\ne0$. Then
+\[
+\fitmath{\dot p=C(v/2+iu)h,\qquad
+   \dot r=\frac{Cr}{p}(v/2-iu)h,\qquad
+   \dot\phi=pr-CG/p .} \tag{1}
+\]
+These are limits of the vector fields locally uniformly on compact subsets with $p,r\ne0$ and finite analytic oscillator data. In fact
+\[
+\fitmath{\ell L=\frac{dY}{2p}(v-iu)+\ell\frac{d^-Y^-}{2r}(v+iu),\quad
+    \dot Y=\ell^2 p(u-iv),\quad \dot Y^-=\ell r(u+iv)}
+\]
+with $d^-$ the continued conjugate. Substitution proves (1) without a claim that any particular complex trajectory reaches the scaling.
+
+A scalar equation follows for $Z=p^2r/C$ on using $\phi$ as variable. The identities
+\[
+\fitmath{g'=-iUg,\quad G=g'/2,\quad G'=-(1+3g^2)/4,\quad
+           f=(5-g^2)/4=4/3+G'/3}
+\]
+follow from the oscillator equation and $u^2+v^2=1$. In particular
+\[
+\fitmath{\frac{dZ}{d\phi}=\frac{fZ}{Z-G},\qquad
+       \frac{d\log r}{d\phi}=\frac{G'}{Z-G}.}
+\]
+The second notation denotes $r'/r$. As a check, if $V$ is a variation of $Z$ in its initial value, then $r(1-G/Z)V$ is constant by these equations, since $V'/V=-fG/(Z-G)^2$. Setting
+\[
+\fitmath{q=\phi+G/4,\qquad z=3Z/4,\qquad H(q)=3G(\phi)/4}
+\]
+and inverting the direction of differentiation gives the scalar equation
+\[
+\fitmath{\frac{dq}{dz}=1-\frac{H(q)}{z}.} \tag{2}
+\]
+Here $q'=3f/4$ as a function of $\phi$. These identities hold where the indicated variables are valid. We use (2) for large $z$ and $q$ near the real circle of period $P$.
+
+\Needspace{5\baselineskip}\subsection{2. A real contour for $q$}
+
+The function $q(\phi)$ is complex-valued even for real $\phi$. We justify the periodic inverse used for real $q$ and give quantitative bounds. Since
+\[
+\fitmath{(g')^2=-g(1+g^2),\qquad |g(x)|=1
+                             \quad(x\text{ real}),}
+\]
+along a vertical segment at height $s$ in either direction the magnitude $r_g=|g|$ satisfies
+\[
+\fitmath{\frac{d r_g}{ds}\le\sqrt{r_g+r_g^3}
+                         \le \frac{(1+r_g)^2}{2\sqrt2}.}
+\]
+The last inequality follows by expanding $(1+r_g)^4-8(r_g+r_g^3)=(1-r_g)^4$. The estimate works also with upper one-sided derivatives. Integration gives $r_g\le(\sqrt2+s)/(\sqrt2-s)<5/3$ for $0\le s\le1/3$. Both $g$ and $g'$ stay bounded, so the polynomial equation $g''=-(1+3g^2)/2$ extends the solution throughout a neighbourhood of this closed strip. The extensions agree by uniqueness and periodicity. It follows there on the closed strip that
+\[
+\fitmath{|G|\le\tfrac12\sqrt{170/27}<4/3,\qquad
+                 \operatorname{Re} q'=\operatorname{Re}\frac{3(5-g^2)}{16}>0.}
+\]
+Indeed $r_g+r_g^3\le 170/27$. The straight-line derivative test gives injectivity. For each real $q$, replacing $G/4$ by $tG/4$ for $0\le t\le1$ continues the inverse from the identity. The displacement bound prevents reaching the strip boundary and the derivative never vanishes. The same bound gives an inverse near the whole real circle. Consequently $H$ is analytic periodic there and $\|H\|_\infty<1$ on the real axis.
+
+Write $\kappa=2\pi/P$. The mean of $H$ in the real $q$ variable is zero. One may integrate along the image of real $\phi$ since both the real $q$ line and this image lie in the same simply connected image of the $\phi$ strip. The integrand $H\,dq$ becomes $(3/4)G(1+G'/4)d\phi$, of mean zero since $G=g'/2$. This change of contour is valid for every holomorphic periodic integrand on the image strip. The sides of any period segment joining the two contours cancel by periodicity. We use $0<\kappa<1$, also verified in Section 5.
+
+\Needspace{5\baselineskip}\subsection{3. The formal phase and its divergent harmonics}
+
+Seek a first integral of (2) of the form
+\[
+\fitmath{I(q,z)=q-z+\sum_{n\ge1} h_n(q)z^{-n}}
+\]
+with periodic coefficients. Differentiation along (2) gives
+\[
+\fitmath{h_1'=H,\qquad h_{n+1}'=n h_n+H h_n'} \tag{3}
+\]
+where here primes denote $q$ derivatives. In each equation the constant of $h_n$ is determined uniquely by requiring zero mean of the next derivative. This gives a unique formal series. Each coefficient extends analytically to the image of the $\phi$ strip, by taking a primitive there and using the vanishing period integral.
+
+Use the orthonormal Fourier functions $\exp(ij\kappa q)$, with $L^2$ norm for the probability measure $dq/P$. On their zero-mean subspace let $\mathsf D$ be the Fourier multiplier $-i/j$ and $\mathsf K$ multiplication by $\kappa H$ followed by projection to zero mean. Define
+\[
+\fitmath{V_n=\frac{\kappa^{n-1}}{(n-1)!}h_n',\qquad
+                V_1=H,\qquad V_{n+1}=(\mathsf D+\mathsf K/n)V_n.} \tag{4}
+\]
+The recurrence follows immediately from (3). We have $\|\mathsf K\|<1$.
+
+\textbf{Theorem.} For each $j=\pm1$, the limit
+\[
+\fitmath{\lim_{n\to\infty}(-i/j)^{1-n}\widehat V_n(j)}
+\]
+exists and has magnitude greater than $3/50$. In particular (2) has no first integral of the displayed form holomorphic in $1/z$ near zero after subtraction of $q-z$, with periodic holomorphic coefficients on a common neighbourhood of the real $q$ circle.
+
+The finite estimates used to prove this are
+\[
+\fitmath{\|V_{61}\|_2<3/5,\qquad
+         3/20<|\widehat V_{61}(\pm1)|<4/25.} \tag{5}
+\]
+Their proof is in Sections 5–6. The nonexistence conclusion follows from factorial growth at either first frequency, which is incompatible with Cauchy estimates. Equivalently, for the Borel series
+\[
+\fitmath{\sum_{n\ge1}\widehat{h_n'}(j)\frac{\zeta^{n-1}}{(n-1)!}}
+\]
+the radius is $\kappa$ for $j=\pm1$. Along $\zeta=ij\kappa t$ multiplying the series by $1-t$ gives a nonzero limit as $t\uparrow1$ by Abel averaging of a converging sequence. This is a radial singularity statement and does not assume a meromorphic continuation.
+
+\Needspace{5\baselineskip}\subsection{4. Estimating the full infinite tail}
+
+Let $\mathsf P$ be the orthogonal projection to $j=\pm1$ and $\mathsf Q$ its complement in the zero-mean space. Set $a_n=\|\mathsf P V_n\|_2$ and $b_n=\|\mathsf Q V_n\|_2$. Write $\mathsf D_1$ for the restriction to the first pair of frequencies. Then $\mathsf D_1^2=-1$, $\|\mathsf D\mathsf Q\|\le1/2$, and
+\[
+\fitmath{\mathsf P(\mathsf D\mathsf K+\mathsf K\mathsf D)\mathsf P=0.}
+\]
+Indeed the diagonal of the first block of $\mathsf K$ vanishes because $H$ has zero mean and the two diagonal entries of $\mathsf D_1$ are opposite. Equation (4) implies, for $n\ge61$,
+\[
+\fitmath{\begin{aligned}
+   b_{n+1}&\le .52 b_n+a_n/n,\\
+   \|\mathsf P V_{n+2}+\mathsf P V_n\|_2&\le 2a_n/n^2+2b_n/n .          \end{aligned}} \tag{6}
+\]
+For the second estimate expand the two factors of (4). The terms linear in $\mathsf K$ on the first block cost at most $a_n/(n(n+1))$ by the cancellation. On the remaining block they cost $(1/n+1/(2(n+1))) b_n$. The quadratic term costs at most $(a_n+b_n)/(n(n+1))$.
+
+Put $N=61$. On any finite range starting at $N$ on which $a_n\le .35$, the first estimate gives
+\[
+\fitmath{\sum b_n/n\ \le\frac{.6/N+.35/(N-1)}{1-.52},}
+\]
+where the sum is over that range. This follows by shifting the index by one, enlarging denominators in the forward shift and using $\sum_{n\ge N}n^{-2}\le1/(N-1)$. Hence the sum of the pair errors in (6) is less than $.078$. The error in the single step at $N$ is at most $.6/N$. By (5), $a_N<.23$. Pairing from $N$ or $N+1$ gives
+\[
+\fitmath{a_n<.23+.6/61+.078<.35}
+\]
+and proves the assumed bound by induction for all $n$. The same estimates now give convergence of $\mathsf D_1^{1-n}\mathsf P V_n$ separately in the even and odd subsequences. Their difference tends to zero because the one-step error is bounded by $(a_n+b_n)/n$ and $b_n$ stays bounded by (6). The magnitude of each limiting coefficient is at least $.15-.6/61-.078>.06$ as claimed.
+
+\Needspace{5\baselineskip}\subsection{5. Certifying the unit oscillator}
+
+We specify the complete error estimates for \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/verify_inner_modes.py}{verify\_inner\_modes.py}. Run it with Python 3 and assertions enabled. No packages or input files are needed. Write $\theta=\kappa\phi$ and use the norm
+\[
+\fitmath{\|a\|_*=\sum_{j\in\mathbb Z}|a_j|R^{|j|},
+                         \qquad R=3/2}
+\]
+on Fourier series in $\theta$. It is submultiplicative by the triangle inequality for the indices. First restrict to real even coefficient sequences supported on odd frequencies. Set $a_1=a_{-1}=1$, $a=A+y$ with $A=e^{i\theta}+e^{-i\theta}$ and $y$ the higher modes. Define
+\[
+\fitmath{B=[a^3]_1,\qquad N(a)_j=
+       \begin{cases}
+             [a^3]_j/j^2& |j|\ge3,\\
+             0&\text{otherwise}.
+       \end{cases}}
+\]
+Here $[\,\cdot\,]_j$ takes a Fourier coefficient. Solve $y=N(a)/B$ by contraction. A solution gives
+\[
+\fitmath{U=\frac{\sqrt2\,a}{a(0)},\qquad \kappa=\frac{\sqrt B}{a(0)}.}
+\]
+In fact $-a_{\theta\theta}=a^3/B$ in every mode. Hence $U''=-U^3/2$ in $\phi$, $U(0)=\sqrt2$, and $U'(0)=0$. Since $a_1=1$, the fundamental period in $\theta$ is $2\pi$. The checks below give positive $a(0)$ and $0<\kappa<1$.
+
+The arbitrary finite starting approximation $a^0$ is generated in the first loop of the routine named \texttt{oscillator}. Its method of preparation is not used in the proof. The independent checks on it give, writing $y^0=a^0-A$,
+\[
+\fitmath{\|y^0\|_*\le .339,\qquad B^0\ge3.14,\qquad
+       \|N(a^0)\|_*\le1.07,\qquad
+       \|N(a^0)/B^0-y^0\|_*\le r_0<10^{-80}.}
+\]
+The variable named \texttt{residual} divided by the grid size is $r_0$. To justify the ball of radius $10 r_0$ in the higher modes, it is enough to work in the ball of radius $.001$ around $y^0$. There $\|y\|_*\le .34$, and $\|a^2-A^2\|_*\le L=6\cdot .34+.34^2$. The operator multiplying a higher-mode perturbation by $A^2$ and then applying the high-frequency multiplier $1/j^2$ has norm at most
+\[
+\fitmath{2/9+R^2/25 .}
+\]
+Indeed in a column $|j|=3$ the shift toward the origin is discarded. For $|j|\ge5$ the column bound is at most $R^{-2}/9+2/25+R^2/49$, which is smaller. Also the first coefficient of $A^2$ times such a perturbation is just its third coefficient. Evenness bounds that coefficient by the norm divided by $2R^3$, and bounds any first coefficient by the norm divided by $2R$. Consequently
+\[
+\fitmath{\|DN\|\le3(2/9+R^2/25+L/9)<1.66,\qquad
+           \|DB\|\le3(1/(2R^3)+L/(2R))<2.61.}
+\]
+Thus $B>3.1$, $\|N\|_*<1.08$ throughout the ball. The derivative bound for $N/B$ is at most $1.66/3.1+1.08\cdot2.61/3.1^2<.9$. This proves contraction and invariance on the closed ball of radius $10r_0$, including the trivial case of zero residual. The function \texttt{widen} in the oscillator routine uses this radius.
+
+\Needspace{5\baselineskip}\subsection{6. Computing (5) with weighted errors}
+
+Only real Fourier coefficients need be stored. To reconstruct $g$ without any unbounded differentiation in the weighted norm, use the multiplier $J_0$ equal to $1/j$ for $j\ne0$ and zero at $j=0$. Then
+\[
+\fitmath{g=U^2/2-J_0(U^3)/(2\kappa),\quad
+             G=-iG_0,\quad G_0=Ug/2,\quad
+             H(q(\phi))=-iH_0,\quad H_0=3G_0/4,\quad
+             P_0=q'(\phi)=1-(1+3g^2)/16 .}
+\]
+The first equation follows from the oscillator by taking Fourier coefficients. In the code the names \texttt{G}, \texttt{H}, \texttt{P} denote the three quantities $G_0,H_0,P_0$.
+
+Define $V_n(q(\phi))=(-i)^n W_n(\theta)$. A primitive in $q$, multiplied by $\kappa$, can be computed in $\theta$ by multiplying the derivative data by $P_0$ and using the multiplier $-iJ_0$. The constant is fixed by zero $q$ mean. The contour rule in Section 2 hence gives (4) as
+\[
+\fitmath{W_1=H_0,\qquad
+       D_n=J_0(P_0 W_n)+\kappa H_0 W_n/n,\qquad
+       W_{n+1}=D_n-[P_0 D_n]_0 .}
+\]
+All identities here first hold on the real $\phi$ contour and extend wherever both sides are holomorphic. For real $q$ the inverse has $|\operatorname{Im}\phi|<1/3$. Since $\kappa<1$ and $e^{1/3}<3/2$, the norm $\|W_n\|_*$ bounds the supremum of $V_n$ for real $q$. The two Fourier coefficients are
+\[
+\fitmath{\widehat V_n(j)=(-i)^n
+                 [P_0 W_n \exp(-j\kappa G_0/4)]_j,\qquad j=\pm1,}
+\]
+by the same change of contour. These are precisely the final tests in \texttt{verify}. In the exponential calculation the argument norm is checked to be at most one, so truncation after degree 20 costs at most $3/21!$.
+
+For clarity, \texttt{Ball} stores integers for the center coefficients on $|j|\le192$ and a single nonnegative integer error in the weighted norm, all divided by $Q=2^{600}$. The function \texttt{wnorm} rounds upward in Horner evaluation of the weighted norm. Addition adds the errors. In multiplying two centers, the full integer convolution is formed. The coefficients retained after rounding down are subtracted back from this convolution at its original scale, leaving the exact rounding and truncation residual, measured by \texttt{wnorm}. In real units, for centers $a,b$ with errors $r,s$ the remaining product error is bounded by $\|a\|_*s+r(\|b\|_*+s)$. The conversion of the total error back to the grid rounds upward. Integer division uses the exact residual on the retained modes. The two Fourier multipliers cost operator norms at most $1$ and $1/9$ respectively, with a grid unit per retained mode added in weighted norm. Taking any coefficient or evaluating at zero angle costs at most the input error. For positive scalar square root and inversion, both endpoint images are rounded down and one grid unit is added to their range. These rules account for all truncations in the validation, including the product used to test the arbitrary initial approximation.
+
+The finite checks and (6) therefore prove factorial divergence without an assumption about the singularities of the global closed profiles.
+
+
+\Needspace{5\baselineskip}\subsection{7. A decreasing bound for all the remaining orders}
+
+There is an alternative to summing the two inequalities in (6). Put
+\[
+\fitmath{R_n=\frac{4.2 b_n}{n}+\frac{2.17}{n-1},\qquad n\ge61 .}
+\]
+When $a_n\le.35$, (6) gives
+\[
+\fitmath{R_{n+1}+2a_n/n^2+2b_n/n\le R_n .}
+\]
+Indeed replacing $n+1$ by $n$ in the first denominator costs no more than $4.2(.52b_n+.35/n)/n$. The coefficient $4.2(1-.52)$ exceeds $2$, and $2.17=(4.2+2)\cdot .35$. This pays for both terms in the error.
+
+For $z_n=(-i/j)^{1-n}\widehat V_n(j)$, (5) gives $a_{61}<.23$, $b_{61}<.6$, $|z_{61}|>.15$ and $R_{61}\le.078$. The change of the pair after removal of the diagonal phase in one step is at most $.6/61<.01$. Thus $a_{62}<.24$ and $|z_{62}|>.14$. By induction both $a_n,a_{n+1}$ are at most $.35-R_n$ and both $|z_n|,|z_{n+1}|$ are at least $.061+R_n$. Also $b_n\le1$. For $k\ge n$, pairing steps and allowing one initial unpaired step gives
+\[
+\fitmath{|z_k-z_n|\le 2/n+R_n.}
+\]
+This proves convergence and the desired strict lower bound in any complete normed space with these scalar estimates. See the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/SolitonClassification/InnerLimit.lean}{formal limit theorem}.
+\clearpage\section{The phase scattering map}\label{secInnerScattering}
+Use the analytic periodic function $H$, period $P$ and frequency $\kappa=2\pi/P$ of \hyperref[secInnerObstruction]{Part III}. We prove that the first-mode coefficient computed there occurs in an actual change of asymptotic phase for solutions, not only in a formal series. We work with the limiting complex equation
+\[
+\fitmath{\frac{dq}{dz}=1-\frac{H(q)}{z}.} \tag{1}
+\]
+The independent variable for scattering is real $q$ increasing from $-\infty$ to $+\infty$. The dependent variable $z$ is complex and stays well below the real axis.
+
+\textbf{Theorem.} Let
+\[
+\fitmath{A=\lim_{n\to\infty}(-i)^{1-n}\widehat V_n(1).}
+\]
+By \hyperref[secInnerObstruction]{the coefficient estimate}, $|A|>3/50$. For $\operatorname{Im}I$ sufficiently large there is a solution $z(q;I)$ of $dz/dq=(1-H(q)/z)^{-1}$ on the entire real line satisfying
+\[
+\fitmath{\lim_{q\to-\infty}(q-z(q;I))=I,\qquad
+ \lim_{q\to+\infty}(q-z(q;I))=F(I).}
+\]
+The incoming asymptote determines this solution uniquely. The outgoing phase is analytic, $F(I+P)=F(I)+P$, and
+\[
+\fitmath{F(I)=I-2\pi i A\,e^{i\kappa I}
+                        +O(e^{-2\kappa\operatorname{Im}I}).} \tag{2}
+\]
+The corresponding amplitude $r$ in Section 1 of \hyperref[secInnerObstruction]{Part III}, continued along the inverse phase contour there, has
+\[
+\fitmath{\frac{r_{\rm out}}{r_{\rm in}}
+                      =\frac1{F'(I)}
+                      =1-2\pi\kappa A\,e^{i\kappa I}
+                            +O(e^{-2\kappa\operatorname{Im}I})} \tag{3}
+\]
+for nonzero incoming amplitude. In particular both changes are nontrivial.
+
+The argument is given directly by a linear equation in the Borel variable and contour integration. It proves a result about (1). The global matching to the finite-$m$ closure problem of \hyperref[secMirrorDefect]{Part I} is a separate question.
+
+\Needspace{5\baselineskip}\subsection{1. A linear equation with a simple singular coefficient}
+
+Work with the Banach algebra of Fourier series in $q$ with norm
+$\sum_{j\in\mathbb Z}|a_j|e^{\nu |j|}$ for a sufficiently small $\nu>0$. Analyticity of $H$ near the real axis puts it in this algebra, by translation of the Fourier contour. Let $X$ be the closed subspace with zero mean. Write $\langle\cdot\rangle$ for the mean and define on $X$
+\[
+\fitmath{D=\partial_q^{-1}\quad\text{with zero mean},\qquad
+    Kf=H f-\langle H f\rangle .}
+\]
+The Fourier multiplier of $D$ is $1/(ij\kappa)$ for $j\ne0$. These are the operators of the coefficient proof divided by $\kappa$.
+
+Let $U(0)=0$ in $X$ and solve
+\[
+\fitmath{B=U',\qquad (1-\zeta D)B=H+K U.} \tag{4}
+\]
+Here prime denotes the derivative in $\zeta$. For $|\zeta|<\kappa$ this is a regular linear equation, and substitution of (3)–(4) of the coefficient proof gives the Taylor series
+\[
+\fitmath{B(\zeta)=\sum_{n\ge1} h_n'\frac{\zeta^{n-1}}{(n-1)!}}
+\]
+where $h_n'$ denotes the $q$ derivative. Equivalently this follows by coefficient recursion in (4). The analytic solution continues along any finite path avoiding the points $ij\kappa$, $j\ne0$. Indeed the multiplier $(1-\zeta D)^{-1}$ is bounded and analytic on compact sets off these points. Iterating the integral equation on small disks gives existence and uniqueness there, with growth bounded on finite paths by the integral inequality. On a simply connected cut region these continuations agree.
+
+On any ray $\arg\zeta=\theta$ with $\theta\ne\pi/2\bmod\pi$, the norm of the inverse multiplier is at most $1/|\cos\theta|$, by minimizing the distance to one along the line of possible values of $\zeta/(ij\kappa)$. Hence $B$ and $U$ grow at most exponentially in $|\zeta|$ on this ray.
+
+Set
+\[
+\fitmath{W=D B-\frac{\langle H U\rangle}{\zeta},}
+\]
+with the removable singularity filled at zero. This takes values in the full algebra and obeys
+\[
+\fitmath{\partial_q W=B,\qquad B=H+\zeta W+H U .} \tag{5}
+\]
+
+\Needspace{5\baselineskip}\subsection{2. The residue at the positive first frequency}
+
+Put $\zeta_0=i\kappa$, $t=\zeta-\zeta_0$, and let $\Pi_1$ denote the projection onto $e^{i\kappa q}$. Augment $U$ by a final scalar coordinate equal to one. Its differential equation near $\zeta_0$ has the form
+\[
+\fitmath{Y'=(N/t+C(t))Y,\qquad
+      N(u,v)=(-\zeta_0\Pi_1(Ku+v H),0)}
+\]
+with $C$ analytic. Since $\langle H\rangle=0$, $\Pi_1K\Pi_1=0$, so $N^2=0$.
+
+On a fixed branch cut from $\zeta_0$ upwards, near $t=0$ put
+$Y=(1+N\log t)Z$. Then
+\[
+\fitmath{Z'=(1-N\log t)C(t)(1+N\log t)Z .}
+\]
+The coefficient is bounded by $C_1(1+|\log|t||^2)$ throughout one full turn of the argument. Along radial segments this bound is integrable, so $Z$ stays bounded and has a limit with error $O(|t|(1+|\log|t||^2))$. The limits agree for all arguments in the slit disk since the integrated bound along an arc tends to zero. Call this common limit $Z_0$. Substituting into the differential equation for $Y$ and using $N^2=0$ shows
+\[
+\fitmath{B=\frac{c e^{i\kappa q}}{t}+O(1+|\log|t||^2),\qquad
+       W=\frac{c e^{i\kappa q}}{i\kappa\, t}+O(1+|\log|t||^2).} \tag{6}
+\]
+These estimates hold in the Fourier algebra on both sides of the cut. The mean term in $W$ is only of logarithmic size since $\zeta_0\ne0$.
+
+At $\zeta=i\kappa x$, $0<x<1$, the first Fourier coefficient of $B$ is
+\[
+\fitmath{\sum_{n\ge1}(-i)^{1-n}\widehat V_n(1)x^{n-1}.}
+\]
+Multiplying by $1-x$ and passing to $x\uparrow1$ gives $A$ by convergence of the sequence. Comparing with (6) gives $c=-i\kappa A$. Thus the pole term of $W$ is $-A e^{i\kappa q}/t$.
+
+\Needspace{5\baselineskip}\subsection{3. Two genuine first integrals}
+
+Choose $0<\delta<\pi/4$ and let $\theta_R=\pi/2-\delta$, $\theta_L=\pi/2+\delta$. Define
+\[
+\fitmath{I_j(q,z)=q-z+
+                \int_0^{e^{i\theta_j}\infty} e^{-z\zeta}W(q,\zeta)\,d\zeta,
+                              \qquad j=R,L.} \tag{7}
+\]
+The integral converges for $\operatorname{Re}(ze^{i\theta_j})$ sufficiently large. There, in any narrower cone where $\operatorname{Re}(ze^{i\theta_j})\ge c_0 |z|$ for fixed $c_0>0$, its size is $O(1/|z|)$ and the size of its $z$ derivative is $O(1/|z|^2)$ as $|z|\to\infty$, by the ray bounds. Both estimates are uniform for real $q$ by periodicity. Each integral term is periodic in $q$.
+
+Write $\mathscr L$ for the Laplace integral on the indicated ray. Then
+\[
+\fitmath{\partial_q I_j=1+\mathscr L B,\qquad
+ \partial_z I_j=-1-\mathscr L(\zeta W),\qquad
+                  \mathscr L U=z^{-1}\mathscr L B .}
+\]
+The last equality is integration by parts with $U(0)=0$. Substituting (5) gives
+\[
+\fitmath{\partial_z I_j+(1-H/z)\partial_q I_j=0 .}
+\]
+The differentiation in $q$ is justified by (5) and convergence, or by holomorphy on a smaller strip. These are first integrals of (1).
+
+At $z=x-iR_0$ with $x$ in a fixed compact real interval and $R_0\to+\infty$, subtract the two integrals. Choose a fixed imaginary height $h$ strictly between $\kappa$ and $2\kappa$ and deform the portions below $h$ inside the sector cut vertically from $i\kappa$ to $ih$. The two tails and the horizontal pieces of the contour contribute $O(e^{-hR_0})$ by the ray estimates and boundedness on the compact horizontal pieces up to each bank of the cut. On the vertical slit the common pole terms cancel in the two boundary values. By (6) the integral of the remainder there is bounded by
+\[
+\fitmath{C e^{-\kappa R_0}\int_0^{h-\kappa}
+                           e^{-R_0 u}(1+|\log u|^2)\,du
+                  = O\left(e^{-\kappa R_0}\frac{1+\log^2 R_0}{R_0}\right).}
+\]
+Away from the tip the continued coefficients on each bank are bounded. The contribution around a small circle about the tip is calculated by (6), since the remainder is integrable. The positive orientation goes out along the right ray and back along the left, giving
+\[
+\fitmath{I_R-I_L=-2\pi i A e^{i\kappa(q-z)}
+                         +o(e^{-\kappa R_0}).} \tag{8}
+\]
+
+\Needspace{5\baselineskip}\subsection{4. From sectorial first integrals to scattering}
+
+First suppose $|\operatorname{Re} I|\le 3P$ and $\operatorname{Im} I$ is large. For $q\le0$ solve $I_L(q,z)=I$ near $z=q-I$. Indeed for $|z-(q-I)|\le1$ the quantity $\operatorname{Re}(ze^{i\theta_L})$ is bounded below by a positive constant times $|q|+\operatorname{Im} I$ for large $\operatorname{Im} I$. The integral in (7) therefore has modulus less than $1/2$ and $z$ derivative of modulus less than $1/2$. Subtracting $q-z$ in that equation gives a contraction for the bounded correction $z-(q-I)$. Its solution is analytic in $I$, and differentiating the constant first integral shows it solves the equation for $z(q)$ since $\partial_z I_L\ne0$. As $q\to-\infty$ the correction tends to zero, giving the prescribed incoming asymptote. Conversely any solution with this asymptote has $I_L$ constant equal to $I$ on a negative half-line and coincides there by the contraction, hence agrees throughout its continuation.
+
+At $q=0$ define $F(I)=I_R(0,z(0;I))$. Equation (8) and $z(0;I)=-I+O(1/|I|)$ give
+\[
+\fitmath{F(I)-I=-2\pi i A e^{i\kappa I}
+                         +o(e^{-\kappa\operatorname{Im}I}).} \tag{9}
+\]
+Solve $I_R(q,z)=F(I)$ for $q\ge0$ by the same contraction about $q-F(I)$. The right ray has the required lower bound on that half-line. At zero this solution coincides with the incoming one by uniqueness in its disk, so we have constructed the whole trajectory and its outgoing asymptote.
+
+Replacing the solution by $z(q-P;I)$ changes both asymptotic phases by $P$. By uniqueness this implies $F(I+P)=F(I)+P$ where the initial ranges overlap, giving the solution and the analytic function for all real parts by translation. Therefore $F(I)-I$ is holomorphic in $e^{i\kappa I}$ on a punctured disk. By (9) it extends over zero, and its Taylor expansion gives (2) including the stated second-order remainder.
+
+Finally along this trajectory the multiplier from the equation for $r$ in \hyperref[secInnerObstruction]{Part III} reads
+\[
+\fitmath{r(1-H(q)/z)\partial_I z=\text{constant}.}
+\]
+In fact $G/Z=H/z$ under the transformations of that paper and $q$ is independent of the varied initial value. The variation $\partial_I z$ tends to $-1$ at the incoming end and $-F'(I)$ at the outgoing end by the derivative estimates in (7). It is nonzero along the trajectory by the linear variational equation, and $1-H/z$ stays away from zero. Thus any nonzero incoming $r$ continues with the ratio in (3). Differentiating the convergent Taylor expansion at zero proves the last estimate there.
+\clearpage\section{A single complex passage}\label{secSinglePass}
+\textbf{Research manuscript.} This is a proposed result for a restricted class of similarity profiles. The verification note below separates the written argument from its formal components.
+
+We use \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{the three mirror shapes}, \hyperref[secMirrorDefect]{the corrected coordinates}, \hyperref[secComplexStrip]{the complex angle strip} and \hyperref[secInnerScattering]{the inner scattering calculation}. The latter uses the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/verify_inner_modes.py}{integer certificate} and its \hyperref[secInnerObstruction]{error analysis}. All other estimates in this proof are analytic. We only use the first harmonic for a \textbf{single} passage through the upper singular region of the limiting complex orbit.
+
+\textbf{Theorem.} Fix $0<\delta<t_*^2$. For primitive closed profiles of turning number one, sufficiently large maximum stress $A^2$, and $\min |S|\ge\delta A^2$, suppose that the number of inflections is divisible by four. Then the profile has a mirror symmetry and is a pure expander. For each sufficiently large $m$ there are exactly three shapes in this range with $4m$ inflections. They are the three shapes of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes} with $N=1$, $M=2m$. The same conclusion holds under $\min|S|>K A^{2/3}$ for sufficiently large fixed $K$, by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/StressGap.md}{StressGap}.
+
+The orientation is chosen to give positive turning. The generator is normalized by $a^2+b^2=1$, $a>0$, and equivalence allows plane similarities, reflections and reparametrization. The short family with circular limit is already classified without any symmetry hypothesis. For every other possibility the exact period result in Section 2 of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes} gives a least support period with phase advance $mP$ and lifted turn $\pi$. Thus $n=1$ in the notation of \hyperref[secMirrorDefect]{Part I}. We prove that at most two shapes of this latter kind are possible. Since two mirror shapes are already known, this proves the assertions.
+
+The proof uses an additional choice of coordinates near the initial section. In those coordinates the \textbf{unadjusted} return error is exactly periodic in the choice of section. We can therefore estimate its first Fourier coefficients before solving any closure conditions. This avoids continuing an implicitly solved shape all the way to the singular scale.
+
+\Needspace{5\baselineskip}\subsection{1. Regular coordinates and a local translation chart}
+
+Use Section 1 of \hyperref[secMirrorDefect]{Part I}, including the real analytic coordinates $(\alpha,e,j,\vartheta)$ at a fast section $\phi=0\bmod P$, and put
+\[
+\fitmath{\varepsilon=\frac1{mP},\qquad \Delta=P\varepsilon=\frac1m,\qquad
+ h=\varepsilon\phi,\qquad b=\varepsilon^2\beta,\qquad
+ \Omega(e)=\frac{2\omega}{e}.}
+\]
+We use $h$ starting at zero. The uncorrected oscillator invariants are $E,J$, and $e,j$ are their two-order corrections. The axis angle $\vartheta$ is corrected in the same sense. In local lifts put
+\[
+\fitmath{s=\alpha/\Omega(e),\qquad
+      E_*=\frac{2\omega}{\pi},\qquad J_*=\frac{\sqrt c\, E_* t_*}{1+t_*^2},
+      \qquad y_*=\frac{\rho_*}{\pi}>0 .}
+\]
+The quantities $c=3\gamma,\ \omega=\sqrt{\gamma/3}$ come from the unit oscillator. The value $\rho_*=\operatorname{atanh}t_*-t_* /(1+t_*^2)$ is the height of the upper singularity in the $\alpha$ coordinate. The $s$ here is a local time coordinate and is different from the mean label in \hyperref[secMirrorDefect]{Part I}.
+
+Let $F$ be the exact map from one fast section to the next, in these coordinates on an initial chart. We use it near the vertical segment
+\[
+\fitmath{\operatorname{Re}s=0,\qquad
+              |\operatorname{Im}s|\le y_*+\eta}
+\]
+for some small fixed $\eta>0$, with $(e,j,\beta)$ near $(E_*,J_*,0)$. The axis angle is a cyclic variable. These are regular charts even a little beyond $y_*$ on this vertical segment. Indeed $\alpha=\xi+\eta_t\sin(2\xi)/2$, $\eta_t=(1-t^2)/(1+t^2)$, maps the imaginary $\xi$ axis onto the imaginary $\alpha$ axis with positive derivative and $w\ne0$. The inverse is regular on a neighbourhood of any compact part. This is the branch of \hyperref[secComplexStrip]{Part II}. All functions of complex initial conditions are continuations in real-coordinate variables, as there.
+
+Uniformly on a fixed neighbourhood of the segment,
+\[
+\fitmath{F(s,e,j,\vartheta)=(s+\Delta,e,j,\vartheta)+D(s,e,j)
+   \quad\text{with}\quad
+        D_s=O(\varepsilon^2),\qquad D_{e,j,\vartheta}=O(\varepsilon^3).} \tag{1}
+\]
+Subscripts on a vector here specify components. The action and angle estimates follow by integrating (4) of \hyperref[secMirrorDefect]{Part I} for one fast period, of slow length $\Delta$. For $s$ the leading field at a constant state has mean one in $h$, and the state changes by $O(\varepsilon)$ on this step. The denominator in $h$ is $w+O(\varepsilon)$, proving (1). Estimates for any fixed number of derivatives hold on smaller sets by Cauchy's formula.
+
+We give details of a useful holomorphic chart $K$ on a fixed smaller rectangle, including the segment up to height $y_*+\eta/2$. In the chart variables $s,e,j,\vartheta$, with $\beta$ a parameter,
+\[
+\fitmath{\begin{aligned}
+       F K(s,e,j,\vartheta)&=K(s+\Delta,e,j,\vartheta),\\
+       K_s-s&=O(\varepsilon),\qquad
+       K_{e,j,\vartheta}-(e,j,\vartheta)=O(\varepsilon^2).             \end{aligned}} \tag{2}
+\]
+The estimates include derivatives on a smaller rectangle. The chart commutes with translation of $\vartheta$ and is real on real data.
+
+\Needspace{4\baselineskip}\subsubsection*{Construction of the chart}
+
+For a compactly supported vector function $g\in H^1(\mathbb R)$ in a real variable $y$, use Fourier inversion in the convention $g(y)=\int\widehat g(t)e^{ity}\,dt$. On $0\le\operatorname{Re} z\le\Delta$ define
+\[
+\fitmath{W(z)=\int_{\mathbb R}\widehat g(t)
+                         \frac{e^{tz}-1}{e^{t\Delta}-1}\,dt .}
+\]
+The removable quotient at zero uses $z/\Delta$. Then $W(\Delta+iy)-W(iy)=g(y)$. On bounded vertical ranges $W$ is continuous up to the two sides, holomorphic inside, and satisfies
+\[
+\fitmath{\sup |W|+\|W(i\,\cdot)\|_{H^1([-B,B])}
+                            \le C_B\Delta^{-1}\|g\|_{H^1(\mathbb R)}
+                         \qquad(0<\Delta\le1).} \tag{3}
+\]
+In fact $\widehat g$ is integrable by Cauchy–Schwarz. For $|t|\Delta\le1$ the quotient is bounded by $C_B/\Delta$ by integrating the numerator derivative along the segment from zero to $z$. For the remaining frequencies the quotient is bounded by an absolute constant. The boundary derivative uses the multiplier $it/(e^{t\Delta}-1)$ bounded by $C(|t|+1/\Delta)$, so Plancherel gives (3). These arguments also justify the formula by smooth approximation.
+
+Choose a real even smooth cutoff $\chi(y)$ equal to one up to height $y_*+3\eta/4$ and supported strictly inside the chart's vertical range, say $(-B,B)$ with $B=y_*+\eta$. Solve
+\[
+\fitmath{g(y)=\chi(y)D\big((iy,e,j,\vartheta)+W(iy)\big),}
+\]
+where $D$ ignores the final coordinate. The right side is defined on $[-B,B]$ and extended by zero. This is a contraction on a ball $\|g\|_{H^1}\le C\varepsilon^2$ for a sufficiently large constant $C$. Indeed, on that ball (3) bounds the boundary correction by $O(\varepsilon)$ in $H^1$ and hence in supremum norm. The output has norm $O(\varepsilon^2)$ from (1), and the Lipschitz bound is $O(\varepsilon^2/\Delta)$ by the product rule, the first two derivative bounds on $D$, and the $H^1$ embedding into continuous functions on the fixed interval. The three smaller components of the output have norm $O(\varepsilon^3)$. Uniform iteration gives holomorphic parameter dependence. For real parameters uniqueness under conjugation and $y\mapsto-y$ gives the reality assertion. The construction respects translation of the angle.
+
+On the first strip set $K(z,e,j,\vartheta)=(z,e,j,\vartheta)+W(z)$. Its boundary values obey (2) wherever $\chi=1$. Extend to each adjacent strip using $F$ and $F^{-1}$. The inverse exists on smaller charts by (1). Continuity across the common sides and Morera's theorem give holomorphy, also jointly with the parameters by the same local bounds. To cover a fixed small horizontal width requires $O(1/\Delta)$ extensions. Summing (1) and the identical orders for the inverse keeps the deviations in (2) and prevents exit if the width is chosen inside the original neighbourhood. Cauchy estimates give the derivative bounds. Thus $K$ has an inverse near the segment by its uniform closeness to the identity in first derivatives, with the same component orders for the corrections. This proves (2).
+
+\Needspace{5\baselineskip}\subsection{2. The periodic defect and the three regular equations}
+
+From $K(s,e,j,0)$ follow the true solution for $m$ steps, subtract $\pi$ from the lift of $\alpha$ at the endpoint, and use the inverse chart $K^{-1}$. Denote the resulting coordinates by $(s',e',j',\vartheta')$ and define the unscaled error
+\[
+\fitmath{D_m=(s'-s,e'-e,j'-j,\vartheta') .}
+\]
+We use the component names $d_s,d_e,d_j,d_\vartheta$. The subtraction in $\alpha$ is just the overall sign identification, with no change of $e,j,\vartheta$. All formulas use the branch with $\vartheta'$ near zero. The angle origin is immaterial by rotation equivariance.
+
+For any $0<y<y_*$ this map is defined for $|\operatorname{Im}s|\le y$, small $|\operatorname{Re}s|$, and fixed complex neighbourhoods of $(e,j,\beta)=(E_*,J_*,0)$, shrinking them with $y$ if necessary. This follows from regular averaging and the inverse strip in \hyperref[secComplexStrip]{Part II}. It is exactly $\Delta$ periodic in $s$ wherever the neighbouring inputs and outputs stay in the chart. Indeed one extra application of $F$ commutes with the $m$ steps and with the $\alpha$ identification, and acts as a translation on both initial and final charts by (2). This defines a periodic function on the whole strip. We will later enlarge this strip for a particular real parameter triple.
+
+Write $p=(e,j,\beta)$ and set
+\[
+\fitmath{B_m=(d_s,\varepsilon^{-2}d_e,\varepsilon^{-2}d_\vartheta),
+             \qquad C_m=\varepsilon^{-2}d_j .}
+\]
+The bars $\overline B_m,\overline C_m$ will denote their zeroth Fourier modes in $s$, and tildes their differences from these modes. On the fixed strip just described the scaled quantities are bounded uniformly. This uses the integrated derivative (4) of \hyperref[secMirrorDefect]{Part I} and the smaller component estimates of (2). In particular on a fixed smaller parameter domain, for every $y<y_*$ with suitable domain size,
+\[
+\fitmath{|\widetilde B_m|+|\widetilde C_m|\le C_y e^{-2\pi m y}} \tag{4}
+\]
+on the real $s$ axis, also for any fixed number of parameter derivatives, by Fourier contour translation and Cauchy's formula. In (4) one can use a slightly wider strip first. The bars and all such derivatives are bounded.
+
+We need the following more precise information at the central parameters. Uniformly in the same neighbourhoods
+\[
+\fitmath{d_s=1-\pi/\Omega(e)+O(\varepsilon).}
+\]
+On the slice $e=E_*$, the other three scaled errors equal, up to $O(\varepsilon)$ and with derivatives in $j,\beta$, the expressions
+\[
+\fitmath{-\frac{2\pi j}{3\omega}\beta,\qquad
+   -\frac{\pi c E_*}{6\omega}\beta,\qquad
+   \frac{\pi}{4\omega\sqrt c\,B^4t^2}\,
+          \mathscr Q\left(\frac{c(1-t^2)^2}{4t^2}\right)} \tag{5}
+\]
+in the order $e,j,\vartheta$. Here $B,t$ are obtained from $E_*,j$ as in \hyperref[secMirrorDefect]{Part I}. These are (9) there with $n=1,\lambda=0$. To check that the chart does not affect these limits, the three action and angle corrections of $K$ have derivatives $O(\varepsilon^2)$, and on this slice the returned coordinates after subtracting $\pi$ differ from their starting values by $O(\varepsilon)$ or less. The chart contributions to the three differences are therefore $O(\varepsilon^3)$. The regular averaging error for the integrals divided by $\varepsilon^2$ is $O(\varepsilon)$ as proved there.
+
+It follows that there is a real triple
+\[
+\fitmath{p_m=(e_m,j_m,\beta_m)=(E_*,J_*,0)+O(\varepsilon),\qquad
+                              \overline B_m(p_m)=0 .} \tag{6}
+\]
+Indeed at the limiting triple the derivatives in the first row tend to $(-\pi/(2\omega),0,0)$. The remaining two rows in the columns $j,\beta$ form a uniformly invertible matrix by (5), since the last expression has a simple zero in $j$. Their $e$ derivatives need only be bounded. The inverse matrices at the limiting triple are thus uniformly bounded, the values there are $O(\varepsilon)$, and the second derivatives are uniformly bounded. The elementary contraction proof of the implicit function theorem gives (6), with uniqueness in a fixed neighbourhood.
+
+For every real $s$ solve $B_m(s,p)=0$ in the same way. There is a unique nearby solution $p=p(s)$, $\Delta$ periodic and analytic, with $p(s)-p_m=O(e^{-2\pi m y})$ for any fixed $0<y<y_*$. This estimate holds also on $|\operatorname{Im}s|\le 1/m$, using a slightly wider fixed strip in (4). The remaining scalar equation is $R_m(s)=0$, where
+\[
+\fitmath{\begin{aligned}
+   R_m(s)&=C_m(s,p(s))\\
+     &=\overline C_m(p_m)+\widetilde C_m(s,p_m)
+               -L_m \widetilde B_m(s,p_m)+O(e^{-4\pi m y}),\\
+   L_m&=D_p\overline C_m(p_m)(D_p\overline B_m(p_m))^{-1}.             \end{aligned}} \tag{7}
+\]
+This follows from Taylor expansion, including (4) for the parameter derivatives. The error estimate holds on the same shrinking strip. In particular it can be differentiated twice in the rescaled real variable $m s$ without changing its order. The row $L_m$ is bounded, and \textbf{its last entry tends to zero}. In fact solving the derivative equations of $\overline B_m$ with right side $(0,0,1)$ gives $o(1)$ in the $e,\beta$ components by (5) and boundedness of the inverse. The $j$ derivative of $\overline C_m$ tends to zero by its expression in (5) at $\beta=0$.
+
+Every candidate non-short shape has a representative satisfying this scalar equation. By selection and the period law, in the present scaling it has $e\to E_*, j\to J_*$ and $\beta\to0$ by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ExponentialPitch.md}{ExponentialPitch}. Choose a phase section with $\alpha$ near zero modulo $\pi$, possible by convergence to the averaged orbit and the vanishing mesh of sections. Use $K^{-1}$ and choose the initial angle zero in this chart. Then the exact return has $D_m=0$. The representative can be taken with $s$ in one period by (2), since all intermediate shifts between its initial $s$ and a period about zero remain inside the local rectangle. Two solutions with the same $s$ modulo $\Delta$ give the same shape by this same translation and uniqueness of $p(s)$. Therefore an upper bound for the number of distinct real roots modulo $\Delta$ suffices.
+
+\Needspace{5\baselineskip}\subsection{3. A clock regular at the complex critical point}
+
+We keep the real parameters $p=p_m$ from (6) fixed until Section 6. Use the uncorrected oscillator with these \textbf{numerical values} of $e_m,j_m$ as its invariant values, with initial angle zero and initial mean phase $\Omega(e_m)s$. Write $t_m$ for its axis ratio. Its upper critical time in the $s+h$ plane is
+\[
+\fitmath{s_c=\frac{\pi/2+i\rho(t_m)}{\Omega(e_m)},\qquad
+      \rho(t)=\operatorname{atanh}t-\frac{t}{1+t^2},\qquad
+      y_m=\operatorname{Im}s_c=y_*+O(\varepsilon).}
+\]
+Its real part is $1/2+O(\varepsilon)$. The only approach to the upper singularity on $0\le h\le1$ with $\operatorname{Re}s$ near zero is near $h=1/2$.
+
+Write $P_+=\Pi$, $P_-=\Pi^-$, $Y_+=Y$, $Y_-=Y^-$ for the four independent complexified coordinates. To keep formulas short, in this section put $p=P_+$, $r=P_-$ and $Y=Y_+$, using $p$ here only for the component. The critical orbit point has $p=0$ and $r,Y\ne0$. Use the unrotated averaged field in time $\sigma$,
+\[
+\fitmath{(Y_+,Y_-)'=\gamma(p,r),\qquad
+                     (p,r)'=-(Y_+,Y_-)/3 .} \tag{8}
+\]
+This field is transverse to $p=0$. Thus every nearby complex state has a unique small displacement in the averaged flow to that section. Denote the values of $Y_+,Y_-,r$ on the section by the triple $I_0$ of local invariants. In the neighbourhood, $(p,I_0)$ are regular coordinates. Let $T$ be the integral of $w=pr$ in $\sigma$ along (8) \textbf{from the section to the state}. It is a holomorphic function there. Since $p'=-Y/3$,
+\[
+\fitmath{T=-\frac{3r}{2Y}p^2+O(p^3),\qquad
+       |T|\asymp |p|^2.} \tag{9}
+\]
+On the reference averaged trajectory $T=s+h-s_c$. This follows from the definition of the critical point and $d h=w\,d\sigma$ on the averaged flow, by analytic continuation from the branch below the upper critical point.
+
+Write $\mathcal D_b$ for the $\sigma$ derivative with $(w/\varepsilon)\partial_\phi$ removed, so $\mathcal D_b=F_b\cdot\nabla+(UL_b/2)\partial_\phi$, and write $L_b$ for $L$ in (3) of \hyperref[secMirrorDefect]{Part I}. The following estimates are local on fixed small neighbourhoods of the critical state and its limiting section values. They are uniform for real $\phi$ and bounded $\beta$ in $b=\varepsilon^2\beta$. In these estimates $G=U(v-iu)/2$ and $f=(3v/2+iu)(v-iu)$ as in \hyperref[secInnerObstruction]{Part III}. We claim that there exist periodic corrections
+\[
+\fitmath{T^\sharp=T+\varepsilon T_1+\varepsilon^2T_2,\qquad
+      I^\sharp=I_0+\varepsilon I_1}
+\]
+such that
+\[
+\fitmath{\begin{aligned}
+      T_1&=-G/4+O(p),& T_2,\ I_1&=O(|p|^{-2}),\\
+      \left|\frac{dT^\sharp}{dh}-1\right|&\le C\varepsilon^2/|T|^2,
+           &\left|\frac{dI^\sharp}{dh}\right|&\le C\varepsilon/|T|^2      \end{aligned}} \tag{10}
+\]
+where $|T|\ge K\varepsilon$ and $K$ is a sufficiently large fixed constant. All fields on the trajectories here are those of the \textbf{actual} equation.
+
+To prove this, use zero-mean phase primitives with
+\[
+\fitmath{w\partial_\phi T_1=w-\mathcal D_0T,\qquad
+  w\partial_\phi T_2=UL_0/2-\mathcal D_0T_1,\qquad
+  w\partial_\phi I_1=-\mathcal D_0 I_0.} \tag{11}
+\]
+In the middle equation $L_0$ means $L_b$ at $b=0$. The first and third means vanish by (8). In the second, $T_1$ is odd under $\phi\mapsto P/2-\phi$, $\mathcal D_0$ commutes with that pullback, and $UL_0$ is odd, giving zero mean. Near $p=0$, put $C_0=-Y/2$ and $h_1=v-iu$. The leading field at $b=0$ has
+\[
+\fitmath{\mathcal D_0p=C_0(v/2+iu)h_1+O(p),\qquad
+    \mathcal D_0r=(C_0r/p)(v/2-iu)h_1+O(1),\qquad
+    \mathcal D_0Y_+=O(p),\qquad \mathcal D_0Y_-=O(1).}
+\]
+Differentiating the analytic expansion in (9) therefore gives the contributions $(3/2)(v/2+iu)h_1$ from the derivative in $p$ and $(3/4)(v/2-iu)h_1$ from the derivative in $r$, up to $O(p)$ after division by $w$. Thus
+\[
+\fitmath{\mathcal D_0T/w=3 f/4+O(p)=1+G'/4+O(p)}
+\]
+with prime now the phase derivative. This proves the first bound in (10). The equations for $T_2,I_1$ give poles of order at most two, since a differentiation by $\mathcal D_b$ raises the pole order by at most one and $w$ has a simple zero. These pole estimates include phase derivatives by the explicit smooth coefficients. The difference $\mathcal D_b-\mathcal D_0$ has the same bounds with a factor $O(\varepsilon^2)$. Substitution of (11) in the $\sigma$ derivatives leaves errors bounded by $C\varepsilon^2|p|^{-3}$ for $T^\sharp-h$ and $C\varepsilon|p|^{-3}$ for $I^\sharp$. Here $h_\sigma=w+\varepsilon U L_b/2$, with $|UL_b|\le C/|p|$, so $|h_\sigma|\ge c_1|p|$ for the stated cutoff. This proves (10).
+
+\Needspace{5\baselineskip}\subsection{4. A contour at distance of order $\varepsilon$}
+
+We give the continuation estimates, including control through the narrow part of the contour. Choose a small fixed $\chi>0$ so that the reference motion for $1/2-\chi\le h\le1/2+\chi$ lies inside the local neighbourhood of (9) when $s$ is near the limiting upper critical starting time $i y_*$. At the critical point the motion is understood on the branch approached from below. Use $h_a=1/2-\chi,\ h_b=1/2+\chi$. For $h\le h_a$ the reference motion extends regularly to a complex neighbourhood of this starting time, and for $h\ge h_b$ the outgoing reference motion also extends regularly there from below. This follows from the explicit inverse angle. At height $\rho(t)$ all points except the critical one are regular on the inverse branch in question. Indeed in the strip argument of \hyperref[secComplexStrip]{Part II} equality in the boundary height estimate is possible only at $\operatorname{Re}\xi=\pi/2\bmod\pi$. The angle and the corresponding $w$ are regular at the two fixed cut locations.
+
+Let $I_{*,m}$ be the reference section values at $s+h=s_c$; they are independent of the initial time shift $s$. The reference position is determined by $E=e_m,J=j_m,\theta=0$. By regular averaging on the incoming interval and (2) we have at $h_a$
+\[
+\fitmath{\begin{aligned}
+     T^\sharp(h_a)&=s+h_a-s_c+\varepsilon d_m(s),\\
+     I^\sharp(h_a)&=I_{*,m}+O(\varepsilon).
+ \end{aligned}} \tag{12}
+\]
+Here $d_m$ and its first derivative are uniformly bounded on a fixed complex neighbourhood of $i y_*$. Indeed the first difference defining $\varepsilon d_m$ is holomorphic and $O(\varepsilon)$ on a slightly larger neighbourhood by the ordinary bounded-interval averaging estimate and (10) at fixed distance from the singularity. The continuation of $T=s+h_a-s_c$ at this location is the one in (9). Importantly, (12) uses neither the matched return nor the value of any Fourier coefficient.
+
+Write $H_0$ for a large positive \textbf{constant} and take an integer $k$ nearest to $m\operatorname{Re}s_c$. Define
+\[
+\fitmath{d_m^0=d_m(s_c-k\Delta),\qquad
+    s_0=s_c-k\Delta-\varepsilon(d_m^0+iH_0),\qquad
+                s=s_0+\varepsilon x,\quad 0\le x\le P .} \tag{13}
+\]
+This horizontal contour has width exactly $\Delta$. For large $H_0$ it lies below the critical height. For the entire rectangle between the contour and the real axis the defect is holomorphic with matching vertical edges. We verify this now.
+
+Away from a fixed small neighbourhood of the critical height the ordinary regular bounds apply. In the remaining part put
+\[
+\fitmath{T_{\rm lin}(h)=s+h-s_c+\varepsilon d_m(s),\qquad
+         \delta=y_m-\operatorname{Im}s .}
+\]
+Here $\delta\ge(H_0-C)\varepsilon$. Thus
+\[
+\fitmath{|T_{\rm lin}(h)|\asymp |h-h_c|+\delta,
+          \qquad h_c=\operatorname{Re}(s_c-s-\varepsilon d_m(s)).}
+\]
+On the first-exit region where $|T|\ge |T_{\rm lin}|/2$ and the state stays in the local chart, integration of (10) gives
+\[
+\fitmath{\begin{aligned}
+   |T^\sharp(h)-T_{\rm lin}(h)|&\le C\varepsilon^2/\delta,\\
+   |I^\sharp(h)-I_{*,m}|&\le C(\varepsilon+\varepsilon/\delta).
+ \end{aligned}} \tag{14}
+\]
+Indeed $\int_{\mathbb R}(|h-h_c|+\delta)^{-2}\,dh=2/\delta$. Before the midpoint $h_c$ one can use $|h-h_c|+\delta$ in the denominators instead of $\delta$ by integrating only up to $h$. Also $|T-T^\sharp|\le C\varepsilon$ and $|I_0-I^\sharp|\le C\varepsilon/|T|$. Choose the local domains and cuts first. Then fix $H_0$ large enough to ensure $|T_{\rm lin}|/2\ge K\varepsilon$ everywhere here, with $K$ as in (10), and to improve the other bootstrap bounds. Finally take $\varepsilon$ small. More explicitly, $|T-T_{\rm lin}|\le C\varepsilon$ and $\operatorname{Im}T<0$ across the passage. The invariants stay in a fixed small neighbourhood of $I_{*,m}$ and $p$ stays small by (9) if the fixed cut locations and the neighbourhood of the critical height were chosen sufficiently small. One may choose the chart first as a product in $(p,I_0)$ and use smaller concentric sets for the reference. This prevents exit through either component and proves (14). The square root in the inverse of (9) is the continuous branch in the lower half of the $T$ plane, with the sign chosen at $h_a$. Indeed $T=p^2$ times an analytic unit which has an analytic square root in this local chart.
+
+At $h_b$, which is a fixed distance from the critical location, the state therefore differs from the reference on the outgoing branch by $O(1/H_0)+O(\varepsilon)$. The constants may depend on the fixed cuts. Regular averaging on the rest of the interval keeps the endpoint within the inverse chart of (2) after identifying $\alpha$ modulo $\pi$. The original variables suffice during the passage. The final lift can be chosen in the regular endpoint chart by continuation from below, since the errors there stay small. Thus the defect remains holomorphic and bounded in \textbf{unscaled} coordinates. These arguments apply also in a neighbourhood of the rectangle and with the initial real part shifted by one step, by increasing the bound on the allowed $O(\varepsilon)$ real width. The chart relation (2) proves periodic matching of the edges.
+
+On the top edge (13) specifically,
+\[
+\fitmath{T_{\rm lin}(h)=h-k\Delta+\varepsilon(x-iH_0)
+                                                   +O(\varepsilon^2),} \tag{15}
+\]
+by the derivative bound in (12). The constant in this last error bound may depend on the fixed $H_0$. In particular the imaginary part of this reference has an order-$\varepsilon$ displacement with a \textbf{fixed} coefficient. We shall let $m\to\infty$ with $H_0$ fixed, chosen as large as needed.
+
+\Needspace{5\baselineskip}\subsection{5. Matching to the inner scattering map}
+
+In the layer put
+\[
+\fitmath{v_0=\frac{h-k\Delta}{\varepsilon},\qquad
+             P_+=\sqrt\varepsilon\, p,\qquad P_-=r ,}
+\]
+so $p$ now denotes the scaled component. The fast oscillator argument is $kP+v_0$, equivalent to $v_0$. For bounded $v_0$, (9), (14), and (15) keep $|p|$ bounded above and bounded away from zero, while $r,Y_+$ stay bounded away from zero. More generally on every fixed finite range of $v_0$ as $m\to\infty$ we have $|p|^2\asymp H_0+|v_0|$, with constants independent of that range. In the scaled equations the denominator is
+\[
+\fitmath{pr+\sqrt\varepsilon\, U L_b/2,}
+\]
+of size comparable to $|p|$ by the large cutoff. Thus the rescaled fields and their derivatives on each compact range are bounded. For any subsequence of top-edge points with $x\to x_*$ there are further subsequences converging on compact $v_0$ intervals to a solution of (1) in \hyperref[secInnerObstruction]{Part III} written in the independent variable $v_0=\phi\bmod P$ with a continuous lift. This follows by the substitution there, followed by division by the nonzero phase speed.
+
+Let $(Y_*,Y^-_*,r_*)=\lim I_{*,m}$, with $r_*,Y_*\ne0$, and put $C_0=-Y_*/2$. The limiting $Y_+,Y_-$ are constant. Before the midpoint the strengthened (14) and the bound on $I_0-I^\sharp$ give
+\[
+\fitmath{I_0-I_{*,m}=O(\varepsilon)+O(1/(H_0+|v_0|))}
+\]
+for negative $v_0$ sufficiently far to the left. On taking first the compact limit and then $v_0\to-\infty$, the section values in that limit are $(Y_*,Y^-_*,r_*)$, since the unscaled $P_+$ tends to zero at every fixed $v_0$. This identifies the two constant positions and the incoming amplitude.
+
+For the longitudinal variable use
+\[
+\fitmath{z=\frac{3p^2 r}{4C_0},\qquad q(v_0)=v_0+G(v_0)/4 .}
+\]
+Indeed (9) gives $T/\varepsilon\to z$ on compact inner intervals, and $T_1\to-G/4$. Before the midpoint the strengthened (14) gives
+\[
+\fitmath{\frac{T^\sharp-T_{\rm lin}}{\varepsilon}=O(1/(H_0+|v_0|)),
+        \qquad \varepsilon T_2=O(1/(H_0+|v_0|)).}
+\]
+Together with (15) these estimates give the incoming asymptote
+\[
+\fitmath{q(v_0)-z(v_0)\ \longrightarrow\ -x_*+iH_0
+                                  \quad(v_0\to-\infty).} \tag{16}
+\]
+The second correction in (11) was used to keep this a finite limit with the prescribed additive constant.
+
+\Needspace{4\baselineskip}\subsubsection*{The inner phase contour}
+
+The scalar equation is (1) of \hyperref[secInnerScattering]{Part IV}, with $q$ on the image of the real $v_0$ axis. We explain why the scattering result there for real $q$ is identical on this contour. Let $\Phi(q)$ denote the local inverse of $v\mapsto v+G(v)/4$ from Section 2 of \hyperref[secInnerObstruction]{Part III}, on the entire real $q$ line. For real $v$ join $q=v$ to $q=v+G(v)/4$ by the image of the segment from $\Phi(v)$ to $v$ in the oscillator strip. This is a smooth periodic family of paths up to translation by $P$, of bounded length and inside a compact substrip modulo $P$ before applying the image map. Both the function $H(q)$ of the scalar equation and its derivative are bounded there.
+
+Continue the real-contour solution with incoming phase $I=-x_*+iH_0$ along these short paths by $dz/dq=(1-H(q)/z)^{-1}$. The solution constructed in \hyperref[secInnerScattering]{Part IV} has $|z|\ge c(H_0+|v|)$ for $q=v$ on the real line. This remains true along the paths for large $H_0$, because the right side is bounded by two while the paths have bounded length. The resulting function at the other ends solves the same equation along the image curve. For instance, writing $q(v,t)$ for the paths and $f(q,z)=(1-H(q)/z)^{-1}$, the difference $z_v-fq_v$ obeys a homogeneous linear equation in $t$ with zero initial value, by differentiating $z_t=f q_t$. Moreover the change of $q-z$ on each path is $O(1/(H_0+|v|))$, preserving both asymptotes. The incoming limit uniquely determines the solution on this curve because differences of two such solutions near $-\infty$ obey a linear equation with coefficient $O(|v|^{-2})$, integrable there. The same continuation preserves the outgoing amplitude ratio. Explicitly, the derivative $\partial_I z$ on each short path changes by a factor $1+O((H_0+|v|)^{-2})$ by the variational equation. The constant multiplier $r(1-H/z)\partial_I z$ in Section 4 of \hyperref[secInnerScattering]{Part IV} therefore gives
+\[
+\fitmath{r(+\infty)=r_*\,/\,F_{\rm sc}'(-x_*+iH_0),} \tag{17}
+\]
+where $F_{\rm sc}$ is the scattering map in that paper. This proves (17) for any subsequential inner limit above. There is no change of fast phase by a nonintegral number of fast periods in (16), since the origin used $k\Delta$.
+
+\Needspace{4\baselineskip}\subsubsection*{Exiting the layer}
+
+To connect (17) back to the endpoint, fix $V>0$ large. Integrating the second estimate of (10) from $h=k\Delta+\varepsilon V$ to $h_b$ and including the endpoint corrections gives
+\[
+\fitmath{|I_0(h_b)-I_0(k\Delta+\varepsilon V)|
+                             \le C/(H_0+V)+O(\varepsilon).} \tag{18}
+\]
+The estimate uses (14)–(15) on the outgoing side. At the inner endpoint of (18), for fixed $V$ the unscaled $P_+$ tends to zero. Therefore the section values there tend along the subsequence to $(Y_*,Y^-_*,r(V))$. Letting $V$ tend to infinity in (18) determines the limiting section data at $h_b$ as the same two positions and the amplitude (17).
+
+The uncorrected $E,J$ are conserved along (8), hence can be calculated from the section values at $P_+=0$. Using $J=(Y_-P_+-Y_+P_-)/(2i)$, their values there are
+\[
+\fitmath{E=Y_+Y_-/c,\qquad J=-Y_+r/(2i).}
+\]
+In particular $E$ is unchanged by the passage and $J$ is multiplied by $1/F_{\rm sc}'$. Ordinary averaging from $h_b$ to the endpoint preserves these limits. The local chart and corrected coordinates used in $D_m$ differ from the uncorrected ones by quantities tending uniformly to zero in the regular endpoint regions. We have proved on (13), uniformly for $0\le x\le P$,
+\[
+\fitmath{\begin{aligned}
+       d_e(s,p_m)&=o(1),\\
+       d_j(s,p_m)&=J_* \big(1/F_{\rm sc}'(-x+iH_0)-1\big)+o(1),\\
+       d_s(s,p_m),\ d_\vartheta(s,p_m)&=O(1).                          \end{aligned}} \tag{19}
+\]
+Uniformity follows by the preceding proof along every convergent subsequence of $x$ and continuity of the limiting functions. The error $o(1)$ is in $m$ with $H_0$ fixed.
+
+\Needspace{5\baselineskip}\subsection{6. Extraction of the first coefficient and conclusion}
+
+Use the Fourier convention $f(s)=\sum_l \widehat f(l)e^{2\pi i m l s}$. Integration of the negative first coefficient on (13) gives
+\[
+\fitmath{\widehat f(-1)=e^{2\pi i m s_0}
+                 \frac1P\int_0^P f(s_0+\varepsilon x)e^{i\kappa x}\,dx .}
+\]
+This is justified for each unscaled error by Section 4. The prefactor has modulus
+\[
+\fitmath{e^{-2\pi m y_m}\exp(\kappa(H_0+\operatorname{Im}d_m^0)),}
+\]
+where $d_m^0$ stays bounded. By (3) of \hyperref[secInnerScattering]{Part IV} the function $1/F_{\rm sc}'(I)-1$ is analytic in $e^{i\kappa I}$ at zero and has linear coefficient $-2\pi\kappa A_{\rm in}$ with $|A_{\rm in}|>3/50$. Its integral in (19) against $e^{i\kappa x}$ extracts exactly that coefficient multiplied by $e^{-\kappa H_0}$. Thus with $\mu_m=e^{-2\pi m y_m}$ we have
+\[
+\fitmath{\begin{aligned}
+     |\widehat d_j(-1)|&\asymp\mu_m,\qquad
+     |\widehat d_e(-1)|=o(\mu_m),\\
+     |\widehat d_s(-1)|+|\widehat d_\vartheta(-1)|&=O(\mu_m).
+ \end{aligned}} \tag{20}
+\]
+All coefficients here are at $p=p_m$. The lower bound uses $J_*>0$. In particular the small fixed factor $e^{-\kappa H_0}$ in the integral is harmless because $H_0$ was fixed \textbf{before} taking $m$ large.
+
+We now return to the scalar equation (7). Choose $y_*/2<y<y_*$. Its direct term $\widetilde C_m$ has negative first coefficient of magnitude comparable to $\varepsilon^{-2}\mu_m$. In $L_m\widetilde B_m$ the part from the time coordinate costs $O(\mu_m)$, the part from $e$ costs $o(\varepsilon^{-2}\mu_m)$, and the part from $\vartheta$ costs $o(\varepsilon^{-2}\mu_m)$ since the last entry of $L_m$ tends to zero. The remainder of (7) is also $o(\varepsilon^{-2}\mu_m)$. Hence
+\[
+\fitmath{|\widehat R_m(-1)|\asymp\varepsilon^{-2}\mu_m .}
+\]
+The terms of order $|l|\ge2$ of the linear part in (7) are $O(e^{-4\pi m y})$ in $C^2$ in the variable $m s$, by (4) and the fixed wider strip used there. The remainder is bounded in the same norm as noted after (7). Thus, after removal of a constant and division by its first harmonic amplitude, $R_m$ is a cosine with some phase plus an error tending to zero in $C^2$ of one period. It is real on the real line. Its derivative has exactly two zeros per period for large $m$, since it has fixed sign away from neighbourhoods of the two extrema of the cosine and is strictly monotone inside each of those neighbourhoods. Rolle's theorem on the circle allows at most two distinct zeros of $R_m$.
+
+The two known noncircular elliptic-limit mirror profiles provide two distinct shapes. The representative argument at the end of Section 2 now excludes all other elliptic-limit shapes in this class, including exponentially small nonzero rotation. Adding the short family gives the theorem.
+
+This extraction used a single passage through $P_+=0$ in the limiting complex trajectory. With more than one half revolution there are several passages and their effects can cancel. The argument does not claim an exclusion of nonsymmetric profiles for those integer pairs or in the small-stress layer.
+
+
+\Needspace{5\baselineskip}\subsection{Verification of two steps in Lean}
+
+The following results supplement the written matching argument.
+
+
+\textbf{1.} At either first frequency, the estimates following equation (6) of the coefficient proof imply convergence to a coefficient of modulus greater than $3/50$. See \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/SolitonClassification/InnerReserve.lean}{InnerReserve} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/SolitonClassification/InnerLimit.lean}{InnerLimit}. 
+
+\textbf{2.} In Section 6 put $x=2\pi m s$ and divide the real function by twice the modulus of its first Fourier coefficient. Its first and second derivatives in $x$ approach $-\sin(x+\phi)$ and $-\cos(x+\phi)$ uniformly for a suitable phase. Once both errors are below $1/2$, \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/SolitonClassification/TwoExtrema.lean}{TwoExtrema} proves that every level occurs at most twice in any half-open period. The constant term can be arbitrary.
+
+\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/SinglePassVerification.json}{Audit of the three modules}
+\clearpage\section{The energy scattering integral}\label{secEnergyScattering}
+For more than one passage the leading change in $J$ moves the next complex section, but also changes the location of the trajectory by the same amount. The smaller change in $E$ affects the period of the limiting motion. We compute its first harmonic here.
+
+Use \hyperref[secInnerObstruction]{Part III} and \hyperref[secInnerScattering]{Part IV}, including their variables $\phi,q,z,r,G,g,f,H,\kappa,P$. All square roots of $z$ use the branch with $-\pi<\arg z<0$ along the scattering trajectory. Put
+\[
+\fitmath{B_0=\frac{1-g^2}{2}-\frac{2g}{c},\qquad
+              A(q(\phi))=B_0(\phi)/f(\phi),\qquad c=3\gamma .}
+\]
+Here $\gamma=\overline{U^2/2}$ is the phase mean for the unit oscillator. The inverse contour of Section 2 of the inner obstruction proof makes $A$ analytic on the same domain as $H$, since $dq/d\phi=3 f/4$ does not vanish there. It has zero mean in $q$ by the contour rule and $\overline{g^2}=-1/3$, $\overline g=\gamma$. The latter two equalities follow from $G'=-(1+3g^2)/4$ and $g=U^2/2+iU'$.
+
+For large $\operatorname{Im}I$ take the trajectory with incoming phase $I$ of the inner scattering theorem. Normalize the amplitude by $r_{\rm in}=1$ and set
+\[
+\fitmath{\mathcal J(I)=\int_{-\infty}^{\infty}
+               \frac{\sqrt r\,A(q)}{\sqrt z(1-H(q)/z)}\,dq .} \tag{1}
+\]
+Choose $\sqrt r$ near one. This is possible since the constant multiplier from that theorem gives
+\[
+\fitmath{r=-1/((1-H/z)\partial_I z)=1+O(1/\operatorname{Im}I)}
+\]
+uniformly on the two half-lines, using the two integral representations and $F_{\rm sc}'(I)=1+O(e^{-\kappa\operatorname{Im}I})$ for the scattering map. Here and below it suffices to work with real parts of $I$ in a bounded period range.
+
+\textbf{Theorem.} The integral converges separately at the two ends, is holomorphic and $P$ periodic, and satisfies
+\[
+\fitmath{\mathcal J(I)=\frac{2\pi i\,A_1}{\sqrt{\pi i\kappa}}\,
+                         e^{i\kappa I}+O(e^{-2\kappa\operatorname{Im}I}),
+                      \qquad |A_1|> .16 .} \tag{2}
+\]
+The square root in this coefficient has argument $\pi/4$. A \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/verify_energy_modes.py}{second finite integer certificate} is used for the nonzero bound. Run it with Python 3 in the directory containing \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/verify_inner_modes.py}{verify\_inner\_modes.py}.
+
+\Needspace{5\baselineskip}\subsection{1. Relation with the energy}
+
+We record the origin of (1). Use the layer scaling of Section 5 of \hyperref[secSinglePass]{Part V}, with $P_+=\ell p$, $P_-=r$, $\ell=\sqrt\varepsilon$ and $C_0=-Y_*/2\ne0$. For a compact range of the inner variable $\phi$ measured from a fast period, the differential of $E/\ell$ tends to
+\[
+\fitmath{d(pr)+\frac{Y_*}{c}\,\frac{r g}{pr-C_0G/p}\,d\phi .} \tag{3}
+\]
+In fact $E=P_+P_-+Y_+Y_-/c$. In the layer the $\phi$ derivative of $Y_+$ is $O(\ell^2)$ and that of $Y_-/\ell$ tends to $rg/(pr-C_0G/p)$ by (3) of \hyperref[secMirrorDefect]{Part I}. Only the derivative of $E/\ell$ is used. The constant part of $E$ need not be small.
+
+Let $Z=p^2r/C_0$, $z=3Z/4$. By the scalar and amplitude equations of \hyperref[secInnerObstruction]{Part III},
+\[
+\fitmath{(pr)'/(pr)=\frac{f+G'}{2(Z-G)},\qquad f+G'=1-g^2 .}
+\]
+Consequently (3) equals
+\[
+\fitmath{pr\,\frac{B_0}{Z-G}\,d\phi
+           =  pr\,\frac{A(q)}{z-H(q)}\,dq .}
+\]
+For an incoming amplitude $r_*\ne0$, $pr$ is a choice of square root of $(4C_0/3)zr$. Hence the integral of (3) is (1) multiplied by a fixed nonzero square root of $4C_0r_*/3$, with sign determined by the incoming branch. No sign choice affects nonvanishing. The contour change from real $\phi$ to real $q$ is justified in Section 4 below.
+
+\Needspace{5\baselineskip}\subsection{2. Recursion for an energy primitive}
+
+Write $H'$ for the $q$ derivative and seek a primitive of the integrand of (1) along trajectories in the form $\sqrt r\,\Psi(q,z)$. Since $r_q/r=H'/(z-H)$, the equation is
+\[
+\fitmath{\partial_z\Psi+(1-H/z)\partial_q\Psi+\frac{H'}{2z}\Psi
+                       =z^{-1/2} A .} \tag{4}
+\]
+Substitute a formal expansion $z^{-1/2}\sum_{n\ge0}h_n(q)z^{-n}$ and write $b_n=h_n'$, $d_n=n+1/2$. Then
+\[
+\fitmath{\begin{aligned}
+           b_0&=A,\qquad b_{n+1}=d_n h_n+H b_n-H' h_n/2,\\
+           h_n&=D b_n-\frac{3}{2d_n}\langle H b_n\rangle .
+ \end{aligned}} \tag{5}
+\]
+Here $D=\partial_q^{-1}$ on the zero-mean subspace, with zero-mean output. The second equation follows by requiring that $b_{n+1}$ have zero mean and integrating by parts. In particular no constant of integration remains free.
+
+Let $P_0$ in this section denote projection onto zero mean, and put
+\[
+\fitmath{V_n=\frac{\kappa^n\Gamma(1/2)}{\Gamma(n+1/2)} b_n,\qquad
+     \mathsf D=\kappa D,\qquad
+     K=\kappa P_0(H-\tfrac12 H'D),\qquad
+     L u=\tfrac34\kappa H'\langle H u\rangle ,}
+\]
+where functions acting as operators denote multiplication. Equation (5) becomes
+\[
+\fitmath{V_{n+1}=(\mathsf D+K/d_n+L/d_n^2)V_n .} \tag{6}
+\]
+We prove that
+\[
+\fitmath{A_1=\lim_{n\to\infty}(-i)^{-n}\widehat V_n(1)
+                 \quad\text{exists with}\quad |A_1|>.16.} \tag{7}
+\]
+
+Work in $L^2(dq/P)$. Section 5 gives
+\[
+\fitmath{\kappa<.85,\quad \|(1-\mathsf P)V_{60}\|_2<.15,\qquad
+               .79<|\widehat V_{60}(\pm1)|<.80,} \tag{8}
+\]
+where $\mathsf P$ is orthogonal projection to frequencies $\pm1$.
+
+We estimate $H,H'$ analytically on the real $q$ circle. In the strip $|\operatorname{Im}\phi|\le .275$, the bound of Section 2 of \hyperref[secInnerObstruction]{Part III} gives $|g|\le (\sqrt2+.275)/(\sqrt2-.275)<1.49$, hence $|G|/4\le\sqrt{1.49+1.49^3}/8<.275$. The same deformation from the identity therefore places the inverse of every real $q$ in this smaller strip. Thus
+\[
+\fitmath{\|H\|_\infty<.83,\qquad
+ \|H'\|_\infty\le 3(1+3\cdot1.49^2)/(15-3\cdot1.49^2)<2.8.}
+\]
+In the last inequality use $H'=3(1-1/P_\phi)$ with $P_\phi=dq/d\phi$. In particular $\|P_\phi^{-1}\|_\infty\le16/(15-3\cdot1.49^2)<2$ on this inverse contour. Since $\|D\|\le1/\kappa$, it follows that $\|K\|<2.11$ and $\|L\|<1.49$. For $n\ge60$ the perturbation in (6) has norm at most $2.14/n$. The first block of $K$ has zero diagonal because both $H,H'$ have zero mean.
+
+As in Section 4 of \hyperref[secInnerObstruction]{Part III}, put $a_n=\|\mathsf P V_n\|_2$ and $r_n=\|(1-\mathsf P)V_n\|_2$. The first block of $\mathsf D K+K\mathsf D$ vanishes since $\mathsf D$ has multipliers $-i/j$. Thus
+\[
+\fitmath{\begin{aligned}
+    r_{n+1}&\le .536 r_n+2.14 a_n/n,\\
+    \|\mathsf P V_{n+2}+\mathsf P V_n\|_2&\le
+                            9.7 a_n/n^2+3.3 r_n/n .                 \end{aligned}} \tag{9}
+\]
+For the first component of the second bound the linear $K$ terms contribute at most $2.11/n^2$ by cancellation, the $L$ terms $2.98/n^2$, and the product of the perturbations $2.14^2/n^2$. For the other component use $2.14/n+1.07/n+2.14^2/n^2$ directly.
+
+At index 60 we have $a_{60}<1.14$, $r_{60}<.15$ and $\|V_{60}\|_2<1.15$. The first one-step error is less than $.042$, and $r_{61}<.15$. On a finite range from 60 where $a_n\le2$, (9) gives $r_{n+2}\le.536^2 r_n+6.58/n$ whenever both steps are available. For each parity separately,
+\[
+\fitmath{\sum n^{-2}\le 1/3600+1/120<.008612,\qquad
+ \sum r_n/n\le(.15/60+6.58\cdot.008612)/(1-.536^2)<.084.}
+\]
+The first sum uses the integral of $x^{-2}$ on the mesh of spacing two. For the second sum, shift the recurrence by two and bound the new denominators below by the old ones. The sum of the two-step errors for either parity is bounded by $19.4\cdot .008612+3.3\cdot.084<.445$. This closes $a_n<2$ by induction since $1.14+.042+.445<2$. Thus $\mathsf D_1^{-n}\mathsf P V_n$, where $\mathsf D_1$ is the restriction to the first block, converges on each parity. The two limits agree by the vanishing one-step error, since $r_n$ is bounded by (9). Each limiting component has magnitude greater than $.79-.445-.042>.30$. This proves (7) with room to spare.
+
+\Needspace{5\baselineskip}\subsection{3. A half-power Borel integral}
+
+Use the Fourier Banach algebra and cuts of Sections 1–2 of \hyperref[secInnerScattering]{Part IV}. In particular $D$ and the other operators in (6) are bounded on a sufficiently small exponentially weighted Fourier space. Use the branch of $\sqrt\zeta$ positive on the positive real axis and continued through the upper half-plane. Set
+\[
+\fitmath{B=\sum_{n\ge0}\frac{b_n\zeta^{n-1/2}}{\Gamma(n+1/2)},\qquad
+      W=\sum_{n\ge0}\frac{h_n\zeta^{n-1/2}}{\Gamma(n+1/2)} .}
+\]
+These converge after removing the factor $\zeta^{-1/2}$ in a neighbourhood of zero. Indeed (6) gives an exponential bound for $V_n$ in the algebra, and actually a polynomial bound since $\|\mathsf D\|\le1$. Let $U=\int_0^\zeta B$ and $V=\int_0^\zeta\langle W\rangle$. Equation (5) gives
+\[
+\fitmath{\begin{aligned}
+    W&=DB-\frac{3}{2\zeta}\langle H U\rangle,\qquad \partial_q W=B,\\
+    B-\zeta W&=\frac{A}{\sqrt{\pi\zeta}}+H U
+                              -\tfrac12 H'(D U+V).
+ \end{aligned}} \tag{10}
+\]
+After projection to zero mean the second equation reads
+\[
+\fitmath{(1-\zeta D)U'=\frac{A}{\sqrt{\pi\zeta}}
+              +P_0(HU-\tfrac12 H'D U)-\tfrac12 H' V,\qquad
+            V'=-\frac{3}{2\zeta}\langle H U\rangle ,}
+\]
+where the derivatives of $U,V$ are in $\zeta$. It is a linear equation away from zero and $\zeta=ij\kappa$, $j\ne0$. The ray bounds of the inner scattering proof give growth at most exponential on each of the two rays $\theta_R,\theta_L$ there. At $\zeta_0=i\kappa$ the additional row for $V$ is regular. The singular residue operator of the augmented system for $(U,V,1)$ has image in the first positive frequency of $U$ and has square zero, since $K$ has zero diagonal there. Thus the same logarithmic substitution as in Section 2 of that proof applies. In the notation $t=\zeta-\zeta_0$ it gives
+\[
+\fitmath{B=\frac{c_1 e^{i\kappa q}}{t}+O(1+|\log |t||^2),\qquad
+     W=\frac{c_1 e^{i\kappa q}}{i\kappa t}+O(1+|\log |t||^2).}
+\]
+To compute $c_1$ take $\zeta=i\kappa x$ for $0<x<1$. The first Fourier coefficient of $B$ is
+\[
+\fitmath{\frac1{\sqrt{\pi i\kappa x}}
+                \sum_{n\ge0} (-i)^{-n}\widehat V_n(1)x^n .}
+\]
+The limit after multiplication by $1-x$ is $A_1/\sqrt{\pi i\kappa}$ by (7), so $c_1=-i\kappa A_1/\sqrt{\pi i\kappa}$.
+
+Define $\Psi_R,\Psi_L$ as the Laplace integrals of $W$ along the two rays in Section 3 of \hyperref[secInnerScattering]{Part IV}, without the additive term $q-z$. They solve (4) by (10) and integration of the primitives, using that the Laplace integral of $1/\sqrt{\pi\zeta}$ is $1/\sqrt z$ on the indicated branches. The latter identity follows from the ordinary Gaussian integral and continuation, since $\arg z+\theta_j\in(-\pi/2,\pi/2)$ in the respective sectors. Their size is $O(|z|^{-1/2})$ in smaller cones by the integrable singularity at zero and the exponential ray bounds. The same contour deformation as there, now with a vanishing $O(\sqrt\delta)$ contribution on a circle of radius $\delta$ at zero, gives
+\[
+\fitmath{\Psi_R-\Psi_L=
+       -\frac{2\pi i A_1}{\sqrt{\pi i\kappa}}e^{i\kappa(q-z)}
+                                   +o(e^{\kappa\operatorname{Im}z})} \tag{11}
+\]
+as $\operatorname{Im}z\to-\infty$ for bounded real part of $z$ and real $q$. The deformation does not cross the cut of $\sqrt\zeta$.
+
+\Needspace{5\baselineskip}\subsection{4. The actual energy integral}
+
+Integrate (4) along the trajectory of (1) on the negative and positive $q$ half-lines, using the left and right primitive respectively. The endpoint terms at infinity vanish by the preceding bounds. Therefore (1) converges with
+\[
+\fitmath{\mathcal J(I)=\sqrt{r(0)}\,(\Psi_L-\Psi_R)(0,z(0)).}
+\]
+This proves holomorphy and, by (11), gives the first term of (2) with a little-oh error relative to $e^{-\kappa\operatorname{Im}I}$, since $z(0)=-I+O(1/\operatorname{Im}I)$. Translation of $q$ by $P$ under $I\mapsto I+P$ preserves the whole integral and its branch choices. As in Section 4 of the scattering proof, the removable singularity in $e^{i\kappa I}$ gives the remainder stated in (2).
+
+The integral is unchanged on the image of the real $\phi$ line under $q=\phi+G/4$. Indeed the bounded family of connecting paths from Section 5 of \hyperref[secSinglePass]{Part V} continues the trajectory and the amplitude ratio there. The branches of the square roots remain in their prescribed neighbourhoods since $\operatorname{Im}I$ is large, $z$ changes by a bounded amount along each path, and $r$ changes by a factor $1+O(1/|z|)$. The integrand is holomorphic along this deformation. On the two short paths at finite truncation endpoints $\pm T$ its integral has size $O(T^{-1/2})$ as $T\to\infty$, proving invariance by integration around the truncated strip. Equivalently one can differentiate the integral in the path parameter using the commuting equations for $z$ and $r$ along the paths. This proves the assertion about (3).
+
+\Needspace{5\baselineskip}\subsection{5. Finite certificate for (8)}
+
+The script \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/verify_energy_modes.py}{verify\_energy\_modes.py} uses the validated oscillator, the weight $(3/2)^{|j|}$ and the integer error arithmetic from Sections 5–6 of \hyperref[secInnerObstruction]{Part III} throughout. It needs no estimate of a squared norm on a deformed contour.
+
+Here write $P_\phi=dq/d\phi=1-(1+3g^2)/16$, $G=-i G_0$, $H(q(\phi))=-i H_0$ with $H_0=3G_0/4$. In this section the letter $P$ by itself continues to denote the oscillator period. The function
+\[
+\fitmath{U_0=\frac{d}{d\phi}H(q(\phi))=3(P_\phi-1)}
+\]
+has real Fourier coefficients, as do $P_\phi,H_0$. We use $J_0$ for the multiplier $1/j$ on nonzero Fourier indices and zero on the constant. Store $W_n$ by
+\[
+\fitmath{P_\phi V_n(q(\phi))=(-i)^n W_n .}
+\]
+Then $W_0=3 B_0/4$. The recursion actually computed is
+\[
+\fitmath{\begin{aligned}
+  T_n&=J_0 W_n-[P_\phi J_0 W_n]_0
+                            -\frac{3\kappa}{2n+1}[H_0 W_n]_0,\\
+  W_{n+1}&=P_\phi T_n+
+             \frac{2\kappa H_0 W_n-U_0T_n}{2n+1}.
+ \end{aligned}}
+\]
+Indeed $(-i)^{n+1}T_n$ is $h_n$ multiplied by $\kappa^{n+1}\Gamma(1/2)/\Gamma(n+1/2)$ and composed with $q(\phi)$. The first two terms encode the primitive of zero $q$ mean. The last term is its constant correction in (5). The second line follows by multiplying the first line of (5) by the normalization of $V_{n+1}$ and $P_\phi$.
+
+For $j=\pm1$ the certificate uses
+\[
+\fitmath{\widehat V_n(j)=(-i)^n
+                        [W_n\exp(-j\kappa G_0/4)]_j}
+\]
+by contour change. The exponential uses degree 20 and the error bound $3/21!$ for argument norm at most one. To bound the higher modes, put
+\[
+\fitmath{c_j=[W_{60}\exp(-j\kappa G_0/4)]_j,\qquad
+    R=W_{60}-P_\phi\sum_{j=\pm1} c_j e^{ij\kappa\phi}\exp(j\kappa G_0/4).}
+\]
+The last integer test verifies $\|R\|_*<.06$. The correction removes the first two harmonics in the actual $q$ coordinate, since $e^{ij\kappa q(\phi)}=e^{ij\kappa\phi}\exp(j\kappa G_0/4)$. By analytic continuation,
+\[
+\fitmath{R(\phi)=P_\phi\big((1-\mathsf P)V_{60}\big)(q(\phi)).}
+\]
+The inverse contour for real $q$ has $|\operatorname{Im}\phi|<.275$ and $e^{.275\kappa}<3/2$. Thus the weighted norm bounds $|R|$ on it. The pointwise bound on $1/P_\phi$ in Section 2 gives $r_{60}\le 2\|R\|_*<.12<.15$, proving (8). This step avoids interchanging complex contour change and conjugation, which would in general give an incorrect squared norm.
+\clearpage\section{Multiple passages and the classification}\label{secMultiplePass}
+\textbf{Research manuscript with partial Lean verification.} The bounds on turning and stress in the theorem are essential to its scope. A guide to the verified steps appears in Section 6.
+
+We prove the version of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes} \textbf{without a mirror hypothesis}, keeping the bounded turning and stress assumptions. The proof uses the first harmonics of two different inner scattering integrals. The larger effect alone would give an incorrect phase equation at the next passage. The extra term in \hyperref[secEnergyScattering]{Part VI} determines the leading interaction between successive passages.
+
+\textbf{Theorem.} Fix $N\ge1$ and $0<\delta<t_*^2$. Consider primitive profiles of turning number $N$ in the normalization $a^2+b^2=1$, $a>0$. Write $A^2=\max|S|$. For $A$ sufficiently large and $\min |S|\ge\delta A^2$ every such profile has a mirror symmetry and $b=0$. In particular, for each sufficiently large integer $M$ coprime to $N$ there are exactly three shapes with $2M$ inflections in this range. These are the circular-limit and two elliptic-limit shapes of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes}. The same assertions apply with the stress bound replaced by $\min|S|>K A^{2/3}$ for sufficiently large fixed $K=K(N)$, by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/StressGap.md}{StressGap}. The threshold in $A$ can depend on the fixed data.
+
+This is a bounded-turning, high-stress assertion away from the small-stress layer. There is no classification of arbitrary similarity profiles claimed here. In addition to the analytic estimates the proof uses the two integer certificates linked from \hyperref[secInnerObstruction]{Part III} and \hyperref[secEnergyScattering]{Part VI}.
+
+\Needspace{5\baselineskip}\subsection{1. One approximate half turn}
+
+Use the results of Sections 1–2 of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes} and selection in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{SelectedEccentricity}. It suffices to count the non-short profiles at fixed $n$ and large $m$ with $\gcd(n,m)=1$, where the least support period advances the frame through $n\pi$ and the fast oscillator through $mP$. The relation to $N,M$ is as in \hyperref[secMirrorDefect]{Part I}. The short family is already classified. The case $n=1$ was proved in \hyperref[secSinglePass]{Part V}. In this proof $n\ge2$ is fixed.
+
+Put
+\[
+\fitmath{\varepsilon=1/(mP),\quad \ell=\sqrt\varepsilon,\quad
+ \Delta=1/m=P\varepsilon,\quad \kappa=2\pi/P,\quad b=\varepsilon^2\beta .}
+\]
+We use the normalizing radius $\sqrt{mP}$ in the oscillator formulas of \hyperref[secMirrorDefect]{Part I}. Keep the local chart $K$ of Section 1 of \hyperref[secSinglePass]{Part V}, with the following changes to the reference size and vertical range.
+\[
+\fitmath{\Omega(e)=2\omega/e,\qquad
+ p(e)=\pi/\Omega(e),\qquad
+ E_*=\frac{2\omega}{n\pi},\quad J_*=\frac{\sqrt c\,E_*t_*}{1+t_*^2},
+      \qquad y_*=\frac{\rho_*}{n\pi}.}
+\]
+Thus $p(E_*)=1/n$. We reserve $p$ for this linear half-period function. Denote the parameter triple $(e,j,\beta)$ by $b_0$ when no index is needed, and its central value by $b_*=(E_*,J_*,0)$. The angle coordinate $\vartheta$ is cyclic. All lifts and complexifications are as in that proof. The chart conjugates a single fast step $F$ to translation of $s$ by $\Delta$ near $\operatorname{Re}s=0$, on a rectangle of fixed positive width and height extending a little past $\pm y_*$. Its estimates are unchanged since the chart construction is local at a regular vertical segment.
+
+Choose $k$ nearest to $m/n$ and put
+\[
+\fitmath{\tau=k\Delta,\qquad a_0=\tau-1/n .}
+\]
+Starting from $K(s,e,j,\vartheta)$ take $k$ fast steps, subtract $\pi$ from the resulting lift of $\alpha$, and apply $K^{-1}$. Write the coordinate changes as
+\[
+\fitmath{d=(d_s,d_e,d_j,d_\vartheta)=d(s,b_0).}
+\]
+These changes are independent of $\vartheta$ and have period $\Delta$ in $s$ by (2) of \hyperref[secSinglePass]{Part V}. We use bars for their means in $s$. The estimates of Section 2 there apply for this interval, now of length $\tau=1/n+O(\varepsilon)$ in the clock $h=\varepsilon\phi$. More explicitly, on every fixed strip $|\operatorname{Im}s|\le y<y_*$ and sufficiently small fixed complex neighbourhood of $b_*$,
+\[
+\fitmath{d_s=\tau-p(e)+O(\varepsilon),\qquad
+                d_e,d_j,d_\vartheta=O(\varepsilon^2).} \tag{1}
+\]
+The same bounds apply to parameter derivatives of the errors on smaller neighbourhoods. At $e=E_*$ the scaled changes $\varepsilon^{-2}(d_e,d_j,d_\vartheta)$ are, up to $O(\varepsilon)$ including $j,\beta$ derivatives,
+\[
+\fitmath{-\frac{2\pi j}{3\omega}\beta,\qquad
+   -\frac{\pi c E_*}{6\omega}\beta,\qquad
+   \frac{\pi}{4\omega\sqrt c\,B^4t^2}\,
+          \mathscr Q\left(\frac{c(1-t^2)^2}{4t^2}\right),} \tag{2}
+\]
+where $B,t$ are determined by $E_*,j$. Indeed the reference motion is one half turn plus time $O(\varepsilon)$, so the same integral averages hold. The chart changes contribute $O(\varepsilon^3)$ to the unscaled differences on that slice because the endpoint returns within $O(\varepsilon)$ after angle identification.
+
+Set
+\[
+\fitmath{M=\left(\overline d_s-a_0,\ \varepsilon^{-2}\overline d_e,\
+                   \varepsilon^{-2}\overline d_\vartheta\right),\qquad
+                   C=\varepsilon^{-2}\overline d_j.}
+\]
+By (1)–(2) there is a real triple $b_m=(e_m,j_m,\beta_m)=b_*+O(\varepsilon)$ for which $M(b_m)=0$. Its derivative matrix $D M(b_m)$ is uniformly invertible. Moreover the row
+\[
+\fitmath{L_m=D C(b_m)\,(D M(b_m))^{-1}
+             \quad\text{is bounded and}\quad (L_m)_3=o(1).} \tag{3}
+\]
+This is the same matrix argument as Section 2 of \hyperref[secSinglePass]{Part V}. The first row fixes $e$ with limiting derivative $-p'$, where $p'=\pi/(2\omega)>0$. On the fixed-size slice the second row fixes $\beta$ and the third fixes $j$ since the zero at $t_*$ is simple. In the $j,\beta$ columns the derivative of $C$ tends to a row with zero $j$ entry. The remaining $e$ derivatives need only be bounded. Uniform second derivative bounds follow on a fixed neighbourhood by (1). These facts prove the claims by the local inverse estimate and also imply uniform uniqueness near $b_*$.
+
+\Needspace{5\baselineskip}\subsection{2. One-sided coefficients of the short return}
+
+We use the critical time as a function of the two invariant values. For this formula use the uncorrected averaged orbit with those numerical invariant values. Put
+\[
+\fitmath{S(e,j)=\frac{\pi/2+i\rho(t)}{\Omega(e)},\qquad
+  \rho(t)=\operatorname{atanh}t-\frac{t}{1+t^2},\qquad
+  S_m=S(e_m,j_m),\qquad y_m=\operatorname{Im} S_m,\qquad
+  \mu=\exp(-\kappa y_m/\varepsilon).}
+\]
+Here $y_m=y_*+O(\varepsilon)$, and $S$ extends holomorphically near $E_*,J_*$. Define
+\[
+\fitmath{X(s,e,j)=\mu\exp\!\left[-\frac{i\kappa}{\varepsilon}
+                                 (s-S(e,j)+S_m)\right].}
+\]
+For complex arguments write $X^+(s,e,j)=\overline{X(\bar s,\bar e,\bar j)}$ and use the same convention on coefficients. We require a one-sided Fourier expansion on a \textbf{fixed} parameter neighbourhood,
+\[
+\fitmath{d(s,b_0)=\bar d(b_0)+D^-(X,b_0)+D^+(X^+,b_0),
+       \qquad D^-(X,b_0)=\sum_{h\ge1}D_h(b_0) X^h .} \tag{4}
+\]
+Here $D^+(Y,b_0)$ uses the conjugate coefficient functions and powers of $Y$. We use independent variables for the two series when indicated. The use of $S(e,j)$ in the exponent is essential.
+
+We prove the following estimates. Both series converge and are uniformly bounded on a fixed small disk, holomorphically in $b_0$ on a fixed complex neighbourhood of $b_*$. The component $D^-_e$ is $O(\ell)$ there. Write $D_1$ for the coefficient of $X$, and define
+\[
+\fitmath{A_m=(D_1)_e(b_m)/\ell,\qquad B_m=(D_1)_j(b_m).}
+\]
+Then
+\[
+\fitmath{|A_m|\asymp 1,\qquad |B_m|\asymp 1 .} \tag{5}
+\]
+Finally put $d^-=\bar d+D^-$, including the constant part but no positive harmonics. On a possibly smaller fixed disk,
+\[
+\fitmath{\begin{aligned}
+ d^-_s={}&\tau-p(e+d^-_e)
+            +S(e+d^-_e,j+d^-_j)-S(e,j)
+            +\varepsilon U_m(X,b_0),                                 \end{aligned}} \tag{6}
+\]
+where $U_m$ is holomorphic and uniformly bounded, as are its derivatives on smaller disks. In particular (6) includes the change of the next critical time, not just the change of the half period.
+
+\Needspace{4\baselineskip}\subsubsection*{Uniform continuation and the clock}
+
+Use Sections 3–5 of \hyperref[secSinglePass]{Part V}, with the critical height and reference period as above. The two cuts can be chosen at $h_a=1/(2n)-\chi,\ h_b=1/(2n)+\chi$ for small fixed $\chi$. We detail the uniformity needed for (4), since parameter differentiation near an unshifted singularity would lose powers of $1/\varepsilon$.
+
+For complex $b_0$ near $b_*$ use an upper contour of width $\Delta$ in $s$,
+\[
+\fitmath{s=S(e,j)-r_0\Delta+\varepsilon(x-iH_0),
+                         \qquad 0\le x\le P,} \tag{7}
+\]
+where $r_0$ is an integer nearest to $m/(2n)$ and $H_0$ is a sufficiently large fixed constant. The real part of $s$ need only lie in a fixed small horizontal interval, achieved by shrinking the parameter neighbourhood. On this contour the reference clock near its critical point is $T=s+h-S(e,j)$. Its analytic expression in the state is (9) of \hyperref[secSinglePass]{Part V}, obtained from the unrotated oscillator by integrating $w$ from its complex section $P_+=0$. The reference section triple $I_0$ depends holomorphically on the parameters. The incoming expansion at $h_a$ is
+\[
+\fitmath{T^\sharp(h_a)=s+h_a-S(e,j)+O(\varepsilon)}
+\]
+by regular averaging. The estimates there and (10) of that proof apply uniformly on these complex neighbourhoods. Specifically the reference before $h_a$ and the outgoing reference after $h_b$ stay in regular compact sets for $s$ close to $S(e,j)-1/(2n)$ by analytic continuation from below. The interior estimates involve only a small fixed product neighbourhood of a transverse section with $Y_+,P_-\ne0$, and the oscillator phases are real throughout. These properties persist for small fixed complex perturbations of the initial parameters.
+
+For points vertically between (7) and the real $s$ axis, near the upper edge, put $\delta=\operatorname{Im}(S(e,j)-s)\ge H_0\varepsilon$. The real part of the reference crossing time is $r_0\Delta+O(\varepsilon)$. The argument of (14) in \hyperref[secSinglePass]{Part V} applies unchanged, giving
+\[
+\fitmath{\begin{aligned}
+      |T|&\asymp |h-r_0\Delta|+\delta,\qquad
+      T=s+h-S(e,j)+O(\varepsilon),\\
+      I_0(h)-I_0^{\rm ref}&=O(\varepsilon/\delta+\varepsilon)
+                                 \quad(h_a\le h\le h_b).             \end{aligned}} \tag{8}
+\]
+For clarity, $\delta$ is used only in a fixed neighbourhood of the critical height. Farther below, (1) applies on shrinking the parameter neighbourhood once. The lower-half-plane branch of the square root of $T$ continues across the near passage as in that proof. The state at $h_b$ is sufficiently close to the outgoing reference to continue regularly to the end. All unscaled differences are bounded on this region. The endpoints have the required local lifts after subtracting $\pi$. Values on adjacent vertical edges agree by period translation, with the same estimates for a slightly larger real width. In particular the Fourier contour can be moved from any real initial period to (7).
+
+At the end compare the actual state with the averaged trajectory started from its state at $h_b$. By regular averaging its endpoint error is $O(\varepsilon)$. For that averaged trajectory the local clock $T$ based at the critical section continues to the endpoint as the mean-phase time minus the critical time. The branch is fixed by the outgoing reference, and stays so under the small perturbations of (8). Thus its value at $h_b$, advanced by $\tau-h_b$, equals
+\[
+\fitmath{s+d_s+p(e+d_e)-S(e+d_e,j+d_j)+O(\varepsilon).}
+\]
+Here the chart (2) in \hyperref[secSinglePass]{Part V} costs $O(\varepsilon)$, and the endpoint invariants can be used up to that same error since this comparison takes place entirely on the outgoing regular portion. The added period $p$ restores the $\pi$ subtracted in the return. Comparing with (8) proves (6) on (7) for the \textbf{full} changes with a bounded remainder. There is no multiplier $1/\varepsilon$ in this comparison of clocks.
+
+\Needspace{4\baselineskip}\subsubsection*{The size and first coefficient of $d_e$}
+
+There is a stronger uniform estimate on the same contours. For the uncorrected invariant $E$ take just the first correction $E^\sharp=E+\varepsilon E_1$ from \hyperref[secMirrorDefect]{Part I}. Near $P_+=0$ one has $\mathcal D_0 E=O(1)$ since $E=P_+P_-+Y_+Y_-/c$ and the only state component with a simple pole in its velocity is $P_-$. Thus $E_1=O(1/|P_+|)$ and
+\[
+\fitmath{\left|\frac{dE^\sharp}{dh}\right|
+                           \le C\varepsilon |T|^{-3/2} .} \tag{9}
+\]
+Indeed differentiation of the correction raises the pole order by at most one before division by the clock speed of order $|P_+|$. The change of generator of order $\varepsilon^2$ is included in this bound. By (8), the total variation in (9) costs $C\varepsilon/\sqrt\delta$ or less. At the two fixed cuts and throughout the regular outer portions the use of the true $E$ instead of its correction costs $O(\varepsilon)$. This gives $d_e=O(\ell)$ uniformly on (7).
+
+For the first Fourier coefficients set $b_0=b_m$ real and use the slightly adjusted version of (7) from (12)–(15) of \hyperref[secSinglePass]{Part V},
+\[
+\fitmath{s=S_m-r_0\Delta+\varepsilon(x-iH_0-d_m^0),\qquad 0\le x\le P,} \tag{10}
+\]
+where $d_m^0$ is the bounded longitudinal correction at $h_a$ evaluated at $s=S_m-r_0\Delta$. All bounds still hold with a larger fixed $H_0$. The incoming inner phase is $I=-x+iH_0$ by the clock expansion there. The inner and outer matching of the $J$ component in (19) of that proof gives
+\[
+\fitmath{d_j=J_*(1/F_{\rm sc}'(I)-1)+o(1).}
+\]
+Here $F_{\rm sc}$ is the scattering map of \hyperref[secInnerScattering]{Part IV}. The change of $E$ has the sharper limit
+\[
+\fitmath{d_e/\ell=C_* \mathcal J(I)+o(1),} \tag{11}
+\]
+where $\mathcal J$ is (1) of \hyperref[secEnergyScattering]{Part VI}, and $C_*$ is a fixed nonzero choice of the square root in Section 1 there.
+
+To verify (11), the contribution of the two regular portions and their endpoint coordinates to $d_e/\ell$ is $O(\varepsilon/\ell)$. Outside $|h-r_0\Delta|\le\varepsilon V$ inside the local portion, (8)–(9) bound the two remaining tails, after division by $\ell$, by $C/\sqrt V$ for $V$ large. This includes the corrections at the inner cuts by $|E_1|\le C/|P_+|$. On the compact inner range the rescaled derivative converges along subsequences to (3) of \hyperref[secEnergyScattering]{Part VI}, with the incoming condition and the unique continuation on the real fast phase contour proved in Section 5 of \hyperref[secSinglePass]{Part V}. The branch of $P_+/\sqrt T$ is fixed at the incoming cut, so the corresponding sign of $C_*$ is independent of $x$. Indeed this quotient is an analytic nonzero factor of the local coordinates with a fixed sign on the incoming branch, and the square root of the inner $z$ stays in the lower-half-plane branch. Taking $V\to\infty$ proves (11), uniformly by the same subsequence argument. In particular the first harmonic does not vanish by (2) of \hyperref[secEnergyScattering]{Part VI}.
+
+\Needspace{4\baselineskip}\subsubsection*{Fourier consequences}
+
+In the convention that the negative harmonic of index $h$ multiplies $\exp(-i\kappa h s/\varepsilon)$, (4) uses
+\[
+\fitmath{D_h(b_0)=\mu^{-h}
+                 e^{-i\kappa h(S(e,j)-S_m)/\varepsilon}\widehat d(-h,b_0).}
+\]
+The integral for this coefficient on (7) has the factor
+$\exp(\kappa h H_0)$ in modulus, with all the parameter-dependent critical height canceled. Hence $|D_h|\le C e^{\kappa h H_0}$ uniformly in the fixed parameter neighbourhood and the $e$ component has the improved factor $\ell$. Complex conjugation gives the other series. This proves (4) with the stated convergence and bounds. Integrating (10)–(11) against $e^{i\kappa x}$ extracts the first coefficients. For $d_j$ and $d_e/\ell$ the leading coefficients are nonzero constants times $e^{-\kappa H_0}$ by the Taylor series of the two scattering functions in $e^{i\kappa I}$. The contour prefactor has magnitude $\exp(\kappa(H_0+\operatorname{Im} d_m^0))$, with $d_m^0$ bounded. This proves (5).
+
+To justify (6) as a disk estimate, if necessary use a larger fixed $H_0$ in (7) than the one already used in obtaining the coefficient bounds. Then (7) corresponds to a fixed small circle $|X|=e^{-\kappa H_0}$ in the common convergence disk. The omitted positive-frequency series on that circle is exponentially small by (4), since
+\[
+\fitmath{X X^+=\mu^2\exp\!\left(\frac{i\kappa}{\varepsilon}
+                                      (S-S^+ - S_m+\overline{S_m})\right)}
+\]
+has exponentially small modulus uniformly on the small complex parameter domain. Here $S^+(e,j)=\overline{S(\bar e,\bar j)}$. The one-sided changes $d^-$ are uniformly small on the whole disk by reducing its radius, so $S(e+d^-_e,j+d^-_j)$ is analytic there. Replacing the full changes on the circle by $d^-$ costs an exponentially small error. The maximum principle applied to the discrepancy in (6), followed by Cauchy estimates, proves (6) on a fixed disk. It is this one-sided identity that will be used in the resonance calculation.
+
+\Needspace{5\baselineskip}\subsection{3. A finite cyclic system and its analytic parameters}
+
+Label the $n$ successive states by $i=0,\ldots,n-1$. The angle $\vartheta$ can be integrated last because it does not enter the changes. Write
+\[
+\fitmath{s_i=s+i a_0+\sigma_i,\qquad \sum_i\sigma_i=0,\qquad
+       c_i=(e_i,j_i,\beta)}
+\]
+with $\sigma_i,e_i,j_i$ periodic lists of length $n$ and a common $\beta$. Use $d(i)=d(s_i,c_i)$ and brackets for averages over the list. We impose
+\[
+\fitmath{\begin{aligned}
+      \sigma_{i+1}-\sigma_i&=d_s(i)-a_0,\\
+      e_{i+1}-e_i&=d_e(i),\\
+      j_{i+1}-j_i&=d_j(i)-\Lambda,\qquad \Lambda=\langle d_j\rangle,\\
+                \langle d_\vartheta\rangle&=0 .                       \end{aligned}} \tag{12}
+\]
+The remaining equation for exact closure is $\Lambda=0$.
+
+For the analysis put
+\[
+\fitmath{\zeta=e^{-i\kappa a_0/\varepsilon}=e^{2\pi i m/n},\qquad
+      x=\mu e^{-i\kappa s/\varepsilon},\quad y=\mu e^{i\kappa s/\varepsilon}.}
+\]
+The number $\zeta$ is a primitive $n$th root of unity. Use (4) with \textbf{independent complex variables} $x,y$ and arguments
+\[
+\fitmath{\begin{aligned}
+       X_i&=x\zeta^i
+               \exp\!\left[-\frac{i\kappa}{\varepsilon}
+                   \big(\sigma_i-S(e_i,j_i)+S_m\big)\right],\\
+       Y_i&=y\zeta^{-i}
+               \exp\!\left[\frac{i\kappa}{\varepsilon}
+                   \big(\sigma_i-S^+(e_i,j_i)+\overline{S_m}\big)\right].
+ \end{aligned}} \tag{13}
+\]
+This agrees with the physical arguments at real $s$ and real unknowns.
+
+At $x=y=0$ the solution is $\sigma_i=0$, $c_i=b_m$, and $\Lambda=\bar d_j(b_m)$. For clarity, the equations used for the implicit function theorem are the zero-mean parts of the three difference equations in (12), and three mean equations
+\[
+\fitmath{\langle d_s\rangle-a_0=\varepsilon^{-2}\langle d_e\rangle
+                  =\varepsilon^{-2}\langle d_\vartheta\rangle=0.}
+\]
+The derivative in the unknowns at $x=y=0$ is uniformly invertible. In the means it is $D M(b_m)$. On the zero-mean lists the forward difference is invertible since $n$ is fixed. The $e,j$ derivatives of their increment equations are perturbations of the forward difference by $O(\varepsilon^2)$. The remaining $\sigma$ equation has just the forward difference on its own variable and a bounded coupling from the two other lists. The two blocks, mean and zero-mean, decouple at the constant list.
+
+There are fixed powers of $\varepsilon$ on which this construction is uniform. For example, restrict all unknowns to distance $\varepsilon^2$ from their central values and take $|x|,|y|\le\varepsilon^8$. Then the exponentials in (13) are bounded and their first derivatives in the unknowns cost at most $C/\varepsilon$. Hence the nonconstant Fourier perturbation in the equations is $O(\varepsilon^6)$ with derivative $O(\varepsilon^5)$ after the mean scalings. The derivatives of the unperturbed equations vary by $O(\varepsilon^2)$ on this ball by (1). Composing with the inverse derivative at the central list and subtracting from the identity gives a contraction into the ball. This proves uniform holomorphic existence and uniqueness there, with $\Lambda(x,y)$ bounded on that bidisk.
+
+On the physical real line, solutions near the central list are unique even on a fixed sufficiently small real neighbourhood. In fact the nonconstant perturbations and their first derivatives there are exponentially small by the regular strip estimates (1), Fourier translation on a narrower strip, and the two mean scalings. The unperturbed equations have bounded second derivatives and the same uniform inverse bound as above. The physical solution from the bidisk is real by conjugation and uniqueness. Thus the fixed-neighbourhood uniqueness applies to it.
+
+A cyclic relabeling sends $(x,y)$ to $(\zeta x,\zeta^{-1}y)$, preserving $\Lambda$ and $\beta$ and shifting the lists by one. The last-index step is valid because $n a_0=(nk-m)\Delta$ is an integer multiple of the section step. This gives exact equivariance by uniqueness. In particular
+\[
+\fitmath{\Lambda(x,y)=\sum_{r,l\ge0}\lambda_{rl}x^r y^l,
+                   \qquad \lambda_{rl}=0
+                                  \ \text{unless}\ r-l=0\bmod n .} \tag{14}
+\]
+The same restriction holds for any cyclically invariant analytic function of the solution. The nonconstant real phase dependence thus starts at degree at least $n$. We next prove that it starts \textbf{exactly} there.
+
+\Needspace{5\baselineskip}\subsection{4. The resonant coefficient}
+
+Put $y=0$ and formally substitute $x=\ell t$. All calculations in this section use Taylor coefficients of degree at most $n$ in $t$. This is a calculation in a finite polynomial quotient, with \textbf{no} evaluation of the implicit solution outside its small bidisk. Bounds and limits of truncated series mean coefficientwise bounds and limits. A superscript $[h]$ denotes a coefficient of $t^h$.
+
+For a periodic list built equivariantly from the solution, the coefficient of degree $h$ at site $i$ equals its coefficient at site zero times $\zeta^{ih}$. Thus in degrees $1,\ldots,n-1$ all such lists have zero mean, while $\beta$ and $\Lambda$ are constant through those degrees. In degree $n$ the lists are constant across sites. Through degree $n-1$ write
+\[
+\fitmath{u_i=(e_i-e_m)/\varepsilon,\qquad v_i=(j_i-j_m)/\ell,\qquad
+      w_i=\frac{\sigma_i-S(e_i,j_i)+S_m}{\varepsilon},\qquad
+      V_i=t\zeta^i\exp(-i\kappa w_i).}
+\]
+All three scaled lists have zero constant term. In particular $X_i=\ell V_i$. We will show they have bounded coefficients through degree $n-1$, and that in positive degrees through that order
+\[
+\fitmath{\begin{aligned}
+     u_{i+1}-u_i&= A_m V_i + o(1),\\
+     v_{i+1}-v_i&= B_m V_i + o(1),\\
+     w_{i+1}-w_i&=-p'\,u_{i+1}+o(1).                                 \end{aligned}} \tag{15}
+\]
+The $V_i$ on the right at degree $h$ only use the $w_i$ through degree $h-1$.
+
+Here are the induction details. Suppose all lower positive degrees have the stated bounds, vacuously at $h=1$. For the $e,j$ equations the perturbation in (4) is evaluated as $D^-(\ell V_i,c_i)$. Its degree $h$ uses only lower degrees of all unknowns and yields $\varepsilon A_m V_i^{[h]}+o(\varepsilon)$ and $\ell B_m V_i^{[h]}+o(\ell)$ respectively. Indeed the higher powers in (4) have at least one further factor $\ell$, and variations of the coefficients cost $O(\ell)$ relative to the uniform bounds, by holomorphy and the lower-degree induction. The mean functions $\bar d_e,\bar d_j$ have derivatives of every fixed order bounded by $C\varepsilon^2$. At this degree their terms linear in the unknown coefficients after scaling by $1/\varepsilon$ or $1/\ell$ form an $o(1)$ matrix on $(u_i^{[h]},v_i^{[h]})$. The terms of order two or higher in lower-degree perturbations are $o(1)$ as well. The forward difference is invertible on the zero-mean lists, so both coefficients are bounded and the first two relations follow.
+
+For the third relation it is necessary to retain the outgoing arguments in (6). Using (12) with $y=0$ gives the exact identity of series
+\[
+\fitmath{\begin{aligned}
+  \varepsilon(w_{i+1}-w_i)
+     ={}&\tau-a_0-p(e_{i+1})+\varepsilon U_m(\ell V_i,c_i)\\
+        &+S(e_{i+1},j_{i+1}+\Lambda)-S(e_{i+1},j_{i+1}).
+ \end{aligned}} \tag{16}
+\]
+Here (6) applies as an identity of holomorphic functions for the series with just $X_i$ present. In the positive degrees under consideration $\Lambda$ can be replaced by its constant value $\bar d_j(b_m)=O(\varepsilon^2)$, so the last difference is $O(\varepsilon^2)$ in those degrees. The positive-degree coefficients of $U_m$ are $O(\ell)$ because its derivatives are bounded, the $e,j$ coefficients at the current degree have just been controlled, and $\ell V_i$ uses only lower degrees of $w_i$. As $p$ is linear, division by $\varepsilon$ gives the third relation of (15) and bounds the coefficient of $w_i$ by the forward difference inverse. This closes the induction. In particular the apparent first-order phase displacement from a change in $j$ has canceled.
+
+\Needspace{4\baselineskip}\subsubsection*{A positive recursion}
+
+Let $V_h$ denote the coefficient of $t^h$ at site zero of $V_i$, and $w_h$ that of $w_i$. Taking the difference of the third relation in (15) at adjacent sites and using the first yields for $1\le h<n$
+\[
+\fitmath{w_h=\frac{p' A_m}{2-2\cos(2\pi m h/n)}\, V_h+o(1).}
+\]
+The denominators are strictly positive by coprimality. Moreover
+\[
+\fitmath{V_h=[t^{h-1}]
+              \exp\left(-i\kappa\sum_{l=1}^{h-1}w_l t^l\right)
+                                  \quad(1\le h\le n).}
+\]
+Consequently, with $C_m=-i\kappa p'A_m$,
+\[
+\fitmath{V_h=C_m^{\,h-1}v_h+o(1),\quad
+             v_1=1,\qquad
+             v_h=[t^{h-1}]
+                \exp\left(\sum_{l=1}^{h-1}
+                     \frac{v_l\, t^l}{2-2\cos(2\pi ml/n)}\right).} \tag{17}
+\]
+This follows inductively since every term of degree $h-1$ acquires the common factor $C_m^{h-1}$. Each $v_h$ is strictly positive, already from repeated use of the linear term in the exponential. Only finitely many residue classes of $m\bmod n$ occur. By (5), $|V_n|$ is therefore bounded above and away from zero. This is the discrete resonance that survives the composition of the $n$ passages.
+
+\Needspace{4\baselineskip}\subsubsection*{Eliminating the three means}
+
+In degree $n$ we do not need bounds analogous to (15). At this degree write $b^{[n]}$ for the common coefficient of $c_i$ and $s_n,e_n,j_n,\vartheta_n$ for the source coefficients of the four mean changes with their terms linear in $b^{[n]}$ removed. Explicitly for a component $d_a$ its source is
+\[
+\fitmath{\langle d_a\rangle^{[n]}
+                                  -D\bar d_a(b_m)b^{[n]}.}
+\]
+Every occurrence of $X_i$ has the extra factor $t$, so no degree-$n$ coefficient of $w_i$ or $c_i$ can occur in the nonconstant part of (4) at this order. In the part $\bar d$ the only dependence on degree-$n$ unknowns is the subtracted linear term. The lower-degree bounds, (1), (4) and (5) now give
+\[
+\fitmath{\begin{aligned}
+        s_n&=O(\ell),& e_n&=O(\varepsilon),&
+        \vartheta_n&=O(\ell),& j_n&=\ell B_m V_n+o(\ell).              \end{aligned}} \tag{18}
+\]
+For the last equality, the index-one term from (4) contributes $\ell B_m V_n$ at every site since $\zeta^{in}=1$. All other terms, including parameter variations, have a further factor $\ell$. In the means the Taylor terms of degree at least two in the parameter deviations use at least two $O(\ell)$ factors. The $e$ component also has its improved factor $\ell$ in the nonconstant terms.
+
+The three mean equations in (12) give exactly
+\[
+\fitmath{D M(b_m)b^{[n]}=-(s_n,\varepsilon^{-2} e_n,
+                                       \varepsilon^{-2}\vartheta_n)^T .}
+\]
+The $j$ equation thus yields
+\[
+\fitmath{\begin{aligned}
+      \ell^n \lambda_{n0}
+         =\Lambda^{[n]}
+         &= j_n-L_m(\varepsilon^2 s_n,e_n,\vartheta_n)^T\\
+         &= \ell B_m V_n+o(\ell) .                                   \end{aligned}} \tag{19}
+\]
+In the second line we used (3) and (18). In particular the large possible degree-$n$ change in the axis ratio is harmless because the coefficient of $\vartheta_n$ tends to zero. It follows that
+\[
+\fitmath{|\lambda_{n0}|\asymp \ell^{1-n}.}
+\]
+
+\Needspace{5\baselineskip}\subsection{5. Counting the roots and the shapes}
+
+The bidisk of Section 3 gives $|\lambda_{rl}|\le C(C\varepsilon^{-8})^{r+l}$ by Cauchy's formula. On substituting $x=\mu e^{-i\kappa s/\varepsilon}$, $y=\bar x$ in (14), the terms of total degree at least $n+1$ therefore have size at most $C_n(C\varepsilon^{-8}\mu)^{n+1}$ in $C^2$ in the variable $nms$. The exponential decay of $\mu$ makes this $o(\ell^{1-n}\mu^n)$. In degrees through $n$, the only nonconstant terms are the conjugate pair with coefficients $\lambda_{n0},\lambda_{0n}$. Thus $\Lambda$ on the real line has period $\Delta/n$, and after removing a constant and dividing by its first harmonic amplitude it is a cosine of some phase plus a term tending to zero in $C^2$ on one period. As in Section 6 of \hyperref[secSinglePass]{Part V}, Rolle's theorem gives at most two distinct roots modulo $\Delta/n$.
+
+We finish by checking the correspondence needed for the upper bound. Every candidate profile has a section with mean phase near zero modulo $\pi$ at large $m$ and lies near the selected averaged orbit, by the same selection and period arguments as in Section 2 of \hyperref[secSinglePass]{Part V}. The rotation parameter satisfies $\beta\to0$ by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ExponentialPitch.md}{ExponentialPitch}. In chart $K$ the $n$ states separated by $k$ fast periods, with $\pi$ subtracted from the phase lift at each passage, stay near the central parameters and have small $s_i$ if the initial section was chosen sufficiently near zero. After these $n$ passages the state differs from the starting one by exactly the $s$ shift $(nk-m)\Delta=n a_0$, with the same invariants and angle. Indeed the original profile returns after $m$ fast periods with $\alpha$ increment $n\pi$ and axis angle increment zero, and the remaining bounded number $nk-m$ of forward or backward sections acts by the exact chart translation. These lift increments follow from convergence to the limiting oscillator as in \hyperref[secMirrorDefect]{Part I}. Taking $s=\langle s_i-i a_0\rangle$ therefore realizes the candidate in (12) with $\Lambda=0$. The fixed-neighbourhood uniqueness there applies.
+
+A phase-section shift by one changes this mean label by $\Delta$, leaving the same shape. For small real shifts by integer multiples of $\Delta$ this follows by (2) of \hyperref[secSinglePass]{Part V} along the finite list, choosing the initial label inside a smaller rectangle. Thus one may first place the mean label in an interval of length $\Delta$ about zero. A cyclic relabeling changes it by $a_0$ since the last site continues with shift $n a_0$. This again gives the same shape, resetting the cyclic angle origin by a plane rotation. The subgroup generated by $a_0$ and $\Delta$ is precisely $(\Delta/n)\mathbb Z$ because $\gcd(m,n)=1$. The required additional shifts after reducing to one $\Delta$ interval are bounded in number for fixed $n$ and keep the list inside the chart. Thus candidates with labels equal modulo $\Delta/n$ must coincide up to the allowed identifications by uniqueness of the list, the initial angle convention, and uniqueness of the differential equation.
+
+We obtain at most two non-short shapes. The two mirror solutions of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/ThreeShapes.md}{ThreeShapes} give this lower bound, and the previously classified short family supplies the third. This proves the theorem.
+
+\Needspace{5\baselineskip}\subsection{6. A quantitative estimate independent of the residue class}
+
+One can replace the last finite-residue-class argument of Section 4 by an explicit inequality. Set $d_j=2-2\cos(2\pi m(j+1)/n)$. For $j<n-1$ one has $0<d_j\le4$. Consider the leading coefficients $x_k=C_m^k v_{k+1}$, indexed from zero. Their generating series through degree $n-1$ is the exponential of the series with coefficients $C_m x_j/d_j$ in degree $j+1$, by (17). Differentiating this identity and equating coefficients of degree $k$ gives
+\[
+\fitmath{x_0=1,\qquad
+  (k+1)x_{k+1}=C_m\sum_{j=0}^k\frac{j+1}{d_j}\,x_j x_{k-j},
+  \qquad k<n-1 .}
+\]
+Writing $x_k=C_m^k r_k$, the recurrence can be solved with real $r_k\ge4^{-k}$ even when $C_m=0$. Indeed each of the $k+1$ summands after factoring out the common power is at least $4^{-k-1}$ by induction. Thus
+\[
+\fitmath{|x_{n-1}|\ge (|C_m|/4)^{n-1}.}
+\]
+For fixed $n$, the approximation in (17) therefore gives the required lower bound on $|V_n|$. This inequality itself supplies no uniform bound on the errors in (15) when $n$ grows.
+
+Lean proves \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/SolitonClassification/CoprimeCosine.lean}{positivity for the coprime angles} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/SolitonClassification/Resonance.lean}{the lower bound for this complex recurrence}. The proof of (15) and the identification of the leading recurrence are written arguments. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/SolitonClassification/TwoExtrema.lean}{bound on the number of roots} from \hyperref[secSinglePass]{SinglePass} applies after rescaling the angle in Section 5 to period $2\pi$. For the two separate finite checks run \textbf{python -B verify\_inner\_modes.py} and \textbf{python -B verify\_energy\_modes.py} with assertions enabled in this directory. The latter uses the former as a module. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/verify_inner_modes.py}{first check} controls the original phase, and the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/verify_energy_modes.py}{second check} controls the smaller energy change by estimating a weighted remainder after subtraction of the two leading harmonics. See the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bb980a387ce529073903d5fac6b8a858201fa420/OpenProblems/SolitonClassification/Research/HighStress/MultiplePassVerification.json}{Lean audit record} for the additional formal results.
+\end{document}

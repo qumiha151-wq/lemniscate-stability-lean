@@ -33,7 +33,9 @@ $$
 
 这也说明在[曲率变号次数有界时](LengthGrowth/Research/FiniteSignChanges/FiniteSignChanges.md)，已有上界里的对数因子不能去掉。[斜率判据](LengthGrowth/Research/RotatingFront/ActiveSlopes.md)则表明，对曲率较大的弧段，如果零点处的归一化斜率平均值足够小，仍能得到四次根上界。
 
-**核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。轮廓存在、具体函数空间中的估计和闭合光滑流的整体构造还没有全部在 Lean 中验证。
+**核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。[新的 Lean 定理](LengthGrowth/Research/RotatingFront/Matching.md)把整条旋转轮廓的存在性归结为一张有限表。每个小段只需用一次带权积分估计，权函数 $P(t)=1+4t^2$ 满足 $\int_0^t P(r)\,dr\le P(t)/2$。同一论证可以处理全部小段。无穷远处用两个实二维平面求解线性方程，再用收缩映射处理非线性项。给定表和符号条件，Lean 还能证明轮廓恰有三个简单零点，正半轴唯一的零点在 $(2.5,2.625)$ 内。
+
+构造这张表并验证多项式残差和线性逆的界，目前还依靠独立的整数程序和书面论证。把轮廓变成闭合光滑流所需的具体函数空间估计也没有全部接入 Lean。
 
 ## 什么时候能确定极限形状？
 
@@ -114,6 +116,22 @@ $$
 - **无需对称假设**，$M,N$ 必须互素。曲线恰有 $M(N-1)$ 个自交点，每个交点只有两条分支，且切线不同。特别地，$N=1$ 时无自交。
 - **要求镜面对称时**，对每个充分大且与 $N$ 互素的 $M$，恰有三种不同形状。它们都只作等比例膨胀。一种的位置极限是圆，另两种有相同的非圆椭圆极限。不同起点、方向、平移、旋转、镜像和缩放不重复计数。
 
+### 能从方程本身推出镜面对称性吗？
+
+**在本节范围内，新的研究稿给出了肯定答案。** 预先固定任意正整数 $N$。对充分大的应力峰值 $A^2$，如果最低应力至少为 $\delta A^2$，则每条这样的原始闭合自相似解都有镜面对称性，并且只膨胀、不旋转。应力条件还可放宽到 $\min|S|>K A^{2/3}$，其中 $K$ 取决于 $N$ 且足够大。因而每个充分大且与 $N$ 互素的 $M$ 对应的全部形状恰有三种。这个结论不覆盖任意能量、零转数或者应力很低的情形。
+
+困难在于两条曲线可能在所有通常的幂次近似里都相同。先用[同一个实变量](SolitonClassification/Research/HighStress/MirrorDefect.md)标记从哪一段开始绕行。闭合条件剩下一个周期函数，变化量随绕行次数呈指数级缩小。只估计变化量有多小，无法判断函数有多少个零点。
+
+关键是证明第一个允许出现的傅里叶系数不能消失。把这个实变量延伸到复数域，在[极限椭圆的复临界点](SolitonClassification/Research/HighStress/ComplexStrip.md)附近放大，得到一个[与具体转数无关的方程](SolitonClassification/Research/HighStress/InnerScattering.md)。它给出一次经过该区域后相位的改变。多次经过时，前面的相位改变会相互抵消，还需要追踪更小的[能量变化](SolitonClassification/Research/HighStress/EnergyScattering.md)。这样得到的递推式只含正分母
+
+$$
+  2-2\cos(2\pi m j/n),\qquad 1\le j<n,\quad \gcd(m,n)=1 .
+$$
+
+这里 $n$ 表示一个最短支撑周期中应力方向转过的半圈数，$m$ 是相应的快振荡周期数。把公共的复数相位提出来，递推式中各项同号，第一项可能非零的谐波就一定非零。在它主导的范围内，一个周期中每个水平值至多出现两次。已经构造出的两种非圆椭圆极限形状占满了这两个位置。加上圆极限的一种，得到三种。
+
+[单次经过的论证](SolitonClassification/Research/HighStress/SinglePass.md) · [任意固定次数的论证](SolitonClassification/Research/HighStress/MultiplePass.md)。这部分是研究稿。[相位检验](SolitonClassification/Research/HighStress/verify_inner_modes.py)和[能量检验](SolitonClassification/Research/HighStress/verify_energy_modes.py)只涉及同一个振子的系数，转数改变时可以复用。Lean 已验证[首模余项](SolitonClassification/SolitonClassification/InnerLimit.lean)、[正分母](SolitonClassification/SolitonClassification/CoprimeCosine.lean)、[递推式的定量下界](SolitonClassification/SolitonClassification/Resonance.lean)和[根的个数上界](SolitonClassification/SolitonClassification/TwoExtrema.lean)。复域延拓、内外解匹配和几何对应仍是书面论证。
+
 用一个共同的周期估计就能判断有没有重复绕行。固定步数 $d$。若返回映射在一个凸邻域上的微分充分接近同一个 $I+B$，且 $B^2=0$，则落在这个邻域里的 $d$ 步周期只能是同一点的重复。把这个估计用于带小误差的返回，还能对齐曲线的各圈。两圈快相位相反时，最低阶近似给出相切。再计算一阶，位移差正比于切向角在两个拐点之间的变化量，这个角差恰好是 $\pm\pi$，从而可以确定交点数。
 
 [完整分类条件](SolitonClassification/Research/HighStress/ThreeShapes.md) · [自交分析](SolitonClassification/Research/HighStress/CrossingCount.md) · [合并英文稿](SolitonClassification/Research/HighStress/ThreeShapes.tex)。Lean 已证明[周期估计](SolitonClassification/SolitonClassification/ShearReturn.lean)、[由返回条件推出互素](SolitonClassification/SolitonClassification/PhaseCoprime.lean)、[半周期积分](SolitonClassification/SolitonClassification/CrossingSplit.lean)和[三次方程的扰动定理](SolitonClassification/SolitonClassification/CubicCrossing.lean)。从实际几何到这些条件还需要书面证明。[验证记录](SolitonClassification/Research/HighStress/ThreeShapesVerification.json)
@@ -135,6 +153,38 @@ $$
 $$
 
 长度达到最小渐近值时，极限图形沿最大直径往返。振荡段的有效速度为 $\gamma$，回程速度为一。这里不需要事先限定转数、周期或最低应力。[半径控制](SolitonClassification/Research/HighStress/UniformRadius.md) · [极限的组成与锐界](SolitonClassification/Research/HighStress/DiameterChains.md) · [有限尺度误差](SolitonClassification/Research/HighStress/ClosedPeriodRemainders.md) · [回程偏差的 Lean 验证](SolitonClassification/Research/HighStress/ReturnRigidity.md)。这些限制仍未列尽所有可能的闭合自相似解。
+
+### 能一边膨胀一边旋转吗？
+
+[研究稿](SolitonClassification/Research/HighStress/RotatingExpanders.tex)给出了这样的闭曲线。转数记录沿曲线走一遍时切线转了几周。旋转系数 $b$ 则描述整条曲线随时间怎样转动。两者可以不同。新构造的解转数为零且 $b>0$，经过膨胀中心两次，有中心对称性，没有镜面对称性。对每个充分大的偶数，都能让全曲线恰有这么多个简单拐点。
+
+缩放后，曲线的一段近乎笔直，另一段快速振荡。把两段相接的区域放大，就得到一个与具体拐点数无关的常微分方程。它的一个解决定横向偏移常数 $C_{\rm f}$。只要知道它严格为负，就能用正的旋转系数抵消这段偏移，再用连续性使位置和振荡相位同时接上。[闭合构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md)
+
+**如何省去区间积分？** [取切线角为自变量](SolitonClassification/Research/HighStress/FrozenSign.md)，令 $E=K^2/2$，其中 $K$ 为辅助轨道的曲率。转过最初半圈时，解满足
+
+$$
+ \frac43\big(\cos(\theta/2)-\cos\theta\big)\le E(\theta)<1-\cos\theta,\qquad 0<\theta\le\pi .
+$$
+
+左边的界由右边的界代入积分公式得到。左边又严格大于 $\sin^2\theta/2$，因此右侧不可能第一次取到等号。这一步把半圈结束时所需的条件变成了几项初等积分。随后用两个微分恒等式修正横向偏移。修正量 $q$ 始终满足
+
+$$
+ q\ge(0.1+0.8/h)^2,\qquad h\longrightarrow\infty,\qquad q\longrightarrow-C_{\rm f}.
+$$
+
+[Lean 定理](SolitonClassification/SolitonClassification/FrozenSign.lean)只需给出辅助轨道在半圈处的条件，就能推出这个极限及 $C_{\rm f}\le-1/100$。初始半圈的角度比较和完整曲线的闭合仍用书面证明。另附的[区间计算](SolitonClassification/Research/HighStress/verify_unstable.py)只用于缩小常数范围，删掉也不影响主要结论。
+
+### 为什么接近最短长度时只剩两族？
+
+令 $\Lambda_*=2D_*(1+1/\gamma)$，$\omega=\sqrt{\gamma/3}$，$c_*=D_*^{1/3}C_{\rm f}$。在 $A\to\infty$ 时，前面的同一个横向偏移还决定了[长度下界的下一项](SolitonClassification/Research/HighStress/LogarithmicLength.md)。
+
+$$
+ \liminf\frac{L-\Lambda_* A}{A^{-1/3}\log A}\ge\frac{2c_*^2}{3\omega}>0.
+$$
+
+若仅有 $L/A\to\Lambda_*$，则 $\pi b A^{2/3}/4$ 与三点集 $\{0,c_*,-c_*\}$ 的距离趋于零。若更有 $L-\Lambda_* A\to0$，则[分类研究稿](SolitonClassification/Research/HighStress/NearMinimumClassification.md)给出了两族解。只数两处指定截面之间振荡段的拐点，奇数对应转数零的旋转膨胀解，偶数对应绝对转数一的镜面对称纯膨胀解。每个充分大的计数对应唯一形状，允许反射、相似变换和重新参数化。两族都达到上式的下界。
+
+唯一性证明把两端的振荡推进到同一相位。这样就可以对闭合方程求参数导数。消去各段输入后，剩下四个实方程，其极限的雅可比矩阵可逆。这一分类和长度修正尚未完整形式化。它们与[三种形状的分类](SolitonClassification/Research/HighStress/HighStressClassification.tex)适用于不同的应力范围。一般闭曲线的全部自相似解仍待分类。
 
 ## 最低能量的非圆自相似解是哪一条？
 
@@ -335,6 +385,6 @@ $$
 
 质心逃逸已有[完整的 Lean 核验](CentroidEscape/FullVerification.txt)。质心可以趋于无穷远，并不能直接推出整条曲线会跨过一条直线。
 
-自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。四个子区间的微分残差都可由[同一个有限系数和](Migration/Research/UnforcedFlow/QuarterIntegerResidual.md)控制。独立整数程序复算得到 $40.982242<48$。Lean 已核验从这个比较到逐模误差界的推导，整数卷积本身仍由外部程序完成。[首段的非线性差值估计](Migration/Research/UnforcedFlow/QuarterMomentsActual.md)现已通过分部积分化为 13 项静态比较。其中只需将一个含 1001 个空间频率的多项式平方一次，收缩因子小于 $0.556331$。这 13 项已由 [Lean 内核直接核实](Migration/Research/UnforcedFlow/QuarterKernelMoments.md)，包含 26,598 个表项及所需平方。[新的残差估计](Migration/Research/UnforcedFlow/QuarterQuadratic.md)将剩余的高次卷积化为三项平方和与一个系数总量。这四个数值条件已用独立整数程序复算，[首段四个子区间的 Lean 定理](Migration/Migration/QuarterQuadratic.lean)仍将它们作为前提。
+自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。四个子区间的微分残差都可由[同一个有限系数和](Migration/Research/UnforcedFlow/QuarterIntegerResidual.md)控制。独立整数程序复算得到 $40.982242<48$。Lean 已核验从这个比较到逐模误差界的推导，整数卷积本身仍由外部程序完成。[首段的非线性差值估计](Migration/Research/UnforcedFlow/QuarterMomentsActual.md)现已通过分部积分化为 13 项静态比较。其中只需将一个含 1001 个空间频率的多项式平方一次，收缩因子小于 $0.556331$。这 13 项已由 [Lean 内核直接核实](Migration/Research/UnforcedFlow/QuarterKernelMoments.md)，包含 26,598 个表项及所需平方。[新的残差估计](Migration/Research/UnforcedFlow/QuarterQuadratic.md)将剩余的高次卷积化为三项平方和与一个系数总量。[四组数据的构造](Migration/Research/UnforcedFlow/QuarterWordEnergies.md)已经在 Lean 内部完成，余项的系数总量小于 42。[平方和的提取公式](Migration/Research/UnforcedFlow/FirstEnergyDigits.md)把频率为 $n$ 和 $-n$ 的系数配对，利用一次整数平方的中间数位同时读出一整行的平方和。[第一项比较](Migration/Research/UnforcedFlow/FirstVerified.md)已由 Lean 核验，得到 $\sum_{j,n}|(V^2-U)_{j,n}|^2\le 10^{-24}$，这里的 $V$ 和 $U$ 分别是斜率多项式和它的平方近似。[第二项](Migration/Research/UnforcedFlow/SecondVerified.md)和[第三项](Migration/Research/UnforcedFlow/ThirdVerified.md)也已通过 Lean。首段总宽 $2^{-43}$，包括两个端点。每个空间频率先在这整段上取残差的上确界，再对频率求和，所得结果不超过 45。对满足初始误差条件的谱数据，[末端加权误差](Migration/Migration/VerifiedLaunch.lean)严格小于 $6\times10^{-9}$。这一步只覆盖首段四个子区间。后续时间段的误差传播和迁移终点的几何分离仍需接入 Lean。
 
 另有[首时刻误差](Migration/Research/UnforcedFlow/RiccatiForm/FirstLaunch.md)已由具体的初始曲线推出。整个时间区间的终点分离尚未在 Lean 中证明。[正长度惩罚下的迁移](PenalizedMigration/Research/ExplicitPenalty/README.md)单列在另一项目中。
