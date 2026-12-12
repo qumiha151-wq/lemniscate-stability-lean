@@ -1,3 +1,7 @@
+import LengthGrowth.ActualFlow.AveragedFlowTransfer
+import LengthGrowth.ActualFlow.AveragedAbsorption
+import LengthGrowth.ActualFlow.AveragedEnergyDecay
+import LengthGrowth.ActualFlow.AveragingRadius
 import LengthGrowth.ActualFlow.DirectionalTurningWindow
 import LengthGrowth.ActualFlow.PhaseMassOptimization
 import LengthGrowth.ActualFlow.PacketRecordCost

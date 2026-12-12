@@ -1,0 +1,78 @@
+{
+  "base_commit": "5c621061922d5b090b1e497c3773e63537285d50",
+  "previous_declarations": 3963,
+  "audited_declarations": 4019,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.AveragedLengthBound",
+      "source_sha256": "624be86346fb5c8ee951d0dc0621ea4160b7bcaeffe3bd43455b3a73cd2a3481",
+      "olean_sha256": "417c4157f42680f580ec7e11786b6103697676e02fa8e7bd1275a1a81a34e330",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.CriticalDensitySubpower": "92c2ad405c6f088caf736b2598153ff8a4408039e528a28efc44423ede9519d3"
+      },
+      "log": "'LengthGrowth.Averaged.length_on_slab' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.AveragedFlowTransfer",
+      "source_sha256": "002407381dbc1987e1a4f13e970e0f6814e5c891638c64fd3eaf6d95b705eeb7",
+      "olean_sha256": "25e104ed6004d758a12e8fe6cfce53461e3f700f09dfe88b29ec57008a524388",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.AveragedLengthBound": "417c4157f42680f580ec7e11786b6103697676e02fa8e7bd1275a1a81a34e330"
+      },
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.averaged_subhalf' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.AveragedAbsorption",
+      "source_sha256": "50f09998b3a0b1d25d5841c42ad0bd61cbe8b65a89e46d23180c791921f92361",
+      "olean_sha256": "3151fd0511bc1cf839a57ab25801be5615427efaea618d504cc90abcdb64aa27",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.AveragedLengthBound": "417c4157f42680f580ec7e11786b6103697676e02fa8e7bd1275a1a81a34e330"
+      },
+      "log": "'LengthGrowth.Averaged.entropy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.AveragedEnergyDecay",
+      "source_sha256": "dc99a948ceef0369aac76aeabd117c1e93334fcf35c9c15c300088bceee93a9f",
+      "olean_sha256": "5782297727abf450c006be2b9f077a806dcb36becc6c24042a2f8715abb44e80",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ForcePersistence": "56127a4c696f1e4380740cba0ad133a2b067a167f036b6983b119aef0ecebce8",
+        "Mathlib.Analysis.SpecialFunctions.JapaneseBracket": "9823773b005e28c6c18e01b8d0b2ff1405fa452b0eac684ac69bd7d179f644ad"
+      },
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.decay_from_averaged_bending' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.AveragingRadius",
+      "source_sha256": "f1afe628ef1481c6c9975aafcd5cebf97f26807eeafe1701bc2f05441c4abb9b",
+      "olean_sha256": "7ddcd3916699c45e29606df31062935709f16f72b2ed223022a584cbeabf829a",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.AveragedEnergyDecay": "5782297727abf450c006be2b9f077a806dcb36becc6c24042a2f8715abb44e80",
+        "LengthGrowth.CurvaturePeak": "de34809e438b2562306ee79bb0cb7488be1be4b158cf15add6a2bea934986105",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace": "2222f5f55958a181167d1386e8e33ea7c458aada104e0eb4417251f009fbe025"
+      },
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.decay_from_radius_weight' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "a823fdc1a9fc86ee71299559e2c46642b9866c77915413d2ab98a05e63d759d9",
+      "olean_sha256": "f1310c3099bc5289a29325b3cc2be6f9fdc62c88d64b5d3a331ac81b5fbf1cc1",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 4019 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "PowerBound.md": "8efbcce28f1edf70a50ac5232637b591699028846cc27dec597ff02da278b931",
+    "BendingDecayByAveraging.md": "85aaff4374b7628909e3d1c4d08c39ca9dc039bc7348af84735e21f290fde484",
+    "CriticalScaleDissipation.md": "b5f2b3c0f30b7013da2dc94316f751f9920ae208e8ada9fa9a16bf5436e56f7c",
+    "CriticalScaleEnvelope.md": "d2a4f9b5c408ae29e667c4e455d6700083ed4a83ce1c1c5dddb262c6a37527ec"
+  }
+}
