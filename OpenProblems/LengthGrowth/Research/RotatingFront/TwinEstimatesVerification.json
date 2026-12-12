@@ -1,0 +1,245 @@
+{
+  "base_commit": "a3431e54b2a6cac0962399cf8179862586b29a07",
+  "previous_declarations": 10164,
+  "audited_declarations": 10367,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.BellBound",
+      "source_sha256": "336e75a2b08d897d50bbd99c49815f00cb93169f1dad42809625f3e1cdabbfc3",
+      "olean_sha256": "7309b5807fff6585529463244a796526f6736b1b032a70e81d3cf45d135d9557",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ReadBell": "5b28fc2fb89f8b4230f93fc10341817c8d65e15ac16ca288bf96d263715bf0fb"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.PointCap.act' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.NormCap.prim' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellTwin",
+      "source_sha256": "891981b4b28339bc9773a6efddd5afc16fbf0f43d7ad1431f9934459ae09a87f",
+      "olean_sha256": "ac2998fb7b898468d3a7909e5643b0a87dec7373772afd2c5e7250e92f9d6034",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellBound": "7309b5807fff6585529463244a796526f6736b1b032a70e81d3cf45d135d9557"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.Twin.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.Twin.act' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellVars",
+      "source_sha256": "883dbe185fbd6153e003b55e6fd36f76f9d1bfa70167b9ffa5e1f72769036c79",
+      "olean_sha256": "f2dbf56f36035011140dd81542ac1cee918f56abbd8361991e6b53e4386f0364",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellTwin": "ac2998fb7b898468d3a7909e5643b0a87dec7373772afd2c5e7250e92f9d6034"
+      },
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellVary",
+      "source_sha256": "36b3259b89cc5ab94090fb0ba21e9f19cbff237a14e5de848d4ba54c614e51cf",
+      "olean_sha256": "c17d10fd7c58f47fc7e27a1a9c4ec01e5f05e526cdf71eadece3145bcd2aabf3",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellVars": "f2dbf56f36035011140dd81542ac1cee918f56abbd8361991e6b53e4386f0364"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.bell_vary' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellQuadratic",
+      "source_sha256": "801391b95711a2603572be94cdd894e6f3c60692a724f48c1ff5affd7c5d712d",
+      "olean_sha256": "ccfd22dbdf1a0519578f01d512be9976fb568064b38c79d6c3a29b99a03416d2",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellVars": "f2dbf56f36035011140dd81542ac1cee918f56abbd8361991e6b53e4386f0364"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.bell_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellPoly",
+      "source_sha256": "52dfa3dd4bd199d71ecbdd0d726af7f3e52c294d86ef26cfedd5e51fd4b9265c",
+      "olean_sha256": "36a52ebc923f84256366adcb2468b29d5f8c93c0456882898ec8d394857cad31",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellVars": "f2dbf56f36035011140dd81542ac1cee918f56abbd8361991e6b53e4386f0364"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.bell_poly' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellFull",
+      "source_sha256": "1885cbb2e5b5f7fa3894654b60da5e19ad04057c95b259dd44650f09dd88a52b",
+      "olean_sha256": "7d73300671a9732430bf5a561341ebfab6cbd5e651d8e3095b40d3e3eddb571f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellPoly": "36a52ebc923f84256366adcb2468b29d5f8c93c0456882898ec8d394857cad31",
+        "LengthGrowth.ActualFlow.BellVary": "c17d10fd7c58f47fc7e27a1a9c4ec01e5f05e526cdf71eadece3145bcd2aabf3",
+        "LengthGrowth.ActualFlow.BellQuadratic": "ccfd22dbdf1a0519578f01d512be9976fb568064b38c79d6c3a29b99a03416d2"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.bell_full' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellTail",
+      "source_sha256": "edccb3f82727acd06bd0c837c34bc9b314ba7e24691601bb4618671efced8f9c",
+      "olean_sha256": "e4b7e37d7c113b37ac62a244dbc54c0e8c36fa6f72f1ede05e28350c7cb7acf9",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ScaleEndRows": "7aa16c2cb06856dcee0584cdc8d68566a6e0cf4973bccce02036b805ed499f73",
+        "LengthGrowth.ActualFlow.ScaleSpatial": "a0384b9a6c830281ce19094e1494ec4272d37198edc105f5cc33baaad2cfa637"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.tailRow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.tailRow_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.front_jet_five' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.bell_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellLinearPair",
+      "source_sha256": "775593e84bfd573dfbb33801772c64d51178ff4ca24011d80f081492d21d4532",
+      "olean_sha256": "2880abd4c62e469486fdb678df9bf1c7319a941e51eaf8206829c667f4ab2451",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.GapRows": "cc8971aa06280e8488ef5ecf59e8a74726e6a88a594f25eb5f660df5c12a7b9f",
+        "LengthGrowth.ActualFlow.GapAction": "0dc594feeda2640ef1a77b8cc733bb9e3f5185a6e8feedbeb9305be10fde86a2"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.BellPair.mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.BellPair.integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellLinearRows",
+      "source_sha256": "ed891f161b1b3fded03c3855583c6ea19d0adc8ed6de03d01ad210e48c8453b7",
+      "olean_sha256": "46d91236f207dbf1ee1605cfda8767edc07bf65ef75cb1839da3289d92bc809e",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellLinearPair": "2880abd4c62e469486fdb678df9bf1c7319a941e51eaf8206829c667f4ab2451"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.bell_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.bell_dilated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.bell_kernel_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellLinear",
+      "source_sha256": "a0308e7bfd2d91202c39057d901714e19aca3423022cd0512988f37f24c6d34d",
+      "olean_sha256": "97d08cfa5c77133d423821b9ea29951fad437f03337ca66d88aee01828ff129e",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellLinearRows": "46d91236f207dbf1ee1605cfda8767edc07bf65ef75cb1839da3289d92bc809e",
+        "LengthGrowth.ActualFlow.BellTail": "e4b7e37d7c113b37ac62a244dbc54c0e8c36fa6f72f1ede05e28350c7cb7acf9"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.bell_linear_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.bell_linear_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.bell_linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellRate",
+      "source_sha256": "13dae4b11dc16cbfee715b6324da77f595aa69eb4358c3ee0747ff1d8ada95f9",
+      "olean_sha256": "9d5c11144ba9c8170399f448feb9d117abf30f4baf81d60cb54a6ef2913f7089",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ScaleJets": "6e9e346e27d03b5f74d6e3af02296883457f2726e9a3d9d17f92208a3db8f262"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.stretch_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.rate_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.rateTail_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellRateBall",
+      "source_sha256": "e0da70f918c2947c810c29f180c905cac3a4e0401e7e10b63e7cbbaa747dbb56",
+      "olean_sha256": "dacd5219c087d32ac2101096498fbe85978ab009f584f21ef1526286f4f6e6c7",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellRate": "9d5c11144ba9c8170399f448feb9d117abf30f4baf81d60cb54a6ef2913f7089",
+        "LengthGrowth.ActualFlow.ReadSpeed": "ff9980312a9e202dc5875368f2d368b7ab48c5a5ca49d4fda82705c944b64d70"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.ratePart_cont' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.ratePart_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.rate_ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellBudgetPoint",
+      "source_sha256": "d70447e056380e943897dfadbe750b67492e807745e5f3e6947ea4a5a46d2e22",
+      "olean_sha256": "f6f66a129be980ada7a87d2fd9d6c2918c5e7d8db019fd366b0ad80ffb226fd5",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellLinear": "97d08cfa5c77133d423821b9ea29951fad437f03337ca66d88aee01828ff129e",
+        "LengthGrowth.ActualFlow.BellRateBall": "dacd5219c087d32ac2101096498fbe85978ab009f584f21ef1526286f4f6e6c7"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.tailPart_cont' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.tail_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellBudget",
+      "source_sha256": "66c4294f1657e4ebd9bf6ef3de1fd070c1661eca11df8342f971f100ef1bfebe",
+      "olean_sha256": "ebad9ba20300b8533e875d2cb7005c24ab02c68bcccbb27f4fc90ab3138b94fc",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellBudgetPoint": "f6f66a129be980ada7a87d2fd9d6c2918c5e7d8db019fd366b0ad80ffb226fd5",
+        "LengthGrowth.ActualFlow.BellTwin": "ac2998fb7b898468d3a7909e5643b0a87dec7373772afd2c5e7250e92f9d6034"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.bell_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellInputBase",
+      "source_sha256": "97f2346860c454271ccf3f4be27e2b984a98790d5781c5ba77df06820d5fb44c",
+      "olean_sha256": "92a4ea93a661482cf6507a0a98e76c50f81efae55c5a4b1abdbeccbbc53e308f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellTail": "e4b7e37d7c113b37ac62a244dbc54c0e8c36fa6f72f1ede05e28350c7cb7acf9",
+        "LengthGrowth.ActualFlow.ReadBell": "5b28fc2fb89f8b4230f93fc10341817c8d65e15ac16ca288bf96d263715bf0fb",
+        "LengthGrowth.ActualFlow.ReadJet": "4f39a8434fd2f807219ec1f2656b90beba94c65f15c4627c9b057e057a16616e"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.tailRow_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.pen_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.pen_offset' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellInput",
+      "source_sha256": "9a89a24e6ae39f43d25ecf7ba2e2e5f8b89684b44e14ade3d27bb4acbf714b40",
+      "olean_sha256": "7d307bd885c1b37c59cd6bb5794d26ed09dbd4d5ccc3a914812d36a8f2cdd519",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellInputBase": "92a4ea93a661482cf6507a0a98e76c50f81efae55c5a4b1abdbeccbbc53e308f",
+        "LengthGrowth.ActualFlow.BellTwin": "ac2998fb7b898468d3a7909e5643b0a87dec7373772afd2c5e7250e92f9d6034"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.pen_ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellColumns",
+      "source_sha256": "058fcad07a8012f190275a3d29721b46938bea699ea1a53360ab338d01e66c13",
+      "olean_sha256": "9bbf9d42ca9cf5b0c362e2bf50646234ace1b6a1a85fe442162f2153cd570550",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellInput": "7d307bd885c1b37c59cd6bb5794d26ed09dbd4d5ccc3a914812d36a8f2cdd519",
+        "LengthGrowth.ActualFlow.BellVars": "f2dbf56f36035011140dd81542ac1cee918f56abbd8361991e6b53e4386f0364"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.bvar_ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellJet",
+      "source_sha256": "6130ee500527fe338c294a35c161f1d02f5521eee67c44a2f57f610d1a3d8a04",
+      "olean_sha256": "b0f965b3f64ad9311be1cb6329d196b5a71f39ca063b6b3b72bb510720511e09",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellInput": "7d307bd885c1b37c59cd6bb5794d26ed09dbd4d5ccc3a914812d36a8f2cdd519"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.pen_first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.pen_jet' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellIdentity",
+      "source_sha256": "ea3cbc624393b0bcd2d5d7c125bad41976994db3aef21bfc024e5336ff9d0a49",
+      "olean_sha256": "8a15f4692794b0ab78e8f1c3fda92c7412a4ccd1e77402f285456395efbfaf39",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellColumns": "9bbf9d42ca9cf5b0c362e2bf50646234ace1b6a1a85fe442162f2153cd570550",
+        "LengthGrowth.ActualFlow.BellJet": "b0f965b3f64ad9311be1cb6329d196b5a71f39ca063b6b3b72bb510720511e09",
+        "LengthGrowth.ActualFlow.BellBudgetPoint": "f6f66a129be980ada7a87d2fd9d6c2918c5e7d8db019fd366b0ad80ffb226fd5",
+        "LengthGrowth.ActualFlow.ReadCore": "5c780db6bc75f9b035d7dbb323f32abb2445433b298becb4cee2bceaf9ee9655",
+        "LengthGrowth.ActualFlow.ScalePrimitivePull": "9f6699362f04cad50d4f8cd7f883fb30e91d37f0b7ae56c2508a59b04136d993"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.rest_open' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellRest",
+      "source_sha256": "b16e8fefefab072d2177fe1ce182f8068b2e634347d42674b989f099bc764326",
+      "olean_sha256": "da6b36897d5ae5aec865cd547bb8ce99bc222dc7929de9f0aa3e45f16841a8b0",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellIdentity": "8a15f4692794b0ab78e8f1c3fda92c7412a4ccd1e77402f285456395efbfaf39",
+        "LengthGrowth.ActualFlow.BellFull": "7d73300671a9732430bf5a561341ebfab6cbd5e651d8e3095b40d3e3eddb571f",
+        "LengthGrowth.ActualFlow.BellBudget": "ebad9ba20300b8533e875d2cb7005c24ab02c68bcccbb27f4fc90ab3138b94fc",
+        "LengthGrowth.ActualFlow.ReadTestCore": "641eadf9a9b78aa20f46b5933b3cbb2af3f98b486a46eca63890bd98d930f75b"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.ReadFamily.rest_uniform' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.BellOutcome",
+      "source_sha256": "6bb67968ca6f9091d7188375f74a9f996e6ba32f86a595f66d755e0c083f07e5",
+      "olean_sha256": "e735e6ef80286d0fdac86389eb12a3dff2b86c081f25183781020a3b20354fcc",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.BellRest": "da6b36897d5ae5aec865cd547bb8ce99bc222dc7929de9f0aa3e45f16841a8b0",
+        "LengthGrowth.ActualFlow.ReadOutcome": "8f8394e51d0eee293dd3159239d5ad8eb84cbf2e9ac18052e92f135d7e3b8c37"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.bell_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "cb3af35feb10e0de2313e36303cb3b575756f2cb60db410fddc1a00515c599e1",
+      "olean_sha256": "ceac7556bafc2b0f9894a20d894d4913593907de0365852768ec62af40a86c65",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 10367 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "TwinEstimates.md": "3e7f729ae1335ad9952e2e69251a11c501d3429194dde76d08681c4f959bc51f"
+  }
+}
