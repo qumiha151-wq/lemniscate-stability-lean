@@ -1,0 +1,87 @@
+{
+  "base_commit": "7b3da5825a95c6cace8556709296eec820e6ea39",
+  "previous_declarations": 5649,
+  "audited_declarations": 5745,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.RealPlaneProjection",
+      "source_sha256": "e75648664ec8f35c3bcf14887024a089cbf196a68a085c3d37ac209a23ce11ce",
+      "olean_sha256": "07ef0897f441c82658f170488a6ce018f3c7c9f598e2c9a22240cb90bf8eda95",
+      "direct_imports": {
+        "Mathlib.Analysis.SpecialFunctions.Sqrt": "e92f0fcd284199729e59612543b16abd6f0dbf1c2b7bbfa4d07c2cc32d490ddf",
+        "Mathlib.Topology.Order.IntermediateValue": "e404d8389ba359c4092b6ed1c4e1b60b924643731107202ab7130779e54025ad",
+        "Mathlib.Tactic.Linarith": "f87d414cd6ee07958edb9eb1ccb405173ee00e2df9dbbbffdb526a485c92d322",
+        "Mathlib.Tactic.Ring": "0d6d9cfc5fb5f47b125e7a85bb0126257337c279edd7a735f4c5aaf810e38061"
+      },
+      "log": "'LengthGrowth.RotatingFront.RealPlanes.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.RealPlanes.Root.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.RealPlanes.Root.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.RealPlanes.Root.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.RealPlanes.Root.graph_projections' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.RotatingFront.RealPlanes.Root.project_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.RealPlanes.boundary_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.RealPlanes.Root.boundary_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.RealPlanes.Root.boundary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RealPlaneEnergy",
+      "source_sha256": "f50f1bdc39258c7b032588f8970163bd898e9ecbd5897144c0213a48c63c47a8",
+      "olean_sha256": "fde31564101bd5b4d2989e0c2328449fa537cc6fe1691debc0c57d4d81312f68",
+      "direct_imports": {
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic": "00d51c7b2f5392cacd9197f4ca8cec897f12085b4570dc1126ee77aeb5480cee"
+      },
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RealPlaneBounds",
+      "source_sha256": "b47e6a2ccca3fe4e1c31faf30bd76b2f0572bf13f4670bce8bb7a1552a86e16c",
+      "olean_sha256": "b91e0b5cd80b8701b4052f74a03a33be593cb4345ac7fc11e6c251e520dff1cc",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RealPlaneEnergy": "fde31564101bd5b4d2989e0c2328449fa537cc6fe1691debc0c57d4d81312f68"
+      },
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RealPlaneWave",
+      "source_sha256": "4fd84501868414a8e30b73b0a7b58d107d3b6423dfa97ffb2ec8cee0f21d213b",
+      "olean_sha256": "591fe86c83acb451109f3f2fcf12685a905734c012eff5b5198fb285c6dc016e",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RealPlaneBounds": "b91e0b5cd80b8701b4052f74a03a33be593cb4345ac7fc11e6c251e520dff1cc",
+        "LengthGrowth.ActualFlow.TailSplit": "f4c7626fc6a90509ea1c1d92ce2f83338fcb24b5f9365691c68c26da813f4a9b"
+      },
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RealPlaneBlock",
+      "source_sha256": "e8d04db21711fdfcce1a906c4d968846097fde99216c2ed4bc45cf3447c94324",
+      "olean_sha256": "f1a84aa2d5a3a83be701b73345f637301d334983295fce3f1520557cc277ebfd",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RealPlaneProjection": "07ef0897f441c82658f170488a6ce018f3c7c9f598e2c9a22240cb90bf8eda95",
+        "LengthGrowth.ActualFlow.RealPlaneWave": "591fe86c83acb451109f3f2fcf12685a905734c012eff5b5198fb285c6dc016e"
+      },
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RealPlaneSharp",
+      "source_sha256": "17c1df1ababd236fdaa7af95cb1d4fc195c025af2503396c76959bd450383b2a",
+      "olean_sha256": "665592381281f14b688b1383e588eb87e25f51d94de7844ba128af9249539e2c",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RealPlaneBlock": "f1a84aa2d5a3a83be701b73345f637301d334983295fce3f1520557cc277ebfd",
+        "LengthGrowth.ActualFlow.ShortProfile": "ffbe9b4b8030fba270390c3df1a13893c4679ad288c4a69f8b145ad59ff4fc6f"
+      },
+      "log": "'LengthGrowth.RotatingFront.RealPlanes.short_profile' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "ac099dd03838abcd50641ca44b81e211199b75e37dfc0f1f84941879b73a7aad",
+      "olean_sha256": "1789cc85cabd0e6ce5f07c0a20d91a7bef827e666530e1a2bad7ac16355101f3",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 5745 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "RealPlanes.md": "42047e305cfd7ddf2089a07fa85f38bab5e428021b0d5d5d990df4b5f1f4df67"
+  }
+}
