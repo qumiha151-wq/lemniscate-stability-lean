@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.RotatingAdjugate
 import LengthGrowth.ActualFlow.RotatingZeros
 import LengthGrowth.ActualFlow.TurningJoin
 import LengthGrowth.ActualFlow.RotatingTwoModes

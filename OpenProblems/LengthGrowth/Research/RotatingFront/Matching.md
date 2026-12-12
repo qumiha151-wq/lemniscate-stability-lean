@@ -1,6 +1,6 @@
 # From a finite table to the full rotating profile
 
-[Part I](RotatingFront.md) constructs a solution on the whole real line. Here the existence argument for that profile is reduced in Lean to estimates on nominal data. The numerical verification of the table in [check_front.py](check_front.py) and [front_data.py](front_data.py) remains external. Neither file is called by the Lean proof.
+[Part I](RotatingFront.md) constructs a solution on the whole real line. Here the existence argument for that profile is reduced in Lean to estimates on nominal data. The [original checker](check_front.py) and the [exact Green checker](exact_green.py) both use [front_data.py](front_data.py). These numerical evaluations remain external to Lean.
 
 The theorem [profile_of_table](../../LengthGrowth/ActualFlow/RotatingCertificate.lean) takes a single input of type [FrontTable](../../LengthGrowth/ActualFlow/RotatingTable.lean), the specialization of Table to 896 intervals and a fixed dyadic frequency and boundary matrix. It produces a global profile satisfying
 $$
@@ -40,7 +40,7 @@ The terminal state is expressed relative to the moving circle as $x=(k-1,p,F-1/2
 ## What the remaining input must certify
 
 * [Nominal](../../LengthGrowth/ActualFlow/RotatingNominal.lean) includes differentiable data $q,V$ with continuous derivatives, $V(0)=I$, $\|V\|\le20$, $|k|\le12/5$, $|F|,|G|\le2$, and residual bounds $10^{-28}$ for the state and $10^{-12}$ for the variation. [RotatingTaylor](../../LengthGrowth/ActualFlow/RotatingTaylor.lean) supplies the derivative bound and nonlinear difference estimate from these boxes. The interface allows general functions. For the proposed polynomial data the identities and bounds reduce to finite algebra.
-* The table must identify the initial state, match all endpoints, bound the final offset by $10^{-13}$ and the dyadic boundary residual by $2\cdot10^{-22}$, and supply exact linear Green columns with the stated bounds. The external program bounds the exact inverse by interval arithmetic. A Lean construction of these columns from its integer data is still needed.
+* The table must identify the initial state, match all endpoints, bound the final offset by $10^{-13}$ and the dyadic boundary residual by $2\cdot10^{-22}$, and supply exact linear Green columns with the stated bounds. [The compact Green argument](CompactGreen.md) supplies these columns in Lean from finite norm and determinant bounds. The [exact checker](exact_green.py) verifies them using integer arithmetic. Identification of the integer output with the nominal Lean functions and kernel verification of those specific numerical tests remain open.
 * For the zero count, the nominal slope must have absolute value at most 3. At each left node either $|k|\ge1/2$ or $|p|\ge6/5$. At the right nodes $k<-1/20$ through step 19 and $k>1/20$ from step 20, counting from zero. [NodeSigns](../../LengthGrowth/ActualFlow/NodeSigns.lean) controls the entire open intervals as well as the endpoints.
 
 [Audit record](MatchingVerification.json) · [Overall scope](Verification.md)

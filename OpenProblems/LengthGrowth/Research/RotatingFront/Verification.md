@@ -12,7 +12,8 @@ The symmetric construction has turning number zero. [Part III](AllTurning.md) pr
 1. [The rotating profile](RotatingFront.md) constructs a complete unbounded-parameter solution of a four-dimensional autonomous system, with bounded position and opposite unit-circle limits. The drift magnitude $\omega$ is selected by a boundary condition at infinity.
 2. [The growing interval and closed flow](LogarithmicClosedFlow.md) solves a single forward evolution. The initial data can vary in the construction. After exponential weighting in time this allows the choice of a right inverse without assuming that the profile attracts nearby initial data. A scalar correction imposes geometric closure. The proof works for any such profile with $0<\omega<1/8$.
 3. Download [the checker](check_front.py) and [the integer routines](front_data.py) to the same directory. Run **python -B check_front.py** there with ordinary Python 3 and assertions enabled. No packages, data files or numerical ODE solvers are required. Two integers specify the initial node at denominator $2^{128}$. The checker constructs all 896 polynomial steps from these inputs, checks both residuals, the signs used for the zero count, and the matrix bounds. The observed upper bounds printed after rounding up are 12 and 1 for the coarse grid, 8292 and 26 for the full grid. The proof uses only 10000 and 30 for the latter two bounds.
-4. The integer program checks inequalities on finite data. Tail matching, the function-space estimates, the relation of these estimates to the finite checks and the geometric application are mathematical arguments in the manuscripts.
+4. [The exact Green checker](exact_green.py) can replace the original checker. Run **python -B exact_green.py** next to the same integer routines. It verifies all 896 polynomial steps and replaces the pairwise interval calculation with exact integer tests at fifteen anchors and within fourteen cells.
+5. The integer program checks inequalities on finite data. Tail matching, the function-space estimates, the relation of these estimates to the finite checks and the geometric application are mathematical arguments in the manuscripts.
 
 ## Lean coverage
 
@@ -30,6 +31,8 @@ The entry is [LengthGrowth.lean](../../LengthGrowth.lean). Each of the following
 The end result of the last module is **conditional**. In Part II, $a'$ belongs to the weighted space in Section 6, hence is integrable by Cauchy–Schwarz with $e^{-\eta\tau/2}$. The endpoint speed error is $a'$. Also $a(\tau)$ has a finite limit, which justifies the use of the offset limit in the physical-time module. The smooth evolution statements can be applied after any positive similarity time, with the corresponding fixed dilation, or directly to the smooth part as in the manuscript.
 
 [Matching the profile](Matching.md) now proves existence on the entire line and the exact zero count from nominal finite data, including a proof of the terminal matrix accuracy. The [additional audit](MatchingVerification.json) records 24 modules.
+
+[The compact Green argument](CompactGreen.md) derives every forcing and terminal column from a two-dimensional determinant and norm checks. Its [four Lean modules](CompactGreenVerification.json) include the projection identity, transfer from the coarse anchors and a binary subdivision estimate for the short products. The integer evaluation remains external.
 
 Construction of the finite input to this theorem, implementation of the inverse estimates on the actual moving Sobolev spaces, regularity and assembly into a smooth closed immersion are **not yet proved end to end in Lean**. The project makes no unconditional Lean claim that the counterexample exists.
 
