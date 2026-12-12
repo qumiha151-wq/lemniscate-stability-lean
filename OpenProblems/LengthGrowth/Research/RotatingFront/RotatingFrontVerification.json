@@ -1,0 +1,90 @@
+{
+  "base_commit": "88898943703cefdb992501fb385e861b848ec3f4",
+  "previous_declarations": 4235,
+  "audited_declarations": 4445,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.RotatingBalance",
+      "source_sha256": "ae5614fcabb5f27fff8971495848c88630a2d0f253fb7780894bbd3a280d401e",
+      "olean_sha256": "68ad8a39c65da2c0c02012f7cac2dda3d313323ea1ce18c79baaf748794a1421",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.PhaseSplit": "f813cfe9b80e55e6726626c4b1a1de9bd907530071a32b9389a53fae0dfd83db"
+      },
+      "log": "'LengthGrowth.RotatingFront.Profile.half_line' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RotatingGrowth",
+      "source_sha256": "5d4814d17dc7ce3d6d93e8a8c0ca953d7b88b769a33abe6402e7a65cd909825f",
+      "olean_sha256": "527c6c64e0f4e40e43d1f0aed0017e5d63870d4291a882730adab13072f9d5e3",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RotatingBalance": "68ad8a39c65da2c0c02012f7cac2dda3d313323ea1ce18c79baaf748794a1421",
+        "LengthGrowth.EnergyDecay": "9f3271fca3690d1e23423593aafb425334488b272fe7cb7fca57b08d327fa15b"
+      },
+      "log": "'LengthGrowth.RotatingFront.growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RotatingPhysical",
+      "source_sha256": "5212e8f65c58a1e4ca1b70a97db66530c307d475f43f95023679c005e8d3a067",
+      "olean_sha256": "f92084474eed1a94c29715fe2e0ecfa791a3eab4975521208ea1f5569f5fa162",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RotatingGrowth": "527c6c64e0f4e40e43d1f0aed0017e5d63870d4291a882730adab13072f9d5e3"
+      },
+      "log": "'LengthGrowth.RotatingFront.physical_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RotatingFrame",
+      "source_sha256": "c088ad2d6c011283a86a575cbd3c531b64162f4ae427298d1df49a9ebe5720f5",
+      "olean_sha256": "cbb62c52adce29eaebaf005b008f2241723113ac14ac980e1580120ce443bd81",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.PhaseSplit": "f813cfe9b80e55e6726626c4b1a1de9bd907530071a32b9389a53fae0dfd83db"
+      },
+      "log": "'LengthGrowth.RotatingFront.Frame.Arc.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Frame.Evolution.axis_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Frame.Evolution.projection_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Frame.physical_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RotatingImplicit",
+      "source_sha256": "decc28f190a4ac2ccc322d5e6a81a5744ef14a60d0804145a1c1b4174a8e382c",
+      "olean_sha256": "86ee046267bdb6b1a2b70f612e29a7c2ab2474281b048ae35391bb7caf01a668",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.PhaseSplit": "f813cfe9b80e55e6726626c4b1a1de9bd907530071a32b9389a53fae0dfd83db",
+        "Mathlib.Topology.MetricSpace.Contracting": "c9c4f25d68ddb9b46907dc9240797cac80e7e0e36284b4b2188b95bf5ba0c850"
+      },
+      "log": "'LengthGrowth.RotatingFront.eventually_launch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.solve_closed_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RotatingEndpoint",
+      "source_sha256": "ed565eb3565f67272d6649faf571edf8e41b2c3f60ba707e322213f88bf590e2",
+      "olean_sha256": "afb8ab80ed82d516aeb575afcbf02e4e086f0fffb692b3d65cba46c46ae48e5d",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RotatingPhysical": "f92084474eed1a94c29715fe2e0ecfa791a3eab4975521208ea1f5569f5fa162",
+        "LengthGrowth.ActualFlow.RotatingFrame": "cbb62c52adce29eaebaf005b008f2241723113ac14ac980e1580120ce443bd81",
+        "Mathlib.MeasureTheory.Integral.IntegralEqImproper": "b3cad0b1b37db87472b00e8f89af4f9ae3d909ea5b5805fbac809f3b957d3ac3"
+      },
+      "log": "'LengthGrowth.RotatingFront.Frame.Evolution.closing_and_growth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "f35e2784a4223605f342671ba78e440704c4178a578d9e1ef57c6aee1c1da325",
+      "olean_sha256": "ca92b16ecd6a0d4b1269c909ddbd7bc486474a77ac82bed2d0a6ca5c2391c18e",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 4445 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "RotatingFront.md": "8b996465120d74f3ba8202ea0f0814e777fc920e1a3275b7e7bd14b7b21d23ed",
+    "LogarithmicClosedFlow.md": "9068f3d9ccd4cfb19bff203e7f8a2b972554947406034ccee9df33b2ae5f7846",
+    "Verification.md": "cf43f55f0f21e2ffd11c1769c515065bc2a9e392ee04b7a3d80fbbb9ac5cc578",
+    "front_data.py": "96f67103ea61fa3eb8a9658bb0efd07a143f624cf56f7c63ab7fce8a2d4a1a44",
+    "check_front.py": "eafeadaa2b2aa74bbb7fa28afd7974cd3eb4e0d9cbad0610f7083e8fee733ba8",
+    "ActiveSlopes.md": "4d064168f95b934e82edbc25bc5072868b96f219c5a042415844ecd239b141a1"
+  }
+}

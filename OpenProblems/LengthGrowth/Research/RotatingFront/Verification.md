@@ -1,0 +1,32 @@
+# Logarithmic length growth and its verification
+
+The construction gives **one smooth closed trajectory** of planar free elastic flow with
+$$
+       L(t)\sim 2^{5/4}\omega\,t^{1/4}\log t,\qquad
+               0.115035<\omega<0.115036 .
+$$
+Its turning number is zero. The flow may be started sufficiently late to have six simple inflections at every time. This is a proposed answer to the length question in [Miura and Wheeler, Section 1.2](https://arxiv.org/abs/2404.12619). It also attains the order in the earlier [finite sign-change estimate](../FiniteSignChanges/FiniteSignChanges.md). The proof is a research manuscript with a finite computer-assisted part and partial Lean verification.
+
+## What to read and reproduce
+
+1. [The rotating profile](RotatingFront.md) constructs a complete unbounded-parameter solution of a four-dimensional autonomous system, with bounded position and opposite unit-circle limits. The drift magnitude $\omega$ is selected by a boundary condition at infinity.
+2. [The growing interval and closed flow](LogarithmicClosedFlow.md) solves a single forward evolution. The initial data can vary in the construction. After exponential weighting in time this allows the choice of a right inverse without assuming that the profile attracts nearby initial data. A scalar correction imposes geometric closure. The proof works for any such profile with $0<\omega<1/8$.
+3. Download [the checker](check_front.py) and [the integer routines](front_data.py) to the same directory. Run **python -B check_front.py** there with ordinary Python 3 and assertions enabled. No packages, data files or numerical ODE solvers are required. Two integers specify the initial node at denominator $2^{128}$. The checker constructs all 896 polynomial steps from these inputs, checks both residuals, the signs used for the zero count, and the matrix bounds. The observed upper bounds printed after rounding up are 12 and 1 for the coarse grid, 8292 and 26 for the full grid. The proof uses only 10000 and 30 for the latter two bounds.
+4. The integer program checks inequalities on finite data. Tail matching, the function-space estimates, the relation of these estimates to the finite checks and the geometric application are mathematical arguments in the manuscripts.
+
+## Lean coverage
+
+The entry is [LengthGrowth.lean](../../LengthGrowth.lean). Each of the following files belongs to this problem alone. The [audit record](RotatingFrontVerification.json) lists the hashes and allowed axioms.
+
+| File | What the Lean kernel checks |
+| --- | --- |
+| [RotatingBalance](../../LengthGrowth/ActualFlow/RotatingBalance.lean) | The excess integral on a finite segment and its limit on the half-line, given the differential equations and the four limits. |
+| [RotatingGrowth](../../LengthGrowth/ActualFlow/RotatingGrowth.lean) | The constant-coefficient gap, a reflection defect equation, the drift identity and the change of time in the growth estimate. |
+| [RotatingImplicit](../../LengthGrowth/ActualFlow/RotatingImplicit.lean) | From a bounded approximate inverse, a scalar correction mode, a primitive and the stated norm bounds, the full linear system has a right inverse. The exponential residual and quadratic difference estimates yield a solution of the nonlinear system for all sufficiently large launch lengths. |
+| [RotatingFrame](../../LengthGrowth/ActualFlow/RotatingFrame.lean) | For compatible smooth scalar variations, reconstruction of angular and position rates, the moving endpoint calculation, constancy of the reflection axis, the scalar closure law and the physical normal speed. |
+| [RotatingPhysical](../../LengthGrowth/ActualFlow/RotatingPhysical.lean) | Physical-time asymptotics including a fixed time shift and eventual strict domination of each multiple of the fourth root. |
+| [RotatingEndpoint](../../LengthGrowth/ActualFlow/RotatingEndpoint.lean) | The closure law needs only a continuous initial trace. On a smooth quarter evolution the initial projection and integrability of the drift error imply closure, a fixed axis and the physical asymptotic constant for four copies of the arc. |
+
+The end result of the last module is **conditional**. In Part II, $a'$ belongs to the weighted space in Section 6, hence is integrable by Cauchy–Schwarz with $e^{-\eta\tau/2}$. The endpoint speed error is $a'$. Also $a(\tau)$ has a finite limit, which justifies the use of the offset limit in the physical-time module. The smooth evolution statements can be applied after any positive similarity time, with the corresponding fixed dilation, or directly to the smooth part as in the manuscript.
+
+The existence of the profile with the checked properties, implementation of the inverse estimates on the actual moving Sobolev spaces, regularity and assembly into a smooth closed immersion are **not yet proved end to end in Lean**. The project makes no unconditional Lean claim that the counterexample exists.
