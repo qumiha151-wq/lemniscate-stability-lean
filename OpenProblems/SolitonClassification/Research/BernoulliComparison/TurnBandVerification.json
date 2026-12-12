@@ -1,0 +1,81 @@
+{
+  "previous_declarations": 251201,
+  "audited_declarations": 251258,
+  "base_commit": "86f31471404a77c63d9bbd7508d5f534debde2d0",
+  "records": [
+    {
+      "module": "SolitonClassification.TurnBandPolynomial",
+      "source_sha256": "8f65c0c9c40ec31e6cf10e96d0c151a0e2bb42df0408a10699d663dcfeb4d267",
+      "olean_sha256": "569a70cca209e39e06e2dcb1f941faa63e236662ad265b036d4dcbb54c4a5f83",
+      "imports_sha256": {
+        "SolitonClassification.CenteredHalfSign": "97abcc2fa1ff28c90d2330c442985fd77c7e863c8c0f60603d4ef82eb9b2e94f",
+        "SolitonClassification.ZeroTurnEllipticIntegral": "56407ded91dd09736706844474e70c5d689361fc6a5fe490bcca7e94c6a5094c"
+      },
+      "wall_seconds": 45.84,
+      "log": "'ClosedSimilarity.TurnBand.polynomial_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.TurnBandWallis",
+      "source_sha256": "ccf0e7517683580b94841236f15add5d7e4f4a365505d3977ff4127f51a455fd",
+      "olean_sha256": "928574ead7d3cf842b50aa9176406aece6a64f901b1fe79297382fccdc4ca9c9",
+      "imports_sha256": {
+        "SolitonClassification.TurnBandPolynomial": "569a70cca209e39e06e2dcb1f941faa63e236662ad265b036d4dcbb54c4a5f83"
+      },
+      "wall_seconds": 47.45,
+      "log": "'ClosedSimilarity.TurnBand.elliptic_band_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.TurnBandScalar",
+      "source_sha256": "821be96aaa824f00799d42a56682eab1fda5c1d8a0b5b463564616f247ce7426",
+      "olean_sha256": "8d05beefa797b576addd153c26a4cfeb4d85af7789304b5268d36b7d1b023275",
+      "imports_sha256": {
+        "SolitonClassification.TurnBandWallis": "928574ead7d3cf842b50aa9176406aece6a64f901b1fe79297382fccdc4ca9c9",
+        "SolitonClassification.ZeroTurnCircleRigidity": "de8cc306c27e7efc8c1f85c9a1504a4555e7d9b4ea4967197d38608629f887d4"
+      },
+      "wall_seconds": 48.62,
+      "log": "'ClosedSimilarity.TurnBand.angle_band' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.TurnBand.frequency_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.TurnBandGeometry",
+      "source_sha256": "1dc22e7d75388dd6e8c6f94cade8551b5a3573b834be5968815349b9e3e89919",
+      "olean_sha256": "bffd78bccd4a065fa1907ff6c3fb8b3a6bc2149a1ad5c6495cc1349ee5f3e1d3",
+      "imports_sha256": {
+        "SolitonClassification.TurnBandScalar": "8d05beefa797b576addd153c26a4cfeb4d85af7789304b5268d36b7d1b023275"
+      },
+      "wall_seconds": 45.03,
+      "log": "'ClosedSimilarity.PeriodicSupportProfile.centered_turn_band' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.TurnBandPhysical",
+      "source_sha256": "36e5f199a9ab63b4f106797d15d9609ca04558f4029a0195028b5aeddbae9efe",
+      "olean_sha256": "2e39b53ab495d64b75cb35e6267ec2f4d79b675856b1c3031cf18032a3ec0c0f",
+      "imports_sha256": {
+        "SolitonClassification.TurnBandGeometry": "bffd78bccd4a065fa1907ff6c3fb8b3a6bc2149a1ad5c6495cc1349ee5f3e1d3"
+      },
+      "wall_seconds": 28.48,
+      "log": "'ClosedSimilarity.ClosedUnitFrenetCurve.centered_angle_and_frequency' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "46089315d8d2769e6b9e087059929ceb461764e9851fafd58ab220f339dbc27b",
+      "olean_sha256": "9345705a7d3dcc7f286cbb8e93870acea2fd947225baae6ef80fc20021e88e84",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 251258 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
