@@ -385,7 +385,20 @@ $$
 
 多重绕行时只要估计曲线宽度和切向投影的均方值，就可以控制带符号的积分。无需跟踪各拐点怎样移动。高转数时这个条件覆盖了上文精确长度定理的整个范围。[宽度论证](Migration/Research/TurnCenter/TurnWidthDisk.md) · [参数检验](Migration/Migration/TurnWidthBounds.lean) · [位移和圆盘包含](Migration/Migration/TurnWidthDisk.lean)。几何输入还没有全部接到 Lean 中的实际流。
 
-质心逃逸已有[完整的 Lean 核验](CentroidEscape/FullVerification.txt)。质心可以趋于无穷远，并不能直接推出整条曲线会跨过一条直线。
+质心逃逸已有[完整的 Lean 核验](CentroidEscape/FullVerification.txt)。原来的证明对一组具体初值做了 3,750 步核验。现在又有一条[不用数值积分的短证明](CentroidEscape/Research/Analytic/RadialCentroid.md)，对转数为一的无穷多个纯膨胀解都适用。
+
+令 $A^2$ 是最大应力，$e$ 是在最大值处的应力方向，$Je$ 是它的正交方向。沿径向膨胀解序列，弧长质心 $\bar X$ 满足
+
+$$
+ \frac{|\bar X\cdot Je|}{A^{1/3}}\longrightarrow
+             \frac{\pi D_* |c_*|}{2\omega\Lambda_*}>0 .
+$$
+
+这里的 $c_*$ 正是前面决定最短长度修正的横向偏移。把振荡段的横向高度和弧长权重分别归一化，两个极限都正比于余弦，它们的乘积积分给出 $\pi/2$。回程对质心的贡献保持有界，不会抵消增长的主项。于是可以选定一个质心偏离原点的初始形状。此后随时间膨胀，质心按同一倍数 $(1+4t)^{1/4}$ 远离原点。
+
+[新的 Lean 推导](CentroidEscape/CentroidEscape/AnalyticEscape.lean)从两项一致收敛、回程一阶矩的界和积分分解出发，给出质心主项及逃逸结论。初始曲线族的构造和几何估计仍是书面证明。两个项目的代码互不导入。
+
+质心可以趋于无穷远，并不能直接推出整条曲线会跨过一条直线。
 
 自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。四个子区间的微分残差都可由[同一个有限系数和](Migration/Research/UnforcedFlow/QuarterIntegerResidual.md)控制。独立整数程序复算得到 $40.982242<48$。Lean 已核验从这个比较到逐模误差界的推导，整数卷积本身仍由外部程序完成。[首段的非线性差值估计](Migration/Research/UnforcedFlow/QuarterMomentsActual.md)现已通过分部积分化为 13 项静态比较。其中只需将一个含 1001 个空间频率的多项式平方一次，收缩因子小于 $0.556331$。这 13 项已由 [Lean 内核直接核实](Migration/Research/UnforcedFlow/QuarterKernelMoments.md)，包含 26,598 个表项及所需平方。[新的残差估计](Migration/Research/UnforcedFlow/QuarterQuadratic.md)将剩余的高次卷积化为三项平方和与一个系数总量。[四组数据的构造](Migration/Research/UnforcedFlow/QuarterWordEnergies.md)已经在 Lean 内部完成，余项的系数总量小于 42。[平方和的提取公式](Migration/Research/UnforcedFlow/FirstEnergyDigits.md)把频率为 $n$ 和 $-n$ 的系数配对，利用一次整数平方的中间数位同时读出一整行的平方和。[第一项比较](Migration/Research/UnforcedFlow/FirstVerified.md)已由 Lean 核验，得到 $\sum_{j,n}|(V^2-U)_{j,n}|^2\le 10^{-24}$，这里的 $V$ 和 $U$ 分别是斜率多项式和它的平方近似。[第二项](Migration/Research/UnforcedFlow/SecondVerified.md)和[第三项](Migration/Research/UnforcedFlow/ThirdVerified.md)也已通过 Lean。首段总宽 $2^{-43}$，包括两个端点。每个空间频率先在这整段上取残差的上确界，再对频率求和，所得结果不超过 45。对满足初始误差条件的谱数据，[末端加权误差](Migration/Migration/VerifiedLaunch.lean)严格小于 $6\times10^{-9}$。这一步只覆盖首段四个子区间。后续时间段的误差传播和迁移终点的几何分离仍需接入 Lean。
 

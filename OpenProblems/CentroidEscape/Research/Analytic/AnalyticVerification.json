@@ -1,0 +1,49 @@
+{
+  "verified_namespace": "CentroidEscape.Analytic",
+  "audited_declarations": 70,
+  "records": [
+    {
+      "module": "CentroidEscape.AnalyticDilation",
+      "source_sha256": "8c6dd0f0a36b97ea01f7fa0823fbc3ed679970bffba0d8d1d7bcbce40836a090",
+      "olean_sha256": "3861cf909ce5497b962c3dae1612d6d7e52613c51aed47b8132d1b2de18ab704",
+      "imports_sha256": {},
+      "wall_seconds": 38.55,
+      "log": "'CentroidEscape.Analytic.dilation_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CentroidEscape.Analytic.dilation_escape' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "CentroidEscape.AnalyticMoment",
+      "source_sha256": "6f957f0981a8234d4f231d5d3cca4427399f961b071ace94793f5d5ac802274b",
+      "olean_sha256": "3bb6b34e4261d2cc382ce1fc29b022f70b23b69c379b24734023e9cf739af3af",
+      "imports_sha256": {},
+      "wall_seconds": 39.69,
+      "log": "'CentroidEscape.Analytic.projected_moment' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "CentroidEscape.AnalyticEscape",
+      "source_sha256": "b37124fbc46d490fc42ecbf511067a464f0f16c1706055f57f746f731fa69116",
+      "olean_sha256": "783a5a8df6b2f283604841798a569d870b98c55789b43c86df690e045d8857c2",
+      "imports_sha256": {
+        "CentroidEscape.AnalyticMoment": "3bb6b34e4261d2cc382ce1fc29b022f70b23b69c379b24734023e9cf739af3af",
+        "CentroidEscape.AnalyticDilation": "3861cf909ce5497b962c3dae1612d6d7e52613c51aed47b8132d1b2de18ab704"
+      },
+      "wall_seconds": 39.58,
+      "log": "'CentroidEscape.Analytic.WaveData.centroid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CentroidEscape.Analytic.WaveData.escape' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "CentroidEscape.AnalyticAudit",
+      "source_sha256": "aa8eb13950429a6f6775a53184a746fd51d446d8c3eb0bfa886f55f9006b6ede",
+      "olean_sha256": "09301de9be55aa56e6838cf9d63897962a72017c348a231cb8ee484423ab78d2",
+      "imports_sha256": {
+        "CentroidEscape.AnalyticEscape": "783a5a8df6b2f283604841798a569d870b98c55789b43c86df690e045d8857c2"
+      },
+      "wall_seconds": 37.97,
+      "log": "Analytic centroid audit passed: 70 declarations; standard axioms only."
+    }
+  ],
+  "scope": "New wave moment and scaling results only. The full concrete certificate is independent.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
