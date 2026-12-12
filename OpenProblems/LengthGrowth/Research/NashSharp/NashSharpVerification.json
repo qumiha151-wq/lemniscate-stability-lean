@@ -1,0 +1,86 @@
+{
+  "base_commit": "c0d9ae0aaf67ad4eb2a0f54dca00fa70afcfaf32",
+  "previous_declarations": 4120,
+  "audited_declarations": 4171,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.NashProjection",
+      "source_sha256": "be64f1eea2aff654320cc16d47d566516cffd4ed77d95bdceec7e94ad0e28e39",
+      "olean_sha256": "8fb5c938248a24839d83feaedcc7daf2c387cd7c87cd5757b1db5bda1a0f9dc1",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.NashDeficitTurn": "4471cd340b54a82ec752ff8aa8d388b889b6f2f7f25d403684ad235bc4ccfd71"
+      },
+      "log": "'LengthGrowth.ClosedFrenetCurve.joint_force_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.NashCoercivity",
+      "source_sha256": "bcba310b9d00a717c1d591ee70887d0b3b96d29725ebe84002e29f5615f9daae",
+      "olean_sha256": "319af2e90a9f8e583e1b1fa18b58b12d3b60c4298ab1dd06ba72d1b0052c9b1a",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.NashDeficitTurn": "4471cd340b54a82ec752ff8aa8d388b889b6f2f7f25d403684ad235bc4ccfd71"
+      },
+      "log": "'LengthGrowth.NashConstants.deficit_projection_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.NashPhysicalGap",
+      "source_sha256": "cc88fc539d52f81e2bb9d179001181f588e540b4c3061424af0f9d4f68b3c02d",
+      "olean_sha256": "ce29704e822460275c0e04e4f3f0609c9c95e464c7055e97150edd8e13792a71",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.NashCoercivity": "319af2e90a9f8e583e1b1fa18b58b12d3b60c4298ab1dd06ba72d1b0052c9b1a",
+        "LengthGrowth.ActualFlow.NashProjection": "8fb5c938248a24839d83feaedcc7daf2c387cd7c87cd5757b1db5bda1a0f9dc1"
+      },
+      "log": "'LengthGrowth.ClosedFrenetCurve.deficit_bending_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.NashPower",
+      "source_sha256": "b9bd2b355f1db0236d4dc35ad861cb523558670156002a532a49dce82cf8bac6",
+      "olean_sha256": "c5d01135ed81c1d14b4a787b3c0f49116c8aec9f598c50aa84b8a1e0fdf4c478",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.NashPhysicalGap": "ce29704e822460275c0e04e4f3f0609c9c95e464c7055e97150edd8e13792a71",
+        "LengthGrowth.ActualFlow.MulticoverSharpLength": "46ff16171711f1e27ae7deec4aef01b50b4ffc85c121d045b3c224aac260c0fb"
+      },
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.physical_deficit_gap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.ActualFlow.ForwardImmersion.deficit_power_decay' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.ActualFlow.ForwardImmersion.deficit_oscillation_limit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.NashRestart",
+      "source_sha256": "1a1f2852b34c1d5345852626e641b54e7b080b686c0473f327eea035a944c1ff",
+      "olean_sha256": "463ad49ff23f49965ef0039099e7ec1a10c7008ee43515f3ab42dc1a398598df",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.MulticoverSharpLength": "46ff16171711f1e27ae7deec4aef01b50b4ffc85c121d045b3c224aac260c0fb",
+        "LengthGrowth.ActualFlow.ForwardRescaling": "dc96fa7b11badabbcfce53786a3ae0a19e331781a1104e744c0565dd9f77e918",
+        "LengthGrowth.ActualFlow.NashDeficitTurn": "4471cd340b54a82ec752ff8aa8d388b889b6f2f7f25d403684ad235bc4ccfd71"
+      },
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.sharp_length_of_oscillation_limit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.NashSharp",
+      "source_sha256": "40f132a3d2f185f802071a6c0f3742c6899fde05061eaa6ea8b09ff3efc52bd0",
+      "olean_sha256": "782a8d7d0e868fe239e360c9d8f0067c4f6e9fab730baa1c23bac0d71f21ef75",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.NashPower": "c5d01135ed81c1d14b4a787b3c0f49116c8aec9f598c50aa84b8a1e0fdf4c478",
+        "LengthGrowth.ActualFlow.NashRestart": "463ad49ff23f49965ef0039099e7ec1a10c7008ee43515f3ab42dc1a398598df"
+      },
+      "log": "'LengthGrowth.ActualFlow.ForwardImmersion.deficit_asymptotics' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.ActualFlow.ForwardImmersion.sharp_length_of_any_deficit_slice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "0705b59e5ac64cd22f01ed163b6983370f70e6db02dc860805529d42af39b075",
+      "olean_sha256": "b67270c80c820e36402667bbbb89c8bf12cbcda26ce4a9c293a110d3549c8c04",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 4171 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "NashSharp.md": "4450ecd9eae3e02802d61739c6b6c720a3d4ec65c555a77f34c7f14c589e10d1"
+  }
+}
