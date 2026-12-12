@@ -1,3 +1,4 @@
+import SolitonClassification.CrossingTail
 import SolitonClassification.RotationReturnPhysical
 import SolitonClassification.RotationEnergyGap
 import SolitonClassification.TurnBandPhysical

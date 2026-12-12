@@ -1,0 +1,70 @@
+{
+  "previous_declarations": 251399,
+  "audited_declarations": 251534,
+  "base_commit": "1debfc4329b6d834e8f7a9df1f9c2a16d9bbae02",
+  "records": [
+    {
+      "module": "SolitonClassification.CrossingSeriesPolynomial",
+      "source_sha256": "692ed4c7d5396c8c32fad3f4d4f594c7ed0ee01616655779575dfb18c07d337e",
+      "olean_sha256": "151da48b8a3207da3ab8a53d80279ba7ca89be7521a2bf79aeae65730e4373c4",
+      "imports_sha256": {
+        "SolitonClassification.CenteredHalfSign": "97abcc2fa1ff28c90d2330c442985fd77c7e863c8c0f60603d4ef82eb9b2e94f",
+        "SolitonClassification.ZeroTurnEllipticIntegral": "56407ded91dd09736706844474e70c5d689361fc6a5fe490bcca7e94c6a5094c"
+      },
+      "wall_seconds": 52.5,
+      "log": "'ClosedSimilarity.CrossingSeries.series_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.CrossingSeriesWallis",
+      "source_sha256": "18dcbe44678aa70364928475f889112e6c9a6e79d13760df231faf70fc05d9ff",
+      "olean_sha256": "ca9d1079e71c8143f2cf29707780a53fc39b61e7ff41767c6d9e5a34d0422ae1",
+      "imports_sha256": {
+        "SolitonClassification.CrossingSeriesPolynomial": "151da48b8a3207da3ab8a53d80279ba7ca89be7521a2bf79aeae65730e4373c4"
+      },
+      "wall_seconds": 76.84,
+      "log": "'ClosedSimilarity.CrossingSeries.elliptic_band_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.CrossingWindow",
+      "source_sha256": "1955a73f972c92caea3d37bba4fd1f357fc71b255c3554e43eb2de86ec51c945",
+      "olean_sha256": "1526129be0f701e7c0e58c35b716d60bb045bc578456e72aa3390366739eec29",
+      "imports_sha256": {
+        "SolitonClassification.CrossingSeriesWallis": "ca9d1079e71c8143f2cf29707780a53fc39b61e7ff41767c6d9e5a34d0422ae1"
+      },
+      "wall_seconds": 21.89,
+      "log": "'ClosedSimilarity.CrossingSeries.weighted_crossing_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.CrossingTail",
+      "source_sha256": "297d5ae2defece641747b832bdba47221ef20f86aa3ee1017e0ad814a12d9d83",
+      "olean_sha256": "cac8e6b38a40633bcefd9f3881eb16107fda66c93007b819a8d20bda92d7ece7",
+      "imports_sha256": {
+        "SolitonClassification.CrossingWindow": "1526129be0f701e7c0e58c35b716d60bb045bc578456e72aa3390366739eec29",
+        "SolitonClassification.TurnBandScalar": "8d05beefa797b576addd153c26a4cfeb4d85af7789304b5268d36b7d1b023275"
+      },
+      "wall_seconds": 46.0,
+      "log": "'ClosedSimilarity.CrossingSeries.crossing_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "02be16a1b425259fb8d5dd46cad962da4e856dcdad5e36a7b37c281b37d96465",
+      "olean_sha256": "479a68a14d6ededc5edd77a3b767d20116d2fd730f39d1512a9c8a8d1e8f72b1",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 251534 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
