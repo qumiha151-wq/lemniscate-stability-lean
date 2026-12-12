@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{mathrsfs,amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,titlesec,needspace}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{AB4021}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Persistence of migration for elastic curves}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}PLANAR ELASTIC FLOW}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}Persistence of migration}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft\enspace/\enspace December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt plus 2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth
+ \resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{tocdepth}{1}
+\renewcommand{\thesection}{\Roman{section}}
+\allowdisplaybreaks[1]
+\displaywidowpenalty=9000
+
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathcal E}
+\begin{document}
+{\sffamily\color{ink}\bfseries\fontsize{22}{26}\selectfont
+From one strict free crossing to every\par positive length penalty\par}
+\vspace{3mm}
+{\sffamily\color{teal}A comparison in tangent angle, length and centre of arclength}
+
+\section{A transfer theorem for closed immersions}
+For a planar immersion with unit tangent $T$, left normal $N$, signed curvature $k$ and arclength $s$, prescribe the normal velocity
+\[
+ V_\mu=-k_{ss}-\tfrac12 k^3+\mu k .
+\]
+We consider smooth closed immersed curves, allowing self-intersections and arbitrary turning number. A strict crossing means that the entire initial curve has $y>0$ and the entire curve at some later time has $y<0$.
+
+\textbf{Theorem.} Suppose a free solution ($\mu=0$) has a strict crossing. For every sufficiently small $\mu>0$, the same initial immersion has a strict crossing under $V_\mu$. Consequently each prescribed penalty $\lambda>0$ admits a strictly migrating solution. The observation times can depend on the penalty.
+
+\textbf{Idea.} A moving frame removes the variable principal coefficient. The only square of the highest derivative in the lower-order terms occurs inside a spatial primitive. Its integral is controlled directly by the energy. This avoids any subdivision of time for the penalty perturbation.
+
+\subsection*{Coordinates with a common principal part}
+Write $L$ for length and use a label $x\in\mathbb R/\mathbb Z$ with $|X_x|=L$. Set $\dd\tau=L^{-4}\dd t$, and write $T=(\cos q,\sin q)$ using an angle lift. With $u=q_x$, $v=u_x$, $M=\mu L^2$ and $\av{f}=\int_0^1 f\dd x$, put
+\[
+ X_\tau=L(FN+aT),\qquad F=-v_x-\tfrac12u^3+Mu .
+\]
+Differentiating $X_x=LT$ gives
+\[
+ L_\tau/L=a_x-uF,\qquad q_\tau=F_x+ua .
+\]
+There is one free shift of the uniform label. Choose it so that $a(0)=-u(0)v(0)$ at every time. More precisely, in any initial uniform gauge, replace $x$ by $x+\beta(\tau)$. The new coefficient is $a(x+\beta)+\beta'$. Solve $\beta'=-(a+uv)(\tau,\beta)$ with initial value zero. The coefficients are smooth and periodic on each finite slab. The construction uses only the material parameter and also works at a double point.
+
+For clarity, in material labels $z\in\mathbb R/P_0\mathbb Z$ the unshifted coordinate is $L^{-1}\int_0^z |X_\zeta|\dd\zeta$. Its derivative is positive everywhere. Inversion and lifting the tangent on the strip give smooth fields up to each endpoint. The jump of $q$ is $2\pi$ times the turning number and is constant in time.
+
+\newpage
+\section{Three cancellations}
+Put
+\[
+ g=v^2-\tfrac12u^4+Mu^2,\qquad
+ P(x)=\int_0^x g(z)\dd z-x\av{g}.
+\]
+First, $uF=g-(uv)_x$. Integrating the length equation and then using the chosen shift gives the length rate and the full tangential coefficient. Substitution into the angle equation gives
+\begin{align*}
+ L_\tau&=-L\av{g}, & a&=-uv+P,\\
+ q_\tau&=-q_{xxxx}+\mathcal N, &
+ \mathcal N&=(M-\tfrac52u^2)v+uP .
+\end{align*}
+Let $c=\av{y}$ be the vertical centre of arclength. The second cancellation removes $v_x$ from the centre equation. Indeed
+\[
+ F\cos q+a\sin q=\tfrac12u^3\cos q+P\sin q+
+       \partial_x\big[-v\cos q+(M-u^2)\sin q\big].
+\]
+The flux is periodic for every turning number. Thus
+\[
+ c_\tau=L\av{\tfrac12u^3\cos q+P\sin q},\qquad
+ y=c+J-\av J,\quad J(x)=\int_0^x L\sin q(z)\dd z .
+\]
+
+\subsection*{One bound from the free reference}
+Denote differences from the free reference by $\Delta$, with $w=\Delta q$. Choose lifts with the same jump so $w$ is periodic. Define
+\[
+ \E=\mu^2+(\Delta L)^2+(\Delta c)^2+\av w^2+
+               \|\Delta v\|_2^2,\qquad r=\sqrt{\E}.
+\]
+Take $R$ bounding $L_0,|u_0|,|v_0|$ along the reference up to its target native time $\tau_*$. Constants below depend only on $R$. While $r\le1$, the mean of $w_x$ vanishes, hence
+\[
+ \|w_x\|_\infty\le\|w_{xx}\|_1\le r,\quad
+ \|w\|_\infty\le2r,\qquad
+ \|v^2-v_0^2\|_1\le 2Rr+r^2 .
+\]
+All the other terms in $g$ are polynomials in uniformly bounded quantities whose changes are $O_R(r)$. Hence $\|\Delta g\|_1\le C_R r$ and $\|\Delta P\|_\infty\le2C_Rr$. In $\mathcal N$, split the difference of the product multiplying $v$ into a bounded coefficient times $\Delta v$ and a coefficient difference times $v_0$. The displayed formulas now give
+\[
+ \|\Delta\mathcal N\|_2+|\Delta L_\tau|+|\Delta c_\tau|
+             +\|\Delta y\|_\infty \le C_R r .                         \tag{1}
+\]
+No pointwise bound for the perturbed $v$ has been used.
+
+\newpage
+\section{One barrier on the whole interval}
+The third cancellation is the fourth-order dissipation in exactly the energy controlling the primitive. Integrate by parts twice, using periodicity of angular differences and their derivatives, to get
+\[
+ \frac12\frac{\dd}{\dd\tau}\|w_{xx}\|_2^2
+  =\av{w_{xxxx}(-w_{xxxx}+\Delta\mathcal N)}
+  \le \tfrac14\|\Delta\mathcal N\|_2^2 .
+\]
+Since $\av{w}_\tau=\av{\Delta\mathcal N}$, inequality (1) gives
+$\E'\le K_R\E$ whenever $\E\le1$. Choose $0<\sigma\le1$ with $C_R\sigma$ strictly smaller than the final height gap $-\max_x y_0(\tau_*,x)$. Set
+\[
+ B(\tau)=\sigma^2 e^{(K_R+1)(\tau-\tau_*)},\qquad
+ \delta=\sigma e^{-(K_R+1)\tau_*/2}.
+\]
+The same initial data and lift give $\E(0)=\mu^2$. If $|\mu|\le\delta$, then $\E(0)\le B(0)$, and at every contact $\E'\le K_R B<B'$. Therefore $\E\le B$ throughout. At $\tau_*$ the maximum perturbed height is strictly negative. The argument also allows different initial states with the same turning and $\E(0)\le\delta^2$ if the initial height sign is checked separately.
+
+\subsection*{Existence, physical time and dilation}
+For $\mu>0$, smooth closed solutions exist globally by \href{https://arxiv.org/pdf/2009.12870\#page=56}{Mantegazza, Pluda and Pozzetta, Theorem 5.9}, after a constant time change and dilation. The energy $\tfrac12\int k^2\dd s+\mu L$ decreases, so for each fixed $\mu>0$ the length is bounded above on the entire forward half-line. For $E_*=\tfrac12\int k^2\dd s+\mu L$ at the start, the physical time to reach $\tau_*$ is at most $\tau_*(E_*/\mu)^4$. Every comparison reaches $\tau_*$ at a positive finite physical time. A tangential relabelling does not change the height signs. Finally $Z(t)=bX_\mu(t/b^4)$ has penalty $\mu/b^2$. Choosing $b=\sqrt{\mu/\lambda}$ proves the theorem.
+
+\subsection*{Scope of the proof}
+The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/PenalizedMigration}{Lean project} proves the comparison and the transfer from the stated gauge and existence data. Global existence and the construction of the uniform representatives, including smooth extension of their fields across the two time endpoints, are mathematical inputs. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/Migration/Research/UnforcedFlow/CertifiedMigration.md}{free example} uses a separate computer-assisted proof. This reduction answers the penalty step of \href{https://arxiv.org/html/2404.12619v3\#S1.SS2}{Miura and Wheeler's question} without a second numerical trajectory comparison. It supplies no practical lower bound on $\delta$ for that example.
+\end{document}

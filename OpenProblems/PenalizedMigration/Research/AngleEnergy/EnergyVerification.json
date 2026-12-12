@@ -1,0 +1,158 @@
+{
+  "verified_namespace": "PenalizedMigration.AngleEnergy",
+  "audited_declarations": 355,
+  "records": [
+    {
+      "module": "PenalizedMigration.EnergyInterval",
+      "source_sha256": "7db4f63ef13ce9b3764a555922283cb05b7a3fb0cd553f26fdf2d17f9409c520",
+      "olean_sha256": "d3d1845ef566b492fc7e864ceb7c7175cf90bad7f543c83bb24663436268839e",
+      "imports_sha256": {},
+      "wall_seconds": 14.95,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyPair",
+      "source_sha256": "34dc7d0af50b507187cb2f5f6cb2e55445d33bdafb3831f21ec71460589afcbc",
+      "olean_sha256": "3d4880504ac883f5f5f163032090473468f34aebd3e7a8a68d373442ee714fca",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyInterval": "d3d1845ef566b492fc7e864ceb7c7175cf90bad7f543c83bb24663436268839e"
+      },
+      "wall_seconds": 16.17,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergySlice",
+      "source_sha256": "8e95b7a755e16ce3229eba4ebf524c4249be3ac6aedb7f24c70938e237db17b9",
+      "olean_sha256": "37af29a269290953f336553d25fd9f9588a8f0a84fc2e4eb3dd492b7c92a6410",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyPair": "3d4880504ac883f5f5f163032090473468f34aebd3e7a8a68d373442ee714fca"
+      },
+      "wall_seconds": 14.36,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyRemainder",
+      "source_sha256": "eb6c427b814db87ab30b5cb22a29e8f76de4562e0b83902762d0d298a28a528c",
+      "olean_sha256": "132a8d9992eed03c7e1c2f9db89a38ef523630c6142a31c310033d004353ef43",
+      "imports_sha256": {
+        "PenalizedMigration.EnergySlice": "37af29a269290953f336553d25fd9f9588a8f0a84fc2e4eb3dd492b7c92a6410"
+      },
+      "wall_seconds": 14.72,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyTime",
+      "source_sha256": "14a6e399c27e742516d535844ac992b54147e4f1a6a650c5091da4037f694fed",
+      "olean_sha256": "a29bccba4f94c8e70f5dc1318daf9f9ab01b249a461b39d95c3615fa9fe6b2b6",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyRemainder": "132a8d9992eed03c7e1c2f9db89a38ef523630c6142a31c310033d004353ef43",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral": "f7bbb00213d9886ed665e9bd010a9622900c0ed456bc781c3bd551ed3fc56d90"
+      },
+      "wall_seconds": 14.27,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyWeak",
+      "source_sha256": "10270ebd654dba18d0b6e2422ee75d074e17a95dd33f99ac01aaefbe3f006d8c",
+      "olean_sha256": "347fbfbd2509440492cc6a4b4a5481f685c91f5776b0bf64f17575c19d91622b",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyTime": "a29bccba4f94c8e70f5dc1318daf9f9ab01b249a461b39d95c3615fa9fe6b2b6"
+      },
+      "wall_seconds": 14.41,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyBarrier",
+      "source_sha256": "942a3481a5d13512f65b5e06b46314cc2414a5cd81c3aeece5a4b71b92271cb6",
+      "olean_sha256": "8e45d015756dfa7b5de099979e655836416dc2c999b1718a7489436ce5f66ef2",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyWeak": "347fbfbd2509440492cc6a4b4a5481f685c91f5776b0bf64f17575c19d91622b"
+      },
+      "wall_seconds": 14.83,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyGauge",
+      "source_sha256": "b0003d531480f54a43a742c4e9c41fd17ba5062ae44db92fdcb2e6db2262db90",
+      "olean_sha256": "fb943e45610895ef16b01d224d1a10635cedf420da0b8ed7610e2fb90d10ceb3",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyBarrier": "8e45d015756dfa7b5de099979e655836416dc2c999b1718a7489436ce5f66ef2"
+      },
+      "wall_seconds": 15.55,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyEvolution",
+      "source_sha256": "078d3662af1555a758537aefeb7e1220899634b4b65d0b44456689ed579d37d6",
+      "olean_sha256": "9c3d541acf5c0b95e95a04a66dcb5de3e22bd32e989cf18e86236a9b256d765b",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyGauge": "fb943e45610895ef16b01d224d1a10635cedf420da0b8ed7610e2fb90d10ceb3"
+      },
+      "wall_seconds": 13.75,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyPersistence",
+      "source_sha256": "9a0bc9e100b5044f78aced8c5c8fd75a12814cecba6c0efa9a460c9d4fdec0f1",
+      "olean_sha256": "523730f51c668412f361ab160f33400f51da5e28f76ca2be7188e2facd669de9",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyEvolution": "9c3d541acf5c0b95e95a04a66dcb5de3e22bd32e989cf18e86236a9b256d765b"
+      },
+      "wall_seconds": 13.95,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyTransfer",
+      "source_sha256": "9c49df7ee912b73a76b62a43be4e78f4e30baadca78198126ad82265cfb4095f",
+      "olean_sha256": "4ece61b0e120a2666edb3bceabd9b6d32ea7a176e255e266e5741c4ee856236d",
+      "imports_sha256": {
+        "PenalizedMigration": "79ce4bf69f2bee7550b089d1e3d5cfbb9ea64b7a950907b3a467fb15d1e266da",
+        "PenalizedMigration.EnergyPersistence": "523730f51c668412f361ab160f33400f51da5e28f76ca2be7188e2facd669de9"
+      },
+      "wall_seconds": 13.22,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyDissipation",
+      "source_sha256": "ce4602418c744b39033fbaad16864c73da86f566be300a0d267716df311f20a5",
+      "olean_sha256": "96c537f0b9342dd3c6ee492d92fc8f599ef3e47c3fb00f6733dd653bdf69ada9",
+      "imports_sha256": {
+        "PenalizedMigration": "79ce4bf69f2bee7550b089d1e3d5cfbb9ea64b7a950907b3a467fb15d1e266da",
+        "LengthGrowth.ActualFlow.AbsoluteCurvatureCS": "5223ca2fed282cee4dc6257328e775c5e30cbd011b4d9b776ef4c9766943fa6e"
+      },
+      "wall_seconds": 14.39,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyGlobal",
+      "source_sha256": "138aaa3ff30f7253d6de3efaee579f018b314b8e2db4ca206f52e01b8061eafc",
+      "olean_sha256": "d59a981d49b70a9d554d1c69f6928822fa58c155cfcbe2773d0300aee8f1dc76",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyDissipation": "96c537f0b9342dd3c6ee492d92fc8f599ef3e47c3fb00f6733dd653bdf69ada9",
+        "PenalizedMigration.EnergyTransfer": "4ece61b0e120a2666edb3bceabd9b6d32ea7a176e255e266e5741c4ee856236d"
+      },
+      "wall_seconds": 13.28,
+      "log": ""
+    },
+    {
+      "module": "PenalizedMigration.EnergyAudit",
+      "source_sha256": "f3cb2fd1aa0d5aebed0d90c49ee62eacc67be8891b6f61882c8acb8da324b5cb",
+      "olean_sha256": "19b45e63a98e3780a889cd07ee5ae86653f26ae5d083340a23f298c23bad9558",
+      "imports_sha256": {
+        "PenalizedMigration.EnergyGlobal": "d59a981d49b70a9d554d1c69f6928822fa58c155cfcbe2773d0300aee8f1dc76"
+      },
+      "wall_seconds": 13.75,
+      "log": "'PenalizedMigration.AngleEnergy.Path.persistence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PenalizedMigration.AngleEnergy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PenalizedMigration.AngleEnergy.dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PenalizedMigration.AngleEnergy.clock_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PenalizedMigration.AngleEnergy.physical_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\nAngle energy audit passed: 355 declarations; standard axioms only."
+    }
+  ],
+  "scope": "Angular comparison and transfer with physical dissipation and clock. Conditional on the free example, geometric existence and a regular change of labels.",
+  "external_direct_imports": {
+    "PenalizedMigration": "79ce4bf69f2bee7550b089d1e3d5cfbb9ea64b7a950907b3a467fb15d1e266da",
+    "LengthGrowth.ActualFlow.AbsoluteCurvatureCS": "5223ca2fed282cee4dc6257328e775c5e30cbd011b4d9b776ef4c9766943fa6e"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -4,7 +4,13 @@ For each $\lambda>0$ there is a smooth regular closed immersed planar curve init
 
 The free example itself works for all $0\le\mu\le 2^{-66}$. For a prescribed $\lambda>0$, apply the rigid motion in the free certificate and scale the resulting initial immersion by $2^{-33}/\sqrt{\lambda}$. Two rational replays bound the added terms in all 454 comparison intervals. One gives a separation of at least $0.010836722774823703$ at $\mu=2^{-66}$ before that last dilation. The corresponding separation for $\lambda$ is multiplied by the same spatial scale. [Explicit construction, analytic estimates and two replays](Research/ExplicitPenalty/README.md)
 
-## Persistence at a fixed physical time
+## A short energy proof at a common normalized time
+
+[Analytic transfer](Research/AngleEnergy/PenaltyTransfer.md) · [Lean comparison](PenalizedMigration/EnergyPersistence.lean) · [Physical theorem](PenalizedMigration/EnergyGlobal.lean)
+
+The transfer works for every strict free crossing. An angle energy controls the height of the entire immersion over one finite interval. This removes the need for penalty-specific numerical comparison or an assumed convergence in the penalty parameter. Lean verifies the stability estimate, physical dissipation, clock range and dilation. The formal statement takes the free crossing and global smooth solutions with a change to uniform labels as inputs. The two physical observation times may differ. The separate explicit computation above gives a concrete penalty threshold.
+
+## Earlier argument at a fixed physical time
 
 Apply the rigid motion from the free-flow certificate. Let $X$ be its solution and $T$ its certified positive observation time. Its initial height is bounded below by $9/40-0.221498412084000001>0$. The entire image at $T$ is at height at most $9/40-0.232335145964438823+0.000000006941009449<-0.007$. Use exactly this initial immersion for all sufficiently small parameters $\mu$ in the normal-velocity law
 $$
