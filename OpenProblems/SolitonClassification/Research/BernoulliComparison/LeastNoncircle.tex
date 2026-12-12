@@ -1,0 +1,1409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,titlesec,needspace}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{AB4021}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The least-bending noncircular similarity profile of the planar free elastic flow}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}PLANAR FREE ELASTIC FLOW}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}Similarity profiles}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft\enspace/\enspace December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt plus 2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth
+ \resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{tocdepth}{1}
+\begin{document}
+{\sffamily\color{ink}\bfseries\fontsize{23}{28}\selectfont The least-bending noncircular similarity profile of the planar free elastic flow\par}
+\vspace{3mm}
+{\color{accent}\rule{22mm}{1.2pt}}\par
+\textbf{Abstract.}
+We study smooth closed immersed plane curves evolving by similarity under the negative gradient flow of bending energy. We show that the only profiles with $L\int k^2\,ds\le36\pi$ are the once-covered circle and Bernoulli lemniscate. The key is to force two symmetries by comparing projections of the elastic force. A signed-area identity controls a low frequency that closure alone leaves unconstrained. Turning-angle comparison then identifies a returning arc. The argument uses no shooting or time integration.
+
+\textbf{Scope.} This is a research draft with partial Lean verification. The classification above the energy cap is open. The question appears in Section 1.2 of T.~Miura and G.~Wheeler, \href{https://arxiv.org/abs/2404.12619}{\emph{The free elastic flow for closed planar curves}}. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md}{companion repository} records the proof modules and their verification scope.
+\tableofcontents
+\medskip
+\textbf{Reading guide.} Section 1 gives the complete route through the proof. Subsequent sections are detailed arguments. Equation numbers and auxiliary notation are local to each section. We use $s$ for arclength in physical coordinates and $t$ on rescaled periods.
+\clearpage\section{The theorem and its proof}\label{sec:LeastNoncircle}
+\textbf{Theorem.} Let $X$ be a smooth closed immersed planar similarity profile of the free elastic flow. Write $L$ for its arclength period, $k$ for the signed curvature and
+\[
+\fitmath{U=L\int_0^L k^2\,ds .}
+\]
+If $U\le36\pi$, then $X$ is a once-covered circle or a once-covered Bernoulli lemniscate, up to reparametrization and similarity. Equivalently, every noncircular profile has $U\ge36\pi$, with equality precisely for the once-covered Bernoulli lemniscate.
+
+The theorem allows an arbitrary infinitesimal similarity at the outset. There is no assumption of symmetry, choice of center on the image, or sign condition on curvature or elastic force. Here noncircular means that the image is not a circle. The result is about similarity profiles. For general immersions of turning number zero the Euler figure-eight elastica has strictly lower bending than the Bernoulli lemniscate.
+
+\textbf{Verification status.} This is a written analytic proof, with detailed estimates in the following sections. It does not invoke a computer-assisted shooting theorem. Parts have been checked in Lean. The full classification is not yet a Lean theorem. This does not classify the higher-energy profiles.
+
+\subsection*{The only remaining turning number is zero}
+
+Use the convention $N=J\tau$ for the left normal, with unit tangent $\tau$, and let $F=k_{ss}+k^3/2$. The normal velocity is $-F$. If the generator is $Z=v+aX+bJX$, then $F=-Z\cdot N$. For $W=k^2\tau/2+k_sN$ the identity $W_s=FN$ gives
+\[
+\fitmath{\int F^2\,ds=\int W\cdot Z_s\,ds=\frac a2\int k^2\,ds.}
+\]
+Thus $a>0$. Indeed $F=0$ would make $W$ constant, contradicting $\int W\cdot\tau\,ds=\int k^2\,ds/2>0$ and closure. Translate to the unique center and scale by $a^{1/4}$ so the new dilation coefficient is one.
+
+If $n$ is the turning number, Cauchy--Schwarz gives $4\pi^2 n^2\le U$, excluding $|n|\ge2$. When $|n|=1$, the \hyperref[sec:OneTurnThreshold]{one-turn estimate} forces constant curvature because $36\pi<4\pi^2+74$. Only its force-ball, closure and interpolation argument is needed here. The scale-invariant bending along a similarity is constant, so that argument applies with equality in the force-ball condition. This proves the circle case.
+
+\subsection*{Closure fixes the phase and controls deviations}
+
+Suppose $n=0$. Use $t=2s/L$ with integration normalized by $\langle f\rangle=\tfrac12\int_0^2 f$. Rotate the mean-zero periodic tangent angle $\theta$ into the chosen frame and translate the parameter to put the first harmonic along the positive cosine. In these coordinates $\langle e^{i\theta}\rangle=0$ and $\langle\theta'^2\rangle=U/4\le9\pi$.
+
+The reference $\psi$ here is the Euler elastica angle. Its virtue is that it is stationary under the closure constraint, so the linear term in the energy difference is controlled by a quadratic remainder. The \hyperref[sec:ReturningAngleModes]{reference identities}, with the short \hyperref[sec:EulerConstants]{elliptic constant calculation}, and the \hyperref[sec:PeriodicAngleModes]{periodic angle estimate} give
+\[
+\fitmath{\|\theta-\psi\|_2^2<0.005,\qquad
+\|\theta'-\psi'\|_2<0.51,\qquad
+\|\theta-\psi\|_\infty<0.222.}
+\]
+This step applies to the entire period, before any geometric symmetry or monotonicity is known.
+
+\subsection*{Two comparisons force a centered inflection}
+
+First decompose $\theta=q+m$ by the shift $t\mapsto t+1$, so $q(t+1)=-q(t)$ and $m(t+1)=m(t)$. The lowest nonconstant frequency of $m$ has two real components. Closure controls one. For the other we use the mean of the similarity equation, in which the pitch term integrates to zero. It relates a cubic curvature moment to signed area. The area computation is given in \hyperref[sec:PeriodicAreaMode]{the signed-area lemma}, and its application to the half shift, including the two real components together, is in \hyperref[sec:HalfShiftEnergy]{the high-frequency energy estimate}.
+
+Set $p=m'$. If $p\ne0$, delete its frequency $2\pi$ to form $w$ and put $u=w/\|w\|_2$. The two moment bounds force $\|p-w\|_2\le0.79\|w\|_2$, so $\|w\|_2>0$. In the period-two scale write $\mathcal F=\theta'''+\theta'^3/2$. Testing its differential expression against $u$ gives
+\[
+\fitmath{-\langle\mathcal F,u\rangle>65\|w\|_2.}
+\]
+On the other hand, testing its geometric expression and eliminating translations and rotation by projection gives
+\[
+\fitmath{|\langle\mathcal F,u\rangle|<63\|w\|_2 .}
+\]
+The \hyperref[sec:HalfShiftSymmetry]{support comparison} proves the latter estimate without placing the center at the centroid. Hence $p=0$, so $m=0$ and $\theta(t+1)=-\theta(t)$. The angular coefficient vanishes.
+
+For the second comparison decompose $\theta$ under reflection $t\mapsto-t$ and now let $p$ be the derivative of its odd part. The first comparison removes every even frequency. Phase alignment removes the first sine frequency. Thus $p$ consists entirely of cosine frequencies $3\pi,5\pi,\ldots$. The \hyperref[sec:OddFrequencyReflection]{second reflection proof} shows, for $p\ne0$ and $u=p/\|p\|_2$, that
+\[
+\fitmath{-\langle\mathcal F,u\rangle>25.6\|p\|_2,\qquad
+-\langle\mathcal F,u\rangle<22\|p\|_2 .}
+\]
+Consequently $\theta(-t)=\theta(t)$. In the frame based at the similarity center, the remaining translation in the periodic primitive of the tangent must vanish. In particular $X(0)=0$ and $k(0)=0$.
+
+\subsection*{The centered profile is determined}
+
+The \hyperref[sec:AnalyticCentered]{centered dilation comparison} now applies. It first rules out all additional curvature zeros on the open half period. Closure bounds its absolute turn $T$ between $4.32$ and $4.85$. Using the turning angle as the independent variable, the two support equations have the same linear part. Subtracting an explicit comparison pair and integrating the derivative of a determinant bounds the relative curvature error. The \hyperref[sec:HalfArcContraction]{half-arc contraction} then gives $T=3\pi/2$ and the Bernoulli leaf. Central inversion supplies the second leaf. This step uses no prior enumeration of the self-intersections.
+
+\subsection*{Attainment}
+
+For the Bernoulli lemniscate take the normalization $r^2=\cos(2\phi)$. Each of its four congruent radial branches has $ds=|dr|/\sqrt{1-r^4}$ and $|k|=3r$. The reconstruction in \hyperref[sec:HalfArcContraction]{the half-arc proof} also gives the normalized similarity solution. The beta integrals yield
+\[
+\fitmath{U=144\left(\int_0^1\frac{dr}{\sqrt{1-r^4}}\right)
+\left(\int_0^1\frac{r^2\,dr}{\sqrt{1-r^4}}\right)
+=9\,\mathrm B(1/4,1/2)\mathrm B(3/4,1/2)=36\pi .}
+\]
+An $m$-fold traversal multiplies $U$ by $m^2$. This proves both attainment and the claimed uniqueness.
+
+\subsection*{What the Lean checks cover}
+
+\par\noindent\textcolor{teal}{\textbullet}\enspace The one-turn estimate has \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/SolitonClassification/OneTurnThreshold.lean}{verified scalar inequalities}. Its application at the full threshold above uses written analytic estimates.
+\par\noindent\textcolor{teal}{\textbullet}\enspace \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/CenteredHalfSign.md}{The first-turn obstruction} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/TurnBand.md}{the physical turn interval} have Lean proofs. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/ExactTurn.md}{Exact-turn identification} is separately formalized.
+\par\noindent\textcolor{teal}{\textbullet}\enspace \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/RotationReturn.md}{Return-arc identities} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/RotationOdd.md}{a reduction to two spectral bounds} support an alternative proof for centered profiles with rotation allowed initially. They are not assumptions of the full-period argument.
+\par\noindent\textcolor{teal}{\textbullet}\enspace The Fourier estimates for general zero-turn curves, their application to the two symmetries, and the angular comparison and contraction are not yet completely connected in Lean. The older interval shooting calculations are unnecessary for this proof.
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{The one-turn exclusion}\label{sec:OneTurnThreshold}
+For signed turning number $+1$ or $-1$, a closed similarity profile with $U\le4\pi^2+74$ has constant curvature. We give the argument in the more general setting of a nondecreasing slice of the flow.
+
+\subsection*{What a nondecreasing slice would require}
+
+Consider a slice at which $U'\ge0$, where the prime is physical time. Dilate to unit spatial length and orient so that the turning number is $+1$. Put $\mu=2\pi$, $m=\mu^2$, $F=k''+k^3/2$, $u=k-\mu$, $d=\int u^2$, $Q=\int |u'|^2$, $I_4=\int u^4$, and $B=m+d$. All integrals below use arclength on the unit circle. We argue by contradiction with $0<d\le74$. For a similarity this nondecreasing condition holds identically by scale invariance. The physical identities $L'=\int kF$, $(\int k^2)'=-2\int F^2$ give the scale-normalized ball
+
+\[
+\fitmath{\|F-\tfrac B4k\|_2\le\tfrac B4\sqrt B .}
+\]
+
+Testing simultaneously against $4\mu-k$ gives
+
+\[
+\fitmath{\int(4\mu-k)F\le\tfrac B4\left(3m-d+\sqrt{(m+d)(9m+d)}\right).}
+\]
+
+Indeed $\int(4\mu-k)k=3m-d$ and $\int(4\mu-k)^2=9m+d$. Periodicity, $\int F=\frac12\int k^3$ and integration by parts give the exact identity
+
+\[
+\fitmath{Q-\tfrac12 I_4=\int (4\mu-k)F-3md-\tfrac32m^2.}
+\]
+
+Hence $Q+(6/5)md\le I_4/2$. To check the constant, write $t=d/m\in[0,2]$, $s=\sqrt{(1+t)(9+t)}$. The required inequality is $(1+t)(3-t+s)\le6+(36/5)t$. The square of $3+(26/5)t+t^2$ minus $(1+t)^2s^2$ is $t(80+76t-40t^2)/25\ge0$, since $t\le2$. Both quantities being compared are positive.
+
+\subsection*{Tangent closure suppresses the first curvature frequency}
+
+Write the unit tangent as $e^{i(\mu x+f(x))}$ after a constant rotation, with $f$ real, periodic, of mean zero and $f'=u$. Use the Fourier convention $\widehat f(n)=\int f(x)e^{-2\pi i n x}\,dx$. Closure gives $\int e^{i\mu x}e^{if}=0$. The inequality $|e^{iy}-1-iy|\le y^2/2$, from Taylor's formula with integral remainder, implies $|\widehat f(1)|\le\frac12\int f^2$. Let $r=2m|\widehat f(1)|^2/d$, the fraction of curvature variance at frequencies $\pm1$. Parseval gives
+
+\[
+\fitmath{0\le r\le1,\qquad
+\int f^2\le\frac{d(1+3r)}{4m},\qquad
+q:=Q/d\ge m(4-3r),\qquad 32mr\le d(1+3r)^2 .}
+\]
+
+These inequalities imply $r<1/10$ and $q>145$. For instance $m>197/5$ and the convex function $74(1+3r)^2-32(197/5)r$ is negative at both ends of $[1/10,1]$.
+
+\subsection*{Interpolation on the two signs}
+
+Put $d_\pm=\int u_\pm^2$, $M=\int u_+=\int u_-$ and $\eta=d_+d_-/d^2$. Let $\ell_\pm$ be the lengths of their positive supports. Cauchy gives $M^2/d_++M^2/d_-\le\ell_++\ell_-\le1$, hence $M^2\le d\eta$.
+
+For either of the two nonnegative functions $v=u_\pm$, cut the circle at a zero. It is absolutely continuous with zero endpoints. With $V=\int v^2$, $Q_v=\int |v'|^2$, its fourth moment satisfies $3(\int v^4)^2\le V^3Q_v$. Indeed, setting $G(x)=\int_0^x v^2$, integration by parts gives $\int v^4=-2\int(G-V/2)vv'$ and $\int(G-V/2)^2v^2=V^3/12$. A second application of Cauchy, now to the two signs, yields
+
+\[
+\fitmath{3 I_4^2\le (d_+^3+d_-^3)Q=d^3(1-3\eta)Q .}
+\]
+
+For the independent sharp Nash inequality, let $H=\max v>0$. Integrating $|v'|\sqrt{v(H-v)}$ on both sides of a maximizer and then applying Cauchy gives
+
+\[
+\fitmath{Q_v(HM-V)\ge \left(2\int_0^H\sqrt{y(H-y)}\,dy\right)^2
+=\pi^2H^4/16 .}
+\]
+
+Write $s=HM/V$. The polynomial identity $s^4-\frac{256}{27}(s-1)=(s-4/3)^2((s+4/3)^2+32/9)$ now gives $Q_v M^4\ge(16\pi^2/27)V^3$. Adding this over the two signs and using the bound on $M$ proves
+
+\[
+\fitmath{q\eta^2\ge (16\pi^2/27)(1-3\eta).}
+\]
+
+Set $z=\sqrt{q(1-3\eta)/3}$. The fourth moment estimate and force ball imply $2(q+6m/5)\le d z$. The Nash estimate implies $4\pi z\le3q\eta=q-3z^2$. Since $6m/5>47$, $z\ge(q+47)/37$. Thus
+
+\[
+\fitmath{3(q+47)^2+37(314/25)(q+47)-37^2q\le0 .}
+\]
+
+The left side is strictly positive at $q=145$ and has positive derivative thereafter. This proves that every nonconstant slice of turning number $\pm1$ in the stated cap has $U'<0$.
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{Euler reference constants}\label{sec:EulerConstants}
+Here is a short alternative to the 120-term elliptic bounds in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/LowBending/ZeroTurnCalibration.md}{the calibration argument}. No trajectory bounds are used. The two scalar substitutions reduce the series parameter below $0.00215$.
+
+Use the parameter convention
+\[
+\fitmath{K(m)=\int_0^{\pi/2}\frac{dx}{\sqrt{1-m\sin^2x}},\qquad
+E(m)=\int_0^{\pi/2}\sqrt{1-m\sin^2x}\,dx.}
+\]
+Let $m_*$ be the unique root of $2E-K=0$ in $(0,1)$, by monotonicity and the endpoint limits. Set $M(t)=4t/(1+t)^2$. The Landen identities for $0<t<1$ are
+\[
+\fitmath{K(M(t))=(1+t)K(t^2),\qquad
+(1+t)E(M(t))=2E(t^2)-(1-t^2)K(t^2).}
+\]
+For a direct check substitute $\sin x=(1+t)\sin r/(1+t\sin^2 r)$. Then $\sqrt{1-M(t)\sin^2 x}=(1-t\sin^2 r)/(1+t\sin^2 r)$ and the first identity follows. For the second, after substitution the left integrand minus the right integrand is the derivative in $r$ of
+\[
+\fitmath{\frac{2t\sin r\cos r\sqrt{1-t^2\sin^2 r}}{1+t\sin^2 r},}
+\]
+which vanishes at both ends.
+
+Write $t^2=M(v)$, $z=v^2$, $k=2K(z)/\pi$, $e=2E(z)/\pi$. Applying the identities twice shows that the sign of $2E(M(t))-K(M(t))$ is that of
+\[
+\fitmath{8e-A(t,v)k,\qquad A(t,v)=4(1-v^2)+(3+2t-t^2)(1+v)^2 .}
+\]
+Taking $r=l+10^{-12}$ gives the following rational comparisons. The middle column satisfies $M(l)<t^2<M(r)$.
+
+\begin{center}\begin{tabular}{rrr}\toprule
+ $t$  &  $l$  &  Bound for $8e-Ak$ \\
+\midrule
+ $0.411437101$  &  $0.046332571048$  &  $>2\cdot10^{-9}$ \\
+ $0.411437103$  &  $0.046332571542$  &  $<-2\cdot10^{-9}$ \\
+\bottomrule\end{tabular}\end{center}
+
+To verify the signs, $l^2<z<r^2<0.00215$ and the Wallis expansions give
+\[
+\fitmath{k_3=1+z/4+9z^2/64+25z^3/256,\qquad
+e_3=1-z/4-3z^2/64-5z^3/256 .}
+\]
+Indeed the coefficients at powers $j\ge1$ are $b_j^2$ and $-b_j^2/(2j-1)$ with $b_j=\binom{2j}j/4^j$. Both $k-k_3$ and $e_3-e$ are between zero and $z^4/(1-z)<3\cdot10^{-11}$. In the first row substitute $r$ into $A,k_3,e_3$ and include both errors in the adverse direction. In the second row substitute $l$ and omit the errors. Here $A$ increases in $v$ on the stated intervals.
+
+It follows that $0.826114765<m_*<0.826114767$. For the unit Euler leaf used in \hyperref[sec:ReturningAngleModes]{the angular estimates}, quadrature of the pendulum equation gives $\lambda=4K(m_*)^2$ and $E_*=2(2m_*-1)\lambda$. Indeed, set $\sin(\psi/2)=\sqrt{m_*}\sin r$ in the time from one turning point to the other. This gives $1=2K(m_*)/\sqrt\lambda$. The cosine integral for closure is $2(2E(m_*)-K(m_*))/\sqrt\lambda$, and integration of $\psi'^2=2\lambda(\cos\psi+2m_*-1)$ gives the second identity. Thus for $m_*=M(t)$,
+\[
+\fitmath{E_*=8(6t-1-t^2)\left[(1+v)(\pi/2)k\right]^2 .}
+\]
+All factors are increasing on the indicated intervals. The same two rows, with $3.1415926<\pi<3.1415927$, give
+\[
+\fitmath{28.109901<E_*<28.109904,\qquad 21.5<\lambda<21.56 .}
+\]
+The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/landen.py}{optional fraction check} reproduces just the displayed endpoint comparisons. The proof uses no ODE integration or parameter grid.
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{Two moments and a returning arc}\label{sec:ReturningAngleModes}
+Let a smooth plane arc of length one have coincident endpoints and real tangent angle $\theta(t)$, $0\le t\le1$, with
+\[
+\fitmath{\int_0^1 e^{i\theta(t)}\,dt=0,\qquad
+E=\int_0^1\theta'(t)^2\,dt\le9\pi .}
+\]
+Subtract the mean of $\theta$. Write $m(t)=(\theta(t)+\theta(1-t))/2$, $q(t)=(\theta(t)-\theta(1-t))/2$, and $p=m'$. All norms and inner products below are on $[0,1]$ with Lebesgue measure. Then
+\[
+\fitmath{|\langle p,\sqrt2\sin(2\pi t)\rangle|
+\le 0.19\,\|p\|_2.                          \qquad\text{(1)}}
+\]
+There is no assumption on the signed curvature, total turn, simplicity or a similarity equation.
+
+\subsection*{A reference with two exact moments}
+
+Take the Euler figure-eight angle $\psi$ on one returning arc, scaled to unit length and centered so that $\psi(1-t)=-\psi(t)$. It satisfies
+\[
+\fitmath{\psi''=-\lambda\sin\psi,\quad \psi'(0)=\psi'(1)=0,\quad
+\int e^{i\psi}=0,\quad \psi'^2=2\lambda(\cos\psi-c_*),
+\quad E_*=\int\psi'^2=-2\lambda c_*.}
+\]
+Here $c_*=1-2m_*$, where $2E_{\rm ell}(m_*)=K_{\rm ell}(m_*)$ in the parameter convention for the complete elliptic integrals. We use the bounds
+\[
+\fitmath{28.1099<E_*<28.11,\qquad \lambda<21.56.                               \qquad\text{(2)}}
+\]
+A direct \hyperref[sec:EulerConstants]{three-term derivation of these bounds} is available. Equivalently the scalar bounds in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/LowBending/ZeroTurnCalibration.md}{the calibration argument} give $112.43960<B_8<112.43962$ and $0.826114765<m_*<0.826114767$. Since $E_*=B_8/4$,
+\[
+\fitmath{\lambda=\frac{E_*}{2(2m_*-1)}
+<\frac{28.11}{2(2\cdot0.826114765-1)}<21.55 .}
+\]
+The decimal checks below use only $3.14159<\pi<3.14160$ together with these bounds. No trajectory enclosure is involved.
+
+Put $S=\sin\psi$, $C=\cos\psi$. Integrating the derivatives of $\psi'S$ and $\psi'SC$ gives
+\[
+\fitmath{\int C^2=\tfrac13,\qquad \int C^3=-2c_*/15 .}
+\]
+For the first identity use $0=\int[-S^2+2(C-c_*)C]$ since $\int C=0$. For the second use $0=\int[-S^2C+2(C-c_*)(2C^2-1)]$. In particular
+\[
+\fitmath{\|S'\|_2^2=7E_*/15,\qquad \|C'\|_2^2=8E_*/15.                    \qquad\text{(3)}}
+\]
+
+Let $e_j=\sqrt2\cos(j\pi t)$, $j\ge1$, and write a subscript $j$ for the Fourier coefficient against $e_j$. All functions under projection have zero mean. The function $S$ has only odd modes and $C$ only even ones. By the gaps to modes $3$ and $4$,
+\[
+\fitmath{\begin{aligned}
+\|S-S_1 e_1\|_2^2&\le \frac{7E_*/15-2\pi^2/3}{8\pi^2}<0.29^2,
+& |S_1|&>0.763,\\
+\|C-C_2 e_2\|_2^2&\le \frac{8E_*/15-4\pi^2/3}{12\pi^2}<0.1274^2,
+& |C_2|&>0.563 .
+\end{aligned}                                                         \qquad\text{(4)}}
+\]
+The coefficient bounds follow by subtraction using $\|S\|_2^2=2/3$ and $\|C\|_2^2=1/3$, in particular $1/3-0.1274^2>0.563^2$. In (4) even $E_*\le9\pi$ suffices. Below we round $0.1274$ up to $0.128$ only after obtaining the coefficient bound. All Fourier gap estimates here are the cosine expansion form of the one-dimensional Poincaré inequality. The derivative norm is the sum of the squared coefficients with weights $j^2\pi^2$, by integration by parts and Parseval for the sine basis.
+
+\subsection*{Angular proximity in the full energy range}
+
+Choose the sign of $\psi$ so that $\psi_1$ and $\theta_1$ have the same sign. Set $\eta=\theta-\psi$, $X=\|\eta\|_2^2$, $P=\|\eta'\|_2$. We first give a coarse estimate $X<0.38$ to select the small branch of a quadratic inequality.
+
+For each $v=\theta,\psi$, closure and $\cos u\ge\pi/4-u^2/\pi$ give $\|v\|_2^2\ge\pi^2/4$. The pointwise inequality follows by minimizing $\cos u+u^2/\pi$ on the nonnegative axis. Its derivative is nonpositive through $\pi/2$ by concavity of sine and nonnegative afterwards. Since $\|v'\|_2^2\le9\pi$, it follows that
+\[
+\fitmath{\|v-v_1 e_1\|_2^2\le (9/\pi-\pi^2/4)/3<0.365^2 .}
+\]
+For $\psi$ the denominator improves from $3$ to $8$, giving a tail norm below $0.224$. The same bounds give $1.527<|v_1|<1.693$. Therefore $X<(0.166)^2+(0.365+0.224)^2<0.38$.
+
+By the two closure conditions and the second-order Taylor remainder of the complex exponential,
+\[
+\fitmath{\langle \eta,S\rangle^2+\langle\eta,C\rangle^2\le X^2/4.}
+\]
+Also $E-E_*=P^2+2\lambda\langle\eta,S\rangle$ by integration by parts. Hence
+\[
+\fitmath{P^2\le0.165+21.56X .                             \qquad\text{(5)}}
+\]
+Write $D=\|\eta-\eta_1e_1-\eta_2e_2\|_2^2\le P^2/(9\pi^2)$. By (4), using orthogonality of the odd and even tails,
+\[
+\fitmath{\sqrt{\eta_1^2+\eta_2^2}
+\le\max(0.29/0.763,0.128/0.563)\sqrt D + X/(2\cdot0.563)
+\le0.381\sqrt D+0.89X .}
+\]
+Consequently
+\[
+\fitmath{X\le1.291D+1.585X^2\le0.0024+0.314X+1.585X^2 .}
+\]
+The convex polynomial $0.0024-0.686X+1.585X^2$ is strictly negative at $0.0036$ and $0.38$, hence on the entire interval between them. It follows that
+\[
+\fitmath{\|\theta-\psi\|_2<0.06,\qquad P<0.493 .             \qquad\text{(6)}}
+\]
+
+\subsection*{The imaginary closure equation}
+
+By reflection $\int\sin m\cos q=0$. Write $\sin m\cos q=\frac12 m\int_{-1}^1\cos(q+\tau m)\,d\tau$. Then
+\[
+\fitmath{\begin{aligned}
+|\langle m,C\rangle|
+&\le \|m\|_2\left(\tfrac12\int_{-1}^1\|q+\tau m-\psi\|_2^2\,d\tau\right)^{1/2}\\
+&=\|m\|_2(\|q-\psi\|_2^2+\|m\|_2^2/3)^{1/2}
+\le\|m\|_2\sqrt X .
+\end{aligned}}
+\]
+Let $H=\|m-m_2 e_2\|_2$. By (4) and (6),
+\[
+\fitmath{(0.563-0.06)|m_2|\le(0.128+0.06)H .}
+\]
+All modes in this tail are even and at least four, so $4\pi H\le\|p\|_2$. Since $\langle p,\sqrt2\sin(2\pi t)\rangle=-2\pi m_2$, we get (1) from $0.188/(2\cdot0.503)<0.19$.
+
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{Proximity on a full zero-turn period}\label{sec:PeriodicAngleModes}
+Let a smooth closed immersed plane curve have turning number zero and normalized bending $U=L\int\kappa^2\,ds\le36\pi$. Use $t=2s/L$ and normalized integration $\langle f\rangle=\tfrac12\int_0^2 f(t)\,dt$, including in all norms and inner products. A continuous real tangent angle $\theta$ is periodic. Rotate the curve to give this angle mean zero and translate its parameter to make the first harmonic a positive multiple of $\cos(\pi t)$. Then
+\[
+\fitmath{\|\theta-\psi\|_2^2<0.005,\qquad
+\|\theta'-\psi'\|_2<0.51,\qquad
+\|\theta-\psi\|_\infty<0.222 .}
+\]
+Here $\psi$ is the Euler figure-eight angle of the \hyperref[sec:ReturningAngleModes]{returning arc lemma}, chosen with positive first cosine coefficient and extended evenly and periodically to period two. The proof requires neither a symmetry of the given curve nor a similarity equation. It does not use the locations of crossing visits or curvature zeros.
+
+\subsection*{Selecting a phase}
+
+Use the orthonormal modes $\sqrt2\cos(j\pi t)$ and $\sqrt2\sin(j\pi t)$, $j\ge1$. We have $\langle e^{i\theta}\rangle=0$ and $E=\|\theta'\|_2^2=U/4\le9\pi$. The same closure and bound hold for $\psi$, with $E_*=\|\psi'\|_2^2$. As in the \hyperref[sec:ReturningAngleModes]{returning arc lemma}, closure and $\cos x\ge\pi/4-x^2/\pi$ imply $\|v\|_2^2\ge\pi^2/4$ for either angle. Thus the squared norm beyond the first harmonic is at most
+\[
+\fitmath{(9/\pi-\pi^2/4)/3<0.365^2}
+\]
+by the spectral gap. For $\psi$ the denominator is $8$, giving a tail norm below $0.224$. The first harmonic has norm strictly between $1.527$ and $1.693$ in either case, so the phase choice is possible. Write
+\[
+\fitmath{\eta=\theta-\psi,\quad X=\|\eta\|_2^2,\quad P=\|\eta'\|_2.}
+\]
+Alignment gives $X<0.166^2+(0.365+0.224)^2<0.38$.
+
+For $S=\sin\psi$ and $C=\cos\psi$, the even extension preserves the moments and cosine coefficients in the returning arc lemma. Thus $S$ has only odd cosine frequencies and $C$ only even cosine frequencies, both with zero mean. With $e_j=\sqrt2\cos(j\pi t)$ and subscripts for coefficients,
+\[
+\fitmath{|S_1|>0.763,\quad \|S-S_1 e_1\|_2<0.29,\quad
+\|C\|_2^2=1/3,\quad \|C-C_2e_2\|_2<0.128 .}
+\]
+We also have $\psi''=-\lambda S$ with $0<\lambda<21.56$, and $E-E_*<0.165$.
+
+\subsection*{A first estimate}
+
+Put $h=\langle\eta,e_1\rangle$. Denote by $A,B,T$ the norms of the projections of $\eta$ onto frequency $2$, the odd frequencies $j\ge3$, and the even frequencies $j\ge4$, respectively. Each of these projections includes both sines and cosines. In particular no smallness is assumed for the sine at frequency $2$. Then
+\[
+\fitmath{X=h^2+A^2+B^2+T^2,\qquad P^2\ge\pi^2(h^2+4A^2+9B^2+16T^2).}
+\]
+Subtract the two cosine closure identities and use the second-order remainder to get $|\langle S,\eta\rangle|\le X/2$. It follows that
+\[
+\fitmath{|h|\le0.381 B+0.656 X,\qquad
+P^2=E-E_*-2\lambda\langle S,\eta\rangle\le0.165+21.56 X .       \qquad\text{(1)}}
+\]
+The frequency bound gives $P^2\ge\pi^2(4X-3h^2+5B^2)$. Completing a square,
+\[
+\fitmath{3h^2-5B^2\le\frac{15(0.656)^2}{5-3(0.381)^2}X^2,
+\qquad P^2\ge4\pi^2 X-13.97X^2.}
+\]
+Together with (1) this gives $X<0.0093$, since $0.165-(4\pi^2-21.56)X+13.97X^2$ is negative at both $0.0093$ and $0.38$. In particular $P<0.605$ and $39.34 X\le P^2$. By (1),
+\[
+\fitmath{|h|\le \left(\frac{0.381}{3\pi}+0.656\sqrt{\frac{0.0093}{39.34}}\right)P
+<0.051P}
+\]
+when $P>0$. The case $P=0$ is immediate. Applying Cauchy--Schwarz to all higher Fourier modes gives
+\[
+\fitmath{\|\eta\|_\infty\le\sqrt2|h|+
+\left(\sum_{j\ge2}\frac{2}{j^2\pi^2}\right)^{1/2}P
+\le(\sqrt2\cdot0.051+0.362)P\le0.435 P .                             \qquad\text{(2)}}
+\]
+
+\subsection*{Using the quadratic term in closure}
+
+The next Taylor term gives
+\[
+\fitmath{P^2\le 0.165+\lambda\langle C\eta^2\rangle
++\frac{\lambda}{3}\|\eta\|_\infty X
+\le0.165+\lambda\langle C\eta^2\rangle+1.90 X .                 \qquad\text{(3)}}
+\]
+Multiplication by $C$ preserves frequency parity. The odd contribution to $\langle C\eta^2\rangle$ is at most $h^2+B^2$. For the even contribution let $a$ and $w$ be the projections of norms $A$ and $T$. Since $a^2-A^2$ is at frequency $4$ with norm $A^2/\sqrt2$,
+\[
+\fitmath{|\langle C a^2\rangle|\le0.128 A^2/\sqrt2<0.091 A^2}
+\]
+if $A>0$, and it is zero otherwise. The projection of $e_2 a$ to the frequencies $j\ge4$ has norm $A/\sqrt2$, while $\|a\|_\infty\le\sqrt2 A$. Consequently
+\[
+\fitmath{|\langle C a w\rangle|\le
+(1/\sqrt6+\sqrt2\cdot0.128)AT\le0.6 AT.}
+\]
+Combining these bounds with $C\le1$ gives
+\[
+\fitmath{\lambda\langle C\eta^2\rangle\le
+21.56\left(h^2+B^2+0.091A^2+1.2AT+T^2\right).                  \qquad\text{(4)}}
+\]
+
+For the derivative estimate use
+\[
+\fitmath{21.56(0.091A^2+1.2AT+T^2)
+\le0.263\pi^2(4A^2+16T^2).}
+\]
+Indeed $(0.263\cdot4\pi^2-21.56\cdot0.091)(0.263\cdot16\pi^2-21.56)>(21.56\cdot0.6)^2$, with positive factors. Also $21.56<0.263\cdot9\pi^2$, so (3) and (4) imply
+\[
+\fitmath{P^2\le0.165+\left(0.263+(21.56-0.263\pi^2)(0.051)^2+
+1.90/39.34\right)P^2
+\le0.165+0.361P^2.}
+\]
+Hence $P<0.51$ and (2) gives the asserted uniform estimate.
+
+For the angle estimate use the excess above frequency $2$. From (3) and (4),
+\[
+\fitmath{(4\pi^2-1.90)X\le 0.165+
+(3\pi^2+21.56)h^2-(5\pi^2-21.56)B^2
++21.56(0.091 A^2+1.2AT)-(12\pi^2-21.56)T^2 .}
+\]
+The terms in $h,B$ are at most
+\[
+\fitmath{51.2(0.381B+0.656X)^2-27.78 B^2\le31X^2}
+\]
+by completing the square in $B$. Completing the square in $T$ bounds the terms in $A,T$ by
+\[
+\fitmath{\left(21.56\cdot0.091+
+\frac{(21.56\cdot0.6)^2}{12\pi^2-21.56}\right)A^2
+\le3.7X.}
+\]
+Using $X<0.0093$ gives $(4\pi^2-1.90-3.7-31\cdot0.0093)X\le0.165$, which proves $X<0.005$. The scalar roundings above require only $3.14159<\pi<3.14160$.
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{Signed area and the mean equation}\label{sec:PeriodicAreaMode}
+Let a smooth closed immersed similarity profile of the free elastic flow have turning number zero and $U=L\int k^2\,ds\le36\pi$. As in the \hyperref[sec:PeriodicAngleModes]{full-period angle estimate}, use $t=2s/L$, normalized integrals $\langle f\rangle=\tfrac12\int_0^2 f(t)\,dt$, and the mean-zero angle $\theta$ with positive first cosine harmonic and vanishing first sine harmonic. Define
+\[
+\fitmath{q(t)=\tfrac12(\theta(t)+\theta(-t)),\qquad
+m(t)=\tfrac12(\theta(t)-\theta(-t)),\qquad
+K=q',\qquad p=m'.}
+\]
+Then
+\[
+\fitmath{|\langle p,\sqrt2\cos(2\pi t)\rangle|\le\tfrac58\|p\|_2 .       \qquad\text{(1)}}
+\]
+Thus the sine term of frequency $2$ in the angle cannot by itself account for the asymmetry under $t\mapsto-t$. The estimate allows an arbitrary angular part of the similarity generator. It does not assume that the point at the selected phase is the similarity center or an inflection.
+
+\subsection*{The mean equation}
+
+Normalize the positive dilation coefficient to one, write $b$ for the angular coefficient, and put the similarity center at zero. With $d=L/2$, rescale the curve to $x(t)=X(dt)/d$ and set
+\[
+\fitmath{\tau=x'=(\cos\theta,\sin\theta),\quad N=J\tau,\quad
+\kappa=\theta',\quad H=\det(x,\tau),\quad Q=x\cdot\tau,\qquad
+F=\kappa''+\kappa^3/2=d^4(H-bQ).}
+\]
+Here $J$ is counterclockwise rotation by $\pi/2$. Since $\langle Q\rangle=0$ and $K$ is odd while $p$ is even,
+\[
+\fitmath{d^4\langle H\rangle=\langle Vp\rangle,\qquad
+V=\tfrac32 K^2+\tfrac12 p^2 .                                      \qquad\text{(2)}}
+\]
+
+We also use the following size identities. From $H'=\kappa Q$, $Q'=1-\kappa H$ and $W'=FN$ with $W=\tfrac12\kappa^2\tau+\kappa' N$, integrate the derivatives of $H,Q,W\cdot x,W\cdot Jx$ over one period. This gives
+\[
+\fitmath{\langle\kappa Q\rangle=0,\quad \langle\kappa H\rangle=1,\quad
+\langle FH\rangle=E/2,\quad \langle FQ\rangle=0,\qquad
+E=\langle\kappa^2\rangle\le9\pi .}
+\]
+Consequently $\|F\|_2^2=d^4E/2$ and $\langle F\kappa\rangle=d^4$. Cauchy--Schwarz implies $d^4\le E^2/2<400$ and $\|F\|_2<75.3$.
+
+\subsection*{Uniform control of curvature and the potential}
+
+Let $\psi$ be the Euler reference from the \hyperref[sec:PeriodicAngleModes]{full-period estimate}, and $C=\cos\psi$. In the notation of the \hyperref[sec:ReturningAngleModes]{returning arc lemma},
+\[
+\fitmath{\psi''=-\lambda\sin\psi,\qquad \psi'^2=E_*+2\lambda C,\qquad
+28.1099<E_*<28.11,\qquad 21.5<\lambda<21.56 .}
+\]
+Both bounds on $\lambda=E_*/(2(2m_*-1))$ follow from $0.826114765<m_*<0.826114767$. Thus $\|\psi'\|_\infty<8.45$ and $F_*=\psi'''+\psi'^3/2=E_*\psi'/2$ has norm below $75$.
+
+Write $\epsilon=\kappa-\psi'$, $M=\|\epsilon\|_\infty$. The full-period estimate gives $\|\epsilon\|_2<0.51$, so
+\[
+\fitmath{\|\epsilon''\|_2\le\|F\|_2+\|F_*\|_2+
+\tfrac32(8.45+M)^2\|\epsilon\|_2
+<151+0.765(8.45+M)^2 .}
+\]
+The periodic function $\epsilon$ has mean zero. Integrating $(\epsilon^2)'$ in both directions from a zero to a maximum of $|\epsilon|$ gives $M^2\le 2\|\epsilon\|_2\|\epsilon'\|_2$ for our normalized integrals. Also $\|\epsilon'\|_2^2\le\|\epsilon\|_2\|\epsilon''\|_2$. Therefore
+\[
+\fitmath{M^4<4(0.51)^3[151+0.765(8.45+M)^2],\qquad M<3.5 .}
+\]
+Indeed at $M=3.5$ the right hand side is below $139$, and its ratio to $M^4$ is decreasing for $M>0$.
+
+For $r=K-\psi'$ the even part of $\epsilon^2$ is $r^2+p^2$. With $V_*=\tfrac32\psi'^2$,
+\[
+\fitmath{\|V-V_*\|_2
+\le3\|\psi'\|_\infty\|r\|_2+\tfrac32\|\epsilon^2\|_2
+<(3\cdot8.45+1.5\cdot3.5)0.51<15.61 .                            \qquad\text{(3)}}
+\]
+
+\subsection*{Signed area and its leading term}
+
+Only the mean of $H$ is used here. This mean is unchanged by replacing $x$ by its zero-mean translate, since $\langle\tau\rangle=0$. Let $\mathcal A$ denote the zero-mean periodic primitive of a mean-zero function. It has $L^2$ operator norm $1/\pi$. Put $\tau_q=(\cos q,\sin q)$. The even and odd parts of $\tau$ are $\tau_q\cos m$ and $J\tau_q\sin m$, both of mean zero. Define
+\[
+\fitmath{x_q=\mathcal A(\tau_q\cos m),\qquad
+G=(x_q\cdot\tau_q)\operatorname{sinc} m,\qquad
+\operatorname{sinc} z=\sin(z)/z,\quad \operatorname{sinc}0=1 .}
+\]
+The two same-parity contributions to $\langle\det(\mathcal A\tau,\tau)\rangle$ vanish by oddness. The cross terms are equal by integration by parts. Hence
+\[
+\fitmath{\langle H\rangle=2\langle\det(x_q,J\tau_q\sin m)\rangle
+=2\langle Gm\rangle .                              \qquad\text{(4)}}
+\]
+
+For the reference set $\tau_*=(C,\sin\psi)$, $x_*=\mathcal A\tau_*=(\xi,-\psi'/\lambda)$ with $\xi=\mathcal A C$. Its tangent coordinate is
+\[
+\fitmath{Q_*=x_*\cdot\tau_*=\xi C+C'/\lambda=
+\left(\xi^2/2+C/\lambda\right)' .}
+\]
+We record three bounds
+\[
+\fitmath{\|\xi\|_\infty<0.154,\qquad \|x_*\|_\infty<0.423,\qquad
+\|\xi^2-\langle\xi^2\rangle\|_2<0.009 .                             \qquad\text{(5)}}
+\]
+Indeed $C=C_2 e_2+R$ with $e_j=\sqrt2\cos(j\pi t)$, $|C_2|\le1/\sqrt3$, $\|R\|_2<0.128$ and only even frequencies $j\ge4$ in $R$. Split $\xi=\xi_2+\xi_h$ accordingly. Then
+\[
+\fitmath{\|\xi_2\|_\infty\le1/(\sqrt6\pi)<0.130,\quad
+\|\xi_h\|_\infty\le0.128\sqrt{1/12-1/(2\pi^2)}<0.024,\quad
+\|\xi_h\|_2\le0.128/(4\pi)<0.0102.}
+\]
+The first two inequalities in (5) follow using $\|\psi'\|_\infty<8.45$. For the last, the centered square of a single sine of amplitude $A$ has norm $A^2/(2\sqrt2)$. Thus the norm in question is at most
+\[
+\fitmath{0.130^2/(2\sqrt2)+(0.130+0.154)\cdot0.0102<0.009 .}
+\]
+
+The full-period estimate gives $\|q-\psi\|_2^2+\|m\|_2^2<0.005$ and $\|m\|_\infty<0.222$. Orthogonal projection onto even functions gives $\|x_q-x_*\|_2\le\|\tau-\tau_*\|_2/\pi\le\sqrt{0.005}/\pi$. Using $|\operatorname{sinc} z|\le1$ and $|1-\operatorname{sinc} z|\le z^2/6$, we obtain
+\[
+\fitmath{\begin{aligned}
+\|G-Q_*\|_2
+&\le \sqrt{0.005}/\pi+
+0.423\left(\|q-\psi\|_2+(0.222/6)\|m\|_2\right)\\
+&\le \sqrt{0.005}\left(1/\pi+0.423\sqrt{1+(0.222/6)^2}\right)<0.053 .
+\end{aligned}}
+\]
+Substitution in (4) and integration by parts yield
+\[
+\fitmath{\left|\langle H\rangle+
+\left\langle(\xi^2+2C/\lambda)p\right\rangle\right|
+\le0.106\|m\|_2 .                                     \qquad\text{(6)}}
+\]
+
+\subsection*{Opposite signs at large projection}
+
+Assume $p\ne0$, put $u=p/\|p\|_2$ and $a=|\langle u,e_2\rangle|$. The phase condition removes the first sine mode of $m$, so $u$ has only cosine modes $j\ge2$. Hence
+\[
+\fitmath{\|m\|_2/\|p\|_2\le g(a)=\pi^{-1}\sqrt{a^2/4+(1-a^2)/9}.}
+\]
+Since $|C_2|>0.563$ by the returning arc lemma,
+\[
+\fitmath{|\langle C,u\rangle|\ge f(a)=0.563a-0.128\sqrt{1-a^2}.}
+\]
+If $a\ge5/8$, then $f(a)\ge f(5/8)>0.251$. Since $V_*=\tfrac32E_*+3\lambda C$, (3) gives
+\[
+\fitmath{|\langle V,u\rangle-3\lambda\langle C,u\rangle|
+<15.61<3\cdot21.5\cdot0.251.}
+\]
+Thus $\langle V,u\rangle$ has the sign of $\langle C,u\rangle$. On the other hand (5), (6) imply
+\[
+\fitmath{\left|\frac{\langle H\rangle}{\|p\|_2}+\frac2\lambda\langle C,u\rangle\right|
+\le0.009+0.106g(a)<\frac{2f(a)}{21.56}.}
+\]
+For the strict bound at $a=5/8$ use $g(5/8)<0.130$ and $f(5/8)>0.251$. It persists up to $a=1$ because $f'(a)\ge0.563$ and $g'(a)\le1/(2\pi)$ in the interior. This forces the opposite sign for $\langle H\rangle$, contradicting (2). Therefore $a<5/8$ whenever $p\ne0$, proving (1).
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{Energy under the half-period shift}\label{sec:HalfShiftEnergy}
+Use the same hypotheses, normalization and Euler reference as in \hyperref[sec:PeriodicAreaMode]{the signed-area estimate}. Now split the tangent angle by the half-period shift,
+\[
+\fitmath{m(t)=\tfrac12(\theta(t)+\theta(t+1)),\quad
+q(t)=\tfrac12(\theta(t)-\theta(t+1)),\qquad
+p=m',\quad K=q',\quad V=\tfrac32 K^2+\tfrac12 p^2 .}
+\]
+Thus $m,p$ have even frequencies and $q,K$ have odd frequencies. The orthonormal real basis consists of $e_j=\sqrt2\cos(j\pi t)$, $s_j=\sqrt2\sin(j\pi t)$ and $1$, using normalized integration $\langle f\rangle=\tfrac12\int_0^2 f$. The subscript $[j]$ denotes projection onto both modes of frequency $j$.
+
+\textbf{Claim.} Suppose $p\ne0$. Then $w=p-p_{[2]}$ is nonzero. Put
+\[
+\fitmath{u=w/\|w\|_2,\qquad l=p_{[2]}/\|w\|_2,\qquad
+g^2=\sum_{j\ge6}\frac{j^2-16}{20}\|u_{[j]}\|_2^2,\qquad g\ge0.}
+\]
+We have $\|l\|_2\le0.79$ and
+\[
+\fitmath{\|u'\|_2^2-\langle Vu(u+l)\rangle
+\ge78.28-80.11g+123.8g^2>65.3.                                      \qquad\text{(1)}}
+\]
+For the similarity equation $F=\kappa''+\kappa^3/2=d^4(H-bQ)$ its even-frequency part is $p''+Vp$. Consequently (1) forces $-d^4\langle u,H-bQ\rangle>65.3\|w\|_2$. This estimate concerns the left side of the profile equation. It does not on its own prove half-period symmetry.
+
+\subsection*{The two coefficients at frequency two}
+
+The signed-area identity and its error estimate extend to this decomposition. First, odd frequencies have zero mean, so $\langle K^3\rangle=\langle Kp^2\rangle=0$, and (2) of the signed-area proof still holds. Since $\psi'$ has only odd frequencies, the estimate for the potential difference is unchanged. In the area formula let
+\[
+\fitmath{T_A=\tau_q\cos m,\qquad T_B=J\tau_q\sin m,\qquad
+\tau_q=(\cos q,\sin q),\quad D=\mathrm{diag}(1,-1).}
+\]
+Now $T_A(t+1)=D T_A(t)$ and $T_B(t+1)=-D T_B(t)$. These are the two orthogonal projections of $\tau$ for the involution $v(t)\mapsto Dv(t+1)$. Each has zero mean by closure. The periodic zero-mean primitive $\mathcal A$ commutes with this involution. Hence $\det(\mathcal A T_A,T_A)$ and $\det(\mathcal A T_B,T_B)$ change sign under the shift. The cross terms are equal after integration by parts. This gives the same area identity (4) and error estimate (6) in the signed-area proof. We now estimate both coefficients at frequency $2$, including the sine coefficient in the bound for $\|m\|_2$.
+
+For the sine coefficient use closure $\langle\cos q\sin m\rangle=0$. Averaging $\cos(q+\rho m)$ over $-1\le\rho\le1$ as in the \hyperref[sec:ReturningAngleModes]{returning arc lemma}, and using the \hyperref[sec:PeriodicAngleModes]{full-period estimate}, gives
+\[
+\fitmath{|\langle C,m\rangle|\le\|m\|_2
+\sqrt{\|q-\psi\|_2^2+\|m\|_2^2/3}\le0.071\|m\|_2.}
+\]
+Write $C=C_2 e_2+R$ with $|C_2|>0.563$ and $\|R\|_2<0.128$. The tail of $m$ beyond frequency $2$ has norm at most $\|w\|_2/(4\pi)$. Multiplying by $2\pi$ gives
+\[
+\fitmath{0.563|\langle p,s_2\rangle|
+\le0.064\|w\|_2+0.071\sqrt{\|p\|_2^2-0.75\|w\|_2^2}
+\le\sqrt{0.064^2/0.75+0.071^2}\,\|p\|_2 .}
+\]
+Therefore $|\langle p,s_2\rangle|<0.183\|p\|_2$.
+
+\subsection*{Sharpening the cosine constraint}
+
+We improve the potential estimate in the signed-area proof. For $\epsilon=\kappa-\psi'$ and $M=\|\epsilon\|_\infty$ the identities for $F$ give
+\[
+\fitmath{\|F-E_*\kappa/2\|_2^2=d^4(E/2-E_*)+E E_*^2/4\le E E_*^2/4 .}
+\]
+Since $F_*=E_*\psi'/2$, we have $\|F-F_*\|_2\le E_*(\sqrt E+0.51)/2<82$ and hence $\|\epsilon''\|_2<82+0.765(8.45+M)^2$. For any $\rho>0$, Cauchy--Schwarz on the Fourier series, using zero mean, gives
+\[
+\fitmath{M^2\le(\|\epsilon\|_2^2+\rho^{-4}\|\epsilon''\|_2^2)
+\sum_{j\ge1}\frac{2}{1+(j\pi/\rho)^4}
+\le(\|\epsilon\|_2^2+\rho^{-4}\|\epsilon''\|_2^2)\frac{\rho}{\sqrt2}.}
+\]
+The last inequality bounds the decreasing sum by the integral from zero to infinity, using $\int_0^\infty (1+x^4)^{-1}dx=\pi/(2\sqrt2)$ by partial fractions. For $\epsilon\ne0$ take $\rho^4=3\|\epsilon''\|_2^2/\|\epsilon\|_2^2$. This yields
+\[
+\fitmath{M^4\le\frac8{3\sqrt3}\|\epsilon\|_2^3\|\epsilon''\|_2,\qquad M<2.46 .}
+\]
+Indeed the substituted upper bound at $2.46$ is below $36$ and the ratio to $M^4$ decreases. Thus with $V_*=\tfrac32\psi'^2$ we now have $\|V-V_*\|_2<(3\cdot8.45+1.5\cdot2.46)0.51<14.82$.
+
+Put $a=|\langle p,e_2\rangle|/\|p\|_2$. Suppose $a\ge0.592$. As in the area proof,
+\[
+\fitmath{|\langle C,p\rangle|/\|p\|_2\ge f(a)=0.563a-0.128\sqrt{1-a^2}
+\ge f(0.592)>0.230.}
+\]
+Thus $\langle V,p\rangle$ has the sign of $\langle C,p\rangle$ since $3\cdot21.5\cdot0.230>14.82$. Two refinements of the area bound apply. The square of $\xi_2$ in that proof has only frequency $4$ besides the mean, so
+\[
+\fitmath{|\langle \xi^2,p\rangle|/\|p\|_2\le
+0.006\sqrt{1-a^2}+0.0029<0.008,}
+\]
+using $0.130^2/(2\sqrt2)<0.006$ and $(0.130+0.154)0.0102<0.0029$. The sine estimate above and absence of frequency $3$ give
+\[
+\fitmath{\|m\|_2/\|p\|_2\le G(a)=
+\pi^{-1}\sqrt{a^2/4+(1-a^2)/16+3(0.183)^2/16}.}
+\]
+Now $0.008+0.106G(a)<2f(a)/21.56$ since $G(0.592)<0.117$ and $G'\le1/(2\pi)$, $f'\ge0.563$ on the interior. By (6) of the area proof, $\langle H\rangle$ has the opposite sign to $\langle C,p\rangle$, a contradiction. Consequently $a<0.592$ and
+\[
+\fitmath{w\ne0,\qquad A=\|l\|_2\le
+\sqrt{\frac{0.592^2+0.183^2}{1-0.592^2-0.183^2}}<0.79 .}
+\]
+
+\subsection*{Two bounds on Euler coefficients}
+
+We will use
+\[
+\fitmath{\|C_{\ge6}\|_2<0.030,\qquad \|C_{\ge8}\|_2<0.010 .                    \qquad\text{(2)}}
+\]
+Here $C_{\ge j}$ denotes the projection to all frequencies at least $j$. From the reference identities, $C''=\lambda(1-3C^2)-E_* C$ and $\|C'\|_2^2=8E_*/15$. By Cauchy--Schwarz on the cosine series,
+\[
+\fitmath{\|R\|_\infty\le
+\sqrt{8E_*/15-4\pi^2 C_2^2}\sqrt{1/12-1/(2\pi^2)}<0.285,
+\qquad\|R^2\|_2<0.0365 .}
+\]
+For $j=6,8$, projection of the differential equation gives
+\[
+\fitmath{\|C_{\ge j}\|_2
+\le\frac{3\lambda}{j^2\pi^2-E_*}\|(C^2)_{\ge j}\|_2 .}
+\]
+The term $C_2^2 e_2^2$ vanishes in both projections. Multiplication by $e_2$ shifts frequencies by $\pm2$, each with coefficient $1/\sqrt2$ on the tail. Using $\sqrt2|C_2|\le\sqrt{2/3}<0.817$, we obtain for $a=\|C_{\ge6}\|_2$, $b_8=\|C_{\ge8}\|_2$
+\[
+\fitmath{a\le0.198(0.817(0.128+b_8)+0.0365),\qquad
+b_8\le0.108(2\cdot0.817a+0.0365).}
+\]
+Substitution gives (2).
+
+\subsection*{Estimates for a high-frequency tail}
+
+Split $u=v+h$ with $v=u_{[4]}$, $h=u_{\ge6}$, and set $z=\|h\|_2\le g$. Then $\|v\|_2^2=1-z^2$. For even $j\ge6$ write
+\[
+\fitmath{b_j=\sqrt{20/(j^2-16)},\qquad y_j=\|h_{[j]}\|_2/b_j,
+\qquad\sum y_j^2=g^2 .}
+\]
+Throughout this section sums run over those even indices. Since $\sum 1/(j^2-16)=25/192$ by telescoping,
+\[
+\fitmath{\|h\|_\infty\le\sqrt{2\sum b_j^2}\,g<2.284g}
+\]
+for $g>0$, with zero tail at $g=0$. For a cosine of arbitrary phase and frequency $k=2,4,6,8$ we have
+\[
+\fitmath{|\langle h^2\cos(k\pi t+\alpha)\rangle|\le d_k g^2,\qquad
+(d_2,d_4,d_6,d_8)=(0.39,0.31,0.26,0.22).                         \qquad\text{(3)}}
+\]
+Indeed the frequencies occurring here are all below the least sum $6+6$. The absolute value is therefore at most $\sum b_j b_{j+k}y_j y_{j+k}$. Cauchy--Schwarz bounds this by
+\[
+\fitmath{(\sum b_j^2b_{j+k}^2)^{1/2}(\sum y_j^2 y_{j+k}^2)^{1/2}.}
+\]
+In each chain of indices linked by steps of $k$ put alternate indices into two classes. The second sum is bounded by the product of the class sums of $y_j^2$, hence by $g^4/4$. For the first sum the terms up to $j=24$ and the remaining bound $441/(6\cdot24^3)$ give respectively upper bounds $0.599,0.367,0.254,0.188$, all less than $4d_k^2$. The remainder uses $b_j^2\le21/j^2$ for $j\ge26$ and the integral bound for a decreasing function with step two.
+
+\subsection*{Pairing with the reference potential}
+
+Set $P=u^2+ul-1$, which has zero mean. We claim
+\[
+\fitmath{\langle CP\rangle\le0.347+0.92g+0.445g^2 .      \qquad\text{(4)}}
+\]
+For products of two distinct real harmonics of norms $r,s$, each of the sum and difference frequencies has norm $rs/\sqrt2$. Therefore (2) gives
+\[
+\fitmath{\begin{aligned}
+|\langle Cv^2\rangle| &\le0.010/\sqrt2,\\
+|\langle Cvl\rangle| &\le (1/\sqrt3+0.030)A/\sqrt2,\\
+2|\langle Cvh\rangle| &\le \sqrt2(1/\sqrt3+0.010)g,\\
+|\langle Clh\rangle| &\le (0.128+0.030)Ag/\sqrt2 .
+\end{aligned}}
+\]
+For the last two estimates project $Cv$ and $Cl$ to frequencies $\ge6$. The shifted tails for $Cv$ start at indices $2$ and $10$, and for $Cl$ at indices $4$ and $8$. Finally (2), (3) imply
+\[
+\fitmath{|\langle Ch^2\rangle|
+\le\left(\sqrt{2/3}\,d_2+\sqrt2\cdot0.128\,d_4+
+0.030\cdot2.284\right)g^2 .}
+\]
+Adding proves (4).
+
+\subsection*{Controlling the perturbation}
+
+We show
+\[
+\fitmath{\|P\|_2^2
+\le1.125+2.79g+7.60g^2+12.75g^3+6.75g^4
+\le(1.062+1.32g+3.30g^2)^2 .                                      \qquad\text{(5)}}
+\]
+Expand $\langle u^4+2u^3l+u^2l^2\rangle-1$ in powers of $h$.
+
+\par\noindent\textcolor{teal}{\textbullet}\enspace The constant part is $\tfrac32(1-z^2)^2+(1-z^2)A^2-1$, since $v^3 l$ has zero integral.
+\par\noindent\textcolor{teal}{\textbullet}\enspace The term linear in $h$ pairs it with $4v^3+6v^2l+2vl^2$. Its components at frequencies $12,6,10,8$ have norms at most $2,3A,3A,A^2$ respectively, with no other contribution above $4$. By Cauchy--Schwarz the term is at most
+\[
+\fitmath{(4b_{12}^2+9A^2(b_6^2+b_{10}^2)+A^4 b_8^2)^{1/2}g\le2.79g .}
+\]
+\par\noindent\textcolor{teal}{\textbullet}\enspace The quadratic term pairs $h^2$ with $6v^2+6vl+l^2$. The mean contribution is at most $(6+A^2)z^2$. For the other terms (3) gives the bound $(6d_8+6A(d_2+d_6)+A^2d_4)g^2$. Combining with the constant part gives at most $1.125+7.60g^2+1.5g^4$.
+\par\noindent\textcolor{teal}{\textbullet}\enspace The cubic contribution is bounded by $\|(4v+2l)h\|_2\|h^2\|_2$. Its bound from (3) is
+\[
+\fitmath{\sqrt{16(1+d_8)+16A(d_2+d_6)+4A^2(1+d_4)}\cdot2.284g^3
+\le12.75g^3 .}
+\]
+\par\noindent\textcolor{teal}{\textbullet}\enspace The last term $\langle h^4\rangle$ is at most $2.284^2 g^4$.
+
+This gives the first bound in (5). For the second, subtract the quartic from the square. Its constant and linear terms are positive and the remaining terms are $g^2$ times a quadratic with positive leading coefficient and negative discriminant.
+
+\subsection*{The energy gap}
+
+As in the area estimate put $r=K-\psi'$, so $\|r\|_2^2+\|p\|_2^2<0.51^2$. We have
+\[
+\fitmath{V=\tfrac32 E_*+3\lambda C+3\psi' r+\tfrac32r^2+\tfrac12 p^2,\qquad
+\langle V\rangle\le\tfrac32 E<42.42 .}
+\]
+Since $u(u+l)=1+P$, equations (4) and (5) give
+\[
+\fitmath{\begin{aligned}
+\langle Vu(u+l)\rangle
+&\le42.42+64.68(0.347+0.92g+0.445g^2)\\
+&\quad+12.93(1.062+1.32g+3.30g^2)\\
+&\quad+0.391\big[(1.415+2.284g)(2.535+2.284g)-1\big] .
+\end{aligned}}
+\]
+Indeed $3\|\psi'\|_\infty\|r\|_2\le3\cdot8.45\cdot0.51<12.93$. The last line uses the upper bound for $P$ from $\|v\|_\infty\le\sqrt2$, $\|l\|_\infty\le0.79\sqrt2$ and the bound on $h$, since $3r^2/2+p^2/2$ is nonnegative. Subtracting from $\|u'\|_2^2=16\pi^2+20\pi^2g^2\ge157.9+197.3g^2$ proves (1).
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{Half-period reflection}\label{sec:HalfShiftSymmetry}
+\textbf{Theorem.} Every smooth closed immersed free-elastic similarity profile with turning number zero and $U=L\int k^2\,ds\le36\pi$ admits a reflection in a line through the similarity center. This reflection is realized by shifting arclength by half the period. The angular coefficient of its similarity generator vanishes. No centered inflection is assumed.
+
+This proof uses \hyperref[sec:PeriodicAngleModes]{full-period angular proximity} and the \hyperref[sec:HalfShiftEnergy]{high-frequency energy estimate}. Throughout, $t=2s/L$ and integration is normalized by $\langle f\rangle=\tfrac12\int_0^2 f(t)\,dt$. All norms without a subscript are normalized $L^2$ norms. The subscript $[j]$ denotes the whole frequency $j\pi$, including its sine and cosine. Subscripts $\mathrm e,\mathrm o$ denote the even and odd \textbf{frequencies}, equivalently the two projections for $t\mapsto t+1$.
+
+\subsection*{Coordinates and the translation terms}
+
+Use the phase and mean normalization of the full-period estimate, with tangent angle $\theta=q+m$ where $q=\theta_{\mathrm o}$, $m=\theta_{\mathrm e}$. Write
+\[
+\fitmath{T=(C,S)=(\cos\theta,\sin\theta),\quad N=JT,\quad
+x=\mathcal A T,\quad H=\det(x,T),\quad Q=x\cdot T .}
+\]
+Here $\mathcal A$ takes the periodic primitive after subtracting the mean and sets its mean to zero. On all functions its $L^2$ operator norm is $1/\pi$. On even frequencies it is $1/(2\pi)$. The corresponding $L^2$ to supremum bounds are $1/\sqrt3$ and $1/\sqrt{12}$ by Cauchy--Schwarz on the Fourier series. On odd frequencies the supremum bound is $1/2$. These bounds hold for vector functions by testing against constant unit vectors.
+
+We have placed the arclength centroid at zero, which need not be the similarity center. With $\kappa=\theta'$ the equation is
+\[
+\fitmath{F=\kappa''+\kappa^3/2=\Lambda Y,\qquad
+Y=H+hS+jC+bQ,\qquad \Lambda>0 .}
+\]
+The constants $h,j$ account for translation. In this convention $b$ is minus angular coefficient divided by dilation coefficient. The identities of \hyperref[sec:PeriodicAreaMode]{the area argument} imply
+\[
+\fitmath{F\perp S,C,Q,\qquad \Lambda<400,\qquad \|F\|<75.3 .}
+\]
+Indeed the cyclic stress identity $W'=FN$ gives both translation orthogonalities. Taking the inner product with $Jx$ and integrating gives the torque identity for this choice of origin. Thus $H-Y$ is the orthogonal projection of $H$ onto the span of $S,C,Q$.
+
+\subsection*{Bounds for the reference fields}
+
+A star refers to the Euler reference with angle $\psi$. Thus $T_*=(C_*,S_*)$, $x_*=(\xi,-\psi'/\lambda)$ and $Q_*=(\xi^2/2+C_*/\lambda)'$. The \hyperref[sec:ReturningAngleModes]{returning arc} and \hyperref[sec:PeriodicAreaMode]{area} estimates give
+\[
+\fitmath{\|C_*\|=1/\sqrt3,\quad \|S_*\|=\sqrt{2/3},\quad
+\|C_{*,[2]}\|>0.563,\quad \|x_*\|_\infty<0.423,\quad \|\xi\|_\infty<0.154 .}
+\]
+Here $C_*$ has only even cosines, $S_*$ only odd cosines, $Q_*$ only even sines and $H_*$ only odd sines. In particular these four functions are mutually orthogonal. The second harmonic of $Q_*$ has norm greater than $0.154$. In fact $\xi_{[2]}^2$ has no second harmonic and
+\[
+\fitmath{\|\xi^2-\xi_{[2]}^2\|
+\le (0.154+0.130)0.0102,\qquad
+\|Q_{*,[2]}\|\ge 2\pi(0.563)/21.56-\pi(0.284)0.0102>0.154 .}
+\]
+Also $\|H_*\|^2=\|x_*\|^2-\|Q_*\|^2\le1/(12\pi^2)+28.11/21.5^2-0.154^2<0.215^2$.
+
+From $\|T-T_*\|<0.071$ and $\|x-x_*\|\le\|T-T_*\|/\pi$ we get
+\[
+\fitmath{\|H-H_*\|,\ \|Q-Q_*\|<0.071(1/\pi+0.423)<0.053.}
+\]
+For $Z=hS+jC+bQ$ put $Z_*=hS_*+jC_*+bQ_*$. Cauchy--Schwarz gives
+\[
+\fitmath{\|Z-Z_*\|\le0.37\|Z_*\|,
+\qquad
+(0.071/0.577)^2+(0.053/0.154)^2<0.37^2 .}
+\]
+Consequently $|\langle H_*,Z\rangle|\le0.37\|H_*\|\|Z\|$, by comparing $Z$ to its projection onto the reference span. For clarity, the distance from $Z$ to the reference span divided by $\|Z\|$ is at most the sine of the angle between $Z_*$ and $Z$. This sine is at most $\|Z_*-Z\|/\|Z_*\|$ by projecting $Z_*$ onto the line through $Z$. A zero vector is trivial. Since $Z=Y-H$ is the negative projection,
+\[
+\fitmath{\|Z\|\le0.053+0.37(0.215),\qquad \|Z_*\|<0.211 .}
+\]
+Test instead against $S_*/\|S_*\|$. Since $Y\perp S$, $\|Y\|\le\|H\|<0.268$ and $H_*\perp S_*$,
+\[
+\fitmath{|h|\|S_*\|\le0.37(0.211)+0.053+0.268(0.071)/0.816,
+\qquad |h|<0.20 .                                                   \qquad\text{(1)}}
+\]
+
+\subsection*{An estimate for two support coordinates together}
+
+Suppose $p=m'\ne0$. Put $w=p-p_{[2]}$, $W=\|w\|$, $u=w/W$. The \hyperref[sec:HalfShiftEnergy]{energy estimate} gives $W>0$, $\|p_{[2]}\|\le0.79 W$ and
+\[
+\fitmath{-\langle F,u\rangle>65 W .                  \qquad\text{(2)}}
+\]
+Thus $\|p\|<1.275W$ and
+\[
+\fitmath{\|m\|\le\frac{\sqrt{0.79^2+1/4}}{2\pi}W<0.150W,\qquad
+\|m\|_\infty\le\frac{\|p\|}{\sqrt{12}}<0.148 .}
+\]
+The latter uses $\|p\|\le\|\theta'-\psi'\|<0.51$. Also $\|m\|<0.071$.
+
+Let $\tau=(\cos q,\sin q)$, $T_A=\tau\cos m$ and $T_B=J\tau\sin m$. The two terms have zero means by closure and their opposite parities under the shift composed with reflection across the horizontal axis. Put $A=\mathcal A T_A=(X_1,X_2)$ and $B=\mathcal A(\tau\sin m)$. We have $x=A+JB$. Direct expansion gives
+\[
+\fitmath{H_{\mathrm e}=\tau\cdot R,\qquad Q_{\mathrm o}=J\tau\cdot R,
+\qquad R=A\sin m-B\cos m .}
+\]
+We claim
+\[
+\fitmath{\sqrt{\|H_{\mathrm e}\|^2+\|Q_{\mathrm o}\|^2}
+=\|R\|\le0.096 W .                               \qquad\text{(3)}}
+\]
+
+First $\|T_A-T_*\|<0.061$. Indeed $q-\psi$ contains only odd frequencies and its first harmonic has norm at most $0.051(0.51)$ by the full-period estimate. The rest has norm at most $0.51/(3\pi)$. Since $\cos m\ge0$,
+\[
+\fitmath{|T_A-T_*|^2=(1-\cos m)^2+2\cos m[1-\cos(q-\psi)]
+\le m^4/4+(q-\psi)^2.}
+\]
+In particular $\|A\|_\infty<0.459$, and by the separate even and odd bounds for $\mathcal A$,
+\[
+\fitmath{\|X_1\|_\infty<0.172,\quad \|X_1\|<0.102,\qquad
+\|X_2\|_\infty<0.425 .}
+\]
+Here $X_1$ has even frequencies and $X_2$ has odd frequencies. Use $0.154+0.061/\sqrt{12}$, $(1/\sqrt3+0.061)/(2\pi)$ and $8.45/21.5+0.061/2$, respectively.
+
+The product rule yields
+\[
+\fitmath{A m-\mathcal A(T_A m)=\langle A m\rangle+\mathcal A(Ap).}
+\]
+The mean has only a horizontal component, of magnitude below $0.102(0.150)W$. Also $\|\mathcal A(X_1p)\|\le0.172(1.275)W/(2\pi)$. For the vertical component first estimate
+\[
+\fitmath{\|(X_2p)_{[1]}\|<0.214W .}
+\]
+To see this let $a_j=\|p_{[j]}\|/W$ for even $j\ge2$ and $s_i=\|(T_A\cdot(0,1))_{[i]}\|$ for odd $i$. The product of two distinct real harmonics has norm equal to the product of their norms divided by $\sqrt2$ in each of the sum and difference frequencies. Hence the desired norm divided by $W$ is at most
+\[
+\fitmath{\frac{1}{\sqrt2\pi}\left[s_1 a_2+
+\sum_{i\ge3,\ i\ {\rm odd}} s_i(a_{i-1}+a_{i+1})/i\right]
+\le \frac{0.878(0.79)+0.351\sqrt{1.79^2/9+4/25}}{\sqrt2\pi}<0.214 .}
+\]
+Indeed $s_1\le\sqrt{2/3}+0.061$, the tail norm is at most $0.29+0.061$, and $\sum_{j\ge4}a_j^2=1$. For $i\ge5$ apply the triangle inequality for the two shifted sequences. All remaining frequencies of $X_2p$ are at least three. Thus
+\[
+\fitmath{\|\mathcal A(X_2p)\|^2
+\le\frac{(0.425\cdot1.275)^2+8(0.214)^2}{9\pi^2}W^2 .}
+\]
+The mean and two primitive terms are orthogonal. Finally $|\sin m-m\cos m|\le |m|^3/3$ by integration. Subtracting $\cos m[Am-\mathcal A(T_A m)]$ from $R$ costs at most
+\[
+\fitmath{(0.459+1/\pi)(0.148)^2(0.150)W/3<0.001W .}
+\]
+Combining these estimates in quadrature for the first three terms and adding the last error proves (3).
+
+\subsection*{Projecting the even equation}
+
+Let $\Pi$ be orthogonal projection onto the span of $C_{\mathrm e},Q_{\mathrm e}$. These vectors are linearly independent. Indeed
+\[
+\fitmath{\|C_{\mathrm e}-C_*\|<0.061,\qquad
+\|Q_{\mathrm e}-Q_*\|<0.049 .}
+\]
+The first follows from $T_A$. For the second use $Q_{\mathrm e}=A\cdot T_A+(JB)\cdot T_B$, so the error is at most
+\[
+\fitmath{0.061(1/\pi+0.423)+0.071^2/\sqrt3<0.049 .}
+\]
+For any real $\alpha,\beta$ write $L=\alpha C_{\mathrm e}+\beta Q_{\mathrm e}$ and $r^2=(0.563\alpha)^2+(0.154\beta)^2$. By the orthogonal second harmonics of the reference,
+\[
+\fitmath{\|L_{[2]}\|\ge
+\left[1-\sqrt{(0.061/0.563)^2+(0.049/0.154)^2}\right]r
+>0.663\,r}
+\]
+for $r>0$.
+
+Take $L=\Pi u$, $s=\|L\|$ and $D=\sqrt{1-s^2}$. Since $\langle L,u\rangle=s^2$ and $u_{[2]}=0$, we have $\|L_{[2]}\|\le\|L-s^2u\|=sD$. Hence $r\le1.51sD$ and $D>0$, since $D=0$ would give $L=0$ despite $s=1$. Set $a=0.563|\alpha|/D$ and $c=0.154|\beta|/D$. Thus $a^2+c^2\le1.51^2s^2$.
+
+In the even equation, the $jC+bQ$ terms pair to zero with $u-L$. On the complementary part the full translation and torque identities give
+\[
+\fitmath{\langle F,L\rangle=-\langle F_{\mathrm o},\alpha C_{\mathrm o}+\beta Q_{\mathrm o}\rangle .}
+\]
+Since $|C_{\mathrm o}|,|S_{\mathrm e}|\le|\sin m|$, (1) and (3) imply
+\[
+\fitmath{\begin{aligned}
+|\langle F,u\rangle|
+&\le400D(\|H_{\mathrm e}\|+0.20\|m\|)
++75.3(|\alpha|\|m\|+|\beta|\|Q_{\mathrm o}\|)\\
+&\le400DW\left(0.030+0.051a+0.096\sqrt{1+1.50c^2}\right)\\
+&\le400DW\left(0.030+0.105\sqrt{1+3.43s^2}\right).
+\end{aligned}}
+\]
+The second inequality uses Cauchy--Schwarz on the pair in (3), with $(75.3/(400\cdot0.154))^2<1.50$. The third uses $0.096^2+0.051^2/1.50<0.105^2$. Since $(1-s^2)(1+3.43s^2)\le4.43^2/(4\cdot3.43)$, this is less than $63W$, contradicting (2).
+
+We conclude $p=0$ and so $m=0$ by its mean. Now $T(t+1)$ is the horizontal reflection of $T(t)$ and the same holds for $x$ by its zero mean. The even-frequency parts of $F,H,S$ vanish. The independence of $C_{\mathrm e},Q_{\mathrm e}$ proved above uses only angular proximity and therefore still holds. It gives $j=b=0$, so the similarity center lies on this reflection axis. Indeed, a center $(r_1,r_2)$ in the centroid coordinates gives $h=-r_1-br_2$ and $j=r_2-br_1$. This proves the theorem. The \hyperref[sec:OddFrequencyReflection]{second reflection argument} uses this conclusion to obtain an inflection at the center. See the \hyperref[sec:LeastNoncircle]{classification theorem}.
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{The second reflection}\label{sec:OddFrequencyReflection}
+\textbf{Theorem.} In the setup of \hyperref[sec:HalfShiftEnergy]{the half-period estimate}, suppose
+\[
+\fitmath{\theta(t+1)=-\theta(t).}
+\]
+Then the angular coefficient vanishes, $\theta(-t)=\theta(t)$, and the curve has an inflection at the similarity center. Consequently the \hyperref[sec:AnalyticCentered]{centered dilation theorem} identifies it with the once-covered Bernoulli lemniscate up to similarity.
+
+Use normalized integration $\langle f\rangle=\tfrac12\int_0^2 f$, $e_j=\sqrt2\cos(j\pi t)$, $s_j=\sqrt2\sin(j\pi t)$. Continue to write $\mathcal A$ for the zero-mean periodic primitive. The coordinates of $\mathcal A\tau$ for $\tau=(\cos\theta,\sin\theta)$ have even and odd frequencies respectively. Write
+\[
+\fitmath{x=\mathcal A\tau+(c,c_y),\qquad
+F=\kappa''+\kappa^3/2=d^4(H-bQ),\qquad H=\det(x,\tau),\quad Q=x\cdot\tau.}
+\]
+The even-frequency part of this equation reads $0=-c_y\cos\theta-b(x-(0,c_y))\cdot\tau$. If $b\ne0$, the distance of $x$ to $(-c_y/b,c_y)$ is constant, impossible for a regular closed curve of turning number zero. Thus $b=0$ and $c_y=0$.
+
+In what follows subscripts $\mathrm e,\mathrm o$ denote \textbf{reflection} parity under $t\mapsto-t$. Set
+\[
+\fitmath{q=\theta_{\mathrm e},\qquad m=\theta_{\mathrm o},\qquad K=q',\quad p=m',
+\qquad V=\tfrac32 K^2+\tfrac12 p^2 .}
+\]
+By the choice of phase, $m$ has only odd sine modes of frequencies at least $3$, so $p$ has only odd cosine modes of frequencies at least $3$. We aim to show $p=0$ using
+\[
+\fitmath{p''+Vp=d^4 H_{\mathrm e}.                      \qquad\text{(1)}}
+\]
+
+\subsection*{A small improvement in angular proximity}
+
+Put $\eta=\theta-\psi$ for the \hyperref[sec:PeriodicAngleModes]{Euler reference}, $P_0=\|\eta'\|_2$ and $X=\|\eta\|_2^2$. Using equation (1) of the full-period proof and its preliminary bounds, $X<0.005$, $P_0^2\ge39.34X$ and
+\[
+\fitmath{|\langle\eta,e_1\rangle|\le
+\left(0.381/(3\pi)+0.656\sqrt{0.005/39.34}\right)P_0\le0.048P_0 .}
+\]
+As frequency $2$ is absent,
+\[
+\fitmath{X\le (1/(9\pi^2)+8\cdot0.048^2/9)P_0^2\le0.01331P_0^2 .}
+\]
+Using $P_0^2\le0.165+21.56X$ and the supremum estimate of the same proof gives
+\[
+\fitmath{P_0<0.482,\quad X<0.0031,\quad
+\sqrt X<0.056,\quad\|\eta\|_\infty<0.21 .             \qquad\text{(2)}}
+\]
+
+\subsection*{A lower bound on the left of (1)}
+
+Assume $\sigma=\|p\|_2>0$. Set $u=p/\sigma=v+h$ with $v$ its projection onto $e_3$. Use
+\[
+\fitmath{g^2=\sum_{j=5,7,\ldots}\frac{j^2-9}{16}\langle h,e_j\rangle^2,\qquad g\ge0 .}
+\]
+We prove
+\[
+\fitmath{\|u'\|_2^2-\langle Vu^2\rangle
+\ge37.88-64.13g+84.24g^2>25.6 .                        \qquad\text{(3)}}
+\]
+
+We first record the sign of a reference coefficient. Write $C=\cos\psi$, $C_j=\langle C,e_j\rangle$. We have $C_2<-0.563$ since $C$ increases on $[0,1/2]$ and the \hyperref[sec:ReturningAngleModes]{returning arc estimate} gives its magnitude. The \hyperref[sec:HalfShiftEnergy]{half-period estimate} gives $\|C_{\ge4}\|_2<0.128$, $\|C_{\ge6}\|_2<0.030$, $\|C_{\ge8}\|_2<0.010$. Projecting $C''=\lambda(1-3C^2)-E_* C$ gives
+\[
+\fitmath{C_j=\frac{3\lambda}{j^2\pi^2-E_*}\langle C^2,e_j\rangle \qquad (j\ge2).}
+\]
+The product rule for cosines yields
+\[
+\fitmath{\begin{aligned}
+\langle C^2,e_4\rangle
+&\ge0.563^2/\sqrt2-\sqrt{2/3}\cdot0.030-\sqrt2\cdot0.128\cdot0.010 ,
+& C_4&>0.098,\\
+\langle C^2,e_6\rangle
+&\le\sqrt2[-0.563(0.098-0.010)+0.128\cdot0.010],
+& C_6&<-0.013 .
+\end{aligned}}
+\]
+Indeed the terms other than the indicated low products are bounded by $\sqrt2\sum_{j\ge4}|C_j C_{j+k}|$ for $k=4,6$. In particular $C_6/\sqrt2<-0.008$.
+
+For odd $j\ge5$ write $b_j^2=16/(j^2-9)$. Then $\sum b_j^2=16(1/2+1/4+1/6)/6$ by telescoping. Thus
+\[
+\fitmath{\|h\|_2\le g,\quad \|h\|_\infty\le2.212g,\qquad
+|\langle h^2\cos(k\pi t)\rangle|\le d_k g^2,\quad
+(d_2,d_4,d_6)=(0.373,0.288,0.236).}
+\]
+For the last estimates use the two-class bound of (3) in the half-period proof. Indeed $\sum b_j^2b_{j+k}^2<4d_k^2$. The sums through $j=25$ plus $289/(6\cdot25^3)$ are below $0.5565,0.3300,0.2227$ respectively, using $b_j^2\le17/j^2$ from $j=27$ on.
+
+Put $P=u^2-1$. The coefficient estimates above give
+\[
+\fitmath{\begin{aligned}
+\langle CP\rangle
+&\le -0.008(1-\|h\|_2^2)+\sqrt2(1/\sqrt3+0.010)g\\
+&\quad+\left(\sqrt{2/3}\,d_2+\sqrt2\cdot0.128\,d_4+0.030\cdot2.212\right)g^2\\
+&\le-0.008+0.831g+0.432g^2 .
+\end{aligned}}
+\]
+Here $2\langle Cvh\rangle$ uses the projection of $Cv$ onto frequencies at least $5$, with the two shifted coefficient sequences starting at $2$ and $8$. Also
+\[
+\fitmath{\|P\|_2^2=\langle u^4\rangle-1
+\le0.5+0.943g+4.44g^2+9.86g^3+6.40g^4
+\le(0.71+0.67g+3.6g^2)^2 .}
+\]
+To see this, the constant part is $1.5(1-\|h\|_2^2)^2-1$, the linear part at most $2b_9g$, and the quadratic part at most $6\|h\|_2^2+6d_6g^2$. The cubic term is bounded by $4\|vh\|_2\|h^2\|_2\le4\sqrt{1+d_6}\cdot2.212g^3$. The last term is at most $2.212^2g^4$. The square majorant follows by expansion, with a positive quadratic after removing the constant and linear terms of the difference and dividing by $g^2$.
+
+With $r=K-\psi'$ we have $\|r\|_2^2+\|p\|_2^2=P_0^2$. Expanding $V=\tfrac32E_*+3\lambda C+3\psi'r+\tfrac32r^2+\tfrac12 p^2$ and using $\langle P\rangle=0$ gives
+\[
+\fitmath{\begin{aligned}
+\langle Vu^2\rangle
+&\le42.42-64.5\cdot0.008+64.68(0.831g+0.432g^2)\\
+&\quad+12.22(0.71+0.67g+3.6g^2)
++0.349[(1.415+2.212g)^2-1] .
+\end{aligned}}
+\]
+Indeed $\langle V\rangle\le1.5E$, $3\|\psi'\|_\infty P_0<12.22$ and $1.5P_0^2<0.349$. Subtracting this from $\|u'\|_2^2=9\pi^2+16\pi^2g^2\ge88.82+157.9g^2$ gives (3).
+
+\subsection*{Removing the translation}
+
+Let $S=\sin\psi$, $s=\sin\theta$, $T_q=(\cos q,\sin q)$, $N_q=JT_q$ and
+\[
+\fitmath{x_A=\mathcal A(T_q\cos m),\qquad x_B=\mathcal A(N_q\sin m).}
+\]
+Here $x_A$ is odd and $x_B$ is even under reflection. Define $H_A=\det(x_A,T_q)$, $Q_A=x_A\cdot T_q$. Then
+\[
+\fitmath{H_{\mathrm e}=Q_A\sin m-x_B\cdot N_q\cos m+c s_{\mathrm e}.}
+\]
+Since $F N$ is a periodic derivative, $\langle F,s\rangle=0$. Use
+\[
+\fitmath{\rho=\frac{\langle u,s_{\mathrm e}\rangle}{\|s_{\mathrm e}\|_2^2},
+\qquad U=u-\rho s_{\mathrm e},\qquad \|U\|_2\le1 .}
+\]
+We have $|\rho|<0.522$. Indeed $\|s_{\mathrm e}-S\|_2<0.056$ and $\|S\|_2^2=2/3$. For a vector $v$ of distance at most $\delta<\|S\|_2$ from $S$ the inversion $v/\|v\|_2^2$ lies in the ball with center $S/(\|S\|_2^2-\delta^2)$ and radius $\delta/(\|S\|_2^2-\delta^2)$, as is seen by squaring. Since $u\perp e_1$, the bound follows from $(0.29+0.056)/(2/3-0.056^2)<0.522$.
+
+Consequently
+\[
+\fitmath{\langle F,u\rangle=d^4\langle Q_A\sin m-x_B\cdot N_q\cos m,U\rangle
+-\rho\langle F_{\mathrm o},s_{\mathrm o}\rangle .        \qquad\text{(4)}}
+\]
+Recall that $d^4<400$ and $\|F\|_2<75.3$. Since $m$ has only odd sine modes starting at $3$,
+\[
+\fitmath{\|m\|_2\le\sigma/(3\pi),\qquad
+\|m\|_\infty\le\sqrt{1/4-2/\pi^2}\,\sigma<0.218\sigma .}
+\]
+Thus the last term of (4) has magnitude at most $0.522\cdot75.3\,\sigma/(3\pi)<4.18\sigma$, since $s_{\mathrm o}=\cos q\sin m$.
+
+\subsection*{The term involving the tangent coordinate}
+
+We have $\langle K,H_A\rangle=\langle\cos m\rangle\ge1-X/2>0.9984$ by integrating $Q_A'=\cos m-KH_A$. The first coordinate of $T_q\cos m$ is the even part of $\cos\theta$. It has only frequencies $\ge2$ by closure and half-period symmetry, and its norm is at least $1/\sqrt3-0.056$ by (2). Therefore
+\[
+\fitmath{\|Q_A\|_2^2=\|x_A\|_2^2-\|H_A\|_2^2
+\le[1-0.75(1/\sqrt3-0.056)^2]/\pi^2-0.9984^2/(9\pi)<0.214^2 .}
+\]
+In (4) the projection correction $d^4\rho\langle Q_A\sin m,s_{\mathrm e}\rangle$ thus has magnitude at most $400\cdot0.522\cdot0.214\,\sigma/(3\pi)<4.75\sigma$.
+
+The principal part has a favorable sign in the reference geometry. Write $x_*=(\xi,-\psi'/\lambda)$ as in \hyperref[sec:PeriodicAreaMode]{the signed-area proof} and $H_*=\det(x_*,(\cos\psi,\sin\psi))$. Then
+\[
+\fitmath{\psi'H_*=\psi'\xi\sin\psi+(E_*/\lambda+2C)C\ge -E_*^2/(8\lambda^2)>-0.215 .}
+\]
+On $(0,1/2)$ one has $\psi'<0$, $\sin\psi>0$ and $\xi<0$, since $\xi'=C$ is increasing there with zero integral. The other quarters give the same product by symmetry. Since $x_A-x_*$ is the zero-mean primitive of an $L^2$ error below $0.056$, its supremum norm is at most $0.056/\sqrt3$ by Fourier Cauchy--Schwarz. Thus $\|x_A\|_\infty<0.456$ and
+\[
+\fitmath{\|H_A-H_*\|_2\le0.056/\pi+0.423\cdot0.056<0.042,\qquad
+\|KH_A-\psi'H_*\|_2\le0.482\cdot0.456+8.45\cdot0.042<0.575 .}
+\]
+After integration by parts,
+\[
+\fitmath{\begin{aligned}
+d^4\langle Q_A\sin m,u\rangle
+&=d^4\langle(KH_A-\cos m)(1-\cos m)\rangle/\sigma\\
+&\ge-200\left[\frac{1.215}{(3\pi)^2}+
+\frac{0.575\cdot0.218}{3\pi}\right]\sigma
+>-5.40\sigma .
+\end{aligned}}
+\]
+
+\subsection*{The primitive term}
+
+The first mode of $x_B$ needs separate treatment. Let
+\[
+\fitmath{f=\frac{3\pi}{\sigma}N_q\sin m,\qquad z=N_q\cos m\,U,\qquad
+a=\langle f_y,s_1\rangle,\quad b_1=\langle z_y,e_1\rangle}
+\]
+with $y$ denoting the second coordinate. Both vector norms in $L^2$ are at most one. The first coordinates have even frequencies, and the second coordinates have odd frequencies. In addition $f$ is odd and $z$ even under reflection. Since $\mathcal A s_1=-e_1/\pi$ and the primitive operator on the remaining modes of $f$ has norm at most $1/(2\pi)$,
+\[
+\fitmath{\pi\langle\mathcal A f,z\rangle
+\le -ab_1+\tfrac12\sqrt{(1-a^2)(1-b_1^2)}
+\le\tfrac12+(a-b_1)^2/8 .                                         \qquad\text{(5)}}
+\]
+The last inequality uses the arithmetic-geometric mean inequality and discards $-3(a+b_1)^2/8$.
+
+We check $|a-b_1|<0.69$. Write $u_j=\langle u,e_j\rangle$. Then $3\pi m/\sigma=\sum_{j\ge3}(3/j)u_j s_j$ over odd indices. Replace $\cos q\operatorname{sinc}m$ in $a$ by $C$, where $\operatorname{sinc}v=\sin v/v$ with value $1$ at zero. The resulting error is at most $\sqrt2\cdot0.056+0.21^2/6$ by (2). In $b_1$ replace $U$ by $u$ with error at most $0.522/2$ since $|\cos q\cos m\,s_{\mathrm e}|\le1/2$, then replace $\cos q\cos m$ by $C$ with error at most $\sqrt2\cdot0.056$. For the two reference expressions the difference is
+\[
+\fitmath{\sum_{j\ge3}\frac{u_j}{\sqrt2}
+\big[(3/j-1)C_{j-1}-(3/j+1)C_{j+1}\big].}
+\]
+The term at $3$ has coefficient bounded by $\sqrt2\cdot0.128$. For $j\ge5$ the coefficient vector has norm at most $(0.128+1.6\cdot0.030)/\sqrt2$. Thus the absolute difference, including the errors, is at most
+\[
+\fitmath{\sqrt{2\cdot0.128^2+(0.128+1.6\cdot0.030)^2/2}
++2\sqrt2\cdot0.056+0.21^2/6+0.522/2<0.69 .}
+\]
+From (5) it follows that
+\[
+\fitmath{d^4\langle x_B\cdot N_q\cos m,U\rangle
+\le\frac{400}{3\pi^2}\left(\tfrac12+0.69^2/8\right)\sigma<7.56\sigma .}
+\]
+
+\subsection*{Conclusion}
+
+The four estimates in (4) give
+\[
+\fitmath{\langle F,u\rangle>-(4.18+4.75+5.40+7.56)\sigma>-22\sigma .}
+\]
+Equation (1) and integration by parts instead give $\langle F,u\rangle<-25.6\sigma$ by (3). This contradiction proves $p=0$. Thus $m=0$ by zero mean, $\theta$ is even, and $x_B=0$. Now $F$ is odd and $H_{\mathrm e}=c s_{\mathrm e}$, so $c=0$. Hence $x(0)=0$ by oddness of $x_A$, and $\kappa(0)=0$ by evenness of $\theta$. This is the required centered inflection.
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{Comparison in turning angle}\label{sec:AnalyticCentered}
+\textbf{Theorem.} Let $X$ be a smooth closed immersed planar pure dilation profile for free elastic flow. Suppose some inflection lies at the dilation center and
+\[
+\fitmath{U=L\int_0^L k^2\,ds\le36\pi .}
+\]
+Then $X$ is a once-covered Bernoulli lemniscate, up to similarity. There is no force sign or reflection hypothesis.
+
+\subsection*{One curvature lobe on a half period}
+
+Move the center to the origin. Scale the curve by $a^{1/4}$ when the dilation coefficient is $a>0$. Write $\tau$ for the unit tangent and $N=J\tau$. The normalized equation reads
+\[
+\fitmath{F=k_{ss}+k^3/2=-X\cdot N .}
+\]
+Set $X(0)=0$, $k(0)=0$. Uniqueness of the smooth arclength system for $(X,\tau,k,k_s)$ gives $X(-s)=-X(s)$, $k(-s)=-k(s)$. Thus for $d=L/2$ we have $X(d)=0$, $k(d)=0$, and $B=\int_0^d k^2\,ds$ satisfies $d B=U/4\le9\pi$. Both zeros are simple since zero slope there would give a straight line by uniqueness.
+
+Consider the first arc up to a further curvature zero. Reflect so that $k>0$ before this zero. Measure $\theta$ from its initial tangent with $\theta_s=k$. If the turn up to that zero were at most $\pi$, throughout its interior we would have
+\[
+\fitmath{F(s)=\int_0^s\sin(\theta(s)-\theta(r))\,dr>0,\qquad
+\frac{d}{ds}\left(k_s\sin\theta-\tfrac12 k^2\cos\theta\right)=F\sin\theta>0.}
+\]
+The quantity in parentheses starts at zero and ends nonpositive, a contradiction. Hence the first lobe turns by more than $\pi$. The same holds in absolute value from the other end by reversal. If there were any interior zero, the two lobes would have disjoint interiors. This contradicts
+\[
+\fitmath{\left(\int_0^d |k|\,ds\right)^2\le dB\le9\pi<4\pi^2.}
+\]
+This exclusion alone works up to $U=16\pi^2$. We now have $k>0$ on $(0,d)$ with $\pi<T=\theta(d)\le\sqrt{9\pi}<2\pi$.
+
+The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/CenteredHalfSign.md}{half-period reduction} has been checked in Lean.
+
+\subsection*{A short interval for the turn}
+
+Let $m=\sin^2(T/4)>1/2$. Closure gives $\int_0^d\cos(\theta-T/2)\,ds=0$. Cauchy--Schwarz applied to $k$ and $\sqrt{\cos(\theta-T/2)-\cos(T/2)}$ gives
+\[
+\fitmath{I^2\le dB(2m-1),\qquad
+I=\int_{-T/2}^{T/2}\sqrt{\cos u-\cos(T/2)}\,du
+=4\sqrt2\,m\int_0^{\pi/2}\frac{\cos^2 r}{\sqrt{1-m\sin^2 r}}\,dr.}
+\]
+The last substitution is $\sin(u/2)=\sqrt m\sin r$ on the positive half. The binomial expansion has nonnegative terms. Keeping terms through degree 12 gives $I\ge\sqrt2\pi P(m)$ where
+\[
+\fitmath{P(m)=\sum_{j=0}^{12}\frac{\binom{2j}{j}^2}{16^j(j+1)}m^{j+1}.}
+\]
+Indeed $\int_0^{\pi/2}\sin^{2j}r\cos^2r\,dr$ starts at $\pi/4$ and successive terms have ratio $(2j+1)/(2j+4)$ by integration by parts.
+
+Thus $2\pi P^2\le9(2m-1)$. The derivative of $P/\sqrt{2m-1}$ has the sign of $H=(2m-1)P'-P$ and $H'=P'+(2m-1)P''>0$. Two rational evaluations suffice. With $D=2(3.14159)P^2-9(2m-1)$ they give
+\[
+\fitmath{H(39/50)<-1/10,\qquad H(7/8)>3/25,\qquad
+D(39/50)>0.016,\qquad D(7/8)>0.007 .}
+\]
+Consequently $39/50<m<7/8$. Since $\sin^2(4.32/4)<39/50$ and $\sin^2(4.85/4)>7/8$ (use the degree 10 lower and degree 12 upper cosine polynomials at $2.16$ and $2.425$, respectively), it follows that
+\[
+\fitmath{4.32<T<4.85,\quad |\sin T|>0.9,\quad
+5/12\le z=(\pi/T)^2\le53/100,\quad
+-1/2\le \Omega^2-9/4\le3/20,\qquad \Omega=T/\pi .}
+\]
+Here $3.14159<\pi<3.14160$ and $|T-3\pi/2|<0.4$ suffice.
+
+\subsection*{A comparison pair with small residuals}
+
+Use $\theta$ as independent variable and primes for its derivatives. Write $E=k^2/2$. We have
+\[
+\fitmath{E''+E=F/k,\qquad F''+F=1/k,\qquad E'=k_s,\qquad F'=X\cdot\tau .}
+\]
+Both $E,F$ vanish at the ends and have bounded first derivatives. The simple zeros in arclength make $k$ comparable to the square root of the angular distance to the nearer end. Also $\int_0^T k\,d\theta=B$ and $\int_0^T k^{-1}\,d\theta=d$.
+
+Put $S=\sin(\theta/\Omega)$, $t=\sqrt S$, and define
+\[
+\fitmath{b=\frac{4}{3z},\quad \alpha=3-b\in[-1/5,49/100],\quad
+\ell=\frac{\alpha}{1-z},\qquad A=\frac{\sqrt{(10+\alpha)/12}}{1-z}.}
+\]
+Compare against
+\[
+\fitmath{E_c=A S,\qquad K=\sqrt{2A S},\qquad F_c=\frac{bS^{3/2}+\ell S}{\sqrt{2A}} .}
+\]
+The correction proportional to $S$ allows a nonzero endpoint derivative of $F_c$. Only its value is needed there. Using $2A^2(1-z)=b+7\ell/6$ and $(1-z)(b+\ell)=5/3$ gives
+\[
+\fitmath{\rho=F_c/K=\frac{b t^2+\ell t}{2A},\qquad
+r_1=E_c''+E_c-F_c/K=\frac{\ell}{2A}(7t^2/6-t),\qquad
+r_2=K(F_c''+F_c)-1=\alpha t^3(1-t).}
+\]
+
+\subsection*{The integrated determinant}
+
+Set $u=E-E_c$, $v=F-F_c$, $q=u''+u$ and $h=2/[kK(k+K)]$. Then $1/k-1/K=-hu$ and
+\[
+\fitmath{q=v/k-h F_c u-r_1,\qquad v''+v=-hu-r_2/K .}
+\]
+The derivative of $v u'-u v'$ is $v q-u(v''+v)$. The determinant vanishes at the ends, so substituting $v=k(q+hF_c u+r_1)$ gives
+\[
+\fitmath{0=\int_0^T\left[kq^2+khF_c u q+h u^2+k r_1 q+(r_2/K)u\right]\,d\theta .}
+\]
+All integrals converge. In particular $u,v$ vanish at least linearly in the angular distance and $q$ is bounded. Completing the square in $u$ yields
+\[
+\fitmath{\int k(1-kh F_c^2/4)q^2\le
+\int k |r_1-\rho r_2/2|\,|q|+\int\frac{r_2^2}{4hK^2}.}
+\]
+The coefficients satisfy
+\[
+\fitmath{khF_c^2/4\le\rho^2/2\le\frac{25}{6(10+\alpha)}\le\frac37,\quad
+|r_2|\le\frac{27}{256}|\alpha|\le0.106|\alpha|,\quad
+|r_1-\rho r_2/2|\le\frac{|\ell|}{8A}\le0.139|\alpha| .}
+\]
+Indeed $|(1-z)(bt^2+\ell t)|=|(5/3)t^2+\alpha t(1-t)|\le5t/3$. After factoring $\ell/(2A)$ the last residual has bracket
+\[
+\fitmath{7t^2/6-t-(1-z)A\rho\,t^3(1-t).}
+\]
+It is at least $7t^2/6-t-t^4(1-t)\ge t^2-t\ge-1/4$ since $t^2(1-t)\le4/27$. It is at most $1/6+(5/6)(256/3125)<1/4$.
+
+Let $M=\sup |u|/(AS)$ on the open arc and $Y^2=\int k q^2$ with $Y\ge0$. The endpoint behavior gives $M<\infty$. Since $k/K\le\sqrt{1+M}$ and $1/(4hK^2)=k(1+k/K)/8$, Cauchy--Schwarz gives
+\[
+\fitmath{\frac47Y^2\le0.139|\alpha|\sqrt B\,Y+
+\frac{0.106^2}{8}\alpha^2 B(1+\sqrt{1+M}).                       \qquad\text{(1)}}
+\]
+
+\subsection*{Closing the estimate}
+
+The Dirichlet kernel of $\partial_\theta^2+1$ is
+\[
+\fitmath{G(\theta,\varphi)=-\frac{\sin(\min(\theta,\varphi))\,\sin(T-\max(\theta,\varphi))}{\sin T}.}
+\]
+It satisfies $|G|\le\Omega S/|\sin T|$. In fact when $w=\min(\theta,T-\theta)\le\pi/2$, the factor nearest that end has absolute value at most $\sin w\le\Omega\sin(w/\Omega)$. For $w\ge\pi/2$ use $1\le\Omega\sin(\pi/(2\Omega))$. Thus $u=\int Gq$ and $\int|q|\le\sqrt d\,Y$ imply
+\[
+\fitmath{M\le\frac{\Omega\sqrt d}{A|\sin T|}Y .}
+\]
+If $Y=0$ then $M=0$. Otherwise divide (1) by $Y^2$, multiply by $M^2$, and use this bound on $M/Y$ to find
+\[
+\fitmath{\frac47 M^2\le0.139 R M+\frac{0.106^2}{8}R^2(2+M/2),\qquad
+R=\frac{\Omega\sqrt{dB}\,|\alpha|}{A|\sin T|}
+\le\frac{5.32}{0.9}\frac{|\alpha|(5-3\alpha)}{\sqrt{(3-\alpha)(10+\alpha)}} .}
+\]
+Here $\sqrt{1+M}\le1+M/2$. For nonnegative $\alpha$ in the given interval the numerator increases and the denominator decreases. For negative $\alpha$ the bound is below $1.3$ by direct substitution of the extreme factors. Consequently $R\le1.51$ for $\alpha\le1/3$ and $R\le2$ above $1/3$. Substitution of $0.45$ and $0.55$ respectively into the quadratic gives a strict reverse inequality, so
+\[
+\fitmath{M<0.45\quad(\alpha\le1/3),\qquad M<0.55\quad(\alpha>1/3).}
+\]
+With $A_0^2=2/[3z(1-z)]$ we conclude
+\[
+\fitmath{f=\frac{E}{A_0S}\ge(1-M)\sqrt{\frac{10+\alpha}{10-6\alpha}}>\frac12 .}
+\]
+For the two ranges the lower bounds are $0.55\sqrt{9.8/11.2}$ and $0.45\sqrt{(31/3)/8}$.
+
+The \hyperref[sec:HalfArcContraction]{half-arc contraction} now forces $T=3\pi/2$ and $E=A_0 S$. It also reconstructs the Bernoulli leaf. Central inversion supplies its other leaf and the two open half periods have no other curvature zero. This proves the theorem.
+
+\par\Needspace{.36\textheight}\vspace{8pt}\section{The half-arc contraction}\label{sec:HalfArcContraction}
+Normalize the dilation coefficient of a pure planar expander to one. Consider a smooth arc from the origin back to the origin, with $k>0$ on its interior, $k=0$ at its endpoints and simple curvature zeros there. Write $F=k_{ss}+k^3/2=-X\cdot N$ and let $T$ be its total turn. The letter $s$ in this first formula denotes arclength. In the rest of the proof use the rescaled tangent angle $x=\pi\theta/T$, and abbreviate
+\[
+\fitmath{s=\sin x,\quad y=\cos x,\quad \Omega=T/\pi,\quad
+\mu=\Omega^2-9/4,\quad c=\Omega^2-1.}
+\]
+Define the reference functions on $[0,\pi]$ by
+\[
+\fitmath{E_*=A_0 s,\quad k_*=\sqrt{2E_*},\quad F_*=B_0 s^{3/2},
+\qquad A_0^2=\frac{2\Omega^4}{3c},\qquad
+B_0=\sqrt2 A_0^{3/2}\frac{c}{\Omega^2}}
+\]
+with positive constants. Set $E=k^2/2$, $f=E/E_*$ and $g=F/F_*$.
+
+\textbf{Theorem.} If $-1/2\le\mu\le3/20$ and $f\ge1/2$ throughout the open arc, then $T=3\pi/2$ and $f=g=1$ identically. Thus the arc is the Bernoulli leaf. There is no assumed force sign, upper bound on $f$ or symmetry.
+
+The reference $A_0$ is fixed by the formulas above, independently of any auxiliary comparison function used to obtain the lower bound for $f$. For example, with $z=\Omega^{-2}\in[5/12,53/100]$ and $\alpha=3-4/(3z)$, the possible auxiliary choice $A^2=(10+\alpha)/(12(1-z)^2)$ satisfies
+\[
+\fitmath{A/A_0=\sqrt{(10+\alpha)/(10-6\alpha)} .}
+\]
+For the alternative choice $A^2=(5/3+\alpha/5)/(2(1-z)^2)$ the ratio is instead $\sqrt{(5/3+\alpha/5)/(5/3-\alpha)}$. In both cases $|E-A s|\le M A s$ implies $f\ge (1-M)A/A_0$.
+
+\subsection*{The equations and a bound for the force}
+
+In tangent angle the equations are
+\[
+\fitmath{E_{\theta\theta}+E=F/k,\qquad F_{\theta\theta}+F=1/k.}
+\]
+The second equation follows from $F_\theta=X\cdot T_{\rm tan}$, where $T_{\rm tan}$ is the unit tangent. Substitution gives, with primes in $x$,
+\[
+\fitmath{(s^2 f')'=c s^2(g/\sqrt f-f),\qquad
+(s^3 g')'=\tfrac34s(f^{-1/2}-g)-\mu s^3 g .                     \qquad\text{(1)}}
+\]
+At either simple centered inflection, with inward arclength $u$ and $Q$ the projection of $X$ onto the inward tangent, the equations are
+\[
+\fitmath{k_{uu}=F-k^3/2,\qquad F_u=kQ,\qquad Q_u=1-kF.}
+\]
+Here $k,F$ retain the signs from the original orientation. At the right endpoint the changes of sign in the derivative and the tangent projection cancel. The data are $k=F=Q=0$ and $k_u=p>0$. The equations give $k=pu+O(u^5)$, $F=pu^3/3+O(u^7)$ and inward angle $pu^2/2+O(u^6)$. The regular analytic system is invariant under simultaneous reversal of $u,k,F,Q$. By uniqueness $k,F,Q$ are odd and the inward angle is even in $u$. Consequently $f,g$ extend smoothly to the endpoints. After cancellation their expressions are analytic functions of $u^2$, itself an analytic function of the inward angle. The displayed orders eliminate the linear terms in $u^2$, giving $f',g'=O(s)$.
+
+On $0<x\le\pi/2$ the function $Y=s^{3/2}g$ solves
+\[
+\fitmath{Y''+\Omega^2Y=\tfrac34s^{-1/2} f^{-1/2},\qquad Y(0)=Y'(0)=0.}
+\]
+Its Green kernel $\sin(\Omega(x-t))/\Omega$ is positive for $0<t<x\le\pi/2$, as $\Omega<2$. The forcing is integrable at zero, so variation of constants applies by starting at a positive point and passing to zero. Thus $g>0$ on this half, and reversal gives the same on the other half. Put $m=1/2$. With $\widehat Y=s^{3/2}$,
+\[
+\fitmath{(\sqrt m Y-\widehat Y)''+\Omega^2(\sqrt m Y-\widehat Y)
+\le -\mu s^{3/2}.}
+\]
+The same kernel is bounded above by $x-t$. Using $\sin t\le t$ and $x/\sin x\le\pi/2$ we obtain
+\[
+\fitmath{\int_0^x(x-t)(\sin t)^{3/2}dt\le\tfrac4{35}x^{7/2}
+\le\tfrac35(\sin x)^{7/2}.}
+\]
+The last numerical inequality follows from $\pi<22/7$. Consequently, on the whole arc,
+\[
+\fitmath{0<g\le K/\sqrt m,\qquad K=1+\tfrac35(-\mu)_+.       \qquad\text{(2)}}
+\]
+
+\subsection*{Symmetry from a determinant}
+
+We have $F_*/k_*=\rho s$, with $\rho^2=2c/3$. Throughout this parameter range $\rho K<1$. For $\mu\ge0$ this follows from $c\le7/5$. For $t=-\mu>0$,
+\[
+\fitmath{6\rho^2K^2=(5-4t)(1+3t/5)^2\le5+2t-3t^2<6.}
+\]
+Hence $0<F/k\le \rho K/m<2$.
+
+Compare the arc with its reversal $(\widetilde E,\widetilde F)(x)=(E,F)(\pi-x)$ and put $u=E-\widetilde E,\ v=F-\widetilde F,\ b=2/(k\widetilde k(k+\widetilde k))$. In the original turn variable,
+\[
+\fitmath{(v u_\theta-u v_\theta)_\theta
+=v^2/k+b u^2-b\widetilde F u v.                               \qquad\text{(3)}}
+\]
+One can interchange both arcs at each point on the right, since the left side is unchanged. Use the ordering $\widetilde k\le k$. Since $\widetilde F^2<4\widetilde k^2\le2\widetilde k(k+\widetilde k)$, this quadratic form is positive definite. At both endpoints the determinant tends to zero, since $E,F$ vanish and their first angular derivatives are bounded. It follows that $u=v=0$ throughout. In particular $f'(\pi/2)=g'(\pi/2)=0$.
+
+\subsection*{A differentiated system on the half arc}
+
+On $[0,\pi/2]$ let $A=-f'$, $G=g'$ and $V=s^{5/2}G$. Differentiating (1) gives
+\[
+\fitmath{\begin{aligned}
+(\mathcal L-\gamma) A&=cG/\sqrt f,
+&\mathcal L A&=-A''-2\cot x\,A'+2\csc^2 x\,A,\qquad
+\gamma=c(1+g/(2f^{3/2})),\\
+V''+(\mu+1/4)V&=\sqrt s\left[\tfrac38 A/f^{3/2}-2\mu s y\,g\right].
+\end{aligned}                                                        \qquad\text{(4)}}
+\]
+For the second line, first divide the second equation of (1) by $s$ and then differentiate. The result before removing the first derivative is
+\[
+\fitmath{s^2G''+5syG'+[15/4+(\mu-6)s^2]G=\tfrac38 A/f^{3/2}-2\mu s y\,g.}
+\]
+Here $A(0)=A(\pi/2)=G(0)=G(\pi/2)=0$ and $V(0)=V'(0)=0$. Moreover (2) gives
+\[
+\fitmath{\gamma\le c(1+2K)\le 21/5.}
+\]
+For $\mu<0$ use $(5/4-t)(3+6t/5)\le15/4$ with $t=-\mu$.
+
+Choose $\sigma=1$ if $\mu\ge0$ and $\sigma=-1$ otherwise. Write
+\[
+\fitmath{a=\sup_{0<x\le\pi/2}(\sigma A)_+/s,\qquad
+b_1=\sup_{0<x\le\pi/2}(\sigma G)_+/s.}
+\]
+These quantities are finite by the endpoint expansions. The Green kernel of $V''+(\mu+1/4)V$ with zero initial data is positive and at most $(6/5)(x-t)$ on this half interval. This follows from the sine formula when $\mu+1/4>0$, and from the linear formula at zero. If $\lambda=\sqrt{-\mu-1/4}>0$, then $\lambda\le1/2$ and $\sinh z/z\le\sum_{j\ge0}(z^2/6)^j\le6/5$ for $0\le z\le\pi/4<1$. The second forcing term of $\sigma V$ is nonpositive. Using the preceding integral bound and (4) yields
+\[
+\fitmath{b_1\le \tfrac38 m^{-3/2}\tfrac65\tfrac35\,a
+=\tfrac{27\sqrt2}{50}\,a .           \qquad\text{(5)}}
+\]
+
+\subsection*{A polynomial barrier and the contraction}
+
+Take
+\[
+\fitmath{P=s(2y-y^2+y^3/4).}
+\]
+Since $2y-y^2+y^3/4$ is increasing on $[0,1]$, we have $0<P\le5s/4$ in the interior. The function $P$ vanishes simply at both endpoints. Using $\mathcal L(s\,q(y))=s[-(1-y^2)q''(y)+5yq'(y)+3q(y)]$ gives
+\[
+\fitmath{(\mathcal L-21/5)P
+=s\left[2+y(61/10-54y/5+99y^2/20)\right]\ge2s .                 \qquad\text{(6)}}
+\]
+The quadratic has negative discriminant and positive leading coefficient. From (4) and (6),
+\[
+\fitmath{\sigma A\le \frac{c\,b_1}{2\sqrt m}\,P .}
+\]
+For detail, let $w$ be the left side minus the right. Then $(\mathcal L-\gamma)w\le0$ and $w$ vanishes at both endpoints. The ratio $q=w/P$ extends smoothly through them. Multiplication by $s^2P$ transforms the differential inequality into
+\[
+\fitmath{-(s^2P^2 q')'+s^2P(\mathcal L-\gamma)P\,q\le0 .}
+\]
+Multiply by $q_+$ and integrate. The boundary term vanishes and both integrals are nonnegative. Strict positivity of the potential on the interior forces $q_+=0$.
+
+It follows that $a\le(7\sqrt2/8)b_1$. Together with (5) this gives $a\le(189/200)a$, hence $a=b_1=0$. If $\mu\ne0$, then the forcing of $\sigma V$ in (4) is strictly negative throughout the interior, so $\sigma V(\pi/2)<0$, a contradiction. If $\mu=0$ repeat with $\sigma=-1$. It follows that $A=G=0$. The constant equations in (1) give $g=f^{3/2}=f^{-1/2}$, hence $f=g=1$ and $\Omega=3/2$ as claimed.
+
+For a direct reconstruction, at $\Omega=3/2$ the formulas reduce to $k^2=3p\sin(2\theta/3)$ with $p=\sqrt{6/5}$. Differentiation in arclength gives $k_{\rm arc}'=p\cos(2\theta/3)$. Place the initial unit tangent on the real axis. The derivative in arclength of $(k/p)e^{i\theta/3}$ is then $e^{i\theta}$, and the initial point is the origin. Thus $X=(k/p)e^{i\theta/3}$. Its polar equation is $|X|^2=(3/p)\sin(2\arg X)$, the claimed Bernoulli leaf.
+
+This is an analytic proof. The contraction argument and its parameter estimates have no dependence on a shooting calculation.\end{document}

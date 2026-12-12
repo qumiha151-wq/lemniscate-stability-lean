@@ -16,7 +16,7 @@ $$
 
 这个结论限定在自相似解中。若只要求曲线闭合且转数为零，能量最低的形状是欧拉八字形弹性曲线，能量约为 $112.44$，略低于 $36\pi\approx113.10$。两条曲线在论证中扮演不同角色。前者提供靠近最低能量时的定量估计，后者满足自相似方程。
 
-[完整证明与阅读顺序](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md) · [只保留三项的椭圆积分估计](SolitonClassification/Research/BernoulliComparison/EulerConstants.md)
+[英文文稿的 LaTeX 源文件](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.tex) · [完整证明与阅读顺序](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md) · [只保留三项的椭圆积分估计](SolitonClassification/Research/BernoulliComparison/EulerConstants.md)
 
 这是书面解析证明，已对关键不等式和常数作交叉复核，尚未对整个定理完成 Lean 验证。下文从容易单独使用的判据讲起，再说明怎样消去对称性假设。
 
@@ -109,6 +109,8 @@ $$
 对上面这类零转数、$U\le36\pi$ 的自相似解，无须预设中心拐点，可以证明沿曲线走半个周期，恰好得到原曲线关于一条直线的镜像。相似运动的旋转系数为零。
 
 这次将切向角写成 $\theta(t)=q(t)+m(t)$，其中 $q(t+1)=-q(t)$，$m(t+1)=m(t)$。有向面积限制了 $m'$ 的余弦分量，闭合条件限制了正弦分量。如果 $m'$ 仍不为零，那么把它的高频部分归一化后代入方程，同一个量一面要大于 $65$，另一面又小于 $63$。这迫使 $m$ 为零。
+
+[Lean 已验证这两组估计如何推出矛盾](SolitonClassification/Research/BernoulliComparison/HalfShiftScalar.md)。其中一部分输入仍需从曲线的几何与傅里叶分析中导出。
 
 [高频部分的能量下界](SolitonClassification/Research/BernoulliComparison/HalfShiftEnergy.md) · [上界和半周期镜面对称](SolitonClassification/Research/BernoulliComparison/HalfShiftSymmetry.md)
 

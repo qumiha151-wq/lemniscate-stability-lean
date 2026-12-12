@@ -8,6 +8,8 @@ If $U\le36\pi$, then $X$ is a once-covered circle or a once-covered Bernoulli le
 
 The theorem allows an arbitrary infinitesimal similarity at the outset. There is no assumption of symmetry, choice of center on the image, or sign condition on curvature or elastic force. Here noncircular means that the image is not a circle. The result is about similarity profiles. For general immersions of turning number zero the Euler figure-eight elastica has strictly lower bending than the Bernoulli lemniscate.
 
+[Single-file English manuscript](LeastNoncircle.tex) · [Lean checks for the half-shift estimates](HalfShiftScalar.md)
+
 **Verification status.** This is a written analytic proof, with the detailed estimates linked in their order of use. It does not invoke a computer-assisted shooting theorem. Parts have been checked in Lean. The full classification is not yet a Lean theorem. This does not classify the higher-energy profiles.
 
 ## 1. The only remaining turning number is zero
@@ -72,4 +74,5 @@ An $m$-fold traversal multiplies $U$ by $m^2$. This proves both attainment and t
 * The one-turn estimate has [verified scalar inequalities](../../SolitonClassification/OneTurnThreshold.lean). Its application at the full threshold above uses written analytic estimates.
 * [The first-turn obstruction](CenteredHalfSign.md) and [the physical turn interval](TurnBand.md) have Lean proofs. [Exact-turn identification](ExactTurn.md) is separately formalized.
 * [Return-arc identities](RotationReturn.md) and [a reduction to two spectral bounds](RotationOdd.md) support an alternative proof for centered profiles with rotation allowed initially. They are not assumptions of the full-period argument.
+* [The scalar half-period argument](HalfShiftScalar.md) verifies the contradiction between the bounds on the two projected tests, assuming the specified Fourier and geometric estimates.
 * The Fourier estimates for general zero-turn curves, their application to the two symmetries, and the angular comparison and contraction are not yet completely connected in Lean. The older interval shooting calculations are unnecessary for this proof.
