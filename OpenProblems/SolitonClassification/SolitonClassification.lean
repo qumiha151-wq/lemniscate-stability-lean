@@ -1,3 +1,5 @@
+import SolitonClassification.RotationReturnPhysical
+import SolitonClassification.RotationEnergyGap
 import SolitonClassification.TurnBandPhysical
 import SolitonClassification.CenteredHalfSign
 import SolitonClassification.ExactTurnPhysical
