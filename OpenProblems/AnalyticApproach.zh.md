@@ -27,7 +27,7 @@ $$
 
 ### 如何从无限长的轮廓得到一条真正的闭曲线？
 
-1. [旋转轮廓](LengthGrowth/Research/RotatingFront/RotatingFront.md)由四个常微分方程确定。只需两个整数作为输入，[检查程序](LengthGrowth/Research/RotatingFront/check_front.py)用[整型多项式运算](LengthGrowth/Research/RotatingFront/front_data.py)重新生成 896 个小段并核对误差。两端无限长的部分用解析估计处理。
+1. [旋转轮廓](LengthGrowth/Research/RotatingFront/RotatingFront.md)由四个常微分方程确定。原方案只需两个整数作为输入，[检查程序](LengthGrowth/Research/RotatingFront/check_front.py)用[整型多项式运算](LengthGrowth/Research/RotatingFront/front_data.py)重新生成 896 个小段并核对误差。两端无限长的部分用解析估计处理。
 2. [在增长区间上求解](LengthGrowth/Research/RotatingFront/LogarithmicClosedFlow.md)。允许调整初始曲率，在加权函数空间里一次求出整个时间半轴上的解。这样无需假设旋转轮廓能吸引所有附近的初值。反射闭合条件只需在起点施加。
 3. [指定转数](LengthGrowth/Research/RotatingFront/AllTurning.md)。把两边参考长度之差选成 $n\pi$，再改变两小段初始曲率，分别控制端点转角差和两条法线间的距离。这两条法线重合后，在实际平面里就是一条固定直线。把弧沿它反射再反向走一遍，得到所需闭曲线。
 
@@ -36,6 +36,19 @@ $$
 **核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。[新的 Lean 定理](LengthGrowth/Research/RotatingFront/Matching.md)把整条旋转轮廓的存在性归结为一张有限表。每个小段只需用一次带权积分估计，权函数 $P(t)=1+4t^2$ 满足 $\int_0^t P(r)\,dr\le P(t)/2$。同一论证可以处理全部小段。无穷远处用两个实二维平面求解线性方程，再用收缩映射处理非线性项。给定表和符号条件，Lean 还能证明轮廓恰有三个简单零点，正半轴唯一的零点在 $(2.5,2.625)$ 内。
 
 构造这张表并验证多项式残差和线性逆的界，目前还依靠独立的整数程序和书面论证。把轮廓变成闭合光滑流所需的具体函数空间估计也没有全部接入 Lean。
+
+**更短的轮廓证明。** [两参数射击法](LengthGrowth/Research/RotatingFront/ShortShooting.md)只需追踪到弧长 48。两列变分分别记录改变初始斜率、角速度后终点怎样移动。终点的两个偏差给出一个收缩映射，压缩因子小于 $1/5$。找到不动点后，就能接上趋向圆形的无穷长尾部。[独立有理数程序](LengthGrowth/Research/RotatingFront/short_shoot.py)只用 64 段，无需计算长程矩阵乘积或逆矩阵。
+
+估计尾部时，线性方程在两个实平面上都化为 $k'=p,\ p'=-vk+2hp$。二次型
+
+$$
+ D=vk^2-2hkp+p^2
+ \quad\text{满足}\quad D'=2hD.
+$$
+
+初始投影和这个等式直接给出每个平面上 $3e^{ht}$ 的增长界。[Lean 的实平面证明](LengthGrowth/Research/RotatingFront/RealPlanes.md)已将这个界接入[射击与拼接定理](LengthGrowth/LengthGrowth/ActualFlow/RealPlaneSharp.lean)。剩下的输入是弧长区间 $[0,48]$ 上满足指定误差界的两参数解族。上面的 64 段检查是书面计算机辅助证明，还没有在 Lean 内生成这个解族。
+
+原来 896 段的路线独立保留。它的长程矩阵核验也能用[14 个相邻转移和 15 个对角块](LengthGrowth/Research/RotatingFront/CompactGreen.md)代替逐对检验。两种方法给出的轮廓都可用于后续构造，无须断言两次所得轮廓相同。
 
 ## 什么时候能确定极限形状？
 
@@ -372,6 +385,21 @@ $$
 [新的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md)取消了应力的正下界。它要求适当缩放下的长度和总弯曲能量有正下界，应力和长度有上界，并有一个小应力区的加权耗散界。先把相位密度 $\sqrt v$ 换成 $\sqrt v/(1+c\sqrt v)$，再让 $c$ 趋于零。即使某些弧段在弯曲能量坐标里缩为跳跃点，极限相位仍不增。若实际时间有推进，每个固定 $c>0$ 下的截断相位都严格下降。Lean 已核验[耗散系数](LengthGrowth/LengthGrowth/ActualFlow/PhaseCap.lean)和[分弦积分](LengthGrowth/LengthGrowth/ActualFlow/PhaseSplit.lean)。极限过程与加权条件的使用见书面证明。
 
 ## 整体迁移与质心逃逸
+
+**从一个自由流例子推广到所有正惩罚。** 把曲线改用归一化弧长 $x\in[0,1]$ 表示，令 $d\tau=L^{-4}dt$。记 $q$ 为切线角、$c$ 为竖直质心，$\Delta$ 表示与自由流在同一 $\tau$ 时的差，尖括号表示对 $x$ 取平均。用一个能量同时控制角度、长度和位置，
+
+$$
+ \mathcal E=\mu^2+(\Delta L)^2+(\Delta c)^2+\langle\Delta q\rangle^2+
+ \|\Delta q_{xx}\|_2^2 .
+$$
+
+方程里最棘手的 $q_{xx}^2$ 只出现在积分中。若自由流的 $|q_{xx}|$ 有上界 $R$，那么这项的积分误差至多为 $2R\sqrt{\mathcal E}+\mathcal E$。四阶耗散使小误差满足 $\mathcal E'\le K\mathcal E$。整段时间做一次比较就能保持终点的高度余量。物理时间由每条曲线自己的时钟确定。最后做一次正比例缩放，就能选定任意惩罚系数。
+
+[解析证明](PenalizedMigration/Research/AngleEnergy/PenaltyTransfer.md)和 [Lean 结论](PenalizedMigration/PenalizedMigration/EnergyGlobal.lean)位于独立的惩罚流项目中。能量耗散、时钟可达性和比较均已核验。形式定理仍以严格自由迁移、全局解存在及其光滑等弧长表示为输入。
+
+**从具体初值出发的第一段。** [无附加前提的 Lean 定理](Migration/Migration/QuarterFirstPhysical.lean)已由 500 模初值恢复原始标签上的实际运动。物理时长在 $4.5\times10^{-10}$ 至 $6\times10^{-10}$ 之间。整段相对同一基点的位置误差小于 $3.2\times10^{-7}$。这个相对误差不能单独确定平移量。[首段核验说明](Migration/Research/UnforcedFlow/QuarterFirstPhysical.md)列出角度、曲率和时钟的具体界。
+
+**另一个解析限制。** 固定正时间区间，若有大参数 $K$，使长度在 $cK$ 至 $CK$ 之间，且应力向量 $(k^2/2)T+k_sN$ 的模处处在 $cK^2$ 至 $CK^2$ 之间，则 $K$ 足够大时所有时刻的凸包共同包含一个半径至少为 $\rho K$ 的圆盘。因此这种高频情形下，任意两个时刻都不可能整体分离。[$\rho$ 的具体取值](Migration/Research/PhaseHulls/ExplicitPhaseRadius.md)来自[相位极限与共同圆盘证明](Migration/Research/PhaseHulls/StrictPhaseHulls.md)。大参数的阈值通过紧性得到。这部分是书面研究结果，尚未形式化。
 
 **排除迁移的新条件。** 转数为 $\pm1$ 且初始 $U\le4\pi^2+12$ 时，所有时刻的凸包包含同一个正半径圆盘。取正向后，用曲率加权中心 $(2\pi)^{-1}\int X k\,ds$ 跟踪位置。与逆能量半径相比，中心移动速度最多为其增长速度的 $52\%$，每个方向的可用半径至少为该半径的 $54\%$。[证明与 Lean 范围](Migration/Research/TurnCenter/TurnCenterProjection.md)。
 
