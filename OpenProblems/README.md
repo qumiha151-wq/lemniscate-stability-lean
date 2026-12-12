@@ -6,7 +6,7 @@
 
 **高应力分类的新进展。** 新的[研究稿](SolitonClassification/Research/HighStress/MultiplePass.md)在固定正转数、应力峰值足够大且最低应力满足下界时，推出所有解都具有镜面对称性。由此，在原来的三种形状分类中可以去掉预设的对称性。整体推导仍需同行复核，Lean 已核验若干关键不等式。[中文说明](AnalyticApproach.zh.md)
 
-**转数为零也能一边旋转一边膨胀。** [构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md)对每个充分大的偶数都给出恰有这么多个简单拐点的例子。它们没有镜面对称性。在[长度接近最短的范围](SolitonClassification/Research/HighStress/NearMinimumClassification.md)，研究稿将解分为旋转和纯膨胀两族。主证明无需数值积分。[从半圈到无穷远的 Lean 定理](SolitonClassification/SolitonClassification/FrozenSign.lean) · [旋转与最短长度合并稿](SolitonClassification/Research/HighStress/RotatingExpanders.tex) · [高应力三种形状合并稿](SolitonClassification/Research/HighStress/HighStressClassification.tex)
+**转数为零也能一边旋转一边膨胀。** [构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md)对每个充分大的偶数都给出恰有这么多个简单拐点的例子。它们没有镜面对称性。在[长度接近最短的范围](SolitonClassification/Research/HighStress/NearMinimumClassification.md)，研究稿将解分为旋转和纯膨胀两族。主证明无需数值积分。[从负无穷远到正无穷远的 Lean 符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [旋转与最短长度合并稿](SolitonClassification/Research/HighStress/RotatingExpanders.tex) · [高应力三种形状合并稿](SolitonClassification/Research/HighStress/HighStressClassification.tex)
 
 新结果的证明思路和适用范围见[中文导读](AnalyticApproach.zh.md)。[三种形状、自交点数与退化极限](SolitonClassification/Research/HighStress/ThreeShapes.tex)和[闭合膨胀曲线的椭圆极限](SolitonClassification/Research/HighStress/EllipticLimits.tex)给出高应力下的解析构造。[两种极限形状与精确长度增长](LengthGrowth/Research/NashDeficit/TwoShapes.tex)给出合并后的英文文稿。[最低能量非圆自相似解的唯一性](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md)给出完整书面证明和 Lean 核验范围。
 

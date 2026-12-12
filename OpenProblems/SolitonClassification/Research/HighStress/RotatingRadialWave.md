@@ -93,7 +93,15 @@ Compactness for $x\le0$ follows from (3)–(4). For bounded positive $x$ use $|(
 
 This limiting orbit is unique. In $z_x=M_\infty z+O(|z|^3)$ the nonlinear term is Lipschitz with constant $O(\lambda^2)$ on the small ball. Project onto the growing line $\mathbb R(1,1,1)$ by $\Pi z=l(z)(1,1,1)$ and onto its orthogonal complement by $\Pi_s=\mathrm{Id}-\Pi$. For differences of two bounded small solutions integrate the growing equation back from zero and the stable equation forward from $-\infty$. The kernels have norms $e^{x-t}$ for $t\ge x$ and $e^{-(x-t)/2}$ for $t\le x$, respectively. Their combined integral is at most three, forcing the difference to vanish. Thus the full family converges.
 
-For later verification we describe the positive branch explicitly by series in $r$, $r_x=r$. Start with $K_1=V_1=f_1=1$, $g_0=1$, the other coefficients of degrees zero and one zero. With brackets for coefficient extraction, for $j\ge2$ use
+The sign of the incoming branch follows from the same kernels. At any cut $x\le0$, put $m=l(z(x))$ and $H_x=\sup_{t\le x}|z(t)|$. Applying the two integral formulas with terminal component $m$ gives $H_x\le\sqrt3|m|+C H_x^3$ and $|\Pi_s z(x)|\le C H_x^3$. Thus $H_x\le 2\sqrt3|m|$ for small $\lambda$. The scalar $m$ never vanishes, since vanishing would force the zero solution. It is positive at zero and hence throughout. Consequently
+$$
+         z(x)=m(1,1,1)+O(m^3),\qquad m'=m+O(m^3).
+$$
+All three components are positive here. This also shows that different small positive terminal levels describe translates of the same orbit, by uniqueness at a common level. Reflection gives the negative branch.
+
+### Optional initialization for the numerical enclosure
+
+For the refinement in Section 3 we describe the positive branch explicitly by series in $r$, $r_x=r$. Start with $K_1=V_1=f_1=1$, $g_0=1$, the other coefficients of degrees zero and one zero. With brackets for coefficient extraction, for $j\ge2$ use
 $$
  \begin{aligned}
  d_j&=[K(g-1)]_j,\qquad c_j=[K^3]_j,\qquad
@@ -112,7 +120,7 @@ $$
 $$
 Indeed (3)–(4) give compactness with $k/b=O(1/(1+s))$ in the half-line limit. The integral solves the equation by parts and decays by parts. The same initial positivity argument as for (5) gives uniqueness among decaying solutions. For $s>0$ this integral is positive by pairing consecutive positive and negative half-waves against the strictly decreasing weight. Also $h'(0)>0$. Compact convergence with the first derivative gives the assertion on bounded initial intervals.
 
-For $t_*\to\infty$, $t_*\le D/2+O(1)$, translate (3) to $t_*$ and divide $y$ by $b\sigma(t_*)$. The limit on the line is bounded by (4), since on every fixed translated interval the weight ratio to $b\sigma(t_*)$ tends to one. Its equation is $\dot z=M_\infty z-(0,0,1)$, so $z=(1,0,0)$ is the only possibility. This again implies positivity. If $D-t_*$ is bounded, positivity follows from the series above.
+For $t_*\to\infty$, $t_*\le D/2+O(1)$, translate (3) to $t_*$ and divide $y$ by $b\sigma(t_*)$. The limit on the line is bounded by (4), since on every fixed translated interval the weight ratio to $b\sigma(t_*)$ tends to one. Its equation is $\dot z=M_\infty z-(0,0,1)$, so $z=(1,0,0)$ is the only possibility. This again implies positivity. If $D-t_*$ is bounded, positivity follows from the positive limiting orbit.
 
 For the remaining case $t_*-D/2\to\infty$, $D-t_*\to\infty$, write the exact equation on $[D/2,D]$ as
 $$
@@ -201,7 +209,7 @@ $$
  \dot w=-pv,\qquad \dot e=-(pu/w)Je,\qquad
  \dot\phi=\sqrt w/\varepsilon+Up/(2w).                                \tag{12}
 $$
-They follow by differentiating $W$, $k$ and $k_s$ in their phase coordinates. At $v=0$ the equation for $k_s$ gives the phase speed since $U''$ is then nonzero. At $s=R$, $k,k_s$ are positive by the limiting series. Choose the phase there in $(-P/4,0)$ and continue it as a real lift.
+They follow by differentiating $W$, $k$ and $k_s$ in their phase coordinates. At $v=0$ the equation for $k_s$ gives the phase speed since $U''$ is then nonzero. At $s=R$, $k,k_s$ are positive by the incoming sign just established. Choose the phase there in $(-P/4,0)$ and continue it as a real lift.
 
 We prove the following limits for $0<\tau<2/\gamma$, uniformly on compact subintervals,
 $$

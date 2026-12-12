@@ -1,8 +1,7 @@
 # Analytic sign of the transverse limit on the unstable branch
 
 Consider the positive unstable orbit of Sections 2–3 of
-[RotatingRadialWave.md](RotatingRadialWave.md). We use only its local
-power series and the differential bounds in (10) there. Write
+[RotatingRadialWave.md](RotatingRadialWave.md). Our only assumptions at the negative end are that the lifted angle, curvature and its derivative tend to zero, with the angle and curvature eventually positive. We use the differential bounds in (10) there at large amplitude. Write
 $$
  T=(g,f)=(\cos\theta,\sin\theta),\qquad
  \theta'=K,\qquad K'=V,\qquad V'=f-K^3/2 ,
@@ -33,37 +32,37 @@ negative end and $f$ is positive sufficiently far to the left. Also the
 derivative of $(h,B)$ has norm at most one. Hence $K,V$ stay bounded
 on finite forward intervals and the solution continues globally.
 
-Initially $\theta,K>0$. While $0<\theta<\pi$, a first zero of $K$
-is impossible because there $0<h=Vf$ would force $K'=V>0$. In this
-range use the tangent angle as independent variable and write
-$E(\theta)=K^2/2$. Then $E_\theta=V$ and
+Consider any interval $(-\infty,x]$ throughout which $K>0$ and $0<\theta\le\pi$. Such intervals exist by the assumptions at the negative end. On this half-turn we prove
 $$
- E_{\theta\theta}+E=\frac{\sin\theta}{K(\theta)},\qquad
- E(\theta)=\int_0^\theta
-         \sin(\theta-t)\frac{\sin t}{K(t)}\,dt .                       \tag{1}
+ U_0(\theta):=\frac43\big(\cos(\theta/2)-\cos\theta\big)
+           \le e\le 1-\cos\theta=:U_1(\theta) .                       \tag{1}
 $$
-Indeed $E,E_\theta\to0$ at zero and $\sin\theta/K\to1$. More precisely,
-with $r'=r$, the unstable series gives $K=r-r^3/13+O(r^5)$, so
-$\theta=r-r^3/39+O(r^5)$. Even coefficients vanish by the symmetry
-$(r,K,V,f,g)\mapsto(-r,-K,-V,-f,g)$ of the recurrence. Thus
+First put $W=K+\theta-V$. The exact equation
 $$
- E(\theta)-(1-\cos\theta)=-\theta^4/104+O(\theta^6).
+ W'+W=2K+\theta-\sin\theta+K^3/2\ge0
 $$
-We claim that up to and including $\pi$
-$$
- \frac43\big(\cos(\theta/2)-\cos\theta\big)
-       \le E(\theta) < 1-\cos\theta .                                \tag{2}
-$$
-Indeed as long as the upper bound holds weakly, $\sin t/K(t)\ge\cos(t/2)$.
-Substituting this in (1) gives the lower bound. It is strictly greater
-than $\sin^2\theta/2$ for $0<\theta\le\pi$, since their difference
-is $\tfrac23(1-u)^2(3u^2+6u+2)$ with $u=\cos(\theta/2)$.
-Consequently $\sin t/K(t)<1$ for $t>0$, and (1) prevents a first
-equality in the upper bound. The lower bound keeps $K$ bounded away
-from zero after any fixed small positive angle until $\pi$, so this
-angle is reached in finite time. Denote the crossing by $x_\pi$.
+implies $W\ge0$ by differentiating $e^x W$ and taking the limit at the negative end. Now $Z=2\theta-K$ satisfies $Z'+Z=W+\theta\ge0$, hence $K\le2\theta$. Since $\sin(\theta/2)\ge\theta/\pi$, this gives $e\le\pi^2 U_1$.
 
-For $u=\cos(t/2)$, (2) implies
+The improvement of this coarse constant is the key step. For any $C\ge1$,
+$$
+ e\le C U_1\ \text{on the interval}
+       \quad\Longrightarrow\quad e\le\sqrt C\,U_1\ \text{there}.        \tag{2}
+$$
+Indeed in the angle variable $e_\theta=V$ and $e_{\theta\theta}+e=f/K$. The two comparison functions $U_0,U_1$ have right sides $\cos(\theta/2),1$ and both start with zero value and derivative, as does $e$. Nonnegative forcing implies a nonnegative solution in this comparison on a half-turn. Equivalently, stay in arclength. For $a'=K v$, $v'=r-Ka$, and $a,v\to0$ on the negative end, the derivative of
+$$
+ a(t)\cos(\theta(x)-\theta(t))+v(t)\sin(\theta(x)-\theta(t))
+$$
+is $r(t)\sin(\theta(x)-\theta(t))$. If $r\ge0$, this proves $a(x)\ge0$ directly. This identity also avoids dividing by a quantity tending to zero.
+
+Set $d=\sqrt C$. From the assumed upper bound we get $K\cos(\theta/2)\le d f$. Apply the comparison to $a=d e-U_0$ to obtain $U_0\le d e$. With $u=\cos(\theta/2)$ we have
+$$
+ U_0-\sin^2\theta/2=\tfrac23(1-u)^2(3u^2+6u+2)\ge0.
+$$
+Thus $f\le dK$, since $d\ge1$. The comparison applied to $a=d U_1-e$ proves (2). The set of admissible constants is closed and nonempty. Its least element can be no greater than its own square root, so it is one. The lower comparison at $C=1$ proves (1).
+
+The lower bound in (1) is positive and bounded away from zero after any fixed small positive angle up to $\pi$. Hence the interval can end only at a point $x_\pi$ with $\theta(x_\pi)=\pi$, and it must do so in finite time since $\theta'=K$.
+
+For $u=\cos(t/2)$, (1) implies
 $$
  u\le\frac{\sin t}{K(t)}
     \le\sqrt{\frac32}\,u\sqrt{\frac{1+u}{1+2u}}
@@ -194,11 +193,13 @@ rotating examples do not depend on the narrower enclosure.
 
 ## 5. Verification
 
-The theorem [negative_scattering](../../SolitonClassification/FrozenSign.lean) takes a solution of the frozen differential equations on the real line. At a single time it assumes
+[IncomingSign](../../SolitonClassification/IncomingSign.lean) proves the whole theorem above for any [incoming orbit](../../SolitonClassification/FrozenIncoming.lean). Its hypotheses comprise the polynomial system, a compatible lifted angle and the qualitative behavior on the negative end. The [initial estimate](../../SolitonClassification/FrozenCoarse.lean), [two comparisons](../../SolitonClassification/FrozenSandwich.lean) and [half-angle bounds](../../SolitonClassification/FrozenRatios.lean) give (1) by optimizing the constant. The [finite crossing](../../SolitonClassification/FrozenExit.lean) and [section bounds](../../SolitonClassification/FrozenEndpoints.lean) give $4/3\le h\le1.64$ and $B\le-0.6$, rounding the upper comparison factor to $1.225$. [Audit record](IncomingSignVerification.json).
+
+The intermediate theorem [negative_scattering](../../SolitonClassification/FrozenSign.lean) takes a solution of the frozen differential equations on the real line. At a single time it assumes
 $$
        f=0,\qquad g=-1,\qquad K\ge0,\qquad
        4/3\le h\le1.64,\qquad B\le-0.6 .
 $$
-It proves existence of the limit, its bound $C_{\rm f}\le-1/100$, divergence of $h$ and $A$, and convergence of the stress direction. No input at a later time is needed. Proving that the orbit selected by the incoming boundary condition reaches this section uses the written argument in Section 1.
+It proves existence of the limit, its bound $C_{\rm f}\le-1/100$, divergence of $h$ and $A$, and convergence of the stress direction. No input at a later time is needed. Connecting the limiting boundary-value construction in [the construction](RotatingRadialWave.md) to the hypotheses on the incoming orbit is a written argument.
 
 The [cancellations](../../SolitonClassification/FrozenCancellation.lean) are differentiated on the actual polynomial system. The [strip estimate](../../SolitonClassification/FrozenStrip.lean) uses $K^2\le2h+3B^2/4$ for $h\ge4/3$, obtained by squaring, to avoid taking fourth roots. Together with the [drift estimate](../../SolitonClassification/FrozenDrift.lean), [opposite tangent bound](../../SolitonClassification/FrozenOpposite.lean) and [scalar barrier](../../SolitonClassification/FrozenBarrier.lean) this proves persistence of the lower bound for $q$. The [escape proof](../../SolitonClassification/FrozenGrowth.lean) first reaches $h>11$ by contradiction using the increment inequality of Section 4. The [tail convergence](../../SolitonClassification/UnstableLimit.lean) and [change of variables](../../SolitonClassification/FrozenError.lean) then identify both limits.

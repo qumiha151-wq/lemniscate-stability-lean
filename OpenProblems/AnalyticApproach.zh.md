@@ -160,19 +160,21 @@ $$
 
 缩放后，曲线的一段近乎笔直，另一段快速振荡。把两段相接的区域放大，就得到一个与具体拐点数无关的常微分方程。它的一个解决定横向偏移常数 $C_{\rm f}$。只要知道它严格为负，就能用正的旋转系数抵消这段偏移，再用连续性使位置和振荡相位同时接上。[闭合构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md)
 
-**如何省去区间积分？** [取切线角为自变量](SolitonClassification/Research/HighStress/FrozenSign.md)，令 $E=K^2/2$，其中 $K$ 为辅助轨道的曲率。转过最初半圈时，解满足
+**如何省去区间积分？** 在[解析证明](SolitonClassification/Research/HighStress/FrozenSign.md)中，令 $\theta$ 为切线转角，$K$ 为辅助轨道的曲率，$E=K^2/2$。只要在负无穷远处 $\theta,K,K'$ 都趋于零，并且 $\theta$ 和 $K$ 最终为正，就能求出最初半圈的界。
 
 $$
- \frac43\big(\cos(\theta/2)-\cos\theta\big)\le E(\theta)<1-\cos\theta,\qquad 0<\theta\le\pi .
+ \frac43\big(\cos(\theta/2)-\cos\theta\big)\le E(\theta)\le1-\cos\theta,\qquad 0<\theta\le\pi .
 $$
 
-左边的界由右边的界代入积分公式得到。左边又严格大于 $\sin^2\theta/2$，因此右侧不可能第一次取到等号。这一步把半圈结束时所需的条件变成了几项初等积分。随后用两个微分恒等式修正横向偏移。修正量 $q$ 始终满足
+把 $E$ 写成切线角的函数，就有 $E_{\theta\theta}+E=\sin\theta/K$。右端项虽然含有未知的曲率，仍然能比较。先从方程得到 $K\le 2\theta$，因此 $E\le\pi^2(1-\cos\theta)$。如果右端常数能取 $C\ge1$，那么与上式左右两端的显式函数各比较一次，就能把 $C$ 换成 $\sqrt C$。所以最小可用常数是 1。下界又保证切线一定在有限弧长内转到相反方向。
+
+随后用两个微分恒等式修正横向偏移。修正量 $q$ 始终满足
 
 $$
  q\ge(0.1+0.8/h)^2,\qquad h\longrightarrow\infty,\qquad q\longrightarrow-C_{\rm f}.
 $$
 
-[Lean 定理](SolitonClassification/SolitonClassification/FrozenSign.lean)只需给出辅助轨道在半圈处的条件，就能推出这个极限及 $C_{\rm f}\le-1/100$。初始半圈的角度比较和完整曲线的闭合仍用书面证明。另附的[区间计算](SolitonClassification/Research/HighStress/verify_unstable.py)只用于缩小常数范围，删掉也不影响主要结论。
+[Lean 定理](SolitonClassification/SolitonClassification/IncomingSign.lean)已经证明从[负无穷远的定性条件](SolitonClassification/SolitonClassification/FrozenIncoming.lean)到 $C_{\rm f}\le-1/100$ 的整个推导，包括最初半圈和随后的所有振荡。[核验报告](SolitonClassification/Research/HighStress/IncomingSignVerification.json)记录了新增模块。从原几何问题构造出满足这些条件的极限轨道，再使实际曲线光滑闭合，目前仍用书面证明。另附的[区间计算](SolitonClassification/Research/HighStress/verify_unstable.py)只用于缩小常数范围。
 
 ### 为什么接近最短长度时只剩两族？
 

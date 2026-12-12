@@ -1,3 +1,4 @@
+import SolitonClassification.IncomingSign
 import SolitonClassification.AngularInflection
 import SolitonClassification.FrozenSign
 import SolitonClassification.Resonance
