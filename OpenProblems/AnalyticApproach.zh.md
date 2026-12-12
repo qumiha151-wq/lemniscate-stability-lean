@@ -32,13 +32,21 @@ $$
 
 ## 任意非零转数的长度界
 
-当 $n\ne0$ 时，令 $\delta=U-(2\pi n)^2$。仅凭初始条件
+当 $n\ne0$ 时，令 $\delta=U-(2\pi n)^2$。若有一个时刻 $s$ 满足
 
 $$
- \delta(0)\le8\pi+12\sqrt{1+16n^2}
+ \delta(s)\le8\pi+12\sqrt{1+16n^2},
 $$
 
-就能证明 $L(t)=O((1+t)^{1/4})$。**从实际曲线到这个上界的推导已全部通过 Lean。** 同一条件还给出归一化曲线趋于 $|n|$ 重圆的书面证明。
+则
+
+$$
+ \lim_{t\to\infty}\frac{L(t)^4}{t}=2(2\pi n)^4.
+$$
+
+**从实际曲线到这个极限的证明已通过 Lean。** 以该时刻为新的时间起点，令 $T=(2L(0))^4/(36(2\pi n)^4)$，还得到 $\delta(t)\le\delta(0)(T/(T+t))^{1/18000}$。指数与转数和初始尺度无关。光滑形状收敛仍采用书面论证。
+
+[定量证明](LengthGrowth/Research/NashSharp/NashSharp.md) · [任一时刻满足条件即可的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashSharp.lean) · [核验记录](LengthGrowth/Research/NashSharp/NashSharpVerification.json)
 
 核心是一个与曲线无关的不等式。设 $u$ 为非恒零、均值为零的实周期 $C^1$ 函数，周期为 $L$。积分均取一个周期，令
 
@@ -49,6 +57,30 @@ $$
 则 $q\ge 3z^2+4\pi z+3$。最后的 $3$ 来自一次正负转换。用函数的正部和负部分别确定一个高度，沿参数圆从一个高度到另一个高度至少有两条弧，两段弧都对导数积分有贡献。把这个不等式用于减去平均曲率后的函数，即可排除能量上升。
 
 [解析证明](LengthGrowth/Research/NashDeficit/NashDeficit.md) · [周期不等式和实际流的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashDeficitTurn.lean) · [核验记录](LengthGrowth/Research/NashDeficit/NashDeficitVerification.json)
+
+## 闭合膨胀曲线可以趋于什么形状？
+
+**可以趋于一条短长轴比约为 0.38035 的椭圆。** 对每个充分大的正整数 $j$，有一条转数为 1、无自交、有 $4j$ 个简单拐点的纯膨胀曲线。缩放整族曲线并令 $j$ 趋于无穷，位置趋于这条非圆椭圆。沿时间观察其中任何一条曲线，它保持自己的形状。这里没有断言椭圆本身是自相似解。
+
+另外，转数与拐点数不能唯一决定形状。可以构造两条闭合膨胀曲线，它们的转数相同，简单拐点数也相同，但最小应力与最大应力之比不同，因而缩放、平移、旋转或反射都不能使它们重合。
+
+[七节完整英文文稿](SolitonClassification/Research/HighStress/EllipticLimits.tex) · [轴比的选择与构造](SolitonClassification/Research/HighStress/SelectedEccentricity.md) · [相同转角的两支解](SolitonClassification/Research/HighStress/AngleSplitting.md) · [有界转角的必要条件](SolitonClassification/Research/HighStress/BoundedRotationLaw.md)
+
+### 为什么会出现椭圆？
+
+把自相似运动的中心移到原点，令膨胀率为 $a>0$、旋转率为 $b$，选尺度使 $a^2+b^2=1$。应力向量 $S=(k^2/2)T+k_s N$ 满足 $S_s=FN$。在 $A^2=\max |S|$ 很大时，位置和应力的变化比曲率的振荡慢。取 $Y=X/A$、$W=S/A^2$。在极限应力不为零的区间上，取 $\Pi=W/\sqrt{|W|}$ 并改变时间参数，得到
+
+$$
+ Y_\sigma=\gamma\Pi,\qquad \Pi_\sigma=-Y/3,\qquad \gamma>0.
+$$
+
+这就是平面简谐振子。其轨迹可以是椭圆，也可以退化为线段。确定轴比还要再算两阶校正，并证明真实曲线在选定的两个反射点之间恰好转过直角。这里用解析积分与隐函数定理完成闭合。
+
+- [旋转率与膨胀率之比有普适上界](SolitonClassification/Research/HighStress/UniversalPitch.md)，所有非圆闭合解均适用。
+- [应力很大时](SolitonClassification/Research/HighStress/SmallPitchLimits.md)，该比值趋于零。若最小应力至少是最大值的某个固定正比例，还得到[指数估计](SolitonClassification/Research/HighStress/ExponentialPitch.md)。
+- [短周期分类与拐点数下界](SolitonClassification/Research/HighStress/ShortPeriodClassification.md)区分了圆极限的短周期分支和更长的周期。一般分类还需处理应力接近零和周期不受控等情形。
+
+**验证范围。** Lean 已验证[矩递推与应力换元](SolitonClassification/SolitonClassification/StressMoments.lean)、[平均方程的旋转排除](SolitonClassification/SolitonClassification/StressAngular.lean)、[轴比唯一性](SolitonClassification/SolitonClassification/AxisRatio.lean)和[两个根的代数](SolitonClassification/SolitonClassification/AngleSplit.lean)。二阶平均的系数另有[有理数复算](SolitonClassification/Research/HighStress/verify_selected_eccentricity.py)。从实际曲线到极限方程以及新曲线的存在性仍属书面证明，尚未经同行评审。
 
 ## 最低能量的非圆自相似解是哪一条？
 
@@ -203,8 +235,20 @@ $$
 
 即使对膨胀圆，半径也满足 $R^4=R_0^4+2t$，而 $a$ 正比于 $R$，$D=\pi/(2R^5)$。所以 $\int_0^\infty aD\,dt$ 按对数发散。圆本身满足四次根长度律，却已经违反了把小正幂直接换成一所需的全时耗散界。这个例子指出了需要改动的具体步骤。
 
+### 无需曲率导数的弦长判据
+
+在时刻 $t\ge1$ 取弧长 $r=t^{1/4}$。沿曲线从每个起点走这段距离，比较弧长和两端直线距离。四次根增长上界等价于下式随时间一致有界。
+
+$$
+  r^{-2}\int_0^{L(t)}\left(r-|X(s+r)-X(s)|\right)\,ds .
+$$
+
+[单一尺度的证明](LengthGrowth/Research/LongChords/ChordLoss.md) · [长弦的变分估计](LengthGrowth/Research/LongChords/VariationalChords.md) · [应力上下界可比时的高频极限](LengthGrowth/Research/LongChords/MacroscopicPhase.md)。这三项是解析研究结果。长弦的估计尚不能控制同一小区域内反复绕行的曲线。
+
 ## 整体迁移与质心逃逸
+
+**排除迁移的新条件。** 转数为 $\pm1$ 且初始 $U\le4\pi^2+12$ 时，所有时刻的凸包包含同一个正半径圆盘。取正向后，用曲率加权中心 $(2\pi)^{-1}\int X k\,ds$ 跟踪位置。与逆能量半径相比，中心移动速度最多为其增长速度的 $52\%$，每个方向的可用半径至少为该半径的 $54\%$。[证明与 Lean 范围](Migration/Research/TurnCenter/TurnCenterProjection.md)。
 
 质心逃逸已有[完整的 Lean 核验](CentroidEscape/FullVerification.txt)。质心可以趋于无穷远，并不能直接推出整条曲线会跨过一条直线。
 
-自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。另有[首时刻误差](Migration/Research/UnforcedFlow/RiccatiForm/FirstLaunch.md)已由具体的初始曲线推出。整个时间区间的终点分离尚未在 Lean 中证明。[正长度惩罚下的迁移](PenalizedMigration/Research/ExplicitPenalty/README.md)单列在另一项目中。
+自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。另有[首时刻误差](Migration/Research/UnforcedFlow/RiccatiForm/FirstLaunch.md)已由具体的初始曲线推出。整个时间区间的终点分离尚未在 Lean 中证明。[正长度惩罚下的迁移](PenalizedMigration/Research/ExplicitPenalty/README.md)单列在另一项目中。
