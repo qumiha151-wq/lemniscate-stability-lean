@@ -1,0 +1,280 @@
+{
+  "base_commit": "74bb4fe32db67cda078b48c443f9b6a827cf9363",
+  "previous_declarations": 26793,
+  "audited_declarations": 27059,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.RateClock",
+      "source_sha256": "7751a28aacb84d2e28faec314954580355c9d1bfca51a872eabbb5025ea5619a",
+      "olean_sha256": "1f83987c56f6e20028ac009b80e0351b93eb324f94cf7fb2016405f3f18e36e5",
+      "direct_imports": {
+        "Migration.EnergyInput": "aa563f2217ff1f9869594eea4e6896664b4f29bab59f3f438720f3da1a3d2286"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.clock_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RateModes",
+      "source_sha256": "70fce9a6bb85bb8153184dbe459d5631777de255529ebe839b3f16d6ada46b80",
+      "olean_sha256": "6c4418dce18ce7020c64697a026009e8166a200c43a02fc66b6307b280759e17",
+      "direct_imports": {
+        "Migration.RateClock": "1f83987c56f6e20028ac009b80e0351b93eb324f94cf7fb2016405f3f18e36e5",
+        "Migration.EnergyColumnPack": "b9d1f6e8383a95a500249ba7ba2e7cf401a1e0e657344ba7fa1e6a9dfe3f3bd6"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.rate_term_pack' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RateFees",
+      "source_sha256": "ad7f3095b2d0f2b84d867f6018445893c7c707a55bb48c49f487073da93eb6ef",
+      "olean_sha256": "d8604feae0af979cb95acf4b1d73486d845edfb797b0a1ec2e6dfcbac1e5cbf6",
+      "direct_imports": {
+        "Migration.MomentRawFacts": "c5cf5c4422e9a7982e8dbc8158d008822e21e23ae6b502d2bc301b8009e4ffa4"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.feeTotal' depends on axioms: [propext]\n"
+    },
+    {
+      "module": "Migration.RateBudget",
+      "source_sha256": "1baf43d784dd3d45a44ce5ee8f33c847341c3969d78fb20b96a454e13bc2bc52",
+      "olean_sha256": "91d07ed94ba2b657eb5ac3d23b8a1f2d299a8c4fcb2beb522b9ea6dab02f5eeb",
+      "direct_imports": {
+        "Migration.RateModes": "6c4418dce18ce7020c64697a026009e8166a200c43a02fc66b6307b280759e17",
+        "Migration.RateFees": "d8604feae0af979cb95acf4b1d73486d845edfb797b0a1ec2e6dfcbac1e5cbf6"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.rate_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ThirdShape",
+      "source_sha256": "34a1f52219b227d2857f5fde268809871ceca3d2e4c43da6fb55b98decd484f5",
+      "olean_sha256": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+      "direct_imports": {
+        "Migration.SecondReady": "67294b69ee4cb576e6e71da1bcf37674361af28b2d057d4bde7bcbaec287eeb5",
+        "Migration.RateBudget": "91d07ed94ba2b657eb5ac3d23b8a1f2d299a8c4fcb2beb522b9ea6dab02f5eeb"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.thirdTest_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ThirdReady",
+      "source_sha256": "4b0d6124f76225c01f4a57b911541abf51e3301d8ed2d4cae3004377119ecb9c",
+      "olean_sha256": "df2916ecea411e984784ab1adcde68595f7dde865989297d145efe68b406f678",
+      "direct_imports": {
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.third_of_digits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.RateGather",
+      "source_sha256": "f819aa11d2225d6bb44e035633913ae831ddedbaffefd3f459936c33add75631",
+      "olean_sha256": "c6b83baad8fb68300f8a0162ac7d09992de63c65f0304f907f3c1f869b40260b",
+      "direct_imports": {
+        "Migration.RateBudget": "91d07ed94ba2b657eb5ac3d23b8a1f2d299a8c4fcb2beb522b9ea6dab02f5eeb",
+        "Migration.EnergyColumnArithmetic": "7a5b27e29332e3347b63fd98dc42fee64956a844fa3ae71273bc5ea47b78b30b"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.BasisColumns.join' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ThirdDigits",
+      "source_sha256": "48ef962f0499420d95cdb6c5b2c8e47e054732020705e59428ed2750cece23d2",
+      "olean_sha256": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+      "direct_imports": {
+        "Migration.FirstDigits": "e2009900c57405b7c0706170f15ae34dda04d51d4323be9876ab0a79692f844c"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.thirdCodes' does not depend on any axioms\n"
+    },
+    {
+      "module": "Migration.ColumnsQ0",
+      "source_sha256": "2eb199fe5c6114faaf3ac8d9430752c796677466377596f76a8f958551ed48fc",
+      "olean_sha256": "a2194e7d3dd5c947512151d117da427bd8596bf605c2c8350d5aa7d06d0c1c6a",
+      "direct_imports": {
+        "Migration.ThirdDigits": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsQ1",
+      "source_sha256": "510795acaff2dde3ea1a2b24c47a5ee63651804d3c64eaa1691cb7917670115e",
+      "olean_sha256": "8df2723574a99d880401461b32aed40d625ba4ba07066e1c412078e21e8e4ab6",
+      "direct_imports": {
+        "Migration.ThirdDigits": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsR0",
+      "source_sha256": "54479ffb2a8ff51abe72b3cf477310de0c11fb0c144783df8ec153de3a42f515",
+      "olean_sha256": "3ab115dff2fa2f52bf8d83076318ec776331fa872e7ddafdbb5f6e4032b883d4",
+      "direct_imports": {
+        "Migration.ThirdDigits": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsR1",
+      "source_sha256": "5475ad77e7341b2a6f88fa8a375c2030a10c3d4cae612ae31c922664ec910949",
+      "olean_sha256": "85c8ac2c705fb7d4eb9c0dd410e68ec0a120b1d01aeea20bffe9cabf6daf5f79",
+      "direct_imports": {
+        "Migration.ThirdDigits": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsF0",
+      "source_sha256": "60c4853ed2ead859b667f72c50a7d73b8b2fe4b5efb705f76de81da667c89bcb",
+      "olean_sha256": "d79c28e685f0be610718239960a48ee6936af4fc5dca6dfb58b71083c7758b30",
+      "direct_imports": {
+        "Migration.ThirdDigits": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e",
+        "Migration.ColumnsV0": "5b12f0cf8236b828c5a8b2030bf444fbd0c9cf0c8f5d0f78294b7d5d922210c6",
+        "Migration.ColumnsV1": "42f9bd3c9337ed9216c568b8e52fc775f9809f9e667f51d75e2f475e2b98bf2c",
+        "Migration.ColumnsV2": "51faa8df94912aea5666f88c1ac109fe31c0e1746cbfc69855d48363eb8e3790"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsF1",
+      "source_sha256": "f7647ad1ac893625b0df8f4c2d753e845bef0062582256f2a5601b5f749814f9",
+      "olean_sha256": "f3bce2b4ffd6ac4e4e4fa2369615fd6779c9311972aba58898779adfc954cd79",
+      "direct_imports": {
+        "Migration.ThirdDigits": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e",
+        "Migration.ColumnsV0": "5b12f0cf8236b828c5a8b2030bf444fbd0c9cf0c8f5d0f78294b7d5d922210c6",
+        "Migration.ColumnsV1": "42f9bd3c9337ed9216c568b8e52fc775f9809f9e667f51d75e2f475e2b98bf2c",
+        "Migration.ColumnsV2": "51faa8df94912aea5666f88c1ac109fe31c0e1746cbfc69855d48363eb8e3790"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsA0",
+      "source_sha256": "6d9b42cbe5588dd44966da860a79052d58f4e951a6adbdac7a7c60f838ed8cb1",
+      "olean_sha256": "f57bb44decb933959d0fe5e60b2e7997f62d7b8908ee160b6227084b7b01240b",
+      "direct_imports": {
+        "Migration.ThirdDigits": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e",
+        "Migration.ColumnsV0": "5b12f0cf8236b828c5a8b2030bf444fbd0c9cf0c8f5d0f78294b7d5d922210c6",
+        "Migration.ColumnsV1": "42f9bd3c9337ed9216c568b8e52fc775f9809f9e667f51d75e2f475e2b98bf2c",
+        "Migration.ColumnsV2": "51faa8df94912aea5666f88c1ac109fe31c0e1746cbfc69855d48363eb8e3790"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsA1",
+      "source_sha256": "c658a4ff0bd6c5ccc54884e8a9f64f67af44f55f892e82bbe746ca94a0478d18",
+      "olean_sha256": "a101ac27bc4342fca384f6de0e41ddd95dbaa394c6ea6e164e3925e9766f3c76",
+      "direct_imports": {
+        "Migration.ThirdDigits": "b96ef0a1b6e21bfec88294413ae833d9830c14e057a86a3a42e0b5e145ab9fd2",
+        "Migration.ThirdShape": "2dcb9a1490b6f1625c09f6dc258f8ec75b7bff24f7f00f7688b8237573303524",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e",
+        "Migration.ColumnsV0": "5b12f0cf8236b828c5a8b2030bf444fbd0c9cf0c8f5d0f78294b7d5d922210c6",
+        "Migration.ColumnsV1": "42f9bd3c9337ed9216c568b8e52fc775f9809f9e667f51d75e2f475e2b98bf2c",
+        "Migration.ColumnsV2": "51faa8df94912aea5666f88c1ac109fe31c0e1746cbfc69855d48363eb8e3790"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ThirdGather",
+      "source_sha256": "89e5470f0d2b40530002f9b9530b28c061ace61a46872ebc5392a541bb568c36",
+      "olean_sha256": "9916b77facc8910f217b954782ee0561b4f0e7a2366a2f6a443185d16b267917",
+      "direct_imports": {
+        "Migration.SecondGather": "eb0e1b39ba757a0b051c40ec54f943981a126b4114994713ca5d52126fe54a6e",
+        "Migration.ThirdReady": "df2916ecea411e984784ab1adcde68595f7dde865989297d145efe68b406f678",
+        "Migration.RateGather": "c6b83baad8fb68300f8a0162ac7d09992de63c65f0304f907f3c1f869b40260b",
+        "Migration.ColumnsF0": "d79c28e685f0be610718239960a48ee6936af4fc5dca6dfb58b71083c7758b30",
+        "Migration.ColumnsF1": "f3bce2b4ffd6ac4e4e4fa2369615fd6779c9311972aba58898779adfc954cd79",
+        "Migration.ColumnsA0": "f57bb44decb933959d0fe5e60b2e7997f62d7b8908ee160b6227084b7b01240b",
+        "Migration.ColumnsA1": "a101ac27bc4342fca384f6de0e41ddd95dbaa394c6ea6e164e3925e9766f3c76",
+        "Migration.ColumnsR0": "3ab115dff2fa2f52bf8d83076318ec776331fa872e7ddafdbb5f6e4032b883d4",
+        "Migration.ColumnsR1": "85c8ac2c705fb7d4eb9c0dd410e68ec0a120b1d01aeea20bffe9cabf6daf5f79",
+        "Migration.ColumnsQ0": "a2194e7d3dd5c947512151d117da427bd8596bf605c2c8350d5aa7d06d0c1c6a",
+        "Migration.ColumnsQ1": "8df2723574a99d880401461b32aed40d625ba4ba07066e1c412078e21e8e4ab6"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.third_word' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ThirdNumbers0",
+      "source_sha256": "eedffdee059427c67963438701ee7f2d6dfc0c820d525c8294b0fecad6cf4fed",
+      "olean_sha256": "f81d8cc911c033f9a2c92f6931d1f1941b94ff0cc6d15e6b5fee2cd153f250dc",
+      "direct_imports": {
+        "Migration.ThirdGather": "9916b77facc8910f217b954782ee0561b4f0e7a2366a2f6a443185d16b267917"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ThirdNumbers1",
+      "source_sha256": "8cb733cf0118c0ae2e3a31a5ae525a2d6116319bb9d63f0ee399750f00825c35",
+      "olean_sha256": "474cfbe9330db5f47a8c5579f6b51f43912862f4c6d00833de136241682d6e87",
+      "direct_imports": {
+        "Migration.ThirdGather": "9916b77facc8910f217b954782ee0561b4f0e7a2366a2f6a443185d16b267917"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ThirdNumbers2",
+      "source_sha256": "b8c59a4cb2da550b7400abe619b220226903455aa083d8b24b5e9380c46c5667",
+      "olean_sha256": "c8e0f65bf6b84bd14b97cf8be2c109f9163427cdaf55d23426307e4218dbfcfc",
+      "direct_imports": {
+        "Migration.ThirdGather": "9916b77facc8910f217b954782ee0561b4f0e7a2366a2f6a443185d16b267917"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ThirdNumbers3",
+      "source_sha256": "e7d6c543b5e14ca059412c387b6f38615cc3fd932734b80c07bf6fcf5389c198",
+      "olean_sha256": "f8e4785ffb56e27ef5a94a7cf6e638285d8898f56f73310aa204862d9f9a7022",
+      "direct_imports": {
+        "Migration.ThirdGather": "9916b77facc8910f217b954782ee0561b4f0e7a2366a2f6a443185d16b267917"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ThirdVerified",
+      "source_sha256": "234ec00af87dc18f980f99113fb64b0dca34b95ce73850153f037528b9b8c705",
+      "olean_sha256": "207b35a1bec4eda6056116a53f9cc83c5bd9e6ab9835e3863abf1ab439869372",
+      "direct_imports": {
+        "Migration.ThirdNumbers0": "f81d8cc911c033f9a2c92f6931d1f1941b94ff0cc6d15e6b5fee2cd153f250dc",
+        "Migration.ThirdNumbers1": "474cfbe9330db5f47a8c5579f6b51f43912862f4c6d00833de136241682d6e87",
+        "Migration.ThirdNumbers2": "c8e0f65bf6b84bd14b97cf8be2c109f9163427cdaf55d23426307e4218dbfcfc",
+        "Migration.ThirdNumbers3": "f8e4785ffb56e27ef5a94a7cf6e638285d8898f56f73310aa204862d9f9a7022",
+        "Migration.SecondVerified": "50fca75a97fa90a723ae3edfa55add81c5ba41bc1cc77278633eb3cce8bcc719"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.third_verified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.solution_of_verified_energies' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VerifiedLaunch",
+      "source_sha256": "87f5c7efc0c5177d8b212835a6dcad89081d1f4da583b05c935ae44da03373f9",
+      "olean_sha256": "72932f7cfa48bd84a650a0500728f034c82e87a8d6a00d32c1f3e4c746772c35",
+      "direct_imports": {
+        "Migration.ThirdVerified": "207b35a1bec4eda6056116a53f9cc83c5bd9e6ab9835e3863abf1ab439869372"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.verified_residual_sup' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.verified_launch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.verified_end' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "fe0622a3c1387a87cac23686caf015b2fa898cce6eaa05d53db6382f76fade74",
+      "olean_sha256": "34082d9958b965a0cde592a033b78c06039b1c05cc6a1ee3c6291ace9eb94f29",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 27059 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "ThirdVerified.md": "169f1d15b3efb7dc9e8c5be9501b51034382fb2b5b6fa36b94cd2a3c26ff9c14"
+  }
+}

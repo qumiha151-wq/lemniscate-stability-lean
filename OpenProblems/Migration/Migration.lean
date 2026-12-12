@@ -1,3 +1,4 @@
+import Migration.VerifiedLaunch
 import Migration.SecondVerified
 import Migration.FirstVerified
 import Migration.FirstShape
