@@ -1,3 +1,4 @@
+import SolitonClassification.AngleProfileRoute
 import SolitonClassification.HalfShiftClosure
 import SolitonClassification.RotationOddPhysical
 import SolitonClassification.CrossingRadians
