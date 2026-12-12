@@ -1,3 +1,4 @@
+import SolitonClassification.BernoulliCubicUpper
 import SolitonClassification.CenteredParameterBounds
 import SolitonClassification.ShootingStepEnvelope
 import SolitonClassification.CenteredLeafStress
