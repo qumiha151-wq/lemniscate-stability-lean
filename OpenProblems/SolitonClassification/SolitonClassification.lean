@@ -1,3 +1,4 @@
+import SolitonClassification.AngleSplit
 import SolitonClassification.StressMoments
 import SolitonClassification.AngleProfileRoute
 import SolitonClassification.HalfShiftClosure
