@@ -83,7 +83,7 @@ $$
 
 [闭合条件给出的角度估计](SolitonClassification/Research/BernoulliComparison/ReturningAngleModes.md) · [排除旋转的证明](SolitonClassification/Research/BernoulliComparison/AnalyticRotation.md) · [保留的旧计算机辅助证明](SolitonClassification/Research/CenteredShooting/CenteredRotation.md)
 
-**Lean 核验范围**　[半周期转角区间](SolitonClassification/Research/BernoulliComparison/TurnBand.md)和[回归弧的积分恒等式](SolitonClassification/Research/BernoulliComparison/RotationReturn.md)已从曲线方程推出。还验证了从指定的积分估计和傅里叶系数界得到矛盾的实数推理。角度估计、积分比较和收缩论证尚未在 Lean 中全部接通。
+**Lean 核验范围**　[半周期转角区间](SolitonClassification/Research/BernoulliComparison/TurnBand.md)和[回归弧的积分恒等式](SolitonClassification/Research/BernoulliComparison/RotationReturn.md)已从曲线方程推出。还验证了从指定的积分估计和傅里叶系数界得到矛盾的实数推理。对有中心拐点的情形，[从实际曲线消去旋转的定理](SolitonClassification/Research/BernoulliComparison/RotationOdd.md)还需两条谱估计。角度估计、积分比较和收缩论证尚未在 Lean 中全部接通。
 
 ### 没有中心拐点时，哪些结论仍然成立？
 
@@ -94,7 +94,15 @@ $$
 
 再加上自相似方程，可以利用曲线的有向面积限制不对称的程度。设 $m(t)=(\theta(t)-\theta(-t))/2$，$p=m'$。则 $p$ 在 $\sqrt2\cos(2\pi t)$ 方向上的投影长度至多为它自身均方根的 $5/8$。这个比例限制对带旋转的解也成立。[有向面积的证明](SolitonClassification/Research/BernoulliComparison/PeriodicAreaMode.md)
 
-后两项是解析文稿，仍没有证明 $p$ 必须恒等于零。完整分类仍然开放。
+### 半个周期之后，曲线有什么对称性？
+
+对上面这类零转数、$U\le36\pi$ 的自相似解，无须预设中心拐点，可以证明沿曲线走半个周期，恰好得到原曲线关于一条直线的镜像。相似运动的旋转系数为零。
+
+这次将切向角写成 $\theta(t)=q(t)+m(t)$，其中 $q(t+1)=-q(t)$，$m(t+1)=m(t)$。有向面积限制了 $m'$ 的余弦分量，闭合条件限制了正弦分量。如果 $m'$ 仍不为零，那么把它的高频部分归一化后代入方程，同一个量一面要大于 $65$，另一面又小于 $63$。这迫使 $m$ 为零。
+
+[高频部分的能量下界](SolitonClassification/Research/BernoulliComparison/HalfShiftEnergy.md) · [上界和半周期镜面对称](SolitonClassification/Research/BernoulliComparison/HalfShiftSymmetry.md)
+
+这部分属于解析文稿。半周期镜面对称本身没有给出中心拐点。完整分类仍然开放。
 
 ## 任意初值的长度和能量
 
