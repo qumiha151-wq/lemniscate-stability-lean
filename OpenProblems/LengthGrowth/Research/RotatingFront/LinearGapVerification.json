@@ -1,0 +1,142 @@
+{
+  "base_commit": "134db587707d66ecafbe2f52418e98faaaa0720a",
+  "previous_declarations": 9165,
+  "audited_declarations": 9252,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.ScaleCoeff",
+      "source_sha256": "1337c79488251f78e46d2f45b4118643456b3c851523a086865b0d341a4a532e",
+      "olean_sha256": "d1fc84ab5bd743f9fb7c7ca2f4850e46a5d7ce89f470aa1a49127ec0e0858369",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ScaleStretch": "88a08d2ee73a58fb9b5645569789b30c99a517349781055f8004373165a12a6b",
+        "LengthGrowth.ActualFlow.ArcTruncate": "30a054c6e2dceeee57e2663bb129c6376062bcc6f21fabaa3ea7bd4778916860",
+        "LengthGrowth.ActualFlow.ShortLocalization": "2f028665dbe83ad88f40aef4872e723d04efbd5914e01253804b02cce3d3ff82"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.scale_coeff_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.core_coeff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ScaleKernel",
+      "source_sha256": "d3ff112f53abedce61e1452ce4a36e64a6f4d2de53ff67079fe12f3b39baceb4",
+      "olean_sha256": "2ed51734462418572e1ae9f57fb13ab80098aad3f831cb85ddde1d01b9f0be5c",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ScaleCoeff": "d1fc84ab5bd743f9fb7c7ca2f4850e46a5d7ce89f470aa1a49127ec0e0858369"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.smoothKernel_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_kernel_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ScaleSquare",
+      "source_sha256": "83d8d2219469d666b2dc236fb037c8614933dff44b8f2a9163707212a324a8f2",
+      "olean_sha256": "25a1e9cf06c0cebf47c265d85261e20889dd8bcb9a6cb91e3304c7c9ce9b4102",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ScaleKernel": "2ed51734462418572e1ae9f57fb13ab80098aad3f831cb85ddde1d01b9f0be5c"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.scale_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_square_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_square_lp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapFormula",
+      "source_sha256": "29972034fdd5724e43e911fa28599f91e8fd9ca12d4d3d8f5797d20107be88ea",
+      "olean_sha256": "2625ab68720415a21b06a339fc37171e7e9aa325610b129f25b418ba99ed252b",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ScaleKernel": "2ed51734462418572e1ae9f57fb13ab80098aad3f831cb85ddde1d01b9f0be5c",
+        "LengthGrowth.ActualFlow.ScaleMain": "58401373c90c33c52104a24ae77001ed5e7276d49d00d3896463d13ae2608a3e"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.gap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapRows",
+      "source_sha256": "e57c3026a3cad98b77d90eaf3d37b8982c39fd438d2de5ac12a7aebad1562354",
+      "olean_sha256": "cc8971aa06280e8488ef5ecf59e8a74726e6a88a594f25eb5f660df5c12a7b9f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.GapFormula": "2625ab68720415a21b06a339fc37171e7e9aa325610b129f25b418ba99ed252b"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.local_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapAction",
+      "source_sha256": "76a46cca1b810b11ee73ffe8a7d96433bc857f5b2e42e37426531a299b8d8fc8",
+      "olean_sha256": "0dc594feeda2640ef1a77b8cc733bb9e3f5185a6e8feedbeb9305be10fde86a2",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.GapFormula": "2625ab68720415a21b06a339fc37171e7e9aa325610b129f25b418ba99ed252b"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.lower_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapHigh",
+      "source_sha256": "6bb379e7ec98335054c11c3ab4d11be475a38c3456b901dcfc071658eb8e9436",
+      "olean_sha256": "7a68b4fcb6be95407dcfa38884932915444ed234ef05345404c0ee7f0d0ee40d",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.GapFormula": "2625ab68720415a21b06a339fc37171e7e9aa325610b129f25b418ba99ed252b"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.high_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.high_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapLower",
+      "source_sha256": "5e5e7f2907cd3c059ebe5023b6a8ccea752a6ba48b1f257d26ef5272051307a9",
+      "olean_sha256": "965d8440db2cd49ef558435c345b7908175cbc781e57b616d09ab3db7af7db59",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.GapAction": "0dc594feeda2640ef1a77b8cc733bb9e3f5185a6e8feedbeb9305be10fde86a2",
+        "LengthGrowth.ActualFlow.GapRows": "cc8971aa06280e8488ef5ecf59e8a74726e6a88a594f25eb5f660df5c12a7b9f"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.LocalControl.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.LocalControl.lower_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapPoint",
+      "source_sha256": "910b6c015600cc77c8c6e30bbf2437a91df6662dbe60eac1598fa2d693b6d66a",
+      "olean_sha256": "dbafe7b597481751a988160e355593be88637c8cb160119ea73718f5c44e2439",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.GapHigh": "7a68b4fcb6be95407dcfa38884932915444ed234ef05345404c0ee7f0d0ee40d",
+        "LengthGrowth.ActualFlow.GapLower": "965d8440db2cd49ef558435c345b7908175cbc781e57b616d09ab3db7af7db59"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.LocalControl.gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.LocalControl.gap_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapIntegral",
+      "source_sha256": "43f5fba7c924810691c080a72ce466ae09166844e1b27ca380f349e623e469ad",
+      "olean_sha256": "45c7966c33d179b1f389ea60eaa369b3ce70d67c5d2792fda4b14aa4ee177e02",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ScaleSquare": "25a1e9cf06c0cebf47c265d85261e20889dd8bcb9a6cb91e3304c7c9ce9b4102"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.jetEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.gap_integral_100' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.gap_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapContinuous",
+      "source_sha256": "8905499679ae40294d09df6c3ff67cfe77a0e040fbc0f46914b495b7734a6263",
+      "olean_sha256": "bd4d106f1a81a32d743c8559fb62f1d60718bff607327c6a5ea9a3cd09479c3f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ScaleSource": "9c03e10fd1572e29a6c7efdd813ee7c0fa3bfe83b99d850389da6eadf9e7d97d"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.scale_gap_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_gap_cont_profile' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_gap_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.scale_gap_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GapMain",
+      "source_sha256": "3aec0bfea947908109761e2ebc6d3a4f4ef94d44be23dfb0eac6140c16511297",
+      "olean_sha256": "7253a4c51f5b9852e04649ad83eb7a01ad0a068a768c466806143fb3299ca332",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.GapPoint": "dbafe7b597481751a988160e355593be88637c8cb160119ea73718f5c44e2439",
+        "LengthGrowth.ActualFlow.GapIntegral": "45c7966c33d179b1f389ea60eaa369b3ce70d67c5d2792fda4b14aa4ee177e02",
+        "LengthGrowth.ActualFlow.GapContinuous": "bd4d106f1a81a32d743c8559fb62f1d60718bff607327c6a5ea9a3cd09479c3f"
+      },
+      "log": "'LengthGrowth.RotatingFront.Rows.Join.gap_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "271fbdcac31714f72a0f5f05c39dbcbd3a846a5abf0dc0d2b2ef9b8bcf89c708",
+      "olean_sha256": "7c61fd356b2ce9bf9c1a8b9c2473cdca6895eacbb2095183ce436db31700bbb0",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 9252 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "LinearGap.md": "856311196c71d82a765707e95d2b7ffa09c7ea3a7fbc28bcd3384d686dd2a4d9"
+  }
+}
