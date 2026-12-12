@@ -1,3 +1,4 @@
+import SolitonClassification.DiameterReturn
 import SolitonClassification.PhaseCoprime
 import SolitonClassification.AngleSplit
 import SolitonClassification.StressMoments
