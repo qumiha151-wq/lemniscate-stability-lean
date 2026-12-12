@@ -8,7 +8,47 @@ $$
 F=k_{ss}+\frac12 k^3,\qquad E=\frac12\int k^2\,ds,\qquad D=\int F^2\,ds .
 $$
 
-自由弹性流的法向速度是 $-F$。两条证明都利用了力的结构。自相似分类用它比较两段曲线的转角，长度证明用它衡量不同弧长尺度上弯曲能量的变化。
+自由弹性流的法向速度是 $-F$。下面采用归一化弯曲能量 $U=2LE$。通过比较曲率，可以同时研究形状和长度。
+
+## 什么时候能确定极限形状？
+
+只要有一个时刻 $U\le4\pi^2+74$，把曲线除以当时的长度并让时间趋于无穷，极限只取决于转数 $n$。转数指沿曲线走一周时切向量净转过的圈数。这里允许对曲线重新参数化。
+
+| 转数 | 单位长度下的极限形状 | $L(t)/t^{1/4}$ 的极限 |
+| --- | --- | --- |
+| $0$ | 一次覆盖的伯努利双扭线 | $30^{1/4}L_B$ |
+| $1$ 或 $-1$ | 一次覆盖的圆 | $2^{1/4}2\pi$ |
+
+这里 $L_B=4\int_0^1(1-r^4)^{-1/2}\,dr$。该能量上界排除了其他转数。对于自相似解，归一化形状保持不变，因此在这个范围内也完成了分类。
+
+[英文合并文稿](LengthGrowth/Research/NashDeficit/TwoShapes.tex) · [主证明](LengthGrowth/Research/BernoulliBall/BernoulliBall.md) · [曲率展开的 Lean 验证](LengthGrowth/LengthGrowth/ActualFlow/BernoulliExpansion.lean)
+
+零转数的关键例子是欧拉八字形。它的 $U$ 比伯努利双扭线低，因而趋向双扭线时 $U$ 最终要超过初值。为此，把两条曲线都缩放到长度 $2\pi$，沿其中一条移动弧长起点，计算曲率之差的最小均方根 $R$。证明给出两步估计。
+
+* [从弯曲能量到曲率距离](LengthGrowth/Research/BernoulliBall/Initial.md)给出 $R<0.324$。
+* 若 $R\le0.325$，取归一化时间 $d\tau=(2\pi/L)^4dt$，就有 $R(\tau)^2\le R(0)^2e^{-3\tau/2}$。这个条件本身也适用于更高能量的零转数初值。
+
+这部分用有理数运算检验固定的矩阵和傅里叶系数界，无需模拟演化。展开、误差吸收和条件性的长度推论已有 Lean 证明。[二次和三次项的估计](LengthGrowth/Research/BernoulliBall/SpectralBounds.md)及其余几何步骤尚未全部转为 Lean。完整极限结论是研究稿中的书面证明。
+
+## 任意非零转数的长度界
+
+当 $n\ne0$ 时，令 $\delta=U-(2\pi n)^2$。仅凭初始条件
+
+$$
+ \delta(0)\le8\pi+12\sqrt{1+16n^2}
+$$
+
+就能证明 $L(t)=O((1+t)^{1/4})$。**从实际曲线到这个上界的推导已全部通过 Lean。** 同一条件还给出归一化曲线趋于 $|n|$ 重圆的书面证明。
+
+核心是一个与曲线无关的不等式。设 $u$ 为非恒零、均值为零的实周期 $C^1$ 函数，周期为 $L$。积分均取一个周期，令
+
+$$
+ z=\frac{L\int u^4}{(\int u^2)^2},\qquad q=\frac{L^2\int (u')^2}{\int u^2}.
+$$
+
+则 $q\ge 3z^2+4\pi z+3$。最后的 $3$ 来自一次正负转换。用函数的正部和负部分别确定一个高度，沿参数圆从一个高度到另一个高度至少有两条弧，两段弧都对导数积分有贡献。把这个不等式用于减去平均曲率后的函数，即可排除能量上升。
+
+[解析证明](LengthGrowth/Research/NashDeficit/NashDeficit.md) · [周期不等式和实际流的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashDeficitTurn.lean) · [核验记录](LengthGrowth/Research/NashDeficit/NashDeficitVerification.json)
 
 ## 最低能量的非圆自相似解是哪一条？
 
@@ -18,7 +58,7 @@ $$
 
 [英文文稿的 LaTeX 源文件](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.tex) · [完整证明与阅读顺序](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md) · [只保留三项的椭圆积分估计](SolitonClassification/Research/BernoulliComparison/EulerConstants.md)
 
-这是书面解析证明，已对关键不等式和常数作交叉复核，尚未对整个定理完成 Lean 验证。下文从容易单独使用的判据讲起，再说明怎样消去对称性假设。
+这是书面解析证明，已对关键不等式和常数作交叉复核，尚未对整个定理完成 Lean 验证。[相位选择、半周期反号与中心拐点判据](SolitonClassification/Research/BernoulliComparison/AngleProfile.md)已从实际曲线验证。下文从容易单独使用的判据讲起，再说明怎样消去对称性假设。
 
 ## 什么时候必定是圆或伯努利双扭线？
 
