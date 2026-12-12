@@ -1,0 +1,79 @@
+{
+  "base_commit": "7d6d635a3e9361598b539c3e9a65e635eabf591a",
+  "previous_declarations": 24466,
+  "audited_declarations": 24535,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.QuarterArchiveTrace",
+      "source_sha256": "b99015a6b9fe6ce23347f7b307807620eb44c0b3998add224d56ccf054a11995",
+      "olean_sha256": "200e42d94d9b05da26ae27ad067fca3d2b06993e9cb0e56110ef259ad0872512",
+      "direct_imports": {
+        "Migration.QuarterArchived": "adaf61b1d4f8541631d4038dff07dd640433c4eb7c93964111030394990a1c8f",
+        "Migration.RestartFieldInversion": "f3b8238d3a8003bb682e4a430e111d141058bb558b5dc34b06322278da92318d",
+        "Migration.RestartDuhamelSlab": "9137e93b84b299af1599c5d5d628ff89bb55a1f0a01cd6d55b15274a02c8ae7f"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.archive_traces' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.archive_reconstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.archived_solution_of_steps' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterModalDefect",
+      "source_sha256": "676228dbd8e5d63d4b52308814ad477873ff5485b20cfd959a8a94392855d616",
+      "olean_sha256": "27e955d0b5866714b060c844c8038613bec306c6bce3cbbccab2f87945c198c7",
+      "direct_imports": {
+        "Migration.QuarterFourSteps": "1007e02bd7d33c4a301faa6e3e18fa7a274c5648400c29b10e1acd435a70a7c8",
+        "Migration.FourierQuarterHeat": "3f39f5c4b303564ecfecf4cc86750a005eb65d6e5cc230d5843bf584e3faa312",
+        "Migration.RestartDuhamelStrong": "536c9f78edfae41225e49504ffa30a5ee93c48c24981b02c3c41c6c5f2673fc7"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Quarter.scaled_lift_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Quarter.defect_of_forcedModes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterArchiveRate",
+      "source_sha256": "e70912fef303aa9f7aab23584a773ace984b64ca1e6bfcf55050b1fb8498e347",
+      "olean_sha256": "1ccbdf0d3140816c5fe3e6fcfb894f26ea7cc8c1489b6576262d838f3273dcca",
+      "direct_imports": {
+        "Migration.QuarterArchiveTrace": "200e42d94d9b05da26ae27ad067fca3d2b06993e9cb0e56110ef259ad0872512"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.archiveRate_deriv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterArchiveForcing",
+      "source_sha256": "12f8029af6320ab24c2333f7519d591948e08f0afb0664927b865174a202d3eb",
+      "olean_sha256": "f0080ba39b30ed943dda30ff448d36bb50f73ea9c936898f67fa578d7070594c",
+      "direct_imports": {
+        "Migration.QuarterArchiveRate": "1ccbdf0d3140816c5fe3e6fcfb894f26ea7cc8c1489b6576262d838f3273dcca",
+        "Migration.QuarterModalDefect": "27e955d0b5866714b060c844c8038613bec306c6bce3cbbccab2f87945c198c7",
+        "Migration.RestartDuhamelFromPDE": "e951f469716caf856d42840a1ff237622273c6823a65fd91fb9a041ded66371d"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.archive_forced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterPhysicalResidual",
+      "source_sha256": "2709e83fc558a1da2641a4a3ec3dbfbb1d66e6cfd2d526cbed7cfdb79350debd",
+      "olean_sha256": "d5a58b3e9653aaaa818f96a685757b6ba85768549e1df6d35055bf056dfe127e",
+      "direct_imports": {
+        "Migration.QuarterArchiveForcing": "f0080ba39b30ed943dda30ff448d36bb50f73ea9c936898f67fa578d7070594c",
+        "Migration.AngularRealLaw": "69e1d5f4b99c7d5a561c1001fea11414a940b2b87e26c6b709c21eb3c400fe29"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.residual_coeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.solution_of_physical_tests' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "a4edf6b01f08c8c26ff811d890489d31b487e2434ef10dc4d717563f47b021a8",
+      "olean_sha256": "213f66fb66afb3130dca9db3f3f07753819a58df5030036309995eb4f47c7dca",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 24535 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "QuarterPhysicalResidual.md": "0f3c2116613ff021b331d703ec5e3265c56f405fc9dfb9831481b499943700a9"
+  }
+}
