@@ -40,7 +40,9 @@ E\ge \frac{\left(2\int_0^a w(u)\,du+
 
 When \(\beta\le3/2\), one has \(a\ge\pi-3/4\) and the first integral alone suffices. When \(\beta\ge193/100\), replace the lower limit of the second integral by \(\min(a,\pi-193/200)\), which gives a lower bound for its original value. The accompanying exact-integer computation covers \(\pi/2<a<2.67\) by mesh cells of width \(1/8192\), retaining the relevant cells in each case. In each cell it bounds the numerator using the left endpoint of the parameter cell and right-endpoint lower Darboux sums in the integration variable. It bounds the denominator using the right endpoint of the parameter cell. Consecutive cosine Taylor sums through degrees 22 and 24 enclose each cosine. The terms decrease past degree two throughout this interval, and integer square roots are rounded down. The elementary bounds \(3.141592<\pi<3.141593\) are used only to select cells and compare energies. The two lower bounds are respectively \(28.277076\) and \(28.284802\), both exceeding \(9\pi\). This proves the claimed angle band. [Integer replay](crossing_angle_bounds.py)
 
-## Symmetries and the remaining uniqueness question
+## Symmetries and the uniqueness question
+
+The [subsequent classification](../BernoulliComparison/LeastNoncircle.md) now resolves uniqueness at the minimum by a full-period Fourier argument. The geometric observations below describe what can be inferred before using that argument.
 
 The unique crossing \(q\) is fixed by every rotation of the image. A rotation permutes the two leaves. A rotation preserving one leaf also preserves its bounded Jordan domain and its one-sided tangent cone at \(q\). This cone is a sector of angle strictly between zero and \(\pi\), and the only plane rotation preserving such a sector fixes both boundary rays individually and is the identity. Thus the action of the rotation group on the two leaves is faithful.
 

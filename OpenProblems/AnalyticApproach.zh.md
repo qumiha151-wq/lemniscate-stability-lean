@@ -10,6 +10,16 @@ $$
 
 自由弹性流的法向速度是 $-F$。两条证明都利用了力的结构。自相似分类用它比较两段曲线的转角，长度证明用它衡量不同弧长尺度上弯曲能量的变化。
 
+## 最低能量的非圆自相似解是哪一条？
+
+**伯努利双扭线，而且只有这一种形状。** 设 $U=L\int k^2\,ds$，考虑光滑的平面闭合浸入自相似解。归一化弯曲能量 $U$ 不超过 $36\pi$ 时，只有一次覆盖的圆和一次覆盖的伯努利双扭线。前者的能量为 $4\pi^2$，后者恰为 $36\pi$。不需要预设曲线对称、中心恰在曲线上或旋转速度为零。
+
+这个结论限定在自相似解中。若只要求曲线闭合且转数为零，能量最低的形状是欧拉八字形弹性曲线，能量约为 $112.44$，略低于 $36\pi\approx113.10$。两条曲线在论证中扮演不同角色。前者提供靠近最低能量时的定量估计，后者满足自相似方程。
+
+[完整证明与阅读顺序](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md) · [只保留三项的椭圆积分估计](SolitonClassification/Research/BernoulliComparison/EulerConstants.md)
+
+这是书面解析证明，已对关键不等式和常数作交叉复核，尚未对整个定理完成 Lean 验证。下文从容易单独使用的判据讲起，再说明怎样消去对称性假设。
+
 ## 什么时候必定是圆或伯努利双扭线？
 
 设 $G=kF-5k^4/18$。如果 $G$ 在整条曲线上非正或在整条曲线上非负，那么闭合自相似解只能是圆或伯努利双扭线，允许多重覆盖。等价地，其余每一种形状都必须有一段开弧使 $G>0$，还有一段开弧使 $G<0$。这个结论没有能量、转数或对称性的限制。
@@ -102,7 +112,15 @@ $$
 
 [高频部分的能量下界](SolitonClassification/Research/BernoulliComparison/HalfShiftEnergy.md) · [上界和半周期镜面对称](SolitonClassification/Research/BernoulliComparison/HalfShiftSymmetry.md)
 
-这部分属于解析文稿。半周期镜面对称本身没有给出中心拐点。完整分类仍然开放。
+### 如何找到中心拐点？
+
+有了半周期镜面对称，切向角的傅里叶级数里就只剩奇数频率。重新比较 $\theta(t)$ 与 $\theta(-t)$，用选定的起点消去最低频率的正弦项。如果两者仍有差异，剩余的最低频率至少是原来的三倍。将差异代入弹性方程，再次得到矛盾。这一次同一个量要同时大于 $25.6$ 和小于 $22$。
+
+因此 $\theta(-t)=\theta(t)$。积分得到曲线通过相似中心，求导得到此处曲率为零。于是[中心拐点的证明](SolitonClassification/Research/BernoulliComparison/AnalyticCentered.md)适用。转数为正一或负一时，另一条[单圈估计](SolitonClassification/Research/LowBending/OneTurnThreshold.md)排除了非圆形状。绝对转数至少为二时，能量下界已达到 $16\pi^2$。这就覆盖了 $U\le36\pi$ 的所有转数。
+
+[第二次反射的证明](SolitonClassification/Research/BernoulliComparison/OddFrequencyReflection.md) · [最低能量非圆解的唯一性](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md)
+
+高于这个能量范围的自相似解仍未完全分类。
 
 ## 任意初值的长度和能量
 

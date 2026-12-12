@@ -24,7 +24,7 @@ Here $c_*=1-2m_*$, where $2E_{\rm ell}(m_*)=K_{\rm ell}(m_*)$ in the parameter c
 $$
  28.1099<E_*<28.11,\qquad \lambda<21.56.                               \tag{2}
 $$
-Indeed the scalar bounds in [the calibration argument](../LowBending/ZeroTurnCalibration.md) give $112.43960<B_8<112.43962$ and $0.826114765<m_*<0.826114767$. Since $E_*=B_8/4$,
+A direct [three-term derivation of these bounds](EulerConstants.md) is available. Equivalently the scalar bounds in [the calibration argument](../LowBending/ZeroTurnCalibration.md) give $112.43960<B_8<112.43962$ and $0.826114765<m_*<0.826114767$. Since $E_*=B_8/4$,
 $$
              \lambda=\frac{E_*}{2(2m_*-1)}
              <\frac{28.11}{2(2\cdot0.826114765-1)}<21.55 .
