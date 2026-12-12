@@ -1,0 +1,753 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{mathrsfs,amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,titlesec,needspace}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{AB4021}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Shapes and crossings of closed expanders at high elastic stress}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}PLANAR FREE ELASTIC FLOW}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}Shapes and crossings}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft\enspace/\enspace December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt plus 2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth
+ \resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{tocdepth}{1}
+\begin{document}
+{\sffamily\color{ink}\bfseries\fontsize{23}{28}\selectfont Shapes and crossings of closed expanders\par at high elastic stress\par}
+\vspace{3mm}
+{\color{accent}\rule{22mm}{1.2pt}}\par
+\textbf{Abstract.}
+We study similarity profiles of the planar free elastic flow. For any fixed positive turning number $N$ and all sufficiently large $M$ coprime to $N$, we find exactly three primitive shapes with a mirror symmetry and $2M$ inflections in the nondegenerate high-stress regime. One tends to a circle and two to the same ellipse. Even without an assumed symmetry, all primitive profiles in this regime have precisely $M(N-1)$ self-intersections, each a transverse double point.
+
+Write $A^2$ for the maximum stress magnitude. For bounded turning, degeneration of the minimum relative stress forces the absolute minimum down to $O(A^{2/3})$. We construct turning-one expanders which converge after scaling to a segment traversed in both directions. They attain the asymptotic lower bound $\sqrt{3\pi/8}$ for the number of inflections divided by $A^2$.
+\tableofcontents
+\medskip
+\textbf{Setting.} Miura and Wheeler pose the classification problem in Section 1.2 of \href{https://arxiv.org/abs/2404.12619}{\emph{The free elastic flow for closed planar curves}}. We use the normalization $k_{ss}+k^3/2=-(aX+bJX)\cdot N_{\rm left}$ with $a^2+b^2=1$, $a>0$, and $J$ the positive quarter rotation.
+
+\textbf{Reading guide.} This paper continues \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/EllipticLimits.tex}{\emph{Elliptic limits of closed expanders}}. We use its fast phase, limiting oscillator and second-order drift estimates. The proofs link to the specific auxiliary results they use. The last section gives a separate construction. Equation numbers and part numbers restart within each section.
+
+\textbf{Scope.} This is a research draft with partial Lean verification. We do not classify all profiles in the degenerate regime or establish completeness of the mirror families among profiles without assumed symmetry.
+\clearpage\section{Three shapes with a mirror symmetry}\label{sec:ThreeShapes}
+We consider immersed closed similarity profiles of the planar free elastic flow. Normalize the generator to $a^2+b^2=1$, $a>0$, and put its center at zero. As in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{the phase construction}, let
+\[
+\fitmath{S=\tfrac12 k^2 T+k_s N_{\rm left},\qquad A^2=\max|S|,\qquad
+w=|S|/A^2.}
+\]
+Choose the orientation so that the turning number $N$ is positive. A geometric period repeats the position and the oriented frame. A support period repeats the curvature, its derivative, and the position in the moving frame. Count each on a half-open interval. A primitive profile is taken over its shortest geometric period. We count shapes up to plane similarities, including reflections, and reparametrization. A mirror symmetry means invariance under reflection in a line.
+
+\textbf{Theorem.} Fix $N\ge1$ and $0<\delta<t_*^2$, with $t_*$ the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{selected axis ratio}. Consider primitive profiles of turning number $N$ with $A\ge A_0$ and $\min w\ge\delta$. For a sufficiently large threshold $A_0=A_0(N,\delta)$ the following hold.
+
+1. The number of inflections is $2M$ for an integer $M$ coprime to $N$. All are simple. \textbf{No symmetry is required.}
+
+2. For each sufficiently large $M$ coprime to $N$, there are \textbf{exactly three shapes with a mirror symmetry}. All three are pure expanders. One has a circular limit and two have the same noncircular limiting ellipse. The limits refer to $X/A$ as $M\to\infty$, after choice of initial point and rigid motion.
+
+3. The order of the plane rotation group of the circular-limit shape is $M$. For the elliptic-limit shapes its order is $1$ if $M$ is odd and $2$ if $M$ is even. When $M$ is odd, one elliptic shape has both mirror marks near maxima of the limiting stress, the other has both near minima. When $M$ is even, each elliptic shape has a mirror mark near a maximum, distinguished between the two shapes by the sign of the curvature at that mark in positive orientation.
+
+The assertions about primitive periods and rotation orders also describe the nonsymmetric case outside the short families. The argument does not exclude additional shapes without a mirror. By \hyperref[sec:StressGap]{the stress gap} the same classification of symmetric shapes holds with the stress condition replaced by $\min |S|>K A^{2/3}$ for sufficiently large fixed $K=K(N)$. Indeed, for bounded turning, all sequences above this cutoff have a uniform positive lower stress ratio, and that ratio must tend to $1$ or $t_*^2$ along the two alternatives.
+
+For $N=1$, all three are embedded by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ShortPeriodClassification.md}{the embeddedness theorem}. For any fixed $N$, the \hyperref[sec:CrossingCount]{crossing count} is the same for the three shapes.
+
+\Needspace{4\baselineskip}\subsection*{Part 1. A return estimate independent of dimension}
+
+Let $z_{i+d}=z_i$ be a finite cycle in a normed real vector space, $d\ge1$. Suppose it lies in a convex set on which a differentiable map $F$ satisfies
+\[
+\fitmath{\|DF-I-B\|\le\eta,\qquad B^2=0,\qquad
+\|z_{i+1}-F(z_i)\|\le r .}
+\]
+Here $B$ is one fixed bounded linear map. Write $D=d(1+d\|B\|)$. If $D\eta<1$, then
+\[
+\fitmath{(1-D\eta)\|z_{i+1}-z_i\|\le 2Dr.                    \qquad\text{(1)}}
+\]
+In particular an exact cycle is constant.
+
+To see this put $u_i=z_{i+1}-z_i$, $H=\max\|u_i\|$. Then
+$\|u_{i+1}-u_i-Bu_i\|\le\eta H+2r$. Applying $B$ shows that consecutive $Bu_i$ differ by at most $\|B\|(\eta H+2r)$. Their sum is zero, so every $Bu_i$ has norm at most $d\|B\|(\eta H+2r)$. Consequently consecutive $u_i$ differ by at most $(1+d\|B\|)(\eta H+2r)$. Again the sum is zero, giving (1).
+
+The identity $B^2=0$ has a direct source. Let $\Phi(z,h)$ be a smooth family with a differentiable period $p(z)$ satisfying $\Phi(z,p(z))=z$. At $h_0=p(z_0)$ suppose also $p(\Phi(z,h_0))=p(z)$ near $z_0$. Then $B=D_z\Phi(z_0,h_0)-I$ vanishes on the kernel of $Dp(z_0)$ by differentiating the first identity. Its image lies in that kernel by the second identity.
+
+\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/ShearReturn.lean}{Lean proof of (1)} \enspace$\cdot$\enspace \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/PeriodShear.lean}{Lean proof from differentiable periods}. In using (1) for sequences, $C^1$ convergence to the reference map near a common limit of the cycle points suffices. Choose a small ball and then a large index, so that $\eta$ meets the stated bound.
+
+\Needspace{4\baselineskip}\subsection*{Part 2. Exact periods without a symmetry assumption}
+
+Write $\varepsilon=A^{-2}$. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ExponentialPitch.md}{phase equations} give a strictly increasing fast phase $\phi$ of oscillator period $P$. A geometric period advances it by $MP$, with precisely two simple curvature zeros per phase period. Use the slow clock $h=\varepsilon\phi$ up to an additive constant. In the limit the full state $Z=(Y,\Pi)$, with $Y=X/A$ and $\Pi=\sqrt w\, S/|S|$, evolves by
+\[
+\fitmath{Y_\sigma=\gamma\Pi,\qquad \Pi_\sigma=-Y/3,\qquad
+dh/d\sigma=|\Pi|^2,\qquad
+c=3\gamma,\quad \omega=\sqrt{\gamma/3}.}
+\]
+On the open set of independent $Y,\Pi$, the time for a complete revolution is
+\[
+\fitmath{p(Z)=\frac{\pi}{\omega}\left(|\Pi|^2+\frac{|Y|^2}{c}\right).}
+\]
+This follows by integrating the squared amplitude of the harmonic oscillator. The quantity is conserved. The same formula divided by two gives a period for the state modulo plane rotations, represented by $z=Y/\Pi=x+iy$ and $w=|\Pi|^2$. These formulas hold at circular oscillators too.
+
+Apply \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ShortPeriodClassification.md}{the bounded turning estimates} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{selection} to any sequence with $A\to\infty$ under the hypotheses. Up to passing to a subsequence the limiting oscillator is nondegenerate and traversed $N$ times. In particular $\varepsilon MP\to Np(Z_0)$, where $Z_0$ is the limiting initial state. This also follows directly by changing clock in the convergent oscillator equations. First derivative convergence of the exact flow maps on fixed intervals of $h$ is proved in Section 1 of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{selection}. The statement in full variables follows by smooth coordinate changes, using a local lift of the direction. Initial phase may be fixed at zero.
+
+If $d=\gcd(M,N)>1$, pass to a subsequence with this fixed $d$. Take the $d$ states separated by $M/d$ fast periods. This gives an exact cycle of the same map, since the fast coefficients repeat. Every state converges to $Z_0$. The limiting return map is the slow flow at time $(N/d)p(Z_0)$. Use (1) with the period function $(N/d)p$. The first two states must agree exactly for all sufficiently late members. The phase also agrees modulo $P$, so the oriented frame and the full geometric data agree. This contradicts primitivity, proving coprimality. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/PhaseCoprime.lean}{Lean theorem for the sampled cycle} gives this implication under the displayed local return and derivative hypotheses.
+
+For a member of the short families the least support period has one phase period. The rotation of that support must be $2\pi N/M$. The expansion with nonzero first derivative in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ShortPeriodClassification.md}{the short-period proof} gives exactly one positive-turn solution for every sufficiently large $M$ with $\gcd(M,N)=1$. Its section has $x=0$ and $b=0$ by reversibility, giving mirror symmetry as explained below.
+
+Outside the short families the least support period fits into the geometric period a bounded number $d'$ of times, by the lower length bound there. Its angle $2\pi N/d'$ approaches an integer multiple of $\pi$ by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/BoundedRotationLaw.md}{the bounded rotation law}. Since there are only finitely many possibilities it is exactly such a multiple at sufficiently large stress. Thus $d'$ divides $2N$ and $M$. Conversely apply (1) to the reduced state at intervals of $M/d$ phase periods, now with $d=\gcd(M,2N)$. The reference period is $(2N/d)p/2$ in reduced coordinates. This is a well-defined smooth function of the reduced state. It gives an exact support return after $M/d$ fast periods, so $d'=d$.
+
+It follows that the least support period advances the frame through $n\pi$ and the phase through $mP$, where
+\[
+\fitmath{(n,m)=
+\begin{cases}
+(2N,M),&M\text{ odd},\\
+(N,M/2),&M\text{ even}.
+\end{cases}                                                         \qquad\text{(2)}}
+\]
+In both cases $\gcd(n,m)=1$. In the second case $N$ is odd. Every support return induces a rotation of the image. Conversely a rotation preserving the image acts by a shift of the arclength on the primitive parametrization, so the number of support repeats equals the order of the rotation group. We justify this lifting fact next.
+
+\Needspace{4\baselineskip}\subsection*{Part 3. Mirror marks}
+
+The curvature and the position with frame solve an analytic ordinary differential equation, so the immersion is real analytic. If an isometry preserves its image, cover the original parameter circle by finitely many compact intervals of injectivity. On some open subarc of the transformed immersion the image lies in one of these compact arcs, by the finite closed cover property on an interval. Shrink to avoid its endpoints. The inverse arclength parametrization there identifies the arcs by $s\mapsto \pm s+s_0$. Analytic continuation gives that identity everywhere. For a rotation the sign must be positive, and for a mirror it must be negative, by the nonzero turning number.
+
+The image cannot be a circle at high stress, since circles have fixed stress in the normalization. The center is fixed by every symmetry. In detail, transforming the profile equation by $X\mapsto OX+h$ gives the same dilation, rotation $(\det O)b$, and center $h$. Subtracting the normal equations gives a vector field of the form $\lambda JX+v$ tangent everywhere. A nonzero constant vector would force a closed regular curve onto a line. If $\lambda\ne0$, differentiating the squared distance from the zero of this vector field shows the radius is constant, forcing a circle. Thus $\lambda=v=0$, giving $h=0$ and, in the mirror case, $b=0$. The normalization also fixes the size of a pure expander. A similarity with size factor $l$ changes the dilation coefficient by a factor $l^{-4}$. Two different pure dilation rates on the same image would give a nonzero radial field tangent everywhere, impossible at a point of maximum distance from its center.
+
+A mirror reverses the parameter circle about a fixed point, where $k_s=0$ and $X\cdot T=0$. Conversely, with $b=0$ these two conditions imply a mirror. Reflect across the normal line through zero and reverse arclength about that point. The position, tangent, curvature and curvature derivative coincide there, so uniqueness gives the global symmetry. In the phase variables the two conditions are exactly
+\[
+\fitmath{\phi=0\ \text{or}\ P/2\bmod P,\qquad x=0.             \qquad\text{(3)}}
+\]
+Indeed $k_s=0$ gives $v=0$, $u=1$ and $T=S/|S|$.
+
+There are exactly two such marks modulo the least support period $\ell$ if any exist. The reduced reversal on the support circle about one mark fixes its opposite point $\ell/2$ away, which therefore also satisfies (3). Two reversals compose into a shift by twice the difference of their marks, necessarily a support period. This excludes further marks. Outside the short families, the phase increment between the two marks is $mP/2$ and the rotation of the stress direction is $n\pi/2$, by reflection and (2). The rotation agrees with the frame rotation between marks because the relative angle is zero at each one.
+
+\Needspace{4\baselineskip}\subsection*{Part 4. Existence and uniqueness for all four markings}
+
+We adapt the two-endpoint argument of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{selection, Sections 1--4}. Write $R^2=|S|$ at the chosen mark, temporarily using $R$ in place of $A$ in $w,Y,\Pi,\varepsilon$. At the start set $x=\psi=0$, $w=1$, $\phi=\phi_0$ with $\phi_0=0$ or $P/2$. There are two choices of the initial $y$, parametrized near $t=t_*$ by
+\[
+\fitmath{\begin{array}{c|cc}
+& y & \text{major amplitude }M_*\text{ of the limiting }\Pi\\ \hline
+H &-\sqrt c\,t&1\\
+L &-\sqrt c/t&1/t
+\end{array}}
+\]
+These exhaust the possible limits of marked data by selection. In the oscillator $x=0$ at precisely the two types of axes, the sign of $y$ being negative for positive turn. The scales are comparable since $\min |S|/A^2\ge\delta$.
+
+Let $J=mP/2$ and use the free parameter $H_{\rm time}=J/R^2$. In the limiting motion the desired endpoint after $n$ quarter turns is reached when
+\[
+\fitmath{H_{\rm time}=\frac{n\pi M_*^2(1+t^2)}{4\omega}.}
+\]
+At that point $x=0$ transversely, since $t<1$, and the stress angle is $n\pi/2$. The averaging argument at fixed phase increment $J$, including convergence of first derivatives with respect to the initial variables and $H_{\rm time}$, applies to either phase origin. Thus the actual endpoint equation $x_{\rm end}=0$ has a unique nearby solution $H_{\rm time}=H_m(t)$ with convergence in $C^1$ on a fixed interval about $t_*$. This uses the implicit function theorem with the limiting derivative bounded away from zero.
+
+The corrected complex quantity $\mathcal C$ of (5) in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{selection} is real at the start. At the endpoint it is $e^{2i\psi_{\rm end}}$ times a real scalar bounded away from zero, by its reflection identity (6). Along the graph $H_m(t)$ its imaginary change satisfies
+\[
+\fitmath{\frac{\operatorname{Im}(\mathcal C_{\rm end}-\mathcal C_{\rm start})}
+{\varepsilon^2}
+\ \longrightarrow\
+\begin{cases}+1&H\\-1&L\end{cases}
+\ \cdot\ \frac{n\pi a_0}{2\omega M_*^2t}\,\mathscr Q(a_0^2),
+\qquad a_0=\frac{\sqrt c(1-t^2)}{2t}.                                \qquad\text{(4)}}
+\]
+The convergence is in $C^1$. Indeed the integral in formula (9) there has equal imaginary parts on the first and second quarters by reflection, and repeats every half turn. Starting at the low axis instead rotates the axes by a quarter turn to set $\psi=0$, multiplying the complex drift by $-1$. A different fast phase origin does not change the mean. This proves (4) for all fixed $n$.
+
+The right side has a simple zero at $t_*$. It follows that for each marking and all sufficiently large $m$ there is exactly one nearby root of the actual equation. At this root $\psi_{\rm end}=n\pi/2$ exactly by the limiting angle and the nonzero real scalar. Reflection now gives a support return with increments $mP,n\pi$. Close after one or two such intervals as in (2). The resulting curve is a smooth analytic immersion by uniqueness of the reflected solutions. It cannot be a multiple cover since the geometric turning and phase counts $N,M$ are coprime. Its stress ratio tends to $t_*^2$, as required.
+
+Conversely a sequence of marked elliptic-limit solutions has one of the stated initial limits and the specified limiting time, since the lifted angle covers exactly $n$ quarter turns between the marks. Hence uniqueness includes every such marked solution for $A$ sufficiently large, by contradiction along sequences. The two limiting types, and the sign of the curvature in the positive orientation, are well defined under the allowed equivalences. In particular a plane reflection requires reversing the parameter to restore positive turning, preserving this sign.
+
+Passing to the opposite mark flips $H,L$ exactly when $n$ is odd, and flips the sign exactly when $m$ is odd. At least one flip occurs by coprimality. This pairs the four markings without fixed points, leaving two inequivalent elliptic shapes. Adding the unique short-family shape proves the theorem.
+
+The geometric arguments in Parts 2--4 are written proofs. The linked Lean files verify the general period and perturbation estimates, including the application of differentiability to the period identities. The averaging limit, lifting of symmetries and endpoint existence argument are not yet connected to them in Lean.
+
+\par\Needspace{.36\textheight}\vspace{7pt}\section{Counting the self-intersections}\label{sec:CrossingCount}
+Use the hypotheses of \hyperref[sec:ThreeShapes]{Section 1} except that any fixed $\delta>0$ is allowed. For a primitive high-stress closed similarity profile with absolute turning number $N\ge1$ fixed, $2M$ inflections and $\min |S|\ge\delta A^2$, the number of distinct self-intersections is exactly
+\[
+\fitmath{M(N-1).}
+\]
+Every intersection is a transverse double point. There is no symmetry assumption. The assertion holds for all sufficiently large $A$ depending on $N,\delta$. In particular one obtains the same count for all three symmetric shapes there.
+
+The main difficulty occurs at even $N$. The leading-order arcs for two opposite phases have a common tangent at their inflections. A nonzero next-order displacement makes each such contact into one transverse crossing. We compute this displacement by a single angle difference.
+
+\Needspace{4\baselineskip}\subsection*{Part 1. Matching turns to second order}
+
+Choose the positive orientation. Use $\varepsilon=A^{-2}$ and $h=\varepsilon\phi$ as slow time. By \hyperref[sec:ThreeShapes]{Section 1}, $\gcd(M,N)=1$. Write
+\[
+\fitmath{Q=MP/N,\qquad H=\varepsilon Q .}
+\]
+The geometric period in phase units is $NQ$. Along any sequence under consideration pass to a subsequence for which the limiting slow motion is a nondegenerate oscillator traversed $N$ times. The number $H$ tends to its period $p$ in the $h$ clock. Write the full slow variables as $Z=(Y,w,\psi)$, with $Y=X/A$, $e=e^{i\psi}=S/|S|$, $\Pi=\sqrt w\,e$ and $x+iy=Y/\Pi$. The direction angle can be taken modulo $2\pi$ or lifted locally.
+
+By \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ExponentialPitch.md}{exponential smallness of the rotation rate}, terms containing the rotation rate can be put in a remainder of arbitrarily high algebraic order. The equations in $h$ are, up to these errors,
+\[
+\fitmath{\frac{dZ}{dh}=
+\left(\frac{e(u-iv)}{\sqrt w},-vL,-uL/w\right)
+\left(1+\frac{\varepsilon UL}{2w}\right)^{-1},
+\qquad L=xv+yu,\quad u=U^2/2,\quad v=U'.}
+\]
+Here $U''=-U^3/2$, $U(0)=\sqrt 2$, $U'(0)=0$, with period $P$. Write the first three coefficients of the right side as $f_0+\varepsilon f_1+\varepsilon^2 f_2$. Write $\gamma=\overline u$ for the phase mean and let $r'=u-\gamma$, $\overline r=0$ with $r$ periodic.
+
+On a compact neighborhood of the limiting motion there is a change of variables
+\[
+\fitmath{Z=Z_c+\varepsilon B_1(Z_c,\phi)+\varepsilon^2 B_2(Z_c,\phi)
++\varepsilon^3 B_3(Z_c,\phi)}
+\]
+with smooth periodic coefficients of mean zero such that
+\[
+\fitmath{(Z_c)_h=g_0(Z_c)+\varepsilon g_1(Z_c)+\varepsilon^2 g_2(Z_c)
++O(\varepsilon^3).                            \qquad\text{(1)}}
+\]
+Indeed at the three successive orders the expressions to separate into mean $g_j$ and oscillation $\partial_\phi B_{j+1}$ are
+\[
+\fitmath{f_0,\qquad f_1+Df_0 B_1-DB_1 g_0,\qquad
+f_2+Df_1 B_1+Df_0 B_2+\tfrac12 D^2 f_0[B_1,B_1]-DB_1 g_1-DB_2 g_0 .}
+\]
+All $D$ here act on the slow state. The change is invertible near this compact set for small $\varepsilon$ by proximity to the identity in first derivatives. All estimates are uniform with any fixed finite number of slow and phase derivatives, after shrinking the neighborhood. The coefficients respect angle translation by $2\pi$, so the change is single valued on the full state.
+
+The following precision is useful even when $Q$ is not a multiple of $P$:
+\[
+\fitmath{Z_c(\phi+kQ)=Z_c(\phi)+O(\varepsilon^3)
+\quad (0\le k\le N).                              \qquad\text{(2)}}
+\]
+We write the states as functions of phase and compare angles modulo $2\pi$. Indeed the $N$ states with spacing $Q$ constitute a cyclic list, since $NQ=MP$. Ignoring the remainder in (1) gives the same autonomous time-$H$ map at every step, with a step error $O(\varepsilon^3)$ by the integral equation and Gronwall's inequality. This map tends in $C^1$ to the time-$p$ oscillator map, and the states in the list converge to one point. As in Part 1 of \hyperref[sec:ThreeShapes]{Section 1}, the displacement derivative of that map squares to zero. Its estimate (1) proves (2) in a common chart. The estimate is uniform in the starting point by compactness. It also holds after one differentiation with respect to the starting phase, since $d/d\phi=\varepsilon d/dh$ in (1) and the autonomous fields are uniformly Lipschitz.
+
+\Needspace{4\baselineskip}\subsection*{Part 2. The equation for two sheets}
+
+Put $G=Uv$ and $J_3=U^3$. Direct phase integration gives
+\[
+\fitmath{\begin{aligned}
+(B_1)_Y&=e(r-iU)/\sqrt w,\\
+(B_1)_w&=-xG/3-yJ_3/6,\qquad
+(B_1)_\psi=(-xJ_3/6+yG/3)/w,\\
+g_0&=(\gamma e/\sqrt w,-2x/3,-y/(3w)).
+\end{aligned}                                                         \qquad\text{(3)}}
+\]
+Here subscripts on $B_j$ denote components. We used $G'=1-3u^2$, $J_3'=6uv$ and $u^2+v^2=1$.
+
+Suppose two distinct points have identical positions. By injectivity of one traversal of the limiting ellipse, their phase difference modulo $MP$ is $kQ+o(\varepsilon^{-1})$ for some $0\le k<N$. In fact it is $kQ+O(1)$. To see this, (2)--(3) show the corrected positions are within $O(\varepsilon)$ after removing $k$ turns. Over an $o(1)$ interval in the slow clock, their longitudinal speed in the initial direction $e_c$ is bounded below by a positive constant by (1),(3). Thus the slow interval is $O(\varepsilon)$. The same reasoning applies along any subsequence, giving a uniform bound for the phase error.
+
+Write the first phase as $a$ and the second as $a+kQ+d$ with bounded $d$. Put
+\[
+\fitmath{\Delta=kQ\bmod P,\qquad b=a+\Delta+d,\qquad
+H_0(s)=\gamma s+r(s)=\int_0^s u(t)\,dt .}
+\]
+The last identity uses oddness of $r$. For $k\ne0$ we can take $0<\Delta<P$ and it belongs to a fixed finite set by coprimality. Take $\Delta=0$ for $k=0$.
+
+Subtract first position from second, rotate by $e_c(a)^{-1}$ and multiply by $\sqrt{w_c(a)}/\varepsilon$. The resulting complex function is
+\[
+\fitmath{H_0(b)-H_0(a)-\gamma\Delta
+-i(U(b)-U(a))+O(\varepsilon).                    \qquad\text{(4)}}
+\]
+This is uniform in $C^1$ in the two local phase arguments $a,b$. Indeed over the bounded offset $d$ the corrected position advances by $\varepsilon d\,\gamma e_c/\sqrt{w_c}+O(\varepsilon^2)$ by (1)--(3). All errors have the same order under bounded phase derivatives by the integral equation, or directly by differentiating with (1). When $k=0$ the leading real equation forces $d=0$ since $H_0$ is strictly increasing. The actual curve is uniformly locally injective in the fast variable since its speed after division by $\varepsilon$ is bounded below and the derivative of its tangent in phase is bounded. Hence this case produces no crossing.
+
+For $k\ne0$, equality of $U$ requires $b=a$ or $b=-a$ modulo $P$. The first is impossible in (4) at leading order. The second gives
+\[
+\fitmath{b=lP-a,\qquad 2H_0(a)=\gamma(lP-\Delta)                       \qquad\text{(5)}}
+\]
+for an integer $l$, by oddness and the increment of $H_0$. There are exactly two possibilities per first phase period modulo simultaneous translation by $P$. At each, $v(a)\ne0$ because extrema would give $b=a\bmod P$. The Jacobian in (4) has absolute determinant $2u(a)|v(a)|$. This is positive except when $U(a)=0$, which occurs exactly for $\Delta=P/2$ by the quarter-period symmetries. At each regular solution there is exactly one nearby transverse crossing by $C^1$ convergence and invertibility. For instance apply contraction to the two equations after multiplication by the inverse limiting derivative and subtraction from the identity on a sufficiently small fixed ball. The remaining possible loss of transversality is treated next.
+
+\Needspace{4\baselineskip}\subsection*{Part 3. Opposite phases}
+
+Here $\Delta=P/2$ and the leading solutions are $a=a_0$ a zero of $U$, $b=b_0=a_0+P/2$, $d=0$. Since $r$ is odd and has period $P/2$, $r$ vanishes at both phases. Also $G=J_3=0$ there. Thus all of $B_1$ vanishes at these endpoints. The first nonzero longitudinal gap in (4) at the leading solution is
+\[
+\fitmath{\varepsilon\,\sqrt{w_c}\,
+\operatorname{Re}\!\left(e_c^{-1}
+((B_2)_Y(Z_c,b_0)-(B_2)_Y(Z_c,a_0))\right)+O(\varepsilon^2) .    \qquad\text{(6)}}
+\]
+Here the corrected state is evaluated at the first point. Equation (2) is what permits us to use precisely the same slow state at both points to this accuracy.
+
+At fixed slow state, consider the longitudinal component in the second equation for the change of variables in Part 1. Suppressing the common factor $w^{-3/2}$, before removal of its mean it equals
+\[
+\fitmath{D=-uW/2+vB-uUL/2-xr/3+yU/3,\quad
+W=-xG/3-yJ_3/6,\quad B=-xJ_3/6+yG/3 .}
+\]
+Indeed variation of the first position velocity in (3) with respect to amplitude and angle gives the first two terms, the denominator gives the third, and subtracting the derivative of $(B_1)_Y$ in direction $g_0$ gives the last two. The part even under translation by $P/2$ integrates to zero on a half period after mean subtraction. The odd part is simply
+\[
+\fitmath{\tfrac12(D(\phi)-D(\phi+P/2))=\tfrac23 y U v^2
+=\frac{y}{3}(\theta+uv)',                                \qquad\text{(7)}}
+\]
+where $\theta=\arg(u-iv)$ in $[-\pi/2,\pi/2]$. Indeed $\theta'=U$, $u'=Uv$, $v'=-Uu$. Between the two zeros the change of $\theta$ is $\pm\pi$, and $uv$ vanishes at both ends. Thus (6) equals
+\[
+\fitmath{\varepsilon C_0+O(\varepsilon^2),\qquad
+C_0=\pm\frac{\pi y}{3w}.                                \qquad\text{(8)}}
+\]
+The magnitude of this coefficient is uniformly bounded away from zero, since the limiting oscillator is nondegenerate. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/CrossingSplit.lean}{Lean verification of (7) and its integral}.
+
+For precision about the roots, put $a=a_0-s$. The imaginary equation of (4) determines $b=b_0+s+O(\varepsilon)$ in $C^1$ on a fixed small neighborhood, since $|v(b_0)|=1$. The solution at $\varepsilon=0$ follows by reflection of the oscillator. At $s=0$ this replacement of $b_0$ changes (8) by $O(\varepsilon^2)$, since $H_0'(b_0)=0$ and the error in (4) is $O(\varepsilon)$ in $C^1$. Call the resulting real equation $D_*(s)=0$. Its derivative is $2u(a_0-s)+O(\varepsilon)$ uniformly. Therefore
+\[
+\fitmath{\begin{aligned}
+D_*(s)&=s^3/3+\varepsilon C_0+
+O(|s|^4+\varepsilon |s|+\varepsilon^2),\\
+D_*'(s)&=s^2+O(|s|^3+\varepsilon).
+\end{aligned}}
+\]
+Every nearby zero has $|s|=O(\varepsilon^{1/3})$, by absorbing the fourth-order term. On bounded sets in $q=s/\varepsilon^{1/3}$, the rescaled equation $D_*(\varepsilon^{1/3}q)/\varepsilon$ differs from $q^3/3+C_0$ by $o(1)$ in $C^1$. The latter has one simple real zero, uniformly separated from zero as $C_0$ ranges over a compact set avoiding zero. Hence the perturbed equation has exactly one nearby root, and it too is simple. More explicitly choose a fixed large $R$ containing the bounded rescaled zeros and a small $\delta>0$ with $\delta^3/3<\inf|C_0|$ and $R^3/3>\sup|C_0|$. For large indices the value error is smaller than both margins and the derivative error is at most $\delta^2$. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/CubicCrossing.lean}{Lean theorem on perturbed cubics} gives uniqueness and a positive derivative under these bounds. This proves transversality, since the imaginary equation was solved with nonzero derivative in the other variable. In fact the absolute sine of the crossing angle for this exceptional separation is comparable to $\varepsilon^{2/3}$, from the two derivative estimates and the uniformly bounded, nonvanishing rescaled speeds.
+
+\Needspace{4\baselineskip}\subsection*{Part 4. No triple points and the total count}
+
+For a fixed first phase modulo $P$, equation (5) determines $\Delta$ uniquely modulo $P$. Different $k$ in $1,\ldots,N-1$ give distinct values of $\Delta$. For a given $k,a$ the leading second phase $b$ is also unique by strict increase of $H_0$. Thus a limiting triple point would have two other parameters within $o(1)$ in phase modulo $MP$ of one another. This contradicts the local injectivity already used above. This compactness argument is uniform since the set of phase separations is finite.
+
+For each $k=1,\ldots,N-1$ there are two solutions per first phase period, with the local uniqueness just proved. To avoid an endpoint convention one may start the count at a phase different from all the finitely many leading solutions modulo $P$. The error estimates are uniform over the $M$ periods. No other solutions can occur, since any contrary sequence has bounded offsets and a subsequence converging modulo simultaneous phase translation to (5). We obtain $2M(N-1)$ ordered pairs. Each double point accounts for two orders, yielding the claimed count.
+
+The return bounds, the half-period integral and the quantitative cubic root lemma have Lean proofs. This crossing theorem uses a written argument for the averaging transformation, the uniform root analysis and the passage from phase pairs to the geometry.
+
+\par\Needspace{.36\textheight}\vspace{7pt}\section{The gap between two stress regimes}\label{sec:StressGap}
+For a periodic free-elastic similarity support put the similarity center at zero and choose scale so that the dilation $a>0$ and rotation $b$ satisfy $a^2+b^2=1$. Write
+\[
+\fitmath{S=(k^2/2)T+k_s N,\qquad A^2=\max |S|,\qquad
+\varepsilon=A^{-2},\qquad w=|S|/A^2,\qquad m=\min w .}
+\]
+A support period repeats $k,k_s,X\cdot T,X\cdot N$. Its signed turn $\alpha$ need not be an integer multiple of $2\pi$. A closed period is a support period with $\alpha\in2\pi\mathbb Z$.
+
+\textbf{Stress gap.} Given $C<\infty$, there are constants $\eta>0$, $K<\infty$ such that on every sufficiently high-stress support with $\alpha\in\pi\mathbb Z$, $|\alpha|\le C$, one has
+\[
+\fitmath{m\ge\eta\qquad\text{or}\qquad
+m\le K\varepsilon^{2/3}.                             \qquad\text{(1)}}
+\]
+In particular any closed sequence with bounded turning number, $A\to\infty$ and $m\to0$ has
+\[
+\fitmath{\min |S|=O(A^{2/3}).}
+\]
+The small-stress possibility cannot be discarded in general. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/ReflectedScattering/InfinitelyManyZeroTurnExpanders.md}{reflected zero-turn expanders} have unbounded maximum stress and by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ShortPeriodClassification.md}{the turning estimate} their minimum relative stress goes to zero.
+
+\textbf{More precise statement.} Suppose $A\to\infty$, $|\alpha|\le C$ and
+\[
+\fitmath{m\to0,\qquad \varepsilon m^{-3/2}\to0 .             \qquad\text{(2)}}
+\]
+Then after reflection if necessary $\alpha>0$. The nearest integer $n$ to $\alpha/\pi$ is positive for all sufficiently large members and
+\[
+\fitmath{\frac{\alpha}{n\pi}-1
+=\left(\frac{3}{16}\left(\frac{23}{36}-\frac74\gamma^2\right)
++o(1)\right)\frac{\varepsilon^2}{m^2}. \qquad\text{(3)}}
+\]
+Here $\gamma$ is the mean of $U^2/2$ for the periodic oscillator $U''=-U^3/2$, $U(0)=\sqrt2$, $U'(0)=0$. The constant in parentheses has strictly positive limit since $\gamma^2\le1/3$. This contradicts $\alpha\in\pi\mathbb Z$, proving (1) by a sequence argument. The result requires no upper bound on the arclength or number of inflections of the original support.
+
+We prove (3) directly, with error control uniform down to the threshold in (2). The fixed positive lower stress hypothesis in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/BoundedRotationLaw.md}{the bounded rotation law} does not suffice for this passage.
+
+\Needspace{4\baselineskip}\subsection*{Part 1. Slow variables with a small minimum stress}
+
+Identify the plane with $\mathbb C$ and write $d=a+ib$. Use the variables from \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{Selected Eccentricity},
+\[
+\fitmath{Y=X/A,\quad \tau=s/A,\quad r=\sqrt w,\quad \Pi=r e^{i\psi},
+\quad e^{i\psi}=S/|S|,\quad d\tau/d\sigma=r,\quad z=x+iy=Y/\Pi .}
+\]
+In particular $r$ denotes a stress amplitude here. The estimates of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SmallPitchLimits.md}{Small Pitch Limits} give $|Y|\le C_0$ and $|b|\le C_0\varepsilon^{1/3}$. Hence $|d-1|=o(\sqrt m)$ by (2). The phase $\phi$ of the fast oscillator is given by
+\[
+\fitmath{k/A=r U,\quad k_s/A^2=r^2 v,\qquad u=U^2/2,\qquad v=U',
+\qquad L=\operatorname{Re}(dz)v+\operatorname{Im}(dz)u .}
+\]
+All fast functions are evaluated at $\phi$. In $\sigma$ time the exact equations read
+\[
+\fitmath{Y'=\Pi(u-iv),\qquad
+\Pi'=\Pi(-v/2-iu)L,\qquad
+\phi'=r^2/\varepsilon+UL/2 .                                       \qquad\text{(4)}}
+\]
+Indeed the angle relative to the stress direction is given by $T=e^{i\psi}(u-iv)$. Its real lift in $[-\pi/2,\pi/2]$ repeats over any support period, so $\alpha$ equals the change of $\psi$. The phase is increasing by (2).
+
+Write $Z=(Y,\Pi)$, $M=(|\Pi|^2+|Y|^2/c)^{1/2}$ with $c=3\gamma$, and $\omega=\sqrt{\gamma/3}$. Denote the first two right sides in (4) by $F_d(Z,\phi)$. Their phase mean is
+\[
+\fitmath{\overline F_d=(\gamma\Pi,-dY/3).}
+\]
+We have $|F_d|\le C_1 M$ and $|\partial_Z F_d|\le C_1 M/r$, with real derivatives in the four scalar variables. The factor $1/r$ comes only from differentiating the direction of $\Pi$. On any $\sigma$ interval of fixed bounded length, $M$ is comparable to its initial value $M_0$ by $|M'|\le C_1 M$. Constants below may depend on a fixed length bound but are independent of the location of that interval on the lifted support.
+
+Let $P$ be the periodic primitive with zero mean of $F_d-\overline F_d$ in $\phi$. The same size bounds hold for $P,\partial_Z P$. The corrected variable $\widetilde Z=Z-\varepsilon P/r^2$ satisfies
+\[
+\fitmath{|\widetilde Z-Z|\le C_2\varepsilon M_0/r^2,\qquad
+\widetilde Z'=\overline F_d(Z)+O(\varepsilon M_0^2/r^3).          \qquad\text{(5)}}
+\]
+This follows by differentiating, using the last equation in (4) and $|L|\le C_2 M_0/r$.
+
+\Needspace{4\baselineskip}\subsection*{Time spent at small stress}
+
+For each fixed length bound and $p>1$, on any interval $I$ of that length or shorter,
+\[
+\fitmath{\int_I r^{-p}\,d\sigma
+\le C_p M_0^{-1}m^{(1-p)/2}.                  \qquad\text{(6)}}
+\]
+Partition $I$ into a bounded number of small intervals, each of length at most a fixed $l>0$. On any piece with $r\ge c_1 M_0$ throughout, the result follows from $M_0\ge\sqrt m$. On any other piece choose a point $s_*$ with $r<c_1M_0$. By comparability of $M$ we have $|Y(s_*)|\ge c_2 M_0$ for $c_1$ small enough. Take $l$ so small that $|Y-Y(s_*)|\le c_2 M_0/4$ on the piece. Project $\widetilde\Pi$ onto the direction of $dY(s_*)$, writing the result as $q$. Then by (5)
+\[
+\fitmath{q'\le -c_3M_0,\qquad
+|q|\le r+C_2\varepsilon M_0/r^2\le2r}
+\]
+for large indices, since $M_0$ is bounded and $\varepsilon m^{-3/2}\to0$. Changing variable to $q$ bounds the integral by
+\[
+\fitmath{\frac1{c_3M_0}\int_{\mathbb R}
+\min(m^{-p/2},2^p |q|^{-p})\,dq .}
+\]
+This proves (6).
+
+\Needspace{4\baselineskip}\subsection*{Uniform comparison on fixed intervals}
+
+At an arbitrary initial point let $Z^0$ solve
+\[
+\fitmath{(Y^0)'=\gamma\Pi^0,\qquad (\Pi^0)'=-Y^0/3,\qquad Z^0(0)=Z(0),
+\qquad\text{(7)}}
+\]
+translating $\sigma$ to start at zero. Integrate (5), apply (6) with $p=3$, and use the fixed Lipschitz bound of the linear mean field. Gronwall's inequality yields
+\[
+\fitmath{\sup_I |Z-Z^0|
+\le C_I M_0(\varepsilon/m+|d-1|)=o(\sqrt m)              \qquad\text{(8)}}
+\]
+uniformly in the initial point. In particular the error is small even compared to the \textbf{minor} radius of the oscillator.
+
+\Needspace{4\baselineskip}\subsection*{Part 2. Control of rotation and period}
+
+Over every interval of length $\pi/\omega$ the oscillator of (7) avoids zero in its $\Pi^0$ component by (8) and $|\Pi|\ge\sqrt m$. If its two initial vectors were dependent, this component would vanish within that interval. Thus $\det(Y,\Pi)$ is nowhere zero. Its sign, constant by continuity, gives the orientation of every comparison oscillator since $\det(\Pi^0,(\Pi^0)')=\det(Y^0,\Pi^0)/3$. By reflecting the plane assume the sign is positive.
+
+Over a full interval of length $\pi/\omega$ the lifted argument of $\Pi^0$ increases by $\pi$, and over any shorter interval it is nondecreasing. By (8) the actual lifted change differs by $o(1)$ uniformly over these intervals. Thus if a period in $\sigma$ contains $q$ full such intervals and a shorter remainder, its turn is at least $q(\pi-o(1))-o(1)$. The assumed bound on $|\alpha|$ bounds the period $\Sigma$ in $\sigma$. It is also bounded away from zero since $r$ is uniformly Lipschitz by (4), with maximum one and minimum tending to zero.
+
+Start at $r=1$. Passing to a subsequence we may take $\Sigma\to\Sigma_0>0$ and take a limit of the initial vectors. By (8) and periodicity of $r$, the limiting oscillator has maximum amplitude one, attained at zero, and minimum zero. Hence its squared amplitude is $\cos^2(\omega\sigma)$ and $\Sigma_0=n\pi/\omega$ for a positive integer $n$. Moreover $\alpha\to n\pi$. Indeed by (8) one may follow the lifted argument of the comparison oscillator over the whole bounded period. Its change in $n$ half revolutions is exactly $n\pi$ and the interval difference of length $o(1)$ is near a maximum of $|\Pi^0|$, where its direction has bounded derivative.
+
+Let $M_*$ be the major semiaxis of $\Pi^0$ and $t$ the ratio of minor to major semiaxes for this comparison oscillator before taking the limit. Then
+\[
+\fitmath{M_*=1+o(1),\qquad M_*t=(1+o(1))\sqrt m .                \qquad\text{(9)}}
+\]
+The minimum of $|\Pi^0|$ is reached inside the actual period since its first minimum tends to $\pi/(2\omega)$, while the endpoints of the period are near maxima. Now apply (8).
+
+\Needspace{4\baselineskip}\subsection*{Part 3. The second correction at nonzero rotation}
+
+Use a complex quadratic adapted to the actual generator,
+\[
+\fitmath{\mathcal E_d=c\Pi^2+dY^2 .}
+\]
+It is conserved by $\overline F_d$ exactly. This choice avoids treating a first-order generator perturbation as an error compared with the second-order angle change.
+
+For a function $f=f(x,y,\phi)$ define
+\[
+\fitmath{\mathcal D_{\ell,d} f=X_1 f_x+X_2 f_y+(\ell\lambda+2i\mu)f
++(UL/2)f_\phi ,}
+\]
+where
+\[
+\fitmath{X_1=u-yuL+xvL/2,\quad X_2=-v+xuL+yvL/2,\quad
+\lambda=-vL,\quad\mu=-uL .}
+\]
+These are respectively $x',y',w'/w,\psi'$ by (4). The leading coefficient $f_0=c+dz^2$ satisfies
+\[
+\fitmath{\mathcal D_{1,d}f_0=c(-v-2iu)L+2dz(u-iv),\qquad
+\overline{\mathcal D_{1,d}f_0}=0 .}
+\]
+The mean vanishes since $\overline{v^2}=2/3$, $\overline{u^2}=1/3$, $\overline{uv}=\overline v=0$ and $c=3\gamma$. Choose the periodic zero-mean primitives
+\[
+\fitmath{f_{1,\phi}=-\mathcal D_{1,d}f_0,\qquad
+f_{2,\phi}=-\mathcal D_{0,d}f_1.}
+\]
+The second exists because reflection of the fast variable at a zero of $U$ negates $U$, keeps $v,u,L$ and thus negates both $f_1$ and $\mathcal D_{0,d}f_1$. Here and below a bar denotes phase average. The two corrections yield the exact identity
+\[
+\fitmath{\begin{aligned}
+\mathcal C_d
+&=e^{2i\psi}(w f_0+\varepsilon f_1+\varepsilon^2 f_2/w),\\
+\mathcal C_d'&=\varepsilon^2 B_d(Z,\phi),\qquad
+B_d=\frac{e^{2i\psi}}{w}\mathcal D_{-1,d}f_2 .
+\end{aligned}                                                        \qquad\text{(10)}}
+\]
+Each application of $\mathcal D_{\ell,d}$ raises polynomial degree in $x,y$ by at most one. Here $f_1$ is linear, $f_2$ has degree at most two, and $\mathcal D_{-1,d}f_2$ has degree at most three. Their coefficients are smooth periodic functions with smooth dependence on $a,b$. Since $|z|\le C/r$ and $|\partial_Z z|\le C/r^2$ for bounded $|Y|$ and $0<r\le 2$, we have
+\[
+\fitmath{|B_d|\le C r^{-5},\qquad
+|\partial_Z B_d|\le C r^{-6},\qquad
+|B_d-B_1|\le C |d-1|r^{-5}.                                  \qquad\text{(11)}}
+\]
+
+\Needspace{4\baselineskip}\subsection*{Part 4. Integrating the drift}
+
+We start the period at $r=1$ as above, so $M_0$ in (6) is bounded below. We claim
+\[
+\fitmath{\int_0^\Sigma B_d(Z,\phi)\,d\sigma
+=\int_0^{n\pi/\omega}\overline B_1(Z^0)\,d\sigma+o(m^{-2}).     \qquad\text{(12)}}
+\]
+In fact let $J$ be the zero-mean periodic phase primitive of $B_d-\overline B_d$. Its value and slow derivatives obey the first two estimates of (11). Differentiate $\varepsilon J/r^2$ along (4). The derivative equals $B_d-\overline B_d$ up to $O(\varepsilon r^{-8})$, using $|Z'|=O(1)$ and $|L|=O(r^{-1})$. Thus by (6) the integrated error including boundary terms is $O(\varepsilon m^{-7/2})=o(m^{-2})$. Replacing $d$ by $1$ in the mean costs $O(|d-1|m^{-2})$ by (6) with $p=5$. Replacing $Z$ by $Z^0$ costs $o(\sqrt m)\,O(m^{-5/2})$ by (8), the derivative estimate of (11) and (6) with $p=6$. Indeed along the segment joining the two states the stress amplitude is at least $r/2$. Finally the change of upper limit costs $o(1)$ since the amplitude there stays bounded below. This proves (12).
+
+For $d=1$ the zero-mean primitives in (10) are precisely those of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/SelectedEccentricity.md}{SelectedEccentricity.md, Sections 2 and 3}. Formula (9) there is an exact oscillator integral, valid at every $t>0$, with no convergence assertion needed. It gives
+\[
+\fitmath{\begin{aligned}
+\int_0^{n\pi/\omega}\overline B_1(Z^0)\,d\sigma
+&=\frac{i n\pi}{2\omega\sqrt c\,M_*^4 t^2}
+\mathcal E_1(Z^0(0))
+\mathscr Q\!\left(\frac{c(1-t^2)^2}{4t^2}\right),\\
+\mathscr Q(q)&=\mathscr Q(0)+\beta q,\qquad
+\beta=\frac{23}{36}-\frac74\gamma^2>0 .
+\end{aligned}                                                        \qquad\text{(13)}}
+\]
+Here $|\mathcal E_1(Z^0(0))|=cM_*^2(1-t^2)\to c$. At $r=1$ the initial corrections are $O(\varepsilon)$ and $d\to1$, so $\mathcal C_d(0)/\mathcal E_1(Z^0(0))\to1$.
+
+The support variables repeat and the stress direction turns by $\alpha$. Consequently the left side of (10) integrated over the period is $(e^{2i\alpha}-1)\mathcal C_d(0)$. Combining (9), (12) and (13) gives
+\[
+\fitmath{e^{2i\alpha}-1
+=\left(\frac{i n\pi\sqrt c\,\beta}{8\omega}
++o(1)\right)\frac{\varepsilon^2}{m^2}.}
+\]
+Use $\alpha\to n\pi$ and $\sqrt c/\omega=3$ to obtain (3). Every subsequence admits the extraction just used, so the assertion with the nearest integer holds on the original sequence.
+
+\Needspace{4\baselineskip}\subsection*{Scope}
+
+The proof forces bounded-turn closed profiles with degenerating stress to enter the small absolute stress range in (1). It does not assume that the minimum is reached at macroscopic radius, or assert that the orbit crosses $S=0$ exactly. Passage through the scale $|S|=O(A^{2/3})$ requires additional analysis.
+
+\par\Needspace{.36\textheight}\vspace{7pt}\section{Closed expanders with a straight limiting path}\label{sec:RadialWave}
+For a smooth unit-speed planar immersion let $T=X_s$, $N=JT$ with $J$ the positive quarter rotation, and $T_s=kN$. Use the pure expander normalization
+\[
+\fitmath{F=k_{ss}+k^3/2=-X\cdot N,\qquad G=X\cdot T,
+\qquad S=(k^2/2)T+k_sN,\qquad A^2=\max |S| .}
+\]
+Let $P$ be the least period of $U''=-U^3/2$, $U(0)=\sqrt2$, $U'(0)=0$, and put $\gamma=P^{-1}\int_0^P U^2/2$, $\omega=\sqrt{\gamma/3}$.
+
+\textbf{Theorem.} There is a sequence of smooth closed pure expanders with turning number one, $A\to\infty$, length $L$ and number of sign-changing curvature zeros $N_0$ satisfying
+\[
+\fitmath{\frac{L}{A}\longrightarrow 2\sqrt{3\gamma}(1+1/\gamma),
+\qquad
+\frac{N_0}{A^2}\longrightarrow \frac{\pi}{P\omega}=\sqrt{\frac{3\pi}{8}}.  \qquad\text{(1)}}
+\]
+In particular the lower bound on $N_0/A^2$ for closed curves in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ShortPeriodClassification.md}{Short Period Classification} is sharp, even at turning number one. The sequence contains infinitely many different primitive similarity classes.
+
+There are length scales $R\to\infty$ with $A/R\to1/\sqrt{3\gamma}$. In $X/R$ and $s/R$, the limiting path consists of a straight trip from one end of the diameter $[-1,1]$ to the other at speed one, and a return along that diameter at speed $\gamma$. The normalized stress $S/R^2$ vanishes on the entire first trip and is nonzero inside the return. This realizes an open interval of zero limiting stress of positive scaled length. We make no assertion of embeddedness.
+
+We prescribe a reflection point near the center and a long nearly straight arc. The real growing mode near the straight solution controls where the curve leaves the ray. An independent decaying mode adjusts its angle. A frozen transition forces the next portion onto the incoming direction, where the curvature oscillates rapidly. Three continuous scalar conditions give the second reflection point and exact closure.
+
+\Needspace{4\baselineskip}\subsection*{Part 1. Boundary data on a long radial arc}
+
+The support equations with $v_0=k_s$ are
+\[
+\fitmath{k_s=v_0,\qquad (v_0)_s=F-k^3/2,\qquad
+F_s=kG,\qquad G_s=1-kF .                                    \qquad\text{(2)}}
+\]
+They reconstruct the position from $X=GT-FN$ by solving for the tangent. Solutions exist for all finite arclengths since $|X_s|=1$ and $S_s=FN$ bound $X,S$ on compact intervals. We fix $T(0)=(1,0)$ and write $\theta$ for its real lifted angle with $\theta(0)=0$.
+
+Choose a small positive constant $\lambda$, later fixed. For $R$ large put
+\[
+\fitmath{\rho=(1+s)^{1/3},\quad t=\tfrac34(\rho^4-1),\quad
+D=t(R),\quad \delta=\rho^{-4},\qquad
+y=(k/\rho,v_0/\rho^2,F/\rho^3),\quad q=G/\rho^3 .}
+\]
+Dots in this section mean $t$ derivatives. Then
+\[
+\fitmath{\dot y_1=y_2-\delta y_1/3,\quad
+\dot y_2=y_3-y_1^3/2-2\delta y_2/3,\quad
+\dot y_3=qy_1-\delta y_3,\quad
+\dot q=\delta(1-q)-y_1y_3,\qquad \dot\theta=y_1 .                     \qquad\text{(3)}}
+\]
+We impose, for $|c|\le\lambda$,
+\[
+\fitmath{q(0)=0,\qquad y_1(0)=c,\qquad y_2(0)=0,\qquad
+l(y(D))=\lambda,\qquad l(y)=(y_1+y_2+y_3)/3.                     \qquad\text{(4)}}
+\]
+
+\Needspace{4\baselineskip}\subsection*{A uniform inverse}
+
+The straight solution has $y=0$, $q=q_0=1-\rho^{-3}$. Let $B(t)y$ be the linear part of the first three equations at that solution. As $t\to\infty$, $B(t)$ tends to $B_\infty y=(y_2,y_3,y_1)$. Fix $0<\mu<1/2$ and write
+\[
+\fitmath{h_D(t)=e^{-\mu t}+e^{-\mu(D-t)},\qquad
+\|y\|_D=\sup_{[0,D]}|y|/h_D .}
+\]
+For all sufficiently large $D$,
+\[
+\fitmath{\|y\|_D\le C\left(|y_1(0)|+|y_2(0)|+|l(y(D))|
++\|\dot y-B(t)y\|_D\right).              \qquad\text{(5)}}
+\]
+If false, take $D\to\infty$ with left side one and right data tending to zero. Center at a maximizing point $t_D$ and divide the function by $h_D(t_D)$. The resulting functions are bounded by $e^{\mu |t-t_D|}$, and their equations give compactness on bounded translated intervals. The limiting solution has norm one at the marked point.
+
+If the marked points stay near zero, the limit is a solution of the linear equation on $[0,\infty)$ decaying at infinity, with $y_1(0)=y_2(0)=0$. In the original variable this means $k'''=sk$, $k(0)=k'(0)=0$. A nonzero second derivative at zero forces growth at least quadratic, by positivity after choosing its sign. This contradicts decay. If the marked points recede from both ends, the limiting equation on the line has matrix $B_\infty$ with eigenvalues $1,(-1\pm i\sqrt3)/2$. The two-sided growth bound excludes all its modes. If the marked points stay near $D$, the limit on a left half-line can have only the growing real mode, and the condition $l(y)=0$ at its right endpoint excludes that mode too. This proves (5). Vanishing kernel for the three scalar boundary conditions gives solvability with arbitrary continuous forcing and arbitrary boundary data by the finite-dimensional linear initial value problem.
+
+\Needspace{4\baselineskip}\subsection*{The nonlinear arc}
+
+For a given $y$ solve the last scalar equation for $q$ in (3) with zero initial value. The integral formula gives
+\[
+\fitmath{|q-q_0|\le\int_0^t |y_1y_3|\,dt\le C\|y\|_D^2}
+\]
+since $\int_0^D h_D^2$ is uniformly bounded. The difference of two such corrections is bounded by $C(\|y\|_D+\|\widetilde y\|_D)\|y-\widetilde y\|_D$. The nonlinear forcing in the first three equations is $(0,-y_1^3/2,(q-q_0)y_1)$. Its norm is at most $C\|y\|_D^3$ and its Lipschitz constant on a ball of radius $r$ is at most $Cr^2$. Applying the linear inverse with the boundary data (4) is therefore a contraction in a ball of radius $C_1\lambda$ for a sufficiently large fixed $C_1$ and all sufficiently small $\lambda$. It yields solutions with
+\[
+\fitmath{\|y\|_D\le C_1\lambda,\qquad
+\|y-y^{\rm lin}\|_D\le C_2\lambda^3,                              \qquad\text{(6)}}
+\]
+where $y^{\rm lin}$ solves the linear problem with the same three boundary data. These solutions depend continuously on $D,c$ by continuous dependence of the linear inverse and the contraction, using $t/D$ to identify the domains locally.
+
+For the linear solutions, as $D\to\infty$, we have uniformly in $|c|\le\lambda$
+\[
+\fitmath{y^{\rm lin}(D)=\lambda(1,1,1)+o(1),\qquad
+\int_0^{D/2} y_1^{\rm lin}\,dt=c\,C_*+o(1),\quad C_*>0.         \qquad\text{(7)}}
+\]
+For the first statement, translate to $D$. By (5) the limit decays on the left half-line and $l=\lambda$ at its endpoint, giving exactly the real mode. For the second, take the limit on the initial half-line by the same bounds. The corresponding solution of $k'''=sk$, $k(0)=c$, $k'(0)=0$ is
+\[
+\fitmath{k(s)=c\,f(s)/f(0),\qquad
+f(s)=\int_{\mathbb R} e^{-\xi^4/4}\cos(s\xi)\,d\xi .}
+\]
+Indeed integration by parts gives the equation and repeated integration by parts gives rapid decay. Uniqueness among decaying solutions follows by the positivity argument in (5). The integral of $f$ on $[0,\infty)$ is $\pi$, as is seen by inserting $e^{-\eta s}$, integrating first in $s$ and letting $\eta\downarrow0$ in the resulting kernel $\eta/(\eta^2+\xi^2)$. Since $y_1\,dt=k\,ds$, the limit has $C_*=\pi/f(0)$. The bound by $C\lambda h_D$ on the first half justifies passage to the limit in the integrals. Compactness in $c$ gives uniformity.
+
+Set $\beta_R=\theta(t=D/2)$ and $e_R=(\cos\beta_R,\sin\beta_R)$. By (6) and (7),
+\[
+\fitmath{\begin{aligned}
+\beta_R&=C_*c+O(\lambda^3)+o(1),\qquad |\theta|\le C\lambda
+\quad(0\le s\le R),\\
+y(R)&=\lambda(1,1,1)+O(\lambda^3)+o(1),\qquad
+q(R)=1+O(\lambda^2)+o(1),\\
+\sup_{0\le s\le R}|X(s)/R-(s/R)e_R|&\longrightarrow0,\qquad
+\sup_{0\le s\le R}|S(s)|/R^2\longrightarrow0 .                      \qquad\text{(8)}
+\end{aligned}}
+\]
+Here the arguments $R$ mean evaluation at physical arclength $R$. For the position estimate, outside fixed-width ends in the $t$ coordinate the angle differs from $\beta_R$ by at most $C\lambda$ times an exponentially small factor in that width. The end portions have physical length $o(R)$ for every fixed width, and $X(0)$ is bounded. For the stress estimate use $\rho^2=O(R^{2/3})$ and (6).
+
+From now on fix $\lambda$ so small that the two faces $c=\pm\lambda$ give strict opposite signs of $\beta_R$ bounded away from zero for large $R$, and the estimates at the beginning of the next section hold. All limits in $R$ are uniform in $|c|\le\lambda$.
+
+\Needspace{4\baselineskip}\subsection*{Part 2. The transition at radius $R$}
+
+Use the inner arclength $x=R^{1/3}(s-R)$ and define
+\[
+\fitmath{K=k/R^{1/3},\quad V=k_s/R^{2/3},\quad
+Z=X/R,\qquad W=S/R^{2/3}=(K^2/2)T+VN .}
+\]
+The equations are
+\[
+\fitmath{K_x=V,\qquad V_x=-K^3/2-Z\cdot N,\qquad
+T_x=KN,\qquad W_x=-(Z\cdot N)N,\qquad Z_x=R^{-4/3}T.                  \qquad\text{(9)}}
+\]
+At $x=0$, (8) implies
+\[
+\fitmath{W\cdot Z=K^2G/(2R)-VF/R=-\lambda^2/2+O(\lambda^4)+o(1)<-\lambda^2/4 .}
+\]
+Also $Z=e_R+o(1)$, $T$ is close to $e_R$ and $\theta-\beta_R$ is strictly positive, bounded away from zero. Indeed $F/R=-Z\cdot N=\sin(\theta-\beta_R)+o(1)$ is close to $\lambda$, and both real angles are small.
+
+On any fixed bounded $x$ interval to the right, (9) has compactness by its stress and position bounds. Along subsequences its limit has $Z$ frozen at a unit vector $E$, the limit of $e_R$. In that system
+\[
+\fitmath{h=-W\cdot E,\qquad h_x=(E\cdot N)^2,\qquad
+h(0)\ge\lambda^2/4 .                                    \qquad\text{(10)}}
+\]
+The tangent can never equal $E$, since then $W\cdot E=K^2/2\ge0$. Its lifted angle relative to $E$ stays strictly between $0$ and $2\pi$.
+
+\Needspace{4\baselineskip}\subsection*{Escape on the negative projection side}
+
+For clarity we give the elementary estimates of the frozen equation needed here. They are the outgoing estimates in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/ReflectedScattering/FrozenScattering.md}{Frozen Scattering} and require no seam symmetry or numerical data. Write $A_f=|W|$, $e=W/A_f$, $\eta=E\cdot e$, $\zeta=E\cdot Je$, and
+\[
+\fitmath{K=\sqrt{A_f}U(\phi),\qquad V=A_f v(\phi),\qquad
+u=U^2/2,\quad v=U',\qquad p=E\cdot N=v\eta+u\zeta .}
+\]
+Here and below the prime on $U$ denotes the phase derivative. The oscillator oval $v^2+U^4/4=1$ has nonvanishing velocity and gives smooth circular coordinates wherever the stress is nonzero. Then
+\[
+\fitmath{T=ue-vJe,\quad N=ve+uJe,\quad
+(A_f)_x=-pv,\quad e_x=-(pu/A_f)Je,\quad
+\phi_x=\sqrt{A_f}+Up/(2A_f).}
+\]
+For $A_f\ge1$ we have
+\[
+\fitmath{\begin{aligned}
+\big(h-\chi/\sqrt{A_f}\big)_x
+&=(1+\eta^2)/3+O(A_f^{-3/2}),\\
+\big(\sqrt{A_f}\zeta-\Psi/A_f\big)_x&=O(A_f^{-2}),\\
+\chi&=Uv(\eta^2-\zeta^2)/3+U^3\eta\zeta/3,\\
+\Psi&=U^3(\eta^2-\zeta^2/2)/6-Uv\eta\zeta/2 .
+\end{aligned}                                                        \qquad\text{(11)}}
+\]
+Indeed $(Uv)_\phi=3v^2-2$, $(U^3)_\phi=6uv$, giving $\chi_\phi=p^2-(1+\eta^2)/3$ and $\Psi_\phi=p(u\eta-v\zeta)+\zeta pv/2$. The latter equals $\sqrt{A_f}(\sqrt{A_f}\zeta)_x$. The displayed errors follow from the amplitude, direction and phase equations.
+
+Every such frozen orbit has $h\to\infty$. Otherwise if $A_f$ reaches arbitrarily large $M$, it stays above $M/2$ for the next $M/2$ units of time since $|W_x|\le1$. The first equation of (11) contradicts boundedness of $h$. If $A_f$ is bounded, translates along the positive end admit a complete limiting solution with $h$ constant. Then $E\cdot N=0$ by (10), so $T$ is constant, $K=V=0$ and $h=0$, contradicting (10). Once $h$ is large, $A_f\ge h$ and (11) give at least linear growth of $h$ up to a bounded error. Hence the second error is integrable and $\sqrt{A_f}\,\zeta$ stays bounded. It follows that $e\to-E$. These conclusions are uniform for the compact set of limiting initial states. To see this, monotonicity and continuity give a common finite time of entry above any prescribed large $h$ by a finite cover. From that time (11) bounds the tail uniformly.
+
+Consequently at an arbitrarily large fixed $x=D_1$ one can ensure, for all sufficiently large $R$,
+\[
+\fitmath{|W|\ge H,\qquad |W|\le C_{D_1},\qquad |W/|W|+e_R|\le\eta_0,       \qquad\text{(12)}}
+\]
+where $H$ is any sufficiently large constant and $\eta_0>0$ is as small as desired. The inner stress stays bounded away from zero on $[0,D_1]$ by (10) and compactness. At $D_1$ the lifted direction $\psi$ of the stress, chosen by requiring $\theta-\psi\in[-\pi/2,\pi/2]$, is close to $\beta_R+\pi$ as a real number. Indeed the limiting tangent angle relative to the incoming ray is in $(0,2\pi)$, and the stress direction is near the negative ray. The lift cannot have acquired an additional full turn.
+
+\Needspace{4\baselineskip}\subsection*{Part 3. The returning wave}
+
+Now use the outer variables
+\[
+\fitmath{\varepsilon=R^{-2},\qquad \tau=(s-R)/R,\qquad
+Y=X/R,\quad W_o=S/R^2,\quad w=|W_o|,\quad e=W_o/w,\qquad
+\eta=Y\cdot e,\quad\zeta=Y\cdot Je .}
+\]
+The initial point from (12) is at $\tau_1=D_1 R^{-4/3}$. Its amplitude lies between $H\varepsilon^{2/3}$ and $C_{D_1}\varepsilon^{2/3}$. The phase changes no value under this rescaling. Write $k/R=\sqrt w\,U$, $k_s/R^2=w v$, $p=Y\cdot N=v\eta+u\zeta$. With dots now for $\tau$ derivatives, the equations are
+\[
+\fitmath{\dot Y=T=ue-vJe,\quad \dot W_o=-pN,\quad \dot w=-pv,
+\quad \dot e=-(pu/w)Je,\qquad
+\dot\phi=\sqrt w/\varepsilon+Up/(2w).                                \qquad\text{(13)}}
+\]
+We show that uniformly through a fixed neighborhood of $\tau=1/\gamma$,
+\[
+\fitmath{\begin{aligned}
+Y&=(1-\gamma\tau)e_R+o(1),\\
+W_o&=-w_0(\tau)e_R+o(1),\qquad
+w_0(\tau)=(2\tau-\gamma\tau^2)/3 .
+\end{aligned}                                                        \qquad\text{(14)}}
+\]
+The limits of these two fields are uniform from $\tau=0$ up to any fixed $\tau_b<2/\gamma$. On compact positive subintervals we will also have
+\[
+\fitmath{\psi=\beta_R+\pi+o(1),\qquad
+\phi/R^2=\int_0^\tau\sqrt{w_0(t)}\,dt+o(1).                      \qquad\text{(15)}}
+\]
+
+\Needspace{4\baselineskip}\subsection*{Leaving small stress}
+
+We give details since fixed-interval averaging away from zero is insufficient at $\tau=0$. Use $I=\sqrt w\,\zeta$, the polynomial $\Psi$ of (11) now with the actual $\eta,\zeta$, and put
+\[
+\fitmath{P_1=\Psi-wU,\qquad Q_1=-Uv\eta/3-U^3\zeta/6,\qquad
+I_c=I-\varepsilon P_1/w,\qquad w_c=w-\varepsilon Q_1/\sqrt w .}
+\]
+Directly from (13), or \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/ReflectedScattering/RealIncomingLayer.md}{Real Incoming Layer}, on $0<w\le1$, $|Y|\le2$,
+\[
+\fitmath{|\dot I_c|\le C\varepsilon/w^2,\qquad
+|\dot w_c+2\eta/3|\le C\varepsilon/w^{3/2},\qquad
+|w_c/w-1|\le C\varepsilon/w^{3/2}.                                    \qquad\text{(16)}}
+\]
+Indeed $\sqrt w\,\dot I=p(u\eta-v\zeta)-wv+\zeta pv/2=(P_1)_\phi$, and $(Q_1)_\phi=\dot w+2\eta/3$. The remaining derivatives of $\eta,\zeta$ are $O(1/w)$.
+
+Take $H$ sufficiently large and $\eta_0$ sufficiently small in (12), then fix $D_1$ and let $R$ grow. Denote $w(\tau_1)$ by $w_1$. We have $\eta(\tau_1)<-3/4$, $|\zeta(\tau_1)|\le 2\eta_0$. In a small fixed interval $[\tau_1,\tau_a]$ we can ensure $3/4\le|Y|\le 5/4$ and $w\le1$ by (13). As long as $\eta<-1/2$ and $w\ge w_1/2$, (16) gives
+\[
+\fitmath{\dot w_c\ge 1/4,\qquad 0.9w\le w_c\le1.1w,
+\qquad w\ge c_0(w_1+\tau-\tau_1)}
+\]
+with in particular $w\ge(0.9/1.1)w_1$. Integrating the first bound of (16) gives
+\[
+\fitmath{|I|\le 2\eta_0\sqrt{w_1}+C\varepsilon/w_1,
+\qquad |\zeta|\le C(\eta_0+H^{-3/2}) .}
+\]
+This excludes the first loss of $\eta<-1/2$ by $\eta^2+\zeta^2=|Y|^2$, and proves the estimates throughout the interval. We also have $I=O_{D_1}(\varepsilon^{1/3})$. The direction of $e$ stays near $-e_R$ there by these estimates and $|\dot Y|=1$, taking $\tau_a$ small. In particular it keeps the lift selected in (12).
+
+\Needspace{4\baselineskip}\subsection*{Averaging and phase}
+
+Along a subsequence with $e_R\to E$, the uniformly Lipschitz fields $Y,W_o$ have limits on bounded time intervals. Their initial data at $\tau=0$ tend to $E,0$. On compact intervals of positive limiting stress, (13) gives the averaged equations
+\[
+\fitmath{\dot Y=\gamma e,\qquad
+\dot W_o=-(I_{\rm mat}+e\otimes e)Y/3 ,                      \qquad\text{(17)}}
+\]
+where $I_{\rm mat}$ is the identity matrix. Indeed the phase means of $v,uv$ vanish, $\overline{v^2}=2/3$, $\overline{u^2}=1/3$. For the error integrate a periodic phase primitive of the zero-mean part divided by $\sqrt w$, using the last equation of (13) and bounded slow derivatives. The integral error is $O(\varepsilon)$ on such a compact interval.
+
+The preceding lower bound for $w$ gives positive limiting stress for $0<\tau\le\tau_a$, and $I\to0$ there implies $e=-Y/|Y|$ in the limit. Equations (17) therefore give (14) on that interval. Uniqueness of (17) in the region $|W_o|>0$ continues the same limit to every $\tau_b<2/\gamma$. This proves uniform convergence in (14) by subsequence extraction. The continuous real lift of the direction on positive compact subintervals then gives the first statement of (15).
+
+Choose the phase at $s=R$ on the branch with $U>0$, $v>0$, available by (8), and continue it as a real variable. The inner part up to $D_1$ has bounded phase change by (9) and its positive lower stress bound. In (13) the phase is strictly increasing from $\tau_1$ onward on the required interval, by (16) and (14) with $H$ large. Also $\int_{\tau_1}^{\tau_b}\varepsilon/w\,d\tau=O(\varepsilon|\log\varepsilon|)$ by the lower bound near zero and (14) elsewhere. Multiplying the phase equation by $\varepsilon$ gives the second part of (15).
+
+\Needspace{4\baselineskip}\subsection*{Part 4. The second reflection and the inflection count}
+
+Fix $0<\tau_-<1/\gamma<\tau_+<2/\gamma$. Denote the increasing integral in (15) by $B(\tau)$. Choose $0<r_-<r_+$ so that
+\[
+\fitmath{r_-^2 B(\tau_+)<P< r_+^2 B(\tau_-).}
+\]
+For each large integer $j$, take the parameter box
+\[
+\fitmath{-\lambda\le c\le\lambda,\qquad
+r_-\sqrt j\le R\le r_+\sqrt j,\qquad
+\tau_-\le\tau\le\tau_+ .}
+\]
+At the physical endpoint $s=R(1+\tau)$ consider the continuous functions
+\[
+\fitmath{\psi-\pi,\qquad \phi-jP,\qquad \eta .}
+\]
+Their signs are respectively negative and positive on the two corresponding faces. For the first this follows from (8), (15) and the choice of $\lambda$. For the second it follows from (15) and the choices of $r_\pm$. For the third it follows from $\eta=\gamma\tau-1+o(1)$ by (14). Continuity in all parameters follows from the construction of the radial arc, ordinary differential equation dependence and the specified phase and angle lifts. Thus they have a common zero. For example subtract the vector of these functions from the parameter vector and project coordinatewise onto the box. Brouwer's fixed point theorem gives a fixed point, which cannot be on a face by the strict signs and therefore solves the three equations.
+
+At a common zero $U=\sqrt2$, $v=0$, hence $k_s=0$, $T=e$, $\theta=\psi=\pi$ and $G=R\eta=0$. These data and the initial data both satisfy $k_s=G=0$. Write $s_*$ for the chosen endpoint. System (2) is reversible under $(k,v_0,F,G)\mapsto(k,-v_0,F,-G)$ and reversal of arclength. Consequently reflection at $s_*$ returns the support to its initial state at $2s_*$. The total signed angle is $2\pi$, so the frame and $X=GT-FN$ also return. This gives a smooth closed immersion of turning number one. A shorter period would divide the turning number by an integer greater than one, so the period is primitive.
+
+Let the parameters vary through the resulting sequence. The terminal $\tau$ tends to $1/\gamma$ by (14), and $\beta_R\to0$ by (15). The first part of the path goes from near the center to near $R(1,0)$ and then back to near the center in the scaled limit, by (8) and (14). The second part is the reflection of this path in the vertical axis, with arclength reversed, since both endpoints have $G=0$ and horizontal tangents. These formulas prove the stated limiting path after a cyclic change of starting point. In the limit the maximum stress amplitude in units $R^2$ is $w_0(1/\gamma)=1/(3\gamma)$. Hence $A/R\to1/\sqrt{3\gamma}$ and the length limit in (1) follows.
+
+To count zeros on the radial part, differentiate (2) to get
+\[
+\fitmath{k_{sss}=Gk-\tfrac32 k^2 k_s .}
+\]
+In the variable $t$ of (3), the same function $k$ satisfies a homogeneous linear third order equation with coefficients uniformly bounded in $R$. Indeed $d/ds=\rho\, d/dt$, $\dot\rho/\rho=\delta/3$, and $G/\rho^3,k^2/\rho^2,\delta,\dot\delta$ are bounded by (3), (6). Any nonzero solution of such an equation has at most two distinct zeros in an interval of sufficiently small fixed length $l$. Otherwise the function and its first two derivatives each vanish somewhere there by Rolle's theorem. Thus each of their suprema is bounded by $l$ times the supremum of the next derivative. The equation then forces all three to vanish if $l$ is small enough. This bounds the number of radial zeros by $O(1+D)=O(R^{4/3})$. The same argument in the inner coordinate $x$ on $[0,D_1]$ gives $O_{D_1}(1)$ zeros there by (9).
+
+On the remaining arc to $s_*$ the increasing phase gives $2j+O(1)$ simple zeros, since its initial value is bounded and its terminal value is $jP$. Thus after reflection,
+\[
+\fitmath{N_0=4j+O(R^{4/3}),\qquad
+\frac{jP}{R^2}\longrightarrow B(1/\gamma)
+=\frac{\pi}{4\gamma\sqrt{3\gamma}} .}
+\]
+Multiplication by $R^2/A^2\to3\gamma$ gives (1), using $P^2\gamma=8\pi$ from \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ShortPeriodClassification.md}{the oscillator quadrature}. The number of inflections tends to infinity on these primitive immersions and is unchanged by similarities and reparametrization. This proves infinitude of the similarity classes.\end{document}
