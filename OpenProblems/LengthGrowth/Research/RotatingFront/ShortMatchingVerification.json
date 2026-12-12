@@ -1,0 +1,101 @@
+{
+  "base_commit": "dc1078552a18696ff84662c9e4117d20279fbf5e",
+  "previous_declarations": 5438,
+  "audited_declarations": 5649,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.ShortEndpoint",
+      "source_sha256": "84597653b46f826a8f527915e54f2b8dd712d3632406e326e7cc263a6d54681b",
+      "olean_sha256": "cf90d81b56fb8e86d9774b0db2ceae3b778419242104312b7c14f7013c35736a",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.RotatingTable": "8d1b63a609fee47fe7e704f60b51cb3c3659aedb3cd18b0b34897728b91a2561"
+      },
+      "log": "'LengthGrowth.RotatingFront.Short.Endpoint.x_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Short.Endpoint.x_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ShortSquare",
+      "source_sha256": "8a432ec7535f809006466a8139402d5e264e739cd2f0e46e727749728cd213a6",
+      "olean_sha256": "4b44a14cb89e8ba7bc509f09dfe26a48076deb9f41d0511761ca6f95ed3f11ee",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ShortEndpoint": "cf90d81b56fb8e86d9774b0db2ceae3b778419242104312b7c14f7013c35736a"
+      },
+      "log": "'LengthGrowth.RotatingFront.Short.Endpoint.contract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Short.Endpoint.match_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ShortKernel",
+      "source_sha256": "d0f80e47701b1a1fe7ba9930dee82812019889b0385d321d6e0cff656cbd6a43",
+      "olean_sha256": "2c5c3720d418e2720f83ee2a43c6ab2053ab86a1ec3bc07754e8924b5decfe4b",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ShortEndpoint": "cf90d81b56fb8e86d9774b0db2ceae3b778419242104312b7c14f7013c35736a"
+      },
+      "log": "'LengthGrowth.RotatingFront.Short.Sharp.response_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Short.Sharp.corr_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ShortReaction",
+      "source_sha256": "15c59b84a98097284f5cd69efaec3b899059be90719cedee50e68444c9a095b4",
+      "olean_sha256": "5f53530c6d2ab6c23d3342a9f125a48edffd852a14877dbd4ad870ebb612ebdd",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ShortKernel": "2c5c3720d418e2720f83ee2a43c6ab2053ab86a1ec3bc07754e8924b5decfe4b"
+      },
+      "log": "'LengthGrowth.RotatingFront.Short.poly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Short.poly_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ShortFixed",
+      "source_sha256": "5b67175252183d3899d171cd4c4611ce06271ef2ae1bf15d095fae0376bec3c9",
+      "olean_sha256": "16c7966e8fb9d1f5a0c928b3bd6cab45689be89489f8f69e42dcbf84962cc1aa",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ShortReaction": "5f53530c6d2ab6c23d3342a9f125a48edffd852a14877dbd4ad870ebb612ebdd"
+      },
+      "log": "'LengthGrowth.RotatingFront.Short.solution_path' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Short.properties' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ShortGraph",
+      "source_sha256": "f7547e279c65c19b9c24e896d53bdd5368ef36004b43eafa50f3fef509afc071",
+      "olean_sha256": "835f3cd39761f9fcc0b75440043b8d6cc6bf7165a5288a3f123c40a432d2d603",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ShortFixed": "16c7966e8fb9d1f5a0c928b3bd6cab45689be89489f8f69e42dcbf84962cc1aa",
+        "LengthGrowth.ActualFlow.ShortSquare": "4b44a14cb89e8ba7bc509f09dfe26a48076deb9f41d0511761ca6f95ed3f11ee"
+      },
+      "log": "'LengthGrowth.RotatingFront.Short.graph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Short.attach' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ShortGlue",
+      "source_sha256": "3a24009954af9f984fe7f7a1ec3c74837ceb76d176a6a21b13a4f4fe9fb140d8",
+      "olean_sha256": "6cf29a124b4328e79336cd286dd1e9449299f6c5cc05b9c2097fde3487ac35e0",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ShortGraph": "835f3cd39761f9fcc0b75440043b8d6cc6bf7165a5288a3f123c40a432d2d603",
+        "LengthGrowth.ActualFlow.TailDyadic": "0efec400e22b88e14c4db20fa141d92e599bb6f1fdb46216bfb4b2cae9782197"
+      },
+      "log": "'LengthGrowth.RotatingFront.Short.profile' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ShortProfile",
+      "source_sha256": "ad54e4e2368f23ed1761a5644d5d05bd2f00816419227b03e07dd6267b723f4f",
+      "olean_sha256": "ffbe9b4b8030fba270390c3df1a13893c4679ad288c4a69f8b145ad59ff4fc6f",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.ShortGlue": "6cf29a124b4328e79336cd286dd1e9449299f6c5cc05b9c2097fde3487ac35e0"
+      },
+      "log": "'LengthGrowth.RotatingFront.Short.exactBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Short.profile_of_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "65d51cc9a79e49b675cfd3427a3422da64e5019583eeb1b279e1d15db3a0a64a",
+      "olean_sha256": "786c411520ee9848483ddaa1ee8980fe578fc1116c2a5caafa456c78716f90af",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 5649 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "ShortMatching.md": "278dab77c8c3926f5cc1234ec20c04c3371858d76020ff106b6428000bd7bed1"
+  }
+}
