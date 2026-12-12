@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.StripOutcome
 import LengthGrowth.ActualFlow.ModeOutcome
 import LengthGrowth.ActualFlow.PassOutcome
 import LengthGrowth.ActualFlow.PassBand
