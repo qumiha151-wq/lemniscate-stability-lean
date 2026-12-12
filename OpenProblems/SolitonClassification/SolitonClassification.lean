@@ -1,3 +1,5 @@
+import SolitonClassification.InnerLimit
+import SolitonClassification.TwoExtrema
 import SolitonClassification.DiameterReturn
 import SolitonClassification.PhaseCoprime
 import SolitonClassification.AngleSplit
