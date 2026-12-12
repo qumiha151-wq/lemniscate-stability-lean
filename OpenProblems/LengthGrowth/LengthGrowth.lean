@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.EdgeFull
 import LengthGrowth.ActualFlow.EdgePair
 import LengthGrowth.ActualFlow.EdgeUnweight
 import LengthGrowth.ActualFlow.CorrectorJoint
