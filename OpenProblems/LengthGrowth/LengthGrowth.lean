@@ -1,3 +1,5 @@
+import LengthGrowth.ActualFlow.BernoulliExpansion
+import LengthGrowth.ActualFlow.BernoulliBarrier
 import LengthGrowth.ActualFlow.RadiusPacking
 import LengthGrowth.ActualFlow.AveragedFlowTransfer
 import LengthGrowth.ActualFlow.AveragedAbsorption
