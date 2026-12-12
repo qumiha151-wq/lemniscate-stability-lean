@@ -1,3 +1,4 @@
+import Migration.FirstShape
 import Migration.QuarterWordEnergies
 import Migration.QuarterQuadratic
 import Migration.QuarterKernelMoments

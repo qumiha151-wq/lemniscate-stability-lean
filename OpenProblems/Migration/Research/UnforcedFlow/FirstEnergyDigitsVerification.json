@@ -1,0 +1,102 @@
+{
+  "base_commit": "6f20852f43036e238b6871ee7f926ee2095b7b7d",
+  "previous_declarations": 26247,
+  "audited_declarations": 26368,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.EnergyDigit",
+      "source_sha256": "d2e6cfa4b611b4c7adab3e50767b38780ef1d99921552df176879a845e60ea27",
+      "olean_sha256": "b8dd383bf4aa65167a6823cffa63cdb46de97ef0d8c082ee54eeb983f79c5e73",
+      "direct_imports": {
+        "Migration.QuadraticLaurent": "ea1eef61ef053b1148ab5562d5f6f96b95ba403e3d6497eac52021f0451bc5e0"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.EnergyDigit.read_real' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergySum",
+      "source_sha256": "78b9fe76c9d69bbfdf663433ca26f7a4307a9479745fee45789049f3634811a6",
+      "olean_sha256": "d64c31872ac7e43962e62e4f518089ec6d97d213e5bcf050503f3b0612014b76",
+      "direct_imports": {
+        "Migration.EnergyDigit": "b8dd383bf4aa65167a6823cffa63cdb46de97ef0d8c082ee54eeb983f79c5e73"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.EnergyDigit.read_sum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergyRow",
+      "source_sha256": "c2ec90dbfbc05495d4ff91d38170b7dfe973e06be272da78c46f6e0b7f0b1695",
+      "olean_sha256": "4ade25cca9726c06555afdb295bbe929a49fe3635537fba29a99333add05ac59",
+      "direct_imports": {
+        "Migration.EnergySum": "d64c31872ac7e43962e62e4f518089ec6d97d213e5bcf050503f3b0612014b76"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.EnergyDigit.read_energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergyClosure",
+      "source_sha256": "a5c6813a4fbcbf618e68fbbd92964f3ab1dda2fe7fc3317d10980776de970a88",
+      "olean_sha256": "b17d0796f2996875f4af5de2b4c331d050367a3e320a56cd09103650d4e8af34",
+      "direct_imports": {
+        "Migration.EnergyRow": "4ade25cca9726c06555afdb295bbe929a49fe3635537fba29a99333add05ac59"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.EnergyDigit.SelfConj.product' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.Laurent.EnergyDigit.IntegerRows.product' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergyPack",
+      "source_sha256": "8582263efc8bb32061fad39819d4c9db6232c4fdd6360bd062436a9cf4ed4cd2",
+      "olean_sha256": "7e9e7bf6b66c1bd4706cd3382166c92bfc4d8422d72eb3b026f574e685aac716",
+      "direct_imports": {
+        "Migration.EnergyRow": "4ade25cca9726c06555afdb295bbe929a49fe3635537fba29a99333add05ac59"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.EnergyDigit.pack_product' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.Laurent.EnergyDigit.split_energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergyInput",
+      "source_sha256": "bc1a76db8b32065e83a4488766278fc725532cecd7fdb92ec2a816c28cf498fd",
+      "olean_sha256": "aa563f2217ff1f9869594eea4e6896664b4f29bab59f3f438720f3da1a3d2286",
+      "direct_imports": {
+        "Migration.EnergyClosure": "b17d0796f2996875f4af5de2b4c331d050367a3e320a56cd09103650d4e8af34",
+        "Migration.EnergyPack": "7e9e7bf6b66c1bd4706cd3382166c92bfc4d8422d72eb3b026f574e685aac716",
+        "Migration.QuarterWordEnergies": "8ac862abf1c6ddea6a3e9ed5aef1b53bdb3310c52a615880acaf77b9889a7f97"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.series_valid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.scale_product' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergyRowsTotal",
+      "source_sha256": "458a32ab003a26bd885f4977cb52b72ffa2162eb1720904c43e45d7d4682c43c",
+      "olean_sha256": "e78483f2c8a96cc2abaa241ae821c808f490c669f5c826574e129c272ea95c1d",
+      "direct_imports": {
+        "Migration.EnergyPack": "7e9e7bf6b66c1bd4706cd3382166c92bfc4d8422d72eb3b026f574e685aac716"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.EnergyDigit.Ready.scaled' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FirstShape",
+      "source_sha256": "1467e52dc11efddf11f5a59c0555b7bd1cf209fe22de3486366064f7949d0cbf",
+      "olean_sha256": "ffad054066a33bc7ae51dab0f86fab5dfd64e569cecb0fc8cda33c7411f9c097",
+      "direct_imports": {
+        "Migration.EnergyInput": "aa563f2217ff1f9869594eea4e6896664b4f29bab59f3f438720f3da1a3d2286",
+        "Migration.EnergyRowsTotal": "e78483f2c8a96cc2abaa241ae821c808f490c669f5c826574e129c272ea95c1d"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.first_of_digits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "c5c0a0b118c0aa70f3d2c7aff9b6b2b66a6945a700c5dcb82f41bc9fe417bd61",
+      "olean_sha256": "aa31c0c16cca9cfeb6bd1b04602b34e44ade25ce90a4e2485b04b8fa6781317b",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 26368 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "FirstEnergyDigits.md": "0871367fee7f71aa25d4ea7f1b4c2c871ef7a57a7067042a21aa3a4d6c4e6666"
+  }
+}
