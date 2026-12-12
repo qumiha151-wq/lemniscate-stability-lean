@@ -7,6 +7,8 @@ $$
 $$
 The symmetric construction has turning number zero. [Part III](AllTurning.md) provides a trajectory for every prescribed integer turning number with the same coefficient. The [combined manuscript](LogarithmicGrowth.tex) includes all three parts. The flow may be started sufficiently late to have six simple inflections at every time. This is a proposed answer to the length question in [Miura and Wheeler, Section 1.2](https://arxiv.org/abs/2404.12619). It also attains the order in the earlier [finite sign-change estimate](../FiniteSignChanges/FiniteSignChanges.md). The proof is a research manuscript with a finite computer-assisted part and partial Lean verification.
 
+**Formal status.** The [rotating solution on the line](RotatingImmersion.md) is now unconditional in Lean. The prescribed-turning closed examples remain results of the research manuscript with partial formal verification.
+
 ## What to read and reproduce
 
 1. [The rotating profile](RotatingFront.md) constructs a complete unbounded-parameter solution of a four-dimensional autonomous system, with bounded position and opposite unit-circle limits. The drift magnitude $\omega$ is selected by a boundary condition at infinity.
@@ -35,9 +37,9 @@ The end result of the last module is **conditional**. In Part II, $a'$ belongs t
 
 [The compact Green argument](CompactGreen.md) derives every forcing and terminal column from a two-dimensional determinant and norm checks. Its [four Lean modules](CompactGreenVerification.json) include the projection identity, transfer from the coarse anchors and a binary subdivision estimate for the short products. The integer evaluation remains external.
 
-The 64-segment proof is independent of the 896-step Lean table. Its estimates and the rational evaluation are external to Lean.
+The [64-segment construction](BalancedFront.md) is independent of the older 896-step table. The Lean kernel has now checked the residual bounds, signs, all joins and both endpoints of the short construction. The [spatial existence theorem](../../LengthGrowth/ActualFlow/ShortBalanced.lean) requires no hypotheses. The [geometric theorem](../../LengthGrowth/ActualFlow/ShortImmersion.lean) also constructs a smooth rotating immersion of the real line with its actual normal velocity, material point motion, three simple inflections and integral balances. See the [geometric proof map](RotatingImmersion.md) and [latest audit](RotatingImmersionVerification.json).
 
-Construction of the finite input to this theorem, implementation of the inverse estimates on the actual moving Sobolev spaces, regularity and assembly into a smooth closed immersion are **not yet proved end to end in Lean**. The project makes no unconditional Lean claim that the counterexample exists.
+The rotating immersion has no positive period. Implementation of the inverse estimates on the moving Sobolev spaces, regularity of the moving-interval solution and assembly into a smooth closed immersion are **not yet proved end to end in Lean**. The project makes no unconditional Lean claim that the counterexample exists.
 
 ## Prescribed turning number
 

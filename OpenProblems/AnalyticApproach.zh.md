@@ -33,9 +33,9 @@ $$
 
 这也说明在[曲率变号次数有界时](LengthGrowth/Research/FiniteSignChanges/FiniteSignChanges.md)，已有上界里的对数因子不能去掉。[斜率判据](LengthGrowth/Research/RotatingFront/ActiveSlopes.md)则表明，对曲率较大的弧段，如果零点处的归一化斜率平均值足够小，仍能得到四次根上界。
 
-**核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。[新的 Lean 定理](LengthGrowth/Research/RotatingFront/Matching.md)把整条旋转轮廓的存在性归结为一张有限表。每个小段只需用一次带权积分估计，权函数 $P(t)=1+4t^2$ 满足 $\int_0^t P(r)\,dr\le P(t)/2$。同一论证可以处理全部小段。无穷远处用两个实二维平面求解线性方程，再用收缩映射处理非线性项。给定表和符号条件，Lean 还能证明轮廓恰有三个简单零点，正半轴唯一的零点在 $(2.5,2.625)$ 内。
+**核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。[早期的 Lean 定理](LengthGrowth/Research/RotatingFront/Matching.md)把整条旋转轮廓的存在性归结为一张有限表。每个小段只需用一次带权积分估计，权函数 $P(t)=1+4t^2$ 满足 $\int_0^t P(r)\,dr\le P(t)/2$。同一论证可以处理全部小段。无穷远处用两个实二维平面求解线性方程，再用收缩映射处理非线性项。给定表和符号条件，Lean 还能证明轮廓恰有三个简单零点，正半轴唯一的零点在 $(2.5,2.625)$ 内。
 
-构造这张表并验证多项式残差和线性逆的界，目前还依靠独立的整数程序和书面论证。把轮廓变成闭合光滑流所需的具体函数空间估计也没有全部接入 Lean。
+原来这张表的完整验证依靠独立的整数程序和书面论证。下面的短证明已经在 Lean 中完成轮廓的构造。把轮廓变成闭合光滑流所需的具体函数空间估计还没有全部接入 Lean。
 
 **更短的轮廓证明。** [两参数射击法](LengthGrowth/Research/RotatingFront/ShortShooting.md)只需追踪到弧长 48。两列变分分别记录改变初始斜率、角速度后终点怎样移动。终点的两个偏差给出一个收缩映射，压缩因子小于 $1/5$。找到不动点后，就能接上趋向圆形的无穷长尾部。[独立有理数程序](LengthGrowth/Research/RotatingFront/short_shoot.py)只用 64 段，无需计算长程矩阵乘积或逆矩阵。
 
@@ -46,7 +46,11 @@ $$
  \quad\text{满足}\quad D'=2hD.
 $$
 
-初始投影和这个等式直接给出每个平面上 $3e^{ht}$ 的增长界。[Lean 的实平面证明](LengthGrowth/Research/RotatingFront/RealPlanes.md)已将这个界接入[射击与拼接定理](LengthGrowth/LengthGrowth/ActualFlow/RealPlaneSharp.lean)。剩下的输入是弧长区间 $[0,48]$ 上满足指定误差界的两参数解族。上面的 64 段检查是书面计算机辅助证明，还没有在 Lean 内生成这个解族。
+初始投影和这个等式直接给出每个平面上 $3e^{ht}$ 的增长界。[Lean 的实平面证明](LengthGrowth/Research/RotatingFront/RealPlanes.md)已将这个界接入[射击与拼接定理](LengthGrowth/LengthGrowth/ActualFlow/RealPlaneSharp.lean)。[有限区间的解析比较](LengthGrowth/Research/RotatingFront/FiniteComparison.md)用同一个不等式同时控制轨道误差和参数变化产生的误差。三次项在能量求导时互相抵消，因此轨道的全局存在性可以先于计算独立证明。
+
+**所有有限数据都已通过 Lean 内核。** 对每组残差多项式，把系数顺序反过来与原多项式相乘，中间一项就是平方和。用这个恒等式和两次整数求值，Lean 逐段验证全部 64 组系数与 63 个接点，再由收缩映射选出正确的初值。[完整的旋转轮廓定理](LengthGrowth/LengthGrowth/ActualFlow/ShortBalanced.lean)不再带有任何输入条件，复核时也无需信赖生成数据的程序。
+
+**由轮廓直接重建曲线。** [几何证明](LengthGrowth/Research/RotatingFront/RotatingImmersion.md)只需先积分一次曲率得到单位切向量 $T$，再用 $X=(G-iF)T/(1/2-i\omega)$ 得到位置。对 $X$ 求导即得 $X'=T$。这使得曲线转动的方向、弧长因子和真实法向速度都能从位置函数算出。Lean 已证明[全时间运动定理](LengthGrowth/LengthGrowth/ActualFlow/ShortImmersion.lean)，包括非周期性、材料点的重新标记和无限区间积分平衡律。闭曲线长度反例还需把这个实线解接到随时间变长的有限区间，再证明反射闭合及长时间误差控制。
 
 原来 896 段的路线独立保留。它的长程矩阵核验也能用[14 个相邻转移和 15 个对角块](LengthGrowth/Research/RotatingFront/CompactGreen.md)代替逐对检验。两种方法给出的轮廓都可用于后续构造，无须断言两次所得轮廓相同。
 
