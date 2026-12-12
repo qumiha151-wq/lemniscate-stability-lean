@@ -1,0 +1,645 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,titlesec,needspace}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{AB4021}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A curvature basin for the Bernoulli lemniscate and sharp length growth}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}PLANAR FREE ELASTIC FLOW}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}Length and limiting shape}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft\enspace/\enspace December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt plus 2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth
+ \resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{tocdepth}{1}
+\begin{document}
+{\sffamily\color{ink}\bfseries\fontsize{23}{28}\selectfont A curvature basin for the Bernoulli\par lemniscate and sharp length growth\par}
+\vspace{3mm}
+{\color{accent}\rule{22mm}{1.2pt}}\par
+\textbf{Abstract.}
+For the free elastic flow of a closed immersed plane curve, we show that a single slice with normalized bending $L\int \kappa^2\,ds\le4\pi^2+74$ determines the asymptotic shape. Zero turning gives the once-covered Bernoulli lemniscate and nonzero turning gives the once-covered circle. We compute the leading coefficient of length growth in both cases. A sign-moment inequality gives a separate explicit basin for every multiply covered circle. For zero turning we estimate the squared curvature distance to the translation orbit of one periodic function. Closure and phase selection remove three low directions. A weighted Fourier estimate then yields a uniform contraction on a ball of explicit radius.
+
+\textbf{Scope.} Research draft with partial Lean verification. General fourth-root growth remains open. The question is posed by T.~Miura and G.~Wheeler in \href{https://arxiv.org/abs/2404.12619}{\emph{The free elastic flow for closed planar curves}}, Section 1.2. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/BernoulliBall.md}{proof directory} includes the two rational arithmetic checks.
+
+\tableofcontents
+\medskip
+\textbf{Reading guide.} Section 1 contains the main proof. Sections 2--5 establish a bound for every nonzero turning number and the entry criterion. Sections 6--7 prove the dissipation bound. Equations and auxiliary symbols are numbered locally. Physical curvature is denoted by $\kappa$ in Section 1 and may be denoted by $k$ in auxiliary estimates.
+\clearpage\section{The theorem and the normalized flow}\label{sec:BernoulliBall}
+Consider a smooth global free elastic flow of closed immersed plane curves with signed curvature $\kappa$, arclength $s$, and normal velocity $-(\kappa_{ss}+\kappa^3/2)$. Define
+\[
+\fitmath{U=L\int\kappa^2\,ds,\qquad
+L_B=4\int_0^1\frac{dr}{\sqrt{1-r^4}} .}
+\]
+
+\textbf{Theorem.} If at some time $U\le4\pi^2+74$, the curve divided by its actual length converges smoothly up to reparametrization. The limit and leading coefficient are determined by the turning number $n$.
+
+\begin{center}\begin{tabular}{rrr}\toprule
+ Turning number  &  Limit of length one  &  $\displaystyle\lim_{t\to\infty} L(t)/t^{1/4}$ \\
+\midrule
+ $0$  &  Bernoulli lemniscate  &  $30^{1/4} L_B$ \\
+ $1$ or $-1$  &  Once-covered circle  &  $2^{1/4}\,2\pi$ \\
+\bottomrule\end{tabular}\end{center}
+
+The center is the origin and the limiting orientation is fixed. No other turning number is possible. Neither symmetry nor a bound on curvature derivatives is required. For example, the closed Euler figure-eight elastica lies in the first case. Its normalized bending is strictly below that of its limit. The argument does not assume that $U$ decreases in the zero-turn case.
+
+The proof also gives a basin described directly in curvature. With $x=2\pi s/L$, $k=(L/2\pi)\kappa$, normalized Lebesgue measure and $K$ the curvature of the length-$2\pi$ Bernoulli lemniscate, it suffices that $n=0$ and
+\[
+\fitmath{\min_a\|k(\cdot+a)-K\|_2\le 0.325 .                   \qquad\text{(1)}}
+\]
+This version has no initial bending cap. The theorem addresses a subset of the \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{length question of Miura and Wheeler}. General fourth-root growth remains open. The proof below is a written argument with finite rational checks and partial Lean verification.
+
+\subsection*{Normalized equation}
+
+Reset the starting time if necessary. Write $\lambda=L/(2\pi)$, $d\tau=\lambda^{-4}\,dt$, $Y=X/\lambda$, $T=Y_x$, $N=JT$, where $J$ rotates by a positive right angle. Primes denote $x$ derivatives, brackets normalized integration on the $2\pi$ period. Put
+\[
+\fitmath{F=k''+k^3/2,\qquad c=\langle kF\rangle,\qquad V=-\mathcal A(kF).}
+\]
+The operator $\mathcal A$ takes the periodic primitive of the mean-subtracted input and fixes its mean to zero. In particular $\mathcal A^*=-\mathcal A$. Use the tangential speed $V$ before subtracting the dilation. Indeed $V'=c-kF$ preserves $|Y_x|=1$ and the remaining freedom to translate the arclength origin fixes the mean of $V$. The length variation and Frenet equations give
+\[
+\fitmath{\partial_\tau\log\lambda=c,\qquad Y_\tau=-FN+VT-cY,\qquad
+T_\tau=(-F'+Vk)N,\qquad k_\tau=-F''+(Vk)' .                         \qquad\text{(2)}}
+\]
+In particular $U=4\pi^2\langle k^2\rangle$ and the turning number $\langle k\rangle$ is constant.
+
+\subsection*{Contraction without differentiating a minimizing phase}
+
+Assume $n=0$. Take the mean-zero reference angle $B$ from \hyperref[sec:Initial]{the entry estimate}, so $K=B'$. In the unit radial normalization $r^2=\cos(2\phi)$, signed curvature has magnitude $3|r|$ and the signed radial coordinate solves $r_s^2=1-r^4$. Put $b=L_B/(2\pi)$. On rescaling to the period $2\pi$ we obtain
+\[
+\fitmath{K''=-2K^3/9,\quad (K')^2+K^4/9=9b^4,\quad
+F_0=5K^3/18,\quad V_0=5KK'/6,\quad c_0=(15/2)b^4.}
+\]
+Thus $F_0'=KV_0$, $V_0'=c_0-KF_0$ and $\langle V_0\rangle=0$. In particular $K$ is stationary in (2).
+
+Let $D(\tau)$ denote the square of the left side of (1). At a time of interest fix a minimizing shift and translate $k$ by it. Use $h=k-K$, $R=\|h\|_2=\sqrt D$, $P=\mathcal A(Kh')$, $H=(h^2-R^2)/2$. Differentiating with respect to the shift and integrating by parts gives $\langle h K'\rangle=0$. The angle of the shifted tangent differs from $B+\mathcal A h$ by a constant, so closure gives $\langle e^{\mathrm i(B+\mathcal A h)}\rangle=0$.
+
+Use this fixed shift for nearby times. Its squared distance $f$ touches $D$ from above. Twice integrating by parts in (2) and using skew-adjointness gives
+\[
+\fitmath{-\tfrac12 f'_{\rm time}
+=\left\langle [h''+k\mathcal A(kh')]F\right\rangle
+=\left\langle [h''+(K+h)(P+H)] [h''-2K^3/9+(K+h)^3/2]\right\rangle .}
+\]
+The linear term is $\langle(h''+KP)F_0\rangle=0$. Indeed the derivative of $h'F_0-PV_0$ equals this integrand plus $\langle Kh'\rangle V_0-c_0 P$, whose added terms have zero means. The remaining five homogeneous terms are precisely $Q_2,Q_3$ in the \hyperref[sec:SpectralBounds]{spectral bounds} and $Q_4,Q_5,Q_6$ in the \hyperref[sec:Quartic]{higher-order estimate}. With the same weight $W$ in both notes, for $R\le0.325$ they satisfy
+\[
+\fitmath{Q_2\ge W,\qquad |Q_3|\le2.10RW,\qquad Q_4+Q_5+Q_6\ge-0.262W,\qquad W\ge15R^2 .}
+\]
+Thus $-\tfrac12 f'_{\rm time}\ge W/20$ and the upper right derivative of $D$ is at most $-3D/2$ while $D\le0.105625$.
+
+The minimum is locally Lipschitz in time because the phase space is compact and the time derivatives for fixed phases are locally uniformly bounded. At the boundary its upper contact has strictly negative derivative. The sublevel is forward invariant by continuity and this right-hand estimate, also for initial equality. Integrating the inequality almost everywhere gives
+\[
+\fitmath{D(\tau)\le D(0)e^{-3\tau/2}.                          \qquad\text{(3)}}
+\]
+For $U(0)\le4\pi^2+74$, the \hyperref[sec:Initial]{entry proof} gives $\sqrt{D(0)}<0.324$. In particular $\|k\|_2\le\sqrt{9/\pi}+0.325<2.025$ at every time, since the reference has $U=36\pi$ by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md}{the beta integral}.
+
+\subsection*{The one-turn case}
+
+Cauchy--Schwarz gives $4\pi^2 n^2\le U$. If $|n|=1$, the \hyperref[sec:NashDeficit]{one-turn inequality} gives strict decrease of $U$ at every nonconstant slice with $U\le4\pi^2+74$. This uses the instantaneous force inequality and closure only. The initial cap is preserved by the strict inequality at its upper boundary. This case also supplies a uniform $L^2$ bound on $k$.
+
+\subsection*{Uniform smoothness in normalized time}
+
+We detail this step to justify passage to a limit without a hypothesis about derivatives or the duration of the normalized clock. Equation (2) becomes
+\[
+\fitmath{k_\tau=-k''''-\tfrac52(k^2k')'+\big[k\mathcal A((k')^2-k^4/2)\big]' .}
+\]
+For an integer $m\ge1$ put $J_m=\|\partial_x^{m+2} k\|_2$. With the established bound on $\|k\|_2$, interpolation on the fixed circle gives
+\[
+\fitmath{\|\partial_x^j k\|_p\le C_m(1+J_m^{(j+1/2-1/p)/(m+2)}),
+\qquad 0\le j\le m+1,\quad 2\le p\le\infty .}
+\]
+For $p=2$ this follows by Hölder on Fourier coefficients. For $p=\infty$ use the one-dimensional estimate $\|u\|_\infty^2\le\|u\|_2^2+C\|u\|_2\|u'\|_2$. Interpolate for the intermediate values.
+
+Test after $m$ derivatives with $\partial_x^m k$ and integrate by parts once on each nonlinear term. Products where no primitive remains contain four factors with total derivative order $2m+2$, or six with order $2m$. Use the same Hölder exponent as the number of factors. When just one derivative hits the primitive, the subtracted mean gives a product of two integrals. Apply the same Hölder exponent to the factors in both integrals, using the unit total measure. The largest power of $J_m$ obtained is $(2m+3)/(m+2)<2$. With the primitive undifferentiated use its supremum bound $C(\|k'\|_2^2+\|k\|_4^4)$ and the $L^2$ norms of derivatives of orders $m+1,m$ on the other two factors. The same exponent suffices. Absorption gives
+\[
+\fitmath{\partial_\tau\|\partial_x^m k\|_2^2\le -J_m^2+C_m .}
+\]
+Since $J_m\ge\|\partial_x^m k\|_2$, all these norms are uniformly bounded. In particular $c$ is bounded. A finite terminal $\tau$ would keep $\lambda$ bounded above, contradicting $t\to\infty$ because $dt/d\tau=\lambda^4$. Hence the normalized clock is infinite. The bounds also give smooth spatial precompactness.
+
+\subsection*{The limiting orientation, center and length}
+
+In the zero-turn case, interpolation of (3) with the uniform high derivative bounds gives exponential convergence in each $C^m$ to the orbit of $K$. There is a unique minimizing phase modulo $2\pi$ at sufficiently late times. Indeed $K$ has nonzero first harmonic, so distinct shifts outside any neighborhood of zero have positive separation from $K$ by compactness. Near a minimizing shift the second derivative of the squared distance is uniformly positive by smooth closeness and $\|K'\|_2>0$. This also gives a smooth late phase $a(\tau)$ by the implicit function theorem. Differentiating $\langle k(\cdot+a)K'\rangle=0$ yields
+\[
+\fitmath{a'(\tau)=-\frac{\langle k_\tau(\cdot+a) K'\rangle}
+{\langle k'(\cdot+a) K'\rangle}.}
+\]
+The denominator tends to $\|K'\|_2^2$. The numerator decays exponentially by (2) and stationarity at $K$. Thus the shift converges. The mean tangent angle of the unshifted solution has derivative $\langle Vk\rangle$, exponentially small because $\langle V_0 K\rangle=0$. The tangent therefore converges smoothly in one fixed orientation.
+
+For $|n|=1$, the nonnegative quantity $-U_\tau$ is integrable. Along a sequence tending to infinity it tends to zero. Pass to a smoothly convergent subsequence of curvatures. The limit has the same winding and closure, by integrating curvature to recover the tangent up to rotation. The rate computed from (2) is continuous under this convergence, so the strict inequality in Section 3 forces constant limiting curvature $n$. Hence $\lim U=4\pi^2$. Since $\|k-n\|_2^2=U/(4\pi^2)-1$, smooth precompactness gives smooth convergence of curvature along the full trajectory. A shift of the parameter absorbs any angular phase for a circle.
+
+Finally $Z=\langle Y\rangle$ satisfies $Z_\tau=\langle VT\rangle-cZ$, since $FN=(k^2 T/2+k'N)'$. In the circle case $V\to0$. For Bernoulli the limiting $V$ is odd and the tangent even after a common shift, so the forcing tends to zero as well. We have $c\to1/2$ or $c\to c_0>0$, respectively. Thus $Z\to0$ and integrating $Y_x=T$ gives the asserted limit, with Bernoulli crossing at its center by central symmetry. Since $d(\lambda^4)/dt=4c$, taking time averages gives the two leading coefficients in the table.
+
+\textbf{Consequence for similarity profiles.} A closed similarity profile in this energy range has constant normalized shape. The two limits above force it to be the circle or the Bernoulli lemniscate. In the zero-turn case (3) already implies this directly because $D$ is invariant under similarities and parameter shifts. This gives an independent route to \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md}{the least noncircular profile}.
+
+\subsection*{Verification scope}
+
+The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/BernoulliCubic.lean}{cubic module} formalizes the cyclic weighting and the scalar combination of the two column bounds. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/BernoulliQuartic.lean}{quartic module} proves the bound $-0.262W$ from the convolution and pointwise estimates. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/BernoulliExpansion.lean}{expansion} checks the six terms, the linear flux identity, and absorption given the stated estimates. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/BernoulliBarrier.lean}{barrier} transfers the upper-contact and bending estimates to a fourth-root bound for a forward immersion. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/BernoulliBallVerification.json}{audit} gives the source hashes.
+
+The construction of these estimates on the actual normalized curve, the entry argument, the full Fourier bounds and the final smooth convergence still use written mathematics. The two small arithmetic programs check the fixed numerical inequalities. The complete theorem does not yet have an end-to-end Lean proof.
+
+\par\Needspace{.32\textheight}\vspace{7pt}\section{An inequality for all nonzero turning numbers}\label{sec:NashDeficit}
+For a smooth closed immersed plane curve let $L$ denote length, $k$ signed curvature, $U=L\int k^2\,ds$, and $n=(2\pi)^{-1}\int k\,ds$. Put
+\[
+\fitmath{A(n)=8\pi+12\sqrt{1+16n^2}.}
+\]
+
+\textbf{Theorem.} Suppose $|n|\ge1$ and $U(0)\le (2\pi n)^2+A(n)$. Along the free elastic flow the same bound is preserved, $U$ decreases strictly at every noncircular slice, and $L(t)=O((1+t)^{1/4})$. The strict slice inequality, preservation of the upper bound and the fourth-root conclusion are proved in Lean for the actual flow. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/NashDeficitTurn.lean}{Geometric theorems} \enspace$\cdot$\enspace \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/NashDeficit/NashDeficitVerification.json}{Kernel audit}
+
+\textbf{Consequences.} The length-normalized curve converges smoothly up to reparametrization to the $|n|$-covered circle, and $L(t)/t^{1/4}\to 2^{1/4}2\pi |n|$. Any self-similar solution satisfying the same hypothesis is that circle up to similarities. These consequences use the written limit argument below.
+
+The oscillation allowance grows like $48|n|$. At one turn it exceeds $74$, so this proof suffices for the nonzero-turn branch of the \hyperref[sec:BernoulliBall]{two-shape theorem}. The argument uses no Fourier projection and needs no estimate of the tangent. Its main ingredient is a periodic scalar inequality.
+
+\subsection*{A deficit in the two-sign mass estimate}
+
+Let $u$ be a nonzero real $C^1$ periodic function with zero mean and period $L$. Integrals are over one period. Write
+\[
+\fitmath{V=\int u^2,\quad Q=\int (u')^2,\quad I=\int u^4,\quad
+A=\int u_+^2,\quad B=\int u_-^2,\quad M=\int u_+=\int u_- .}
+\]
+All are positive, $V=A+B$. Put $z=LI/V^2$, $q=L^2Q/V$. Then
+\[
+\fitmath{q\ge3z^2+4\pi z+3.                              \qquad\text{(1)}}
+\]
+
+First define $a=A/M$, $b=B/M$, and $g(y)=1-y_+/a-y_-/b$. Both levels $a,-b$ are attained since $\max u_+\ge a$ and $\max u_-\ge b$. The primitive of $g$ increases by $(a+b)/2$ from $-b$ to $a$. The two arcs joining these levels must each account for at least that much total variation. Thus
+\[
+\fitmath{Q\big[L-M^2(1/A+1/B)\big]
+= Q\int g(u)^2\ge\left(\int |g(u)u'|\right)^2
+\ge(a+b)^2=V^2/M^2 .}
+\]
+In particular $M^2V\le LAB$. Multiplication by $LAB$ gives
+\[
+\fitmath{LQ(LAB-M^2V)\ge V^3 .                                \qquad\text{(2)}}
+\]
+This is where the extra constant in (1) comes from. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/NashDeficitFlux.lean}{Two arcs} \enspace$\cdot$\enspace \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/NashDeficitPeriodic.lean}{Periodic reduction}
+
+\subsection*{Combining the moments}
+
+We recall the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/NashPeriodicMoments.lean}{two sign estimates}
+\[
+\fitmath{3I^2\le(A^3+B^3)Q,\qquad
+\tfrac{16\pi^2}{27}(A^3+B^3)\le M^4 Q .}
+\]
+For either $v=u_\pm$ cut at a zero. Set $D=\int v^2$, $G(s)=\int_0^s v^2$, $H=\max v$. The first estimate follows from
+$\int v^4=-2\int (G-D/2)vv'$ and $\int(G-D/2)^2v^2=D^3/12$, applying Cauchy first on the interval and then to the two signs. For the second,
+\[
+\fitmath{\left(\int (v')^2\right)(HM-D)\ge
+\left(2\int_0^H\sqrt{y(H-y)}\,dy\right)^2=\pi^2H^4/16 .}
+\]
+Here the two sides of a peak give the two crossings. Use $x^4\ge(256/27)(x-1)$ at $x=HM/D$ and sum over signs.
+
+The estimates imply $4\pi I\le 3 M^2 Q$. Multiply the first estimate by $L^2$, the last inequality by $LV^2$, and (2) by $3V$. On addition,
+\[
+\fitmath{3 L^2 I^2+4\pi L I V^2+3V^4\le L^2 V^3 Q ,}
+\]
+because $V^3=A^3+B^3+3ABV$. Division by $V^4$ proves (1). \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/NashDeficitCombination.lean}{Lean combination}
+
+\subsection*{Testing the force}
+
+Use unit length for this slice and put $\mu=2\pi n$, $m=\mu^2$, $u=k-\mu$, $d=V=U-m$. If $d=0$, curvature is constant. Suppose $0<d\le A(n)$. We have $A(n)\le2m$ since $\sqrt{1+16n^2}\le(25/6)n^2$ for $|n|\ge1$.
+
+Write $F=k''+k^3/2$. The identities $L'=\int kF$ and $(\int k^2)'=-2\int F^2$ show that a nonnegative rate for $U$ requires
+\[
+\fitmath{\|F-(U/4)k\|_2\le (U/4)\sqrt U .}
+\]
+Test against $4\mu-k$. Integration by parts and the centered moments give
+\[
+\fitmath{\begin{aligned}
+Q-I/2+3md+\tfrac32 m^2
+&=\int (4\mu-k)F\\
+&\le\tfrac{m+d}4\left(3m-d+\sqrt{(m+d)(9m+d)}\right).
+\end{aligned}}
+\]
+For $0\le t\le2$,
+\[
+\fitmath{(1+t)\left(3-t+\sqrt{(1+t)(9+t)}\right)
+\le 6+\tfrac{178}{25}t .}
+\]
+Indeed $(3+128t/25+t^2)^2-(1+t)^3(9+t)=t(1700+1384t-1100t^2)/625\ge0$. Use $t=d/m$ to obtain
+\[
+\fitmath{2(q+\tfrac{61}{50}m)\le dz .}
+\]
+Combine with (1), use $d\le A(n)$, and set $r=\sqrt{1+16n^2}$. We obtain
+\[
+\fitmath{6(z-r)^2+\left(\tfrac{244}{25}\pi^2-96\right)n^2\le0 .}
+\]
+This is impossible since $\pi>3.14$. This proof works for both signs of $n$. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/NashDeficitCap.lean}{Scalar allowance} \enspace$\cdot$\enspace \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/NashSliceSign.lean}{Force test}
+
+\subsection*{From a slice to a limit}
+
+The sign is invariant under fixed dilation. The signed turning is conserved, so the strict sign at the upper level keeps the trajectory in the sublevel set. Bounded $U$ gives the fourth-root length bound by the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/GrowthEquivalence.lean}{growth equivalence}.
+
+For completeness, the smooth limit follows by the argument in Sections 4 and 5 of the \hyperref[sec:BernoulliBall]{curvature-ball proof}. There the scaled period is $2\pi$. The bound on $U$ supplies a uniform curvature $L^2$ bound, and the normalized equation supplies bounds for all spatial derivatives. The rescaled time is infinite. Along some sequence the derivative of $U$ in this time tends to zero. Every smooth subsequential limit along that sequence has the same winding, and the strict sign forces constant curvature $n$. Consequently $U\to(2\pi n)^2$ by monotonicity. The squared distance of normalized curvature from $n$ equals $U/(4\pi^2)-n^2$, so smooth compactness gives convergence over the full trajectory. Mean position tends to zero and a parameter shift absorbs any angular phase. With $\lambda=L/(2\pi)$, the normalized length law gives $d(\lambda^4)/dt\to2n^4$, proving the stated coefficient.
+
+\par\Needspace{.32\textheight}\vspace{7pt}\section{Constants for the Euler angle}\label{sec:EulerConstants}
+Here is a short alternative to the 120-term elliptic bounds in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/LowBending/ZeroTurnCalibration.md}{the calibration argument}. No trajectory bounds are used. The two scalar substitutions reduce the series parameter below $0.00215$.
+
+Use the parameter convention
+\[
+\fitmath{K(m)=\int_0^{\pi/2}\frac{dx}{\sqrt{1-m\sin^2x}},\qquad
+E(m)=\int_0^{\pi/2}\sqrt{1-m\sin^2x}\,dx.}
+\]
+Let $m_*$ be the unique root of $2E-K=0$ in $(0,1)$, by monotonicity and the endpoint limits. Set $M(t)=4t/(1+t)^2$. The Landen identities for $0<t<1$ are
+\[
+\fitmath{K(M(t))=(1+t)K(t^2),\qquad
+(1+t)E(M(t))=2E(t^2)-(1-t^2)K(t^2).}
+\]
+For a direct check substitute $\sin x=(1+t)\sin r/(1+t\sin^2 r)$. Then $\sqrt{1-M(t)\sin^2 x}=(1-t\sin^2 r)/(1+t\sin^2 r)$ and the first identity follows. For the second, after substitution the left integrand minus the right integrand is the derivative in $r$ of
+\[
+\fitmath{\frac{2t\sin r\cos r\sqrt{1-t^2\sin^2 r}}{1+t\sin^2 r},}
+\]
+which vanishes at both ends.
+
+Write $t^2=M(v)$, $z=v^2$, $k=2K(z)/\pi$, $e=2E(z)/\pi$. Applying the identities twice shows that the sign of $2E(M(t))-K(M(t))$ is that of
+\[
+\fitmath{8e-A(t,v)k,\qquad A(t,v)=4(1-v^2)+(3+2t-t^2)(1+v)^2 .}
+\]
+Taking $r=l+10^{-12}$ gives the following rational comparisons. The middle column satisfies $M(l)<t^2<M(r)$.
+
+\begin{center}\begin{tabular}{rrr}\toprule
+ $t$  &  $l$  &  Bound for $8e-Ak$ \\
+\midrule
+ $0.411437101$  &  $0.046332571048$  &  $>2\cdot10^{-9}$ \\
+ $0.411437103$  &  $0.046332571542$  &  $<-2\cdot10^{-9}$ \\
+\bottomrule\end{tabular}\end{center}
+
+To verify the signs, $l^2<z<r^2<0.00215$ and the Wallis expansions give
+\[
+\fitmath{k_3=1+z/4+9z^2/64+25z^3/256,\qquad
+e_3=1-z/4-3z^2/64-5z^3/256 .}
+\]
+Indeed the coefficients at powers $j\ge1$ are $b_j^2$ and $-b_j^2/(2j-1)$ with $b_j=\binom{2j}j/4^j$. Both $k-k_3$ and $e_3-e$ are between zero and $z^4/(1-z)<3\cdot10^{-11}$. In the first row substitute $r$ into $A,k_3,e_3$ and include both errors in the adverse direction. In the second row substitute $l$ and omit the errors. Here $A$ increases in $v$ on the stated intervals.
+
+It follows that $0.826114765<m_*<0.826114767$. For the unit Euler leaf used in \hyperref[sec:ReturningAngleModes]{the angular estimates}, quadrature of the pendulum equation gives $\lambda=4K(m_*)^2$ and $E_*=2(2m_*-1)\lambda$. Indeed, set $\sin(\psi/2)=\sqrt{m_*}\sin r$ in the time from one turning point to the other. This gives $1=2K(m_*)/\sqrt\lambda$. The cosine integral for closure is $2(2E(m_*)-K(m_*))/\sqrt\lambda$, and integration of $\psi'^2=2\lambda(\cos\psi+2m_*-1)$ gives the second identity. Thus for $m_*=M(t)$,
+\[
+\fitmath{E_*=8(6t-1-t^2)\left[(1+v)(\pi/2)k\right]^2 .}
+\]
+All factors are increasing on the indicated intervals. The same two rows, with $3.1415926<\pi<3.1415927$, give
+\[
+\fitmath{28.109901<E_*<28.109904,\qquad 21.5<\lambda<21.56 .}
+\]
+The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/BernoulliComparison/landen.py}{optional fraction check} reproduces just the displayed endpoint comparisons. The proof uses no ODE integration or parameter grid.
+
+\par\Needspace{.32\textheight}\vspace{7pt}\section{Two moments of the Euler angle}\label{sec:ReturningAngleModes}
+We record the two moment estimates needed in the full periodic comparison. Use the interval $[0,1]$ with Lebesgue measure. The angle is continued by even reflection to period two.
+
+\subsection*{A reference with two exact moments}
+
+Take the Euler figure-eight angle $\psi$ on one returning arc, scaled to unit length and centered so that $\psi(1-t)=-\psi(t)$. It satisfies
+\[
+\fitmath{\psi''=-\lambda\sin\psi,\quad \psi'(0)=\psi'(1)=0,\quad
+\int e^{i\psi}=0,\quad \psi'^2=2\lambda(\cos\psi-c_*),
+\quad E_*=\int\psi'^2=-2\lambda c_*.}
+\]
+Here $c_*=1-2m_*$, where $2E_{\rm ell}(m_*)=K_{\rm ell}(m_*)$ in the parameter convention for the complete elliptic integrals. We use the bounds
+\[
+\fitmath{28.1099<E_*<28.11,\qquad \lambda<21.56.                               \qquad\text{(2)}}
+\]
+A direct \hyperref[sec:EulerConstants]{three-term derivation of these bounds} is available. Equivalently the scalar bounds in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/LowBending/ZeroTurnCalibration.md}{the calibration argument} give $112.43960<B_8<112.43962$ and $0.826114765<m_*<0.826114767$. Since $E_*=B_8/4$,
+\[
+\fitmath{\lambda=\frac{E_*}{2(2m_*-1)}
+<\frac{28.11}{2(2\cdot0.826114765-1)}<21.55 .}
+\]
+The decimal checks below use only $3.14159<\pi<3.14160$ together with these bounds. No trajectory enclosure is involved. The last section gives coarser independent constants.
+
+Put $S=\sin\psi$, $C=\cos\psi$. Integrating the derivatives of $\psi'S$ and $\psi'SC$ gives
+\[
+\fitmath{\int C^2=\tfrac13,\qquad \int C^3=-2c_*/15 .}
+\]
+For the first identity use $0=\int[-S^2+2(C-c_*)C]$ since $\int C=0$. For the second use $0=\int[-S^2C+2(C-c_*)(2C^2-1)]$. In particular
+\[
+\fitmath{\|S'\|_2^2=7E_*/15,\qquad \|C'\|_2^2=8E_*/15.                    \qquad\text{(3)}}
+\]
+
+Let $e_j=\sqrt2\cos(j\pi t)$, $j\ge1$, and write a subscript $j$ for the Fourier coefficient against $e_j$. All functions under projection have zero mean. The function $S$ has only odd modes and $C$ only even ones. By the gaps to modes $3$ and $4$,
+\[
+\fitmath{\begin{aligned}
+\|S-S_1 e_1\|_2^2&\le \frac{7E_*/15-2\pi^2/3}{8\pi^2}<0.29^2,
+& |S_1|&>0.763,\\
+\|C-C_2 e_2\|_2^2&\le \frac{8E_*/15-4\pi^2/3}{12\pi^2}<0.1274^2,
+& |C_2|&>0.563 .
+\end{aligned}                                                         \qquad\text{(4)}}
+\]
+The coefficient bounds follow by subtraction using $\|S\|_2^2=2/3$ and $\|C\|_2^2=1/3$, in particular $1/3-0.1274^2>0.563^2$. In (4) even $E_*\le9\pi$ suffices. Below we round $0.1274$ up to $0.128$ only after obtaining the coefficient bound. All Fourier gap estimates here are the cosine expansion form of the one-dimensional Poincaré inequality. The derivative norm is the sum of the squared coefficients with weights $j^2\pi^2$, by integration by parts and Parseval for the sine basis.
+
+\par\Needspace{.32\textheight}\vspace{7pt}\section{Entering the Bernoulli basin}\label{sec:Initial}
+Let a smooth closed immersed plane curve have turning number zero and
+\[
+\fitmath{U=L\int k^2\,ds\le 4\pi^2+74 .}
+\]
+Use $x=2\pi s/L$ and normalized Lebesgue measure on the $2\pi$ period. Take a mean-zero real tangent angle $\theta$, shift the origin to make its first harmonic a positive multiple of $\cos x$, and let $K=B_x$ be the similarly phased Bernoulli curvature. Then
+\[
+\fitmath{\|\theta_x-K\|_2^2<0.324^2<0.325^2 .              \qquad\text{(1)}}
+\]
+
+\subsection*{Reference data}
+
+Set $t=x/\pi$, let primes denote $t$ derivatives, and use the mean $\langle f\rangle=\tfrac12\int_0^2 f(t)\,dt$ in all norms. Use $e_j=\sqrt2\cos(j\pi t)$ and $s_j=\sqrt2\sin(j\pi t)$ for $j\ge1$. The Euler reference $\psi$ in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/BernoulliComparison/PeriodicAngleModes.md}{the periodic estimate} obeys
+\[
+\fitmath{\psi''=-\lambda S,\quad S=\sin\psi,\quad C=\cos\psi,\quad
+\psi'^2=E_*+2\lambda C,\quad \langle C\rangle=\langle S\rangle=0 .}
+\]
+The \hyperref[sec:EulerConstants]{Euler constants} and \hyperref[sec:ReturningAngleModes]{reference moments} give
+\[
+\fitmath{\begin{gathered}
+28.1099<E_*<28.11,\qquad21.5<\lambda<21.56,\\
+|S_1|>0.763,\quad\|S-S_1e_1\|_2<0.29,\quad
+-1/\sqrt3\le C_2<-0.563,\quad\|C-C_2e_2\|_2<0.128,\quad
+\|C'\|_2^2=8E_*/15 .
+\end{gathered}                                                       \qquad\text{(2)}}
+\]
+Here $S,C$ have only odd and even cosine frequencies respectively, with coefficients denoted by subscripts. The sign of $C_2$ follows from the increase of $C$ on $[0,1/2]$. These estimates concern the reference alone. We derive the necessary proximity estimates for the stated cap below.
+
+\subsection*{Proximity from closure}
+
+For $u=\theta(\pi\,\cdot)$ we have $\|u'\|_2^2=U/4\le\pi^2+18.5<E_*+0.26$. For either $v=u,\psi$, closure and $\cos y\ge\pi/4-y^2/\pi$ give $\|v\|_2^2\ge\pi^2/4$. The pointwise bound follows by minimizing $\cos y+y^2/\pi$, whose minimum on the positive half-line occurs at $\pi/2$. The squared norm beyond frequency $1$ is at most $((\pi^2+18.5)/\pi^2-\pi^2/4)/3$ for $u$, with denominator $8$ for $\psi$ by frequency parity. Thus the two tail norms are below $0.369$ and $0.226$ and both first harmonic norms belong to $(1.526,1.696)$. In particular the stated phase choice is possible.
+
+Put $\eta=u-\psi$, $X=\|\eta\|_2^2$, $p=\eta'$, $P=\|p\|_2$. Phase alignment gives $X<0.170^2+(0.369+0.226)^2<0.40$. Write $h=|\langle\eta,e_1\rangle|$ and let $b$ be the norm on the odd frequencies at least $3$. The first sine mode vanishes. Cosine closure, Taylor's inequality and integration by parts give
+\[
+\fitmath{|\langle S\eta\rangle|\le X/2,\quad h\le0.381b+0.656X,\qquad
+P^2=\|u'\|_2^2-E_*-2\lambda\langle S\eta\rangle\le0.26+21.56X .}
+\]
+By the spectral gaps,
+\[
+\fitmath{P^2\ge\pi^2(4X-3h^2+5b^2)\ge 4\pi^2 X-13.97X^2}
+\]
+since $3h^2-5b^2\le15(0.656)^2X^2/(5-3(0.381)^2)$. The convex polynomial $0.26-(4\pi^2-21.56)X+13.97X^2$ is negative at $0.0148$ and $0.40$. Hence
+\[
+\fitmath{X<0.0148,\quad P<0.762,\quad P^2\ge39.27X,\quad
+h\le (0.381/(3\pi)+0.656\sqrt{0.0148/39.27})P\le0.054 P .}
+\]
+Fourier Cauchy--Schwarz on frequencies at least two gives $\|\eta\|_\infty\le\sqrt2h+\sqrt{1/3-2/\pi^2}\,P\le0.439 P$.
+
+We use the quadratic bound
+\[
+\fitmath{\lambda\langle C z^2\rangle\le0.263\|z'\|_2^2               \qquad\text{(3)}}
+\]
+for every real mean-zero $z$ with vanishing first sine mode. For clarity, on the even frequencies of norms $A$ at $2$ and $T$ above $2$, the integral without $\lambda$ is at most $0.091A^2+1.2AT+T^2$. On odd frequencies of norms $a,d,v$ at $1,3,\ge5$ respectively, it is at most
+\[
+\fitmath{-0.398a^2+1.2a\sqrt{d^2+v^2}+0.091d^2+1.2dv+v^2 .}
+\]
+Indeed the diagonal coefficients at $2,3$ are bounded by $0.128/\sqrt2$, and at $1$ we use $C_2/\sqrt2$. The cost of shifting a single harmonic to higher frequencies by multiplication by $C$ is at most $1/\sqrt6+\sqrt2\cdot0.128<0.6$ times its norm. The even upper bound times $21.56$ is at most $0.263\pi^2(4A^2+16T^2)$ by the positive determinant of the difference. For odd frequencies absorb the first mixed term by $0.518a^2+0.696(d^2+v^2)$. As $(1.08-0.091-0.696)(3-1-0.696)>0.6^2$, the result is at most $0.12(a^2+9d^2+25v^2)$ before multiplying by $\lambda$. This proves (3) by parity.
+
+Retaining the quadratic term in cosine closure now gives
+\[
+\fitmath{P^2-\lambda\langle C\eta^2\rangle
+\le 0.26+\frac{\lambda}3\|\eta\|_\infty X
+\le 0.26+\frac{21.56\cdot0.439}{3\cdot39.27}P^3 .}
+\]
+With $P<0.762$ and (3) the last inequality yields $P<0.621$.
+
+\subsection*{The two reference curvatures}
+
+Put $\Psi(x)=\psi(x/\pi)$. The coefficients of $\Psi_x$ and $K$ against $\sqrt2\sin(jx)$ for odd $j$ have common sign $(-1)^{(j+1)/2}$ and magnitudes
+\[
+\fitmath{a_j=\frac{2\sqrt2}{\cosh(j\sigma)},\qquad
+b_j=\frac{3\sqrt2}{\cosh(j\pi/2)},\qquad
+\sigma=\frac{\pi \mathcal K(1-m_*)}{2\mathcal K(m_*)}.}
+\]
+All other coefficients vanish. Here $\mathcal K$ is the complete elliptic integral in parameter convention. These formulas follow from the \href{https://dlmf.nist.gov/22.11.E2}{Jacobi cosine series}, with modulus $\sqrt m$. Indeed the Euler pendulum gives $\Psi_x=-(4\sqrt{m_*}\mathcal K(m_*)/\pi)\operatorname{cn}(2\mathcal K(m_*)x/\pi-\mathcal K(m_*),\sqrt{m_*})$. For Bernoulli use the angle $3\arctan(\sin u)$ and $ds/du=(1+\sin^2u)^{-1/2}$, starting at $u=\pi/2$. Its curvature is $3w$ where $w=\cos u/\sqrt{1+\sin^2u}$, $w_s^2=1-w^4$ and $w_s(0)=-1$. Thus $w=-\operatorname{cn}(\sqrt2s-\mathcal K(1/2),1/\sqrt2)$ by the \href{https://dlmf.nist.gov/22.13.E14}{Jacobi differential equation}. The period in $s$ is $4\mathcal K(1/2)/\sqrt2$.
+
+For short scalar checks, Parseval gives $E_*=\pi^2\sum a_j^2\in(28.1099,28.11)$. The sum decreases in $\sigma$. At $1.11441$ the first three terms times $\pi^2$ exceed $28.1101$. At $1.11443$ those terms plus the tail bound $32e^{-14\sigma}/(1-e^{-4\sigma})$, all multiplied by $\pi^2$, are below $28.1095$. On the resulting interval, $|a_j-b_j|$ for $j=1,3,5$ is bounded by $0.0153,0.1234,0.0183$ respectively. For $j\ge7$, $0<b_j<a_j$ and the same geometric tail has square root below $0.0024$. All these comparisons follow with $3.14159<\pi<3.14160$ by bounding $e^y$ for $0\le y\le8$ by its series through degree $36$ with error at most $8^{37}/(37!(1-8/38))$, using reciprocals and squaring for negative or doubled arguments.
+
+Thus $\|\Psi_x-K\|_2^2\le0.0153^2+0.1234^2+0.0183^2+0.0024^2<0.126^2$. Adding $P/\pi$ gives $0.126+0.621/\pi<0.324$, as asserted.
+
+\par\Needspace{.32\textheight}\vspace{7pt}\section{Quadratic and cubic estimates}\label{sec:SpectralBounds}
+Use the \hyperref[sec:BernoulliBall]{curvature test}, normalized integration, and the primitive $\mathcal A$ which kills the constant. Write $h=k-K$, $R=\|h\|_2$, $P=\mathcal A(Kh')$, $H=(h^2-R^2)/2$, with real mean-zero $h$. The reference angle $B$ has mean zero and $K=B'$. Use the phase in \hyperref[sec:Initial]{the entry estimate}. Set
+\[
+\fitmath{W=\sum_{i\ne0}w_{|i|}|\widehat h(i)|^2,\qquad
+(w_1,\ldots,w_7)=(45,15,23,87,266,660,1300),\quad
+w_j=13j^4/20\quad(j\ge8).}
+\]
+When $R\le0.325$, $\langle K'h\rangle=0$ and $\langle e^{\mathrm i(B+\mathcal A h)}\rangle=0$, we claim
+\[
+\fitmath{\begin{aligned}
+Q_2&=\left\langle (h'')^2+h''(\tfrac32K^2h+KP)
++\tfrac{16}9K^3Ph+\tfrac5{18}K^4H\right\rangle\ge W,\\
+Q_3&=\left\langle h''(2Kh^2+hP-KR^2/2)
++\tfrac89K^3(h^3-R^2h)+3K^2Ph^2\right\rangle,
+\qquad |Q_3|\le 2.10RW.                         \qquad\text{(1)}
+\end{aligned}}
+\]
+The estimates use finite algebra on a single profile. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/modes.py}{The reproducible arithmetic} uses integers and rational numbers. Run it with Python 3 without optimization so the assertions are active. No solutions of an evolution or shooting equation are sampled. The computations below are part of the written proof and have not all been translated to Lean.
+
+\subsection*{Four harmonics of the reference}
+
+Write $\widehat{\bar K}(m)=\mathrm i a_m$ with $a_{-m}=-a_m$, and
+\[
+\fitmath{(a_1,a_3,a_5,a_7)=(1.19561045,-0.05389540,0.00232922,-0.00010065).}
+\]
+All remaining coefficients vanish. Write $a^{*q}$ for discrete convolution powers. For the exact reference the four entries are obtained from $3(-1)^{(m-1)/2}/\cosh(m\pi/2)$ to within $5.1\cdot10^{-9}$. These bounds follow by the exponential series through degree 60 with geometric remainder using $3.14159265358979<\pi<3.14159265358980$. The omitted positive indices from 9 on cost at most $6e^{-m\pi/2}$ each. Summing both signs gives
+\[
+\fitmath{\sum|\widehat{K-\bar K}|<10^{-5},\qquad
+\sum(1+|m|)|\widehat{K-\bar K}(m)|<10^{-4}.}
+\]
+The corresponding norms of either reference are at most $2.51,5.26$. For input frequency $j$, the primitive in $P$ multiplies the term with shift $m$ by
+\[
+\fitmath{d(j,m)=j/(j+m)\quad(j+m\ne0),\qquad d(j,-j)=0.}
+\]
+Thus $|d(j,m)|\le1+|m|$, $\|P\|_2\le5.26 R$ and $\|P-\bar P\|_2\le10^{-4}R$.
+
+Replacing $K,P$ by their barred versions costs at most $0.001W$ in the quadratic form and $0.001RW$ in the cubic. Here are details for checking the slack. Use $R\le\sqrt{W/15}$, $\|h''\|_2\le2\sqrt W$ and $\|h\|_\infty\le\sqrt W$ by $\sum_{j\ne0}1/w_{|j|}<1$. With $\epsilon=10^{-5}$, $b=2.51$, $p=5.26$, upper bounds on the two costs divided by $\epsilon$ are respectively
+\[
+\fitmath{\|h''\|_2 R(3b+p+10b)
++ R^2\left[\tfrac{16}9(3b^2p+10b^3)+\tfrac{10}9 b^3\right],}
+\]
+\[
+\fitmath{\|h''\|_2(12\|h\|_\infty R+R^2/2)
++\tfrac83 b^2(\|h\|_\infty R^2+R^3)
++3(2bp+10b^2)\|h\|_\infty R^2 .}
+\]
+
+\subsection*{The three low directions}
+
+Let $S,C$ be the trigonometric polynomials obtained by taking the degree 20 Taylor polynomials of $\sin,\cos$ at $\bar B=\mathcal A\bar K$, retaining frequencies $1$ through $10$ of both signs, and rounding the complex coefficients to the nearest $10^{-7}$. They are real and even. The script checks the discarded nonconstant Laurent coefficients have absolute sum below $0.00005$ for each polynomial. The Taylor error is below $10^{-9}$ since $\|\bar B\|_\infty<2.44$. Thus the errors relative to $\sin B,\cos B$, modulo constants, have $L^2$ norm below $0.0001$ each.
+
+Write $V=\|\mathcal A h\|_2^2$. Closure for the curve and reference and $|e^{\mathrm i y}-1-\mathrm i y|\le y^2/2$ give
+\[
+\fitmath{\langle S\,\mathcal A h\rangle^2+\langle C\,\mathcal A h\rangle^2
+\le (V/2+\sqrt2\,10^{-4}\sqrt V)^2 .                    \qquad\text{(2)}}
+\]
+We need $V\le0.30R^2$. Use the orthonormal real basis $\sqrt2\cos jx,\sqrt2\sin jx$. For the first cosine coefficient of $h$, phase orthogonality gives a bound $(0.231+0.0001)R/1.69<0.14R$ by the first harmonic and tail of $\bar K'$. The first cosine coefficient of $S$ is greater than $0.74$ and its tail after applying $\mathcal A$ has norm below $0.096$. Hence the absolute first sine coefficient of $h$ is at most $(0.0961R+V/2)/0.74$. All other modes of the primitive cost at most $1/4$ in squared norm. For $R>0$, writing $u=V/R^2\le1$ gives
+\[
+\fitmath{u\le \tfrac14+\tfrac34\left[0.14^2+
+\left(\frac{0.0961+0.1625u}{0.74}\right)^2\right].}
+\]
+Inserting first $1$ and then $0.36$ for $u$ on the right gives $u<0.36$ and then $u<0.30$. The case $R=0$ is immediate.
+
+Consequently the following correction is nonpositive on every admissible $h$:
+\[
+\fitmath{J=100\langle\bar K'h\rangle^2
++160\langle S\,\mathcal A h\rangle^2+450\langle C\,\mathcal A h\rangle^2
+-4V-0.01R^2 .}
+\]
+Indeed $|\langle\bar K'h\rangle|\le10^{-4}R$. In (2) use $(a+b)^2\le1.01a^2+101b^2$ and $V\le0.30(0.325)^2$.
+
+\subsection*{The quadratic form on all frequencies}
+
+For the finite span of modes $1,\ldots,40$, the exact check gives $\bar Q_2+J\ge1.03 W$ without any constraints. To reproduce the four matrices, for complex modes $i,j$ put $m=-i-j$. The lower order part before symmetrizing is
+\[
+\fitmath{i^2\left(\tfrac32 a^{*2}_m+\sum_l a_l a_{m-l}d(j,l)\right)
++\tfrac{16}9\sum_l a_l a^{*3}_{m-l}d(j,l)
++\tfrac5{36}\left(a^{*4}_m-\mathbf 1_{m=0}a^{*4}_0\right).}
+\]
+Here the indices $i,j,l$ are integers. Symmetrize in $i,j$ to obtain $M(i,j)$. On the real cosine and sine bases use $M(i,-j)\pm M(i,j)$ respectively, plus the diagonal $i^4$ and $J$. Parity of frequency separates each basis into two blocks. All 20 successive pivots in each block after subtracting $1.03W$ are positive by rational elimination.
+
+Split $h=h_l+h_u$ at frequency 40 and let $X,Y$ be the square roots of the two parts of $W$. All rank-one terms of $J$ are supported in the lower block. The derivative terms other than $(h'')^2$ couple frequencies at distance at most 14 with coefficient operator norm at most $1.5b^2+bp<23$. The other terms in $\bar Q_2$ couple frequencies at distance at most 28 with norm at most $(16/9)b^3p+(5/18)b^4<160$. A projection to frequencies $\ge n\ge8$ costs at most $1.25/n^2$ from the weighted norm to $L^2$, or $1.25$ with two derivatives. The mixed terms are therefore bounded in absolute value by
+\[
+\fitmath{1.25^2[23(27^{-2}+41^{-2})+320/(13^2\,41^2)]XY<0.08XY.}
+\]
+On the upper block the diagonal leading term is $20Y^2/13$. The cost is at most $1.25^2(23/41^2+165/41^4)Y^2$, including the negative terms of $J$. Thus
+\[
+\fitmath{\bar Q_2+J\ge1.03X^2+1.50Y^2-0.08XY\ge1.02W .}
+\]
+Removing $J$ and the reference approximation gives the first estimate of (1).
+
+\subsection*{The cubic form by a single matrix estimate}
+
+For nonzero signed indices $i,j,k$ put $m=-i-j-k$, $D=i^2+j^2+k^2$. After extracting the imaginary unit, the symmetric coefficient of the cubic polynomial is
+\[
+\fitmath{C_{ijk}=-\tfrac23 a_m D-\tfrac89a^{*3}_m+
+\sum_{x\in(i,j,k)}
+\left[-\tfrac16a_m d(x,m)(D-x^2)
++\mathbf{1}_{x=-m}(\tfrac16 a_m x^2+\tfrac8{27}a^{*3}_m)
+-\sum_l a_l a^{*2}_{m-l}d(x,l)\right].}
+\]
+The outer sum has three terms even for repeated indices. This follows by symmetrizing the three factors of $h$. The indicator accounts for the two subtractions involving $R^2$.
+
+Abbreviate $w_{|i|}$ to $w_i$. Allocate the coefficient to the weighted pair $i,j$ in proportion to $w_iw_j$. The three cyclic shares add to one. Therefore
+\[
+\fitmath{|\bar Q_3|\le \|\mathcal B\|_{2\to2}\,RW,\qquad
+\mathcal B_{i,(j,k)}=\frac{3\sqrt{w_iw_j}\,C_{ijk}}{w_iw_j+w_jw_k+w_kw_i}.}
+\]
+Indeed the two vectors paired by this matrix have entries $\sqrt{w_i}\widehat h(i)$ and $\sqrt{w_j}\widehat h(j)\widehat h(k)$ and norms $\sqrt W$ and $R\sqrt W$. The calculation is valid first for finite Fourier series, then by $H^2$ convergence.
+
+Keep all columns $0<|j|,|k|\le N=64$. Each column has at most 22 entries because $m$ is odd with $|m|\le21$. Truncate each entry toward zero to a multiple of $10^{-7}$ using integer square roots. The error in operator norm is at most the Frobenius bound $128\sqrt{22}\cdot10^{-7}<0.000061$. For the rounded matrix $B_*$ the script checks a positive vector $r$ satisfying $|B_*B_*^T|r\le2.05^2r$ entrywise. The vector is obtained by iterating the absolute Gram matrix in integer units starting from ones, replacing any zero by one. The row sum estimate after diagonal conjugation bounds $\|B_*\|$ by $2.05$.
+
+For the remaining columns let $M\ge L$ be the largest two absolute indices. Then $M>N$, $L\ge(M-|m|)/2>8$. Set
+\[
+\fitmath{u_m=|a_m|(\tfrac23+(1+|m|)/3+\tfrac16),\qquad
+v_m=\tfrac{16}9|a^{*3}_m|+3\sum_l |a_l a^{*2}_{m-l}|(1+|l|).}
+\]
+We have $|C_{ijk}|\le u_m D+v_m$. The largest weights are $w_M,w_L$. The denominator of the matrix entry is at least $w_Mw_L$, and the numerator weight $\sqrt{w_iw_j}$ is at most $\sqrt{w_Mw_L}$. Since $D\le M^2+2L^2$, the entry is bounded by
+\[
+\fitmath{\frac{60}{13M^2}\left(u_m+\frac{v_m}{N^2}\right)
+\left(2+\frac{4N^2}{(N-|m|)^2}\right).}
+\]
+At fixed $m$ different rows have disjoint column supports. Each row has at most one $k$ per $j$, with $\sum_{j\ne0}\max(N,|j|)^{-4}\le 8/(3N^3)$. The sum over $m$ of the products in parentheses is below 27 by the rational check. Summing operator norms gives a tail bound $(60/13)27\sqrt{8/(3N^3)}<0.398$. The column sets are disjoint, so
+\[
+\fitmath{\|\mathcal B\|\le \sqrt{2.051^2+0.398^2}<2.09.}
+\]
+The reference error now gives (1).
+
+\par\Needspace{.32\textheight}\vspace{7pt}\section{Fourth and higher orders}\label{sec:Quartic}
+Use the mean on a period of length $2\pi$. Write $K=B'$ for the reference curvature, $\mathcal A$ for the zero-mean primitive after removing the mean, and $h$ for a real mean-zero $H^2$ function. Set
+\[
+\fitmath{R=\|h\|_2,\quad H=(h^2-R^2)/2,\quad P=\mathcal A(Kh'),\quad B_0=Kh-P.}
+\]
+Let $x_j$ be the norm of the projection of $h$ onto the pair $\sqrt2\cos(jx),\sqrt2\sin(jx)$. Use
+\[
+\fitmath{W=\sum_{j\ge1}w_jx_j^2,\quad
+(w_1,\ldots,w_7)=(45,15,23,87,266,660,1300),\qquad
+w_j=13j^4/20\quad(j\ge8).}
+\]
+For $R\le0.325$ the estimate is
+\[
+\fitmath{\begin{aligned}
+Q_4&=\langle h''(h^3-R^2h/2)+2KPh^3+3K^2h^2H\rangle,\\
+Q_5&=\langle h^4P/2+2Kh^3H\rangle,\qquad Q_6=\langle h^4H/2\rangle,\\
+Q_4+Q_5+Q_6&\ \ge -2.467 R^2W\ \ge -0.262W .                      \qquad\text{(1)}
+\end{aligned}}
+\]
+The estimate does not require phase or closure constraints. All calculations may first be made for finite Fourier sums and extended by $H^2$ convergence. The companion \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/check_quartic_bound.py}{exact rational check} verifies the finite sums and decimal bounds.
+
+\subsection*{One convolution estimate}
+
+Write $d_i=\widehat h(i)$ for the complex Fourier coefficients. Then $|d_{-i}|=|d_i|$, $d_0=0$, $\sum |d_i|^2=R^2$ and $\sum w_{|i|}|d_i|^2=W$. Define the nonnegative scalars
+\[
+\fitmath{(v_0,\ldots,v_9)=(0,1,2,4,6,25,25,12,7,6),\qquad v_s=4\quad(s\ge10).}
+\]
+For $i,j\ne0$ assign the weight
+\[
+\fitmath{b_{ij}=(w_{|i|}+w_{|j|})\frac{v_{|i+j|}}{v_{|i+j|}+v_{|i-j|}} .}
+\]
+The two weights $b_{ij},b_{i,-j}$ sum to $w_{|i|}+w_{|j|}$. Thus
+$\sum_{i,j\ne0}b_{ij}|d_i d_j|^2=WR^2$ exactly. Apply Cauchy--Schwarz with these weights to each nonzero output frequency $t=i+j$. By Parseval,
+\[
+\fitmath{-\langle h'' h^3\rangle=\tfrac34\|(h^2)'\|_2^2
+\le WR^2 \sup_{t\ge1} D_t,\qquad
+D_t=\frac{3t^2}4\sum_{i\in\mathbb Z\setminus\{0,t\}}
+\frac{1+v_{|2i-t|}/v_t}{w_{|i|}+w_{|t-i|}} .                        \qquad\text{(2)}}
+\]
+We have $D_t<1.522$. For $1\le t\le23$ take the terms $-10\le i\le t+10$. The two tails of the sum before multiplication by $3t^2/4$ are bounded together by
+\[
+\fitmath{\frac{2(1+4/v_t)}{3(13/20)(t+10)^3}}
+\]
+by integration of the decreasing fourth-power tail. The resulting upper bounds for $1000D_t$, rounded up in order, are
+\[
+\fitmath{1378,1328,1314,1423,1522,1500,1516,1418,1431,1361,1359,1101,
+1123,935,966,820,848,730,754,656,675,593,611 .}
+\]
+For $t\ge24$ use $w_j\ge3j^4/5-150$. The denominator is at least $3t^4/40-300\ge t^4/14$ by convexity. In the numerator use a baseline of $2$. For the $t-1$ interior indices the denominator bound suffices. For the two exterior tails use $w_{t+n}\ge(13/20)(t+n)^4$ and integrate from $n=0$. The excess above the baseline occurs at most twice per value of $|2i-t|$, with $\sum_{s\ge0}(v_s/4-1)_+=57/4$. Consequently
+\[
+\fitmath{D_t\le \frac34\left(\frac{28}{t}+\frac4{3(13/20)t}
++\frac{28}{t^2}\frac{57}4\right)<1.46 .}
+\]
+
+\subsection*{A primitive with a centered kernel}
+
+The reference bounds used below are
+\[
+\fitmath{K'(x+\pi)^2=K'(x)^2,\qquad \|K'\|_2<1.71,\qquad
+|K(x)|\le 2.51.                               \qquad\text{(3)}}
+\]
+For the phase with
+$K=-\sum_{j\ge1,\ j\ {\rm odd}}6(-1)^{(j-1)/2}\sin(jx)/\cosh(j\pi/2)$,
+put $q=0.208>e^{-\pi/2}$, as follows by the Taylor lower bound of order ten for $e^{3.1415/2}$. The first amplitude is below $12q/(1+q^2)<2.393$, and the sum of the remaining amplitudes is below $12q^3/(1-q^2)<0.113$. Thus $|K|<2.51$. By Parseval, $2\|K'\|_2^2\le2.393^2+(36q^3)^2/(1-25q^4/9)$, proving (3). A phase translation of the reference is harmless since the norms and all integrals are translation invariant under simultaneous translation of $h$.
+
+Let $L(u)=\pi-u$ on $0<u<2\pi$, extended periodically. Convolution against $L$ with normalized measure gives $\mathcal A$. In particular
+\[
+\fitmath{B_0(x)=\langle Kh\rangle+\mathcal A(K'h)(x)
+=\left\langle \big(K(y)+L(x-y)K'(y)\big)h(y)\right\rangle_y .}
+\]
+The mean of the kernel in parentheses is $K(x)$ because $\mathcal A K'=K-\langle K\rangle$. Its variance is exactly
+\[
+\fitmath{\left\langle L(x-y)^2 K'(y)^2\right\rangle_y .}
+\]
+Indeed the cross term is $\mathcal A((K^2)')(x)=K(x)^2-\langle K^2\rangle$. Since $\langle h\rangle=0$, the variance controls the square of the functional norm. Averaging the kernel square under $y\mapsto y+\pi$ uses $L(u)^2+L(u+\pi)^2\le\pi^2$ almost everywhere and (3), giving
+\[
+\fitmath{|B_0(x)|\le \pi\|K'\|_2 R/\sqrt2\le3.80 R .       \qquad\text{(4)}}
+\]
+
+\subsection*{Completing two squares}
+
+Put $a=Kh$, $c=h^2$, $r=R^2$, $z=2B_0+r$. The integrand other than the term with $h''$ equals
+\[
+\fitmath{h^2\left[
+\tfrac72\left(a-\frac{z-3c/2}{7}\right)^2+
+\tfrac5{56}\left(c-\frac z5\right)^2-
+\tfrac3{40}z^2-\tfrac32 r K^2
+\right].}
+\]
+By (3), (4) and $R\le0.325$,
+\[
+\fitmath{\tfrac3{40}z^2+\tfrac32 rK^2
+\le \left[\tfrac3{40}(7.60+0.325)^2+\tfrac32(2.51)^2\right]R^2
+\le 14.17 R^2 .}
+\]
+The derivative term includes the positive contribution $R^2\|h'\|_2^2/2$. Discarding it, integrating the lower bound and using (2) gives
+\[
+\fitmath{Q_4+Q_5+Q_6\ge-1.522R^2 W-14.17 R^4
+\ge-(1.522+14.17/15)R^2 W .}
+\]
+This proves (1) because $W\ge15R^2$.\end{document}
