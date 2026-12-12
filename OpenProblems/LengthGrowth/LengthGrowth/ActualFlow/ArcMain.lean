@@ -1,0 +1,40 @@
+import LengthGrowth.ActualFlow.ArcExact
+
+/-! Simultaneous exact initial turning and position increments. The
+uniform range is valid for all long arcs with a circular end and a
+bounded integral deviation from unit curvature. -/
+
+noncomputable section
+open MeasureTheory Set Filter Topology
+namespace LengthGrowth.RotatingFront.Rows.Join
+set_option maxHeartbeats 750000
+open Edge
+
+open Matching Quarter Corrector
+
+theorem exact_initial :
+    ∃ a : Profile, Matching.Front a ∧ 0 < a.w ∧ a.w < 1/8 ∧
+      B a.k = 0 ∧ a.k 0 = 0 ∧ deriv (deriv a.k) 0 = 0 ∧
+      ∀ ε : ℝ, 0 < ε → ∃ η : ℝ, 0 < η ∧ η < ε ∧ η < 1/8 ∧
+        ∀ D : ℝ, 0 ≤ D → ∃ R₀ K M N ρ : ℝ, 1 ≤ R₀ ∧ 0 < K ∧ 0 ≤ M ∧ 0 ≤ N ∧ 0 < ρ ∧
+          ∀ R : ℝ, R₀ ≤ R → ∃ w v : ℝ → ℝ, Modes R M N a.w η w v ∧
+            ∀ k : ℝ → ℝ, Continuous k → (∀ x ∈ Icc (R/2) R, k x = 1) →
+              (∫ x in (0:ℝ)..R, |k x - 1|) ≤ D →
+              ∃ C : ℝ, Sensor R (2+D) C (weight R k) ∧ ExactData a η R C K ρ k w v := by
+  obtain ⟨a,ha,hω,hw,he,h₀,h₂,hi⟩ := joint_moving_inverse
+  refine ⟨a,ha,hω,hw,he,h₀,h₂,fun ε hε => ?_⟩
+  obtain ⟨η,hp,hu,hη,hs⟩ := hi ε hε
+  refine ⟨η,hp,hu,hη,fun D hD => ?_⟩
+  have hd : 0 ≤ 2+D := by positivity
+  obtain ⟨r,K,M,N,hr,hK,hM,hN,hj⟩ := hs (2+D) hd
+  have hA : 0 < amp K (2+D) M N := by unfold amp; positivity
+  refine ⟨r,K,M,N,_,hr,hK,hM,hN,radius_pos hA,fun R hR => ?_⟩
+  obtain ⟨w,v,m,hv⟩ := hj R hR
+  refine ⟨w,v,m,fun k hk hflat hb => ?_⟩
+  obtain ⟨C,hc⟩ := weight_sensor (hr.trans hR) hk hflat hb
+  exact ⟨C,hc,joint_exact (hr.trans hR) hK hM hN hd m hk hc (hv _ _ hc)⟩
+
+
+end LengthGrowth.RotatingFront.Rows.Join
+
+#print axioms LengthGrowth.RotatingFront.Rows.Join.exact_initial
