@@ -1,3 +1,4 @@
+import Migration.QuarterQuadratic
 import Migration.QuarterKernelMoments
 import Migration.QuarterMomentsActual
 import Migration.TurnWidthDisk
