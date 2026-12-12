@@ -1,0 +1,96 @@
+{
+  "base_commit": "1b0e17cba1418ac61a78a66068bf9bb560976288",
+  "previous_declarations": 24353,
+  "audited_declarations": 24466,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.QuarterCoordinates",
+      "source_sha256": "a06ce5d740fa503538a5b4df0ea13c44c9392d0efeaf48c2cacb15070ac9323f",
+      "olean_sha256": "f86ea3ea93af7327612b0b7e2c7c263e548bf83c790543e5fcb112b2916528f1",
+      "direct_imports": {
+        "Migration.RestartDuhamelExistence": "afa88393c9d961a37d13acce913c6df085d3f9cb64154fe757354ef552a52753"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Quarter.slice_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Quarter.heat_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterValidatedStep",
+      "source_sha256": "6bede709c098b8ad6f723a02efbcd5a8ab08d1782fa280d48336a005fd59737e",
+      "olean_sha256": "88d7a21a59129fd3d2c74a089819cced0d849d930b9f782f9a4067cb42e63975",
+      "direct_imports": {
+        "Migration.QuarterCoordinates": "f86ea3ea93af7327612b0b7e2c7c263e548bf83c790543e5fcb112b2916528f1"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Quarter.validated_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterFourSteps",
+      "source_sha256": "61ec7df3bb836f665ce95e08a31db26b2b1cb5e8a6a49cfda2053827917efbf5",
+      "olean_sha256": "1007e02bd7d33c4a301faa6e3e18fa7a274c5648400c29b10e1acd435a70a7c8",
+      "direct_imports": {
+        "Migration.QuarterValidatedStep": "88d7a21a59129fd3d2c74a089819cced0d849d930b9f782f9a4067cb42e63975",
+        "Migration.RestartPrefixPicard": "edb52e08f737e28f9e6918431c0ea4c080ccf3ffcf1f7de1c275ecfca7ebe8ae"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Quarter.four_steps' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterRestartIdentity",
+      "source_sha256": "a3ffcf797f79957026b09995124448af82b646c4e0de3ffc977a46390025c0c4",
+      "olean_sha256": "60be4dbb7d8eefff631e13b816cfb9964f24ba5295e2cb597faca214ba79da5e",
+      "direct_imports": {
+        "Migration.QuarterCoordinates": "f86ea3ea93af7327612b0b7e2c7c263e548bf83c790543e5fcb112b2916528f1",
+        "Migration.RestartWindowFixed": "35b84dbebe68c56758bb8bbadaa66e6a93b20f0d6c00d5fb86f13f2b90a2f809"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Quarter.window_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterJoin",
+      "source_sha256": "772a09fa9bc3f973e9f932a461a0d78ce1fabe0470f5368ea324e65869b57542",
+      "olean_sha256": "e2d7f3c5b15195bd8e5d053932c984fd1b917fe445b56da1886532e046a6e334",
+      "direct_imports": {
+        "Migration.QuarterRestartIdentity": "60be4dbb7d8eefff631e13b816cfb9964f24ba5295e2cb597faca214ba79da5e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Quarter.join_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterCombined",
+      "source_sha256": "bbb9302b582e34a5c23cbc5ac1b7fcc078b81e56ee3b40a37ac0ec2599d1ca71",
+      "olean_sha256": "9d70d7f5074903d22f2cbc00d3a94d913613f8384d26d22c0c9fe278ac5213b4",
+      "direct_imports": {
+        "Migration.QuarterJoin": "e2d7f3c5b15195bd8e5d053932c984fd1b917fe445b56da1886532e046a6e334",
+        "Migration.QuarterFourSteps": "1007e02bd7d33c4a301faa6e3e18fa7a274c5648400c29b10e1acd435a70a7c8",
+        "Migration.RestartGlobalUnique": "c37cbf39bcfef837f4a7816cb9c26d22c485c88e0b3d7cf501390e7874d55391"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Quarter.combined' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterArchived",
+      "source_sha256": "f1c9bfa270730c31863fe8a69f96fe30daa6c2c601f78e5f7c04b8769241793a",
+      "olean_sha256": "adaf61b1d4f8541631d4038dff07dd640433c4eb7c93964111030394990a1c8f",
+      "direct_imports": {
+        "Migration.QuarterCombined": "9d70d7f5074903d22f2cbc00d3a94d913613f8384d26d22c0c9fe278ac5213b4",
+        "Migration.FourierWienerInitialJump": "b1d31ae548ae5614ea0b1e13bd9c6bc64987bb6b4dbc215e876b52dab8b7bcee",
+        "Migration.AngularSmoothData": "f0080e9be05e986a9333b090a742d826393cdb06460bfc7a68b1f52045d35aa2"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.archived_solution' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "a0bcf77513d2c275155ed9eaa313026ecf3b3ad8f1130eeac0788e368f49546e",
+      "olean_sha256": "2523cae52d33d77096e93ec0fdcd1b0895c4a1a9049fbd81b9ecc2bf0f35189a",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 24466 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "QuarterValidation.md": "1871b2203edae9c0d452e5759f5fb7c44c645b0d8aa6daf4b6026614906a9950"
+  }
+}
