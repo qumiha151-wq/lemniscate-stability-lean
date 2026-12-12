@@ -10,6 +10,31 @@ $$
 
 自由弹性流的法向速度是 $-F$。下面采用归一化弯曲能量 $U=2LE$。通过比较曲率，可以同时研究形状和长度。
 
+## 是否存在比四次根长得更快的闭曲线？
+
+**有。** 这份研究稿给出更一般的构造。预先指定任意整数 $n$，可以让一条光滑闭合浸入曲线一直保持转数 $n$，每一时刻恰有六个简单拐点，并满足
+
+$$
+  \lim_{t\to\infty}\frac{L(t)}{t^{1/4}\log t}=2^{5/4}\omega,
+  \qquad 0.115035<\omega<0.115036 .
+$$
+
+这里转数是切向量沿曲线走一周净转过的圈数，允许曲线有自交。常数 $\omega$ 表示一个旋转轮廓的角速率大小，对所有 $n$ 相同。结论是存在性，不能据此判断一个任意给定初值的增长率。
+
+### 为什么会多出一个对数？
+
+先把位置除以 $(1+2t)^{1/4}$，再用对数时间 $\tau=\tfrac12\log(1+2t)$。在这个尺度，构造中的曲线留在一个有界圆盘内。它的两端接近同一个单位圆，绕行的方向相反。连接两端的轮廓在旋转，两个近圆部分的长度都以接近 $\omega$ 的速率增加。转数只看到两个相反方向的差，弧长则把它们相加。恢复原尺度时，线性增加的 $\tau$ 就成为额外的对数因子。
+
+### 如何从无限长的轮廓得到一条真正的闭曲线？
+
+1. [旋转轮廓](LengthGrowth/Research/RotatingFront/RotatingFront.md)由四个常微分方程确定。只需两个整数作为输入，[检查程序](LengthGrowth/Research/RotatingFront/check_front.py)用[整型多项式运算](LengthGrowth/Research/RotatingFront/front_data.py)重新生成 896 个小段并核对误差。两端无限长的部分用解析估计处理。
+2. [在增长区间上求解](LengthGrowth/Research/RotatingFront/LogarithmicClosedFlow.md)。允许调整初始曲率，在加权函数空间里一次求出整个时间半轴上的解。这样无需假设旋转轮廓能吸引所有附近的初值。反射闭合条件只需在起点施加。
+3. [指定转数](LengthGrowth/Research/RotatingFront/AllTurning.md)。把两边参考长度之差选成 $n\pi$，再改变两小段初始曲率，分别控制端点转角差和两条法线间的距离。这两条法线重合后，在实际平面里就是一条固定直线。把弧沿它反射再反向走一遍，得到所需闭曲线。
+
+这也说明在[曲率变号次数有界时](LengthGrowth/Research/FiniteSignChanges/FiniteSignChanges.md)，已有上界里的对数因子不能去掉。[斜率判据](LengthGrowth/Research/RotatingFront/ActiveSlopes.md)则表明，对曲率较大的弧段，如果零点处的归一化斜率平均值足够小，仍能得到四次根上界。
+
+**核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。轮廓存在、具体函数空间中的估计和闭合光滑流的整体构造还没有全部在 Lean 中验证。
+
 ## 什么时候能确定极限形状？
 
 只要有一个时刻 $U\le4\pi^2+74$，把曲线除以当时的长度并让时间趋于无穷，极限只取决于转数 $n$。转数指沿曲线走一周时切向量净转过的圈数。这里允许对曲线重新参数化。
@@ -98,6 +123,18 @@ $$
 转数有界时，一旦应力比趋于零，必有 $\min |S|=O(A^{2/3})$。确实存在转数为 1 的一族闭合膨胀曲线，缩放后的极限沿同一条线段往返。去程的极限应力为零，回程内部则不为零。其拐点数除以 $A^2$ 趋于 $\sqrt{3\pi/8}$，因此此前的拐点数渐近下界不能再提高。尚未证明这一族没有自交。
 
 [两个应力范围之间的间隔](SolitonClassification/Research/HighStress/StressGap.md) · [线段极限的构造](SolitonClassification/Research/HighStress/RadialWave.md)。两项均为解析研究稿。
+
+### 最低应力可以为零时仍有哪些统一结论？
+
+在生成元归一为 $a^2+b^2=1$、$a>0$ 时，令 $A^2=\max|S|$，$D_*=\sqrt{3\gamma}$，其中 $\gamma$ 是单位振子的平均弯曲能量密度。对任意闭合周期，当 $A\to\infty$ 时有三个可同时达到的渐近下界。
+
+$$
+  \liminf\frac{L}{A}\ge 2D_*(1+1/\gamma),\qquad
+  \liminf\frac{E}{A^3}\ge \frac{4D_*}3,\qquad
+  \liminf\frac{EL}{A^4}\ge8(1+\gamma).
+$$
+
+长度达到最小渐近值时，极限图形沿最大直径往返。振荡段的有效速度为 $\gamma$，回程速度为一。这里不需要事先限定转数、周期或最低应力。[半径控制](SolitonClassification/Research/HighStress/UniformRadius.md) · [极限的组成与锐界](SolitonClassification/Research/HighStress/DiameterChains.md) · [有限尺度误差](SolitonClassification/Research/HighStress/ClosedPeriodRemainders.md) · [回程偏差的 Lean 验证](SolitonClassification/Research/HighStress/ReturnRigidity.md)。这些限制仍未列尽所有可能的闭合自相似解。
 
 ## 最低能量的非圆自相似解是哪一条？
 
@@ -274,9 +311,13 @@ $$
 
 在时间区间内部的任一紧子区间上，长度收敛一致，导数式几乎处处成立。细小振荡使实际长度比极限图形的长度多出一个固定倍率 $1/\gamma$。用随时间变化的空间平均半径，能在耗散可能很大的时刻也恢复这个倍率。
 
-极限方程还有一个分类定理。允许任意随时间变化的转速、缩放率和参数变换，绕固定中心保持相似形状的光滑闭合解只有膨胀椭圆，包括圆和多重覆盖。它描述的是平均后的方程。原始曲线可以含有大量振荡，仍需单独分类。应力可以降到零或同时出现多个尺度时，以上论证还不能给出原问题的普遍四次根上界。
+极限方程还有一个分类定理。允许任意随时间变化的转速、缩放率和参数变换，绕固定中心保持相似形状的光滑闭合解只有膨胀椭圆，包括圆和多重覆盖。它描述的是平均后的方程。原始曲线可以含有大量振荡，仍需单独分类。上文的旋转轮廓反例不满足这里的统一高频假设。
 
 [相位方程与能量恒等式](LengthGrowth/Research/LongChords/PhaseCoordinates.md) · [每个内部时刻的长度恢复](LengthGrowth/Research/LongChords/LengthRecovery.md) · [极限方程的分类](LengthGrowth/Research/LongChords/PhaseEllipses.md)。Lean 已验证[耗散与时间估计](LengthGrowth/LengthGrowth/ActualFlow/MovingAverage.lean)和[从周期轮廓方程到非退化椭圆](LengthGrowth/LengthGrowth/ActualFlow/PhaseEllipse.lean)。从原始流取极限以及将任意参数的相似运动化到轮廓方程仍是解析证明。[核验记录](LengthGrowth/Research/LongChords/LengthRecoveryVerification.json)
+
+### 允许应力消失时还能比较相位吗？
+
+[新的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md)取消了应力的正下界。它要求适当缩放下的长度和总弯曲能量有正下界，应力和长度有上界，并有一个小应力区的加权耗散界。先把相位密度 $\sqrt v$ 换成 $\sqrt v/(1+c\sqrt v)$，再让 $c$ 趋于零。即使某些弧段在弯曲能量坐标里缩为跳跃点，极限相位仍不增。若实际时间有推进，每个固定 $c>0$ 下的截断相位都严格下降。Lean 已核验[耗散系数](LengthGrowth/LengthGrowth/ActualFlow/PhaseCap.lean)和[分弦积分](LengthGrowth/LengthGrowth/ActualFlow/PhaseSplit.lean)。极限过程与加权条件的使用见书面证明。
 
 ## 整体迁移与质心逃逸
 
@@ -294,6 +335,6 @@ $$
 
 质心逃逸已有[完整的 Lean 核验](CentroidEscape/FullVerification.txt)。质心可以趋于无穷远，并不能直接推出整条曲线会跨过一条直线。
 
-自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。四个子区间的微分残差都可由[同一个有限系数和](Migration/Research/UnforcedFlow/QuarterIntegerResidual.md)控制。独立整数程序复算得到 $40.982242<48$。Lean 已核验从这个比较到逐模误差界的推导，整数卷积本身仍由外部程序完成。[首段的非线性差值估计](Migration/Research/UnforcedFlow/QuarterMomentsActual.md)现已通过分部积分化为 13 项静态比较。其中只需将一个含 1001 个空间频率的多项式平方一次，收缩因子小于 $0.556331$。[Lean 首段定理](Migration/Migration/QuarterMomentsActual.lean)以这组比较和前述残差比较为两个算术前提，覆盖首段四个子区间。两组比较都已通过独立整数程序核验，尚未在 Lean 内消去。
+自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。四个子区间的微分残差都可由[同一个有限系数和](Migration/Research/UnforcedFlow/QuarterIntegerResidual.md)控制。独立整数程序复算得到 $40.982242<48$。Lean 已核验从这个比较到逐模误差界的推导，整数卷积本身仍由外部程序完成。[首段的非线性差值估计](Migration/Research/UnforcedFlow/QuarterMomentsActual.md)现已通过分部积分化为 13 项静态比较。其中只需将一个含 1001 个空间频率的多项式平方一次，收缩因子小于 $0.556331$。这 13 项已由 [Lean 内核直接核实](Migration/Research/UnforcedFlow/QuarterKernelMoments.md)，包含 26,598 个表项及所需平方。[新的残差估计](Migration/Research/UnforcedFlow/QuarterQuadratic.md)将剩余的高次卷积化为三项平方和与一个系数总量。这四个数值条件已用独立整数程序复算，[首段四个子区间的 Lean 定理](Migration/Migration/QuarterQuadratic.lean)仍将它们作为前提。
 
 另有[首时刻误差](Migration/Research/UnforcedFlow/RiccatiForm/FirstLaunch.md)已由具体的初始曲线推出。整个时间区间的终点分离尚未在 Lean 中证明。[正长度惩罚下的迁移](PenalizedMigration/Research/ExplicitPenalty/README.md)单列在另一项目中。

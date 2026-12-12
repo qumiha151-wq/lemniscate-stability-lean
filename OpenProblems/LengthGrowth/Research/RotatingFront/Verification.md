@@ -5,7 +5,7 @@ $$
        L(t)\sim 2^{5/4}\omega\,t^{1/4}\log t,\qquad
                0.115035<\omega<0.115036 .
 $$
-Its turning number is zero. The flow may be started sufficiently late to have six simple inflections at every time. This is a proposed answer to the length question in [Miura and Wheeler, Section 1.2](https://arxiv.org/abs/2404.12619). It also attains the order in the earlier [finite sign-change estimate](../FiniteSignChanges/FiniteSignChanges.md). The proof is a research manuscript with a finite computer-assisted part and partial Lean verification.
+The symmetric construction has turning number zero. [Part III](AllTurning.md) provides a trajectory for every prescribed integer turning number with the same coefficient. The [combined manuscript](LogarithmicGrowth.tex) includes all three parts. The flow may be started sufficiently late to have six simple inflections at every time. This is a proposed answer to the length question in [Miura and Wheeler, Section 1.2](https://arxiv.org/abs/2404.12619). It also attains the order in the earlier [finite sign-change estimate](../FiniteSignChanges/FiniteSignChanges.md). The proof is a research manuscript with a finite computer-assisted part and partial Lean verification.
 
 ## What to read and reproduce
 
@@ -30,3 +30,11 @@ The entry is [LengthGrowth.lean](../../LengthGrowth.lean). Each of the following
 The end result of the last module is **conditional**. In Part II, $a'$ belongs to the weighted space in Section 6, hence is integrable by Cauchy–Schwarz with $e^{-\eta\tau/2}$. The endpoint speed error is $a'$. Also $a(\tau)$ has a finite limit, which justifies the use of the offset limit in the physical-time module. The smooth evolution statements can be applied after any positive similarity time, with the corresponding fixed dilation, or directly to the smooth part as in the manuscript.
 
 The existence of the profile with the checked properties, implementation of the inverse estimates on the actual moving Sobolev spaces, regularity and assembly into a smooth closed immersion are **not yet proved end to end in Lean**. The project makes no unconditional Lean claim that the counterexample exists.
+
+## Prescribed turning number
+
+The [additional audit](AllTurningVerification.json) covers three modules.
+
+* [RotatingTwoModes](../../LengthGrowth/ActualFlow/RotatingTwoModes.lean) constructs the two-mode right inverse with a quantitative determinant bound.
+* [TurningJoin](../../LengthGrowth/ActualFlow/TurningJoin.lean) verifies the common physical reflection axis, reversed tangent and integer turn from the endpoint equations and initial constraints.
+* [TwoEndGrowth](../../LengthGrowth/ActualFlow/TwoEndGrowth.lean) takes the exponentially weighted squared errors in the two endpoint speeds and proves the exact asymptotic coefficient, including a time shift, for the length of the two reflected copies. The assumptions on the speeds are provided by the analytic construction in Part III.
