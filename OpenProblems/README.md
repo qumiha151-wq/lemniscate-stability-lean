@@ -10,7 +10,7 @@
 | 弧长质心能否逃向无穷远？ | 能。已用 Lean 验证一条光滑闭曲线，其弧长质心趋向无穷远。 | [验证记录](CentroidEscape/FullVerification.txt) |
 | 闭曲线在自由弹性流下能否整体越过一条直线？ | 已有计算机辅助正例，独立复算覆盖全部 454 个时间半段。Lean 已核验初始闭曲线、短时演化、初始误差和有条件的拼接定理。终点分离还没有完整的 Lean 证明。 | [首时刻加权误差](Migration/Research/UnforcedFlow/RiccatiForm/FirstLaunch.md) · [分段解的拼接](Migration/Research/UnforcedFlow/QuarterValidation.md) · [独立复算](Migration/Research/UnforcedFlow/IndependentInteger/README.md) |
 | 带正长度惩罚的闭曲线能否整体迁移？ | 每个正惩罚系数均有计算机辅助的正例。缩放与部分误差估计已通过 Lean。 | [证明与初值](PenalizedMigration/Research/ExplicitPenalty/README.md) |
-| 哪些闭曲线会自相似地演化？ | 完整分类仍开放。Lean 已证明，若 $k(k_{ss}+k^3/2)-5k^4/18$ 在整条曲线上不变号，则只能是圆或伯努利双扭线，允许多重覆盖。该判据不限总能量和转数。 | [两侧比较定理与 Lean 验证](SolitonClassification/Research/BernoulliComparison/GlobalCubicComparison.md) · [双扭线的解析判据与 Lean 验证](SolitonClassification/Research/BernoulliComparison/BernoulliComparison.md) |
+| 哪些闭曲线会自相似地演化？ | 完整分类仍开放。Lean 已证明，若 $k(k_{ss}+k^3/2)-5k^4/18$ 在整条曲线上不变号，则只能是圆或伯努利双扭线，允许多重覆盖。该判据不限总能量和转数。对膨胀中心有拐点、无旋转且 $U\le36\pi$ 的解，解析证明已免去数值射击，部分步骤已通过 Lean。 | [中心拐点的解析证明](SolitonClassification/Research/BernoulliComparison/AnalyticCentered.md) · [精确转角的 Lean 定理](SolitonClassification/Research/BernoulliComparison/ExactTurn.md) · [两侧比较定理与 Lean 验证](SolitonClassification/Research/BernoulliComparison/GlobalCubicComparison.md) · [双扭线的解析判据与 Lean 验证](SolitonClassification/Research/BernoulliComparison/BernoulliComparison.md) |
 | 闭曲线长度是否都满足四次根上界？ | 一般的四次根上界仍开放。对任意光滑闭浸入，解析证明给出某个普适 $\varepsilon>0$ 使 $L(t)=O(t^{1/2-\varepsilon})$，且弯曲能量以幂次衰减。部分步骤已通过 Lean。 | [半径加权能量的等价判据](LengthGrowth/Research/ArclengthAveraging/CriticalRadius.md) · [一般初值的幂次估计](LengthGrowth/Research/ArclengthAveraging/PowerBound.md) · [四次根上界的等价条件](LengthGrowth/Research/ArclengthAveraging/CriticalScaleDissipation.md) |
 
 <details>

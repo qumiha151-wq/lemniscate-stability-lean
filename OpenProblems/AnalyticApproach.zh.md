@@ -53,7 +53,29 @@ $$
 
 它在 $x_*$ 有二重零点。将它和曲率、曲率导数、弹性力组合，可以构造一个量 $\Phi$，它在初始拐点等于零，在 $x_*$ 非负，沿途却不增。只要 $d>0$ 就会严格下降。因而整段上 $d=0$，初始曲率斜率的平方必须为膨胀系数的 $6/5$ 倍。常微分方程的唯一性随后确定整条双扭线。检验函数的符号只需验证一个五次多项式在固定区间内恒正。[多项式证明](SolitonClassification/SolitonClassification/BernAdjWeight.lean) · [消去曲率偏差](SolitonClassification/SolitonClassification/ArcZero.lean)
 
-这两个情形没有覆盖 $G$ 变号的曲线。完整分类仍然开放。
+### 从中心拐点出发，如何免去数值射击？
+
+即使 $G$ 变号，还有一条证明路线。假设曲线只膨胀，膨胀中心处有一个拐点，且 $U=L\int k^2\,ds\le36\pi$。那么曲线必为一次覆盖的伯努利双扭线。这个结论现在有[不依赖数值射击的证明](SolitonClassification/Research/BernoulliComparison/AnalyticCentered.md)。
+
+把中心移到原点，膨胀系数归一为一。从中心走到下一个曲率零点，调整方向使中间曲率为正。若切向转角还没有超过半圈，曲线的每段位移对当前法向的投影都使 $F>0$。因此
+
+$$
+\frac{d}{ds}\left(k_s\sin\theta-\tfrac12k^2\cos\theta\right)=F\sin\theta>0.
+$$
+
+括号中的量从零开始，却在下一个曲率零点非正，产生矛盾。这说明每一端到额外零点都要消耗超过半圈的转角。由能量上界，两端之间没有这样的零点。**这一步已通过 [Lean 验证](SolitonClassification/Research/BernoulliComparison/CenteredHalfSign.md)，而且允许 $U\le16\pi^2$。**
+
+于是可以把半条曲线上的切向转角 $\theta$ 当作自变量。令 $e=k^2/2$，撇号代表对 $\theta$ 求导，方程成为
+
+$$
+e''+e=F/k,\qquad F''+F=1/k.
+$$
+
+两个方程左边有相同的微分算子。把它们与一对显式参照函数相减，记两项误差为 $u,v$，对 $vu'-uv'$ 求导并积分。两端边界项恰好为零，配方后便能控制曲率相对误差。最后，[半弧上的收缩估计](SolitonClassification/Research/BernoulliComparison/HalfArcContraction.md)迫使总转角恰为 $3\pi/2$，曲率也随之确定。
+
+这个方法还给出[无需能量上界的局部判据](SolitonClassification/Research/BernoulliComparison/ReturningArcWithoutEnergyCap.md)。只要一段非负曲率弧在中心的两个简单拐点之间返回，且总转角 $\Theta$ 满足 $5/12\le(\pi/\Theta)^2\le53/100$，就必为双扭线的一叶。若已知转角恰为 $3\pi/2$，则只需弧内曲率不变号、两端曲率和弹性力均为零，连两端是否重合都可以推出。[精确转角定理](SolitonClassification/Research/BernoulliComparison/ExactTurn.md)已通过 Lean。
+
+上述区间比较与收缩估计仍是书面证明。允许边膨胀边旋转时，原来的[两参数计算机辅助证明](SolitonClassification/Research/CenteredShooting/CenteredRotation.md)仍保留。无中心拐点且 $G$ 变号等一般情形的完整分类仍然开放。
 
 ## 任意初值的长度和能量
 
