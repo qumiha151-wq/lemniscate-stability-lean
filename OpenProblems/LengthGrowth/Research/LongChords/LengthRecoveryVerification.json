@@ -1,0 +1,65 @@
+{
+  "base_commit": "1c6be3da4b16befd14970710f72306fb1e641422",
+  "previous_declarations": 4171,
+  "audited_declarations": 4216,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "LengthGrowth.ActualFlow.MovingAverage",
+      "source_sha256": "f6c5ce46135e203c4967fd76b9ad4f8674fa460222159f3214af51e68afe3c97",
+      "olean_sha256": "ac8fba79e64cc15d91cc26654b6ac5d381891e6bb378fbe43d89bef78eaa91c4",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.NashSharp": "782a8d7d0e868fe239e360c9d8f0067c4f6e9fab730baa1c23bac0d71f21ef75"
+      },
+      "log": "'LengthGrowth.PhaseLimit.moving_radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.PhaseTorque",
+      "source_sha256": "637e7ce3b2d49e341a3226e34e40a58fda4029a224c3ee248ba9090f76533e1b",
+      "olean_sha256": "80440670a7745172c249c6c1c03b5a85c959158716db946e1031b1a8271b6954",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.MovingAverage": "ac8fba79e64cc15d91cc26654b6ac5d381891e6bb378fbe43d89bef78eaa91c4"
+      },
+      "log": "'LengthGrowth.PhaseLimit.torque_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.PhaseProfile",
+      "source_sha256": "dda32aae761ec7b9421a457542ee9c2c2aeae1ca0e6c3f65a16567de61a12524",
+      "olean_sha256": "1c8b9ef96f93987a8cc3d90a1f0f73577664b7036a24c467938a009c8c2f5edc",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.PhaseTorque": "80440670a7745172c249c6c1c03b5a85c959158716db946e1031b1a8271b6954"
+      },
+      "log": "'LengthGrowth.PhaseLimit.RelativeProfile.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.PhaseLimit.RelativeProfile.expands' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.PhaseEllipse",
+      "source_sha256": "bd47fb8ca40d92f482776c76142da8ff2eb4bcb2fc96721beed8e9dccef710ec",
+      "olean_sha256": "7a50730f4fd5be7fba874d84d4963a70306dbf5b0bb2fc735d83b10a0270e6e3",
+      "direct_imports": {
+        "LengthGrowth.ActualFlow.PhaseProfile": "1c8b9ef96f93987a8cc3d90a1f0f73577664b7036a24c467938a009c8c2f5edc"
+      },
+      "log": "'LengthGrowth.PhaseLimit.RelativeProfile.ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "LengthGrowth",
+      "source_sha256": "1dcb9da7f59086e4613de4fbfd2a9d1e4e24291fd181f6e746a69beef28e3933",
+      "olean_sha256": "9ffe6cef1b10922032aa3eb8c69d0a3de5c33204db4f0ff122d80022f91696b9",
+      "log": ""
+    },
+    {
+      "module": "LengthGrowth.AxiomAudit",
+      "source_sha256": "627ca3bc18b8c8ea6f89f4e94df187816515a52acb21e1a4db30498d9c0aef36",
+      "olean_sha256": "00c0dfdbda64b7a6d254e0fb7f084c960b19fe9c677c091cb3383997c65d70ce",
+      "log": "Length-growth audit passed: 4216 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "LengthRecovery.md": "179d51f1b59b9c0a32c103ff7012bb019bf63dfb792b9e4811f44f951b75d529",
+    "PhaseCoordinates.md": "b08ea825d60ed1bc22ed12f2dadf53788defc4cc43d0c9a3f7006eaf4f52bd9c",
+    "PhaseEllipses.md": "fb2bb3b36f69735a531f7b5f77884ba7db7b412aa960186469c098740a2ad7c8"
+  }
+}
