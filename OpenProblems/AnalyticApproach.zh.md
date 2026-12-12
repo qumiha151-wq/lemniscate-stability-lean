@@ -10,7 +10,13 @@ $$
 
 自由弹性流的法向速度是 $-F$。两条证明都利用了力的结构。自相似分类用它比较两段曲线的转角，长度证明用它衡量不同弧长尺度上弯曲能量的变化。
 
-## 什么时候必定是伯努利双扭线？
+## 什么时候必定是圆或伯努利双扭线？
+
+设 $G=kF-5k^4/18$。如果 $G$ 在整条曲线上非正或在整条曲线上非负，那么闭合自相似解只能是圆或伯努利双扭线，允许多重覆盖。等价地，其余每一种形状都必须有一段开弧使 $G>0$，还有一段开弧使 $G<0$。这个结论没有能量、转数或对称性的限制。
+
+**两个方向已经全部通过 Lean。** [完整解析证明](SolitonClassification/Research/BernoulliComparison/GlobalCubicComparison.md) · [曲线分类定理](SolitonClassification/SolitonClassification/BernoulliAllCubic.lean) · [核验记录](SolitonClassification/Research/BernoulliComparison/GlobalCubicComparisonVerification.json)
+
+### 第一种情形，$G\le0$
 
 若一个闭合自相似解处处满足
 
@@ -34,7 +40,20 @@ $$
 
 只要转角尚未达到 $3\pi/2$，右边就非正。若在弧内提前达到这个角度，$W$ 就等于 $k^2/3>0$，与 $W$ 从零开始不增矛盾。另一个方向需要用到闭合。若总转角小于 $3\pi/2$，把弧的位移投影到转角恰好过半时的切向上，前后两半的投影均严格为正，弧无法返回。因而总转角只能恰为 $3\pi/2$。这时 $W$ 首尾同为零，于是整段上 $k_{ss}+2k^3/9=0$，正是双扭线的曲率方程。
 
-从一般自相似方程排除平移、旋转并证明存在上述返回弧，是证明中另一个关键环节。[完整推导](SolitonClassification/Research/BernoulliComparison/BernoulliComparison.md)和 [Lean 主定理](SolitonClassification/SolitonClassification/BernoulliCubicUpper.lean)均包含这一环节。对于某处严格超过该阈值的形状，完整分类仍待解决。
+从一般自相似方程排除纯平移、消去旋转并证明存在上述返回弧，是证明中另一个关键环节。[完整推导](SolitonClassification/Research/BernoulliComparison/BernoulliComparison.md)和 [Lean 主定理](SolitonClassification/SolitonClassification/BernoulliCubicUpper.lean)均包含这一环节。
+### 第二种情形，$G\ge0$
+
+排除圆后，自相似方程会给出一个从膨胀中心出发的拐点。沿正曲率一侧记 $x=2\theta/3$，$d=F-5k^3/18$。这次上面的比较量从零开始不减。它保证曲率在 $0<x<\pi$ 内严格为正，给出可以检验的一整段弧。
+
+证明的关键是只看这段弧的前一部分。取 $x_*=\arccos(-2/3)$，构造检验函数
+
+$$
+g(x)=\sin x\,(3\cos x+2)^2(5-2\cos x+\cos^2 x).
+$$
+
+它在 $x_*$ 有二重零点。将它和曲率、曲率导数、弹性力组合，可以构造一个量 $\Phi$，它在初始拐点等于零，在 $x_*$ 非负，沿途却不增。只要 $d>0$ 就会严格下降。因而整段上 $d=0$，初始曲率斜率的平方必须为膨胀系数的 $6/5$ 倍。常微分方程的唯一性随后确定整条双扭线。检验函数的符号只需验证一个五次多项式在固定区间内恒正。[多项式证明](SolitonClassification/SolitonClassification/BernAdjWeight.lean) · [消去曲率偏差](SolitonClassification/SolitonClassification/ArcZero.lean)
+
+这两个情形没有覆盖 $G$ 变号的曲线。完整分类仍然开放。
 
 ## 任意初值的长度和能量
 
@@ -60,6 +79,16 @@ $$
 * [平均方法与能量趋零](LengthGrowth/Research/ArclengthAveraging/BendingDecayByAveraging.md)和[长度幂次估计](LengthGrowth/Research/ArclengthAveraging/PowerBound.md)给出书面证明。
 * Lean 已证明[平均半径的存在唯一性](LengthGrowth/LengthGrowth/ActualFlow/AveragingRadius.lean)、[耗散项的吸收](LengthGrowth/LengthGrowth/ActualFlow/AveragedAbsorption.lean)、[从微分估计推出长度上界](LengthGrowth/LengthGrowth/ActualFlow/AveragedFlowTransfer.lean)和[从加权能量上界推出能量衰减](LengthGrowth/LengthGrowth/ActualFlow/AveragedEnergyDecay.lean)。平均泛函的变分、其系数的局部估计与跨尺度积分仍有形式化工作。
 * [四次根上界的等价条件](LengthGrowth/Research/ArclengthAveraging/CriticalScaleDissipation.md)把原问题化成一个具体问题。沿同一条流，最大绝对曲率与弯曲能量之比是否始终有正下界？
+
+### 已完全形式化的等价条件
+
+对每一条给定的流，长度满足四次根上界，当且仅当
+
+$$
+\sup_{t\ge0}\int\frac{k(t,s)^2}{2}a(t,s)\,ds<\infty.
+$$
+
+这个条件只需计算各时刻的几何量。正反两个方向都已经由真实曲线的方程在 Lean 中推出。[证明](LengthGrowth/Research/ArclengthAveraging/CriticalRadius.md) · [Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/RadiusPacking.lean)。尚未证明每条流都满足这个条件。
 
 ### 为什么还不能取 $\beta=1$？
 
