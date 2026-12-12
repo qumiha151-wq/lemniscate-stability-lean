@@ -1,0 +1,57 @@
+{
+  "previous_declarations": 251822,
+  "audited_declarations": 251860,
+  "base_commit": "f48b94063c6e998e81549e7be66a67738af67f0f",
+  "records": [
+    {
+      "module": "SolitonClassification.StressRiccati",
+      "source_sha256": "b93d4752ae247d224f97a7da2cb7ec16123d5cef7ebbe959000f05117f182b85",
+      "olean_sha256": "6eba4ffd32006e856f31c060d2dcc39b60255097bb6e468d1c16c70d7c94b3e9",
+      "imports_sha256": {
+        "SolitonClassification.InflectionPitchWindow": "3e885a0c505f7a14a39415cac6fde6e8c3509d21306b9fffea9abaf943d7467e"
+      },
+      "wall_seconds": 15.5,
+      "log": "'ClosedSimilarity.SlowStress.riccati_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.StressAngular",
+      "source_sha256": "ec976e2fb99f71949c0bf6ccd6000751ec990c83bdfd14a1b98f653fa39142a9",
+      "olean_sha256": "3da9952f39962ccf11eb353b5034e4212b1ba397c1637ad04711e7be13628f12",
+      "imports_sha256": {
+        "SolitonClassification.StressRiccati": "6eba4ffd32006e856f31c060d2dcc39b60255097bb6e468d1c16c70d7c94b3e9"
+      },
+      "wall_seconds": 14.56,
+      "log": "'ClosedSimilarity.SlowStress.AveragedOrbit.rotation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification.StressMoments",
+      "source_sha256": "12b31924ad0e06362e3bd2d22ee12da531a6cf1ccf8627a4e0011d66d4ad1a25",
+      "olean_sha256": "93837226e67d53b9d76f8da179b81d5e18056f0553ad3761ec52ddf2454dffd8",
+      "imports_sha256": {
+        "SolitonClassification.StressAngular": "3da9952f39962ccf11eb353b5034e4212b1ba397c1637ad04711e7be13628f12"
+      },
+      "wall_seconds": 14.05,
+      "log": "'ClosedSimilarity.SlowStress.forced_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.SlowStress.transformed_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "mathlib_imports_sha256": {}
+    },
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "fe4a6e533143976ea7ff091e9d93c23a932aed4d70bbec62e90a706bc6088f2f",
+      "olean_sha256": "669f02e779a8ac23674fc640cb19d7729c689c291dd719189a490e112981c1e4",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 251860 declarations; standard axioms only.\n"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
