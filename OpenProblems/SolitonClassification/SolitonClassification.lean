@@ -1,3 +1,4 @@
+import SolitonClassification.BernoulliAllCubic
 import SolitonClassification.BernoulliCubicLower
 import SolitonClassification.BernoulliCubicUpper
 import SolitonClassification.CenteredParameterBounds
