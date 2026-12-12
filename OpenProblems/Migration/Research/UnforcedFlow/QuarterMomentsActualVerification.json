@@ -1,0 +1,126 @@
+{
+  "base_commit": "857c6da7da59bfef80bfd51dce34a0327a414859",
+  "previous_declarations": 24705,
+  "audited_declarations": 24863,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.QuarterHarmonicBound",
+      "source_sha256": "f81f9e7d0166f2b32f680913553c7346fcd12340fa41dea01481576bde99aa08",
+      "olean_sha256": "5546cea228f2c2bf94ed775de116680d844ef55db92a27f3ac93735d7b3cba4e",
+      "direct_imports": {
+        "Migration.QuarterPhysicalResidual": "d5a58b3e9653aaaa818f96a685757b6ba85768549e1df6d35055bf056dfe127e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PrimitiveBounds.harmonic_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.PrimitiveBounds.energy_product' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterPrimitiveParts",
+      "source_sha256": "64c0ffc9b141c7b5650841e597dce6c07d489afa3d992425dfbacf35b8fa586f",
+      "olean_sha256": "970fb8de97c94a6a114ff9ebbe58c8c84f76876a5cf18c47b3998d5e414443b6",
+      "direct_imports": {
+        "Migration.QuarterPhysicalResidual": "d5a58b3e9653aaaa818f96a685757b6ba85768549e1df6d35055bf056dfe127e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PrimitiveBounds.parts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.PrimitiveBounds.cube_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterDerivativeWeight",
+      "source_sha256": "7f9740eaca35bf6a692a426f75924cae1ec8d5d14562d94d0a4dbf7a2b3bfde2",
+      "olean_sha256": "79baa46e6c43fa84dadda16bab13b603b3d7c91c972ff24e72ed8dba9105eb79",
+      "direct_imports": {
+        "Migration.QuarterPhysicalResidual": "d5a58b3e9653aaaa818f96a685757b6ba85768549e1df6d35055bf056dfe127e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PrimitiveBounds.tangent_gain' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.PrimitiveBounds.second_gain' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterCenterMoments",
+      "source_sha256": "1b7b9a318ec623abd22028bf0158aae72f3d13c9c6c209aa0075da9ef6a7d074",
+      "olean_sha256": "79305f2af6ffb895930de4d9cf4342e229363f16f40bcfa2f8775099d7ed234f",
+      "direct_imports": {
+        "Migration.QuarterHarmonicBound": "5546cea228f2c2bf94ed775de116680d844ef55db92a27f3ac93735d7b3cba4e",
+        "Migration.QuarterPrimitiveParts": "970fb8de97c94a6a114ff9ebbe58c8c84f76876a5cf18c47b3998d5e414443b6",
+        "Migration.QuarterDerivativeWeight": "79baa46e6c43fa84dadda16bab13b603b3d7c91c972ff24e72ed8dba9105eb79"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PrimitiveBounds.Moments.first_term' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.PrimitiveBounds.Moments.second_term' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.PrimitiveBounds.Moments.stress' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterStressExpansion",
+      "source_sha256": "693781f5c458c10e8b38b7e06bb6d8426ed88a1ccdbb36f67bf95a3cf3a6db25",
+      "olean_sha256": "e1404cf2c1f3ef8d3718325e784a72770185b203377cfb1d0016fc39412af184",
+      "direct_imports": {
+        "Migration.QuarterCenterMoments": "79305f2af6ffb895930de4d9cf4342e229363f16f40bcfa2f8775099d7ed234f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PrimitiveBounds.Moments.primitive_change' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterLipschitzMoments",
+      "source_sha256": "9f791e56e15cf208c5d95779dcd177e180cfee59f86ad688f8f2fa6f32f17c4c",
+      "olean_sha256": "8471f7464e7e10dbaa3c5210ed6a5c5078a85323ce1f3e5670f19482d1b391be",
+      "direct_imports": {
+        "Migration.QuarterStressExpansion": "e1404cf2c1f3ef8d3718325e784a72770185b203377cfb1d0016fc39412af184",
+        "Migration.QuarterIntegerResidual": "2dc49d5ff5c463eee9dd3736afa9e3fde1175bc4cb3cd938ff0a244b1cf6e90b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PrimitiveBounds.Moments.rhs_change' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.solution_of_grid_moments' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterSquareWitness",
+      "source_sha256": "d2fda03fbcf5e5cfd6ee17d5b90e897c047540fa663fb5884015f7416490cf41",
+      "olean_sha256": "6385b698a5ec325f9ce487e29162e3469d11661b143e96b23273bc003517f921",
+      "direct_imports": {
+        "Migration.QuarterCenterMoments": "79305f2af6ffb895930de4d9cf4342e229363f16f40bcfa2f8775099d7ed234f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.PrimitiveBounds.static_square' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.PrimitiveBounds.static_second' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterLaurentPaths",
+      "source_sha256": "a55556c21dee907cadfe731dbf2c0271b8081433f1ca3fd70be880caedf712c8",
+      "olean_sha256": "d52443847e3184826dde76d7a16637789cc2943a7b781a5559d594425b06fba4",
+      "direct_imports": {
+        "Migration.QuarterHarmonicBound": "5546cea228f2c2bf94ed775de116680d844ef55db92a27f3ac93735d7b3cba4e",
+        "Migration.QuarterPrimitiveParts": "970fb8de97c94a6a114ff9ebbe58c8c84f76876a5cf18c47b3998d5e414443b6",
+        "Migration.QuarterIntegerResidual": "2dc49d5ff5c463eee9dd3736afa9e3fde1175bc4cb3cd938ff0a244b1cf6e90b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.path_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Laurent.path_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterMomentTable",
+      "source_sha256": "eb9d472ec59d474617f437db95d3d0f9bd2c3f1087345c302adf78d4766a1039",
+      "olean_sha256": "d73e1bfc3a8540a3540d5ed666bd19f8f5435d34d3658674208372ac02b2389e",
+      "direct_imports": {
+        "Migration.QuarterLaurentPaths": "d52443847e3184826dde76d7a16637789cc2943a7b781a5559d594425b06fba4"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.second_path' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.Laurent.clipped_static' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.QuarterMomentsActual",
+      "source_sha256": "58218ae5cef7be9d95d3678207f8da3e626eecae18cc060ba2852618066e327c",
+      "olean_sha256": "ec158abfdce43411b605af1a4e2288035b69f35a42964d92bb4051e3699fa339",
+      "direct_imports": {
+        "Migration.QuarterMomentTable": "d73e1bfc3a8540a3540d5ed666bd19f8f5435d34d3658674208372ac02b2389e",
+        "Migration.QuarterSquareWitness": "6385b698a5ec325f9ce487e29162e3469d11661b143e96b23273bc003517f921",
+        "Migration.QuarterLipschitzMoments": "8471f7464e7e10dbaa3c5210ed6a5c5078a85323ce1f3e5670f19482d1b391be"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.changeTest_of_table' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.solution_of_finite_comparisons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "93988bd8fdb62595cdc402d8b41d92fba93082ebc33e74071c081d9e774608e0",
+      "olean_sha256": "2fbd81354c729592f928462810e138a1f316da3dcb6fca894e81b1d85d9fc440",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 24863 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "QuarterMomentsActual.md": "a2d3bd6a86d2a5ced06c46967bd2492bc12bfd4fcefe9932d5df01431c30b7a7",
+    "moment_bounds.py": "ca9f78bf8bf54181a8bf9dfbde11440dc2f35a8fc707ec0d7a3d503090d084f8",
+    "moment_bounds.json": "9e46c82a155901bc69b9aded9f7d5b657634a2dd83dbe55f1eb0d78a80350403"
+  }
+}
