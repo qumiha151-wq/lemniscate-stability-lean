@@ -1,0 +1,19 @@
+import Migration.FourierEarly000CachedPartRRoot
+import Migration.FourierEarly000Bias22
+
+noncomputable section
+namespace MigrationGeometry.NormalJacobi.Rounding.Input.EarlySquare.Slab000
+open CrossRaw
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option Elab.async false
+
+def pieceR0 : ℤ := closedInt% (lowMask 320 21 mask22 mask21 pieceRRoot)
+theorem pieceR0Eq : lowPart 320 21 pieceRRoot=pieceR0 := by
+  rw [low_mask_eq,mask22Eq,mask21Eq]
+  decide +kernel
+def pieceR1 : ℤ := closedInt% (highMask 320 21 mask22 mask21 pieceRRoot)
+theorem pieceR1Eq : highPart 320 21 pieceRRoot=pieceR1 := by
+  rw [high_mask_eq,mask22Eq,mask21Eq]
+  decide +kernel
+end MigrationGeometry.NormalJacobi.Rounding.Input.EarlySquare.Slab000

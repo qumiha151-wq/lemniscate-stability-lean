@@ -1,3 +1,6 @@
+import Migration.FourierLaunchEnergy
+import Migration.FourierWienerInitialJump
+import Migration.FourierQuarterHeat
 import Migration.AngularSmoothLaunch
 import Migration.ReferenceOriginalMotion
 import Migration.ReferencePhysicalHeight
