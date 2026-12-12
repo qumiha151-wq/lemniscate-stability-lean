@@ -1,5 +1,7 @@
 # A centered inflection at low bending forces the Bernoulli lemniscate
 
+The [analytic centered theorem](../BernoulliComparison/AnalyticRotation.md) now proves the classification without shooting. The independent computer-assisted argument below is retained for comparison and reproducibility.
+
 Let $X$ be a smooth closed plane free-elastic similarity profile and $U=L\int k^2\,ds\le36\pi$. If some inflection of $X$ lies at the similarity center, then the angular coefficient vanishes and $X$ is a once-covered Bernoulli lemniscate. The assertion includes all angular coefficients and assumes no curvature-force sign condition. A scalar center slope and a normalized pitch are the two parameters of the exhaustive return calculation.
 
 **Every closed similarity profile in this energy range whose image admits a nonidentity rotation is a once-covered circle or a once-covered Bernoulli lemniscate.** Indeed, every noncircular profile in the range has zero turning number. The earlier crossing theorem shows that any such image rotation is a half turn about the unique crossing. It fixes the similarity center, so these two centers coincide, and the crossing parameters are inflections. Consequently, any different least-energy noncircular candidate has trivial rotation symmetry. It can have at most one mirror axis. The remaining asymmetric candidates and those with a single mirror have yet to be classified. [Once-turn exclusion](../LowBending/OneTurnThreshold.md) · [Rotation group and centered inflections](../LowBending/LeastProfileGeometry.md)

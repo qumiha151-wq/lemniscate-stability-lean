@@ -75,7 +75,15 @@ $$
 
 这个方法还给出[无需能量上界的局部判据](SolitonClassification/Research/BernoulliComparison/ReturningArcWithoutEnergyCap.md)。只要一段非负曲率弧在中心的两个简单拐点之间返回，且总转角 $\Theta$ 满足 $5/12\le(\pi/\Theta)^2\le53/100$，就必为双扭线的一叶。若已知转角恰为 $3\pi/2$，则只需弧内曲率不变号、两端曲率和弹性力均为零，连两端是否重合都可以推出。[精确转角定理](SolitonClassification/Research/BernoulliComparison/ExactTurn.md)已通过 Lean。
 
-上述区间比较与收缩估计仍是书面证明。允许边膨胀边旋转时，原来的[两参数计算机辅助证明](SolitonClassification/Research/CenteredShooting/CenteredRotation.md)仍保留。无中心拐点且 $G$ 变号等一般情形的完整分类仍然开放。
+### 一开始就允许旋转，会怎样？
+
+**同一结论仍然成立。** 只要求 $U\le36\pi$，且相似运动的中心是曲线上的一个拐点。即使最初允许旋转，也能证明角速度必为零。于是上面的纯膨胀证明适用。这一步取代了旧证明中对 11,240 个参数矩形的逐一检验。
+
+把中心到下一次半周期返回的弧长缩放到一。将切向角分成关于弧长中点对称和反对称的两部分，令 $p$ 为对称部分的导数。如果 $p=0$，这一叶就有镜面对称。为了证明这一点，先利用闭合条件和同能量范围内的欧拉八字形弹性曲线，限制 $p$ 的最低频率分量。再将弹性方程中关于中点反对称的部分与 $p$ 相乘并积分。假如 $p$ 不恒为零，同一个量除以 $\int p^2$ 后必须同时大于 $46$ 和不超过 $45.5$。这也排除了非零旋转速度。推导允许中途曲率变号。
+
+[闭合条件给出的角度估计](SolitonClassification/Research/BernoulliComparison/ReturningAngleModes.md) · [排除旋转的证明](SolitonClassification/Research/BernoulliComparison/AnalyticRotation.md) · [保留的旧计算机辅助证明](SolitonClassification/Research/CenteredShooting/CenteredRotation.md)
+
+这条解析证明目前仅部分通过 Lean。对既没有中心拐点、又在不同位置出现 $G$ 两种符号的曲线，完整分类仍然开放。
 
 ## 任意初值的长度和能量
 

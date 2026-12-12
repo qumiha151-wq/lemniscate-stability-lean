@@ -1,5 +1,7 @@
 # A centered inflection determines the low-energy pure expander
 
+The [analytic centered theorem](../BernoulliComparison/AnalyticRotation.md) now proves the classification without shooting. The independent computer-assisted argument below is retained for comparison and reproducibility.
+
 Write $U=L\int k^2\,ds$ and $F=k_{ss}+k^3/2$. A closed pure dilator with $U\le36\pi$ that has an inflection at its dilation center is a once-covered Bernoulli lemniscate. This conclusion permits arbitrary curvature signs between the two visits to the center.
 
 It follows that **every closed similarity profile with $U\le36\pi$ and $kF\ge0$ throughout one band $|k|<\varepsilon$, $\varepsilon>0$, is a once-covered circle or a once-covered Bernoulli lemniscate**. Indeed, the Lean classification under this sign hypothesis gives a centered circle or a pure dilator with a centered inflection. A circle of covering degree $m$ has $U=4m^2\pi^2$. Both displayed shapes satisfy the sign hypothesis, with $F=5k^3/18$ on Bernoulli. Thus any other candidate for the least noncircular profile has a strictly shortening open arc in every such band. Its exclusion remains open. [Classification under the sign hypothesis](../LowBending/AlignedTurning.md) · [Cubic-force Bernoulli identification](../../SolitonClassification/BernoulliPhysicalCover.lean)

@@ -6,7 +6,7 @@ $$
 $$
 Then $X$ is a once-covered Bernoulli lemniscate, up to similarity. There is no force sign or reflection hypothesis.
 
-This proof replaces the one-parameter return calculation in [CenteredShooting](../CenteredShooting/CenteredShooting.md). It uses no enclosure of an ODE trajectory. The separate [two-parameter result](../CenteredShooting/CenteredRotation.md) allows a nonzero rotation coefficient in the equation. The argument here uses pure dilation essentially. The proof below and its [contraction lemma](HalfArcContraction.md) are written mathematics. Individual Lean results in this project do not yet formalize this entire chain.
+This proof replaces the one-parameter return calculation in [CenteredShooting](../CenteredShooting/CenteredShooting.md). It uses no enclosure of an ODE trajectory. The separate [two-parameter result](../CenteredShooting/CenteredRotation.md) allows a nonzero rotation coefficient in the equation. The argument here uses pure dilation essentially. The [reflection estimate](AnalyticRotation.md) proves that the angular coefficient vanishes under the same geometric and energy hypotheses. The proof below and its [contraction lemma](HalfArcContraction.md) are written mathematics. Individual Lean results in this project do not yet formalize this entire chain.
 
 ## One curvature lobe on a half period
 
