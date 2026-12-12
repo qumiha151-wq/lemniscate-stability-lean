@@ -249,6 +249,18 @@ $$
 
 **排除迁移的新条件。** 转数为 $\pm1$ 且初始 $U\le4\pi^2+12$ 时，所有时刻的凸包包含同一个正半径圆盘。取正向后，用曲率加权中心 $(2\pi)^{-1}\int X k\,ds$ 跟踪位置。与逆能量半径相比，中心移动速度最多为其增长速度的 $52\%$，每个方向的可用半径至少为该半径的 $54\%$。[证明与 Lean 范围](Migration/Research/TurnCenter/TurnCenterProjection.md)。
 
+**多重绕行。** 写 $n$ 为转数的绝对值，$d=U-(2\pi n)^2$。下表给出的都是充分条件，满足任一行就能排除之后任意两个时刻间的整体迁移。
+
+| 转数绝对值 | 初始余量的上限 |
+| --- | --- |
+| $1$ | $12$ |
+| $n\ge2$ | $4n$ |
+| $n\ge81$ | $8\pi+12\sqrt{1+16n^2}$ |
+
+多重绕行时只要估计曲线宽度和切向投影的均方值，就可以控制带符号的积分。无需跟踪各拐点怎样移动。高转数时这个条件覆盖了上文精确长度定理的整个范围。[宽度论证](Migration/Research/TurnCenter/TurnWidthDisk.md) · [参数检验](Migration/Migration/TurnWidthBounds.lean) · [位移和圆盘包含](Migration/Migration/TurnWidthDisk.lean)。几何输入还没有全部接到 Lean 中的实际流。
+
 质心逃逸已有[完整的 Lean 核验](CentroidEscape/FullVerification.txt)。质心可以趋于无穷远，并不能直接推出整条曲线会跨过一条直线。
 
-自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。另有[首时刻误差](Migration/Research/UnforcedFlow/RiccatiForm/FirstLaunch.md)已由具体的初始曲线推出。整个时间区间的终点分离尚未在 Lean 中证明。[正长度惩罚下的迁移](PenalizedMigration/Research/ExplicitPenalty/README.md)单列在另一项目中。
+自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。四个子区间的微分残差都可由[同一个有限系数和](Migration/Research/UnforcedFlow/QuarterIntegerResidual.md)控制。独立整数程序复算得到 $40.982242<48$。Lean 已核验从这个比较到逐模误差界的推导，整数卷积本身仍由外部程序完成。非线性差值界还需要验证。
+
+另有[首时刻误差](Migration/Research/UnforcedFlow/RiccatiForm/FirstLaunch.md)已由具体的初始曲线推出。整个时间区间的终点分离尚未在 Lean 中证明。[正长度惩罚下的迁移](PenalizedMigration/Research/ExplicitPenalty/README.md)单列在另一项目中。
