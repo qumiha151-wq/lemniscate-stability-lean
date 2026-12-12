@@ -1,0 +1,203 @@
+{
+  "base_commit": "ce7a1d657bbd3f5af7a94c6fce8298be5053d8df",
+  "previous_declarations": 26368,
+  "audited_declarations": 26627,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.EnergyColumns",
+      "source_sha256": "7eaedad44298fde83f5a6cd3c98f16f2ab33951314fe288faacee5d0dc5cdf88",
+      "olean_sha256": "9482ca120f065f2b81f4aef21f1dcb26198da2bd534a8d336b6f4474363fa9a0",
+      "direct_imports": {
+        "Migration.EnergyInput": "aa563f2217ff1f9869594eea4e6896664b4f29bab59f3f438720f3da1a3d2286"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.combine_eq' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergyColumnPack",
+      "source_sha256": "f3771652b0a749b43efaa44f404b0d02ca60e29b350f1270c10ac3bd14e42685",
+      "olean_sha256": "b9d1f6e8383a95a500249ba7ba2e7cf401a1e0e657344ba7fa1e6a9dfe3f3bd6",
+      "direct_imports": {
+        "Migration.EnergyColumns": "9482ca120f065f2b81f4aef21f1dcb26198da2bd534a8d336b6f4474363fa9a0"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.testColumn.pack_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergyColumnArithmetic",
+      "source_sha256": "184508d6bd0d23f7c3f7225c3b4fb742ad71487e97239e4a6857f855186b9947",
+      "olean_sha256": "7a5b27e29332e3347b63fd98dc42fee64956a844fa3ae71273bc5ea47b78b30b",
+      "direct_imports": {
+        "Migration.EnergyColumnPack": "b9d1f6e8383a95a500249ba7ba2e7cf401a1e0e657344ba7fa1e6a9dfe3f3bd6",
+        "Migration.EnergyRowsTotal": "e78483f2c8a96cc2abaa241ae821c808f490c669f5c826574e129c272ea95c1d"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.Gather.product_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergyGather",
+      "source_sha256": "bea77ef29da1b2b9f76e6887576b200372469b65efeeaaf83c8dc6ced17ebe2e",
+      "olean_sha256": "2e9162b3adc7838478c87d46aae4f221ee60fdf4011d040707360f460091318b",
+      "direct_imports": {
+        "Migration.EnergyColumnArithmetic": "7a5b27e29332e3347b63fd98dc42fee64956a844fa3ae71273bc5ea47b78b30b"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.Columns.gather' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.EnergySplit",
+      "source_sha256": "be8942e033f05afa4b6b036b8380efe03617a996bf481038603314c46e56b570",
+      "olean_sha256": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e",
+      "direct_imports": {
+        "Migration.EnergyColumns": "9482ca120f065f2b81f4aef21f1dcb26198da2bd534a8d336b6f4474363fa9a0"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.splitTest' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FirstDigits",
+      "source_sha256": "c0950206b5e8488f1c161fe37680b3242b54d57a6b822340a7d1d735451d368c",
+      "olean_sha256": "e2009900c57405b7c0706170f15ae34dda04d51d4323be9876ab0a79692f844c",
+      "direct_imports": {
+        "Migration.FirstShape": "ffad054066a33bc7ae51dab0f86fab5dfd64e569cecb0fc8cda33c7411f9c097",
+        "Migration.EnergyColumns": "9482ca120f065f2b81f4aef21f1dcb26198da2bd534a8d336b6f4474363fa9a0"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.squareCodes' does not depend on any axioms\n"
+    },
+    {
+      "module": "Migration.ColumnsV0",
+      "source_sha256": "f8dfdfc499cf6c7eac2a91827c0de88827e044fcb2fa271fd0d05e313e94f04a",
+      "olean_sha256": "5b12f0cf8236b828c5a8b2030bf444fbd0c9cf0c8f5d0f78294b7d5d922210c6",
+      "direct_imports": {
+        "Migration.FirstDigits": "e2009900c57405b7c0706170f15ae34dda04d51d4323be9876ab0a79692f844c"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsV1",
+      "source_sha256": "9d225ee5d13fcf94688eda4e128eb3eb1e3899ffa87d332e09dcd7c00ea24df3",
+      "olean_sha256": "42f9bd3c9337ed9216c568b8e52fc775f9809f9e667f51d75e2f475e2b98bf2c",
+      "direct_imports": {
+        "Migration.FirstDigits": "e2009900c57405b7c0706170f15ae34dda04d51d4323be9876ab0a79692f844c"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsV2",
+      "source_sha256": "2eafbdf8f5e417360b6431742c9382fb5beed8727f6d503898f542648c20d47b",
+      "olean_sha256": "51faa8df94912aea5666f88c1ac109fe31c0e1746cbfc69855d48363eb8e3790",
+      "direct_imports": {
+        "Migration.FirstDigits": "e2009900c57405b7c0706170f15ae34dda04d51d4323be9876ab0a79692f844c"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsU0",
+      "source_sha256": "f1283b2f3bf47f5226e48600317c75ce12e325be23648c2e3dd3d11db392869c",
+      "olean_sha256": "9cb62a20a59158804af80fde1173407dfe93470361a49c1d772b4f26088df44a",
+      "direct_imports": {
+        "Migration.FirstDigits": "e2009900c57405b7c0706170f15ae34dda04d51d4323be9876ab0a79692f844c",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsU1",
+      "source_sha256": "31c0939dceb98c7b6bd69512daf72e44bcfe6589f93ff4b70bcd6066f797c2f0",
+      "olean_sha256": "9e48298e17fa5cf8094ffda929bbd527bb49eb7d8d165e475c7438a1622db411",
+      "direct_imports": {
+        "Migration.FirstDigits": "e2009900c57405b7c0706170f15ae34dda04d51d4323be9876ab0a79692f844c",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.ColumnsU2",
+      "source_sha256": "ecfe0f87b1b59a30c74d75a497a9fa7d69a01a25261235f4f6d75d050b86576a",
+      "olean_sha256": "50387e205cce8bd40bedfa06eae611da31c2892b53d48ab74e07990537e25a35",
+      "direct_imports": {
+        "Migration.FirstDigits": "e2009900c57405b7c0706170f15ae34dda04d51d4323be9876ab0a79692f844c",
+        "Migration.EnergySplit": "137bd8e365c0ccaa6aa8e2406ea48df089eda610fbc6ff0bb191ffcc86e6111e"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FirstGather",
+      "source_sha256": "c71b43b9a7e8c70f52b6d94f3f79fcbc4829d54e8b04450c71156641ab51f7b7",
+      "olean_sha256": "41f6d9295a7fe02cfdb3f7771f261b5e7daa16afe2a9c9804c887bc8ce60646a",
+      "direct_imports": {
+        "Migration.EnergyGather": "2e9162b3adc7838478c87d46aae4f221ee60fdf4011d040707360f460091318b",
+        "Migration.ColumnsV0": "5b12f0cf8236b828c5a8b2030bf444fbd0c9cf0c8f5d0f78294b7d5d922210c6",
+        "Migration.ColumnsV1": "42f9bd3c9337ed9216c568b8e52fc775f9809f9e667f51d75e2f475e2b98bf2c",
+        "Migration.ColumnsV2": "51faa8df94912aea5666f88c1ac109fe31c0e1746cbfc69855d48363eb8e3790",
+        "Migration.ColumnsU0": "9cb62a20a59158804af80fde1173407dfe93470361a49c1d772b4f26088df44a",
+        "Migration.ColumnsU1": "9e48298e17fa5cf8094ffda929bbd527bb49eb7d8d165e475c7438a1622db411",
+        "Migration.ColumnsU2": "50387e205cce8bd40bedfa06eae611da31c2892b53d48ab74e07990537e25a35"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.first_word' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FirstNumbers0",
+      "source_sha256": "ea2755654751145477f3f9e4bc7b2d364954cf883ff05e040b811a665b63a6dd",
+      "olean_sha256": "10344be622cc0e99460422ffc281c0af49e262ae2fbb4404285c97ce7474c3dd",
+      "direct_imports": {
+        "Migration.FirstGather": "41f6d9295a7fe02cfdb3f7771f261b5e7daa16afe2a9c9804c887bc8ce60646a"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FirstNumbers1",
+      "source_sha256": "a0cf3eff821d80af446d15e9634b2d67c73125009fbe6c2b751b56888dfd1856",
+      "olean_sha256": "eb799a0c3fdae80e0f4f664de9de6fa24b8464803177863dd1753c7461655f85",
+      "direct_imports": {
+        "Migration.FirstGather": "41f6d9295a7fe02cfdb3f7771f261b5e7daa16afe2a9c9804c887bc8ce60646a"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FirstNumbers2",
+      "source_sha256": "94c47ff1994649cf748a8495772bd741219a3b934018d8ffa821b9cc7ae0fadc",
+      "olean_sha256": "348b75ed05b7fd78271b761b90748d2de1f88162de238042b761462350101eb1",
+      "direct_imports": {
+        "Migration.FirstGather": "41f6d9295a7fe02cfdb3f7771f261b5e7daa16afe2a9c9804c887bc8ce60646a"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FirstNumbers3",
+      "source_sha256": "1bd754549944ef1e7d7b2b6f19d246ca2c65b42149dbbca7b0ea89f73868b906",
+      "olean_sha256": "34529e84aac20745979eb99595a2f833fa266f6f1166be9d1e072b2e18f20ca6",
+      "direct_imports": {
+        "Migration.FirstGather": "41f6d9295a7fe02cfdb3f7771f261b5e7daa16afe2a9c9804c887bc8ce60646a"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.FirstVerified",
+      "source_sha256": "e3e0b88042a7d22508f60d2077f15fd89a6dfd07ccba2b5057733203f8236c48",
+      "olean_sha256": "8304cc9eb429f4ae4fef950daa668305526dfb3f4e1b6e0cc025fa5471b10c7b",
+      "direct_imports": {
+        "Migration.FirstNumbers0": "10344be622cc0e99460422ffc281c0af49e262ae2fbb4404285c97ce7474c3dd",
+        "Migration.FirstNumbers1": "eb799a0c3fdae80e0f4f664de9de6fa24b8464803177863dd1753c7461655f85",
+        "Migration.FirstNumbers2": "348b75ed05b7fd78271b761b90748d2de1f88162de238042b761462350101eb1",
+        "Migration.FirstNumbers3": "34529e84aac20745979eb99595a2f833fa266f6f1166be9d1e072b2e18f20ca6"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.EnergyInput.first_verified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.solution_of_last_energies' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "c63e8fff79b5acc8b8867d0d94ed33442b81edd25e8d4f554186ecc041ad7cdd",
+      "olean_sha256": "3e6244d9e2a6faeae04e7c3570d501e33578a00a61e1be5085d538b6a50807e2",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 26627 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "FirstVerified.md": "37844673d880bfd7c3747744c8f17057913576e4261dd336dc3bc453170f1818"
+  }
+}
