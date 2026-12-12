@@ -1,3 +1,5 @@
+import SolitonClassification.AngularInflection
+import SolitonClassification.FrozenSign
 import SolitonClassification.Resonance
 import SolitonClassification.InnerLimit
 import SolitonClassification.TwoExtrema
