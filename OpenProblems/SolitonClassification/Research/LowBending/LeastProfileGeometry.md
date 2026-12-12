@@ -27,6 +27,8 @@ In Lean the input is the physical closed Frenet curve, its zero total curvature 
 
 ## Crossing angle
 
+The [two supporting lines argument](../BernoulliComparison/CrossingWindow.md) now gives the sharper bounds $1.504<\beta<1.922$ without the grid computation. The earlier argument follows.
+
 The two returning leaves have signed turns of equal magnitude \(2\pi-\beta\) because each is a Jordan loop with a convex corner and their orientations are opposite. Denote their lengths and bending energies by \(L_i,B_i\). Since \(\sqrt{L_1B_1}+\sqrt{L_2B_2}\le\sqrt U\), one leaf has \(L_iB_i\le 9\pi\). Use this leaf, rescaled to length one, and write \(E=L_iB_i\), \(\sigma=\pi-\beta/2\). Rotate its real tangent angle so its range is \([-a,a]\). Its endpoint angles differ by \(2\sigma\), so \(\sigma\le a\). Again closure gives \(a>\pi/2\); a single passage across the range gives \(2a\le\sqrt E<5.34\).
 
 For any continuous nonnegative even weight \(w\) decreasing on \([0,a]\), take a primitive \(H\). The variation of \(H(\theta)\) is at least twice its range minus the absolute difference of its endpoint values. This follows by considering the three successive portions of the arc cut at its first encounter with each extreme, in whichever order those encounters occur. Among subintervals of \([-a,a]\) of width \(2\sigma\), the integral of \(w\) is largest on \([-\sigma,\sigma]\), by evenness and monotonicity. With the same cosine weight as above this yields

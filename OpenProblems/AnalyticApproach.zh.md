@@ -83,7 +83,18 @@ $$
 
 [闭合条件给出的角度估计](SolitonClassification/Research/BernoulliComparison/ReturningAngleModes.md) · [排除旋转的证明](SolitonClassification/Research/BernoulliComparison/AnalyticRotation.md) · [保留的旧计算机辅助证明](SolitonClassification/Research/CenteredShooting/CenteredRotation.md)
 
-这条解析证明目前仅部分通过 Lean。对既没有中心拐点、又在不同位置出现 $G$ 两种符号的曲线，完整分类仍然开放。
+**Lean 核验范围**　[半周期转角区间](SolitonClassification/Research/BernoulliComparison/TurnBand.md)和[回归弧的积分恒等式](SolitonClassification/Research/BernoulliComparison/RotationReturn.md)已从曲线方程推出。还验证了从指定的积分估计和傅里叶系数界得到矛盾的实数推理。角度估计、积分比较和收缩论证尚未在 Lean 中全部接通。
+
+### 没有中心拐点时，哪些结论仍然成立？
+
+先考虑任意转数为零、$U\le36\pi$ 的光滑闭浸入曲线。这里不要求它是自相似解，也不需要任何对称性。
+
+* 在唯一的横截自交点，两条有向切线的夹角 $\beta$ 满足 $1.504<\beta<1.922$ 弧度。只需对一个凸函数取两条切线，再对弧的末端积分一次。原来取网格逐段估算的步骤可以省去。[自交角与 Lean 核验](SolitonClassification/Research/BernoulliComparison/CrossingWindow.md)
+* 将弧长周期缩放到二，调好起点和方向，记切向角为 $\theta$，同样归一化的欧拉八字形弹性曲线切向角为 $\psi$。那么 $|\theta-\psi|$ 在每一点都小于 $0.222$ 弧度，曲率差的均方根小于 $0.51$。[完整周期的角度估计](SolitonClassification/Research/BernoulliComparison/PeriodicAngleModes.md)
+
+再加上自相似方程，可以利用曲线的有向面积限制不对称的程度。设 $m(t)=(\theta(t)-\theta(-t))/2$，$p=m'$。则 $p$ 在 $\sqrt2\cos(2\pi t)$ 方向上的投影长度至多为它自身均方根的 $5/8$。这个比例限制对带旋转的解也成立。[有向面积的证明](SolitonClassification/Research/BernoulliComparison/PeriodicAreaMode.md)
+
+后两项是解析文稿，仍没有证明 $p$ 必须恒等于零。完整分类仍然开放。
 
 ## 任意初值的长度和能量
 
