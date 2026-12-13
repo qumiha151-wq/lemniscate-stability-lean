@@ -1,3 +1,4 @@
+import Migration.LocalFinal
 import Migration.ScalarFinal
 import Migration.FactorFinal
 import Migration.LabelFinal
