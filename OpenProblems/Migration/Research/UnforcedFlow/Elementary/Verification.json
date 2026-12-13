@@ -1,0 +1,192 @@
+{
+  "base_commit": "50a0afe55e1b1d0aee340dff43feb4848f4e6978",
+  "previous_declarations": 27159,
+  "audited_declarations": 27303,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.LaurentSliceEnergy",
+      "source_sha256": "9dcaf8519834b129bfb554645c59b53812d95da5c932ed75fbd3c8457b19296b",
+      "olean_sha256": "9c89f960128877d387920aa82e13cc4edf51e563a23462aca9e568fc9bf27262",
+      "direct_imports": {
+        "Migration.QuadraticLaurent": "ea1eef61ef053b1148ab5562d5f6f96b95ba403e3d6497eac52021f0451bc5e0"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.slice_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentTorusEnergy",
+      "source_sha256": "0016fdf039ec31ae966a7899a7da2a3e3e61b804cdf95a0ef93d8c993156bca9",
+      "olean_sha256": "0742fcd6cf0604d9cddfb57ca526878cac9e6121e7135b36bb5a85254c5d6dd4",
+      "direct_imports": {
+        "Migration.LaurentSliceEnergy": "9c89f960128877d387920aa82e13cc4edf51e563a23462aca9e568fc9bf27262"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.torus_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentTimeChange",
+      "source_sha256": "2651ba9d1c8e68b8634a96265d3196edf850bad3a4612efff2923992b7fd6af2",
+      "olean_sha256": "2ef74a2079c4be09e61986b6cf0096f0cef3944ae3b77a90972fd0a148966223",
+      "direct_imports": {
+        "Migration.LaurentTorusEnergy": "0742fcd6cf0604d9cddfb57ca526878cac9e6121e7135b36bb5a85254c5d6dd4"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.uniform_time_energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentNormalPrimitive",
+      "source_sha256": "a5e2a031df3df5602743c56d8c8e34caf122d537c0d089ac0210e8cb4a049580",
+      "olean_sha256": "e5ba13b4a5d3ac818f8c9fd8fa677cc1acd919da03e65aff460ced4881d89079",
+      "direct_imports": {
+        "Migration.LaurentSliceEnergy": "9c89f960128877d387920aa82e13cc4edf51e563a23462aca9e568fc9bf27262"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.centered_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Laurent.MeanPrimitive.energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentSourceBudget",
+      "source_sha256": "c89f837c80e79feca788a82241f50ca1338319115409c1cfa74d27baa33eea89",
+      "olean_sha256": "abe000f9b8d48ec548d15180d1d10060e1c8af6caf0823484dde986106ebc7f8",
+      "direct_imports": {
+        "Migration.LaurentTimeChange": "2ef74a2079c4be09e61986b6cf0096f0cef3944ae3b77a90972fd0a148966223",
+        "Migration.LaurentNormalPrimitive": "e5ba13b4a5d3ac818f8c9fd8fa677cc1acd919da03e65aff460ced4881d89079"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.one_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentEndpointWeight",
+      "source_sha256": "8c14f07bb0c838c5b38a75cbe3696508b2c8a045d17ff4ab20e3d14046184f35",
+      "olean_sha256": "16afb261866954feff537292c09158fa1f79eeb51006a77b7217c516a9001021",
+      "direct_imports": {
+        "Migration.LaurentTimeChange": "2ef74a2079c4be09e61986b6cf0096f0cef3944ae3b77a90972fd0a148966223",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds": "db312b8cac9b48885647c21b94e69583768e64f92a43a0532758c23ffa1e010d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.weighted_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentInverseTime",
+      "source_sha256": "9d92eabacf1061f49f1ae84272221c71a96ccc9278e087eccee061dde215cffc",
+      "olean_sha256": "02b9188021c6a333d3ff217003b98efded189a9e522bd3cf8550e7daa6e28027",
+      "direct_imports": {
+        "Migration.LaurentEndpointWeight": "16afb261866954feff537292c09158fa1f79eeb51006a77b7217c516a9001021"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.inverse_time_energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentBudgetTransfer",
+      "source_sha256": "6717aabc6860f70a7150dc094b81b7caaef957ee57ed07339fc1eb682efc5814",
+      "olean_sha256": "ce516b3a496b92b93855962b28de1d004814b88a0e17113c0950ebf8e9db5bc8",
+      "direct_imports": {
+        "Migration.LaurentSourceBudget": "abe000f9b8d48ec548d15180d1d10060e1c8af6caf0823484dde986106ebc7f8",
+        "Migration.LaurentInverseTime": "02b9188021c6a333d3ff217003b98efded189a9e522bd3cf8550e7daa6e28027",
+        "Mathlib.Analysis.Real.Pi.Bounds": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.archived_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentCosinePath",
+      "source_sha256": "185709ac8823f60e25e38c122ef849cadb197c4512d26f6e69b99c8407b2d23b",
+      "olean_sha256": "de4f77a1e005d970677267f72716872b02474b51c66bfd326532eeae4e0fb1c1",
+      "direct_imports": {
+        "Migration.LaurentInverseTime": "02b9188021c6a333d3ff217003b98efded189a9e522bd3cf8550e7daa6e28027"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.CosinePath.symbol' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentElasticSymbol",
+      "source_sha256": "dd5afcb31eb878a6e4ab7550e633722a4f132ec080dbd2824cb2a30c64f142cf",
+      "olean_sha256": "0bb7eeac2a0ee2a00d343b8995ea53378ab290608933d5165d4ba0c6955fdc26",
+      "direct_imports": {
+        "Migration.LaurentCosinePath": "de4f77a1e005d970677267f72716872b02474b51c66bfd326532eeae4e0fb1c1",
+        "Migration.LaurentBudgetTransfer": "ce516b3a496b92b93855962b28de1d004814b88a0e17113c0950ebf8e9db5bc8"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.elastic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentSplitLoad",
+      "source_sha256": "92c61f44a1398c45ec9024c967de90b2de10bbf0c46a17fc348a2b155f7fc003",
+      "olean_sha256": "b9bc1a182eaad692b30903c682bff6e48921af455de6996f6651c277f1c05917",
+      "direct_imports": {
+        "Migration.LaurentElasticSymbol": "0bb7eeac2a0ee2a00d343b8995ea53378ab290608933d5165d4ba0c6955fdc26"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.split_load' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentPrimitiveCap",
+      "source_sha256": "47dd293842b3556d543e9b71e03e23950dcf954e99d4c850b8a91ba8eece2342",
+      "olean_sha256": "2941108a79b0309e6e7eb3b7f8f86d36bfe53a0522437c2c7ca5637aed648bdc",
+      "direct_imports": {
+        "Migration.LaurentNormalPrimitive": "e5ba13b4a5d3ac818f8c9fd8fa677cc1acd919da03e65aff460ced4881d89079",
+        "Mathlib.Analysis.Real.Pi.Bounds": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.stress_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentShapeLoad",
+      "source_sha256": "fccb99eaf729afc643e2139d1fd4bbf303cd1c41e486e504c5c653395f2aa897",
+      "olean_sha256": "d4c5d055705fbde28ad1d6a4a3474fdcbcaecb39a5af1f04926aaf90f9bfb832",
+      "direct_imports": {
+        "Migration.LaurentPrimitiveCap": "2941108a79b0309e6e7eb3b7f8f86d36bfe53a0522437c2c7ca5637aed648bdc",
+        "Migration.ClosedReferenceDefect": "a6ad89ffde33926d39abd24dc864e9c5a84a9f86bf43b7471d040d27a48ac8ff"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.shape_load' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentElasticEvaluation",
+      "source_sha256": "fbbb5189801ed7804abe57529deb96391420e6de8c27178decf8c416a2828b0e",
+      "olean_sha256": "9053dddc37902a51961e8564766a881afd46aa566f520bdc366f89d61bc153d4",
+      "direct_imports": {
+        "Migration.LaurentSplitLoad": "b9bc1a182eaad692b30903c682bff6e48921af455de6996f6651c277f1c05917",
+        "Migration.LaurentShapeLoad": "d4c5d055705fbde28ad1d6a4a3474fdcbcaecb39a5af1f04926aaf90f9bfb832"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.elastic_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentFourthCap",
+      "source_sha256": "71f44d7377c8de90a828e508235bf3da2819741042b45e5d861b6abb899e2a12",
+      "olean_sha256": "6bc0f577eb3527901179bf19ab5cebd1d0ada542ba08e4e20b510b1f76597316",
+      "direct_imports": {
+        "Migration.LaurentElasticEvaluation": "9053dddc37902a51961e8564766a881afd46aa566f520bdc366f89d61bc153d4"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.derivative_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentLoadEnvelope",
+      "source_sha256": "b51daa09f7b97cb27db0030da3a29bf4a4ea2077e76a0172c0a3aec37f16bb17",
+      "olean_sha256": "afde6a60e41a4f244dba3ee68e9e1af9e31a8ce8a49d7bb822e40ab05e1aa25d",
+      "direct_imports": {
+        "Migration.LaurentFourthCap": "6bc0f577eb3527901179bf19ab5cebd1d0ada542ba08e4e20b510b1f76597316"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.load_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Laurent.weighted_load' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.LaurentSlabEstimate",
+      "source_sha256": "8728eeb944b42211a698fdfe0a120781b1a9f989cc58d1ac4faa399760cc78ca",
+      "olean_sha256": "5fbf6705f910d5210af25ef5013f4c7d680ce703d5f6ea8d5670cee478f283e4",
+      "direct_imports": {
+        "Migration.LaurentLoadEnvelope": "afde6a60e41a4f244dba3ee68e9e1af9e31a8ce8a49d7bb822e40ab05e1aa25d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.Laurent.projected_normal_load' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.Laurent.elastic_slab_estimate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "ac5a1fa41f60212dbc6b1ed57bb00cd326bb21c8128bd9cfc631d2b745cb360f",
+      "olean_sha256": "34161c36e2d9f90b3d11f0cdeda2bcd1f6a4bb0e7b504eff99cb3531df1299af",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 27303 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "README.zh.md": "584b5ecd2ac81f303991dc83328b9cad90cddf4e6baa4476ecad2f443f645ec3",
+    "ElementaryTube.md": "182aaf82aa0a19afa23922d0f5095b4243cd61ba4f1ddd507d8e017ffd130065",
+    "check_tube.py": "3751239388a750ab8d24d303d60a035a3012009461671f04e8734bc6796918c2",
+    "seven.zip.b64": "5ef85ae8c678ef30058d8857631c3a63d702e498a3418bbd85c7d458b5f5cd60",
+    "result.json": "15796b6b8bcd6169ec9d46161c1d3e08677f4ffa5c89ade259a4efd97352b816"
+  }
+}
