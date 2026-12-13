@@ -1,3 +1,5 @@
+import Migration.ContinuationComparison
+import Migration.ContinuationActual
 import Migration.ContinuationGlobal
 import Migration.ContinuationReference
 import Migration.LaurentSlabEstimate

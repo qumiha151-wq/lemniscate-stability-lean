@@ -1,0 +1,248 @@
+{
+  "base_commit": "2388f3ade735b72a2b37611871e1497238115b29",
+  "previous_declarations": 27446,
+  "audited_declarations": 27541,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.ContinuationDiffPoint",
+      "source_sha256": "6419c5dafe8ca11d39e3282bcec433deb6c7441563a2477fd74a08e677924786",
+      "olean_sha256": "b247b8048b91fe87ae87e6b260846389a096b7f2e29dbac4f355e62835742f2e",
+      "direct_imports": {
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.forcing_diff_point' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationDifference",
+      "source_sha256": "5ea23184793c3312be66ba735c9ace999cdef9e03d8a7ef5bead6f204c45599a",
+      "olean_sha256": "6ff229e1503c4b56eb716a4ae999f197886ca6bdb4c7191e92bc38f94d0336ba",
+      "direct_imports": {
+        "Migration.ContinuationPairing": "b799ec8ee0bc452fe77e91e434635c8263fcac11e85bea16b3da0e2617c3a5c4"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.difference_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationDiffBase",
+      "source_sha256": "db4aa1e8a9fdff29a162938f3bf6ab6e801b39e9a0d54eb073a681e361de4d63",
+      "olean_sha256": "75adbc2845f9bb29dd651e679e7f83921ec8e41cb1bc2397078c376627d2c87f",
+      "direct_imports": {
+        "Migration.ContinuationDiffPoint": "b247b8048b91fe87ae87e6b260846389a096b7f2e29dbac4f355e62835742f2e",
+        "Migration.ContinuationDifference": "6ff229e1503c4b56eb716a4ae999f197886ca6bdb4c7191e92bc38f94d0336ba"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.phaseEnergy_cont' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.energy_control' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationStressDiffPrimitive",
+      "source_sha256": "07a487047a73b6ea49cbc8902ac883abb640345f56d9888c172d71bac5788b16",
+      "olean_sha256": "e176639c993653765efa88f05eb007854af978682d5f2561f2d7da4d26158b9a",
+      "direct_imports": {
+        "Migration.ContinuationForcingJet": "10b352d1a152f0d6a9a67515edfc8dc7310c8814c545246ca6bc1adb315e90b8"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.centered_stress_l1' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationStressDiffYoung",
+      "source_sha256": "ce86f5a1799323666500b2ea2afeb11fad908561743a95a7ac2f635d6c3ee64e",
+      "olean_sha256": "49ba6b3f84780149c77c8fd82c55b36cc2fcc1fa0cb05a7fce7336a586d2be39",
+      "direct_imports": {
+        "Migration.ContinuationStressDiffPrimitive": "e176639c993653765efa88f05eb007854af978682d5f2561f2d7da4d26158b9a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.stress_diff_young' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationStressDiff",
+      "source_sha256": "2b09403b98e8c2a8fc6b7ddc7c654e893cfb771e7848129f99f57d755508fac3",
+      "olean_sha256": "2ce168eb3562843eeaceb8f5b40a7ebabd47352ab5665962ed5d6e27cd84aaf8",
+      "direct_imports": {
+        "Migration.ContinuationStressDiffYoung": "49ba6b3f84780149c77c8fd82c55b36cc2fcc1fa0cb05a7fce7336a586d2be39"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.centered_stress_lipschitz' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationDiffForce",
+      "source_sha256": "4557c24a985900de3d467edd362d246f074f460eebb5bb86f0b0062bb82c2273",
+      "olean_sha256": "11ca8056dfaed93cb17fa63c6bcd11a1180f310013a16812dfd53fc041e8ebc3",
+      "direct_imports": {
+        "Migration.ContinuationDiffBase": "75adbc2845f9bb29dd651e679e7f83921ec8e41cb1bc2397078c376627d2c87f",
+        "Migration.ContinuationStressDiff": "2ce168eb3562843eeaceb8f5b40a7ebabd47352ab5665962ed5d6e27cd84aaf8"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.nonlinear_difference' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationSup",
+      "source_sha256": "9cab02d27f7bd6b2386a01bbcb347cae08adaa17f6561f510055bbb9b45b4498",
+      "olean_sha256": "72ac6850c9fc52fe894c700b48f019cb8a984b9be130ddca17e0a1eb1bc0bf9c",
+      "direct_imports": {
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.phase_sup_energy_three' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.phase_sup_energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationEnergyCap",
+      "source_sha256": "865baa908ff5ca92bc92efb409cb6a8d4b35001832b0a2c2eff9636b3a0df4a1",
+      "olean_sha256": "dd21a9352b6a6b6a79a4c5017b7c472678958015e010e57bc08062ec2a3e3a4f",
+      "direct_imports": {
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.jet_ceiling' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationStability",
+      "source_sha256": "5e13dd3c13fb8efa4239719174afb0141b77f28376477105699d52e561df630a",
+      "olean_sha256": "821d973fc3a727719bdfbb308bd31fbd1a66bb539d0c3209d3e1aa262ca99b23",
+      "direct_imports": {
+        "Migration.ContinuationDiffForce": "11ca8056dfaed93cb17fa63c6bcd11a1180f310013a16812dfd53fc041e8ebc3",
+        "Migration.ContinuationSup": "72ac6850c9fc52fe894c700b48f019cb8a984b9be130ddca17e0a1eb1bc0bf9c",
+        "Migration.ContinuationEnergyCap": "dd21a9352b6a6b6a79a4c5017b7c472678958015e010e57bc08062ec2a3e3a4f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.point_stability' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.horizon_stability' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationUnique",
+      "source_sha256": "6952bc900b58f99c99ff16cdb75503679688bb27ae1a3d859b11b5826364595f",
+      "olean_sha256": "cfb3f55576297c0e230c87eb77d3617bd00fa043fbc530cdcf55770d535d19e9",
+      "direct_imports": {
+        "Migration.ContinuationStability": "821d973fc3a727719bdfbb308bd31fbd1a66bb539d0c3209d3e1aa262ca99b23",
+        "Migration.ContinuationCanonical": "1588f60c6c79473eb9398e2515fe837fc353a8c4a09a2292028f39f55737ce36"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.unique' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.restart_unique' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.canonical_unique' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationMean",
+      "source_sha256": "3ab095ade3619c9a30a8a6ec47389e991585c59efba8ee60382de1d7beb35008",
+      "olean_sha256": "51729027fc1f6f83d11d777bc4b58aa7b78815a131ef7551b317d9d4ad4d6202",
+      "direct_imports": {
+        "Migration.ContinuationCanonical": "1588f60c6c79473eb9398e2515fe837fc353a8c4a09a2292028f39f55737ce36"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.meanX_cont' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.meanX_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationOrbit",
+      "source_sha256": "5687baf23db8d03d9c13bf7501d7c2053b967772d13affb1c704c0b08bb75eec",
+      "olean_sha256": "15ad30d7eea91db7a249fccd0f238b5b1e9bda13aa9d621e20384f0f9c502ebb",
+      "direct_imports": {
+        "Migration.ContinuationUnique": "cfb3f55576297c0e230c87eb77d3617bd00fa043fbc530cdcf55770d535d19e9",
+        "Migration.ContinuationGlobal": "a6fbdf567a9686f38491b1794be23c61306aa25e13e892fe8c1ed3c6c4bce628",
+        "Migration.ContinuationMean": "51729027fc1f6f83d11d777bc4b58aa7b78815a131ef7551b317d9d4ad4d6202"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.complete_orbit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationActual",
+      "source_sha256": "9a185fe89311ce5100342c1bb99630ce47bc631fb0d856efd4fd932d861f7059",
+      "olean_sha256": "dc8be88a57d12e74f9f91d68e0815bdb45be1af26e344bd5b02b13abd12dcaf6",
+      "direct_imports": {
+        "Migration.ContinuationOrbit": "15ad30d7eea91db7a249fccd0f238b5b1e9bda13aa9d621e20384f0f9c502ebb",
+        "Migration.ContinuationReference": "7afc17ef3980903eac4da4b5b9b8d76a4d2a25050c2391aa0530fcc11427b8ca"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.actual_complete' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.migration_of_terminal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationDrift",
+      "source_sha256": "e2c5fa693275a2eacd82319f6481f099091418d966d517a61c0f691bda21fce2",
+      "olean_sha256": "6bc74507314485109a2e91a8777d59d0d07485cf6811f6eb09060c8cf4aadea1",
+      "direct_imports": {
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.drift_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.integral_velocity_drift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationDriftPoint",
+      "source_sha256": "874620e1c49abac64bdfa9c201abd4bf06b9375535faf191ae276f260f6c587a",
+      "olean_sha256": "a3c0ba96714dffe93acbb81fbc6bba71d3ac7bf1c67f4524a756f0020715895c",
+      "direct_imports": {
+        "Migration.ContinuationDrift": "6bc74507314485109a2e91a8777d59d0d07485cf6811f6eb09060c8cf4aadea1",
+        "Migration.ContinuationStability": "821d973fc3a727719bdfbb308bd31fbd1a66bb539d0c3209d3e1aa262ca99b23"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.dir_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.drift_factor_diff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.drift_product_diff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationDriftLip",
+      "source_sha256": "fd64356b23093266e7402cebe94b517a90de3b6118d915772076ff157f2ac0d7",
+      "olean_sha256": "f883d59e1d54cf05fe831611a53f717b595c8385102197a44844bb7b3680064c",
+      "direct_imports": {
+        "Migration.ContinuationDriftPoint": "a3c0ba96714dffe93acbb81fbc6bba71d3ac7bf1c67f4524a756f0020715895c",
+        "Migration.ContinuationMean": "51729027fc1f6f83d11d777bc4b58aa7b78815a131ef7551b317d9d4ad4d6202"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.energy_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.mean_velocity_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationShape",
+      "source_sha256": "2020667dfff99b2fa0d3695e536957bc08d78f9d7cad4e7bf78b06d83c03d0f3",
+      "olean_sha256": "0f2d0c817b57b3decb94b8df7d1b48844d4dce10af03f5d408319d80e18db8b9",
+      "direct_imports": {
+        "Migration.ContinuationMean": "51729027fc1f6f83d11d777bc4b58aa7b78815a131ef7551b317d9d4ad4d6202"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.deviation_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.slope_to_position' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationPosition",
+      "source_sha256": "170ed834113774c4f38639cdfe2c1b23dd93a63152c630c37a2f0398b58ec8a6",
+      "olean_sha256": "5d28bae52082c0a059e95a5d028981ed34e978774e019bbe979cb47a3572e739",
+      "direct_imports": {
+        "Migration.ContinuationDriftLip": "f883d59e1d54cf05fe831611a53f717b595c8385102197a44844bb7b3680064c",
+        "Migration.ContinuationShape": "0f2d0c817b57b3decb94b8df7d1b48844d4dce10af03f5d408319d80e18db8b9"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.position_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationMetricDiff",
+      "source_sha256": "bcff299640f9e41488df8d117813165b64492b8b1061a14eb0b92522373e1c4e",
+      "olean_sha256": "d4b08b44121b25512f675c4720eea4b2bce34d124bec6881671114b1af9ba7ca",
+      "direct_imports": {
+        "Migration.ContinuationStressDiff": "2ce168eb3562843eeaceb8f5b40a7ebabd47352ab5665962ed5d6e27cd84aaf8",
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.log_ratio_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationClocks",
+      "source_sha256": "493f91bc3e26ff131ddddde2a6d26f56cd4c86ebd08f3a17e62b3690e04480af",
+      "olean_sha256": "d90bf6a01e635dd3495085371df8939dddb6825dc35efadc700377dfe3bc176a",
+      "direct_imports": {
+        "Migration.ContinuationMetricDiff": "d4b08b44121b25512f675c4720eea4b2bce34d124bec6881671114b1af9ba7ca"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.radius_diff_log' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.clock_diff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationEnvelope",
+      "source_sha256": "90ba6dc7bd6ab1c1f7852143bd82e7b6a6321769340818d51d508fff1cd91929",
+      "olean_sha256": "0ac2b02c61e4924ef3bf2de38ff8e864a8eb39aa99f4cfe104641593d6bf4bf1",
+      "direct_imports": {
+        "Migration.ContinuationStability": "821d973fc3a727719bdfbb308bd31fbd1a66bb539d0c3209d3e1aa262ca99b23",
+        "Migration.ContinuationClocks": "d90bf6a01e635dd3495085371df8939dddb6825dc35efadc700377dfe3bc176a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.error_envelope' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.metric_ceiling' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationComparison",
+      "source_sha256": "18df7b12f5158c34ecd0ac0e27d5ebe79df08a2587e880081d9eaf491b31f849",
+      "olean_sha256": "91b14a76051167388fc586466dd566f1b6b2f3af98365717c4d77bd9fa269c5a",
+      "direct_imports": {
+        "Migration.ContinuationPosition": "5d28bae52082c0a059e95a5d028981ed34e978774e019bbe979cb47a3572e739",
+        "Migration.ContinuationEnvelope": "0ac2b02c61e4924ef3bf2de38ff8e864a8eb39aa99f4cfe104641593d6bf4bf1"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.comparison' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "34628425ae453d592772a6104ea8156f36983bb8a8c21a5ca5116ef6223faf2d",
+      "olean_sha256": "44d0fd992ed0866dbd9066872bf29808bfbee740dca789866f3960623ab89d7c",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 27541 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "Comparison.zh.md": "abdf6da70ba032b9cdae9cbf1bedef5d997a0f250109e672ed1119645b300c94"
+  }
+}
