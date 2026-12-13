@@ -1,3 +1,4 @@
+import LengthGrowth.ActualFlow.SmoothOutcome
 import LengthGrowth.ActualFlow.PureOutcome
 import LengthGrowth.ActualFlow.TimeMixed
 import LengthGrowth.ActualFlow.LoopOutcome
