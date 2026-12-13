@@ -1,0 +1,312 @@
+{
+  "base_commit": "dc33a39579d50ba84a2fad7c1edbadd1c419b44a",
+  "previous_declarations": 27303,
+  "audited_declarations": 27446,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.ContinuationData",
+      "source_sha256": "ff77d40e0e55aeea59a443e1e1de3e338326789a3322e2216ccdcc8f6b1dbed7",
+      "olean_sha256": "4596e6ce4e8358b933db6f5d0ed41d0a9fcec94760d0685612dde544a4fd9119",
+      "direct_imports": {
+        "Migration.AngularSmoothLaunch": "a0641d93c442909f2d9379ba2364f4148a43916b332e4c325434bc9f233fcd71",
+        "Migration.QuarterNativeFixed": "8628859dca008db0915c07712d48430c4a538af6e4b6351ff83b74b5414a4ccb",
+        "Migration.LaurentSlabEstimate": "5fbf6705f910d5210af25ef5013f4c7d680ce703d5f6ea8d5670cee478f283e4"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.phaseRate_split' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationPath",
+      "source_sha256": "bc8d40da137f8ba018f52f32b7cc760a690d1bee7ffe1e6310b71cd0a2a230e4",
+      "olean_sha256": "c54f0626ede9eb5698ff959dc3431650965947dd51645d44fd2843f4168539ed",
+      "direct_imports": {
+        "Migration.ContinuationData": "4596e6ce4e8358b933db6f5d0ed41d0a9fcec94760d0685612dde544a4fd9119"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.rhs_cont' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationPairing",
+      "source_sha256": "4d9ddef1819743c459e19e83064d13d5ccf50366a756f025ce1ea31d3801eaf3",
+      "olean_sha256": "b799ec8ee0bc452fe77e91e434635c8263fcac11e85bea16b3da0e2617c3a5c4",
+      "direct_imports": {
+        "Migration.ContinuationPath": "c54f0626ede9eb5698ff959dc3431650965947dd51645d44fd2843f4168539ed"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.en_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationBending",
+      "source_sha256": "cbbe5c5c3aedf436c8912161d7e3a2ddb00c1b6688974f91c6df7c72fdc47b6e",
+      "olean_sha256": "5012ea92a3e9c18cad9bf0b162c5c936181f2876b6f2042591e25f5fdf856dbe",
+      "direct_imports": {
+        "Migration.ContinuationData": "4596e6ce4e8358b933db6f5d0ed41d0a9fcec94760d0685612dde544a4fd9119"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.phase_bending_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationDissipation",
+      "source_sha256": "49ea1de470b25ac80f9acef937c6d5d440ca9c4917722a4c625724e51365600b",
+      "olean_sha256": "80f867445eb33edffd79f0dc469c1ac59a03ca04a0d54024de58ac8e6d9f3170",
+      "direct_imports": {
+        "Migration.ContinuationPairing": "b799ec8ee0bc452fe77e91e434635c8263fcac11e85bea16b3da0e2617c3a5c4",
+        "Migration.ContinuationBending": "5012ea92a3e9c18cad9bf0b162c5c936181f2876b6f2042591e25f5fdf856dbe"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.bending_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.second_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationControl",
+      "source_sha256": "0821492422a76fd2ccea3d14f0bb32c33ba0609c45a32015805815d73052a724",
+      "olean_sha256": "9ebe861279c35421b493983cfab6cbdc53e2e5defa11541f1668b8a36ac8079e",
+      "direct_imports": {
+        "Migration.ContinuationPath": "c54f0626ede9eb5698ff959dc3431650965947dd51645d44fd2843f4168539ed"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.control_above' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.clock_mono' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationForcingJet",
+      "source_sha256": "27cf94966dca599f7c16ba4d1f4604de5a34d86c9b81b59d48c8f2e7bf8d959b",
+      "olean_sha256": "10b352d1a152f0d6a9a67515edfc8dc7310c8814c545246ca6bc1adb315e90b8",
+      "direct_imports": {
+        "Migration.ContinuationData": "4596e6ce4e8358b933db6f5d0ed41d0a9fcec94760d0685612dde544a4fd9119"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.first_jet_fourth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationBendingBound",
+      "source_sha256": "e8b2dab857bce06438e7da54628dad1c2c62306bdf288fab970d26987a22fbd8",
+      "olean_sha256": "a460f4acdfa7635c15e5bf7634ecfcf668b2cc2ccc56ec14f821367b8bcbcbc9",
+      "direct_imports": {
+        "Migration.ContinuationForcingJet": "10b352d1a152f0d6a9a67515edfc8dc7310c8814c545246ca6bc1adb315e90b8"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.first_jet_fourth_integral' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.average_stress_lower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationClosure",
+      "source_sha256": "c68b17fe04ea8c5e847004bee130e6e0ea0312ccaf5b76cbc719cc82ff741930",
+      "olean_sha256": "07225768905495afb7d0bf78b389d8ed71702a2f5b8d8ac77e56686fb46bc465",
+      "direct_imports": {
+        "Migration.ContinuationPath": "c54f0626ede9eb5698ff959dc3431650965947dd51645d44fd2843f4168539ed"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.native' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.jet_floor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationLength",
+      "source_sha256": "53b10167297ec4ae887cb5cde650b9dee9715529bccd88a1f4e3a2d19dbcea9c",
+      "olean_sha256": "cbc72c255c8173ecff7fbbcb7b692ccd0f262f812631527936b8a6ef20055ba4",
+      "direct_imports": {
+        "Migration.ContinuationDissipation": "80f867445eb33edffd79f0dc469c1ac59a03ca04a0d54024de58ac8e6d9f3170",
+        "Migration.ContinuationControl": "9ebe861279c35421b493983cfab6cbdc53e2e5defa11541f1668b8a36ac8079e",
+        "Migration.ContinuationBendingBound": "a460f4acdfa7635c15e5bf7634ecfcf668b2cc2ccc56ec14f821367b8bcbcbc9",
+        "Migration.ContinuationClosure": "07225768905495afb7d0bf78b389d8ed71702a2f5b8d8ac77e56686fb46bc465"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.radius_upper' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.clock_lower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationForcingPrimitive",
+      "source_sha256": "dca3eebfc67e4c42e93b96f7aa0b8effba2a15deef323514f265949eaf03a8a8",
+      "olean_sha256": "697ed46621af6d2204adc3975ca47d527aed4535c62c4bf7f64286cee9e474f4",
+      "direct_imports": {
+        "Migration.ContinuationForcingJet": "10b352d1a152f0d6a9a67515edfc8dc7310c8814c545246ca6bc1adb315e90b8"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.centered_stress_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationForcing",
+      "source_sha256": "d0f39d3fbfedb1c50a6dd8b1089ec9a8b353af25ddf03e4f2e497a9eff3f1e3a",
+      "olean_sha256": "c496c1c7a4e1fb6aa86b9cf3db8c13e671abd448b94b46714236ea3a6e793b12",
+      "direct_imports": {
+        "Migration.ContinuationForcingPrimitive": "697ed46621af6d2204adc3975ca47d527aed4535c62c4bf7f64286cee9e474f4"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.nonlinear_energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationSecond",
+      "source_sha256": "d8d7275655f444bfc0c18fc79d9e222a1761e1ba530e163fc9b4f0f7c287993c",
+      "olean_sha256": "8c5c96d6faf7d1a869c463a720318cf7ae0da42d451e63a1e944e824b5636ed7",
+      "direct_imports": {
+        "Migration.ContinuationDissipation": "80f867445eb33edffd79f0dc469c1ac59a03ca04a0d54024de58ac8e6d9f3170",
+        "Migration.ContinuationControl": "9ebe861279c35421b493983cfab6cbdc53e2e5defa11541f1668b8a36ac8079e",
+        "Migration.ContinuationForcing": "c496c1c7a4e1fb6aa86b9cf3db8c13e671abd448b94b46714236ea3a6e793b12"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.second_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationRealData",
+      "source_sha256": "7e47580c6236690cc85afa7e89df80b0e00ec11ef5e776cd4ed7ac9d23d39384",
+      "olean_sha256": "e6fad275e012f90f40f3a71dad22ee0a59f0debb5d04c4c70178c82562cc3ce2",
+      "direct_imports": {
+        "Migration.ContinuationPath": "c54f0626ede9eb5698ff959dc3431650965947dd51645d44fd2843f4168539ed"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.realData_apply' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationUniform",
+      "source_sha256": "86826dc0bf2c1e83d327d28e484fb57b661dd8d441a003ce55d633095fdd5b57",
+      "olean_sha256": "47c5201b0c175bd9b26693ffbc881b76279ef0f9371db0bff84e2d5aee7b9769",
+      "direct_imports": {
+        "Migration.ContinuationRealData": "e6fad275e012f90f40f3a71dad22ee0a59f0debb5d04c4c70178c82562cc3ce2"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.uniform_launch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationSpectrumMode",
+      "source_sha256": "525dc74fcce9dec1eea653d1196740b74e80709dca7f265889c1f126726778cb",
+      "olean_sha256": "bb7ee3380e5aaf545fe5513b51d6b52089d9bfd8f73ef17eeca2667ecd799aef",
+      "direct_imports": {
+        "Migration.ContinuationRealData": "e6fad275e012f90f40f3a71dad22ee0a59f0debb5d04c4c70178c82562cc3ce2"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.data_duhamel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationSpectrumCoeff",
+      "source_sha256": "e4725ca75db8cd688eb58de6c4f8524476cf134a8031ddb9e1af1a4916e77a8c",
+      "olean_sha256": "4eb8adb33f02ac6d9915d1b0eb49ad4dd9d0ef09af798f57b1775ebe6a789b0d",
+      "direct_imports": {
+        "Migration.ContinuationRealData": "e6fad275e012f90f40f3a71dad22ee0a59f0debb5d04c4c70178c82562cc3ce2",
+        "Migration.ContinuationForcing": "c496c1c7a4e1fb6aa86b9cf3db8c13e671abd448b94b46714236ea3a6e793b12"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.forcing_coeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationSpectrum",
+      "source_sha256": "69a0ca30aa32c6f9062c31058ce21db6139d7907b11908eec4812fdae2e9ec3d",
+      "olean_sha256": "7547fb9f17b2fee3130428b6e8811ff41fdbe278fa6b5d746db5aff27976c92c",
+      "direct_imports": {
+        "Migration.ContinuationSpectrumMode": "bb7ee3380e5aaf545fe5513b51d6b52089d9bfd8f73ef17eeca2667ecd799aef",
+        "Migration.ContinuationSpectrumCoeff": "4eb8adb33f02ac6d9915d1b0eb49ad4dd9d0ef09af798f57b1775ebe6a789b0d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.spectral_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationHorizon",
+      "source_sha256": "d90717363bb37aae05ae745fc331ff103e17cece3eacb21d47ca0b0247bbda83",
+      "olean_sha256": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa",
+      "direct_imports": {
+        "Migration.ContinuationLength": "cbc72c255c8173ecff7fbbcb7b692ccd0f262f812631527936b8a6ef20055ba4",
+        "Migration.ContinuationSecond": "8c5c96d6faf7d1a869c463a720318cf7ae0da42d451e63a1e944e824b5636ed7",
+        "Migration.ContinuationUniform": "47c5201b0c175bd9b26693ffbc881b76279ef0f9371db0bff84e2d5aee7b9769",
+        "Migration.ContinuationSpectrum": "7547fb9f17b2fee3130428b6e8811ff41fdbe278fa6b5d746db5aff27976c92c"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.uniform_restart' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationSplice",
+      "source_sha256": "bf5c233e522ea1726638efd62046d63a41ea51ba9708290d270bbdd5161a4085",
+      "olean_sha256": "d29dd4af219243a600bf42899eec3eab012003031e6161f22e64c772433d7478",
+      "direct_imports": {
+        "Migration.ContinuationPath": "c54f0626ede9eb5698ff959dc3431650965947dd51645d44fd2843f4168539ed"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.splice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationExtend",
+      "source_sha256": "5c47dce3ee2a0aa10fd4344cf699c40db7c633d5ecfe690dac8076c0d3341947",
+      "olean_sha256": "851686545992e0e2b9abaa8312ad5bf32543bec4e6e4d806d382523a956f5231",
+      "direct_imports": {
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa",
+        "Migration.ContinuationSplice": "d29dd4af219243a600bf42899eec3eab012003031e6161f22e64c772433d7478"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.extend' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationPhysical",
+      "source_sha256": "c077fc64b1a924a77a807f0e9547981a538c56d1e5d5b9f544bedf227d3775fa",
+      "olean_sha256": "e291427a719ca7b3a9a18c3845315fc7c7609d61ed837211706e58d5c79c7b6e",
+      "direct_imports": {
+        "Migration.ContinuationControl": "9ebe861279c35421b493983cfab6cbdc53e2e5defa11541f1668b8a36ac8079e",
+        "Migration.ContinuationClosure": "07225768905495afb7d0bf78b389d8ed71702a2f5b8d8ac77e56686fb46bc465",
+        "Migration.AngularLocalFlow": "c9b0e9d8ff907f1ce77f4b4cefa6e63a3cec0ea9b682dc4d340dd25f306ca77a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.runTime_congr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.closed_start' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.physical' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationCanonical",
+      "source_sha256": "11ac699f2407a94251e181f7909ede3bfa4f7e7222d1da01afa399b41d9a84ad",
+      "olean_sha256": "1588f60c6c79473eb9398e2515fe837fc353a8c4a09a2292028f39f55737ce36",
+      "direct_imports": {
+        "Migration.ContinuationPhysical": "e291427a719ca7b3a9a18c3845315fc7c7609d61ed837211706e58d5c79c7b6e",
+        "Migration.QuarterPhysicalClock": "a52a3e33a4d0fbe41eddf5fa3dcf04a2e632bb8e654e63bb216ae588a87de9e9"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.canonical' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.deadline_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.overlap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationUnion",
+      "source_sha256": "5737f8b8077d94360637cfa4a61cac832e56786eec08beed1a04ac53d9ee90b8",
+      "olean_sha256": "54e6839eb95bf88989bd202cc8164f2a0f274b77a70103b95db4f339b82739c6",
+      "direct_imports": {
+        "Migration.ContinuationCanonical": "1588f60c6c79473eb9398e2515fe837fc353a8c4a09a2292028f39f55737ce36"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.phase_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationNested",
+      "source_sha256": "c0df14f10fe4245288c809114d19b6f26413be0f1742b872347e7446566ebd78",
+      "olean_sha256": "fd4a956392633d9ebb6731487808e7a3d59def8747f6a9ce9321a3af040d25cc",
+      "direct_imports": {
+        "Migration.ContinuationExtend": "851686545992e0e2b9abaa8312ad5bf32543bec4e6e4d806d382523a956f5231",
+        "Migration.ContinuationUnion": "54e6839eb95bf88989bd202cc8164f2a0f274b77a70103b95db4f339b82739c6"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.global_motion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationLabels",
+      "source_sha256": "fbd7e3a1dd9fac578a55d1894db06d9f549575ff5bb20c133bd9342dd0e66347",
+      "olean_sha256": "ce9b609c687e5051be0200916924861ddedd802f397328cd22e5b3b1df43fd9b",
+      "direct_imports": {
+        "Migration.QuarterOriginalLabels": "7b1c0492b4d635b68d3534d3a26e827aa7a4de49215bc5507e0ead88193ea76b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.global_original_labels' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationGlobal",
+      "source_sha256": "8861c1aedcb91404320002e4ab3c3d21ef87d6c5c817d32cb5a4e8afa87943b7",
+      "olean_sha256": "a6fbdf567a9686f38491b1794be23c61306aa25e13e892fe8c1ed3c6c4bce628",
+      "direct_imports": {
+        "Migration.ContinuationNested": "fd4a956392633d9ebb6731487808e7a3d59def8747f6a9ce9321a3af040d25cc",
+        "Migration.ContinuationLabels": "ce9b609c687e5051be0200916924861ddedd802f397328cd22e5b3b1df43fd9b",
+        "Migration.ReferenceLocalExistence": "31f471bf47bcaad33f8c9fe542625a0a5844bd648b786b33036db70d7bbac790"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.global_from_uniform_angle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.global_zero_turn_reparam' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.global_zero_turn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationTracked",
+      "source_sha256": "ea4cfc0ff6cd17ff6d70f59fc977922a1981fd02ea13df81f9804304da85512f",
+      "olean_sha256": "303bf6161e84d3ce1895b921fd9db9fa8c995600ad3580c7a910c21627f094cd",
+      "direct_imports": {
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa",
+        "Migration.ContinuationPhysical": "e291427a719ca7b3a9a18c3845315fc7c7609d61ed837211706e58d5c79c7b6e",
+        "Migration.QuarterFirstPhysical": "7ff46047a3f12a58359d1f3793e1709e5da366fea0be616185b40ee4a22a6676"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.Tracked.path' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.Tracked.closedAngle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.ContinuationReference",
+      "source_sha256": "336dbce65c487917eb6e66f1208046eafaec4314cec1965c088ae483ad5637a3",
+      "olean_sha256": "7afc17ef3980903eac4da4b5b9b8d76a4d2a25050c2391aa0530fcc11427b8ca",
+      "direct_imports": {
+        "Migration.ContinuationNested": "fd4a956392633d9ebb6731487808e7a3d59def8747f6a9ce9321a3af040d25cc",
+        "Migration.ContinuationTracked": "303bf6161e84d3ce1895b921fd9db9fa8c995600ad3580c7a910c21627f094cd",
+        "Migration.ContinuationLabels": "ce9b609c687e5051be0200916924861ddedd802f397328cd22e5b3b1df43fd9b"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.global_physical_interval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "d3dc33a89d08cb0c1419d2e07d6a0e0f086f08091169f2ffb89f8c70ed72a08f",
+      "olean_sha256": "0d45516fe1dd6cc6dd4190215b42889fb3581e6efb2cca93fe7f74e43413c974",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 27446 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "README.zh.md": "227001a054665454a9a49ce156bfed2582c46f087fc2e7469f7c3b1aa56d8210"
+  }
+}
