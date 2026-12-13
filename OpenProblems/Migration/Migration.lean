@@ -1,3 +1,4 @@
+import Migration.LabelFinal
 import Migration.SquareClock
 import Migration.HeightWeightFinal
 import Migration.VariationSeparation
