@@ -1,0 +1,57 @@
+{
+  "scope": "Exact rational downstream replay of supplied upper and lower bounds. Not a Lean proof.",
+  "checked": {
+    "elementary_assertions_passed": true,
+    "matched_archived_result": true,
+    "half_slabs": 454,
+    "input_sha256": {
+      "correct_early_source_integer": "154b7490036ac4f649395f20eb51247838236ab02081b7c5384cf85f285a478f",
+      "correct_early_geometry": "794e3aa94e1eb332bfd9e3aba8c8faccb1e33b2c9dc98bfcffc07e1572ad695a",
+      "curvature_caps": "5a030e22d879465f7bfd4164f3d4f14451923b0dca0197ee829e9ad46fbc90f5",
+      "jacobi_smoothing": "b9ebb53a92b83d6859f05240c60ef8bbd458735784bac0b82a1123b3ffbb12bf",
+      "riccati_certified": "54d45a016b5f1dda59e197d04fabb3b8b37211f4c9e424e0eef0cef9bd2a87f4",
+      "cheb_adapt": "1faeef9783f7c08485c2e8eb2ee37680acde0abf5c4b6bb90dda7af946fe65e6",
+      "radau_tight": "3a8fc587da3e6562291cfc8b723337be4a7d50ea564e2053b2b48f5faa5626aa"
+    },
+    "upper_decimal_convention": "All upper decimals are rationals rounded upwards.",
+    "max_abs_mean_tangent_upper": "0.00000000000000000007203794",
+    "max_guarded_legacy_g_upper": "0.00000000000000000000124730",
+    "uniform_abs_mean_tangent_cap": "1/1000000000"
+  },
+  "conditional_bounds": {
+    "L0": {
+      "source": "Final half-slab rho_high with guard, times (44/7)*(1+g_cap).",
+      "upper": "57.810405484389190801",
+      "threshold": "60",
+      "requires": "The terminal corrected reference has Y_x=rho*(T-g), with the stated metric enclosure."
+    },
+    "K": {
+      "source": "Maximum over all launch rows of (44/7)*v^2*(1+g_cap)^2/(rho_low*(1-g_cap)^5), with guarded rho_low and corrected angle derivative cap v.",
+      "peak_half_slab_zero_based": 40,
+      "integral_curvature_squared_upper": "105546.141041903257782201",
+      "upper": "324.878655873086340530",
+      "threshold": "400",
+      "requires": "The source angle and metric enclosures hold throughout each half-slab. Every restarted free flow has nonincreasing integral of squared curvature."
+    },
+    "D": {
+      "source": "P_0=0, P_(i+1)=up(exp_upper(1.005*h_i*r_i^4)*(P_i+load_i)), in L2(ds/(2*pi)). Multiply P_454 by an upper bound for sqrt(2*pi).",
+      "physical_path_normalized_upper": "0.000000340903520037844619",
+      "physical_path_unnormalized_upper": "0.000000854690356533915203",
+      "threshold": "1/200000",
+      "requires": "The normal source, moving observation time, Jacobi growth and curvature tube comparisons apply to all restarts. D is the parameter integral of the physical L2(ds) norm, not a pointwise or uniform displacement."
+    }
+  },
+  "conditional_height_test": {
+    "requires": "The endpoint enclosures, the hypotheses on each family and the moment comparisons at every join must hold for the same physical solutions. The height coordinate is 9/40 minus the original height.",
+    "alpha": 320000,
+    "Q": 600,
+    "coefficient": 336000000,
+    "log_term_numerator_upper": "240",
+    "penalty_upper": "0.006000000000000000",
+    "initial_max_upper": "6922237515891231/31250000000000000",
+    "reference_min_lower": "232167860969107647/1000000000000000000",
+    "target_reflected_upper_strict": "-1/1000",
+    "separating_line": "9/40"
+  },
+  "external_inputs": "No spatial convolutions, endpoint positions, evolution, or continuum estimates are recertified by this script. See UnforcedTube.md and Elementary/ElementaryTube.md."
+}
