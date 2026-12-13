@@ -1,3 +1,4 @@
+import Migration.ClockworkFinal
 import Migration.FluxFinal
 import Migration.LocalFinal
 import Migration.ScalarFinal
