@@ -1,0 +1,33 @@
+# 自由弹性流的长度增长
+
+[Miura–Wheeler 的第 1.2 节](https://arxiv.org/pdf/2404.12619v3#page=4)问是否存在长度增长超出 $O(t^{1/4})$ 的自由弹性流。答案是肯定的。
+
+**存在一族时空光滑的闭合浸入平面曲线，转数为零，满足纯法向的自由弹性流方程，并且**
+$$
+ \lim_{t\to\infty}\frac{L(t)}{t^{1/4}\log t}=c>0 .
+$$
+这里 $L$ 是由平面坐标的空间导数计算的周长，按完整参数周期计，允许自交。
+
+[中文证明](Research/RotatingFront/SmoothFlowExample.md) · [总定理](LengthGrowth/ActualFlow/SmoothOutcome.lean) · [公理审计](Research/RotatingFront/SmoothFlowExampleVerification.json) · [其他公开问题](../README.md)
+
+## 先核对命题
+
+1. [FreeLoop](LengthGrowth/ActualFlow/PureCurve.lean) 用正的参数速度、实值周期切角和两坐标定义浸入。列出曲率、两次弧长微分以及纯法向时间方程。
+2. [planeLength](LengthGrowth/ActualFlow/LoopMetric.lean) 积分的是 $\sqrt{X_z^2+Y_z^2}$。参数周期取 $4$。令 $z=4u$ 即得单位圆的参数表示。
+3. [smooth_growth_exists](LengthGrowth/ActualFlow/SmoothOutcome.lean) 同时断言全时间存在、两坐标在每个非负时刻联合光滑、上述正极限以及 $L\ne O(t^{1/4})$。它没有额外的存在性假设。
+
+## 证明为什么可以简化
+
+只需一个反例。选择转数零，在四分之一弧上把几何闭合化成一个终点横坐标 $q$。一次校正使 $q(0)=0$，演化方程给出 $q'=-q/2$。先在固定单位区间上对正弦频率分组，用同一不等式反复增阶，光滑后再反射。用一维常微分方程消去切向速度，最后从纯法向方程推出时空联合光滑性。
+
+[初始剖面](Research/RotatingFront/ShortShooting.md)仍使用 64 段有限证书。长期演化不需要数值时间步进。旧稿涉及任意指定转数及拐点个数的更强断言，超出上述总定理的范围。
+
+## 独立核验
+
+本目录与其他公开问题的 Lean 工程相互独立。使用项目的 Lean 4.33.1 和清单固定的依赖，在此目录运行
+
+```sh
+lake build LengthGrowth.AxiomAudit
+```
+
+本次公理审计覆盖长度项目 11,272 项声明，允许的三项标准公理是 `propext`、`Classical.choice`、`Quot.sound`。较早版本的进度记录留作对照。

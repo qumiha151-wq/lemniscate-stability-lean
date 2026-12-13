@@ -292,10 +292,10 @@ $$
 最后反射。$w,F,X_2$ 在左端奇、右端偶，$\theta$ 左偶右奇，$A,X_1$ 在两端均奇，式 (7) 正是 $X_1$ 在右端所需的条件。由[反射拼接](../../LengthGrowth/ActualFlow/ArcMirrorSmooth.lean)与[两端同奇偶的情形](../../LengthGrowth/ActualFlow/ArcFold.lean)，$X$ 是 $4$ 周期的[光滑浸入](../../LengthGrowth/ActualFlow/LoopSpace.lean)，$|X_z|=\ell$。实值角 $\theta$ 本身也有周期 $4$，故转数为零。[速度方程](../../LengthGrowth/ActualFlow/LoopTime.lean)在接缝处仍成立。
 
 分段核对时，只要两个符号。把 $z$ 写成 $2k+y$，$0\le y<2$。若 $y\le1$，令 $r=y,d=1$，否则令 $r=2-y,d=-1$。记 $\sigma=(-1)^k$。以 $r$ 处的值为右端，则
-$
+$$
  (X_1,X_2,\theta,w,F,A)(z)
  =(dX_1,\sigma X_2,\sigma d\theta,\sigma w,\sigma F,dA)(r).
-$
+$$
 例如 $\sin\theta$ 取得因子 $\sigma d$，$\cos\theta$ 不变。这就解释了两坐标的速度公式为何与[同一组符号](../../LengthGrowth/ActualFlow/LoopCell.lean)相容。
 
 ## 7. 物理时间和实际周长
@@ -365,9 +365,9 @@ $$
 最后[重选时间原点](../../LengthGrowth/ActualFlow/SmoothRestart.lean)，取 $\widetilde\gamma(t,u)=\gamma(t+1,u)$。这使得初始时刻也处在光滑区域内。因为 $(t+1)^{1/4}/t^{1/4}\to1$ 且 $\log(t+1)/\log t\to1$，极限常数不变。
 
 **与单位圆参数的对应。** 定理使用实轴上的 $4$ 周期表示。写 $S^1=\mathbb R/\mathbb Z$，取 $\Gamma([u],t)=\widetilde\gamma(t,4u)$。因周期性，这与代表元的选取无关。切向导数与参数速度同时乘 $4$，弧长微分及纯法向速度不变。周长按一整个参数周期计，包含覆盖重数，
-$
+$$
  \int_0^1|\partial_u\Gamma|\,du=\int_0^4|\partial_z\widetilde\gamma|\,dz.
-$
+$$
 实值转角在一周期的增量为零，故总有向曲率为零。
 
 ## 核验范围
