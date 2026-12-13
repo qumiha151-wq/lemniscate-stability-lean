@@ -1,0 +1,594 @@
+{
+  "base_commit": "cb7ff249f68d4f8e46d4abd710b0569ccfcc7988",
+  "previous_declarations": 27541,
+  "audited_declarations": 27895,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.VariationInverse",
+      "source_sha256": "9178b946fc616ebebaeeb1a27082a47db2e40db6392eb901d3d14da0f71e8553",
+      "olean_sha256": "13297171ecdae44e2a92d59506431d6e1dc2a52b5bf773ca3746c8cb6007a91b",
+      "direct_imports": {
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff": "c2aec675b92ba90fd9d6ab571c1dbccfc27b42b4e3ae675c619b63bda1cb3d95",
+        "Mathlib.Analysis.Normed.Ring.Units": "350c73676c85830cf4967df98d1642edb879dac7e553ab252ed87e68fe95b1b1"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.smooth_local_inverse_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.smooth_local_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationTimeInverse",
+      "source_sha256": "91a41c500b6b99f18c6e6a955b57610bec1ab5f8425f72b215cb047789976d5c",
+      "olean_sha256": "8477a2e12147701a5bf7e3197f2b215948c662e023ebc17ff0d7696f37f8069d",
+      "direct_imports": {
+        "Migration.VariationInverse": "13297171ecdae44e2a92d59506431d6e1dc2a52b5bf773ca3746c8cb6007a91b",
+        "Mathlib.Analysis.Calculus.Deriv.Prod": "66369efaa1b71bc9d13e274caeb77be69d482e6a4dcd2a030a05db88e6ac7863"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.smooth_clock_inverse' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationClock",
+      "source_sha256": "e647dd2527308e826e26419d4b858f27f8b2df763d2cf3b90f1d19ddb5c51003",
+      "olean_sha256": "3896be061498e91943f367de3a6094dbcac176e953aa70a5c4acd24af84dbf17",
+      "direct_imports": {
+        "Migration.VariationTimeInverse": "8477a2e12147701a5bf7e3197f2b215948c662e023ebc17ff0d7696f37f8069d",
+        "Migration.ContinuationCanonical": "1588f60c6c79473eb9398e2515fe837fc353a8c4a09a2292028f39f55737ce36"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.family_clock' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationLinear",
+      "source_sha256": "78c617c40b9cbd32f9841fabb25043f3b87699cc7a2928dc3acb2d2f046c754d",
+      "olean_sha256": "e5f5db38488f79f0f981430933c17fb0629d8f75628d7b3c8b4954236e0df915",
+      "direct_imports": {
+        "Migration.ContinuationGlobal": "a6fbdf567a9686f38491b1794be23c61306aa25e13e892fe8c1ed3c6c4bce628"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.heat_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.lift_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationStep",
+      "source_sha256": "de998a5db697727a81e61326bf9705c5ca8399b0624aeaa188d0d1a94293264f",
+      "olean_sha256": "1d0ceaf9813a6878bc4924fd77b9016cba8c39e4f8f9e07f2acd9d45eb58d525",
+      "direct_imports": {
+        "Migration.ContinuationGlobal": "a6fbdf567a9686f38491b1794be23c61306aa25e13e892fe8c1ed3c6c4bce628"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.launch_available' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.LaunchStep.solve_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.LaunchStep.solve_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationOperators",
+      "source_sha256": "892bdabdf3cda66afd22973aad4488177ba5ccc7eaa85664dba8ff8772229f60",
+      "olean_sha256": "1c8ef506d1e276eead571237437ad69d9f87b852de8940ecdee76eea25cb719d",
+      "direct_imports": {
+        "Migration.RestartDuhamelNonlinearity": "3d306e7005a5a9d2474fdd75be25889cc78a7546edae68990ccc671ce41b7893",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations": "36077d461cce4413593b090ee1b0f89c606e2ed60e0cc5fc187d5a0a698ae836",
+        "Mathlib.Analysis.Normed.Operator.Bilinear": "2112ecd8feac8b5082fb57eb1ef93e940037c40313a222e241c844085a87e4cb"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.rhs_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationShift",
+      "source_sha256": "ba995aa6363f1798d3f110f2a83c442a0328a2499f21f5696358b922ece20113",
+      "olean_sha256": "78fd4a865156bb1e270b238b9b7af11c5dbc2d2b5e3084fd2ec021dfaa2e4330",
+      "direct_imports": {
+        "Migration.RestartFieldProduct": "462554436e7d043c42139474d8eee1914db8873b7f59840fc6fb45ab2a93f665"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.shift_picard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.reconstructedAngle_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationSolution",
+      "source_sha256": "a65b60fbdf622afdd32363a75954a72538ddf21207a9b83a495114d5e72a5c42",
+      "olean_sha256": "fc548af45b2e9ba15a93a4385dafab036774a7d7ea84c516ba304762236fc03d",
+      "direct_imports": {
+        "Migration.VariationLinear": "e5f5db38488f79f0f981430933c17fb0629d8f75628d7b3c8b4954236e0df915",
+        "Migration.VariationStep": "1d0ceaf9813a6878bc4924fd77b9016cba8c39e4f8f9e07f2acd9d45eb58d525",
+        "Migration.VariationOperators": "1c8ef506d1e276eead571237437ad69d9f87b852de8940ecdee76eea25cb719d",
+        "Migration.VariationInverse": "13297171ecdae44e2a92d59506431d6e1dc2a52b5bf773ca3746c8cb6007a91b",
+        "Migration.VariationShift": "78fd4a865156bb1e270b238b9b7af11c5dbc2d2b5e3084fd2ec021dfaa2e4330"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.LaunchStep.solve_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.LaunchStep.solve_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationReadout",
+      "source_sha256": "0e8d437636d48a3850b03b8830e2d7a9bf73ac4570127daefeb413357764cdaa",
+      "olean_sha256": "5cf710080f0f0de87239ee0a76cb191f76c572454f288177e53a9aba59c28c97",
+      "direct_imports": {
+        "Migration.RestartFieldDifferential": "b97e997b78d59ceb09b0d8610782dc61bacbf403c9df11d105d9a1b448712b2e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.dataAt_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.readPath_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.readPath_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationTrace",
+      "source_sha256": "c34476623ce5b0141812188a72ebc07be0559e98fa96db554ea2bc28f4027684",
+      "olean_sha256": "5eb655eddd125d7bc0026534954cdcaf3fb98b099c5b8802ebb7301853e80762",
+      "direct_imports": {
+        "Migration.VariationReadout": "5cf710080f0f0de87239ee0a76cb191f76c572454f288177e53a9aba59c28c97",
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.dataAt_native' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationNative",
+      "source_sha256": "ad099aca87812a07e218b94fde447fba7e166130e0a3c8ef7faed48a45f37ae2",
+      "olean_sha256": "303bc944302885d95d870b61b5545f24c84afc441ee043e52b9da8e18fa39065",
+      "direct_imports": {
+        "Migration.VariationSolution": "fc548af45b2e9ba15a93a4385dafab036774a7d7ea84c516ba304762236fc03d",
+        "Migration.VariationTrace": "5eb655eddd125d7bc0026534954cdcaf3fb98b099c5b8802ebb7301853e80762",
+        "Migration.ContinuationUnique": "cfb3f55576297c0e230c87eb77d3617bd00fa043fbc530cdcf55770d535d19e9"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.actual_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationTraceMap",
+      "source_sha256": "48017dda6aabe8ff8ba93b6ecc2ddd05af22c2debb4e3209d439ba16876582e5",
+      "olean_sha256": "ceed86ce5de09fc73a20f51fe117611704de2d19f3360579e0bd6705ad756b6a",
+      "direct_imports": {
+        "Migration.VariationReadout": "5cf710080f0f0de87239ee0a76cb191f76c572454f288177e53a9aba59c28c97"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.tracePath_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.tracePath_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationRestart",
+      "source_sha256": "16019760ab0a9fbf1a771cfa702c66541d35d613a884f4759a3aaf35d7745a78",
+      "olean_sha256": "c0ee3719fee14242cbb8cc16e5427f15db263015dc21792bdf920ebe821e55b3",
+      "direct_imports": {
+        "Migration.VariationNative": "303bc944302885d95d870b61b5545f24c84afc441ee043e52b9da8e18fa39065",
+        "Migration.VariationTraceMap": "ceed86ce5de09fc73a20f51fe117611704de2d19f3360579e0bd6705ad756b6a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.datum_bounded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.step_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationClamped",
+      "source_sha256": "988b1432555738b31ede3d3f5b6cfc6c2c5e9e621c7855fd59959af0a16a5845",
+      "olean_sha256": "770c5de78b6e5ab9e70872e22e3aef12d0389672f314dbc23f4bf7597d88abf2",
+      "direct_imports": {
+        "Migration.VariationReadout": "5cf710080f0f0de87239ee0a76cb191f76c572454f288177e53a9aba59c28c97"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.clampPath_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.flatData_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.atTime_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationJoin",
+      "source_sha256": "fa091fb84f7afea65fa82baa1aa88180b7fd67e8b486db119603d5ca7500e266",
+      "olean_sha256": "dd938964802c07315021bfa88a5556892e5c8ddc6c4297aa64b2ed7081ab5ab0",
+      "direct_imports": {
+        "Migration.VariationRestart": "c0ee3719fee14242cbb8cc16e5427f15db263015dc21792bdf920ebe821e55b3",
+        "Migration.VariationClamped": "770c5de78b6e5ab9e70872e22e3aef12d0389672f314dbc23f4bf7597d88abf2"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.advance_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.records.advance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationObserve",
+      "source_sha256": "ef5ee99a8ed5112237d3ba7a2a2e033e9471bdd0fea72faab3cd55aee9787613",
+      "olean_sha256": "1062115b251e03c396239f48d7f6e08bdc56483645188fc21c44985b8479e44e",
+      "direct_imports": {
+        "Migration.VariationReadout": "5cf710080f0f0de87239ee0a76cb191f76c572454f288177e53a9aba59c28c97",
+        "Migration.VariationLinear": "e5f5db38488f79f0f981430933c17fb0629d8f75628d7b3c8b4954236e0df915",
+        "Migration.VariationShift": "78fd4a865156bb1e270b238b9b7af11c5dbc2d2b5e3084fd2ec021dfaa2e4330",
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.readData_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.readData_dataAt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.observe_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationHistory",
+      "source_sha256": "d3aebb227f42f31c1020d2c222e88dacaf2b67d6e0eff9a251fcee9f10f2ce0f",
+      "olean_sha256": "472590345a57ad174de4cf8a1fd5a2c9f4304012e0bcd08c9360f9193c1d80a9",
+      "direct_imports": {
+        "Migration.VariationJoin": "dd938964802c07315021bfa88a5556892e5c8ddc6c4297aa64b2ed7081ab5ab0",
+        "Migration.VariationObserve": "1062115b251e03c396239f48d7f6e08bdc56483645188fc21c44985b8479e44e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.smooth_history' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.smooth_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationCurry",
+      "source_sha256": "273ab5cc2633e61622ffc605b0a21b31eee0d7d83ad1d9c7b2192f39b08af779",
+      "olean_sha256": "37855a4237ec4ff6c2e0ea2c2b27dfd3298f6ca7acd63e11b9541d7801fac46b",
+      "direct_imports": {
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa",
+        "Mathlib.Analysis.Calculus.MeanValue": "adabdacc0c2946ac83aa8303afe0be0d97173c101fcb4bffb229b95b20207c48",
+        "Mathlib.Analysis.Normed.Operator.Bilinear": "2112ecd8feac8b5082fb57eb1ef93e940037c40313a222e241c844085a87e4cb"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.smooth_on_compact_parameter' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationJets",
+      "source_sha256": "0e422c97ff93ca8c2d8ac6e8ce47173340022ce21feddbe2940a7667dc2dd63e",
+      "olean_sha256": "db49ad79569cad02471b416c64576ba49527aef31b6932594e1e12b1759ecd53",
+      "direct_imports": {
+        "Migration.VariationHistory": "472590345a57ad174de4cf8a1fd5a2c9f4304012e0bcd08c9360f9193c1d80a9",
+        "Migration.VariationCurry": "37855a4237ec4ff6c2e0ea2c2b27dfd3298f6ca7acd63e11b9541d7801fac46b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Regular.continuous_joint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Regular.continuous_time' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationPartial",
+      "source_sha256": "2e6dc6502bd42da2e13356f455bc7b8eb7a71367c29f42386a30010a3ea3ced6",
+      "olean_sha256": "cb8ce99b8ecd2cf92d9e19d3d85e193566d9ec493fa0932b444989bc0144efcc",
+      "direct_imports": {
+        "Migration.VariationJets": "db49ad79569cad02471b416c64576ba49527aef31b6932594e1e12b1759ecd53"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.partialAlong' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Regular.slice_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationExtract",
+      "source_sha256": "31e65b0bd1187b962987a4298621d8e5e62eabd09fcc321264c70087baeb5408",
+      "olean_sha256": "ae40d4f55b65119ce0adaa2a5e3e30649fb17951881a08a256abd6f52237b32a",
+      "direct_imports": {
+        "Migration.ContinuationHorizon": "ed07a310ab470339765dd38bcf023ab926a9357d58931fa20d36ce38d0d3c0fa",
+        "Migration.AngularRealLaw": "69e1d5f4b99c7d5a561c1001fea11414a940b2b87e26c6b709c21eb3c400fe29"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.extractData_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationTranslate",
+      "source_sha256": "d793ddfe036b1c0eb29bf3a3c8abca5b05765d3179715ef5d3f6883ac33fe741",
+      "olean_sha256": "1b39573fde1df9967a6f93230942402786266c62f9548238aa710a5def660c59",
+      "direct_imports": {
+        "Migration.VariationShift": "78fd4a865156bb1e270b238b9b7af11c5dbc2d2b5e3084fd2ec021dfaa2e4330",
+        "Migration.VariationTrace": "5eb655eddd125d7bc0026534954cdcaf3fb98b099c5b8802ebb7301853e80762"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.shiftData_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.realData_shift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationInputs",
+      "source_sha256": "989f1338f6b9c0fac50581b691e87eb20846b3b743e5c687a76832738b6497fe",
+      "olean_sha256": "4181755b9ccb188824239d640c8ba2d4bf51924c168ad7aaf632a6ca7e4c420e",
+      "direct_imports": {
+        "Migration.VariationCurry": "37855a4237ec4ff6c2e0ea2c2b27dfd3298f6ca7acd63e11b9541d7801fac46b",
+        "Migration.VariationExtract": "ae40d4f55b65119ce0adaa2a5e3e30649fb17951881a08a256abd6f52237b32a",
+        "Migration.VariationTranslate": "1b39573fde1df9967a6f93230942402786266c62f9548238aa710a5def660c59"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.smooth_family_jet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.shifted_initial_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationShiftSmooth",
+      "source_sha256": "7c0555e9cb6434b996f4455cd651a52e3afbac2b682edb5e8a9ff523484286d7",
+      "olean_sha256": "08c1a5f68f2c8657ff198446ffc365f698e1dd0f02dbf7c3be1eac515b3fb80b",
+      "direct_imports": {
+        "Migration.VariationShift": "78fd4a865156bb1e270b238b9b7af11c5dbc2d2b5e3084fd2ec021dfaa2e4330",
+        "Migration.AngularMomentData": "8c43ab07fd5e08793749bc49889e256a870cad66c5bce7256e88fd9a05b9c5dc",
+        "Migration.RestartFieldDifferential": "b97e997b78d59ceb09b0d8610782dc61bacbf403c9df11d105d9a1b448712b2e"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.shiftData_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationRegular",
+      "source_sha256": "ff3bfb7f12de75ddeb50800fe31c9dc95c70d3bb93558a86cfe440244ecef4b6",
+      "olean_sha256": "d462de9514948c87791a111804109471246b7764e105f2b963759a34e4395557",
+      "direct_imports": {
+        "Migration.VariationJets": "db49ad79569cad02471b416c64576ba49527aef31b6932594e1e12b1759ecd53",
+        "Migration.VariationInputs": "4181755b9ccb188824239d640c8ba2d4bf51924c168ad7aaf632a6ca7e4c420e",
+        "Migration.VariationShiftSmooth": "08c1a5f68f2c8657ff198446ffc365f698e1dd0f02dbf7c3be1eac515b3fb80b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.family_regular' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.shifted_path_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationSpace",
+      "source_sha256": "e0361b0c52967b3afb206e4498c13609b358e8a0783c191625cc913c0a72b0b4",
+      "olean_sha256": "9a752d971dfb78e1ce63baac5c364c245b9ada5cf995b017f1e73600b1c6d429",
+      "direct_imports": {
+        "Migration.VariationPartial": "cb8ce99b8ecd2cf92d9e19d3d85e193566d9ec493fa0932b444989bc0144efcc",
+        "Migration.VariationRegular": "d462de9514948c87791a111804109471246b7764e105f2b963759a34e4395557"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.jetX' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationAlgebra",
+      "source_sha256": "b787c69c4eec88a49197d8c03c68cf24781c61e03bb83331b19c442a8ae3cd86",
+      "olean_sha256": "030aee118f9608d9e430b5e65545f05ec60052cf8d13ef74499dc25b9db75d7f",
+      "direct_imports": {
+        "Migration.VariationJets": "db49ad79569cad02471b416c64576ba49527aef31b6932594e1e12b1759ecd53"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.pow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.mul' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.div_const' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationJoint",
+      "source_sha256": "3b2838993b9099f3b40b4dc3f042a621d4998f6b9bc93de66b32e42586f7af38",
+      "olean_sha256": "202c67506686a1834c26026d3995eef06bbc5ec0125cab1b9ef63729c7c40297",
+      "direct_imports": {
+        "Migration.VariationPartial": "cb8ce99b8ecd2cf92d9e19d3d85e193566d9ec493fa0932b444989bc0144efcc",
+        "Migration.VariationAlgebra": "030aee118f9608d9e430b5e65545f05ec60052cf8d13ef74499dc25b9db75d7f",
+        "Mathlib.Analysis.Calculus.FDeriv.Partial": "c6c108d0c102348939e478bbc693e940950f949ae23031f501c61923ac15003c"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.joint_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationSpatialIntegralBase",
+      "source_sha256": "fb42768f5139fe74b573d2890d8a4c130fabcf7fa1368e6a1aad5422b62ec185",
+      "olean_sha256": "1d42d7bb53ae56db4ad0de45a4638b16b296e83f9099c09485caa28a21f1a9fe",
+      "direct_imports": {
+        "Migration.VariationJets": "db49ad79569cad02471b416c64576ba49527aef31b6932594e1e12b1759ecd53"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Regular.spatialIntegral' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationSpatialIntegral",
+      "source_sha256": "e2a8466fc82135f5b7b857f38cbabfc3d31af88191a5207ec7e19b3e3eaa56db",
+      "olean_sha256": "efe187b9c39d05892235aa7259cd0bae4b39677d017e5fd472ef8b62af879ec6",
+      "direct_imports": {
+        "Migration.VariationSpatialIntegralBase": "1d42d7bb53ae56db4ad0de45a4638b16b296e83f9099c09485caa28a21f1a9fe"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.primitiveX' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.meanXParam' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationBootstrap",
+      "source_sha256": "fd911e51bf362491e82ad36ada4b244d419ec118230fbb51485c2c20ac57c9d5",
+      "olean_sha256": "e3fd4433ae5a0c1e7c19843bac85c3747d51eb5fcb08ad25a187578a633af736",
+      "direct_imports": {
+        "Migration.VariationSpace": "9a752d971dfb78e1ce63baac5c364c245b9ada5cf995b017f1e73600b1c6d429",
+        "Migration.VariationJoint": "202c67506686a1834c26026d3995eef06bbc5ec0125cab1b9ef63729c7c40297",
+        "Migration.VariationSpatialIntegral": "efe187b9c39d05892235aa7259cd0bae4b39677d017e5fd472ef8b62af879ec6"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.family_jets' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.family_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationComplex",
+      "source_sha256": "cb035547b73b17f10ada8673a656b837e4b7bcf05890a886cf979ceba9f8500f",
+      "olean_sha256": "0d24be3b534cabe19900cf48a2a87e87483fb827c6c59be86c1c190ea220e1fc",
+      "direct_imports": {
+        "Migration.VariationBootstrap": "e3fd4433ae5a0c1e7c19843bac85c3747d51eb5fcb08ad25a187578a633af736"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.PlaneJets.space' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.plane_joint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationTimeIntegral",
+      "source_sha256": "f98d2dd5aa0c62a69c08aba1a0d0149e42b47d9ee1c082809a76c69c02bd7260",
+      "olean_sha256": "e30f2619af4087582bb7057e0e2439f3d7fffaddc88f70bfcf4de0a310148726",
+      "direct_imports": {
+        "Migration.VariationAlgebra": "030aee118f9608d9e430b5e65545f05ec60052cf8d13ef74499dc25b9db75d7f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.primitiveT' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.frozen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.relabel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationFunctions",
+      "source_sha256": "09c12d9770679d034fd3ed1599630d449c0e249c43bc921de3c9f542be4abc89",
+      "olean_sha256": "41ab4b3576208661c60a9fe9ef4005884c344609d1b3b5793e7fcddfbca3c39b",
+      "direct_imports": {
+        "Migration.VariationAlgebra": "030aee118f9608d9e430b5e65545f05ec60052cf8d13ef74499dc25b9db75d7f",
+        "Mathlib.Analysis.SpecialFunctions.Exponential": "af44ef6136e462f2b0c5004e193ace55de1e111927593126ceb71d1a290cb8b8",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv": "f873c4d301d0e7d160de9405b772d468093b94d31db0e8e300bce62b7e9a57a5"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.exp' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.sin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.cos' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationPlane",
+      "source_sha256": "0d850c53acad4a692a00377a2cf27765e1f639556dd967bce815301c48d04355",
+      "olean_sha256": "8131d96ed27749ea63d4782802d58df0122dccb1acca0fe08217f10103696e1b",
+      "direct_imports": {
+        "Migration.VariationComplex": "0d24be3b534cabe19900cf48a2a87e87483fb827c6c59be86c1c190ea220e1fc",
+        "Migration.VariationTimeIntegral": "e30f2619af4087582bb7057e0e2439f3d7fffaddc88f70bfcf4de0a310148726",
+        "Migration.VariationFunctions": "41ab4b3576208661c60a9fe9ef4005884c344609d1b3b5793e7fcddfbca3c39b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.PlaneJets.time' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Jets.native_velocity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationPosition",
+      "source_sha256": "bb6d337ebd883e93a29f5b44a9db10f7ab4da911ab01645f9219f89222e9a9e7",
+      "olean_sha256": "001f08c4db1af05fcc82f42dadda46b62927d74ae3b6602fb6ea8e301e0fd209",
+      "direct_imports": {
+        "Migration.VariationPlane": "8131d96ed27749ea63d4782802d58df0122dccb1acca0fe08217f10103696e1b",
+        "Migration.ContinuationMean": "51729027fc1f6f83d11d777bc4b58aa7b78815a131ef7551b317d9d4ad4d6202"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.native_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.runTime_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationPhysical",
+      "source_sha256": "a0fb4cf556640417f750a35cf1e7671e5b41ac2c5ff2d926d65a90a932429756",
+      "olean_sha256": "85b75ff93f9b9e14e05f15b7b52c97427907e3ed7b610c034ddb324422cbf28b",
+      "direct_imports": {
+        "Migration.VariationClock": "3896be061498e91943f367de3a6094dbcac176e953aa70a5c4acd24af84dbf17",
+        "Migration.VariationPosition": "001f08c4db1af05fcc82f42dadda46b62927d74ae3b6602fb6ea8e301e0fd209"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.on_common_clock' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationScheduleBase",
+      "source_sha256": "5b32db44085ac286698d7ab4f7225ccaad3a304d0f32e2087e5a1cca14657cdb",
+      "olean_sha256": "d61a63c538261a402b805bfd519d041e8f07099007fb69d32c827905ba40f74a",
+      "direct_imports": {
+        "Migration.ContinuationExtend": "851686545992e0e2b9abaa8312ad5bf32543bec4e6e4d806d382523a956f5231",
+        "Migration.ContinuationEnvelope": "0ac2b02c61e4924ef3bf2de38ff8e864a8eb39aa99f4cfe104641593d6bf4bf1",
+        "Migration.ContinuationEnergyCap": "dd21a9352b6a6b6a79a4c5017b7c472678958015e010e57bc08062ec2a3e3a4f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.schedule_energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.launch_to_time' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationSchedule",
+      "source_sha256": "7b8b03d08163eea153291f62eae14f6d47660249d4f72eb6ca6218f245161176",
+      "olean_sha256": "5bb60c99984e060e07e90d5616aed96de0a4264d7dea6af9c6b827a3744ac870",
+      "direct_imports": {
+        "Migration.VariationScheduleBase": "d61a63c538261a402b805bfd519d041e8f07099007fb69d32c827905ba40f74a",
+        "Migration.VariationRestart": "c0ee3719fee14242cbb8cc16e5427f15db263015dc21792bdf920ebe821e55b3",
+        "Migration.QuarterTraceJets": "014db9fd1a78ddc7a82ec037aaedaa05587bbdc77bab85496002f5d374dc038a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.phaseEnergy_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.PhasePath.schedule' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationCutoff",
+      "source_sha256": "f1beef22aa249f0dc5f20cdf2d298dddf1c433ae71b953b247715f0ebae7fec6",
+      "olean_sha256": "fffc1f399794354e53cd0c4bd631d6fbf27151de28e4b088ad5b88c57dd819b0",
+      "direct_imports": {
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct": "0a809e6e1feee95ad2f4a398bc01ceb65a0b9f11d280cd86c21ff6215bb2eb81"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.local_cutoff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationCommon",
+      "source_sha256": "f00c28a570d65f9bf81b3cb8a965bda4ec840020949a64799cad225d084b0460",
+      "olean_sha256": "14e7d362840e45d509e1afcd24904e9992853fc013d083b494f8ab4fd979c082",
+      "direct_imports": {
+        "Migration.VariationSchedule": "5bb60c99984e060e07e90d5616aed96de0a4264d7dea6af9c6b827a3744ac870",
+        "Migration.VariationInputs": "4181755b9ccb188824239d640c8ba2d4bf51924c168ad7aaf632a6ca7e4c420e",
+        "Migration.VariationCutoff": "fffc1f399794354e53cd0c4bd631d6fbf27151de28e4b088ad5b88c57dd819b0"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.common_launch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationGlobal",
+      "source_sha256": "278b556463e5d2a3945ba4cbb528a25c9abd4574bb5d9430c2293852e15cba9f",
+      "olean_sha256": "52de6de11deb84e3b930e090cd901376d28b5d801f64d8ab04680dc2ab6368ef",
+      "direct_imports": {
+        "Migration.VariationPhysical": "85b75ff93f9b9e14e05f15b7b52c97427907e3ed7b610c034ddb324422cbf28b",
+        "Migration.VariationCommon": "14e7d362840e45d509e1afcd24904e9992853fc013d083b494f8ab4fd979c082",
+        "Migration.ContinuationOrbit": "15ad30d7eea91db7a249fccd0f238b5b1e9bda13aa9d621e20384f0f9c502ebb"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.smooth_of_representation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.global_family' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationImmersion",
+      "source_sha256": "1f65a0dc7b59a7637c27186e118e1ff9497effd5ec48e887d7ffd6da89c832fe",
+      "olean_sha256": "bb73497e35dae59d1595e1b9b97065241019450ce8a613aadfbe5e4882962835",
+      "direct_imports": {
+        "Migration.PhysicalTimeJacobi": "a63ffc1bdfa8fbc73df06e38447231277c7327f1e56babeb836c614c3c16f39a",
+        "Migration.ContinuationOrbit": "15ad30d7eea91db7a249fccd0f238b5b1e9bda13aa9d621e20384f0f9c502ebb"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.as_immersion_full' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.as_immersion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationSingle",
+      "source_sha256": "89e0ec845ef5607c90acc73ec0c2c196340bc2c264631046ffc3bfdf0427abce",
+      "olean_sha256": "661e89cdb0916d023ac6fc5e8885db9730a6d107c46f92f2d312560b73800f7b",
+      "direct_imports": {
+        "Migration.VariationGlobal": "52de6de11deb84e3b930e090cd901376d28b5d801f64d8ab04680dc2ab6368ef",
+        "Migration.VariationImmersion": "bb73497e35dae59d1595e1b9b97065241019450ce8a613aadfbe5e4882962835"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.single_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.smooth_before_label' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationUniform",
+      "source_sha256": "55fbe3eb05d075e13ba4f00b008ae4a6f1cde1270b460510bbbc96f614528a5f",
+      "olean_sha256": "abc47dff40d8a5e57a24ef8b51cf548091ea22f16b30a2643d48ca312cb155db",
+      "direct_imports": {
+        "Migration.ContinuationOrbit": "15ad30d7eea91db7a249fccd0f238b5b1e9bda13aa9d621e20384f0f9c502ebb",
+        "Migration.ContinuationPosition": "5d28bae52082c0a059e95a5d028981ed34e978774e019bbe979cb47a3572e739",
+        "Migration.VariationScheduleBase": "d61a63c538261a402b805bfd519d041e8f07099007fb69d32c827905ba40f74a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.uniform_native' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.uniform_time' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationBundle",
+      "source_sha256": "6649a75cfb1740628a948af860a3a4acec4c37878fe440dd2741c25e48dd37a3",
+      "olean_sha256": "9ebe26f87a7bf5de55d40b22711bf9615f36d95ffa666aa0e55fcd2f6a9faea7",
+      "direct_imports": {
+        "Migration.VariationSingle": "661e89cdb0916d023ac6fc5e8885db9730a6d107c46f92f2d312560b73800f7b",
+        "Migration.VariationUniform": "abc47dff40d8a5e57a24ef8b51cf548091ea22f16b30a2643d48ca312cb155db"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.construct_evolution' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationJacobi",
+      "source_sha256": "2294f4251d9858155eb3e9cf0f73961d37008fcf7cfb81a699081da2303d9fa5",
+      "olean_sha256": "87ee38483d554d7aee430ef5a11c65bf0275c916a820dfe0aa3d2fbe18e1a7dd",
+      "direct_imports": {
+        "Migration.VariationBundle": "9ebe26f87a7bf5de55d40b22711bf9615f36d95ffa666aa0e55fcd2f6a9faea7",
+        "Migration.AngularHeatGauge": "14fee1f8afac016758d4bb1239c46a1ccbc081c7e3e029c51ed08736e50a23ac"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Evolution.jacobi' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Evolution.native_jacobi' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationTop",
+      "source_sha256": "b89c7ce9c43e577292f4f2a1dd25e02f8df87c637b244509045b16c95433cd37",
+      "olean_sha256": "545783c8bc9dacef54ed75dfe58c11df09273603012536e155b86a5ef5d6de91",
+      "direct_imports": {
+        "Migration.VariationImmersion": "bb73497e35dae59d1595e1b9b97065241019450ce8a613aadfbe5e4882962835",
+        "Mathlib.Analysis.Calculus.LocalExtr.Basic": "92fcd6d39810c2b56670bb7bdd16b88be561da48c6b6eb6bae954e7c82af3277"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.at_top' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.normal_im_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationSlope",
+      "source_sha256": "4e887e420d27acae0bc41b2f95771109ee3a8daaf63524b53f8ba7aba23e0b9d",
+      "olean_sha256": "d6b2a544f94a810802685ca1682164dee6cbe13382762b3408bdd6a2239a5a98",
+      "direct_imports": {
+        "Migration.VariationJacobi": "87ee38483d554d7aee430ef5a11c65bf0275c916a820dfe0aa3d2fbe18e1a7dd",
+        "Migration.VariationTop": "545783c8bc9dacef54ed75dfe58c11df09273603012536e155b86a5ef5d6de91",
+        "Migration.PhysicalRestart": "3236e82d15a5fa587927397887f27bbb6e8c0474bf223fd1755519f4a8fca24b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Evolution.top_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationMaximum",
+      "source_sha256": "f76aa0255400e9290ccaf64dcbad9d23e60611e576afb87e06aa527c41f6dd34",
+      "olean_sha256": "c66e5c06c58c8ef91b7388b2305902d253ec2906866d150ad8ec22c436cbcbc3",
+      "direct_imports": {
+        "Migration.ContinuationOrbit": "15ad30d7eea91db7a249fccd0f238b5b1e9bda13aa9d621e20384f0f9c502ebb",
+        "Mathlib.Analysis.Calculus.Deriv.Slope": "4f88cec28e8c9d982de0e2666930736ded9d16d0509ab194c6fdda7e92ce35fa"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.height_barrier' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationBarrier",
+      "source_sha256": "cbea3963dade79767e3531d06641d2bdd13e98b04e32b1fc29efeb9aef63276f",
+      "olean_sha256": "abbd09abe72c3d45110636ccbbbf237db72758e03c3fc657a9dcbe80a0b916cd",
+      "direct_imports": {
+        "Migration.VariationSlope": "d6b2a544f94a810802685ca1682164dee6cbe13382762b3408bdd6a2239a5a98",
+        "Migration.VariationMaximum": "c66e5c06c58c8ef91b7388b2305902d253ec2906866d150ad8ec22c436cbcbc3"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Evolution.compare_height' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationBoundary",
+      "source_sha256": "f6587b5b90a9419b7590c281dfd377a64ffdc79f93892c32710a0f18386b96dd",
+      "olean_sha256": "462f670362e6ae58a7b75faae516d8817cd5072af53fde9c62ca2869c416a51a",
+      "direct_imports": {
+        "Migration.VariationClock": "3896be061498e91943f367de3a6094dbcac176e953aa70a5c4acd24af84dbf17"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.continuous_clock' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationClosed",
+      "source_sha256": "b0dae5ad74dbdf5d7478337b568175b6fd74f93a7526109d9a185f98c5177d8a",
+      "olean_sha256": "7e9c9721c12924215e28f2c06eae091efa238ead3f0f34b74cc912a75840342a",
+      "direct_imports": {
+        "Migration.VariationGlobal": "52de6de11deb84e3b930e090cd901376d28b5d801f64d8ab04680dc2ab6368ef",
+        "Migration.VariationBoundary": "462f670362e6ae58a7b75faae516d8817cd5072af53fde9c62ca2869c416a51a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.on_closed_clock' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.continuous_of_representation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationTransfer",
+      "source_sha256": "1cc516dfadd54fea536530f915f357c9d43c9541f5a2f9e2af4ae911564deffb",
+      "olean_sha256": "fbc7592087ac8ee34d3b288d5d9cde1914dd1123c4c3b37763c1118478345796",
+      "direct_imports": {
+        "Migration.VariationBarrier": "abbd09abe72c3d45110636ccbbbf237db72758e03c3fc657a9dcbe80a0b916cd",
+        "Migration.VariationClosed": "7e9c9721c12924215e28f2c06eae091efa238ead3f0f34b74cc912a75840342a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.from_launch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.FromLaunch.support' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.FromLaunch.support_abs' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationActual",
+      "source_sha256": "bd80c491e4df75a7c5645b97f23bd04cd68d532c5f23f7b9f3d482d6080ce60a",
+      "olean_sha256": "041a6e8fc638a44bfac1f932fb77b9428546befb856c746eea6d64c960693464",
+      "direct_imports": {
+        "Migration.VariationSingle": "661e89cdb0916d023ac6fc5e8885db9730a6d107c46f92f2d312560b73800f7b",
+        "Migration.ContinuationActual": "dc8be88a57d12e74f9f91d68e0815bdb45be1af26e344bd5b02b13abd12dcaf6"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.RealizesPhase.joint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.actual_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.VariationSeparation",
+      "source_sha256": "e290339c6f279ac669e1db44780ba5c00374ad208519cda167c23fc02530f08d",
+      "olean_sha256": "41fe5710e2912ba8b91cf2088aa1640481d9cf0a7e0ea129dad06be1995b2943",
+      "direct_imports": {
+        "Migration.VariationTransfer": "fbc7592087ac8ee34d3b288d5d9cde1914dd1123c4c3b37763c1118478345796",
+        "Migration.VariationActual": "041a6e8fc638a44bfac1f932fb77b9428546befb856c746eea6d64c960693464"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.RealizesPhase.agree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.migration_of_support' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "9711096139ad05d1591b26bf8a906dd41f81ded959d938eb61da0b39749cec9e",
+      "olean_sha256": "d7d46dbd90684d5873a1a6c3944082ca1fe0e399c9f7431675bd51d91553cea5",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 27895 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "Variation.zh.md": "e7b78a8097c6bdd83601c3682568166b2bc8c5a0d482d294f7aa0f28011cc2d9"
+  }
+}

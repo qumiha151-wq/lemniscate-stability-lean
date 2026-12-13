@@ -1,3 +1,4 @@
+import Migration.VariationSeparation
 import Migration.ContinuationComparison
 import Migration.ContinuationActual
 import Migration.ContinuationGlobal
