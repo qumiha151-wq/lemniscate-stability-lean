@@ -1,3 +1,4 @@
+import Migration.FactorFinal
 import Migration.LabelFinal
 import Migration.SquareClock
 import Migration.HeightWeightFinal
