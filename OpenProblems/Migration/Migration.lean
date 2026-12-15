@@ -1,3 +1,4 @@
+import Migration.PointFinal
 import Migration.DiscountFinal
 import Migration.TargetFinal
 import Migration.SeedFinal
