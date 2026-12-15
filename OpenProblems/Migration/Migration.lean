@@ -1,3 +1,4 @@
+import Migration.HalfFinal
 import Migration.MildFinal
 import Migration.KernelFinal
 import Migration.ClockworkFinal
