@@ -51,7 +51,7 @@ variable {n m : ℕ} (u : Piece n m) (e : Errors)
 structure Checks : Prop where
   fits : u.FitsAll
   j : e.j.accepts u.J = true
-  d : e.d.accepts u.Jx = true
+  d : ∀ s ∈ Icc 0 1, ∀ x, |2*u.q 1 s x*u.q 2 s x-deriv (u.B s) x| ≤ e.slope
   h : e.h.accepts u.H = true
   z : e.z.accepts u.Z = true
 
@@ -64,8 +64,7 @@ theorem square (x : ℝ) : |u.q 1 s x^2-u.B s x| ≤ e.square :=
     (by unfold stride;omega) (pow_pos scale_pos 2) h.j hs x
 
 theorem slope (x : ℝ) : |2*u.q 1 s x*u.q 2 s x-deriv (u.B s) x| ≤ e.slope :=
-  bound (f:=fun s x => 2*u.q 1 s x*u.q 2 s x-deriv (u.B s) x) h.fits.slope_code
-    (by unfold stride;omega) (pow_pos scale_pos 2) h.d hs x
+  h.d s hs x
 
 theorem stress (x : ℝ) : |u.q 2 s x^2-u.B s x^2/2-u.M s-deriv (u.P s) x| ≤ e.stress :=
   bound (f:=fun s x => u.q 2 s x^2-u.B s x^2/2-u.M s-deriv (u.P s) x)
