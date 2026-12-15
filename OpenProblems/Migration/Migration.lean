@@ -1,3 +1,4 @@
+import Migration.ProductTestFinal
 import Migration.BigradedFinal
 import Migration.SpectralCapFinal
 import Migration.FineFinal
