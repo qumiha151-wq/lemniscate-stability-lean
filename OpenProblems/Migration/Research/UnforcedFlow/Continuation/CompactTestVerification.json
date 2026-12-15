@@ -1,0 +1,90 @@
+{
+  "base_commit": "544fc8e9720110fd6c38ef8f2ab6b5b38812edcd",
+  "previous_declarations": 33260,
+  "audited_declarations": 33368,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.CompactTestShift",
+      "source_sha256": "0a374a2194e0e1e29860ddb59be6325470ef0de28f4be49769b56def8e9d4960",
+      "olean_sha256": "0f13ef7b5ce5efd278e44076d5cbecbf4ddf250b6bd55523a3a811cd285009e4",
+      "direct_imports": {
+        "Migration.BandTestFinal": "13db547dbef530df0fdb557789edefad7b085e68230092b9cfb4fddb075f805d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.delay_add' depends on axioms: [propext,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.delay_commute' depends on axioms: [propext,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.reverse_eq' depends on axioms: [propext,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.row_eq' depends on axioms: [propext,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.CompactTestRepeat",
+      "source_sha256": "34c44ceeadbe1d46f519475067684e49bc34c4eccc980b0681efc0ad7e1ab564",
+      "olean_sha256": "8cfcd7aad7187a559eec8f0004d63109f2b86f9049f6d5f6b57c2cae007ad3af",
+      "direct_imports": {
+        "Migration.CompactTestShift": "0f13ef7b5ce5efd278e44076d5cbecbf4ddf250b6bd55523a3a811cd285009e4"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.pieces_add' depends on axioms: [propext,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.copies_eq' depends on axioms: [propext,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.side' depends on axioms: [propext,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.CompactTestBlock",
+      "source_sha256": "81dc38606b5f9ba746065498931ae6c7669538ad397ae90f534a2af9a6a459ee",
+      "olean_sha256": "a03adecb84db19d2a1cd951d976dd44a67d21b62f961b77533e89efc5bfc171d",
+      "direct_imports": {
+        "Migration.CompactTestRepeat": "8cfcd7aad7187a559eec8f0004d63109f2b86f9049f6d5f6b57c2cae007ad3af"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.block_zero' depends on axioms: [propext,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.block_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.step_val' depends on axioms: [propext,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.block_step' depends on axioms: [propext,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.CompactTestStep",
+      "source_sha256": "95fc21e4763d2e1b87a09e2e15b061dd5263bd1959c31358c97dc1fd79b7e331",
+      "olean_sha256": "5ea99cd505e0ec4e249c75b63b3c549c74467c8cc85758fa1e68d037d224bfcf",
+      "direct_imports": {
+        "Migration.CompactTestBlock": "a03adecb84db19d2a1cd951d976dd44a67d21b62f961b77533e89efc5bfc171d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.step_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.change_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.CompactTestMask",
+      "source_sha256": "bd2cb754a8d4dec841a8971962244b2360b6fd4f1df6de80c72dcdec5f4f3367",
+      "olean_sha256": "a1387ad0a7d6476872ff4a6ce26bea8f9bc634e3fdfdd427a694d7b09533cbd6",
+      "direct_imports": {
+        "Migration.CompactTestStep": "5ea99cd505e0ec4e249c75b63b3c549c74467c8cc85758fa1e68d037d224bfcf"
+      },
+      "log": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.mask_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.digits_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.charge_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.test_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.CompactTestFields",
+      "source_sha256": "e33c3d6d2a90f564ba810f1985cac52efcdfdf69c16022aa9dca5e657580758c",
+      "olean_sha256": "aa8b53bdfa23bf3478fc450ac0668447714298f9716f6bff9034b4c902bdaf36",
+      "direct_imports": {
+        "Migration.CompactTestMask": "a1387ad0a7d6476872ff4a6ce26bea8f9bc634e3fdfdd427a694d7b09533cbd6"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.angle_eq' depends on axioms: [propext,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.speed_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.even_eq' depends on axioms: [propext,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.CompactTestFinal",
+      "source_sha256": "4482492531f9c9837cca4072243b8e58042fb23d21510436e5c66ec2801ddb3b",
+      "olean_sha256": "7e95b8ec6fc78df78c2312833a6039d3529ebdbcb26992e122bf94074c423a3a",
+      "direct_imports": {
+        "Migration.CompactTestFields": "aa8b53bdfa23bf3478fc450ac0668447714298f9716f6bff9034b4c902bdaf36"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.accepts_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest.Compact.sound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "f469894aefecc1c7de3952be00b157f17dbc3808c7141119f8afb9f7c0bdab94",
+      "olean_sha256": "c7e7a1cb120b6d0c7ebc2de1a59aa4e83fc65781b8cb7a815aa7a22847401473",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 33368 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "CompactTest.zh.md": "f1483f41502fa0c3513f4f4e665bd4d7e13c0f00453c424b8817ffc277b0f5c3"
+  }
+}
