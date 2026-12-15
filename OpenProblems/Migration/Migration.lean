@@ -1,3 +1,4 @@
+import Migration.DirectFinal
 import Migration.GaugeFinal
 import Migration.CubicFinal
 import Migration.SlopeFinal
