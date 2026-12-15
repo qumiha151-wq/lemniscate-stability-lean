@@ -1,3 +1,4 @@
+import Migration.SpinTestFinal
 import Migration.ArcPathFinal
 import Migration.PackedTestFinal
 import Migration.ProductTestFinal
