@@ -1,0 +1,264 @@
+{
+  "base_commit": "1fe6af6205df5e9391363276a37f075ccbd23766",
+  "previous_declarations": 30754,
+  "audited_declarations": 30888,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.SlopeCost",
+      "source_sha256": "75244a5e6cf3af81ed9ed5365cd8bfdb9c7d67dfd939c69566e5ec4bf1f399b3",
+      "olean_sha256": "0fdcd69c85b46a3066e18892bd4f1936067fe76716d0d0ecf15cc76abb6d89c6",
+      "direct_imports": {
+        "Migration.HalfFinal": "d64f045fe3ff5b12818d17dd5837fd5a9e0624302938d805c96a87cccfced1cf",
+        "Migration.ClockworkEstimate": "4088b719db7373b2d88cc98a52b73b0236961ffc6664dd5f379b140fabe58d7b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.jacobi_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.past_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeFare",
+      "source_sha256": "16a43fc27bb70dae844f5819409873646cffa97856791d66e140f94783eef930",
+      "olean_sha256": "607255618a75d593f1fef26bad0cd71089bbc2fa196123be69bbdf1711f18e07",
+      "direct_imports": {
+        "Migration.SlopeCost": "0fdcd69c85b46a3066e18892bd4f1936067fe76716d0d0ecf15cc76abb6d89c6"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.fare_nonneg' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.amplitude_path' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeCredit",
+      "source_sha256": "da62243ecb97c373872ca9f659e477a7a5559dc774c0affe72a32761978d9ffa",
+      "olean_sha256": "2fe7d3083a38c54daf3c591620b35823bd700408c86a8e3552e68f684f6c2c1d",
+      "direct_imports": {
+        "Migration.SlopeCost": "0fdcd69c85b46a3066e18892bd4f1936067fe76716d0d0ecf15cc76abb6d89c6"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.credit_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.credit_cont' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.credit_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.credit_lower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeLoss",
+      "source_sha256": "7bfd8eb253ad20f277014cb369c37604736926367b4b8d957f4df316307e5b4c",
+      "olean_sha256": "d9eba1a14b1f16705c8fe98d6421cc0a97353be2b92f220db02224b7774f1ac3",
+      "direct_imports": {
+        "Migration.SlopeCredit": "2fe7d3083a38c54daf3c591620b35823bd700408c86a8e3552e68f684f6c2c1d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.age_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.orbit_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeSlice",
+      "source_sha256": "e86e689b6f1c9106a53d62736e2e9e9e6a52ac7d021e30c6c94e8a86da23dbd1",
+      "olean_sha256": "e756fcbcd6482a939a247d0b30c8e8ef226c6ab6218a99dad7fbfd5fb911ce95",
+      "direct_imports": {
+        "Migration.SlopeLoss": "d9eba1a14b1f16705c8fe98d6421cc0a97353be2b92f220db02224b7774f1ac3"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.slice_family' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeTrace",
+      "source_sha256": "0b6c9e4073c8dbd192ef3c0d7dc79e3ebf2499ca90397b7de874aaa92f4f941a",
+      "olean_sha256": "a8e9a97c73927c33b4b69d74381b7da4f8c7d45f6a075022d33021091ad3f69d",
+      "direct_imports": {
+        "Migration.SlopeSlice": "e756fcbcd6482a939a247d0b30c8e8ef226c6ab6218a99dad7fbfd5fb911ce95"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.traceAt_cont' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Joins.trace_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.traceAt_family' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeOrigin",
+      "source_sha256": "53209d0422a09379720489a06c64d5fa28dba35ad026bd9ecb536277a3cf5f2b",
+      "olean_sha256": "048b94ad8a5efdf0cc3d3311c7e19cce78d6f7ee8420b233a23024978b58a66c",
+      "direct_imports": {
+        "Migration.SlopeCost": "0fdcd69c85b46a3066e18892bd4f1936067fe76716d0d0ecf15cc76abb6d89c6"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.origin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeCompare",
+      "source_sha256": "8c627fa6e8b3c03592278729eafc42e1791bf8a69eb09b43eda2fff14fbd7fd0",
+      "olean_sha256": "ede4c0a954194527b7c086ffb49751dde049e3c812814f592e5d49b3e7a98b7a",
+      "direct_imports": {
+        "Migration.SlopeOrigin": "048b94ad8a5efdf0cc3d3311c7e19cce78d6f7ee8420b233a23024978b58a66c"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.compare_change' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeShift",
+      "source_sha256": "010079766e251b4194c506fa80d5a55525e9bc69a2d3b922f7f5d9a4f63f6ecd",
+      "olean_sha256": "ad7395263800ce31bed4557e8a80bb2dc8d32462ad5f897f716a5956e1714159",
+      "direct_imports": {
+        "Migration.SlopeCost": "0fdcd69c85b46a3066e18892bd4f1936067fe76716d0d0ecf15cc76abb6d89c6"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Shifted.refl' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Shifted.mono' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Shifted.trans' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Shifted.phase' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.closed_shift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeFamily",
+      "source_sha256": "c39c730d3e23c4b30fe5293d51288795e6c179b8358a7c59983fde80bd6e4f20",
+      "olean_sha256": "e4b1227d6fc3c760e1d5003bc979507d0b0ee3d89a4f7425f55888e50494180d",
+      "direct_imports": {
+        "Migration.SlopeCompare": "ede4c0a954194527b7c086ffb49751dde049e3c812814f592e5d49b3e7a98b7a",
+        "Migration.SlopeShift": "ad7395263800ce31bed4557e8a80bb2dc8d32462ad5f897f716a5956e1714159"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.anchored_periodic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.family_change' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeEnds",
+      "source_sha256": "c6cdaa7641be9759249f97ff4571cc7116c7322a7648d2204e73776e00c7b46d",
+      "olean_sha256": "8032c8847f06c1e2f90587567277c772af56b826bfebea6e530c22333d068e26",
+      "direct_imports": {
+        "Migration.SlopeShift": "ad7395263800ce31bed4557e8a80bb2dc8d32462ad5f897f716a5956e1714159"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.shifted_ends' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeWindow",
+      "source_sha256": "3ff6a8a9a2fbec205edaf00a3765dc7051c81c7d60e8a0a33edaf874347aeb1a",
+      "olean_sha256": "ad02c78484291c12f877cd529a60dacf1bcd41a2002da159fb49d9095cb7842b",
+      "direct_imports": {
+        "Migration.SlopeTrace": "a8e9a97c73927c33b4b69d74381b7da4f8c7d45f6a075022d33021091ad3f69d",
+        "Migration.SlopeFamily": "e4b1227d6fc3c760e1d5003bc979507d0b0ee3d89a4f7425f55888e50494180d",
+        "Migration.SlopeEnds": "8032c8847f06c1e2f90587567277c772af56b826bfebea6e530c22333d068e26"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.window_change' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeAccount",
+      "source_sha256": "a8e4148ed52783d6d33d6167fd2472df2432bdb7fd03f5a2a65dc0502e47172c",
+      "olean_sha256": "90d18573beb420b4e6721a7292a64c507183a604c79f2ca3526c9a07c885c858",
+      "direct_imports": {
+        "Migration.SlopeFare": "607255618a75d593f1fef26bad0cd71089bbc2fa196123be69bbdf1711f18e07",
+        "Migration.SlopeWindow": "ad02c78484291c12f877cd529a60dacf1bcd41a2002da159fb49d9095cb7842b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.partial_account' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopePart",
+      "source_sha256": "30e6055d94043de4cb82b53537f53623b42bc2485786a9033c6eea8ecd2aef4f",
+      "olean_sha256": "7bbc2528cddce3bc2a7cafa9f5976e65c4e56a33cb5bc2f3508a4ca82ca99303",
+      "direct_imports": {
+        "Migration.SlopeAccount": "90d18573beb420b4e6721a7292a64c507183a604c79f2ca3526c9a07c885c858"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.single_change' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeNear",
+      "source_sha256": "4fa94e08a5866ca99ab7d09e542d4e66290c5d6444518d9018cb8ff1188addff",
+      "olean_sha256": "1892c25123dea001c7e68bd03ae898a824601a1c896428486f944300101ec263",
+      "direct_imports": {
+        "Migration.SlopePart": "7bbc2528cddce3bc2a7cafa9f5976e65c4e56a33cb5bc2f3508a4ca82ca99303"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.clock_lower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.bill_small' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.expense_next' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeGrowth",
+      "source_sha256": "3bf6390f9e59c9d78b1e3989de303595a8f6e978fdb05dd93bda00e6286c4480",
+      "olean_sha256": "a337cb88ea1fa7825446088c058a6ee2755a60287e0c631885d86e445cad5f73",
+      "direct_imports": {
+        "Migration.SlopeNear": "1892c25123dea001c7e68bd03ae898a824601a1c896428486f944300101ec263"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.expense_full' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.expense_local' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeSum",
+      "source_sha256": "49b87610fb3651a1c9346da96dce8ef9ddbae34ef6de148bd6379526ce9721a2",
+      "olean_sha256": "8ee47769ec9af16d3cc1490d4d55d57395c9eb11dcf07d399472b5d4b87a8273",
+      "direct_imports": {
+        "Migration.SlopeFare": "607255618a75d593f1fef26bad0cd71089bbc2fa196123be69bbdf1711f18e07"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.ledger_first' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.ledger_next' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Affordable.prefix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeTable",
+      "source_sha256": "582a810a41356fbf9463bd96a5f5386819a207dbef356e36d6352f1ac04264cf",
+      "olean_sha256": "d33b686ed16fdf5b97631331cbf9136e1a400dcb8f6e6f263fc789ed882d774f",
+      "direct_imports": {
+        "Migration.SlopeSum": "8ee47769ec9af16d3cc1490d4d55d57395c9eb11dcf07d399472b5d4b87a8273"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.row_checks' depends on axioms: [propext]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.pairs_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.checked_row' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeRatios",
+      "source_sha256": "ea335caf43ef5c831a81daf3c71f884f75c7f929b9149e043cc63b44e12f3777",
+      "olean_sha256": "5b926bbc6eca5aa6f97d67a6f9419416fa2381ddce5f8b779a13bb8c15d9071b",
+      "direct_imports": {
+        "Migration.SlopeTable": "d33b686ed16fdf5b97631331cbf9136e1a400dcb8f6e6f263fc789ed882d774f"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.row_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeSource",
+      "source_sha256": "d9a1716ebd64981a60cc66e7a6cbbcf0598d5a84486bd4820407e00a3fbab377",
+      "olean_sha256": "acb00c55474828bc451defc476864e27e024e8fff8966ebfa10bcd5b0cfe5df8",
+      "direct_imports": {
+        "Migration.SlopeGrowth": "a337cb88ea1fa7825446088c058a6ee2755a60287e0c631885d86e445cad5f73",
+        "Migration.SlopeRatios": "5b926bbc6eca5aa6f97d67a6f9419416fa2381ddce5f8b779a13bb8c15d9071b",
+        "Migration.MildFinal": "7bcb4be9a243845d5090272eb10147254d85ee57282ff182b8d40d9501bc724e"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.Archive.mesh_roots' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.Archive.mesh_cost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.Archive.mesh_peak' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.Archive.mesh_source' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeChain",
+      "source_sha256": "c4dd58420db2ef78fb6566f0cbcd51cefc8fced828aa960af52b0efbc688c4c6",
+      "olean_sha256": "2d0dd7cce0a0726078d1e338b14ba2d5fba4d016b57ae12da257c036c079e7fc",
+      "direct_imports": {
+        "Migration.SlopePart": "7bbc2528cddce3bc2a7cafa9f5976e65c4e56a33cb5bc2f3508a4ca82ca99303",
+        "Migration.SlopeSum": "8ee47769ec9af16d3cc1490d4d55d57395c9eb11dcf07d399472b5d4b87a8273"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.across' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeLaunch",
+      "source_sha256": "71fe7f16ad92fa8372c20bf1907b4bc46b04c8bd728bd21c35c2541e614a581e",
+      "olean_sha256": "7b9d816df518ca451564eaf6bbe698b00bd6ca6aae81931d4e44d2f9f5022acd",
+      "direct_imports": {
+        "Migration.SlopeShift": "ad7395263800ce31bed4557e8a80bb2dc8d32462ad5f897f716a5956e1714159",
+        "Migration.SlopeTrace": "a8e9a97c73927c33b4b69d74381b7da4f8c7d45f6a075022d33021091ad3f69d"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.trace_initial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Wide.self_near' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Wide.periodic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeStrict",
+      "source_sha256": "dcac938873b909f42d22d458588f92a1a8a625d452e77f9d463efa8362f6b3c6",
+      "olean_sha256": "9518b42da83744efa6bda1dc92d4c8122698e6a280be43ae0fa48968c08148fa",
+      "direct_imports": {
+        "Migration.SlopeChain": "2d0dd7cce0a0726078d1e338b14ba2d5fba4d016b57ae12da257c036c079e7fc",
+        "Migration.SlopeLaunch": "7b9d816df518ca451564eaf6bbe698b00bd6ca6aae81931d4e44d2f9f5022acd"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Plan.improves_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeReady",
+      "source_sha256": "8107925678db8014072a3cf8e5a70f9d661030fb1d9807c56fd0b6a2ac5d4873",
+      "olean_sha256": "b96155a2b2015cfe7ab9f83f6db575ddd2acce4ddc3f43ac7a5c3dabbefd23b6",
+      "direct_imports": {
+        "Migration.SlopeLaunch": "7b9d816df518ca451564eaf6bbe698b00bd6ca6aae81931d4e44d2f9f5022acd"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Wide.initial_interior' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.AngleRecovery.Parametric.Panel.Wide.make_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.SlopeFinal",
+      "source_sha256": "3aea414ec8bee8ab7970bd74bbc29ebc2aa28e55da2eaeb8fea05c240d02316d",
+      "olean_sha256": "d0e22d31ca5ae0220f16586f1a1e291cac010e43e763a6a23d5bb4af127fc180",
+      "direct_imports": {
+        "Migration.SlopeSource": "acb00c55474828bc451defc476864e27e024e8fff8966ebfa10bcd5b0cfe5df8",
+        "Migration.SlopeStrict": "9518b42da83744efa6bda1dc92d4c8122698e6a280be43ae0fa48968c08148fa",
+        "Migration.SlopeReady": "b96155a2b2015cfe7ab9f83f6db575ddd2acce4ddc3f43ac7a5c3dabbefd23b6"
+      },
+      "log": "'MigrationGeometry.NormalJacobi.Rounding.Input.Launch.Slab000.ReferenceRun.Archive.Funding.reference_strict' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "cbd01cbf8bf1f6fe5e389797fda4f96b4e4587be4bca0914ccd467750bafa9ef",
+      "olean_sha256": "b14a671705db7ef764b1afc3db39e5cfd9e376887853e8459709a5d8947c08b9",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 30888 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "Slope.zh.md": "085b56d25da9b7cb43aaa4395fad083f20813da5b1f057fef558e4defa370a76"
+  }
+}

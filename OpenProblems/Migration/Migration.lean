@@ -1,3 +1,4 @@
+import Migration.SlopeFinal
 import Migration.HalfFinal
 import Migration.MildFinal
 import Migration.KernelFinal
