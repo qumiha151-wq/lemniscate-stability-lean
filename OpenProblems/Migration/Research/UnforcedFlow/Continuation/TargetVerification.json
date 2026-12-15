@@ -1,0 +1,122 @@
+{
+  "base_commit": "536c42b91c46dab902c6acf3030ef64eb0b49183",
+  "previous_declarations": 31620,
+  "audited_declarations": 31716,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "module": "Migration.TargetTables",
+      "source_sha256": "335a9041c3e8b746b12ae274644bd32166e15ed8df605e90c0ff7f7468ab9454",
+      "olean_sha256": "791bad237e656c45039d6804547ab8be162ea212231b049e6c533496241b757b",
+      "direct_imports": {
+        "Migration.SeedFinal": "88f66c1f439a47c151dba16283c6210f4b273332c69217f9e4f6b7ba117728f5"
+      },
+      "log": ""
+    },
+    {
+      "module": "Migration.TargetIntegers",
+      "source_sha256": "64c34908a4647ac64f90da37b40283ab04792c2c926401f765d94a89ec513469",
+      "olean_sha256": "711efb58ec001654abc005200fa7e818f27fe5f58e210e349d4640f5a704258a",
+      "direct_imports": {
+        "Migration.TargetTables": "791bad237e656c45039d6804547ab8be162ea212231b049e6c533496241b757b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.ode_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.cap_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.ode_bound' depends on axioms: [propext]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.cap_bound' depends on axioms: [propext]\n"
+    },
+    {
+      "module": "Migration.TargetPhase",
+      "source_sha256": "418d4c55d3d681bcc08f87394e3576991dcc35395a2d57545f169458024d65f9",
+      "olean_sha256": "ce36def39e4cb1707aa7f4040c56aebfc7743586577f7cafb2512d3085f89865",
+      "direct_imports": {
+        "Migration.TargetTables": "791bad237e656c45039d6804547ab8be162ea212231b049e6c533496241b757b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.wave_smooth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.wave_origin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.wave_symbol' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.model_diff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.factor_diff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.TargetFactor",
+      "source_sha256": "76837df432b22af47e3152b76774ccba72a31f44dbf48fb2d4b908524d52daae",
+      "olean_sha256": "1f5672c6f49533d7a451169fe63548711d0c5db86d9fd020aca975b4244fc963",
+      "direct_imports": {
+        "Migration.TargetIntegers": "711efb58ec001654abc005200fa7e818f27fe5f58e210e349d4640f5a704258a",
+        "Migration.TargetPhase": "ce36def39e4cb1707aa7f4040c56aebfc7743586577f7cafb2512d3085f89865"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.cap_residual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.reverse_model' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.reverse_factor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.TargetOrigin",
+      "source_sha256": "6cd9c999ca2b5fc18835bcdb92b817e3c9da31ef97b4c70cb2c4a807cf6fda50",
+      "olean_sha256": "2c7122c18b2adf1245877dad5013192de6b0e5d31d611668cd9ee466301653ac",
+      "direct_imports": {
+        "Migration.TargetPhase": "ce36def39e4cb1707aa7f4040c56aebfc7743586577f7cafb2512d3085f89865"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.initial_distance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.TargetTangent",
+      "source_sha256": "e609669e4aa9cbe1eb93db18e270d98436344b4dd8c6b39f2bf7b903487782c0",
+      "olean_sha256": "65742e7d19b9201fcc6a4a0a47bd6804bab34ae5ae6b0df6dab937cc0b83f84b",
+      "direct_imports": {
+        "Migration.TargetOrigin": "2c7122c18b2adf1245877dad5013192de6b0e5d31d611668cd9ee466301653ac",
+        "Migration.TargetIntegers": "711efb58ec001654abc005200fa7e818f27fe5f58e210e349d4640f5a704258a"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.tangent_residual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.verified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.TargetRoof",
+      "source_sha256": "890a6e8d89787da821698a64f0859b49d7399f10ef1e745145891e3bfa7b36a5",
+      "olean_sha256": "dff9aede2972bb25e1761caf8be89ecf38e4933cbbb82e7800752d43c9260565",
+      "direct_imports": {
+        "Migration.TargetFactor": "1f5672c6f49533d7a451169fe63548711d0c5db86d9fd020aca975b4244fc963",
+        "Migration.TargetTangent": "65742e7d19b9201fcc6a4a0a47bd6804bab34ae5ae6b0df6dab937cc0b83f84b"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.roof_deriv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.roof_cap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.roof_slope' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.roof_periodic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.origin' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.TargetOscillation",
+      "source_sha256": "7d112d7434bff1ea6efc49e20c4a7f7d74d47eb7dd7910f3103ddf39cf2cc073",
+      "olean_sha256": "9ae95629df592a7c994a6572900e46a96396b26395861a4d7771f423ed4dfcca",
+      "direct_imports": {
+        "Migration.SeedFinal": "88f66c1f439a47c151dba16283c6210f4b273332c69217f9e4f6b7ba117728f5"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.oscillation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.rms_oscillation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.TargetRegion",
+      "source_sha256": "782a1a139a1a79c21e2b9658d5788510d21295982c04cd6b3b03cfa4acf2451d",
+      "olean_sha256": "40285f13ba3e795c2bb0a3787b6bde84ab96d1222a4ec85f5956ddec21c99ed8",
+      "direct_imports": {
+        "Migration.TargetRoof": "dff9aede2972bb25e1761caf8be89ecf38e4933cbbb82e7800752d43c9260565",
+        "Migration.TargetOscillation": "9ae95629df592a7c994a6572900e46a96396b26395861a4d7771f423ed4dfcca"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.difference_periodic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.difference_rate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.rate_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.Region.below' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration.TargetFinal",
+      "source_sha256": "500daae2dc68916c50dc30841cddf6ac0be481cfe28fdeb3afacc1b08445f937",
+      "olean_sha256": "d2a4a38376d70b2c25152f4268b56f984e45dadec4210b905841a26cba15e31c",
+      "direct_imports": {
+        "Migration.TargetRegion": "40285f13ba3e795c2bb0a3787b6bde84ab96d1222a4ec85f5956ddec21c99ed8"
+      },
+      "log": "'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.Path.arrives' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.Path.crossing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.ExactInitial.Packed.Target.sufficient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Migration",
+      "source_sha256": "66ba927e8baa8ed3e40bfb186d423c306182629acd424ab8ebf93a65fc010a28",
+      "olean_sha256": "e7c4323b41d4ff1eae8ec14a331eb7fb0431577d5a7145c6eaaf7ac008dbf347",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 31716 declarations; standard axioms only.\n"
+    }
+  ],
+  "manuscripts_sha256": {
+    "Target.zh.md": "4e4b8e16ae5247659bfe71ebd4ad1828a4c71a648df9a848775fa89af7dff4d4",
+    "target_witness.py": "d350b13d593416b67ccc9404adf65cd7afb97fc9c64ad42337dd4969ebe84787"
+  }
+}

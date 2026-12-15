@@ -1,3 +1,4 @@
+import Migration.TargetFinal
 import Migration.SeedFinal
 import Migration.DirectFinal
 import Migration.GaugeFinal
