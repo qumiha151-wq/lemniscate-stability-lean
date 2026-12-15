@@ -1,3 +1,4 @@
+import Migration.DiscountFinal
 import Migration.TargetFinal
 import Migration.SeedFinal
 import Migration.DirectFinal
