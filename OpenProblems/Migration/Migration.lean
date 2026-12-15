@@ -1,3 +1,4 @@
+import Migration.RibbonFinal
 import Migration.GridFinal
 import Migration.PointFinal
 import Migration.DiscountFinal
