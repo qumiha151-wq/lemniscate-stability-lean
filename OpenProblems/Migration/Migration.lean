@@ -1,3 +1,4 @@
+import Migration.SpectralCapFinal
 import Migration.FineFinal
 import Migration.RibbonFinal
 import Migration.GridFinal
