@@ -1,3 +1,4 @@
+import Migration.ArcPathFinal
 import Migration.PackedTestFinal
 import Migration.ProductTestFinal
 import Migration.BigradedFinal
