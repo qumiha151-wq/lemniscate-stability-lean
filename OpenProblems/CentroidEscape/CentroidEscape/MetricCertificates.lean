@@ -1,4 +1,4 @@
-import CentroidEscape.WeightedExpansion
+import CentroidEscape.MetricDisk
 
 /-!
 # Rational certificates for the symmetric metric Jacobian
@@ -11,17 +11,6 @@ namespace CentroidEscape.MetricStability
 noncomputable section
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
-
-def metricSquare (h : Fin 7 → ℝ) : ℝ :=
-  (h 0)^2+(h 1)^2+(h 2)^2+(h 3)^2+(h 4)^2+(h 5)^2+(h 6)^2
-
-def boxForm (x y u w r : ℝ) (h : Fin 7 → ℝ) : ℝ :=
-  (39/20)*metricSquare h -
-    (h 0*h 2+h 1*h 3+h 0*h 6
-    -(4/5)*w*h 2*h 4+(4/5)*u*h 3*h 4
-    +(25/8-(12/25)*r)*h 4*h 5
-    +(2/5)*w*h 0*h 5-(2/5)*u*h 1*h 5
-    -(2/5)*y*h 2*h 5+(2/5)*x*h 3*h 5)
 
 theorem base0 (h : Fin 7 → ℝ) : 0 ≤ boxForm (-(8/5:ℝ)) (-(12/5:ℝ)) (11/10:ℝ) (11/10:ℝ) (0:ℝ) h := by
   have he : boxForm (-(8/5:ℝ)) (-(12/5:ℝ)) (11/10:ℝ) (11/10:ℝ) (0:ℝ) h =

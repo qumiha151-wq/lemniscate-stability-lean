@@ -1,0 +1,506 @@
+{
+  "theorem": "CentroidEscape.Short.smooth_FEF_centroid_escape",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Direct lean -j1 -M4100 -o <object> <source> in a separate output tree, using the same-version Mathlib build. All project imports compiled from source. Hashes of text use LF line endings.",
+  "fixed_point": "CentroidEscape.Short.Chord.fixed",
+  "checks": {
+    "paths": 3,
+    "segments_per_path": 24,
+    "degree": 52,
+    "kernel_checks_of_segments": 72,
+    "short_modules_including_audit": 30,
+    "local_dependency_closure_including_audit": 56
+  },
+  "short_audit": [
+    "Short centroid proof audit passed: 720 declarations; standard axioms only.",
+    "'CentroidEscape.Short.Digits.control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.Row.range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.Segment.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.Chain.complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.Center.cover' depends on axioms: [propext]",
+    "'CentroidEscape.Short.Position.cover' depends on axioms: [propext]",
+    "'CentroidEscape.Short.Curvature.cover' depends on axioms: [propext]",
+    "'CentroidEscape.Short.Chord.inside' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.Chord.box' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.Chord.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.full_mid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.matched' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.factor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CentroidEscape.Short.smooth_FEF_centroid_escape' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "dependency_closure": [
+    {
+      "source_sha256": "81a43c292fa3a52926a328a93aa8d25f20cd28c6712d6a5e0019681a025f9178",
+      "module": "CentroidEscape.WeightedField",
+      "direct_project_imports": {},
+      "olean_sha256": "e4e41ddd43862740be24166c578f4920d6f9e0f56cad8ac46407464a290db9f8"
+    },
+    {
+      "source_sha256": "e6822e1fe9bcf5f12f793e9ae279a401e12bd83c10b65a14af3b5c61e2ae02de",
+      "module": "CentroidEscape.ShortDigits",
+      "direct_project_imports": {
+        "CentroidEscape.WeightedField": "e4e41ddd43862740be24166c578f4920d6f9e0f56cad8ac46407464a290db9f8"
+      },
+      "olean_sha256": "245b1131dd2b035ae929fccf4e1a7fb1b1ca611188631450b0494a3bd18f24f3"
+    },
+    {
+      "source_sha256": "4d1db3e1fde392b085a55979956bb480c3f6da9180e103b809beab138704d649",
+      "module": "CentroidEscape.ShortRecover",
+      "direct_project_imports": {
+        "CentroidEscape.ShortDigits": "245b1131dd2b035ae929fccf4e1a7fb1b1ca611188631450b0494a3bd18f24f3"
+      },
+      "olean_sha256": "7e07ad137b367b934e81bc480e73a31f186f442c39d3937e46093f76e89b292b"
+    },
+    {
+      "source_sha256": "f6aa8816dde8f0dcd75dcb1cbdc5785b22ba16bdf72f37ee8604959f370449f7",
+      "module": "CentroidEscape.ShortPolynomial",
+      "direct_project_imports": {
+        "CentroidEscape.ShortRecover": "7e07ad137b367b934e81bc480e73a31f186f442c39d3937e46093f76e89b292b"
+      },
+      "olean_sha256": "01ddf1b259fc95c66a14e38bd0de00c15a66352e8fdd0a36f3ea68230d57a7d2"
+    },
+    {
+      "source_sha256": "cc1ae2641e7f194c0fdb2c3743b239f6ede7eb7dace7cfc514535f91543cffe7",
+      "module": "CentroidEscape.ShortHull",
+      "direct_project_imports": {
+        "CentroidEscape.ShortPolynomial": "01ddf1b259fc95c66a14e38bd0de00c15a66352e8fdd0a36f3ea68230d57a7d2"
+      },
+      "olean_sha256": "d6e6fed55891afb9e89aa752dceb918afe29487814489e84b0f02e61f9a7fcc6"
+    },
+    {
+      "source_sha256": "f67f0d5cc710c573defc5c9f93680424b64e8d9d7ddbe7916b08e2e4c97fa2ab",
+      "module": "CentroidEscape.ShortTables",
+      "direct_project_imports": {
+        "CentroidEscape.ShortHull": "d6e6fed55891afb9e89aa752dceb918afe29487814489e84b0f02e61f9a7fcc6"
+      },
+      "olean_sha256": "38242f55acb9f67d2a78beea726084f7c2f3e2e18ceb1dad21a92b1d510b021e"
+    },
+    {
+      "source_sha256": "1ed5591e0d5209afee1c23c69bd509496a274376f5ce78643a7744ab339f756a",
+      "module": "CentroidEscape.ShortChain",
+      "direct_project_imports": {
+        "CentroidEscape.ShortTables": "38242f55acb9f67d2a78beea726084f7c2f3e2e18ceb1dad21a92b1d510b021e"
+      },
+      "olean_sha256": "86e9a726d459eafef45bec073ffb357744a1889fb7a85ead88d81fb79c807be1"
+    },
+    {
+      "source_sha256": "dc2ac2d378410b350bf9165623f84d63a36ff131d358efd7e05465cb03a20011",
+      "module": "CentroidEscape.ShortResidual",
+      "direct_project_imports": {
+        "CentroidEscape.ShortTables": "38242f55acb9f67d2a78beea726084f7c2f3e2e18ceb1dad21a92b1d510b021e"
+      },
+      "olean_sha256": "961c2a6130d793fdc8e39810ddeed03fbce35bf14a332a711c1d2bf2a8f9ab46"
+    },
+    {
+      "source_sha256": "bb03f6643f3d3d057c13233ce38133708c5e77b5a687f51b719d31e6d41b157a",
+      "module": "CentroidEscape.WeightedExpansion",
+      "direct_project_imports": {
+        "CentroidEscape.WeightedField": "e4e41ddd43862740be24166c578f4920d6f9e0f56cad8ac46407464a290db9f8"
+      },
+      "olean_sha256": "3945919cee9fa7bae988d8cfcd035fa77c21e899ebf195c151494158b23282b2"
+    },
+    {
+      "source_sha256": "66210ea16b86611e5a2aecbf900fb9f7552c96570807100442b0623f8a63e412",
+      "module": "CentroidEscape.MetricDisk",
+      "direct_project_imports": {
+        "CentroidEscape.WeightedExpansion": "3945919cee9fa7bae988d8cfcd035fa77c21e899ebf195c151494158b23282b2"
+      },
+      "olean_sha256": "ff03c5eee2e5e5fbc64b0e2f587c8e8483bbb58e6c09352079dd9ab55310a42e"
+    },
+    {
+      "source_sha256": "4cc3ec390c52afe7ef45caeee9e96f40704c938b370dcd03f3e43b653af353ce",
+      "module": "CentroidEscape.MetricStability",
+      "direct_project_imports": {
+        "CentroidEscape.MetricDisk": "ff03c5eee2e5e5fbc64b0e2f587c8e8483bbb58e6c09352079dd9ab55310a42e"
+      },
+      "olean_sha256": "b5d3f1e880609dba4647ddf26707d58a00e376fc89152619ebe3e7cf71da29d7"
+    },
+    {
+      "source_sha256": "6734cec135c78ec8c74809c207c7e29ab8bba1cb0a096f627e5acbdf1ce976c4",
+      "module": "CentroidEscape.MetricFlow",
+      "direct_project_imports": {
+        "CentroidEscape.MetricStability": "b5d3f1e880609dba4647ddf26707d58a00e376fc89152619ebe3e7cf71da29d7"
+      },
+      "olean_sha256": "4225480630c321fbd73fba316c569c05b4990c92ac1e8c9ca2512dcb4f14babe"
+    },
+    {
+      "source_sha256": "c5a44be4c8a63d7b9008865d278c368265363c9f64c2da251bf7187a35665d70",
+      "module": "CentroidEscape.ValidatedIntegration",
+      "direct_project_imports": {},
+      "olean_sha256": "1756ddc545a452c20e56a75c876069e60968e8a762b980ed1f1a2de5e52da32c"
+    },
+    {
+      "source_sha256": "e497e7e55618b3668ea636772071732d4f57d3c63ada773c553fe706ad0e36b2",
+      "module": "CentroidEscape.ResidualFlow",
+      "direct_project_imports": {
+        "CentroidEscape.ValidatedIntegration": "1756ddc545a452c20e56a75c876069e60968e8a762b980ed1f1a2de5e52da32c"
+      },
+      "olean_sha256": "58e39e7bfe5bcf4790c81852e132001bf4aa1f0aa9c0b591d4b79ec3ffe98c83"
+    },
+    {
+      "source_sha256": "b255706a74f9434a4547c80588302483aeda06c1ac0d7536c4c10e7f2576d775",
+      "module": "CentroidEscape.WeightedDerivatives",
+      "direct_project_imports": {
+        "CentroidEscape.WeightedExpansion": "3945919cee9fa7bae988d8cfcd035fa77c21e899ebf195c151494158b23282b2"
+      },
+      "olean_sha256": "7611d4fe78e2f1888987e656c558adc3ab842aa759261458c10b97ae4d979846"
+    },
+    {
+      "source_sha256": "bbe09c919b4c3888f07a883575abfd9b0586d030a9e14e6f48c46bff0d8dbb29",
+      "module": "CentroidEscape.ShootingBasic",
+      "direct_project_imports": {
+        "CentroidEscape.ResidualFlow": "58e39e7bfe5bcf4790c81852e132001bf4aa1f0aa9c0b591d4b79ec3ffe98c83",
+        "CentroidEscape.WeightedDerivatives": "7611d4fe78e2f1888987e656c558adc3ab842aa759261458c10b97ae4d979846"
+      },
+      "olean_sha256": "cbfb10371abfaaced42a209c6e294f32193bc857e9b56911d238a276721c6a69"
+    },
+    {
+      "source_sha256": "638c26228d83e8d7f1dcd86f401d583699c5dd52be4d1c20e87038960787f918",
+      "module": "CentroidEscape.MetricBootstrap",
+      "direct_project_imports": {
+        "CentroidEscape.MetricFlow": "4225480630c321fbd73fba316c569c05b4990c92ac1e8c9ca2512dcb4f14babe",
+        "CentroidEscape.ShootingBasic": "cbfb10371abfaaced42a209c6e294f32193bc857e9b56911d238a276721c6a69"
+      },
+      "olean_sha256": "4a76cbffeca5440e0a75ee81a3366d70b3e5df7fc44dffd61b56993be915debc"
+    },
+    {
+      "source_sha256": "8b217f843204fdd8afd1320ff3b7c5d1142a211c732980c08a1e224b48753416",
+      "module": "CentroidEscape.MetricResidual",
+      "direct_project_imports": {
+        "CentroidEscape.MetricBootstrap": "4a76cbffeca5440e0a75ee81a3366d70b3e5df7fc44dffd61b56993be915debc"
+      },
+      "olean_sha256": "8d552c614ca2cbc47a32182f141edf6674ae51eec9d9da02d205eec91733d22e"
+    },
+    {
+      "source_sha256": "ae0595d643099801460a5e2dfead408f02a87e15e0c7fa4e5da334834c9b25b0",
+      "module": "CentroidEscape.ShortArc",
+      "direct_project_imports": {
+        "CentroidEscape.ShortChain": "86e9a726d459eafef45bec073ffb357744a1889fb7a85ead88d81fb79c807be1",
+        "CentroidEscape.ShortResidual": "961c2a6130d793fdc8e39810ddeed03fbce35bf14a332a711c1d2bf2a8f9ab46",
+        "CentroidEscape.MetricResidual": "8d552c614ca2cbc47a32182f141edf6674ae51eec9d9da02d205eec91733d22e"
+      },
+      "olean_sha256": "c9f330a15b898fd3504b2879083477f5bc93297480690a4bc0762814a0072ba3"
+    },
+    {
+      "source_sha256": "11769d90e0463cc3034291b418c05c751a72e4d8ee9b8c695663e55c9ad8f23c",
+      "module": "CentroidEscape.ShortBudget",
+      "direct_project_imports": {
+        "CentroidEscape.ShortTables": "38242f55acb9f67d2a78beea726084f7c2f3e2e18ceb1dad21a92b1d510b021e",
+        "CentroidEscape.ResidualFlow": "58e39e7bfe5bcf4790c81852e132001bf4aa1f0aa9c0b591d4b79ec3ffe98c83",
+        "CentroidEscape.MetricResidual": "8d552c614ca2cbc47a32182f141edf6674ae51eec9d9da02d205eec91733d22e"
+      },
+      "olean_sha256": "778131301645c40c079babbf92cd15cd2c460a6e7265ac507c77c1c117ee8f95"
+    },
+    {
+      "source_sha256": "b27f264a7db8044640495e3fd64b99e0147734844ec3b809ff2807a25df3e1e4",
+      "module": "CentroidEscape.ShortStep",
+      "direct_project_imports": {
+        "CentroidEscape.ShortArc": "c9f330a15b898fd3504b2879083477f5bc93297480690a4bc0762814a0072ba3",
+        "CentroidEscape.ShortBudget": "778131301645c40c079babbf92cd15cd2c460a6e7265ac507c77c1c117ee8f95"
+      },
+      "olean_sha256": "38dc3abd9fa27e97402214ff81f01d3a300b37033b9dd5b187b3d59a18c5d134"
+    },
+    {
+      "source_sha256": "847bbf5b8acef59261e4c6044d0b682c2ee5eb605492dc4bc3e298dde81a99ed",
+      "module": "CentroidEscape.ShortTrace",
+      "direct_project_imports": {
+        "CentroidEscape.ShortStep": "38dc3abd9fa27e97402214ff81f01d3a300b37033b9dd5b187b3d59a18c5d134"
+      },
+      "olean_sha256": "b7d93e6ea742ce7a3cc33f9dbb4226054c4687fd4a1ddb2a59eff24d5a51e85c"
+    },
+    {
+      "source_sha256": "76b0b9ab1f8597068a35f1207218ef1fb0718d67c1c8f22584184840981d2efc",
+      "module": "CentroidEscape.ShortCenter",
+      "direct_project_imports": {
+        "CentroidEscape.ShortChain": "86e9a726d459eafef45bec073ffb357744a1889fb7a85ead88d81fb79c807be1"
+      },
+      "olean_sha256": "cced6a70c8bd555501fbc73275127197b059eec2c1c3c530e49b46bb189fae3c"
+    },
+    {
+      "source_sha256": "958fe960b9b313cd3f7bc1f6f41b83eebef1dc0769f9b9621a70792d5791e3b1",
+      "module": "CentroidEscape.ShortPosition",
+      "direct_project_imports": {
+        "CentroidEscape.ShortChain": "86e9a726d459eafef45bec073ffb357744a1889fb7a85ead88d81fb79c807be1"
+      },
+      "olean_sha256": "b0b3077211fc81988c1132cad8dd6427f430566e6539e51c2b571ca31b66c75e"
+    },
+    {
+      "source_sha256": "a048e75e81ec4263ceafe1342475fa7b7fa96470b978826ab82d07998126cabb",
+      "module": "CentroidEscape.ShortCurvature",
+      "direct_project_imports": {
+        "CentroidEscape.ShortChain": "86e9a726d459eafef45bec073ffb357744a1889fb7a85ead88d81fb79c807be1"
+      },
+      "olean_sha256": "9b05e173e7ffc081e1c02cc896986701506b26ef0274c707e5f771b7464ba42a"
+    },
+    {
+      "source_sha256": "022a228b389b95af97d10029110229349f37484cb4ec9d7dad81bc7a19f75a35",
+      "module": "CentroidEscape.ShortTerminal",
+      "direct_project_imports": {
+        "CentroidEscape.ShortTrace": "b7d93e6ea742ce7a3cc33f9dbb4226054c4687fd4a1ddb2a59eff24d5a51e85c",
+        "CentroidEscape.ShortCenter": "cced6a70c8bd555501fbc73275127197b059eec2c1c3c530e49b46bb189fae3c",
+        "CentroidEscape.ShortPosition": "b0b3077211fc81988c1132cad8dd6427f430566e6539e51c2b571ca31b66c75e",
+        "CentroidEscape.ShortCurvature": "9b05e173e7ffc081e1c02cc896986701506b26ef0274c707e5f771b7464ba42a"
+      },
+      "olean_sha256": "4a00f5092ab68cd6f160aa2c9fac3643310856f3f51c67272f397252f6053ee2"
+    },
+    {
+      "source_sha256": "b9cd6aec551af77582b063f52de4541b982cbfaeef058662217b9b46867fa15b",
+      "module": "CentroidEscape.MetricShootingMaps",
+      "direct_project_imports": {
+        "CentroidEscape.MetricBootstrap": "4a76cbffeca5440e0a75ee81a3366d70b3e5df7fc44dffd61b56993be915debc"
+      },
+      "olean_sha256": "e63a812ff0b45a5e3f463c6378fef708c0d9c40b3ba783cbc20c2f5dde287a43"
+    },
+    {
+      "source_sha256": "253a18c383376ce2134f1e5d82e1f446067b9d5007ecfa3ecc23be45b2ef35e8",
+      "module": "CentroidEscape.ShortWindow",
+      "direct_project_imports": {
+        "CentroidEscape.ShortTerminal": "4a00f5092ab68cd6f160aa2c9fac3643310856f3f51c67272f397252f6053ee2",
+        "CentroidEscape.MetricShootingMaps": "e63a812ff0b45a5e3f463c6378fef708c0d9c40b3ba783cbc20c2f5dde287a43"
+      },
+      "olean_sha256": "9a01771cc127ec4f958038e2a2b61e6265841ab91315f3f8eb466dae7a603275"
+    },
+    {
+      "source_sha256": "6614da94053fe1cbd1c681a6d661d1806e203d42ab65972af99f7dc08f8f48d5",
+      "module": "CentroidEscape.ShortTime",
+      "direct_project_imports": {
+        "CentroidEscape.ShortWindow": "9a01771cc127ec4f958038e2a2b61e6265841ab91315f3f8eb466dae7a603275"
+      },
+      "olean_sha256": "9d0d0c8eaaa8389108e265681acebf72eb0dbf6c0b7b0a03008ea30d75fcc5ee"
+    },
+    {
+      "source_sha256": "aabc7f1d96bafb9bb0c42c8d8daefd271eff1b2c54d106b3ce187f82b4494445",
+      "module": "CentroidEscape.ShortMatrix",
+      "direct_project_imports": {
+        "CentroidEscape.ShortTerminal": "4a00f5092ab68cd6f160aa2c9fac3643310856f3f51c67272f397252f6053ee2"
+      },
+      "olean_sha256": "0d7f2b6aca406ea402083a060e3cec061041b741743d2468a0362b29a430eabb"
+    },
+    {
+      "source_sha256": "151a047bbc15a8378cfd9be0410c5b16b1f995d5db49937c790a1c66863cdf7b",
+      "module": "CentroidEscape.ShortProbe",
+      "direct_project_imports": {
+        "CentroidEscape.ShortMatrix": "0d7f2b6aca406ea402083a060e3cec061041b741743d2468a0362b29a430eabb"
+      },
+      "olean_sha256": "79dcc76ef8e3344ed59b5b4a099c2762187951d1e0dd8be61ec4c83e49c4f0d7"
+    },
+    {
+      "source_sha256": "298584edba2f111be6405983c68c619987c582dbbc9886eac287ad1be9541061",
+      "module": "CentroidEscape.ShortVelocity",
+      "direct_project_imports": {
+        "CentroidEscape.ShortTime": "9d0d0c8eaaa8389108e265681acebf72eb0dbf6c0b7b0a03008ea30d75fcc5ee",
+        "CentroidEscape.ShortProbe": "79dcc76ef8e3344ed59b5b4a099c2762187951d1e0dd8be61ec4c83e49c4f0d7"
+      },
+      "olean_sha256": "a6af991f21fcc0d95876d1834dcd67d1c163eaa0ab6927392bbdb3ede28f1607"
+    },
+    {
+      "source_sha256": "5fdf15973fcdd6705c882c01ec5555c4056332e98b11c99ba5f47f8b48dfdca1",
+      "module": "CentroidEscape.MetricForcing",
+      "direct_project_imports": {
+        "CentroidEscape.MetricFlow": "4225480630c321fbd73fba316c569c05b4990c92ac1e8c9ca2512dcb4f14babe"
+      },
+      "olean_sha256": "97483d7f16d5095127ade0fa1ed11c018ba9dd3828e909d2aaa18f7ef4e42e97"
+    },
+    {
+      "source_sha256": "ed9fe0c57ec2bfd250e76d6aeb69f56b10b00126db4c2b13256bc72edc4fcc0f",
+      "module": "CentroidEscape.MetricHessian",
+      "direct_project_imports": {
+        "CentroidEscape.MetricStability": "b5d3f1e880609dba4647ddf26707d58a00e376fc89152619ebe3e7cf71da29d7",
+        "CentroidEscape.WeightedDerivatives": "7611d4fe78e2f1888987e656c558adc3ab842aa759261458c10b97ae4d979846"
+      },
+      "olean_sha256": "28b835c9f8d381b64491063d31ac45d4ca0064a96dbe123357df9fc07c7b2842"
+    },
+    {
+      "source_sha256": "8214f2a1ff8ee917542174159757554c6ced37a5345b8b359a3786d0096502b8",
+      "module": "CentroidEscape.MetricMidpointFlow",
+      "direct_project_imports": {
+        "CentroidEscape.MetricForcing": "97483d7f16d5095127ade0fa1ed11c018ba9dd3828e909d2aaa18f7ef4e42e97",
+        "CentroidEscape.MetricHessian": "28b835c9f8d381b64491063d31ac45d4ca0064a96dbe123357df9fc07c7b2842",
+        "CentroidEscape.ShootingBasic": "cbfb10371abfaaced42a209c6e294f32193bc857e9b56911d238a276721c6a69"
+      },
+      "olean_sha256": "9bc4ddfb70a284757903e8d11b4e323ba2a2303e1fc56d69835a80e28527cf77"
+    },
+    {
+      "source_sha256": "e504e71f3a2e67700a8a22dfdb35e84a1d48fb7cf06cb31fa80dbaec3a4fad7b",
+      "module": "CentroidEscape.ShortFixed",
+      "direct_project_imports": {
+        "CentroidEscape.ShortWindow": "9a01771cc127ec4f958038e2a2b61e6265841ab91315f3f8eb466dae7a603275",
+        "CentroidEscape.MetricMidpointFlow": "9bc4ddfb70a284757903e8d11b4e323ba2a2303e1fc56d69835a80e28527cf77"
+      },
+      "olean_sha256": "edb71bb0dd41293be47f44b3b7606c51d473dde4d9c8a3072eb184e5de3cfe40"
+    },
+    {
+      "source_sha256": "04f93fa81d87622d496d246e0e290e433a70cfb8e76081b10025af845223bc0f",
+      "module": "CentroidEscape.ShortChord",
+      "direct_project_imports": {
+        "CentroidEscape.WeightedField": "e4e41ddd43862740be24166c578f4920d6f9e0f56cad8ac46407464a290db9f8"
+      },
+      "olean_sha256": "15ba0f010e70c06b7d6c7b5f30f34b99e3d982eac553e186a7518f67a1d4ebe2"
+    },
+    {
+      "source_sha256": "fe6c51b87aac077e944692d442eaa246e0dcf048a64cdf3d4d534c9750286d6a",
+      "module": "CentroidEscape.ShortTransport",
+      "direct_project_imports": {
+        "CentroidEscape.ShortChord": "15ba0f010e70c06b7d6c7b5f30f34b99e3d982eac553e186a7518f67a1d4ebe2"
+      },
+      "olean_sha256": "e5d98e0052e045484d0e2ca434be934b0a1571f066dfe9e24d79d65fd6e8cde4"
+    },
+    {
+      "source_sha256": "e61a831cf54c3019f31aad1a0f4c957a5ad0496140acf012a31d0143d146f849",
+      "module": "CentroidEscape.ShortCube",
+      "direct_project_imports": {
+        "CentroidEscape.ShortTransport": "e5d98e0052e045484d0e2ca434be934b0a1571f066dfe9e24d79d65fd6e8cde4"
+      },
+      "olean_sha256": "7443962884c0fe1b635f8c18ace0b762a6a3b4ff675ce73294482c014d95a168"
+    },
+    {
+      "source_sha256": "9a2362d483cf98ef674ed145234db0e340cae365ef4fa032ae07e8ac94da8964",
+      "module": "CentroidEscape.ShortCombined",
+      "direct_project_imports": {
+        "CentroidEscape.ShortFixed": "edb71bb0dd41293be47f44b3b7606c51d473dde4d9c8a3072eb184e5de3cfe40",
+        "CentroidEscape.ShortTime": "9d0d0c8eaaa8389108e265681acebf72eb0dbf6c0b7b0a03008ea30d75fcc5ee",
+        "CentroidEscape.ShortCube": "7443962884c0fe1b635f8c18ace0b762a6a3b4ff675ce73294482c014d95a168",
+        "CentroidEscape.ShortMatrix": "0d7f2b6aca406ea402083a060e3cec061041b741743d2468a0362b29a430eabb"
+      },
+      "olean_sha256": "c773d7e744bff70b7a3c502e750b73c41c6d3727e27c29326f16150d7f02c518"
+    },
+    {
+      "source_sha256": "a3f0296b011350ca204ff1ff44f1b5c2b78c8113ac633a0b388fa0926ef8d612",
+      "module": "CentroidEscape.ShortRoot",
+      "direct_project_imports": {
+        "CentroidEscape.ShortCube": "7443962884c0fe1b635f8c18ace0b762a6a3b4ff675ce73294482c014d95a168"
+      },
+      "olean_sha256": "aa8ac1ec966d078f4d553d3c2c322f83cabcf17580a5f7f0a22fc04b00c75e10"
+    },
+    {
+      "source_sha256": "56b9e643df5ba00f6f500fb346c338cfd3574c1ec74be973477700f0c86691af",
+      "module": "CentroidEscape.ShortMatch",
+      "direct_project_imports": {
+        "CentroidEscape.ShortVelocity": "a6af991f21fcc0d95876d1834dcd67d1c163eaa0ab6927392bbdb3ede28f1607",
+        "CentroidEscape.ShortCombined": "c773d7e744bff70b7a3c502e750b73c41c6d3727e27c29326f16150d7f02c518",
+        "CentroidEscape.ShortRoot": "aa8ac1ec966d078f4d553d3c2c322f83cabcf17580a5f7f0a22fc04b00c75e10"
+      },
+      "olean_sha256": "3bc3f54fb9c2e2415dbe36a4cb611c7f34b1bb84ca69644217c14f97675439d2"
+    },
+    {
+      "source_sha256": "32cf42526e23b269322331bce191f324532efc42846a5fe44abb57099317bb96",
+      "module": "CentroidEscape.ShortZero",
+      "direct_project_imports": {
+        "CentroidEscape.ShortMatch": "3bc3f54fb9c2e2415dbe36a4cb611c7f34b1bb84ca69644217c14f97675439d2"
+      },
+      "olean_sha256": "bb84bac67e91fe8e815d583b31dbb440d099c2ef3efb12143e9055844b9844d5"
+    },
+    {
+      "source_sha256": "88e9ad338e1c66c6a9e434a9abe3d7e1b2d396f124c89d40d7a55eaef04ad990",
+      "module": "CentroidEscape.Reversibility",
+      "direct_project_imports": {},
+      "olean_sha256": "72f73f9756e920a4ba784b51abb2e6efe677d03a599ae9f5bf0876d571c559e2"
+    },
+    {
+      "source_sha256": "9f5607037f3dcb9c385764c71dd44c0afc739234ebe970c201702694e7da7973",
+      "module": "CentroidEscape.PeriodicOrbit",
+      "direct_project_imports": {
+        "CentroidEscape.Reversibility": "72f73f9756e920a4ba784b51abb2e6efe677d03a599ae9f5bf0876d571c559e2"
+      },
+      "olean_sha256": "89f7b12ff6a64d1b23f47ee158117116cc45b742d29c63de3aa15242e8c61e38"
+    },
+    {
+      "source_sha256": "579ad554774fe71411ee4b77af63442084120e0d8eebd08fea3f30de17225b71",
+      "module": "CentroidEscape.Geometry",
+      "direct_project_imports": {
+        "CentroidEscape.PeriodicOrbit": "89f7b12ff6a64d1b23f47ee158117116cc45b742d29c63de3aa15242e8c61e38"
+      },
+      "olean_sha256": "465023f67cc914fe130587554c023eda8b9347cbdb553ebadb641c9449d2d9a0"
+    },
+    {
+      "source_sha256": "5ebeef154dab3f07a25a6ccc74869471b2beae0a09540d1404fc21728b9cf711",
+      "module": "CentroidEscape.Reparametrization",
+      "direct_project_imports": {
+        "CentroidEscape.Geometry": "465023f67cc914fe130587554c023eda8b9347cbdb553ebadb641c9449d2d9a0"
+      },
+      "olean_sha256": "618fe8c6b2e7d97e070e5de0f8d036edea4e2c84608ab0d003747e9aabb65e15"
+    },
+    {
+      "source_sha256": "d4d0d59df5c46d4a8141bf7920edf2f12454373ea9ade31747640ed8d23c90c6",
+      "module": "CentroidEscape.ParameterFlow",
+      "direct_project_imports": {
+        "CentroidEscape.Reparametrization": "618fe8c6b2e7d97e070e5de0f8d036edea4e2c84608ab0d003747e9aabb65e15"
+      },
+      "olean_sha256": "bdd5542bad74a9bee2b5b79b1fcd23017075567428b0424d8b0d7b282edd34ec"
+    },
+    {
+      "source_sha256": "a3c99458224327233a8ef2851fab59e3b1c8d7ab193e178f857f30791eb3951b",
+      "module": "CentroidEscape.SpatialRegularity",
+      "direct_project_imports": {
+        "CentroidEscape.ParameterFlow": "bdd5542bad74a9bee2b5b79b1fcd23017075567428b0424d8b0d7b282edd34ec"
+      },
+      "olean_sha256": "775123457aefacde527829721606f7abc087379423c3f1387721e88830780caa"
+    },
+    {
+      "source_sha256": "b2c7aa85c81f5d5aeeb39e2b964a505bd67e77c705d517a830ee86730eeab1ce",
+      "module": "CentroidEscape.Centroid",
+      "direct_project_imports": {
+        "CentroidEscape.Geometry": "465023f67cc914fe130587554c023eda8b9347cbdb553ebadb641c9449d2d9a0"
+      },
+      "olean_sha256": "b38684750dabd47e28f3cce7e81114a05c7f64d3de34a43be58dde91859fa6f2"
+    },
+    {
+      "source_sha256": "d99d73ac0266dc45be7b566218a8dc46d4b2ed2f812799482dc202350c1970b0",
+      "module": "CentroidEscape.IntegralReparam",
+      "direct_project_imports": {
+        "CentroidEscape.ParameterFlow": "bdd5542bad74a9bee2b5b79b1fcd23017075567428b0424d8b0d7b282edd34ec",
+        "CentroidEscape.Centroid": "b38684750dabd47e28f3cce7e81114a05c7f64d3de34a43be58dde91859fa6f2"
+      },
+      "olean_sha256": "3047083073ef7395b0b4cafccb44e231172a4b3c010d63f1aa3f1b6f154ad3ba"
+    },
+    {
+      "source_sha256": "48cd880bdb8736541ce7836634c76290733ba1f4072a9507f4c7ce9015d3aa0e",
+      "module": "CentroidEscape.SmoothReparam",
+      "direct_project_imports": {
+        "CentroidEscape.SpatialRegularity": "775123457aefacde527829721606f7abc087379423c3f1387721e88830780caa",
+        "CentroidEscape.IntegralReparam": "3047083073ef7395b0b4cafccb44e231172a4b3c010d63f1aa3f1b6f154ad3ba"
+      },
+      "olean_sha256": "2e44bc7250dcd3740bc1585ef4a2911c0aa592006ad28a1a315c013dd3216300"
+    },
+    {
+      "source_sha256": "109aca420f43e53ef2e5818b8913eafe25b9580d8e65cd91a829bbe7613bfbe7",
+      "module": "CentroidEscape.PartialDerivatives",
+      "direct_project_imports": {},
+      "olean_sha256": "707e3360357f49ae9a6f5a6b6188089e59f6835fe1d268d809483d784f7c9e15"
+    },
+    {
+      "source_sha256": "a15efe3962a15be8d11ee9c3c6d6cd6c452338d3243b513fbbd5ef110703c592",
+      "module": "CentroidEscape.HigherRegularity",
+      "direct_project_imports": {
+        "CentroidEscape.SmoothReparam": "2e44bc7250dcd3740bc1585ef4a2911c0aa592006ad28a1a315c013dd3216300",
+        "CentroidEscape.PartialDerivatives": "707e3360357f49ae9a6f5a6b6188089e59f6835fe1d268d809483d784f7c9e15"
+      },
+      "olean_sha256": "2991536b2b4cdeede2d56c5bed2524af6da95e44cca5959334363ce4469cd315"
+    },
+    {
+      "source_sha256": "7e313b68fd19fee72c48441e1010f62f24564f8f585ec7fefa592dbefbeeccea",
+      "module": "CentroidEscape.ShortSolution",
+      "direct_project_imports": {
+        "CentroidEscape.ShortZero": "bb84bac67e91fe8e815d583b31dbb440d099c2ef3efb12143e9055844b9844d5",
+        "CentroidEscape.HigherRegularity": "2991536b2b4cdeede2d56c5bed2524af6da95e44cca5959334363ce4469cd315"
+      },
+      "olean_sha256": "d8aa78231f0611fbc8c7b4c5fcb7a6f59d31df850244abf15523e004b7c70a92"
+    },
+    {
+      "source_sha256": "0a08a3882d46768de1c9c18fbb2e9e5c03527ef7705a7e08704972cccdb8ca9b",
+      "module": "CentroidEscape.ShortAudit",
+      "direct_project_imports": {
+        "CentroidEscape.ShortSolution": "d8aa78231f0611fbc8c7b4c5fcb7a6f59d31df850244abf15523e004b7c70a92"
+      },
+      "olean_sha256": "f0949289180e2fa1223a62772af49fce3a55b64cc1a16c0095e3a8fa19ee3a28"
+    }
+  ],
+  "full_project": {
+    "count_including_both_audits": 127,
+    "audit": [
+      "Centroid-escape audit passed: 4937 declarations; standard axioms only."
+    ],
+    "root": "7b0e19b83578d3da02d0464e6f43a6fc3111e07779c2f0218fc9389c0ca81ccc"
+  }
+}

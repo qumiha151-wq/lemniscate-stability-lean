@@ -1,6 +1,6 @@
 import CentroidEscape.MetricForcing
 import CentroidEscape.MetricHessian
-import CentroidEscape.ShootingVariation
+import CentroidEscape.ShootingBasic
 
 /-!
 # Midpoint defect of the actual flow in the diagonal metric

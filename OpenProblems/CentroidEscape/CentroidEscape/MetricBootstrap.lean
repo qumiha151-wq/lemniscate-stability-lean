@@ -1,5 +1,5 @@
 import CentroidEscape.MetricFlow
-import CentroidEscape.ShootingVariation
+import CentroidEscape.ShootingBasic
 import Mathlib.Topology.Order.Compact
 
 /-!

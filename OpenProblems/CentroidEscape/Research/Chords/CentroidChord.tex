@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Finite chords and an escaping centroid}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.085}
+
+\newcommand{\bb}{\overline B}
+\newcommand{\sm}[1]{\text{\small #1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\small\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\begin{document}
+{\sffamily\bfseries\small\color{teal}RESEARCH NOTE\quad / \quad CLOSED IMMERSED CURVES}\par
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}An escaping centroid from three shots\par}
+\vspace{3pt}
+{\sffamily\large\color{teal}Closing an expanding curve by a midpoint estimate\par}
+\medskip
+
+Can the arclength centroid of a closed planar curve tend to infinity along free elastic flow? This is one of the questions in \href{https://arxiv.org/abs/2404.12619v3}{Miura and Wheeler, §1.2}. We give an affirmative answer with a quantitative escape rate.
+
+\tagline{Theorem} There is a jointly smooth, periodic, immersed solution of the pure normal equation
+\[
+ \partial_t\gamma=-(k_{ss}+k^3/2)\nu,\qquad t\ge0,
+\]
+whose arclength centroid satisfies
+\[
+ \frac{\displaystyle\int_{\gamma(t)}x\,\dd s}
+      {\displaystyle\int_{\gamma(t)}\dd s}
+   = (1+4t)^{1/4}c,\qquad
+  \boxed{\,0.5048248661035<c<0.5048248661036\,}.
+\]
+Here $s$ denotes arclength at the time in question and $x$ the first coordinate. The integral counts every traversal. Self-intersections are allowed. The theorem concerns the average position. Crossing of a line by the entire image is a separate question.
+
+\section{A half orbit determines the solution}
+Let $X=(x,y)$, $\tau=(u,w)$, $\nu=(-w,u)$ and set $v=k'$. For a unit-speed expander with $k''+k^3/2=-X\cdot\nu$, introduce the moment $m$ and solve
+\begin{align*}
+ X'=\tau,\qquad \tau'=k\nu,\qquad
+ k'=v,\qquad v'=-k^3/2+xw-yu,\qquad m'=x.
+\end{align*}
+For data $(x,y,u,w,k,v,m)(0)=(a,0,0,1,b,0,0)$, define
+\[
+ p=(a,b,L),\qquad F(p)=(y,u,v)(L).
+\]
+Reflection in the horizontal axis followed by reversal of arclength acts on the first six entries by $(x,-y,-u,w,k,-v)$. It reverses the vector field. A zero of $F$ therefore gives a closed orbit of period $2L$. The average of $x$ is $m(L)/L$.
+
+\tagline{Method} We estimate the midpoint defect of $F$. Three probes suffice, one for each coordinate. The length probe follows from the velocity at the endpoint, so the only integrations are the central shot and two displaced shots. A vector-valued chord estimate turns this information into a contraction. The argument never differentiates the shooting map in its parameters.
+\file{ShortSolution.lean \quad ShortMatch.lean \quad ShortRoot.lean}
+\brk
+\section{A finite test for a contraction}
+Use the maximum norm on $\R^n$ and any norm on the target. Suppose $f$ is continuous on $\bb(p,2d)$, $d>0$, and on this ball satisfies
+\[
+ \left\|f\left(\frac{x+y}{2}\right)-\frac{f(x)+f(y)}2\right\|
+       \le M\norm{x-y}^2,\qquad M\ge0. \tag{1}
+\]
+Assume $\norm{f(p+d e_i)-f(p)}\le A d$ for every coordinate vector, with $A\ge0$. Then
+\[
+ \boxed{\quad\operatorname{Lip}_{\bb(p,d/2)}f\le n(A+20Md).\quad} \tag{2}
+\]
+We give the argument since it also works when derivative estimates are hard to obtain.
+
+\subsection{One reflection controls a chord}
+For a continuous function $g$ on $[0,d]$ satisfying (1), set
+\[
+ E(t)=g(t)-g(0)-\frac{t}{d}\big(g(d)-g(0)\big),\qquad
+ H(t)=\norm{E(t)}-4Mt(d-t).
+\]
+The triangle inequality and (1) give $2H((s+t)/2)\le H(s)+H(t)$. At a maximum $t_*$ pair the nearer endpoint with its reflection across $t_*$. The reflected point belongs to the interval and $H$ vanishes at both endpoints. Consequently $2H(t_*)\le H(t_*)$, so
+\[
+ \norm{E(t)}\le 4Mt(d-t). \tag{3}
+\]
+
+\subsection{Move the chord and shorten it}
+Fix a unit vector $e$ and take $\norm{x-p}\le d$. The pairs $(x+de,p)$ and $(p+de,x)$ share a midpoint and have separation at most $2d$. Subtracting the two estimates (1) gives
+\[
+ \norm{f(x+de)-f(x)-f(p+de)+f(p)}\le16Md^2 .
+\]
+For $e=e_i$, apply (3) on the line starting at $x$. For $0\le t\le d$ the increment is at most $(A+20Md)t$. Join two points of the smaller box by changing one coordinate at a time. Each intermediate point stays in the box, and each step has length at most the original distance. Orient each step positively when applying the estimate. This proves (2).
+
+\subsection{Locate the fixed point}
+For $f$ taking values in $\R^n$, choose $q$ between the bound in (2) and $1$, strictly below $1$. If $0\le r\le d/2$ and $\norm{f(p)-p}+qr\le r$, the ball $\bb(p,r)$ maps into itself. The contraction theorem gives a fixed point there, unique even in $\bb(p,d/2)$.
+\file{ShortChord.lean \quad ShortTransport.lean \quad ShortCube.lean \quad ShortRoot.lean}
+\brk
+\section{A diagonal metric from two squares}
+For the comparison of solutions use Euclidean length in the coordinates
+\[
+ (X,\tau,5k/4,2v/5,m).
+\]
+Write $D$ for this norm and $V$ for the polynomial vector field of Section 1. We prove
+\[
+ \langle Z-\widetilde Z,V(Z)-V(\widetilde Z)\rangle_D
+       \le K D(Z-\widetilde Z)^2,\qquad K=39/20, \tag{4}
+\]
+whenever both states satisfy $|X|^2\le25/3$, $|\tau|^2\le243/100$, $|k|\le7/2$. There is no restriction on the moment or on $v$ in (4).
+
+\subsection{Reduction to a two-dimensional form}
+Denote the differences in metric coordinates by $(a,t,g,h,b)\in\R^2\times\R^2\times\R^3$. In the following calculation let $X,\tau$ denote the two averages. Let $J$ be positive rotation by $\pi/2$, and put $r=(k_1^2+k_1 k_2+k_2^2)/3$, $z=X\cdot\tau$. Then $0\le r\le49/4$ and $|z|\le9/2$. The left side of (4) is
+\[
+ a\cdot t+a_1 b+\tfrac45 g\,t\cdot J\tau+
+ (\tfrac{25}8-\tfrac{12}{25}r)gh
+ +\tfrac25 h\,(t\cdot JX-a\cdot J\tau).
+\]
+Put $\alpha=\tfrac45g-h/9$ and $\beta=2h/5$. Subtracting this expression from $K D(Z-\widetilde Z)^2$ and completing squares gives
+\begin{align*}
+ &\tfrac3{20}\big|a-\tfrac{10}3 b e_1\big|^2+\tfrac{17}{60}b^2
+ +\tfrac95\big|a-\tfrac5{18}(t-\beta J\tau)\big|^2+\tfrac1{90}|t|^2 \\
+ &+\tfrac95\big|t-\tfrac5{18}(\alpha J\tau+\beta JX)\big|^2\\
+ &+\tfrac5{36}\left[(\tfrac{243}{100}-|\tau|^2)(\alpha^2+\beta^2)
+                    +(\tfrac{25}3-|X|^2)\beta^2\right]+R(g,h),\\
+ &R(g,h)=\tfrac{867}{500}g^2+\left(\tfrac{92159}{54000}+\tfrac{z}{81}\right)h^2
+             -\left(\tfrac{613}{200}-\tfrac{12r}{25}+\tfrac{4z}{45}\right)gh.
+\end{align*}
+Each diagonal coefficient of $R$ dominates half the absolute value of the mixed coefficient. To check this, bound each of the two signs using just $-9/2\le z\le9/2$ and $0\le r\le49/4$. Thus $2|gh|\le g^2+h^2$ proves (4). This estimate on two disks covers the rectangular region used below.
+
+\subsection{The defect of the field}
+In the same coordinates $\norm{D^2 V}\le 3$. Indeed, on two unit increments the mixed tangent term has norm at most $4/5$ by Cauchy--Schwarz. The last nonlinear component has disjoint position--tangent and curvature blocks of norms $2/5$ and $96|k|/125\le336/125$. Squaring and adding gives less than $9$. The field has midpoint defect at most $3D(Z-\widetilde Z)^2/8$.
+\file{MetricDisk.lean \quad MetricStability.lean \quad MetricHessian.lean}
+\brk
+\section{Verifying three reference paths}
+Set $d=10^{-17}$ and let the reference values be the exact decimals
+\begin{align*}
+ a_0&=1.3628813073064658672454049256,\\
+ b_0&=3.0117335984742088709449707453,\\
+ T&=7.4949774015914911233853776057 .
+\end{align*}
+Write $p_0=(a_0,b_0,T)$. We use $p_0$, $p_0+d e_1$, $p_0+d e_2$ and keep the end time $T$ fixed. In this section we store the states as
+\[
+ P=(x,y,u/4,w/4,k/16,v/64,m),\qquad
+ |P_{1:6}|\le(8/5,12/5,11/40,11/40,7/32,3/32). \tag{5}
+\]
+Write $V_P$ for the field in these coordinates. It has maximum norm at most $2$ and Lipschitz constant at most $8$ on (5). Clipping each of the first six entries to its interval before evaluating $V_P$ extends these bounds globally.
+
+\subsection{Finite inequalities on an entire interval}
+Each of 24 equal subintervals is parametrized by $-1\le\xi\le1$ with $\dd s/\dd\xi=H=T/48$. The trial path $P_*=Q(\xi)/S$ has integer coefficients in $Q$, degree at most $52$, and $S=10^{44}$. Adjacent endpoints agree exactly. The following inequalities hold on each entire subinterval:
+\[
+ \begin{aligned}
+ |(P_*)_{1:6}|&\le(1.50,2.30,0.27,0.27,0.21,0.09),\\
+ \norm{Q'/(HS)-V_P(Q/S)}_\infty&\le10^{-35}.
+ \end{aligned} \tag{6}
+\]
+For the first, bound each leading quadratic $a+b\xi+c\xi^2$ by the maximum of $|a-c|$ and $|a+c|+|b|$ using its three Bernstein coefficients on $[-1,1]$. Add the sum of absolute values of the higher coefficients. For the second use the integer test of Section 7. All 72 applications, including the initial data and both endpoints of every piece, are checked by the Lean kernel.
+
+\subsection{From the trial path to the exact path}
+In (5) the metric norm of a residual is at most $34$ times its maximum norm. By (4), an incoming error $E$ propagates for time $s$ to at most
+\[
+       e^{Ks}(E+34\cdot10^{-35}s).
+\]
+For $s\le2H<5/16$ we have $e^{Ks}<2$. The error after $j$ pieces is bounded by $(2^j-1)10^{-33}$, less than $10^{-25}$ for $j\le24$. These bounds hold up to a hypothetical first exit from (5). The margin of $10^{-3}$ in (6) excludes the exit.
+\file{ShortTables.lean \quad ShortResidual.lean \quad ShortStep.lean \quad ShortTrace.lean}
+\brk
+\section{Control at a moving end time}
+Set $U=T+10^{-6}<7.5$. Use the solution $Z_p(t)$ of the clipped equation issued from $p$, with $t$ now denoting arclength. Write $G(p,t)=(y,u,v)_p(t)$ and $W(p,t)=\partial_tG(p,t)$. Thus $F(p)=G(p,L_p)$, where $L_p$ is the last entry of $p$.
+
+\subsection{Staying inside the region}
+The central solution remains at least $1/2000$ from the boundary of (5) up to $U$, using (6) up to $T$ and speed at most two over the extension. For $p,q\in\bb(p_0,2d)$ put $\Delta=\norm{p-q}_\infty$. The initial $D$-distance is at most $13\Delta/8$. Since $e^{KU}<4\cdot10^6$, comparison first with the central solution excludes exit from (5), and then gives
+\[
+ D(Z_p(t)-Z_q(t))\le e^{Kt}\tfrac{13}8\Delta
+       \le 6.5\cdot10^6\Delta,\quad 0\le t\le U.
+\]
+In particular the clipped and original equations agree on these trajectories, and $G$ is continuous on this domain.
+
+\subsection{Comparison at a common time}
+Put $m_p=(p+q)/2$. The average of the two solutions starts at the state associated to $m_p$. Its residual is bounded by $(3/8)e^{2Kt}(13\Delta/8)^2$ by Section 3. Applying (4) with this forcing, and projecting to $(y,u,v)$ with operator norm at most $5/2$, gives
+\[
+ \left\|G(m_p,t)-\tfrac12\big(G(p,t)+G(q,t)\big)\right\|_\infty
+ \le \tfrac52\,\tfrac5{26} e^{2Kt}(\tfrac{13}8\Delta)^2
+ \le 21\cdot10^{12}\Delta^2. \tag{7}
+\]
+Here $5/26=(3/8)/K$.
+
+\subsection{Letting the terminal time vary}
+In the stored coordinates the projection has norm $64$. The bounds $2$ and $8$ from Section 4 give
+\begin{align*}
+ \norm{W(p,t)-W(q,t)}_\infty&\le4\cdot10^9\Delta,\\
+ \norm{G(p,s)-G(p,t)-(s-t)W(p,t)}_\infty&\le1024(s-t)^2.
+\end{align*}
+Take $t=(L_p+L_q)/2$. In the average of the two first-order terms, the common velocity cancels, leaving $(L_p-t)(W(p,t)-W(q,t))/2$. Using $|L_p-t|,|L_q-t|\le\Delta$ in (7) and the two remainders yields (1) for $F$ with $M_F=3\cdot10^{13}$.
+\file{ShortWindow.lean \quad ShortFixed.lean \quad ShortTime.lean \quad ShortCombined.lean}
+\brk
+\section{The exact zero and the escaping flow}
+All norms on triples are maximum norms. Take the rational matrices
+\[
+ C=10^{-4}\!
+ \begin{pmatrix}
+ -1821&-15758&-10000\\
+ -36114&-32716&1725\\
+ -1042&165189&2251
+ \end{pmatrix},\qquad
+ B=10^{-4}\!
+ \begin{pmatrix}
+ -604&-2721&-597\\
+ 134&-24&613\\
+ -10101&534&-858
+ \end{pmatrix}.
+\]
+The matrix $B$ is injective, $\norm{B}\le2$ and $\norm{e_i-BC e_i}\le1/100$ for each column. These checks use only rational arithmetic.
+
+\subsection{Three increments}
+From the endpoints in (6), projection and the $10^{-25}$ error of Section 4,
+\[
+ \norm{F(p_0)}\le10^{-21},\qquad
+ \norm{F(p_0+d e_i)-d C e_i}\le10^{-21}\quad(i=1,2).
+\]
+The third column uses $\norm{W(p_0,T)-C e_3}\le1/500$, obtained by evaluating the field at the central endpoint with the same error bound. The initial state is independent of $L$. The time remainder of Section 5 therefore gives, for all three indices,
+\[
+ \norm{F(p_0+d e_i)-F(p_0)-d C e_i}\le d/400 .
+\]
+
+\subsection{Certification}
+Put $f(p)=p-BF(p)$. We can use $A=1/50$ and $M=6\cdot10^{13}$ in (2). Thus
+\[
+ 3(A+20Md)=0.096,\qquad
+ \norm{f(p_0)-p_0}+\tfrac1{10}\,10^{-20}\le3\cdot10^{-21}<10^{-20}.
+\]
+It follows that $F$ has a zero $p_*$ within $10^{-20}$ of $p_0$, unique within $d/2$. The estimates on the trajectory and the time change give
+\[
+ \left|m_{p_*}(L_*)-\frac{378365096320749419634974942393094333763689714}{10^{44}}\right|
+ \le8\cdot10^{-14}.
+\]
+Since $|L_*-T|\le10^{-20}$, division gives the strict bounds of the theorem.
+
+\subsection{Geometry}
+Reflection gives a differentiable solution across both seams and the smooth autonomous equation bootstraps it to a smooth periodic orbit. Since $|\tau|^2$ is conserved, the orbit is an immersion. With $\rho=(1+4t)^{1/4}$ the curve $\rho X$ has the prescribed normal velocity because $\rho'=\rho^{-3}$. Solve $\partial_t\sigma=-(\rho'/\rho)(X\cdot\tau)(\sigma)$ from the identity on the circle. This smooth change of parameter cancels the tangential velocity, preserves each arclength integral and gives a jointly smooth flow for $t>-1/4$. The first moment scales by $\rho^2$, the length by $\rho$. Their ratio is $\rho\,m_{p_*}(L_*)/L_*$. \finish
+\file{ShortProbe.lean \quad ShortVelocity.lean \quad ShortMatch.lean \quad ShortZero.lean}
+\brk
+\section{How the interval checks can be repeated}
+The finite inputs are integer polynomials. Rounding, series truncation and even the method used to find their coefficients have no status as assumptions in the proof.
+
+\subsection{A single evaluation of an integer polynomial}
+For a component of the residual in (6) write $H=N/D_0$ as in the data, with $N=10^{28}T$ and $D_0=48\cdot10^{28}$. Form
+\[
+ R=16D_0 S^2 Q'-N\big(16 S^3 V_P(Q/S)\big)\in\mathbb Z[\xi]^7 .
+\]
+It suffices to bound each component in absolute value by $16NS^3\,10^{-35}$ on $[-1,1]$. Evaluate the expression at $b=2^{570}$ by integer arithmetic. At the same time propagate a height bound for the sum of absolute coefficients, adding heights at sums and differences and multiplying them at products. Multiplication by the indeterminate preserves height.
+
+\tagline{Why cancellation is valid} If twice the height is less than $b$, each coefficient has absolute value strictly less than $b/2$. From the packed integer $z$ recover the next integer and the constant term by
+\[
+ z'=\left\lfloor\frac{z+b/2}{b}\right\rfloor,\qquad c=z-bz'.
+\]
+The recovered term is exact, including for negative numbers. Iteration therefore bounds the polynomial on $[-1,1]$ by the sum of absolute recovered digits plus the absolute value of the final integer. Indeed $|c|+|z'|\le|c+bz'|$ for integer $z'$ and $2|c|<b$. This also justifies stopping early. Lean checks the height condition and uses 156 iterations. No assumptions on unexamined high coefficients are needed.
+\file{ShortDigits.lean \quad ShortRecover.lean \quad ShortPolynomial.lean \quad ShortHull.lean}
+
+\subsection{Scope and reproduction}
+The tables \lean{ShortCenter}, \lean{ShortPosition} and \lean{ShortCurvature} each carry 24 kernel proofs of the segment inequalities. A small Python script reproduces the candidate polynomials by a power-series recurrence. The three Lean files suffice without running Python. The theorem and the axiom audit can be checked from the \lean{OpenProblems/CentroidEscape} directory with
+\begin{center}
+\lean{lake build CentroidEscape.ShortAudit}
+\end{center}
+The audit allows propositional extensionality, classical choice and the quotient soundness axiom. The certificate uses kernel reduction and has no native decision axioms. The old grid and the parameter-variation estimates are outside this proof's import chain.
+
+\medskip
+\tagline{Question} T. Miura and G. Wheeler, \emph{The free elastic flow for closed planar curves}, J. Funct. Anal. \textbf{289} (2025), no. 7, 111030, §1.2. \href{https://doi.org/10.1016/j.jfa.2025.111030}{DOI 10.1016/j.jfa.2025.111030}.
+
+\end{document}

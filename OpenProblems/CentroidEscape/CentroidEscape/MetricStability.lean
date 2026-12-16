@@ -1,4 +1,4 @@
-import CentroidEscape.MetricCertificates
+import CentroidEscape.MetricDisk
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
@@ -77,24 +77,7 @@ lemma extend_r (x y u w r : ℝ) (h : Fin 7 → ℝ)
 theorem boxForm_nonneg {x y u w r : ℝ}
     (hx : |x|≤8/5) (hy : |y|≤12/5) (hu : |u|≤11/10) (hw : |w|≤11/10)
     (hr0 : 0≤r) (hr1 : r≤49/4) (h : Fin 7 → ℝ) : 0≤boxForm x y u w r h := by
-  rcases abs_le.mp hx with ⟨hx0,hx1⟩
-  rcases abs_le.mp hy with ⟨hy0,hy1⟩
-  rcases abs_le.mp hu with ⟨hu0,hu1⟩
-  rcases abs_le.mp hw with ⟨hw0,hw1⟩
-  apply extend_x x y u w r h hx0 hx1
-  all_goals apply extend_y _ y u w r h hy0 hy1
-  all_goals apply extend_u _ _ u w r h hu0 hu1
-  all_goals apply extend_w _ _ _ w r h hw0 hw1
-  all_goals apply extend_r _ _ _ _ r h hr0 hr1
-  all_goals first
-    | exact vertex0 h | exact vertex1 h | exact vertex2 h | exact vertex3 h
-    | exact vertex4 h | exact vertex5 h | exact vertex6 h | exact vertex7 h
-    | exact vertex8 h | exact vertex9 h | exact vertex10 h | exact vertex11 h
-    | exact vertex12 h | exact vertex13 h | exact vertex14 h | exact vertex15 h
-    | exact vertex16 h | exact vertex17 h | exact vertex18 h | exact vertex19 h
-    | exact vertex20 h | exact vertex21 h | exact vertex22 h | exact vertex23 h
-    | exact vertex24 h | exact vertex25 h | exact vertex26 h | exact vertex27 h
-    | exact vertex28 h | exact vertex29 h | exact vertex30 h | exact vertex31 h
+  exact Disk.original hx hy hu hw hr0 hr1 h
 
 def metricCoordinates (h : WeightedState) : WeightedState :=
   ![h 0,h 1,4*h 2,4*h 3,20*h 4,(128/5)*h 5,h 6]

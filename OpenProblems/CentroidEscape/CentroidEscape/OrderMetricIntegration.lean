@@ -1,3 +1,4 @@
+import CentroidEscape.ShootingVariation
 import CentroidEscape.OrderVectorResidual
 import CentroidEscape.MetricResidual
 

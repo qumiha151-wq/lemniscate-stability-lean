@@ -1,4 +1,5 @@
 import CentroidEscape.BallGrid
+import CentroidEscape.ShootingBasic
 
 /-!
 # Uniform interior margin for a genuinely checked trajectory
@@ -15,9 +16,6 @@ noncomputable section
 open Set Filter
 open scoped Topology
 set_option backward.isDefEq.respectTransparency false
-
-def innerWeightedTube : Set WeightedState :=
-  {a | ∀ i : Fin 7, i ≠ 6 → |a i| ≤ tubeRadius i-1/2000}
 
 lemma canonicalStepAllowance_lt_inner_margin :
     (canonicalStepAllowance:ℝ) < 1/2000 := by
@@ -55,10 +53,6 @@ theorem clipped_trajectory_inner_tube {h : ℝ} (hh : 0 ≤ h) (hhmax : h ≤ 1/
     simpa only [Pi.sub_apply, Real.norm_eq_abs] using norm_le_pi_norm (z t-w 0) i
   have habs := abs_add_le (z t i-w 0 i) (w 0 i)
   rw [sub_add_cancel] at habs
-  linarith [ha i hi]
-
-lemma innerWeightedTube_subset : innerWeightedTube ⊆ weightedTube := by
-  intro a ha i hi
   linarith [ha i hi]
 
 /-- On the fixed radius .0005 neighborhood of any certified state the
