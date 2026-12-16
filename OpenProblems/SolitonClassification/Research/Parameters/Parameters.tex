@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Closed self-similar elastic flows from five numbers}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.085}
+\begin{document}
+{\color{teal}\sffamily\bfseries GEOMETRIC ANALYSIS \quad / \quad RESEARCH DRAFT}\par
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Closed self-similar elastic flows\\from five numbers\par}
+\vspace{2mm}
+{\itshape A geometric criterion, bounds from length alone, and an exact parameter set}\par
+\vspace{3mm}
+Let \(X:\R/L\mathbb Z\to\R^2\) be an oriented unit-speed closed immersion with a
+chosen period \(L>0\), possibly a multiple of its least period. Write \(T=X'\),
+\(N=JT\) for the positive quarter-turn of \(T\), and \(T'=kN\). Primes denote
+arclength derivatives. The free elastic flow in material coordinates is
+\[
+  \partial_t X=-FN,\qquad F=k''+\tfrac12 k^3 .
+\]
+At later times arclength is taken on the current slice. All flows below are
+regular, smooth up to \(t=0\), and satisfy this equation also from the right
+at zero. We classify \emph{initial immersions} of such flows.
+
+\section{The classification and its scope}
+\tagline{Theorem A.} For a smooth initial immersion the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item There is a flow for \(t\ge0\) given, up to increasing changes of label,
+by expansion and rotation about one fixed point, with the rates below.
+\item Some flow for \(t\ge0\) has unlabelled images at times \(t_j>0\),
+\(t_j\to0\), that are direct similarities of one compact set with at least
+two points. No coherence of the similarities is required.
+\item For real \(a,b\) and \(c\in\R^2\), the initial curve satisfies
+\[
+       \ip{aX+bJX+c}{N}=-F. \tag{1}
+\]
+\end{enumerate}
+In (1) necessarily \(a>0\). One can take the scale and angle to be
+\(\rho=(1+4at)^{1/4}\) and \((b/a)\log\rho\).
+
+\tagline{Theorem B.} Modulo translations, rotations, positive dilations and
+changes of arclength origin, these curves correspond bijectively to a specified
+subset of \(\R^5\). The coordinates are normalized length, angular rate,
+maximum signed curvature, and the two components of the similarity velocity
+at a canonical maximum. Direction and covering multiplicity are retained.
+
+Sections 5--6 describe the subset using rational polynomial identities and
+comparisons on the five numbers alone. For an admissible tuple, finite
+certificates recover position, tangent, \(k\) and \(k'\) to any prescribed
+accuracy. There is no restriction on turning, energy or self-intersections.
+
+\tagline{Scope.} The tests for membership are countable. The result gives one
+representative per class. It does not determine the number of connected
+families, imply isolation, or give a terminating decision procedure for
+membership. Nor does Theorem A assert uniqueness of an arbitrary time path.
+
+\tagline{Example.} For a circle traversed \(m\ge1\) times, put \(\kappa=\pm 2^{1/4}\),
+with sign given by the orientation. Its tuple is
+\((2\pi m/|\kappa|,0,\kappa,0,-\kappa^3/2)\). Changing the number of
+traversals changes just the first coordinate.
+
+\newpage
+\section{From unlabelled time slices to a differential law}
+Identify the plane with \(\C\) and write \([v,w]=\operatorname{Im}(\bar v w)\).
+Use \(Y_j(s)=X(t_j,s)\), \(X(s)=X(0,s)\). Only convergence
+\(Y_j(s_j)\to X(s)\) for \(s_j\to s\), periodicity and the pointwise
+initial velocity \(V(s)\) with \([T,V]=-F\) will enter the argument.
+
+\subsection{Normalize without tracking the labels}
+Suppose \(Y_j(\R)=z_j K+d_j\). Take two distinct points of \(K\). Their
+images have preimages in the compact interval \([0,L]\). Passing to a
+subsequence, both preimages converge. Subtracting the two image equations
+and then using one of them gives \(z_j\to z,\ d_j\to d\).
+For fixed \(s\), compactness of \(K\) gives \(X(s)\in zK+d\).
+Conversely, each point of \(K\) can be followed by preimages in \([0,L]\)
+and a convergent subsequence. Thus \(X(\R)=zK+d\) and \(z\ne0\).
+Replacing the template, we have
+\[
+    Y_j(\R)=\alpha_jX(\R)+\delta_j,\qquad
+    \alpha_j\to1,\quad\delta_j\to0 .
+\]
+This argument also allows indirect similarities in the hypothesis by
+passing to a subsequence and reflecting the fixed template when necessary.
+
+\subsection{The exceptional set at self-intersections}
+For \(X(s)=X(r)\) with \([T(s),T(r)]\ne0\), the pair \((s,r)\) is isolated
+among coincidences. Indeed, the two slopes from these base points stay
+independent for nearby endpoints, with the derivative used at a repeated
+point. Equal displacements then force both to vanish. A discrete subset of
+\(\R^2\) is countable. Off its first projection, all tangents at a given
+image point are parallel, and such parameters are dense.
+
+\subsection{Pass to a tangent of the similarity group}
+Divide \((t_j,\alpha_j-1,\delta_j)\) by its norm \(D_j>0\), and take a
+subsequence with unit limit \((\tau,A,B)\). For a parameter \(s\) of the
+dense set choose \(r_j\in[0,L]\) realizing
+\(Y_j(s)=\alpha_j X(r_j)+\delta_j\). Along a further subsequence
+\(r_j\to r\) and \(X(r)=X(s)\). The vector
+\[
+  \frac{t_j}{D_j}\frac{Y_j(s)-X(s)}{t_j}
+   -\frac{\alpha_j-1}{D_j}X(s)-\frac{\delta_j}{D_j}
+\]
+has zero determinant with \(\alpha_j\) times the slope from \(r\) to
+\(r_j\), including the case \(r_j=r\). Taking limits and using parallelism
+gives \([T(s),AX(s)+B]=-\tau F(s)\). Continuity extends this to every \(s\).
+The limiting triple was selected before \(s\). The extra subsequence may
+depend on \(s\), without changing the triple.
+
+If \(\tau\ne0\), division gives (1). Otherwise the field \(AX+B=uT\)
+satisfies \(u'=\operatorname{Re} A\) and \(ku=\operatorname{Im} A\).
+Periodicity makes \(u\) constant. It cannot vanish since the triple is
+nonzero. Thus \(k\) is constant, and \(-k^3 N/2\) has derivative
+\((k^4/2)T\), which again gives (1). \finish
+
+\newpage
+\section{Motion and the canonical representative}
+Write \(V=aX+bJX+c=UT+WN\) and \(v=k'\). Equation (1) is equivalent to
+the Frenet system together with
+\[
+   k'=v,\quad v'=-W-\tfrac12 k^3,\qquad
+   U'=a+kW,\quad W'=b-kU. \tag{2}
+\]
+Conversely, the last two equations make \(UT+WN-aX-bJX\) constant.
+The system is polynomial in the position, tangent, \(k,v\) and the fixed
+coefficients. In particular all such profiles are smooth.
+
+\subsection{Two scalar identities}
+Let \(S=k^2T/2+vN\), so \(S'=-WN\). Put \(P=\ip XN\),
+\(Y=\ip SX\) and \(Z=\ip SV-bk\). Direct differentiation gives
+\[
+     Y'=k^2/2-WP,\qquad Z'=ak^2/2-W^2. \tag{3}
+\]
+If \(W\) vanished identically, averaging the first identity would force
+\(k=0\), impossible for a closed immersion. Averaging the second gives
+\(a>0\). Write \(\avg{\cdot}\) for period means and \(m=\avg{k^2}\).
+Then \(\avg{kW}=-a,\ \avg{W^2}=am/2\), so \(m^2\ge2a\) by
+Cauchy--Schwarz. If \(k\) has one sign, then
+\[
+   m^3\le\avg{k^3}^{\,2}=4\avg W^2\le 4\avg{W^2}=2am .
+\]
+Equality forces \(k\) constant. Thus every noncircle has a zero of \(k\).
+
+\subsection{Material coordinates}
+Let \(o=-(aI+bJ)^{-1}c\), \(\sigma=\log\rho\), and let \(R_\theta\) denote
+rotation through \(\theta\). Solve the scalar equation
+\(\phi_\sigma=-U(\phi)/a,\ \phi(0,s)=s\). The smooth periodic vector
+field gives global increasing diffeomorphisms commuting with translation
+by \(L\). The required motion is
+\[
+ o+\rho R_{b\sigma/a}\big(X(\phi(\sigma,s))-o\big).
+\]
+Indeed \(\sigma'=a/\rho^4\) in physical time. The label velocity cancels
+the tangential component exactly. The remaining normal component
+\(\rho^{-3} W(\phi)\) equals the negative elastic force, since curvature
+scales by \(\rho^{-1}\) and each arclength derivative contributes another
+\(\rho^{-1}\). This proves sufficiency and completes Theorem A. \finish
+
+\subsection{Five invariants}
+For fixed \(X\), \(W\) is intrinsic. Subtracting (2) for two sets of
+coefficients gives \(\Delta U'=\Delta a\), hence \(\Delta a=0\) and
+\(\Delta U\) constant. Now \(\Delta b=k\Delta U\) forces both differences
+to vanish unless \(k\) is constant. For a circle set \(b=U=0\), which
+works since \(k^4=2a\).
+
+Choose \(s_*\) maximizing \((k,U,W)\) lexicographically. Set \(d=a^{1/4}\).
+Translate this point to zero, rotate its tangent to \(e_1\), and dilate
+by \(d\), using arclength again. The new dilation rate is one, \(v(0)=0\),
+and the signature is
+\[
+  \boxed{\ \big(dL,\ b/a,\ k(s_*)/d,\ U(s_*)/d^3,\ W(s_*)/d^3\big).\ } \tag{4}
+\]
+These values fix the normalized initial data and all coefficients.
+Uniqueness for the polynomial system makes tied choices identical, and
+the transformation law shows that precisely direct similarities with
+the same traversal count give the same tuple.
+
+\newpage
+\section{Uniform bounds from length alone}
+Use the normalized variables from now on, with \(a=1,\ X(0)=0,\ L\le M\).
+No bound on \(b\) is assumed. All constants below are rational for rational
+\(M>0\). Their size is secondary to their independence of the profile.
+
+\subsection{An estimate independent of rotation}
+The position components have modulus at most \(M\), so \(|P|\le2M\).
+Combining the two identities in (3) cancels the unknown angular motion.
+For \(B=4Y-2Z,\ H=v^2+k^4/4,\ D=(1+\max H)^{1/2}\) we obtain
+\[
+  B'=k^2+2W^2-4WP\ge k^2+W^2-16M^2,\qquad H'=-2vW .
+\]
+A periodic function with derivative at least \(-A\), for \(A\ge0\), can
+drop by at most \(AL\) between any two points. Apply this to \(DB\pm H\)
+in opposite directions, using \(|H'|\le D(1+W^2)\). The same reasoning
+for \(B\pm U\) uses \(|U'|\le1+k^2+W^2\). Thus with \(S_0=(1+16M^2)M\),
+\[
+       \operatorname{osc}H\le D S_0,\qquad \operatorname{osc}U\le S_0 .
+\]
+At a stationary point of \(kv+3DB\),
+\[
+ 0=H-\tfrac34 k^4-kW+3DB'\ \ge\ H-48DM^2 ,
+\]
+by \(k^2\le2D,\ D\ge1\) and \(2kW\le k^2+W^2\).
+Hence \(D^2\le1+D(48M^2+S_0)\). Set
+\[
+ E=1+48M^2+S_0,\qquad |v|\le E,\quad k^2\le2E,\quad |k|\le2E .
+\]
+The first component of \(T\) starts at one and vanishes somewhere by
+periodicity of \(X\). Its derivative bound gives \(L^{-1}\le2E\).
+
+\subsection{Detecting the angular rate with two curvature values}
+For each \(t\), apply the mean value theorem to \(v\) on the two intervals
+of width \(h=1/(12E)\) starting at \(t\) and \(t+2h\), then to \(v'\)
+between the resulting points. There is \(r\in[t,t+3h]\) with
+\(|v''(r)|\le4E/h^2=576E^3\). Since \(v''=kU-b-3k^2v/2\) and
+\(|k(t)-k(r)|\le1/4\), for every \(s,t\) this gives
+\[
+ |k(t)U(s)-b|\le |U(s)|/4+C,\qquad C=576E^3+2ES_0+3E^2 .
+\]
+For a noncircle use first \(k(t)=0\), then \(|k(t)|\ge1\), the latter
+at a stationary point of \(U+kv\) since \((U+kv)'=1+v^2-k^4/2\).
+Consequently \(|U|\le4C,\ |b|\le2C\), also true for reduced circles.
+
+\subsection{One polynomial bound}
+Write \(A=1+M+2E+4C,\ G=A+A^2,\ H_0=A+G+GA+2A^3\).
+Then \(|W'|\le G\). At a zero of \(v'\), \(|W|\le A^3\), whence
+\(|W|\le A^3+GA\) everywhere. By (2) and the Frenet equations the six
+coordinates \((X,T,k,v)\) and their first two arclength derivatives are
+bounded componentwise by \(H_0\). In the variable \(s/L\), a common bound
+for them, the coefficients, \(L\) and \(1/L\) is \(R=H_0 A^2\). For example,
+\(|v'|\le 2A^3+GA\), \(|v''|\le G+3A^3/2\), and
+\(T''=vN-k^2T\).
+
+\newpage
+\section{Removing the unknown curve}
+Fix a positive rational \(M\), and take \(R=R(M)\) from Section 4. The
+following algebraic construction has no unknown functions in the final
+test. Every individual certificate uses only finitely many variables.
+
+\subsection{The rows}
+In a rational polynomial ring use symbols \(L,a,b,u,w\) and six symbols
+\(z_q=(X_q,T_q,k_q,v_q)\) for each \(q\in\Q\). Throughout, a row \(p\)
+asks for \(p\ge0\), so \(|p|\le h\) abbreviates the two rows \(h\pm p\).
+Use the vector polynomial
+\[
+ f(z)=L\big(T,\ kJT,\ v,\ -W-k^3/2\big),\qquad
+ (U,W)=\big(\ip VT,\ip V{JT}\big),\qquad V=aX+bJX+(u,w).
+\]
+Include the following rows, componentwise, for every \(q,r\in\Q\).
+\begin{align*}
+ &L\ge1/R,\quad a=1,\quad X_0=0,\quad T_0=e_1,\quad v_0=0,\\
+ &|T_q|^2=1,\quad z_{q+1}=z_q,\quad |z_r-z_q|\le R|r-q|,\\
+ &|z_r-z_q-(r-q)f(z_q)|\le R(r-q)^2 .
+\end{align*}
+A feasible assignment takes all symbols in \([-R,R]\) and satisfies the
+rows. It extends uniquely by the Lipschitz bound. Continuity extends the
+last inequality to real arguments, so \(z'=f(z)\). Returning to arclength
+gives (1) and exact closure of position and tangent. Conversely the
+estimates of Section 4 and the mean value theorem give all rows for
+the normalized representatives. The five observations
+\(p=(L,b,k_0,u,w)\) determine at most one feasible assignment by
+initial-value uniqueness.
+
+\subsection{What can be certified}
+Allow any additional set of rows. A certificate starts with rows, squares
+of rational polynomials and nonnegative rational constants. It uses
+addition, multiplication by nonnegative rationals and multiplication by
+\(R\pm x_i\) for any symbol \(x_i\). All steps are polynomial identities.
+
+\tagline{Lemma.} Every rational polynomial strictly positive on the feasible
+set has a certificate, also when the feasible set is empty.
+
+\emph{Proof.} Write \(C_0\) for the resulting cone. Every polynomial \(p\)
+has rational bounds \(A\pm p\in C_0\). This follows by addition and
+multiplication by a variable, using
+\[
+  2(AR\pm px_i)=(A+p)(R\pm x_i)+(A-p)(R\mp x_i).
+\]
+If \(g\notin C_0\), adjoining \(-g\) by nonnegative rational multiples
+cannot put \(-1\) in the cone. Indeed, \(-1=c-tg\) with \(c\in C_0\)
+would certify \(g\) if \(t>0\), and would certify every polynomial if
+\(t=0\). Extend to a maximal additive rational cone \(C_1\) avoiding
+\(-1\) by the chain union argument. Either \(p\) or \(-p\) belongs to
+\(C_1\) for every \(p\), since failure of both extensions would give two
+expressions for \(-1\) whose positive combination eliminates \(p\).
+
+\newpage
+\section{Rational balls and the exact domain}
+Continue the proof with
+\(\ell(p)=\sup\{q\in\Q:p-q\in C_1\}\).
+The bounds make this finite. Totality puts \(q-p\) in \(C_1\) above the
+cut and \(p-q\) in \(C_1\) below it. Adding rational lower and upper
+approximations proves additivity. Thus \(\ell\) is rational-linear,
+\(\ell(1)=1,\ \ell(C_0)\ge0,\ \ell(g)\le0\).
+
+All normalized rational-linear functionals nonnegative on \(C_0\) form
+a compact convex set by the individual bounds and product compactness.
+Minimize the value at \(g\), then choose an extreme point \(l\) in that
+face. For example, a minimal nonempty closed face exists by compactness
+and the chain argument. It is a singleton since maximizing any separating
+coordinate would cut it down further. For any variable split \(l\) into
+\[
+        l_\pm(p)=\frac{l((R\pm x_i)p)}{2R},\qquad l=l_++l_- .
+\]
+Both parts are positive on \(C_0\). A part of mass zero vanishes by
+the bounds. Dividing each other part by its mass and using extremality
+gives \(l_\pm=l_\pm(1)l\). Hence \(l(x_i p)=l(x_i)l(p)\).
+It follows that \(l\) evaluates at a feasible assignment with
+\(g\le0\), proving the lemma. \finish
+
+\subsection{Test for a prescribed tuple}
+For a five-tuple \(z\) and extra rows \(S\), write \(P(S)\) if for every
+\(q\in\Q^5,\ r\in\Q\) the following implication holds using the rows
+of Section 5 and \(S\).
+\[
+  \text{There is a certificate for }\ \sum_i(p_i-q_i)^2-r
+     \qquad\Longrightarrow\qquad \norm{z-q}^2\ge r . \tag{5}
+\]
+This is equivalent to feasibility with observations \(z\). The forward
+direction follows because the projected feasible set is compact. A point
+outside it lies in a rational open ball whose closure misses the set, so
+the lemma excludes it. The reverse direction is evaluation.
+
+\subsection{Choosing the canonical maximum}
+Number coordinates from one and choose any rational \(M>0\) with \(z_1\le M\). For every rational
+\(q\) write \(d_q=k_0-k_q,\ e_q=U_0-U_q,\ h_q=W_0-W_q\). Put
+\(\epsilon_n=1/(n+1)\). Require all four conditions
+\begin{align*}
+ &P(\{d_q:q\in\Q\}),\\
+ &\forall n\in\N\ \exists j\in\N\quad
+      P(\{j d_q^2+e_q+\epsilon_n:q\in\Q\}),\\
+ &\forall n\in\N\ \exists j\in\N\quad
+      P(\{j(d_q^2+e_q^2)+h_q+\epsilon_n:q\in\Q\}),\\
+ &z_2=0\quad\text{or}\quad\exists q\in\Q,\ n\in\N\quad
+      P(\{d_q^2-\epsilon_n\}) .
+\end{align*}
+These tests use the same unique assignment whenever they succeed.
+They enforce the maximum of Section 3 and remove redundant circle
+rotation. Indeed \(f\ge0\) and \(g\ge0\) on the zero set of \(f\) imply
+\(jf+g+\epsilon\ge0\) for some integer \(j\) on a compact period. On
+\(\{g\le-\epsilon\}\) the continuous function \(f\) has positive minimum
+if the set is nonempty. Apply this to the two successive tie conditions.
+Conversely take the limit on the zero set. Density
+allows all comparisons on rational samples. This proves Theorem B. \finish
+
+\newpage
+\section{Reconstruction and verification}
+\subsection{A uniform error certificate}
+Let \(z\) pass the tests, take any rational \(M\ge z_1\), and let \(p\)
+be any rational polynomial of the sampled symbols. For \(c\in\Q\), the
+strict assertion \(p<c\) on the recovered representative is equivalent to
+a single refutation of \(P(\{p-c\})\). Indeed the observations determine a
+unique feasible assignment for the base rows. A refutation consists of a
+rational ball strictly containing \(z\) and a certificate as in (5).
+The reverse strict comparison works the same way.
+
+Given rational \(\eta>0\) and an integer \(n\ge1\), choose rational
+approximations within \(\eta\) to the six coordinates at \(i/n\),
+\(0\le i\le n\), certifying both inequalities at every entry. Such a
+table always exists. If \(i=\lfloor nt\rfloor\), the table satisfies
+\[
+     \max_{1\le j\le6} |z_j(t)-\widehat z_{ij}| < R(M)/n+\eta,
+                  \qquad 0\le t\le1 ,
+\]
+where \(z(t)\) here denotes the six-component trace. The same index works
+for every component. This is a uniform estimate for the entire immersion,
+including curvature and its first arclength derivative. Checking a finite
+certificate uses exact polynomial identities and strict comparisons on
+the input numbers. No bound on the search cost is asserted.
+
+\subsection{Guide to the formal statements}
+The Lean project uses the namespace \lean{ClosedSimilarity.ShapeMoments}.
+The following files are in the \lean{SolitonClassification} library.
+Names in the right column omit the common prefix \lean{Moment} and extension.
+
+{\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Statement & Modules\\ \midrule
+Unlabelled images and the infinitesimal law & \lean{Align, Transverse, Necessary}\\
+Regular motion and equivalence of criteria & \lean{Global, Equivalence}\\
+Canonical representative and geometric quotient & \lean{Normal, Classify, Rational}\\
+Length bounds and the single radius & \lean{Stress, Pitch, Ceiling, Single}\\
+Positivity, separation and exact projection & \lean{Positive, Exclude}\\
+Reconstruction and classification of initial curves & \lean{Recover, Sample, Answer}\\
+Namespace-wide check of axiom dependencies & \lean{Audit}\\
+\bottomrule
+\end{tabular*}}
+
+The entry points are \lean{Images.three\_criteria}, \lean{Images.realized},
+\lean{Images.five\_numbers} and \lean{Images.uniform\_reconstruction}.
+The formal proof works with direct similarities. The observation about
+reflecting the template in Section 2 is a separate elementary extension.
+
+\subsection{Context}
+T. Miura and G. Wheeler, \href{https://doi.org/10.1016/j.jfa.2025.111030}
+{\emph{The free elastic flow for closed planar curves}}, J. Funct. Anal.
+\textbf{289} (2025), 111030, Section 1.2, ask for classification without
+a curvature hypothesis. B. Andrews and G. Wheeler,
+\href{https://arxiv.org/abs/2601.21227}{\emph{Jellyfish exist}},
+give infinitely many distinct homothetic expanders. The parametrization
+includes rotating solutions as well. Determining how the admissible
+tuples are distributed is a further geometric problem.
+\end{document}

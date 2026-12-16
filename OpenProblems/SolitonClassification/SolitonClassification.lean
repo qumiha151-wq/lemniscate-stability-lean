@@ -1,3 +1,4 @@
+import SolitonClassification.MomentAnswer
 import SolitonClassification.IncomingSign
 import SolitonClassification.AngularInflection
 import SolitonClassification.FrozenSign
@@ -227,15 +228,16 @@ import SolitonClassification.PitchContinuation
 import SolitonClassification.CandidatePitchBranch
 
 /-!
-Closed self-similar solution classification: partial classification.
-The verified module derives actual unit-speed, signed-curvature, support,
-soliton, and closure identities from the support-coordinate ODE.
-It permits a nonzero rotation coefficient. The separate verified Linux certificate
-proves the existence of closed rotating flows at a dense set of positive pitches.
-The exhaustive global classification remains open.
-OneSignCurvature additionally proves that actual periodic similarity ODE
-profiles with one-sign curvature are centered circles. Nonconstant profiles
-must have both positive and negative excursions larger than half their RMS
-curvature. Actual closed reconstruction retains explicit angle holonomy.
-This is an independent Lake project and imports no other open-problem project.
+Closed self-similar solutions of the free elastic flow.
+
+MomentAnswer proves a one-to-one parametrization, with an explicit domain
+in five real coordinates. The chosen equivalence preserves the direction
+of traversal and the number of covers. A sequence of exact image returns
+to a common template at positive times approaching zero suffices. This
+description does not count the connected families or assert discreteness.
+See Research/Parameters/README.zh.md and the separate MomentAudit.
+
+Other modules study particular geometric classes and examples, including
+rotating solutions, low energy and signed curvature. This Lake project
+imports no other open-problem project.
 -/
