@@ -1,0 +1,674 @@
+{
+  "description": "Lean 4.33.1. Local compilation against the pinned project dependencies via --setup. Source and direct project import hashes were checked. The .olean hashes record this run and need not match a different build.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "project_modules": 61,
+  "namespace_audit": "Audited 528 Shooting declarations with only standard axioms.\n'ClosedSimilarity.ShapeMoments.Shooting.evolution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.flow_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.sole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.residual_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.same_domain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.produces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_recurring' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.unique_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.four_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.infinite_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.primitive_record' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_images' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.images_classified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_image_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.image_domain_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.subset_realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.from_image_alone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "source_encoding": "SHA-256 of local UTF-8 files. Read as LF in the repository.",
+  "external_imports": [
+    "Lean.Util.CollectAxioms",
+    "Mathlib.Analysis.Analytic.IsolatedZeros",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff",
+    "Mathlib.Analysis.Calculus.LocalExtr.Rolle",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Data.Set.Card",
+    "Mathlib.Data.Set.Finite.Lemmas",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.Order.PiLex",
+    "SolitonClassification.MomentEquivalence",
+    "SolitonClassification.MomentFields",
+    "SolitonClassification.MomentSameBend",
+    "SolitonClassification.MomentScaleBound",
+    "SolitonClassification.MomentSignature"
+  ],
+  "root": [
+    {
+      "module": "SolitonClassification",
+      "source_sha256": "ed61d214cff10b26e6f76902053ed85118c1c9e250e667091adb88f6155a5126",
+      "olean_sha256": "a3e4a37a5b572b102f6fc09dc46b0e05654734cce803785f8f61d84258a43c72",
+      "log": ""
+    },
+    {
+      "module": "SolitonClassification.AxiomAudit",
+      "source_sha256": "f4c533ee1495b57e52fa71baacab06c3e4038c862eea93543cd97ca977191c75",
+      "olean_sha256": "469749b2d686eabfb927a554fefe3aa79cbf8315a5346baa41cdf9f54772cf98",
+      "log": "SolitonClassification audit passed: 253946 declarations; standard axioms only."
+    }
+  ],
+  "modules": [
+    {
+      "module": "SolitonClassification.ArcIntegral",
+      "source_sha256": "55e133c342eef2048af26db713fa0426095136388bbff13de71ada2519c85e5e",
+      "olean_sha256": "ed947e9baf6a206bd320e9f01c21291798205bda960644a9af8dd17d38f870f9",
+      "imports_sha256": {
+        "SolitonClassification.MomentFields": "a864ade25c958bd556c4eab56533c4041d26462a7282cf25955ff990bb8ed41c",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff": "c2aec675b92ba90fd9d6ab571c1dbccfc27b42b4e3ae675c619b63bda1cb3d95"
+      },
+      "wall_seconds": 18.02,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.J_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.J_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcLift",
+      "source_sha256": "aef59007c6b124ddca82b45f17265a2062c2808430be5c94739a58fe66557629",
+      "olean_sha256": "291dea711bde84f775e933ca6334cb7f0c410f2bf5d29ae2174a71f2ac3aee22",
+      "imports_sha256": {
+        "SolitonClassification.ArcIntegral": "ed947e9baf6a206bd320e9f01c21291798205bda960644a9af8dd17d38f870f9"
+      },
+      "wall_seconds": 18.81,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.analytic_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.analytic_sample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.solved_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcLocal",
+      "source_sha256": "b09f0dccfea03800d5a5427e4281b5c96c36dc41d8726a762c52ffc5bad92de6",
+      "olean_sha256": "2ecfc05a9f3108ef2cc530fb3ed28776a6f80538b48ecf4b884831b933f1b207",
+      "imports_sha256": {
+        "SolitonClassification.ArcLift": "291dea711bde84f775e933ca6334cb7f0c410f2bf5d29ae2174a71f2ac3aee22"
+      },
+      "wall_seconds": 18.06,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.trivial_reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.solved_reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.good_open' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcUnique",
+      "source_sha256": "9002175e8fceaacce7f5c14448f919275b6f6d01c448d0786f84e3dbff251328",
+      "olean_sha256": "9bc3a54795682c9b2de8e17754c9f3a7f25f5c7d614d9d52e75ac527ab5324d1",
+      "imports_sha256": {
+        "SolitonClassification.ArcLocal": "2ecfc05a9f3108ef2cc530fb3ed28776a6f80538b48ecf4b884831b933f1b207"
+      },
+      "wall_seconds": 19.95,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Walk.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Reach.unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcSpeed",
+      "source_sha256": "c40fa1f86aa9fd548c741edf623223993e1c709aac4a4aee1a6650f719f5fdda",
+      "olean_sha256": "927aa8360382e1bc84a502236583bc94a744a23fbb5dc60f1fd9e65b0d4c26c8",
+      "imports_sha256": {
+        "SolitonClassification.ArcUnique": "9bc3a54795682c9b2de8e17754c9f3a7f25f5c7d614d9d52e75ac527ab5324d1"
+      },
+      "wall_seconds": 17.19,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Walk.speed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Walk.root' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcJets",
+      "source_sha256": "628d16ebfa0be438e55a7a441135a968f1917ba24d27f508d2f97004221a7f2e",
+      "olean_sha256": "3d0f48f72e6d1e39c89661ff726dc033d5a40f4ec3dc436a1c81c166ec6420bc",
+      "imports_sha256": {
+        "SolitonClassification.ArcSpeed": "927aa8360382e1bc84a502236583bc94a744a23fbb5dc60f1fd9e65b0d4c26c8"
+      },
+      "wall_seconds": 18.8,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Jet.local_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcRolle",
+      "source_sha256": "8478a1d79e204235a9df0166d2eb81304f6237265b75f94ada0123378bf95c5a",
+      "olean_sha256": "3c4a5d0614c6704e2dd0ab98ce0a2af058ad5e7cbcda0bb0e6edb96f678dc93f",
+      "imports_sha256": {
+        "SolitonClassification.ArcJets": "3d0f48f72e6d1e39c89661ff726dc033d5a40f4ec3dc436a1c81c166ec6420bc",
+        "Mathlib.Analysis.Calculus.LocalExtr.Rolle": "3aa05a50299122131f7287a043e0c1f2d50130eeeb296932d50c3a3b7fc3a1e6"
+      },
+      "wall_seconds": 17.09,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Jet.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Jet.four_roots' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcCount",
+      "source_sha256": "63d13d8fb223f64ca243308719481f81982f7f026e8a4b464c95598f0125e441",
+      "olean_sha256": "c49a0ff17b7728ccd36766a91244019895cb538e40b67e5b69c26509c8edc80e",
+      "imports_sha256": {
+        "SolitonClassification.ArcRolle": "3c4a5d0614c6704e2dd0ab98ce0a2af058ad5e7cbcda0bb0e6edb96f678dc93f"
+      },
+      "wall_seconds": 17.11,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Jet.three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Jet.bounded_roots' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcFourth",
+      "source_sha256": "3a7fee10647869942038567ad256233b13b110b6dfecf6a7da16e36e4019cc15",
+      "olean_sha256": "0507fff72f5cf3bbc3f1b8a48f6e114c49fc47469dd1b73ac7830b94e2e4ae58",
+      "imports_sha256": {
+        "SolitonClassification.MomentScaleBound": "b365d3e26a89a3f568e971839c97d78f8e43e8204d01668a51a0ce449819a4ef"
+      },
+      "wall_seconds": 24.91,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.fourth_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.fifth_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.fifth_cont' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcCoefficients",
+      "source_sha256": "cdad3d982f82dd7eff1990e8e7820c8c5be6931fb6e58b8a632f7565d53a3c4f",
+      "olean_sha256": "fa80332b35a1252ee6667392e3a12675a835e2eacd9ed4e2f6b1bdb463163ec6",
+      "imports_sha256": {
+        "SolitonClassification.MomentScaleBound": "b365d3e26a89a3f568e971839c97d78f8e43e8204d01668a51a0ce449819a4ef"
+      },
+      "wall_seconds": 22.12,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.factors' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcBends",
+      "source_sha256": "9ff7bfcf14ec12a095561f77a1fda073f7a7305af78f149989d7886dda63f1da",
+      "olean_sha256": "7f1f4984eea8d59ba6424d05f010e553e4982163b5a9482002bd82e51db6928d",
+      "imports_sha256": {
+        "SolitonClassification.ArcCount": "c49a0ff17b7728ccd36766a91244019895cb538e40b67e5b69c26509c8edc80e",
+        "SolitonClassification.ArcFourth": "0507fff72f5cf3bbc3f1b8a48f6e114c49fc47469dd1b73ac7830b94e2e4ae58",
+        "SolitonClassification.ArcCoefficients": "fa80332b35a1252ee6667392e3a12675a835e2eacd9ed4e2f6b1bdb463163ec6"
+      },
+      "wall_seconds": 23.55,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.curvatureJet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.derivativeJet' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcPlane",
+      "source_sha256": "e9fabafa3db76af8300cd027fb57bd34fed8b973a8583aaaa6752e859eb23cb0",
+      "olean_sha256": "270394712c51b7a0bbc35e6a87a03947b2ec111704643a6c5b4f224c9654874e",
+      "imports_sha256": {
+        "SolitonClassification.ArcSpeed": "927aa8360382e1bc84a502236583bc94a744a23fbb5dc60f1fd9e65b0d4c26c8"
+      },
+      "wall_seconds": 18.45,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Walk.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Walk.plane' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.projected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcFinite",
+      "source_sha256": "bc548117ab2b0539f46edc2cfd4cc32aa8dc0a699ab9b9c93f4e29a226fa838d",
+      "olean_sha256": "95a5f33ac6d69ca69aa90b2b6411945180fa58b151331946a1d7eef5acd17329",
+      "imports_sha256": {
+        "SolitonClassification.ArcPlane": "270394712c51b7a0bbc35e6a87a03947b2ec111704643a6c5b4f224c9654874e"
+      },
+      "wall_seconds": 18.14,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Walk.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcJoin",
+      "source_sha256": "d013962331b85fb10c8fe89317baacc9c5f173312077969c2d89cb6b989f25ef",
+      "olean_sha256": "b6627fd86c146f6481efcca3deb377b89bdd42302871583e5c219b309f31bf2a",
+      "imports_sha256": {
+        "SolitonClassification.ArcUnique": "9bc3a54795682c9b2de8e17754c9f3a7f25f5c7d614d9d52e75ac527ab5324d1"
+      },
+      "wall_seconds": 15.44,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Walk.join' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcInverse",
+      "source_sha256": "7f8a65fc93cec65473bcbe9bcfcbe89b2ffee0393fd4c6ac910b2602d9d4dcbd",
+      "olean_sha256": "b4d449723b6d0b00d26b6905f4a9dc1433379a41caf312ee5ec774a6b1cfc7a7",
+      "imports_sha256": {
+        "SolitonClassification.ArcLift": "291dea711bde84f775e933ca6334cb7f0c410f2bf5d29ae2174a71f2ac3aee22"
+      },
+      "wall_seconds": 17.64,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.residual_linear' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcGerm",
+      "source_sha256": "e0263961a59cb1879ead6d79dd9e0dada577d1868dd2364882da64450f513864",
+      "olean_sha256": "4e0f1c318fa6e3e27adddc656a8aafe30a80e4a75ce8dd2d01ba4f04cd3b422f",
+      "imports_sha256": {
+        "SolitonClassification.ArcInverse": "b4d449723b6d0b00d26b6905f4a9dc1433379a41caf312ee5ec774a6b1cfc7a7",
+        "SolitonClassification.ArcLocal": "2ecfc05a9f3108ef2cc530fb3ed28776a6f80538b48ecf4b884831b933f1b207"
+      },
+      "wall_seconds": 18.23,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcCompose",
+      "source_sha256": "dfa04ab11215f780c9b5f49e7b02b3e18cf52acb6081e1812d6e82484de2433a",
+      "olean_sha256": "43efb161a8cfddfc23916e112eaa1ae85026bcc18aac1c64a48c88fbc99d9d26",
+      "imports_sha256": {
+        "SolitonClassification.ArcJoin": "b6627fd86c146f6481efcca3deb377b89bdd42302871583e5c219b309f31bf2a",
+        "SolitonClassification.ArcGerm": "4e0f1c318fa6e3e27adddc656a8aafe30a80e4a75ce8dd2d01ba4f04cd3b422f"
+      },
+      "wall_seconds": 16.51,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Reach.trans' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.continue_at' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcWhole",
+      "source_sha256": "8c5c91529b11fd95bf7de5c98ac8778ff9087b93d201379026f53e707d463c6d",
+      "olean_sha256": "13bb85eee330e5f49bb71453fe3522d461e532ab2cd2df8f8c6f0b8f117ceeea",
+      "imports_sha256": {
+        "SolitonClassification.ArcFinite": "95a5f33ac6d69ca69aa90b2b6411945180fa58b151331946a1d7eef5acd17329",
+        "SolitonClassification.ArcCompose": "43efb161a8cfddfc23916e112eaa1ae85026bcc18aac1c64a48c88fbc99d9d26"
+      },
+      "wall_seconds": 17.73,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.tube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.global' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcEvolution",
+      "source_sha256": "8bccf0a6b4f68d11092319ece9d5a243f07b88a748b6f32d6d89b836cd60778d",
+      "olean_sha256": "86777ff975f6a0ea24db320ab6deb23df1b38c6f2bc8e892b4fc3779b0cf27af",
+      "imports_sha256": {
+        "SolitonClassification.ArcWhole": "13bb85eee330e5f49bb71453fe3522d461e532ab2cd2df8f8c6f0b8f117ceeea"
+      },
+      "wall_seconds": 17.91,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.evolution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.flow_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.sole' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcReturn",
+      "source_sha256": "3b342c061eb47b35b86b768e4b687ab502bb96cd14ef1d6b21d269d22bc8cbc3",
+      "olean_sha256": "8267054a4e7233a39b0d6bba56d50a047f8c503321c7776fe0118fcd561e1d70",
+      "imports_sha256": {
+        "SolitonClassification.ArcEvolution": "86777ff975f6a0ea24db320ab6deb23df1b38c6f2bc8e892b4fc3779b0cf27af",
+        "SolitonClassification.MomentSignature": "ea756c5a7a7fcf0f4a87e2e1aae8168f821ead228ed89f0b5f4820f720acce0c"
+      },
+      "wall_seconds": 17.77,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.residual_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.route_rate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcAnchor",
+      "source_sha256": "4b845f6a76da070d8923d1baa533f8183ced83ece8b5065fbc45db9966494c2d",
+      "olean_sha256": "121bd0805516c62d99894a799fd436767d58b200d2a0d188d3ccbc84013ae70e",
+      "imports_sha256": {
+        "SolitonClassification.ArcReturn": "8267054a4e7233a39b0d6bba56d50a047f8c503321c7776fe0118fcd561e1d70"
+      },
+      "wall_seconds": 18.92,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.anchored_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcRound",
+      "source_sha256": "e1abab99b3902df9e49deb58adb1ce1f267a2e32431179a40d886e3291a71e70",
+      "olean_sha256": "bed043cbafc56077712479bfb2179a3010228d9f2ccb7a86a9ac132a932f9d48",
+      "imports_sha256": {
+        "SolitonClassification.ArcBends": "7f1f4984eea8d59ba6424d05f010e553e4982163b5a9482002bd82e51db6928d",
+        "SolitonClassification.ArcAnchor": "121bd0805516c62d99894a799fd436767d58b200d2a0d188d3ccbc84013ae70e"
+      },
+      "wall_seconds": 25.08,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.flat_iff_v' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.intrinsic_circle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.equilibrium_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcCompare",
+      "source_sha256": "bbdcd08924868f5e69cc52a4cd20cf8aac8a78bc2172fb9fdab1357118267359",
+      "olean_sha256": "41fdd86c7cb568b355efb1bdffb1ff777ad106d7ba89c136dc68c67a79e62ffb",
+      "imports_sha256": {
+        "SolitonClassification.ArcAnchor": "121bd0805516c62d99894a799fd436767d58b200d2a0d188d3ccbc84013ae70e"
+      },
+      "wall_seconds": 23.62,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.compare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.select_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcCriterion",
+      "source_sha256": "fa9c4ccf0ba44b3a05fc64912908e86c4ce3ffba0de5dacc1b6ee3fb69226e6a",
+      "olean_sha256": "9998a14414cba56e3a9548f0c59c4b91d956034b65c65e22cd475272d83cc86a",
+      "imports_sha256": {
+        "SolitonClassification.ArcRound": "bed043cbafc56077712479bfb2179a3010228d9f2ccb7a86a9ac132a932f9d48",
+        "SolitonClassification.ArcCompare": "41fdd86c7cb568b355efb1bdffb1ff777ad106d7ba89c136dc68c67a79e62ffb"
+      },
+      "wall_seconds": 22.62,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.same_domain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcAnswer",
+      "source_sha256": "195c2937c8c7771f1fd450cee80c7e690ed3e22b152432ebc967286bafcffc88",
+      "olean_sha256": "9f3ccae967636ef4ade937b475c6eca38a649c87ac321d51a1ca470a26bb8f55",
+      "imports_sha256": {
+        "SolitonClassification.ArcCriterion": "9998a14414cba56e3a9548f0c59c4b91d956034b65c65e22cd475272d83cc86a",
+        "SolitonClassification.MomentEquivalence": "6c1295da3eedd8ab659a95ed486aeb41b29218ca6bae2ef043519c9a2440c391",
+        "SolitonClassification.MomentSameBend": "2b92d462d0d4e897b4db95f5d8ccc502b64b9377a5b469e318e9277284c414f7"
+      },
+      "wall_seconds": 26.03,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.describes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.produces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.gives_flow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_recurring' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcRepeat",
+      "source_sha256": "b509d4aef76797afaf455000163d288199bb3457775951634ee35d53045354da",
+      "olean_sha256": "0e24818e7eb1703670c8c80d6a01954745f31e13a37f9b5074e398297c661a40",
+      "imports_sha256": {
+        "SolitonClassification.ArcAnswer": "9f3ccae967636ef4ade937b475c6eca38a649c87ac321d51a1ca470a26bb8f55"
+      },
+      "wall_seconds": 20.83,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.same_route' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.repeat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcLoose",
+      "source_sha256": "d554900cb1aad9f48c800770bbc14d6dee755c0de5bd8070111ece144488e7de",
+      "olean_sha256": "8e93619e9dff276815ab28abe4da132f534c227926c0f9d88771644bbd26d4bb",
+      "imports_sha256": {
+        "SolitonClassification.ArcRepeat": "0e24818e7eb1703670c8c80d6a01954745f31e13a37f9b5074e398297c661a40"
+      },
+      "wall_seconds": 17.55,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.common_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.translate_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.loose_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcFirst",
+      "source_sha256": "87442cadccb19ee4838af59f7ccbc174ab803f32687ff2924b313ca09c8cf74f",
+      "olean_sha256": "8d084e78ae80dc3b50281b82672f6e7c4c4faab391fb26fc96f81b07dfbb7e51",
+      "imports_sha256": {
+        "SolitonClassification.ArcRepeat": "0e24818e7eb1703670c8c80d6a01954745f31e13a37f9b5074e398297c661a40"
+      },
+      "wall_seconds": 17.67,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.hit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.least' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.multiples' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcCovers",
+      "source_sha256": "5342a7816ec85720c711bb26e505d0880c50170fbe243eabed7dd25f1f139070",
+      "olean_sha256": "c3dc53e7703aeb67c44fd7cdbeeb1ee65747baed4c6d86d9cc52dfc04a7a0c8c",
+      "imports_sha256": {
+        "SolitonClassification.ArcFirst": "8d084e78ae80dc3b50281b82672f6e7c4c4faab391fb26fc96f81b07dfbb7e51"
+      },
+      "wall_seconds": 18.19,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_covers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.unique_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.primitive_no_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcQuad",
+      "source_sha256": "d51e62f6b98beeebde50e9ce83aa2a458353f383f898a5b49d210fafe636510f",
+      "olean_sha256": "3015259cd1be8a62a08ee0ecaa6711203f963298e7b3ad5dbe7b90d27c5f1faa",
+      "imports_sha256": {
+        "SolitonClassification.ArcLoose": "8e93619e9dff276815ab28abe4da132f534c227926c0f9d88771644bbd26d4bb",
+        "SolitonClassification.ArcCovers": "c3dc53e7703aeb67c44fd7cdbeeb1ee65747baed4c6d86d9cc52dfc04a7a0c8c"
+      },
+      "wall_seconds": 17.45,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.traverses_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.connection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.complete_quad' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.four_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcArcs",
+      "source_sha256": "fd555f9d8f3c94a99f44a707cae733d7544fe7954c26687150ed035a915843ce",
+      "olean_sha256": "d2fb486393c3c36f6b426770e740456dca86f476738bc195dd44024d65296356",
+      "imports_sha256": {
+        "SolitonClassification.ArcQuad": "3015259cd1be8a62a08ee0ecaa6711203f963298e7b3ad5dbe7b90d27c5f1faa"
+      },
+      "wall_seconds": 17.25,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Regular.chart' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.local_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcRigidArc",
+      "source_sha256": "93b2b01014898b9458e8640eff396011821b777997ac2cffb40fb785d890cb38",
+      "olean_sha256": "6794b15e1ffc09ab9243fadda5851319e5bb1075957949a0ac472c817cedf0a3",
+      "imports_sha256": {
+        "SolitonClassification.ArcArcs": "d2fb486393c3c36f6b426770e740456dca86f476738bc195dd44024d65296356"
+      },
+      "wall_seconds": 17.0,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.label_speed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.label_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.global_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcAccumulate",
+      "source_sha256": "e0dd30ab4d377ec15d1b6903f66a2f05c7bfe510cd3c21c94c3afe501bf92511",
+      "olean_sha256": "c8bf84f683467ef75c64294ec47c03c157b739d3a3efa3ff1380a492ec86b0b6",
+      "imports_sha256": {
+        "SolitonClassification.ArcArcs": "d2fb486393c3c36f6b426770e740456dca86f476738bc195dd44024d65296356"
+      },
+      "wall_seconds": 16.02,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.punctured' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcImmersions",
+      "source_sha256": "ae300d291e9d7f3265695900406fdabeac323c1dd42d8cb7c3c880c3d7645181",
+      "olean_sha256": "d991ae9d9a5c8598e85b5bd06a122185852bff5b64bd2c1cae0b387d05f7adcb",
+      "imports_sha256": {
+        "SolitonClassification.ArcArcs": "d2fb486393c3c36f6b426770e740456dca86f476738bc195dd44024d65296356"
+      },
+      "wall_seconds": 15.97,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.solution_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.regular_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Regular.similarity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Regular.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcTurns",
+      "source_sha256": "6e3d658785cf7d3b83c692df4588fef14cf2d4f0029c735b90b184559ab5d7c9",
+      "olean_sha256": "83d94c832dc067635ae2a247b39591448327048269d0ecf7e4f5a8176fae8cf4",
+      "imports_sha256": {
+        "SolitonClassification.ArcImmersions": "d991ae9d9a5c8598e85b5bd06a122185852bff5b64bd2c1cae0b387d05f7adcb"
+      },
+      "wall_seconds": 18.31,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Regular.identified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.pos_turns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Turns.similarity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Turns.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Turns.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcIntersection",
+      "source_sha256": "6609ca15038f0de2a3d271d1cd2b8fbeeddd49bbb3272c883004eb10de73d879",
+      "olean_sha256": "dd4350688fca424931562deaade7be48166b8a14f95876d45d170f5de68a2ee4",
+      "imports_sha256": {
+        "SolitonClassification.ArcRigidArc": "6794b15e1ffc09ab9243fadda5851319e5bb1075957949a0ac472c817cedf0a3",
+        "SolitonClassification.ArcAccumulate": "c8bf84f683467ef75c64294ec47c03c157b739d3a3efa3ff1380a492ec86b0b6",
+        "SolitonClassification.ArcTurns": "83d94c832dc067635ae2a247b39591448327048269d0ecf7e4f5a8176fae8cf4"
+      },
+      "wall_seconds": 16.12,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.infinite_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.infinite_image' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.same_or_finite' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcMatch",
+      "source_sha256": "32e8a7628fe2cb844314490987e11a55ef5a38759acaea262bccc7a821374f96",
+      "olean_sha256": "c99109c485e8f9a0c3ec3dc798a5e2829a041cdd0d239cc6fa14964fb44849e0",
+      "imports_sha256": {
+        "SolitonClassification.ArcTurns": "83d94c832dc067635ae2a247b39591448327048269d0ecf7e4f5a8176fae8cf4"
+      },
+      "wall_seconds": 17.86,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.same_turns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Regular.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcIsometry",
+      "source_sha256": "f832a3fee0fdfdca0f348c6d86508ca72460b1dc10290e3621e8edca0ee6d5fd",
+      "olean_sha256": "68263329a2785d8e767ef8165a5429fb122afcbc660f0ca56e2a9a0f9806b65b",
+      "imports_sha256": {
+        "SolitonClassification.ArcImmersions": "d991ae9d9a5c8598e85b5bd06a122185852bff5b64bd2c1cae0b387d05f7adcb"
+      },
+      "wall_seconds": 16.3,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Related.refl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Related.symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Related.trans' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcSimilarArcs",
+      "source_sha256": "902be77db4543db165afb78afafbf6ccdc3d0c64fad606cc33779b60df1db0dc",
+      "olean_sha256": "c788ee34812dbf41f1b2304b19dc52cec954663195051f412786dfe2ec6900fb",
+      "imports_sha256": {
+        "SolitonClassification.ArcIntersection": "dd4350688fca424931562deaade7be48166b8a14f95876d45d170f5de68a2ee4",
+        "SolitonClassification.ArcMatch": "c99109c485e8f9a0c3ec3dc798a5e2829a041cdd0d239cc6fa14964fb44849e0",
+        "SolitonClassification.ArcIsometry": "68263329a2785d8e767ef8165a5429fb122afcbc660f0ca56e2a9a0f9806b65b"
+      },
+      "wall_seconds": 16.08,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.Regular.transformed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.Turns.transformed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.related_rates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcPictures",
+      "source_sha256": "81ad1e5e7f4c5400198b4e9dcac21eab8427b50e5aa17463e615b60daa089fc6",
+      "olean_sha256": "5aaa02ee8219c3ca86b252d7eaf9562dbc32027049f1b202796757dc1cc64a58",
+      "imports_sha256": {
+        "SolitonClassification.ArcSimilarArcs": "c788ee34812dbf41f1b2304b19dc52cec954663195051f412786dfe2ec6900fb"
+      },
+      "wall_seconds": 17.3,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.point_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.contains_traversal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.candidate_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.candidates_same' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.related_common' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.candidate_realization' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcDirections",
+      "source_sha256": "abe0c5c39e3304eee215632bfbe26c1667b8a0d0d4e3b292bf77b1351394e571",
+      "olean_sha256": "230c714137be644d5f5911e2eae99ee52f1ddbe7d1c0158338b3cc886dafa668",
+      "imports_sha256": {
+        "SolitonClassification.ArcPictures": "5aaa02ee8219c3ca86b252d7eaf9562dbc32027049f1b202796757dc1cc64a58"
+      },
+      "wall_seconds": 17.34,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.has_direction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.direction_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.four_directions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.at_most_four' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcReframe",
+      "source_sha256": "a62b8372cf8ecf4b963773a7f2ec470498555cf344796cfc3c73d93f4e7c2af6",
+      "olean_sha256": "bd487a632772c6b5008c6422b453a151e60200a14200e7ba463569d2d691e05a",
+      "imports_sha256": {
+        "SolitonClassification.ArcDirections": "230c714137be644d5f5911e2eae99ee52f1ddbe7d1c0158338b3cc886dafa668"
+      },
+      "wall_seconds": 16.44,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.reframe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.twice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.turn_back' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcSigned",
+      "source_sha256": "a6e21638e87293116c3b946bd4d0ccae6c1214eb6e837ea1639de65ce90cfddd",
+      "olean_sha256": "bf4922492f29eb969ef9a561f063f6224cfff1b33afe6d6515b88bf2f4a62666",
+      "imports_sha256": {
+        "SolitonClassification.ArcReframe": "bd487a632772c6b5008c6422b453a151e60200a14200e7ba463569d2d691e05a"
+      },
+      "wall_seconds": 18.02,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.signed_fit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.signed_along' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.signed_across' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.signed_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.signed_standard' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcRealize",
+      "source_sha256": "3f4b484eb24afb9166c910e5ca448fe1f6815f7003a91e36776f2328b2e2c358",
+      "olean_sha256": "259683f1e56b829e79b8e0e74f673453be246d7d653d5354b94678255c39b33a",
+      "imports_sha256": {
+        "SolitonClassification.ArcSigned": "bf4922492f29eb969ef9a561f063f6224cfff1b33afe6d6515b88bf2f4a62666"
+      },
+      "wall_seconds": 18.42,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.complex_period' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.construct_curve' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcAtlas",
+      "source_sha256": "8c1389ac7e8c7cc7ad720788026d1c74f4c5ff38f6bed9f93f7dd55dba6bcf63",
+      "olean_sha256": "ed6febb39a7e1d8a6c5463fea3b2ee5c780543db273d72c98bbabfaee5ea4503",
+      "imports_sha256": {
+        "SolitonClassification.ArcIntersection": "dd4350688fca424931562deaade7be48166b8a14f95876d45d170f5de68a2ee4"
+      },
+      "wall_seconds": 16.91,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.closed_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.patch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.branch' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcIncluded",
+      "source_sha256": "bab60bf318aace5a1b6a1fc2b71741ebae11c4ff03f6cacc254c48b26119e90c",
+      "olean_sha256": "d915a203257cd36755a9a878dbc97c40d998552ffc1a103283eeb56e92083464",
+      "imports_sha256": {
+        "SolitonClassification.ArcAtlas": "ed6febb39a7e1d8a6c5463fea3b2ee5c780543db273d72c98bbabfaee5ea4503"
+      },
+      "wall_seconds": 17.34,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.pos_C_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.branch_speed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.branch_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.matching_arc' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcLocalLaw",
+      "source_sha256": "9f65c1edd15dd5367e1da1921e5f33c1618daee3a0af658b3bd3b7951576b3e6",
+      "olean_sha256": "91cb42d8d919fb1b6aa6e18f17ba7aeedb09634658997efa98564923dac4fd81",
+      "imports_sha256": {
+        "SolitonClassification.ArcSigned": "bf4922492f29eb969ef9a561f063f6224cfff1b33afe6d6515b88bf2f4a62666"
+      },
+      "wall_seconds": 18.16,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.translate_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.local_law' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcInside",
+      "source_sha256": "906abe3be82d64536681034577437759e7efd13ddbfc905d64a932f29a4bba43",
+      "olean_sha256": "8440f6fa5150278d4b928b08ac272644f272c6d1d7630bb61d4945b797c1d6ce",
+      "imports_sha256": {
+        "SolitonClassification.ArcIncluded": "d915a203257cd36755a9a878dbc97c40d998552ffc1a103283eeb56e92083464",
+        "SolitonClassification.ArcLocalLaw": "91cb42d8d919fb1b6aa6e18f17ba7aeedb09634658997efa98564923dac4fd81"
+      },
+      "wall_seconds": 18.12,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.closed_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.inside_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.contained' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcCopies",
+      "source_sha256": "952c2a9c53043ef1b2fffa4180e73fa8932ee7839ef30b04db281ea25d0339a5",
+      "olean_sha256": "6ace18dd4d9058fb0bb402173b481c9f5ecc8c8b1a7948c2507950be96839a8e",
+      "imports_sha256": {
+        "SolitonClassification.ArcRealize": "259683f1e56b829e79b8e0e74f673453be246d7d653d5354b94678255c39b33a",
+        "SolitonClassification.ArcInside": "8440f6fa5150278d4b928b08ac272644f272c6d1d7630bb61d4945b797c1d6ce"
+      },
+      "wall_seconds": 17.77,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.transformed_curve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.related_realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.subset_realized' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcDouble",
+      "source_sha256": "a0dd2aa37c489a60083d633949ca406aabb736fadc119dd1994cf3fb15da4dce",
+      "olean_sha256": "b1980af1d36c20fd1caa3bdd53510de55eb3fa1e60da7c446f6f62bbdaca6cea",
+      "imports_sha256": {
+        "SolitonClassification.ArcIntersection": "dd4350688fca424931562deaade7be48166b8a14f95876d45d170f5de68a2ee4"
+      },
+      "wall_seconds": 17.27,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.no_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.eventual_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcCrossing",
+      "source_sha256": "2075c6021106ddb309995026ade288bf141d4ab127683bd9d67500ededdb8086",
+      "olean_sha256": "38d8a9ee26ab0583ea3d69cefe107b40bbb5289c3873a960fedc86143d1b0b20",
+      "imports_sha256": {
+        "SolitonClassification.ArcDouble": "b1980af1d36c20fd1caa3bdd53510de55eb3fa1e60da7c446f6f62bbdaca6cea"
+      },
+      "wall_seconds": 17.53,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.finite_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcPeriods",
+      "source_sha256": "6cd00d51affee956af16114af418e298780fe256bc9e3a0799585879a121d1ae",
+      "olean_sha256": "9e84cad5d410e2a4ab7e1ff40e8f0612c7082ec828e9ed2acaba2b8e4b73a994",
+      "imports_sha256": {
+        "SolitonClassification.ArcPictures": "5aaa02ee8219c3ca86b252d7eaf9562dbc32027049f1b202796757dc1cc64a58"
+      },
+      "wall_seconds": 17.94,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.derivative_period' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.state_period' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.same_periods' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.primitive_position' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcImages",
+      "source_sha256": "6f35c9c7cba6863c14ef3342892f256ce4ca7db1119872154cd421a84c4c09f2",
+      "olean_sha256": "a46cd38d6a07106c3ffd1aaf3d07ccf163d787dade3bcc1149d59573135876f7",
+      "imports_sha256": {
+        "SolitonClassification.ArcDirections": "230c714137be644d5f5911e2eae99ee52f1ddbe7d1c0158338b3cc886dafa668"
+      },
+      "wall_seconds": 18.53,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.least_code' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.unlabelled' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.same_code' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.images_realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.images_classified' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcOpposites",
+      "source_sha256": "addb9c704f2c1c70e624cf7cd81878589a6380108b8ddd84a31a9fb8218d6fe9",
+      "olean_sha256": "f6d5f58c1a79c9002c72029af2a4d7801575d2fedf3ee8134c45cc3baca27294",
+      "imports_sha256": {
+        "SolitonClassification.ArcSigned": "bf4922492f29eb969ef9a561f063f6224cfff1b33afe6d6515b88bf2f4a62666"
+      },
+      "wall_seconds": 17.92,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.new_direction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.direction_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.direction_basis' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcPool",
+      "source_sha256": "e05ea85a1a4d90320372afeb42b92d7ce35c66226f0ea3efc1896380c0f7a560",
+      "olean_sha256": "940e0ca238bd930d5c97d8f25efa2eb9b82473976526adc99be333d02e7fa0ca",
+      "imports_sha256": {
+        "SolitonClassification.ArcDirections": "230c714137be644d5f5911e2eae99ee52f1ddbe7d1c0158338b3cc886dafa668"
+      },
+      "wall_seconds": 16.97,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.pool_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.winner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.zero_in_pool' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcSamples",
+      "source_sha256": "40c2f778cb47f6a8ba2d4e3af80b6f294c35749236f9868b4aac380139e91d2d",
+      "olean_sha256": "079be575fdbba70d76deb1872622b22d9b821ad4c44e849c1e2be1d1dedbd7c7",
+      "imports_sha256": {
+        "SolitonClassification.ArcPool": "940e0ca238bd930d5c97d8f25efa2eb9b82473976526adc99be333d02e7fa0ca"
+      },
+      "wall_seconds": 18.92,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.constant_triple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.sample_peak' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcScore",
+      "source_sha256": "51e0ceb8ad267fdb787c5221fe896d6f6c6cf786d8ca0fb43a5348b4c4ae3a05",
+      "olean_sha256": "a95653bc27d547c79d5df061d78bd8b29e6f4c9d348d9df25e25d7009b38d4ca",
+      "imports_sha256": {
+        "SolitonClassification.ArcSigned": "bf4922492f29eb969ef9a561f063f6224cfff1b33afe6d6515b88bf2f4a62666",
+        "SolitonClassification.ArcSamples": "079be575fdbba70d76deb1872622b22d9b821ad4c44e849c1e2be1d1dedbd7c7"
+      },
+      "wall_seconds": 19.72,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.score_reading' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.top_winner' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcSigns",
+      "source_sha256": "bfcde528ec6b35240d1ae8aeebbc3ce6f3bdffad4370896f0d7d008203536911",
+      "olean_sha256": "8a08388d90d612035bee6e1caa5bd7535823a78b6d4987351a072fb7abe9c2ed",
+      "imports_sha256": {
+        "SolitonClassification.ArcImages": "a46cd38d6a07106c3ffd1aaf3d07ccf163d787dade3bcc1149d59573135876f7",
+        "SolitonClassification.ArcOpposites": "f6d5f58c1a79c9002c72029af2a4d7801575d2fedf3ee8134c45cc3baca27294",
+        "SolitonClassification.ArcScore": "a95653bc27d547c79d5df061d78bd8b29e6f4c9d348d9df25e25d7009b38d4ca"
+      },
+      "wall_seconds": 17.55,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.one_winner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.options_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_image_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcPrimitive",
+      "source_sha256": "a1edc1dcac1a9c155bfcf1a44531f1faafe107848374d7d3e9ebab9668687407",
+      "olean_sha256": "0827563a44db488d4d8084672549fe90f14d183c49d7c1d8a3794684baa6d423",
+      "imports_sha256": {
+        "SolitonClassification.ArcCrossing": "38d8a9ee26ab0583ea3d69cefe107b40bbb5289c3873a960fedc86143d1b0b20",
+        "SolitonClassification.ArcPeriods": "9e84cad5d410e2a4ab7e1ff40e8f0612c7082ec828e9ed2acaba2b8e4b73a994",
+        "SolitonClassification.ArcSigns": "8a08388d90d612035bee6e1caa5bd7535823a78b6d4987351a072fb7abe9c2ed"
+      },
+      "wall_seconds": 17.39,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.point_regular' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.primitive_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.primitive_record' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcConclusion",
+      "source_sha256": "0e898cc420c641d7e2d791780dc2d6d45231d2887f0cc2b58d22cba5ad0ee170",
+      "olean_sha256": "4b2bcb61755b8d024a20695bfc664b9b6195b8b1eb070add06a2376c257d77a5",
+      "imports_sha256": {
+        "SolitonClassification.ArcCopies": "6ace18dd4d9058fb0bb402173b481c9f5ecc8c8b1a7948c2507950be96839a8e",
+        "SolitonClassification.ArcPrimitive": "0827563a44db488d4d8084672549fe90f14d183c49d7c1d8a3794684baa6d423"
+      },
+      "wall_seconds": 16.89,
+      "log": "'ClosedSimilarity.ShapeMoments.Shooting.image_domain_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.realizes_code' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_images' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.inside_picture' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.from_image_alone' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "SolitonClassification.ArcAudit",
+      "source_sha256": "e1c25dc7bf75fa5e61f299fb06b522a58e4efb1360512ae4fa49c57dc3fbcffa",
+      "olean_sha256": "4e03159ef6739dd3e8f68e433e67f70af5fe64212f3a9fa099aeaa154f4fe16c",
+      "imports_sha256": {
+        "SolitonClassification.ArcConclusion": "4b2bcb61755b8d024a20695bfc664b9b6195b8b1eb070add06a2376c257d77a5"
+      },
+      "wall_seconds": 16.61,
+      "log": "Audited 528 Shooting declarations with only standard axioms.\n'ClosedSimilarity.ShapeMoments.Shooting.evolution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.flow_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.sole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.residual_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.same_domain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.produces' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_recurring' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.unique_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.four_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.infinite_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.primitive_record' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.all_images' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.images_classified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_image_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.image_domain_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.subset_realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.ShapeMoments.Shooting.from_image_alone' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

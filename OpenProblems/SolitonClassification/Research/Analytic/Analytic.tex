@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Analytic coordinates for closed self-similar elastic flows}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.085}
+\begin{document}
+{\color{teal}\sffamily\bfseries GEOMETRIC ANALYSIS \quad / \quad RESEARCH DRAFT}\par
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Analytic coordinates for closed\\self-similar elastic flows\par}
+\vspace{2mm}
+{\itshape A global return equation, finite comparisons, and the geometry of unlabelled images}\par
+\vspace{3mm}
+A closed, unit-speed planar immersion \(X\) has period \(L>0\), which may
+be a multiple of its least period. We allow self-intersections and arbitrary
+turning number. Write \(T=X'\), \(N=JT\), \(T'=kN\), with \(J\) the positive
+quarter-turn. The flow, in material coordinates, is
+\[
+   \partial_t X=-FN,\qquad F=k''+k^3/2,
+\]
+where primes always refer to arclength on the current curve. Initial
+profiles may be \(C^4\). The solutions constructed here are smooth, regular
+and purely normal for \(t\ge0\), with the right derivative prescribed at zero.
+
+\section{Three classifications}
+\tagline{Theorem.} Consider initial immersions giving rise to self-similar
+solutions. The following coordinates are complete, with a unique code for
+each class and an actual flow for every allowed code.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lc@{}}
+\toprule
+Object & Equivalence & Real entries\\ \midrule
+Oriented traversal & Direct similarity and choice of origin & 5\\
+Oriented primitive curve & Also ignore repeated traversal & 4\\
+Plane image & Also allow reversal and reflection & 4\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The five entries satisfy a single globally real analytic return equation
+and a selection rule. For each positive trial length there are finitely
+many comparisons after the return equation is satisfied. Their number
+has an explicit bound depending only on normalized length. Discarding the
+first entry removes multiplicity. The image code then requires four choices
+of signs using the same samples.
+
+\tagline{Rigidity.} If a closed unit-speed \(C^4\) immersion lies entirely
+in any similar copy of one of these images, it fills that copy and is
+itself an initial profile for a self-similar solution. The assumption on
+the image is only containment. At self-intersections no matching of branches
+is supplied.
+
+\tagline{Scope.} We classify initial profiles, including those admitting
+a flow with similar images only along a sequence of positive times tending
+to zero. The parameter domain is implicit. The result neither enumerates
+its roots nor decides exact analytic equality by finite arithmetic. We
+make no uniqueness claim for arbitrary evolutions from a given initial
+curve. The final section separates formal results from consequences using
+o-minimal geometry.
+
+\newpage
+\section{From images to the infinitesimal equation}
+Identify the plane with \(\C\). Let \([v,w]=\operatorname{Im}(\bar v w)\).
+Write \(Y_j(s)=X(t_j,s)\) for a smooth flow with \(t_j>0,\ t_j\to0\).
+Suppose \(Y_j(\R)=z_j K+d_j\) where \(K\) is a fixed compact set with
+two distinct points. This includes any self-similar evolution, with
+arbitrary tangential relabelling of its images. Passing to a subsequence
+also allows reflections, by reflecting the common template if necessary.
+Only a fixed sign of the determinant on this subsequence is needed.
+In particular, no differentiable family of similarities or choice of
+matching labels is part of this hypothesis.
+
+\subsection{Normalize the similarities}
+Take two distinct template points. After passing to a subsequence, the
+labels in \([0,L]\) of their images converge. Subtract the two image
+equations and substitute back to obtain limits \(z_j\to z,\ d_j\to d\).
+Compactness of \(K\) gives \(X(\R)\subset zK+d\). Conversely follow each
+template point through a subsequence with convergent labels. This gives
+equality and \(z\ne0\). Thus
+\[
+   Y_j(\R)=\alpha_j X(\R)+\delta_j,\qquad
+   (\alpha_j,\delta_j)\to(1,0).
+\]
+Here \(X\) without a time variable denotes the initial immersion.
+
+\subsection{Ignore only a countable set of labels}
+If \(X(s)=X(r)\) and \([T(s),T(r)]\ne0\), the coincidence is isolated
+in the space of label pairs by the inverse function theorem. The set of such
+pairs is countable. Outside its first projection all tangents over \(X(s)\)
+are parallel, and the remaining labels form a dense set.
+
+Divide \((t_j,\alpha_j-1,\delta_j)\) by its norm \(D_j\) and choose a
+subsequence with unit limit \((\tau,A,B)\). For a remaining label \(s\)
+choose \(r_j\in[0,L]\) with \(Y_j(s)=\alpha_j X(r_j)+\delta_j\). On a
+further subsequence \(r_j\to r,\ X(r)=X(s)\). Then
+\[
+  \frac{t_j}{D_j}\frac{Y_j(s)-X(s)}{t_j}
+   -\frac{\alpha_j-1}{D_j}X(s)-\frac{\delta_j}{D_j}
+  =\alpha_j\frac{X(r_j)-X(r)}{D_j}.
+\]
+Take the determinant with \(\alpha_j\) times the secant slope from \(r\)
+to \(r_j\), using \(T(r)\) for a repeated label. In the limit the two
+tangent directions are parallel. Hence \([T,AX+B]=-\tau F\), everywhere
+by continuity. The extra subsequence may depend on \(s\).
+
+If \(\tau\ne0\), division yields the equation below. Otherwise \(AX+B=uT\),
+so \(u'=\operatorname{Re} A\) and \(ku=\operatorname{Im} A\). Periodicity
+forces constant \(u\), which cannot be zero. Now \(k\) is constant, and
+\((-k^3N/2)'=(k^4/2)T\) gives the same conclusion. For real \(a,b\) and
+a vector \(c\) we have
+\[
+ \boxed{\,V=aX+bJX+c=UT+WN,\qquad W=-F.\,} \tag{1}
+\]
+In the first case \(a+ib=A/\tau\) and \(c=B/\tau\). In the second,
+\(-k^3 N/2-(k^4/2)X\) is a constant vector, so one may take \(a=k^4/2\)
+and \(b=0\). This includes all possibilities even when the normalized
+time component degenerates.
+
+\newpage
+\section{Motion and the canonical representative}
+Write \(V=aX+bJX+c=UT+WN\) and \(v=k'\). Equation (1) is equivalent to
+the Frenet system together with
+\[
+   k'=v,\quad v'=-W-\tfrac12 k^3,\qquad
+   U'=a+kW,\quad W'=b-kU. \tag{2}
+\]
+Conversely, the last two equations make \(UT+WN-aX-bJX\) constant.
+The system is polynomial in the position, tangent, \(k,v\) and the fixed
+coefficients. In particular all such profiles are smooth.
+
+\subsection{Two scalar identities}
+Let \(S=k^2T/2+vN\), so \(S'=-WN\). Put \(P=\ip XN\),
+\(Y=\ip SX\) and \(Z=\ip SV-bk\). Direct differentiation gives
+\[
+     Y'=k^2/2-WP,\qquad Z'=ak^2/2-W^2. \tag{3}
+\]
+If \(W\) vanished identically, averaging the first identity would force
+\(k=0\), impossible for a closed immersion. Averaging the second gives
+\(a>0\). Write \(\avg{\cdot}\) for period means and \(m=\avg{k^2}\).
+Then \(\avg{kW}=-a,\ \avg{W^2}=am/2\), so \(m^2\ge2a\) by
+Cauchy--Schwarz. If \(k\) has one sign, then
+\[
+   m^3\le\avg{k^3}^{\,2}=4\avg W^2\le 4\avg{W^2}=2am .
+\]
+Equality forces \(k\) constant. Thus every noncircle has a zero of \(k\).
+
+\subsection{Material coordinates}
+Let \(o=-(aI+bJ)^{-1}c\), \(\sigma=\log\rho\), and let \(R_\theta\) denote
+rotation through \(\theta\). Solve the scalar equation
+\(\phi_\sigma=-U(\phi)/a,\ \phi(0,s)=s\). The smooth periodic vector
+field gives global increasing diffeomorphisms commuting with translation
+by \(L\). The required motion is
+\[
+ o+\rho R_{b\sigma/a}\big(X(\phi(\sigma,s))-o\big).
+\]
+Indeed \(\sigma'=a/\rho^4\) in physical time. The label velocity cancels
+the tangential component exactly. The remaining normal component
+\(\rho^{-3} W(\phi)\) equals the negative elastic force, since curvature
+scales by \(\rho^{-1}\) and each arclength derivative contributes another
+\(\rho^{-1}\). This proves sufficiency. \finish
+
+\subsection{Five invariants}
+For fixed \(X\), \(W\) is intrinsic. Subtracting (2) for two sets of
+coefficients gives \(\Delta U'=\Delta a\), hence \(\Delta a=0\) and
+\(\Delta U\) constant. Now \(\Delta b=k\Delta U\) forces both differences
+to vanish unless \(k\) is constant. For a circle set \(b=U=0\), which
+works since \(k^4=2a\).
+
+Choose \(s_*\) maximizing \((k,U,W)\) lexicographically. Set \(d=a^{1/4}\).
+Translate this point to zero, rotate its tangent to \(e_1\), and dilate
+by \(d\), using arclength again. The new dilation rate is one, \(v(0)=0\),
+and the signature is
+\[
+  \boxed{\ \big(dL,\ b/a,\ k(s_*)/d,\ U(s_*)/d^3,\ W(s_*)/d^3\big).\ } \tag{4}
+\]
+These values fix the normalized initial data and all coefficients.
+Uniqueness for the polynomial system makes tied choices identical, and
+the transformation law shows that precisely direct similarities with
+the same traversal count give the same tuple.
+
+\newpage
+\section{One global analytic equation}
+For \(p=(L,b,K,u,w)\in\R^5\), solve the initial value problem
+\begin{align*}
+ Z&=(X,T,k,v),& Z(0)&=(0,e_1,K,0),\\
+ X'&=T,& T'&=kJT,\\
+ k'&=v,& v'&=-\ip{X+bJX+(u,w)}{JT}-k^3/2 .
+\end{align*}
+Denote this solution by \(Z_p(s)\). Write \(U,W\) for the two projections
+of \(X+bJX+(u,w)\) on \(T,JT\).
+
+\subsection{Joint analyticity, even away from closed profiles}
+Allow arbitrary initial data \(x\), arbitrary coefficients \(\lambda=(a,b,c)\)
+in (1), and both signs of arclength. Write the polynomial right side as
+\(f_\lambda\). For a continuous path \(P\) on \([-2,2]\), put
+\[
+   \mathcal V(\lambda,P)(r)=\int_0^r f_\lambda(P(y))\,dy .
+\]
+This is an analytic map on a Banach space by boundedness of integration
+and pointwise multiplication. Identify \(x\) with a constant path. Fix
+\((\lambda_0,x_0)\), set \(B=\mathcal V(\lambda_0,x_0)\) and consider
+\[
+ (\lambda,x,h,P)\longmapsto
+ (\lambda,x,h,P-h(\mathcal V(\lambda,P)-B)).
+\]
+At \((\lambda_0,x_0,0,x_0)\) its derivative is the identity, including in
+the \(h\) direction. The analytic inverse at target \((\lambda,x,h,x+hB)\)
+gives \(P=x+h\mathcal V(\lambda,P)\). Evaluating at \(1\) gives the analytic
+endpoint for small signed \(h\). Polynomial local Lipschitz bounds give
+uniqueness, including on overlapping intervals.
+
+There is no finite-time blow-up. Indeed \(|T|\) is constant, so \(X\)
+and \(\ip{aX+bJX+c}{JT}\) stay bounded on bounded intervals. With
+\(D=\sqrt{1+v^2+k^4/4}\), differentiation gives
+\[
+   |D'|\le |\ip{aX+bJX+c}{JT}|.
+\]
+Thus possible endpoints stay in a compact box on every bounded interval.
+The local construction supplies a common small time for data in that box
+at fixed coefficients. Composition of analytic endpoint maps continues
+the solution and its analytic dependence past every finite time, in both
+directions.
+
+\subsection{The scalar return function}
+With the normalized initial data above let
+\[
+   \boxed{\ \mathcal R(p)=\sum_{\nu=1}^6
+    \big(Z_{p,\nu}(L)-Z_{p,\nu}(0)\big)^2.\ } \tag{5}
+\]
+This function is real analytic on all of \(\R^5\). For \(L>0\) its vanishing
+is equivalent to \(L\)-periodicity by uniqueness. The return includes
+position and tangent. Closure of curvature alone would be insufficient.
+
+\newpage
+\section{Uniform bounds from length alone}
+Use the normalized variables, with \(a=1,\ X(0)=0,\ L\le M\).
+No bound on \(b\) is assumed. The following elementary estimate is included to make the
+comparison count and all compact boxes explicit.
+
+\subsection{An estimate independent of rotation}
+The position components have modulus at most \(M\), so \(|P|\le2M\).
+Combining the two identities in (3) cancels the unknown angular motion.
+For \(B=4Y-2Z,\ H=v^2+k^4/4,\ D=(1+\max H)^{1/2}\) we obtain
+\[
+  B'=k^2+2W^2-4WP\ge k^2+W^2-16M^2,\qquad H'=-2vW .
+\]
+A periodic function with derivative at least \(-A\), for \(A\ge0\), can
+drop by at most \(AL\) between any two points. Apply this to \(DB\pm H\)
+in opposite directions, using \(|H'|\le D(1+W^2)\). The same reasoning
+for \(B\pm U\) uses \(|U'|\le1+k^2+W^2\). Thus with \(S_0=(1+16M^2)M\),
+\[
+       \operatorname{osc}H\le D S_0,\qquad \operatorname{osc}U\le S_0 .
+\]
+At a stationary point of \(kv+3DB\),
+\[
+ 0=H-\tfrac34 k^4-kW+3DB'\ \ge\ H-48DM^2 ,
+\]
+by \(k^2\le2D,\ D\ge1\) and \(2kW\le k^2+W^2\).
+Hence \(D^2\le1+D(48M^2+S_0)\). Set
+\[
+ E=1+48M^2+S_0,\qquad |v|\le E,\quad k^2\le2E,\quad |k|\le2E .
+\]
+The first component of \(T\) starts at one and vanishes somewhere by
+periodicity of \(X\). Its derivative bound gives \(L^{-1}\le2E\).
+
+\subsection{Detecting the angular rate with two curvature values}
+For each \(t\), apply the mean value theorem to \(v\) on the two intervals
+of width \(h=1/(12E)\) starting at \(t\) and \(t+2h\), then to \(v'\)
+between the resulting points. There is \(r\in[t,t+3h]\) with
+\(|v''(r)|\le4E/h^2=576E^3\). Since \(v''=kU-b-3k^2v/2\) and
+\(|k(t)-k(r)|\le1/4\), for every \(s,t\) this gives
+\[
+ |k(t)U(s)-b|\le |U(s)|/4+C,\qquad C=576E^3+2ES_0+3E^2 .
+\]
+For a noncircle use first \(k(t)=0\), then \(|k(t)|\ge1\), the latter
+at a stationary point of \(U+kv\) since \((U+kv)'=1+v^2-k^4/2\).
+Consequently \(|U|\le4C,\ |b|\le2C\), also true for reduced circles.
+
+\subsection{The bound used below}
+Set \(A=1+M+2E+4C\). Then \(|k|,|v|,|U|,|b|\le A\) and
+\(|W'|\le A+A^2\). At a zero of \(v'\), \(|W|\le A^3\), so
+\(|W|\le A^3+(A+A^2)A\) everywhere. The same estimates hold for a
+noncircle before the choice of canonical maximum.
+
+
+\newpage
+\section{A finite set of phases}
+Assume \(0<L\le M\) and \(\mathcal R(p)=0\). We first test
+\[
+       w=-K^3/2,\qquad b=Ku,\qquad K^4=2 . \tag{6}
+\]
+These identities hold precisely on a constant-curvature return. Indeed
+\(k=K,\ v=0,\ U=u,\ W=w\) solve (2) under (6), and uniqueness applies.
+Conversely constant \(k\) forces constant \(W=-k^3/2\) and \(kU=b\).
+Since \(k\ne0\), we have \(U'=0\) and \(k^4=2\). Keep just \(b=0\) on
+this locus. There \(u=0\), and no comparison is needed.
+
+\subsection{A common inequality for curvature and its derivative}
+Off (6), differentiating (2) and substituting \(W=-k''-k^3/2\) gives
+\begin{align*}
+ k^{(4)} &=(1-k^4/2-3v^2)k+U k'-(5/2)k^2k'',\\
+ v^{(4)} &=(2-(5/2)k^4+kW-3v^2)v+(U-11kv)v'-(5/2)k^2v'' .
+\end{align*}
+Since \(|kW|\le3A^4\), both \(y=k\) and \(y=v\) satisfy
+\[
+ |y^{(4)}|\le12A^4|y|+12A^3|y'|+3A^2|y''| . \tag{7}
+\]
+
+\tagline{Four-zero lemma.} Four distinct zeros in an interval of length
+at most \(\delta=1/(4A)\) force \(y\equiv0\). Indeed Rolle's theorem gives
+a zero of each derivative through order three. If \(B=\max|y^{(4)}|\)
+on the interval from the first to the last zero, successive integration
+bounds \(|y^{(j)}|\le B\delta^{4-j}\) there, \(0\le j\le3\). Consequently
+\[
+ B\le(12/4^4+12/4^3+3/4^2)B=(27/64)B .
+\]
+Hence \(B=0\). The same estimate starting at a point where all four
+lower derivatives vanish shows that this common zero set is open as well
+as closed. This proof needs only \(C^4\) and (7). \finish
+
+\subsection{The five-coordinate domain}
+Cover \([0,L]\) by \(\lfloor4AM\rfloor+1\) intervals of length \(\delta\).
+For a noncircle the sets of zeros of \(k\) and of \(v\) each have at most
+\[
+                     3(\lfloor4AM\rfloor+1) \tag{8}
+\]
+members, even counting both endpoints. Keep the return exactly when
+\((K,u,w)\) lexicographically dominates \((k(s),U(s),W(s))\) at every
+zero of \(v\) in this interval. A lexicographic maximum exists by successive
+compact maximizations, and is stationary in \(k\) by periodicity. This
+proves the five-coordinate rule. In what follows let \(P\) be the set of
+these stationary labels for a noncircle and \(\{0\}\) on a circle.
+
+\newpage
+\section{Primitive curves and rigidity of analytic arcs}
+Let \(q=(b,K,u,w)\) be obtained by deleting the first entry of a retained
+tuple. Write \(Z_q\) for the solution of Section 4, which is independent of the trial
+length, and \(\Gamma_q=X_q(\R)\) for the position image.
+
+\subsection{What the length records}
+The possible positive lengths at \(q\) are exactly the positive periods
+of \(Z_q\). Selection over any period compares the same values. These
+periods have a least member \(\ell\) since the subgroup of periods is
+closed, contains a positive element and misses a punctured neighbourhood
+of zero by \(X'_q(0)=e_1\). Euclidean division gives the full list
+\(n\ell\), \(n=1,2,\ldots\). Position has the same periods since
+\(T=X'\), \(k=[T,T']\) and \(v=k'\).
+
+Conversely, suppose two normalized traversals agree after a direct
+similarity and an arclength shift and positive rescaling, with no
+period constraint. Equal signed curvatures on the real line determine
+the same immersion up to direct rigid motion by the Frenet equations.
+In comparing (2), boundedness of the two functions \(U\) now suffices
+to force equality of the dilation rates, even if the chosen periods differ.
+Thus the scaling between normalized profiles is one, and their canonical
+triples and reduced angular rates agree. This proves uniqueness of \(q\).
+
+\subsection{When analytic images meet infinitely often}
+Let \(z,y:\R\to\C\) be real analytic, periodic and regular, at constant
+speeds \(A_0,B_0>0\). If their images have infinitely many common points,
+pick distinct such points and take corresponding labels in compact period
+intervals. A subsequence has \(s_j\to s,\ t_j\to t\) and
+\(z(s_j)=y(t_j)\). Invert a real linear projection of \(z\) with nonzero
+derivative at \(s\). Composing this inverse with the projection of \(y\)
+gives an analytic \(h\) with \(h(t_j)=s_j\) eventually. By the identity
+theorem \(y=z\circ h\) locally. Speeds force \(|h'|=B_0/A_0\) and
+continuity fixes the sign. Analytic continuation yields
+\[
+      y(x)=z(s+r(x-t))\quad\text{for all }x,\qquad |r|=B_0/A_0 . \tag{9}
+\]
+Thus the images coincide.
+
+\subsection{Self-intersections on one primitive traversal}
+Infinitely many distinct coincident label pairs in \([0,\ell)^2\) off the
+diagonal would likewise have a convergent subsequence. The second labels
+eventually avoid their limit, since local injectivity at the first limit
+would otherwise repeat the same pair. The argument for (9) therefore
+applies. Reflection of the parameter line is impossible, as its fixed point
+would have zero derivative. Translation makes \(s-t\) a period, and local
+injectivity gives \(s_j-t_j=s-t\) eventually. This contradicts
+\(0<|s_j-t_j|<\ell\).
+
+\newpage
+\section{A code for a set in the plane}
+Two images are equivalent when they are related by a Euclidean similarity,
+including an indirect one. Multiplicity, the direction of traversal and
+the initial label are forgotten.
+
+\subsection{Four maxima and one minimum}
+For each \((\eta,\varepsilon)\in\{1,-1\}^2\), take the lexicographic
+maximum over \(s\in P\) of
+\[
+       \boxed{\ \big(\eta b,\ \eta\varepsilon k(s),\
+                \varepsilon U(s),\ \eta\varepsilon W(s)\big).\ } \tag{10}
+\]
+Take the lexicographic minimum of the four results. This is the image code.
+
+Indeed, \(\eta\) is the sign of the determinant of a rigid motion of the
+plane and \(\varepsilon\) the sign of the parameter direction. Apply
+\((x,y)\mapsto(x,\eta y)\) and \(s\mapsto\varepsilon s\). The resulting
+velocity field has angular rate \(\eta b\). The tangent and normal acquire
+additional factors \(\varepsilon\) and \(\eta\varepsilon\), respectively,
+after the plane transformation. These are exactly the entries of (10).
+The new stationary points are the corresponding old ones. Reanchoring
+at their maximizing triple therefore produces a valid oriented code with
+the same assigned period.
+
+For the converse, apply (9) to an arbitrary similarity of one of the
+images and the other immersion. The arclength ratio is fixed by the scale.
+After the two signs have been taken out, the uniqueness for oriented
+primitive curves applies. Hence the four candidates, possibly repeated,
+are exhaustive. Their minimum is invariant, and if two minima agree the
+images are similar by transitivity. A quadruple is in the image domain
+exactly when some positive length gives a retained tuple and (10) selects
+that quadruple as its final minimum.
+
+\subsection{Containment already suffices}
+Let a unit-speed \(C^4\) immersion \(y\) lie in a similar copy of
+\(\Gamma_q\). The copy has an analytic unit-speed parametrization \(z\)
+satisfying (1) with fixed coefficients, by the similarity and scaling
+laws. Cover one period of \(z\) by finitely many compact arcs admitting
+a local inverse given by a real coordinate projection.
+
+The preimages of these arcs under \(y\) are closed and cover \(\R\).
+In any open interval, some such closed set contains an open subinterval.
+To see this, remove each closed set in turn, retaining a nonempty open
+part unless one of the sets already contains it. On a smaller interval
+the inverse yields \(y=z\circ h\) with \(h\) of class \(C^1\). Again the
+speed fixes \(h'=\pm1\) locally. The equation with the same coefficients
+holds there since reversal changes the signs of both \(F\) and \(N\).
+By continuity of all terms it holds everywhere. Hence \(y\) is analytic
+by Section 4. Its image has infinitely many points, so (9) gives equality.
+This proves the rigidity assertion and the classification. \finish
+
+\newpage
+\section{Two checks and a consequence for families}
+\subsection{A circle and the lemniscate}
+A normalized circle traversed \(m\) times has
+\[
+   p=(2\pi m/|K|,0,K,0,-K^3/2),\qquad K=\pm 2^{1/4}.
+\]
+The primitive oriented code keeps the sign of \(K\). The image rule
+chooses the negative sign, independently of \(m\).
+
+For the Bernoulli lemniscate put
+\[
+ X(\theta)=\frac{\cos\theta}{1+\sin^2\theta}(1,\sin\theta),
+ \qquad f=\frac{\cos\theta}{\sqrt{1+\sin^2\theta}} .
+\]
+Differentiation gives \(ds/d\theta=(1+\sin^2\theta)^{-1/2}\),
+\(k=3f,\ f''=-2f^3,\ \ip XN=-f^3\). Thus \(F=(15/2)f^3\)
+and \(a=15/2,\ b=0\). At \(\theta=0\) the curvature is maximal and
+\(\ip XT=0\). With \(d=(15/2)^{1/4}\) and \(L_0\) its length over
+\(0\le\theta\le 2\pi\), its oriented code is
+\[
+                 (dL_0,0,3/d,0,-d).
+\]
+The crossing at the origin poses no ambiguity in (10).
+
+\subsection{Finitely many connected pieces on a length band}
+The next consequence invokes the o-minimality of the structure of
+restricted analytic functions \(\R_{\rm an}\) and cell decomposition.
+It is separate from the Lean verification.
+
+Fix \(M>0\). All retained tuples with \(0<L\le M\) lie in a bounded box
+by Section 5. On its closure times \([0,M]\), the solution map is the restriction
+of a real analytic function on a neighbourhood. The return equation,
+equilibrium test and comparisons over labels are therefore definable in
+\(\R_{\rm an}\). They define the retained set exactly. Testing the absence
+of a return at \(0<t<L\) gives its primitive part. Formula (10), dropping
+the period and taking the minimum also use only definable operations.
+All three domains on this band thus have finitely many connected components
+and admit finite cell decompositions. A cell can have positive dimension.
+
+There is even a uniform finite bound, depending on \(M\), for the number
+of distinct common points of two nonidentical images on this band after
+arbitrary similarities. Indeed, each image is parametrized on its compact
+period interval. Similarity coefficients enter algebraically, so equality
+of images and the incidence family are definable. Excluding identical images,
+each fiber of the intersection family is finite by (9). Cylindrical cell
+decomposition with the parameters first gives the uniform bound, as only
+point fibers can occur in the last coordinates. The same argument for
+ordered self-intersection pairs of primitive traversals uses Section 7.
+These bounds on intersections are qualitative.
+\newpage
+\section{Formal statements and references}
+The project \lean{SolitonClassification} checks the classification for a
+closed unit-speed Frenet curve. The position has unit speed, the
+tangent satisfies the Frenet law, and the curvature has two continuous
+derivatives. These data identify the intrinsic elastic force with the one
+obtained by differentiation of position. No curvature, energy or turning
+bound is assumed.
+
+\subsection{Reading the Lean results}
+The namespace for the new proofs is
+\lean{ClosedSimilarity.ShapeMoments.Shooting}. The table omits the
+common file prefix \lean{Arc} and extension \lean{.lean}.
+
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+File & Main results\\ \midrule
+\lean{Evolution} & \lean{evolution}, \lean{flow\_rate}, \lean{sole}\\
+\lean{Return} & \lean{residual\_analytic}, \lean{periodic\_iff}\\
+\lean{Criterion} & \lean{count}, \lean{classification}, \lean{same\_domain}\\
+\lean{Answer} & \lean{all\_shapes}, \lean{all\_recurring}, \lean{produces}\\
+\lean{Covers}, \lean{Quad} & \lean{shortest}, \lean{unique\_cover}, \lean{four\_numbers}\\
+\lean{Intersection}, \lean{Primitive} & \lean{infinite\_overlap}, \lean{primitive\_record}\\
+\lean{Directions}, \lean{Images} & \lean{at\_most\_four}, \lean{images\_classified}\\
+\lean{Signs} & \lean{finite\_image\_rule}, \lean{finite\_comparison}\\
+\lean{Inside}, \lean{Copies} & \lean{inside\_law}, \lean{subset\_realized}\\
+\lean{Conclusion} & \lean{image\_domain\_test}, \lean{all\_images}, \lean{from\_image\_alone}\\
+\bottomrule
+\end{tabular*}}
+
+The companion \lean{Moment} files supply the geometric equivalence, motion
+in material coordinates, normalization and length bounds. The two tests
+for the five-coordinate domain agree. One uses a global analytic function,
+the other countably many rational polynomial certificates. The former
+avoids the algebraic certificate construction in the direct proof of the
+classification. With genuine real input, isolating roots and comparing
+their exact values are separate computational questions.
+
+\tagline{Verification boundary.} The Lean results include the analytic
+return theorem, the explicit count (8), the three correspondences and
+containment rigidity. The time-sequence theorem in Lean uses direct
+similarities. The extension by passing to a subsequence in Section 2 and
+the examples and o-minimal consequences in Section 9 are given here as
+mathematical arguments. No numerical integration is used.
+
+\subsection{References}
+T. Miura and G. Wheeler,
+\href{https://doi.org/10.1016/j.jfa.2025.111030}{\emph{The free elastic
+flow for closed planar curves}}, J. Funct. Anal. \textbf{289} (2025),
+111030, Section 1.2. The question asks for classification without a
+curvature hypothesis.
+
+B. Andrews and G. Wheeler,
+\href{https://arxiv.org/abs/2601.21227}{\emph{Jellyfish exist}},
+arXiv:2601.21227. They construct infinitely many distinct homothetic
+expanders.
+
+A. Chambert-Loir,
+\href{https://webusers.imj-prg.fr/~antoine.chambert-loir/enseignement/2025-26/omin/omin.pdf}
+{\emph{O-minimality. Logic, arithmetic, and geometry}}, notes of April 2026,
+Sections 1.7 and 2.4, especially Theorem 2.4.8 and Proposition 2.4.9.
+\end{document}

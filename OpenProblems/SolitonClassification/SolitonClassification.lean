@@ -1,3 +1,4 @@
+import SolitonClassification.ArcConclusion
 import SolitonClassification.MomentAnswer
 import SolitonClassification.IncomingSign
 import SolitonClassification.AngularInflection
@@ -230,12 +231,16 @@ import SolitonClassification.CandidatePitchBranch
 /-!
 Closed self-similar solutions of the free elastic flow.
 
-MomentAnswer proves a one-to-one parametrization, with an explicit domain
-in five real coordinates. The chosen equivalence preserves the direction
-of traversal and the number of covers. A sequence of exact image returns
-to a common template at positive times approaching zero suffices. This
-description does not count the connected families or assert discreteness.
-See Research/Parameters/README.zh.md and the separate MomentAudit.
+ArcAnswer proves a one-to-one parametrization by five reals including
+multiplicity and direction. ArcQuad removes multiplicity. ArcConclusion
+treats plain images, allowing mirrors, reversal and covers. Even inclusion
+of a closed immersion in such an image gives the whole image and equation.
+ArcSigns implements the four choices using a common finite set of samples.
+The analytic return criterion in ArcCriterion gives the same parameter
+domain as the polynomial characterization in MomentAnswer. Its number
+of stationary comparisons is uniformly bounded in each length band.
+No finite decision algorithm for the analytic equalities is asserted.
+See Research/Analytic/README.zh.md and the separate ArcAudit.
 
 Other modules study particular geometric classes and examples, including
 rotating solutions, low energy and signed curvature. This Lake project
