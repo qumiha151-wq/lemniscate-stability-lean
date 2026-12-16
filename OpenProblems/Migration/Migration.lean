@@ -1,3 +1,4 @@
+import Migration.TimeCalcFinal
 import Migration.FastRateFinal
 import Migration.FastTimeFinal
 import Migration.TimeDataFinal
