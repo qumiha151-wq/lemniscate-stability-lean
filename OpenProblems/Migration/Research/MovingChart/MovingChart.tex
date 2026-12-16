@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Moving coordinates and translating turns}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.085}
+\begin{document}
+{\color{teal}\sffamily\bfseries GEOMETRIC ANALYSIS \quad / \quad RESEARCH DRAFT}\par
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Moving coordinates and\\[2pt]translating turns}\par
+\vspace{2mm}
+{\large\color{teal}Two exact reductions of the auxiliary phase equation}\par
+\vspace{3mm}
+
+A closed curve can look like two graphs over an interval. Their common horizontal coordinate fails to be a good parameter precisely where one needs to follow the transition between the graphs. We give a system that remains valid at both turns. We also solve an associated whole-line problem, including a limiting case in which the material density tends to zero in the slope coordinate.
+
+\subsection*{The equation and the scope of the results}
+For a regular plane curve \(Y(t,a)\) with material label \(a\), consider
+\[
+ Y_t=-\frac{1}{|Y_a|^2}\,\partial_a
+           \left(\frac{Y_a}{|Y_a|^2}\right).                    \tag{1}
+\]
+This second-order model arises in the study of rapid elastic oscillations. Its two principal directions have opposite signs. The label matters in (1), so composing with a moving parametrization requires an extra equation.
+
+\tagline{I. A closed curve.}
+Suppose that the position has the form \(A(\tau)(\cos q,y(\tau,q))\) in a moving coordinate. The scale \(A\) can vary. We prove an equivalence with a system involving the height, a density and one uniquely determined scalar field \(j\). The formulas never require division by \(\sin q\). A conservation law reconstructs the material label, with a single period for the entire evolution.
+
+\tagline{II. A translating turn.}
+On the line, take \(Y(t,a)=t e_1+X(a-vt)\). Suppose \(X'\) points upwards somewhere, in the sense \(X'_2>0\). Then it points upwards everywhere. Write \(W=X'/|X'|^2\). Up to shifts of label and position, all such profiles correspond bijectively to
+\[
+ (h_-,h_+)\in[0,\infty)^2\setminus\{(0,0)\},
+ \qquad h_\pm=\lim_{a\to\pm\infty}W_2(a).
+\]
+The relative speed \(v\) is forced to be \((h_+-h_-)/\pi\). We give the profiles by quadratures and prove that both ends are complete in the material coordinate.
+
+\subsection*{Relation to the original question}
+These reductions concern (1). They provide local models for the migration question in \href{https://arxiv.org/abs/2404.12619}{Miura and Wheeler, \S 1.2}. They do not assert that two such turns can be glued to prescribed graphs or that a solution of (1) lifts to an exact fourth-order elastic flow. The closed migrating elastic flow in the accompanying project has a separate verification.
+
+\newpage
+\section{Recovering the material equation}
+
+Let \(A>0\), \(t_\tau=A^4\) and \(\alpha=A_\tau/A\). In this section a prime denotes differentiation in \(q\). Start with a smooth positive density \(m\) and velocity \(\beta\), with
+\[
+                   m_\tau=(m\beta)'.                           \tag{2}
+\]
+Smoothness here and below is a convenient sufficient hypothesis. The formalization records the individual derivatives used at each step.
+
+\subsection*{The material label}
+With an arbitrary additive constant suppressed, set
+\[
+ a(\tau,q)=\int_0^\tau (m\beta)(r,0)\,dr+\int_0^q m(\tau,x)\,dx.
+\]
+Then \(a'=m\), and differentiating the second integral by (2) gives \(a_\tau=m\beta\). Conversely these two identities imply (2) by commutation of derivatives. Omitting the first integral would generally violate the identity for \(a_\tau\).
+
+If \(m,\beta\) have period \(P>0\), then \(a(\tau,q+P)-a(\tau,q)\) has vanishing derivatives in both variables. It equals the positive number
+\[
+                     \ell=\int_0^P m(0,x)\,dx .
+\]
+Consequently \(a(\tau,\cdot)\) is strictly increasing onto the whole line. It descends to a bijection of circles with periods \(P,\ell\).
+
+\subsection*{The differential identity}
+Define \(Y\) by \(Y(t(\tau),a(\tau,q))=A(\tau)X(\tau,q)\), and put
+\[
+ G=X',\qquad D=\frac{m}{|G|^2},\qquad W=DG .
+\]
+The change of variables is injective since both one-dimensional maps are strictly increasing. Its derivative is triangular with positive diagonal \(A^4,m\), so the inverse is differentiable on the image. The chain rule gives
+\[
+ Y_a=\frac{A}{m}G,\quad \frac{Y_a}{|Y_a|^2}=\frac{W}{A},
+ \quad A^3Y_t=X_\tau+\alpha X-\beta G .
+\]
+As \(\partial_a=m^{-1}\partial_q\) at fixed time, (1) is precisely
+\[
+                 X_\tau+\alpha X-\beta G=-D W'.                 \tag{3}
+\]
+This identity works in both directions. A regular periodic \(X\) satisfying (3) gives a periodic solution \(Y\) at the corresponding times, and the pullback of a regular solution obeys (3). Only the image of the chosen clock is used.
+
+\tagline{Lean.}
+\lean{Current.label}, \lean{Label.circle}, \lean{Slice.law} and \lean{Graph.both} implement these steps. In the graph case \lean{Graph.closed\_phase} constructs one \(Y\) on any specified set of clock times, assuming the regular coordinate data are defined on the full plane.
+
+\newpage
+\section{The horizontal projection at a turn}
+
+Write \(s=\sin q,\ c=\cos q\) and \(X=(c,y)\). Define
+\[
+ z=y',\quad M=s^2+z^2>0,\quad D=m/M,\quad B=D^2,\quad
+ C=\beta-\tfrac12 B',\quad K=cz-sz'.
+\]
+Expanding \(DW'=\tfrac12 B'G+BG'\) in (3) gives
+\[
+              sC=c(B-\alpha),\qquad y_\tau=-\alpha y+Cz-Bz'.    \tag{4}
+\]
+The first equation means that \((B-\alpha,C)\) is parallel to the unit vector \((s,c)\). Its signed coefficient is \(j=s(B-\alpha)+cC\). Substitution in the second equation proves the following equivalence at every point.
+
+\tagline{The regular system.}
+Under (2), equation (1) in the chosen coordinates holds if and only if there is a unique field \(j\) such that
+\[
+ \boxed{\quad B=\alpha+sj,\qquad
+ \beta=\tfrac12 B'+cj,\qquad
+ y_\tau=-\alpha(y+y'')+jK .\quad}                              \tag{5}
+\]
+In particular, \(B=\alpha>0\) and \(z\ne0\) at a turn. These are necessary conditions for this choice of scale and horizontal coordinate.
+
+\subsection*{The factor in the interior flux}
+For \(U=s^2(B-\alpha)\), (4) implies \(U'=2s^2\beta\) even at the turns. Where \(s\ne0\), it follows that
+\[
+ a_\tau=\frac{D}{2}\left(1+\frac{z^2}{s^2}\right)U'.
+\]
+In the variables \(p=-z/s,\ \nu=m/s^2-1\), the identity becomes
+\[
+ D=\frac{1+\nu}{1+p^2},\qquad
+ \nu_\tau=\frac{\big[(1+\nu)\big(s^2(B-\alpha)\big)'\big]'}{2s^2}.
+\]
+The factor \(D\) in \(a_\tau\) comes from the label density. It is essential in the nonlinear equation. The variables \(p,\nu\) need not extend through a regular turn.
+
+\subsection*{An elementary check}
+For \(y=\delta s\) with \(\delta>0\), take \(m=s^2+\delta^2c^2\), \(A=e^\tau\), \(\beta=0\). Then \(B=\alpha=1,\ j=0\) and \(y+y''=0\). Thus (5) holds across both turns, including for arbitrarily small positive \(\delta\). Setting \(\delta=0\) would violate regularity there.
+
+\tagline{Lean.}
+See \lean{Graph.iff\_system}, \lean{Graph.turn}, \lean{Graph.flux} and \lean{Graph.mass\_velocity}. The substitution for \(\nu\) and the ellipse check are written out here for clarity.
+
+\newpage
+\section{An evolution equation for the density}
+
+For comparison with spatial estimates it helps to remove the label \(a\) entirely. Assume derivatives through order three in \(y\), two in \(j\), and the mixed derivative of \(y\) used below. By (5),
+\[
+ B'=cj+sj',\quad
+ \beta=\tfrac32 cj+\tfrac12 sj',\quad
+ 2\beta'=s(j''-3j)+4cj'.
+\]
+Set \(F=z+z''\) and \(P=sc+zz'\). Since \(K'=-sF\), the height equation gives
+\[
+                          z_\tau=-BF+j'K.                       \tag{6}
+\]
+In particular \(M_\tau=2zz_\tau\). In the forward direction, \(D=m/M\) has a time derivative by (2) and (6), so \(B_\tau\) is defined even without assuming that \(j_\tau\) exists.
+
+\subsection*{Conservation as a scalar residual}
+Define the spatial expression
+\[
+ \mathcal R=\beta B'+Bs(j''-3j)+
+              \frac{6BPB'+4B^2zF}{M}.
+\]
+Under (5) and (6), for \(m=DM\), one has the exact identity
+\[
+             M(B_\tau-\mathcal R)=2D\big(m_\tau-(m\beta)'\big). \tag{7}
+\]
+Indeed \(2Dm_\tau=MB_\tau+4Bzz_\tau\), whereas
+\[
+             2D(m\beta)'=\beta(MB'+4BP)+2BM\beta'.
+\]
+Subtract and use \(P\cdot 4\beta+4j'(Mc-zK)=6PB'\), which follows from \(Mc-zK=sP\). Thus \(B_\tau=\mathcal R\) is equivalent to conservation for regular data with \(D>0\). In particular one can reconstruct the moving label after solving the regular equations for the height and density.
+
+\subsection*{The two endpoint conditions}
+At either turn \(s=0\), the equations give
+\[
+ B=\alpha,\quad \beta=\tfrac32 B',\qquad
+ B_\tau=\tfrac32(B')^2+\frac{6\alpha B'z'+4\alpha^2(z+z'')}{z}.
+\]
+Regularity gives \(z\ne0\). If (5) holds on a time interval, the last expression must take the same value at both turns, since both equal \(\alpha_\tau\). The displayed value of \(B_\tau\) itself only needs the equations at the time in question. The factor \(1/z\) shows where estimates can still deteriorate as the two sheets collapse.
+
+\tagline{Lean.}
+\lean{Graph.Jet.dynamics} and \lean{Graph.Jet.turns} establish the evolution laws. \lean{Data.defect} and \lean{Data.iff\_rate} prove (7) and its equivalence for the derivative data, independently of any pre-existing label.
+
+\newpage
+\section{A turn on the full material line}
+
+Now \(a\) ranges over \(\R\), and primes denote differentiation in \(a\). Seek a solution of the form \(Y(t,a)=te_1+X(a-vt)\) for a constant \(v\). We require \(G=X'\ne 0\) everywhere and \(G_2>0\) at one point. No end conditions are prescribed. With \(W=G/|G|^2\), substitution at \(t=0\) gives
+\[
+ G=\frac{W}{|W|^2},\qquad
+ W'=|G|^2(vG-e_1)=\frac{vW}{|W|^4}-\frac{e_1}{|W|^2}.          \tag{8}
+\]
+Conversely (8) implies (1) at every time.
+
+\subsection*{A coordinate forced by the equation}
+Let \(h=W_2\). Since \(h'=vh/|W|^4\), the function
+\[
+ h(a)\exp\left(-\int_0^a\frac{v}{|W(b)|^4}\,db\right)
+\]
+is constant and positive. The ratio \(x=-W_1/h\) therefore exists everywhere. In (8) the multiple of \(W\) cancels in the quotient rule, leaving
+\[
+ x'=\frac{1}{h|W|^2}>0,\qquad
+ \frac{d}{da}\arctan x=\frac{h}{|W|^4}.
+\]
+For a constant \(h_0\) this implies \(h=H(x)\) with
+\[
+                           H(x)=h_0+v\arctan x.                 \tag{9}
+\]
+The coordinate \(x\) is the negative slope \( -dX_1/dX_2\) and has no singularities at a vertical tangent.
+
+\subsection*{Why all slopes occur}
+Consider \(b(x)=\int_0^x H(r)^3(1+r^2)\,dr\), defined for all real \(x\). At this point positivity of \(H\) is only known on the slopes attained by the solution. But \(|W|^2=h^2(1+x^2)\), hence
+\[
+                          b(x(a))=a+b(x(0)).
+\]
+It follows that \(x(\R)\) is the fixed point set of the continuous map \(u\mapsto x(b(u)-b(x(0)))\), so it is closed. It is also open by strict monotonicity and continuity. Connectedness gives \(x(\R)=\R\). Thus \(H\) is everywhere positive, \(h_0>0\), and its limiting values are
+\[
+ h_-=h_0-v\pi/2\ge0,\qquad h_+=h_0+v\pi/2\ge0 .                \tag{10}
+\]
+The strict inequality \(h_-+h_+>0\) is necessary. The two separate inequalities need only be weak.
+
+\tagline{Lean.}
+See \lean{Turn.profile\_from\_slice}, \lean{Turn.sign}, \lean{Profile.affine}, \lean{Profile.covers} and \lean{Profile.limits}. The last three names are in the \lean{Turn} namespace.
+
+\newpage
+\section{Completeness at a zero limiting value}
+
+Given any \(h_-,h_+\ge0\) of positive sum, set
+\[
+ h_0=\tfrac12(h_-+h_+),\qquad v=(h_+-h_-)/\pi,\qquad
+ d=2h_0/\pi.
+\]
+Then \(|v|\le d\). For \(H\) in (9) and \(b\) from the preceding section,
+\[
+ \begin{aligned}
+ H(x)&\ge d(\pi/2-|\arctan x|)\ge\frac{d}{\sqrt{1+x^2}},\\
+ b'(x)&=H(x)^3(1+x^2)\ge\frac{d^3}{\sqrt{1+x^2}}.
+ \end{aligned}
+\]
+The second inequality for \(H\) is just \(\sin u\le u\). Hence \(b(x)-d^3\operatorname{arsinh} x\) is nondecreasing. This proves that \(b\) is an increasing bijection of \(\R\), including when \(H\) tends to zero at one end.
+
+\subsection*{The two quadratures}
+Use \(a=b(x)\) and set
+\[
+ X(b(x))=\int_0^x H(r)^2(-r,1)\,dr,\qquad W(b(x))=H(x)(-x,1).
+\]
+Dividing by \(b'(x)\) gives \(G(b(x))=(-x,1)/(H(x)(1+x^2))\), so \(W=G/|G|^2\). Since \(H'=v/(1+x^2)\) in the slope coordinate,
+\[
+ \frac{d}{dx} W(b(x))=H(x)(vG(b(x))-e_1).
+\]
+Another division by \(b'\) gives (8). We have therefore constructed a regular translating solution, with (10) as its actual limits in \(a\).
+
+For an arbitrary solution with those limits, the relation on the preceding page determines its slope coordinate up to a shift of \(a\). This fixes \(W\) and \(G\), so \(X\) differs from the displayed integral only by a translation and that shift. Conversely the shifts preserve the traces. This proves the claimed bijection.\finish
+
+\subsection*{Two limiting geometries}
+For \(v=0\), the integral gives the parabola \(X_1=-X_2^2/(2h_0^2)\). At an end with \(h_\pm=0\), write \(r=|x|\). There \(H=|v|\arctan(1/r)\), so \(X_2\) has a finite limit and \(X_1=-v^2\log r+O(1)\) by \(\arctan(1/r)=r^{-1}+O(r^{-3})\). These observations follow directly from the integrals and are included as illustrations.
+
+\tagline{Lean.}
+See \lean{FlowTurnEnds.lean} and \lean{FlowTurnConverse.lean}. The file \lean{FlowAudit.lean} checks all of \lean{MigrationGeometry.Chart}. The two illustrative end evaluations above are separate from the audit.
+\end{document}

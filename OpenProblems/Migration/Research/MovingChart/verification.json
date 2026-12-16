@@ -1,0 +1,311 @@
+{
+  "description": "Lean 4.33.1. Local compilation against the pinned project dependencies via --setup. Source and direct project import hashes were checked. The .olean hashes record this run and need not match a different build.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "project_modules": 28,
+  "namespace_audit": "Audited 548 moving-coordinate declarations with only standard axioms.\n'MigrationGeometry.Chart.Slice.law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.original' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.iff_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.mass_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.Jet.dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.Jet.turns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Data.iff_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Current.label' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Label.circle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.closed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.profile_from_slice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.represent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Code.realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.limits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.coding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.construct' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "source_encoding": "SHA-256 of local UTF-8 files. Read as LF in the repository.",
+  "external_imports": [
+    "Mathlib.Analysis.Calculus.Deriv.Comp",
+    "Mathlib.Analysis.Calculus.Deriv.Inverse",
+    "Mathlib.Analysis.Calculus.Deriv.Prod",
+    "Mathlib.Analysis.Calculus.FDeriv.Partial",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Arsinh",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Tactic.Module",
+    "Migration.WaveCircle",
+    "Migration.WaveEdgeFields",
+    "Migration.WaveEntropy",
+    "Migration.WavePrimitives"
+  ],
+  "root": [
+    {
+      "module": "Migration",
+      "source_sha256": "2aedd16e89b229770408e3c7cd96b8347ab8e3fbe21a7ddd70cd99036301bec7",
+      "olean_sha256": "2df4bb7a1e03208eaccafc120692c9e0f5c04df602b9b1a8b39ce72fa4ee886a",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 35413 declarations; standard axioms only."
+    }
+  ],
+  "modules": [
+    {
+      "module": "Migration.FlowLabel",
+      "source_sha256": "52582949ce0431debc5d3e043aceb7b9029b4e9f0e225404dade681ee618f646",
+      "olean_sha256": "21bb62f1974238cf3b3c119fc9acbffec0ba9347624224aca7f5a7b1a164487d",
+      "direct_imports": {
+        "Migration.WaveEntropy": "0a93c5b3978b4dd8c63b41c0dea5cc6913e886ccdd61157ff267547a902f257a",
+        "Mathlib.Analysis.Calculus.Deriv.Comp": "518387be54f945ab8f09bb932dc2d055660b8d512f14c6db00616e8694f159bd",
+        "Mathlib.Analysis.Calculus.Deriv.Prod": "66369efaa1b71bc9d13e274caeb77be69d482e6a4dcd2a030a05db88e6ac7863",
+        "Mathlib.Tactic.Module": "69226fdae148254c26fd1aa76c27680634252d2eb9d45eaea8efd885f0d7fab3"
+      },
+      "log": "'MigrationGeometry.Chart.Total.along' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.space' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.time' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowPartial",
+      "source_sha256": "4c835489b716844c6148d5af21e5df044b7bd09d6001851795693f076f281387",
+      "olean_sha256": "55f410c4d42b4ef87645b61061a08ba403a0f74bc71afd93ab0dfd45e7ec8da7",
+      "direct_imports": {
+        "Migration.FlowLabel": "21bb62f1974238cf3b3c119fc9acbffec0ba9347624224aca7f5a7b1a164487d",
+        "Mathlib.Analysis.Calculus.FDeriv.Partial": "c6c108d0c102348939e478bbc693e940950f949ae23031f501c61923ac15003c",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv": "fbf39e3f3d3047439794ae4764009fea5ed7a3a75ad931919ea7dfa93ab1f949"
+      },
+      "log": "'MigrationGeometry.Chart.joint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.total_of_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowCurrent",
+      "source_sha256": "d3ae7015a5ecf40034810696a1ff00cce085ea966622694fc2448b71a2ae09b5",
+      "olean_sha256": "bdfd97e92295b878da8655da776634cbe8b344b3d880fe9b1dc9532d9d66ca21",
+      "direct_imports": {
+        "Migration.FlowLabel": "21bb62f1974238cf3b3c119fc9acbffec0ba9347624224aca7f5a7b1a164487d",
+        "Migration.WavePrimitives": "a38f63ea206d02ba5515b61da404efc5fbf34430d99cf005a9343efcc675e154",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral": "f7bbb00213d9886ed665e9bd010a9622900c0ed456bc781c3bd551ed3fc56d90"
+      },
+      "log": "'MigrationGeometry.Chart.vary_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Current.label' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowWrap",
+      "source_sha256": "9c2dc3b3646b3259f86231cefc2217b3a2914477f9d1fdcf2f1efe75fc0188bf",
+      "olean_sha256": "071e7513fe867e0aedb9ed474852a7c06154998c21d79f9081c1004167b7a337",
+      "direct_imports": {
+        "Migration.FlowCurrent": "bdfd97e92295b878da8655da776634cbe8b344b3d880fe9b1dc9532d9d66ca21",
+        "Migration.WaveCircle": "404b71de67dfa514cd79a050191f526b9f59a5066aaa1532d0d14b82e0464d6e"
+      },
+      "log": "'MigrationGeometry.Chart.Label.covers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Label.circle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowClockMap",
+      "source_sha256": "cd1962c7ed48268d4cafe8cd79eb7286e908c8cfe85527bcd6d9ab0f7c7961c1",
+      "olean_sha256": "451ba1bcbca8e2002c8b7910bc536ea89aff9638c833277cec4566ae21f5450d",
+      "direct_imports": {
+        "Migration.FlowPartial": "55f410c4d42b4ef87645b61061a08ba403a0f74bc71afd93ab0dfd45e7ec8da7",
+        "Migration.FlowWrap": "071e7513fe867e0aedb9ed474852a7c06154998c21d79f9081c1004167b7a337"
+      },
+      "log": "'MigrationGeometry.Chart.back' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.frame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.unframe' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowLaw",
+      "source_sha256": "ed3900ab3903932fc163ed8a8f9723b269d80876301f0d53b8a24a06c759ede1",
+      "olean_sha256": "6ad30d028c4bb0086449507c1bcdefac25fdd997568b283769a14d1511d46dd1",
+      "direct_imports": {
+        "Migration.FlowLabel": "21bb62f1974238cf3b3c119fc9acbffec0ba9347624224aca7f5a7b1a164487d"
+      },
+      "log": "'MigrationGeometry.Chart.Slice.rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Slice.law' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowGraph",
+      "source_sha256": "d8e77b34a4998bb99247ad2f3e67924b642db7851287dbb1b57271d4859e3cde",
+      "olean_sha256": "8ad40d9a99f96097a1d0ed2e24e39e1bba250cd45aa3ccd20373ff2720067874",
+      "direct_imports": {
+        "Migration.FlowLaw": "6ad30d028c4bb0086449507c1bcdefac25fdd997568b283769a14d1511d46dd1",
+        "Migration.WaveEdgeFields": "7e00190089859f507138e4187b22f6a862ffbcf66c34c86a0308308b6739f326"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.speed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.df' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowCoordinates",
+      "source_sha256": "c9020cd0ff54448641ee3409ee7dba33a63e0bad171cb812aa3de0f3ec868879",
+      "olean_sha256": "dd0bdb6f236e5846b9f4558ccb1179b2bf6b4aaef15a66cfc11146d0f77353ad",
+      "direct_imports": {
+        "Migration.FlowGraph": "8ad40d9a99f96097a1d0ed2e24e39e1bba250cd45aa3ccd20373ff2720067874"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.original' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.flux' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.mass_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowRegular",
+      "source_sha256": "d0def9fb13481eedc2c03a5fe5bdd231b4682bbe488028f45edb049b9a05d092",
+      "olean_sha256": "9d93a5640cc445e6932ecf2f6373bfa3aeb29427d2b28af1d63c79931ebc227b",
+      "direct_imports": {
+        "Migration.FlowCoordinates": "dd0bdb6f236e5846b9f4558ccb1179b2bf6b4aaef15a66cfc11146d0f77353ad"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.iff_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.turn' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowJets",
+      "source_sha256": "901f642716632fa4082442f6494e740360b27b4c497fdc322b9f7d22facbdfdd",
+      "olean_sha256": "175961939022337bf3276796468bd59961d10564233ccf7ed2a9601bbdd5e792",
+      "direct_imports": {
+        "Migration.FlowRegular": "9d93a5640cc445e6932ecf2f6373bfa3aeb29427d2b28af1d63c79931ebc227b"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.Jet.dBeta' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.Jet.dz_time' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowMass",
+      "source_sha256": "49d133183a3347b6fb16d63c30b99f06994d9ce3c920c12abec61bcf8ea13990",
+      "olean_sha256": "82da0932f4ece4332966653cc84f055712f1a4e6e16da289f3bf45748da9b202",
+      "direct_imports": {
+        "Migration.FlowJets": "175961939022337bf3276796468bd59961d10564233ccf7ed2a9601bbdd5e792"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.Jet.transported' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.Jet.dBtime' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowEvolution",
+      "source_sha256": "18b22981b2546c1ab8032420135d35f7a8b2a7ac7a7bed5737a8199023414626",
+      "olean_sha256": "a2b88a37e4d54dc1458f58905241af37f0a2a50f6c145ea8510a0aae89594d88",
+      "direct_imports": {
+        "Migration.FlowMass": "82da0932f4ece4332966653cc84f055712f1a4e6e16da289f3bf45748da9b202"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.Jet.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.Jet.dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.Jet.turns' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowRecovery",
+      "source_sha256": "70ed24374ff38705eb5002af17379f4d6c7baf541dd4d81ce6e68e14e1bb43f1",
+      "olean_sha256": "01c0dfc2b3fc52856572306a52a9b873e40e04689f0752dec6629e5886f5bf73",
+      "direct_imports": {
+        "Migration.FlowClockMap": "451ba1bcbca8e2002c8b7910bc536ea89aff9638c833277cec4566ae21f5450d",
+        "Migration.FlowEvolution": "a2b88a37e4d54dc1458f58905241af37f0a2a50f6c145ea8510a0aae89594d88"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.material' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowPhysical",
+      "source_sha256": "2f117306dbcf5bf758756dadbdd6362b56a5a72f074b4c5b8d74db9cbd2ecaa2",
+      "olean_sha256": "4542dd5b9a1a61e018341cca017653a96fad1f58d24bf91cba49a837d9a4753f",
+      "direct_imports": {
+        "Migration.FlowRecovery": "01c0dfc2b3fc52856572306a52a9b873e40e04689f0752dec6629e5886f5bf73"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.vector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.immersion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.slice' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowBidirectional",
+      "source_sha256": "31b8943c14d209df8655d43c734ef6785fd5124974ca1b12e7d3e137247e7d79",
+      "olean_sha256": "8429b56490161f3bdbf21c4d67ffdae50ca6728e9a19ae2668902d41c08c5e2c",
+      "direct_imports": {
+        "Migration.FlowPhysical": "4542dd5b9a1a61e018341cca017653a96fad1f58d24bf91cba49a837d9a4753f"
+      },
+      "log": "'MigrationGeometry.Chart.Graph.both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.closed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnLine",
+      "source_sha256": "eef6b1d5c5c6aec799f263cd9a0372d9ee61052f204f69faca322203285b258e",
+      "olean_sha256": "35cd697e7f7221f206a421f4c34ba74e0cf258460bd803091ed0bec926b4e1fe",
+      "direct_imports": {
+        "Migration.FlowBidirectional": "8429b56490161f3bdbf21c4d67ffdae50ca6728e9a19ae2668902d41c08c5e2c",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv": "a1761539adb8192fde0b02edb316fa673e64b5fd4d0b8cf9054bee9ffb1b1951",
+        "Mathlib.Analysis.Calculus.Deriv.Inverse": "79e91a213e0e1b59499be7391b082c2826782298bda72aa393c730ab30e5550f"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Profile.dual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnAngle",
+      "source_sha256": "1002620734e7f5005bbf3a07723e12e2e738edd86e92c5f6d9364cb6b992f640",
+      "olean_sha256": "a484efa90aa45e09800ba21c2fc1b97092b67263a36412b382b788bcf147ab8c",
+      "direct_imports": {
+        "Migration.FlowTurnLine": "35cd697e7f7221f206a421f4c34ba74e0cf258460bd803091ed0bec926b4e1fe"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Profile.affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnCover",
+      "source_sha256": "a16f5524924fdecfa69e5bcc28835c3fd1fa59d508a109b934ad9b917c1c681f",
+      "olean_sha256": "cfcdfd8e06a44352588b8d9348d145c895bbebdd248322fccd6654f6646b5337",
+      "direct_imports": {
+        "Migration.FlowTurnAngle": "a484efa90aa45e09800ba21c2fc1b97092b67263a36412b382b788bcf147ab8c"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Profile.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.covers' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnBound",
+      "source_sha256": "f8cc95239ca9c6d825d67e26ca959730a15a4a3b96abc72356de7e6c17ef3d5b",
+      "olean_sha256": "2b74fcdf2161cb97f25f258b987c22e75c539615320865eddc5574abc8f3306c",
+      "direct_imports": {
+        "Migration.FlowTurnCover": "cfcdfd8e06a44352588b8d9348d145c895bbebdd248322fccd6654f6646b5337",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds": "db312b8cac9b48885647c21b94e69583768e64f92a43a0532758c23ffa1e010d",
+        "Mathlib.Analysis.SpecialFunctions.Arsinh": "a44d06ab7ad9b053bf52a3ecb0ee702786ee62e287fb2164f84f31ddce732e66"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Profile.range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Code.pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Code.density' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnCurve",
+      "source_sha256": "ae5ded87411eb311ef4e8aa1b9589a05529ae31178e64973ce63aea90d2fd726",
+      "olean_sha256": "af189505c3f36c99d98e0c0bbe0d35893b70a7a71835cf170c628b4b283d30bc",
+      "direct_imports": {
+        "Migration.FlowTurnBound": "2b74fcdf2161cb97f25f258b987c22e75c539615320865eddc5574abc8f3306c"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Code.dw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Code.dual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Code.dcurve' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnParam",
+      "source_sha256": "0e2fa83335e2c57d212aba44cf79cb5c59e8b29700acd1844e2b91a3e979efd0",
+      "olean_sha256": "2653b6dac96442029ef6a944bf26b103df3fc3d33875d07989abea3b5d9ab32b",
+      "direct_imports": {
+        "Migration.FlowTurnBound": "2b74fcdf2161cb97f25f258b987c22e75c539615320865eddc5574abc8f3306c"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Code.onto' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Code.dc' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnBuild",
+      "source_sha256": "7cca50a1750ad89c059c485e8637529e98434b3f31a87f5ff79eedacd56e83c6",
+      "olean_sha256": "84b5fe21998e9ae585e6def456a3477daa68434498cfcccca0bf14e3f5975fdc",
+      "direct_imports": {
+        "Migration.FlowTurnCurve": "af189505c3f36c99d98e0c0bbe0d35893b70a7a71835cf170c628b4b283d30bc",
+        "Migration.FlowTurnParam": "2653b6dac96442029ef6a944bf26b103df3fc3d33875d07989abea3b5d9ab32b"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Code.build' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Code.realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnShift",
+      "source_sha256": "2b2d731ce96347153df017ec2da02f69931592c51f88e3f12404b3794f45387c",
+      "olean_sha256": "a8c85d04bc28ffe914271972cf02dba389496cd675b40aaa400b541d42b65a5e",
+      "direct_imports": {
+        "Migration.FlowTurnBuild": "84b5fe21998e9ae585e6def456a3477daa68434498cfcccca0bf14e3f5975fdc"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Profile.represent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.equivalent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnEnds",
+      "source_sha256": "4ac33e6906ab4a37683bf0267a066a996e3d6e811febf1bed1651d82de6f4048",
+      "olean_sha256": "5c4e0fc9cd6eed1463d58e1f75c297909962363b3eb23736db020fed00f62725",
+      "direct_imports": {
+        "Migration.FlowTurnShift": "a8c85d04bc28ffe914271972cf02dba389496cd675b40aaa400b541d42b65a5e"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.Profile.limits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.coding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.construct' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnOrientation",
+      "source_sha256": "4093a39ea5334abd8bcea992da4cbbb02b424e59641f10cd3b051992763641a6",
+      "olean_sha256": "cd3c09c880d9e5e2a43acd01f8e713fce056f67fbc9b43214c814aa68fffa11b",
+      "direct_imports": {
+        "Migration.FlowTurnLine": "35cd697e7f7221f206a421f4c34ba74e0cf258460bd803091ed0bec926b4e1fe",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv": "b3e1d9d203a964bd38a8a701a8f5eb1adf07d828294c80e572f673b68255ec3d"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowTurnConverse",
+      "source_sha256": "73267ad6311010aa628edb99902aa084e8e04f14b00b411689c5388cabbaecf8",
+      "olean_sha256": "4427eda55d306daf7785674e33df4d98b1a9c166936b27366eeab1eca8b497f6",
+      "direct_imports": {
+        "Migration.FlowTurnOrientation": "cd3c09c880d9e5e2a43acd01f8e713fce056f67fbc9b43214c814aa68fffa11b"
+      },
+      "log": "'MigrationGeometry.Chart.Turn.profile_from_slice' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowConservation",
+      "source_sha256": "1d39bc675d48c943293d116cefbb4dc814286f388b62fe1ada8651cf2ec16c09",
+      "olean_sha256": "41c3449fdd65db5950bb14a666d1f4593b77d2fdfb18b1db7b20a111dd7abc19",
+      "direct_imports": {
+        "Migration.FlowEvolution": "a2b88a37e4d54dc1458f58905241af37f0a2a50f6c145ea8510a0aae89594d88"
+      },
+      "log": "'MigrationGeometry.Chart.Data.defect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Data.iff_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.FlowAudit",
+      "source_sha256": "34dc111004c1803e8b0a889fb82d47e3cda39db927f3fd7351a8b0d4fdecab07",
+      "olean_sha256": "005e146f639630622efbfec28d73edc50b930648f9f37b1baddb392c178cf42c",
+      "direct_imports": {
+        "Migration.FlowTurnEnds": "5c4e0fc9cd6eed1463d58e1f75c297909962363b3eb23736db020fed00f62725",
+        "Migration.FlowTurnConverse": "4427eda55d306daf7785674e33df4d98b1a9c166936b27366eeab1eca8b497f6",
+        "Migration.FlowConservation": "41c3449fdd65db5950bb14a666d1f4593b77d2fdfb18b1db7b20a111dd7abc19"
+      },
+      "log": "Audited 548 moving-coordinate declarations with only standard axioms.\n'MigrationGeometry.Chart.Slice.law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.original' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.iff_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.mass_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.Jet.dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.Jet.turns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Data.iff_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Current.label' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Label.circle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Graph.closed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.profile_from_slice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.represent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Code.realized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.limits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.Profile.coding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Chart.Turn.construct' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}
