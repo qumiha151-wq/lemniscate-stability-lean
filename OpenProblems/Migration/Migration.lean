@@ -1,3 +1,4 @@
+import Migration.WaveFinal
 import Migration.AssemblyFinal
 import Migration.BudgetTestFinal
 import Migration.TestCapsFinal

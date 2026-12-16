@@ -1,0 +1,544 @@
+{
+  "description": "Lean 4.33.1. Local compilation against the pinned project dependencies via --setup. Source and direct project import hashes were checked. The .olean hashes record this run and need not match a different build.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "project_modules": 52,
+  "namespace_audit": "Audited 812 phase declarations with only standard axioms.\n'MigrationGeometry.Wave.Sheet.dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.no_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.lift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.reverse_heat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.stability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.equality_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.from_axes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.steady' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.level' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Variation.linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Response.closed_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.all_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.neutral_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.all' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.unique_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.projected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.iff_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.first_moments' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.thin_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.controlled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.on_thin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Inputs.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.bound_N' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "source_encoding": "SHA-256 of local UTF-8 files. Read as LF in the repository.",
+  "external_imports": [
+    "Mathlib.Algebra.Field.Periodic",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.Deriv.Comp",
+    "Mathlib.Analysis.Calculus.Deriv.Inv",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Analysis.Calculus.Deriv.Slope",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.Calculus.LocalExtr.Rolle",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Module",
+    "Mathlib.Tactic.Ring"
+  ],
+  "root": [
+    {
+      "module": "Migration",
+      "source_sha256": "990a4813191ae3c9544200b3da4e30782d947466ff10601963a1b159d8c96d33",
+      "olean_sha256": "c7905c82c0a327521179a4ab7dc7b823dd59cd162207f65408e02435eb75115e",
+      "log": ""
+    },
+    {
+      "module": "Migration.AxiomAudit",
+      "source_sha256": "946f6d0cec7bddd27fdef96e131c5aaf1e10284f3fbe2a130140a79e06c2f4c6",
+      "olean_sha256": "3e65fc8a3614b3e53ed9ab556723c9455b7b52b10e4af1f2424ef34f5d1b708f",
+      "log": "Migration audit passed: 34865 declarations; standard axioms only."
+    }
+  ],
+  "modules": [
+    {
+      "module": "Migration.WaveEntropy",
+      "source_sha256": "d2159c948136277caa0aed21021bd95071fbffde7271fe159b3b29002b1fbedb",
+      "olean_sha256": "0a93c5b3978b4dd8c63b41c0dea5cc6913e886ccdd61157ff267547a902f257a",
+      "direct_imports": {
+        "Mathlib.Analysis.Calculus.Deriv.Add": "61ff8c58b095763cdc423b61b2b29f40425afc9332ba380f41de276c4f8fd56c",
+        "Mathlib.Analysis.Calculus.Deriv.Inv": "fd968e284229733571ef2d112e20db6324c9d2009eecb092e6303b907212dda3",
+        "Mathlib.Analysis.Calculus.Deriv.Mul": "ee707cc1a05260adce06fba4f48243b69600b8bd2d6008b42aefdf5281b72d30",
+        "Mathlib.Analysis.InnerProductSpace.Calculus": "3302b7d79d08283b2aea712cd9ac1eb947bf7bd071197288e0c83caff17cc3e4",
+        "Mathlib.Tactic.FieldSimp": "70c6925cd9edb780a85b5bf695d5ecc45eb1bb650c57e2729c8dbfd8b8c902d4",
+        "Mathlib.Tactic.Ring": "0d6d9cfc5fb5f47b125e7a85bb0126257337c279edd7a735f4c5aaf810e38061"
+      },
+      "log": "'MigrationGeometry.Wave.Sheet.dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WavePlane",
+      "source_sha256": "33bf671f3b17071fd0d0832d17f26ec9e6c3c66d18b560670f2519fef0124f8e",
+      "olean_sha256": "1b31127e3aad0e8b5ece3ce41023a730c4335be578d0014eaf16e73304b33e65",
+      "direct_imports": {
+        "Migration.WaveEntropy": "0a93c5b3978b4dd8c63b41c0dea5cc6913e886ccdd61157ff267547a902f257a",
+        "Mathlib.Analysis.Complex.Basic": "0bf6347c2d1b295f8746dce5ad1a6b90629987116dc2d76dbc3374571ea1daea",
+        "Mathlib.Analysis.Calculus.Deriv.Comp": "518387be54f945ab8f09bb932dc2d055660b8d512f14c6db00616e8694f159bd"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Base.first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.second' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveVariation",
+      "source_sha256": "37cceeab40850ce57a519243685efe13c1ab9a6cfc8527375bde0fbe95b46360",
+      "olean_sha256": "fb7fbf9772af6edec529d1802639ad4a8c2489ef1c9cb8673d3e92b3f2fc7c8c",
+      "direct_imports": {
+        "Migration.WavePlane": "1b31127e3aad0e8b5ece3ce41023a730c4335be578d0014eaf16e73304b33e65"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Variation.linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveComponents",
+      "source_sha256": "f0fbfce0701a16fff8e395d914029f26cced7d9e5154c583ddc79100e71dd84e",
+      "olean_sha256": "f77e17465f1483b7d2fbc7f9d3b146d84ae6b0ba9329fa8d73ce45a8432915e1",
+      "direct_imports": {
+        "Migration.WaveVariation": "fb7fbf9772af6edec529d1802639ad4a8c2489ef1c9cb8673d3e92b3f2fc7c8c"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Response.heat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Response.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveMaximum",
+      "source_sha256": "0b497defdc3e89310039721645098b22ed0027fb9e053474c242863a612967b5",
+      "olean_sha256": "b93adb080f0bd7bbea62209ecad5a7aab8793427d797c49cecb6b51880d50962",
+      "direct_imports": {
+        "Mathlib.Analysis.Calculus.LocalExtr.Basic": "92fcd6d39810c2b56670bb7bdd16b88be561da48c6b6eb6bae954e7c82af3277",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue": "00f6384bbac8151062ff23dbda101f48abf1885bc68533120d7587b57763e3a8",
+        "Mathlib.Analysis.Calculus.Deriv.Slope": "4f88cec28e8c9d982de0e2666930736ded9d16d0509ab194c6fdda7e92ce35fa",
+        "Mathlib.Algebra.Field.Periodic": "ecea6c30673a4b140fdd17724541bce250428f68710210abf4b0ac247b80309e",
+        "Mathlib.Tactic.Linarith": "f87d414cd6ee07958edb9eb1ccb405173ee00e2df9dbbbffdb526a485c92d322"
+      },
+      "log": "'MigrationGeometry.Wave.circle' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveTerminal",
+      "source_sha256": "57fd3105bb81ca4459e95c57c5d0dbbc15a35fb7ea3db34d2ca928a1151c7d7c",
+      "olean_sha256": "4725c7d870e8566e5c1d17627df04491a81d720c2a696900329f7d6511126a6b",
+      "direct_imports": {
+        "Migration.WaveMaximum": "b93adb080f0bd7bbea62209ecad5a7aab8793427d797c49cecb6b51880d50962",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv": "b3e1d9d203a964bd38a8a701a8f5eb1adf07d828294c80e572f673b68255ec3d"
+      },
+      "log": "'MigrationGeometry.Wave.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveLift",
+      "source_sha256": "0131caded29cfda4d96e6b6f58f5fc47d1d3f65aaf04f05b588d622e0e78cb44",
+      "olean_sha256": "6748877e07a0be85aa1e1221318b12908d6728f2f4f16f5784d39069764a4e30",
+      "direct_imports": {
+        "Migration.WaveEntropy": "0a93c5b3978b4dd8c63b41c0dea5cc6913e886ccdd61157ff267547a902f257a"
+      },
+      "log": "'MigrationGeometry.Wave.Lift.reverse_heat' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveBarrier",
+      "source_sha256": "31f9062407c7aa59a326cf150d43503c47501905632d8330f360e7ea9b9e0d99",
+      "olean_sha256": "48919421fa81fb86233af3e024c8b9672397ccd5019594c0795673501077b4c0",
+      "direct_imports": {
+        "Migration.WaveMaximum": "b93adb080f0bd7bbea62209ecad5a7aab8793427d797c49cecb6b51880d50962",
+        "Migration.WaveEntropy": "0a93c5b3978b4dd8c63b41c0dea5cc6913e886ccdd61157ff267547a902f257a"
+      },
+      "log": "'MigrationGeometry.Wave.Sheet.compare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.no_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveReduction",
+      "source_sha256": "4999335c26f5a1ee5ea76657656019097bf9b47d20bea67e1a609bebdff44d53",
+      "olean_sha256": "6310725ed69bddd1bd5cb366668a531241e3872ce34aae19491f4205720ca432",
+      "direct_imports": {
+        "Migration.WaveTerminal": "4725c7d870e8566e5c1d17627df04491a81d720c2a696900329f7d6511126a6b",
+        "Migration.WaveLift": "6748877e07a0be85aa1e1221318b12908d6728f2f4f16f5784d39069764a4e30",
+        "Migration.WaveBarrier": "48919421fa81fb86233af3e024c8b9672397ccd5019594c0795673501077b4c0"
+      },
+      "log": "'MigrationGeometry.Wave.Sheet.lift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.stability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveTransport",
+      "source_sha256": "e2f4acfbbe1a2ffe6cc3f5ab445d0a3a5f1ff2d09adb0ba66c21bfb7092a5a12",
+      "olean_sha256": "39352bb0762383590d5ec811c8aa69e1e8c437b71b6b88e62a82cce4132e6761",
+      "direct_imports": {
+        "Migration.WaveReduction": "6310725ed69bddd1bd5cb366668a531241e3872ce34aae19491f4205720ca432"
+      },
+      "log": "'MigrationGeometry.Wave.Bump.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveOscillator",
+      "source_sha256": "78a3a782acf96ff0853e7801b947cb6561f0e8a2bb50a1b263a9fd113cd4efdc",
+      "olean_sha256": "78c5183b7b5cc34aff7bcd439891975692b24b51209bdbe598a6fc4554acdaca",
+      "direct_imports": {
+        "Migration.WaveTransport": "39352bb0762383590d5ec811c8aa69e1e8c437b71b6b88e62a82cce4132e6761",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": "da8ef4c75b31e2d29e090171623eefe2b110a8c894e66257f2121982495869c0",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv": "f873c4d301d0e7d160de9405b772d468093b94d31db0e8e300bce62b7e9a57a5",
+        "Mathlib.Tactic.Module": "69226fdae148254c26fd1aa76c27680634252d2eb9d45eaea8efd885f0d7fab3"
+      },
+      "log": "'MigrationGeometry.Wave.oscillator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveStrict",
+      "source_sha256": "6cca1739fe65f6a6c8566660f6a194d78399cf85a877fac27aee60f067318fc1",
+      "olean_sha256": "b00d6dd2cf583dba8b9ddb8197b50c241a9ead3ef73e5d5101be69a2f77db34a",
+      "direct_imports": {
+        "Migration.WaveTransport": "39352bb0762383590d5ec811c8aa69e1e8c437b71b6b88e62a82cce4132e6761"
+      },
+      "log": "'MigrationGeometry.Wave.Sheet.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveReach",
+      "source_sha256": "47d363aca9ffa0eb09e002a26a71d09c7da92a60d0e036070939c19078ecdd7d",
+      "olean_sha256": "320d957d71c68f3981b3f6bddac8a7340d51b9732d37548c3be3e96a4c24f386",
+      "direct_imports": {
+        "Migration.WaveStrict": "b00d6dd2cf583dba8b9ddb8197b50c241a9ead3ef73e5d5101be69a2f77db34a"
+      },
+      "log": "'MigrationGeometry.Wave.Sheet.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveRigidity",
+      "source_sha256": "c282f41ac9286be257417e1542b3f736cdf0dc538d2d457a310681eb45733691",
+      "olean_sha256": "20f23d80816ac61b8b9e95f0741a77db335487260a49fa3c1ee061235120c7ce",
+      "direct_imports": {
+        "Migration.WaveReach": "320d957d71c68f3981b3f6bddac8a7340d51b9732d37548c3be3e96a4c24f386"
+      },
+      "log": "'MigrationGeometry.Wave.Sheet.static' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveCircle",
+      "source_sha256": "005ec7c1b64e744885385bb5bc173f98ecd78e57b9d2539af2c70618d04513f3",
+      "olean_sha256": "404b71de67dfa514cd79a050191f526b9f59a5066aaa1532d0d14b82e0464d6e",
+      "direct_imports": {
+        "Migration.WaveOscillator": "78c5183b7b5cc34aff7bcd439891975692b24b51209bdbe598a6fc4554acdaca",
+        "Migration.WaveRigidity": "20f23d80816ac61b8b9e95f0741a77db335487260a49fa3c1ee061235120c7ce"
+      },
+      "log": "'MigrationGeometry.Wave.full_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEllipse",
+      "source_sha256": "3c10be749cb19e099f8b26f0d870217463f03861bb5457192de92c054d2bd211",
+      "olean_sha256": "730a381ffe3458f0268fbf1151cf76308fb7339f871a266659affaf5122647ad",
+      "direct_imports": {
+        "Migration.WaveCircle": "404b71de67dfa514cd79a050191f526b9f59a5066aaa1532d0d14b82e0464d6e"
+      },
+      "log": "'MigrationGeometry.Wave.Sheet.ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.equality_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveFrame",
+      "source_sha256": "c78adf424e8756f00db1cf9dc2a3596e06116981fba81d410941e7691ab6830b",
+      "olean_sha256": "08cf30813bda0ed241f74b55e660410160a72fe8efd0f3e73973b5a2339601d6",
+      "direct_imports": {
+        "Migration.WaveComponents": "f77e17465f1483b7d2fbc7f9d3b146d84ae6b0ba9329fa8d73ce45a8432915e1",
+        "Migration.WaveEllipse": "730a381ffe3458f0268fbf1151cf76308fb7339f871a266659affaf5122647ad"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Response.closed_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Response.stationary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.dc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.ds' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveVectors",
+      "source_sha256": "5763a77a6403429e78e5bde82cabf7a6f9827aeea9278e41ac97409f9b3b28ab",
+      "olean_sha256": "8a0288f814c3aed16da03272b3e9fc45f1825e50812a3ba8659d1929359075ad",
+      "direct_imports": {
+        "Migration.WaveFrame": "08cf30813bda0ed241f74b55e660410160a72fe8efd0f3e73973b5a2339601d6",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv": "c9e52cbc977a45d5e46b442415fd68aa4aade8ca5d9eb955b7dbc966264185a3"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Base.vector_scal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.respond' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveModes",
+      "source_sha256": "488c054aa43ee82ca12044664ac34ca88630420093fc141644873c684937e259",
+      "olean_sha256": "6536ebe07d7757b98c9b61f6753bfb08b59bfbf72695ff1b11c915682c358657",
+      "direct_imports": {
+        "Migration.WaveFrame": "08cf30813bda0ed241f74b55e660410160a72fe8efd0f3e73973b5a2339601d6"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Response.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Response.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveKernel",
+      "source_sha256": "fc6b6bb03ecf3a444748ecc096f4a26cb556c03cf9fdc48600e6cf0cef17e3c9",
+      "olean_sha256": "a99add21c203f660712bf8d48b235e0e02b21207fdce0f988be19faf5534731e",
+      "direct_imports": {
+        "Migration.WaveVectors": "8a0288f814c3aed16da03272b3e9fc45f1825e50812a3ba8659d1929359075ad",
+        "Migration.WaveModes": "6536ebe07d7757b98c9b61f6753bfb08b59bfbf72695ff1b11c915682c358657"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Base.neutral_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.all_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WavePrimitives",
+      "source_sha256": "6b0a1ecfd14d7a92e42f3e9ae3f48ad3e1d453b7beabb67dc480557686fa33f5",
+      "olean_sha256": "a38f63ea206d02ba5515b61da404efc5fbf34430d99cf005a9343efcc675e154",
+      "direct_imports": {
+        "Migration.WaveKernel": "a99add21c203f660712bf8d48b235e0e02b21207fdce0f988be19faf5534731e"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Inverse.center' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveLoad",
+      "source_sha256": "688273480eeff1404321435d6e69b30b24b75130ce4be5935f34f61bdef88507",
+      "olean_sha256": "a67626b6de8e246933af8ba96efedc34fe00d272bb1220e2eb15b3271e0b0877",
+      "direct_imports": {
+        "Migration.WavePrimitives": "a38f63ea206d02ba5515b61da404efc5fbf34430d99cf005a9343efcc675e154"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Inverse.qperiod' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveQuadrature",
+      "source_sha256": "8c8416f6e713a094072a7496daa8d72a8b0495b1d721d5344d033c2b9e1dcf1d",
+      "olean_sha256": "0b0b8ccadc6bc2e1f53d7b8b2798e2b28724c8c213df36ffe7a6d005700634c5",
+      "direct_imports": {
+        "Migration.WaveLoad": "a67626b6de8e246933af8ba96efedc34fe00d272bb1220e2eb15b3271e0b0877"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Inverse.solve_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.periodic_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveConditions",
+      "source_sha256": "aa93cb3b22ea51428dc90f935b83cb4081f5d588259529fd99871b0ce6ee04eb",
+      "olean_sha256": "99deed4a05959dbe301626d6d3f48cfd288c6e46242ede209523b3a92934e000",
+      "direct_imports": {
+        "Migration.WaveLoad": "a67626b6de8e246933af8ba96efedc34fe00d272bb1220e2eb15b3271e0b0877"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Response.required' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveFamily",
+      "source_sha256": "9e97e1b0e46f8c768f900be37fdd5e29e358a179eaf0688a7fc7c29f40c85a9c",
+      "olean_sha256": "b1015a019c00e6be5f9a0ddb810c89d6bb69454fa11accf4d74a0b957ed5e75c",
+      "direct_imports": {
+        "Migration.WaveFrame": "08cf30813bda0ed241f74b55e660410160a72fe8efd0f3e73973b5a2339601d6"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Base.from_axes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.steady' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.level' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveInverse",
+      "source_sha256": "6112a962a6d41417aef188672c274d2497163b9e182a5ad077b5f1e0288f8ad0",
+      "olean_sha256": "8772f1bd3d06f2b66f891e3d4c426de3a1b5a0ae39bccaa2202e1038411cb5eb",
+      "direct_imports": {
+        "Migration.WaveQuadrature": "0b0b8ccadc6bc2e1f53d7b8b2798e2b28724c8c213df36ffe7a6d005700634c5",
+        "Migration.WaveConditions": "99deed4a05959dbe301626d6d3f48cfd288c6e46242ede209523b3a92934e000",
+        "Migration.WaveFamily": "b1015a019c00e6be5f9a0ddb810c89d6bb69454fa11accf4d74a0b957ed5e75c"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Inverse.realization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.all' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.unique_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveMoments",
+      "source_sha256": "dfc479652317bb30ead0b5441706b761e36ae5300c64efdd3e2e0e6e1dfc9263",
+      "olean_sha256": "3e2b062c9e33be17fda43b65aee31116f018265bda01c349fb464e415502cf54",
+      "direct_imports": {
+        "Migration.WaveInverse": "8772f1bd3d06f2b66f891e3d4c426de3a1b5a0ae39bccaa2202e1038411cb5eb"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Inverse.moment_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveExplicit",
+      "source_sha256": "ec5b40b7577f35cc19ad24956f07eda4ff8ddc899a4c48c216cdc56bae28c800",
+      "olean_sha256": "324cf212ce6a62422d6c3361d647a64ec0cb766defb3eec451c193b9562eb1f7",
+      "direct_imports": {
+        "Migration.WaveMoments": "3e2b062c9e33be17fda43b65aee31116f018265bda01c349fb464e415502cf54"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Inverse.iff_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.first_moments' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveThin",
+      "source_sha256": "397bd89c1a0817f047645e4f3786b59d929a10f46dca74ad2a26b5be5227d529",
+      "olean_sha256": "eb1fafc17e4f81f67135fd510f12fea710d8090a94ed280ae8d5f40359ca3ca2",
+      "direct_imports": {
+        "Migration.WaveExplicit": "324cf212ce6a62422d6c3361d647a64ec0cb766defb3eec451c193b9562eb1f7"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Base.thin_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveDistance",
+      "source_sha256": "50a3cd7505545ad5f060e1b37ca34684e3b7cf1388d0dac613fac375c511ba19",
+      "olean_sha256": "7c5a6ad61bdc728a71e85dae36850ad2c293e8d66a24d71a568e4d63f99ee806",
+      "direct_imports": {
+        "Migration.WaveExplicit": "324cf212ce6a62422d6c3361d647a64ec0cb766defb3eec451c193b9562eb1f7",
+        "Mathlib.Analysis.Calculus.LocalExtr.Rolle": "3aa05a50299122131f7287a043e0c1f2d50130eeeb296932d50c3a3b7fc3a1e6"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Inverse.forward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveUniform",
+      "source_sha256": "c2e769e5d16eb929c8c8760e0331af7c0bd7c37cbc8a3bd25d3c7ded9c2193c0",
+      "olean_sha256": "f8ed968434e205870af7f68ef3e27b3b908a7cb34be47179c5289d06ed53e58f",
+      "direct_imports": {
+        "Migration.WaveThin": "eb1fafc17e4f81f67135fd510f12fea710d8090a94ed280ae8d5f40359ca3ca2",
+        "Migration.WaveDistance": "7c5a6ad61bdc728a71e85dae36850ad2c293e8d66a24d71a568e4d63f99ee806"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Inverse.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.controlled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveTensor",
+      "source_sha256": "c9bdebbb06f2cab9f7ef1e1805d75ed88b6abad56145df24b1139fe7a5541df3",
+      "olean_sha256": "c54665dc3618abac323132ea803f90527de6fd4a1dd98fd4342711857e9b9ca7",
+      "direct_imports": {
+        "Migration.WaveInverse": "8772f1bd3d06f2b66f891e3d4c426de3a1b5a0ae39bccaa2202e1038411cb5eb"
+      },
+      "log": "'MigrationGeometry.Wave.Sheet.projected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEnds",
+      "source_sha256": "4113f8b3a67b9a9808a25de3b1abd2a9f8d35c2a64d931385c62c3632c676112",
+      "olean_sha256": "03fbf0f7ce6ca189e089573abb98dc455416a5217a6722426e25bbfd920a91ba",
+      "direct_imports": {
+        "Migration.WaveUniform": "f8ed968434e205870af7f68ef3e27b3b908a7cb34be47179c5289d06ed53e58f",
+        "Migration.WaveTensor": "c54665dc3618abac323132ea803f90527de6fd4a1dd98fd4342711857e9b9ca7"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.on_thin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeData",
+      "source_sha256": "661ba32a6b549c0726e154ba5e24fab66951ae22342efa2cab48c1702b9a216f",
+      "olean_sha256": "5e11d0609ae2a8d3b72bf62cbbd84e272e64b5c3d3414deecd4218c4559c7c7d",
+      "direct_imports": {
+        "Migration.WaveEnds": "03fbf0f7ce6ca189e089573abb98dc455416a5217a6722426e25bbfd920a91ba"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Inputs.dH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Inputs.dJ' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeJet",
+      "source_sha256": "10e9f1a195dc6df9e70eb562f0a1cc1e60b4c2c58e8d7f6db9c2539571838e57",
+      "olean_sha256": "7414e5f86d9e5f2aa5a3199fe0863b5c39a7333ea3841371986be38fc2a5aadc",
+      "direct_imports": {
+        "Migration.WaveEdgeData": "5e11d0609ae2a8d3b72bf62cbbd84e272e64b5c3d3414deecd4218c4559c7c7d"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Inputs.dN' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeFields",
+      "source_sha256": "303868a9f3c6d5da436821cd054e097b00038a7dc7749fcd0faaa9b116ba2fc8",
+      "olean_sha256": "7e00190089859f507138e4187b22f6a862ffbcf66c34c86a0308308b6739f326",
+      "direct_imports": {
+        "Migration.WaveEdgeJet": "7414e5f86d9e5f2aa5a3199fe0863b5c39a7333ea3841371986be38fc2a5aadc"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Inputs.dU' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Inputs.dW' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeSolution",
+      "source_sha256": "15ce6b7b0cab0c7a7e213de849f48b3c02c2a8be0c890e7c02e79bd70ab3c6a1",
+      "olean_sha256": "10471574eb60203945d512d374e5654c1b09dea9074e7e55cac7341f2bd0c707",
+      "direct_imports": {
+        "Migration.WaveEdgeFields": "7e00190089859f507138e4187b22f6a862ffbcf66c34c86a0308308b6739f326"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Inputs.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.zero_N' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.pi_N' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeSize",
+      "source_sha256": "5b001796b8654cb11f202e2ba3fc396b49e64f1087bd9525bbff6872da351178",
+      "olean_sha256": "2956f19d6da4a3d032c5788dd8583060e323e058ac48ee6716866027987bc5b2",
+      "direct_imports": {
+        "Migration.WaveEdgeJet": "7414e5f86d9e5f2aa5a3199fe0863b5c39a7333ea3841371986be38fc2a5aadc"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Load.qbound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.Hbound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.Jbound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.Zbound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeRegular",
+      "source_sha256": "4f6c0c8702d5ddda4c7d4ff4186d59c83a2c59264b018c481439cd72f45fb670",
+      "olean_sha256": "7219231b5259fc2205235b913d9b1129005a60dd5d93b97d6222d760ae04b8f1",
+      "direct_imports": {
+        "Migration.WaveEdgeSize": "2956f19d6da4a3d032c5788dd8583060e323e058ac48ee6716866027987bc5b2"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Load.Abound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.Bbound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeNear",
+      "source_sha256": "76b74f0a9e068a38109c22e9c6cc44570706382463753fd7ee9278c1657213d8",
+      "olean_sha256": "3fdb737947586bad7b35480d2cacc35c7156bfc261c48cd32a68e81aedca80a5",
+      "direct_imports": {
+        "Migration.WaveEdgeRegular": "7219231b5259fc2205235b913d9b1129005a60dd5d93b97d6222d760ae04b8f1",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds": "db312b8cac9b48885647c21b94e69583768e64f92a43a0532758c23ffa1e010d"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.distance_to_tip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.near_speed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeSlope",
+      "source_sha256": "fb005dd17df6813971ccd73a22fb3dba19caafc8e4cef18b2afea1d0f5bd1b0c",
+      "olean_sha256": "8455914e45fe8be28cff2189f8662e947770a9ff279639e13172061e3d366f66",
+      "direct_imports": {
+        "Migration.WaveEdgeRegular": "7219231b5259fc2205235b913d9b1129005a60dd5d93b97d6222d760ae04b8f1"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Load.DNbound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeNumerator",
+      "source_sha256": "e48c1b089fbfa086c4b4a4efa247cc14a6dc95be7a26827ccdfc1c34fef9fb86",
+      "olean_sha256": "7b721b918359e89bd16b58f6783f1f222ff13f52032438f37979f6f0ee27754c",
+      "direct_imports": {
+        "Migration.WaveEdgeSolution": "10471574eb60203945d512d374e5654c1b09dea9074e7e55cac7341f2bd0c707",
+        "Migration.WaveEdgeNear": "3fdb737947586bad7b35480d2cacc35c7156bfc261c48cd32a68e81aedca80a5",
+        "Migration.WaveEdgeSlope": "8455914e45fe8be28cff2189f8662e947770a9ff279639e13172061e3d366f66"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Load.bound_N' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeBound",
+      "source_sha256": "697e308e56988f26df95e59b16ac449da5fc2d0c9bf5ba444d0171140a69e638",
+      "olean_sha256": "51d6384a8e0fec118f95e211f9cbe5db134d9c1c277b50ef4e168285ef160cef",
+      "direct_imports": {
+        "Migration.WaveEdgeNumerator": "7b721b918359e89bd16b58f6783f1f222ff13f52032438f37979f6f0ee27754c"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Load.upper_W' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.upper_U' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveEdgeSharp",
+      "source_sha256": "083ef852a0b4d1669b705f51697a70e6349863ebfa8577cd928db3bd37d82a1d",
+      "olean_sha256": "3662f2c7af146e3dd4bb70d58c88da089abca5635b80b9c4d92d8d9fdb964497",
+      "direct_imports": {
+        "Migration.WaveEdgeBound": "51d6384a8e0fec118f95e211f9cbe5db134d9c1c277b50ef4e168285ef160cef"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveHarmonic",
+      "source_sha256": "09f5847efbae7ba5e796e74eb98ea7c9ec97d22793ded323f68e8e33b223d5ad",
+      "olean_sha256": "ab1ca52c21171f2a16a94df2c1fd19382dfd8b6c9515f434415a801121bd9799",
+      "direct_imports": {
+        "Migration.WaveEdgeSharp": "3662f2c7af146e3dd4bb70d58c88da089abca5635b80b9c4d92d8d9fdb964497"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Harmonic.derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.bd' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveSecond",
+      "source_sha256": "3c3e61d239900c95d3806ed8432babb4a3420be07a8ebd4b85d6b788fa3ddf12",
+      "olean_sha256": "01c031341001b5f9bc779047c0d33ef106d4766bff78febc669fb050a535a177",
+      "direct_imports": {
+        "Migration.WaveHarmonic": "ab1ca52c21171f2a16a94df2c1fd19382dfd8b6c9515f434415a801121bd9799"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Harmonic.data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveGauge",
+      "source_sha256": "cb6db544a467b88f90b173166fa4f874e3e6b6f588b39c7b1f9a7e23f441fb50",
+      "olean_sha256": "13fbae286f4dc52983b3c1e6f36370a2dab820674e52be6269b917be2f09ac19",
+      "direct_imports": {
+        "Migration.WaveSecond": "01c031341001b5f9bc779047c0d33ef106d4766bff78febc669fb050a535a177"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Load.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WavePole",
+      "source_sha256": "96d5dcde71b384bdca0810469857968c392f87ccc55f530eca53e2fa41e82dd8",
+      "olean_sha256": "7b492f3957df60429cdcc4a7220136ff9b71625e97311cb7043c56a0e659559b",
+      "direct_imports": {
+        "Migration.WaveEdgeSharp": "3662f2c7af146e3dd4bb70d58c88da089abca5635b80b9c4d92d8d9fdb964497"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.tilt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.remBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WavePoleControl",
+      "source_sha256": "887f8c50b6836a9e13259d1917060d9dc1fd62e233f1ceb6da6ec538e38488bb",
+      "olean_sha256": "60c716c197c03c2d3a6fc7168eb9ff1834c751e56f97ca755c8d1a119b6ca763",
+      "direct_imports": {
+        "Migration.WavePole": "7b492f3957df60429cdcc4a7220136ff9b71625e97311cb7043c56a0e659559b"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.cosine_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.regular_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WavePoleDerivative",
+      "source_sha256": "e5cdbaf8b5000bdc45295fe30dcee8600b69f663a2487d6951def8e38e887085",
+      "olean_sha256": "42ec086a5513e659768f7405a8eaa9393ac88cecfdf9fb9bbbc0bb28355a18ca",
+      "direct_imports": {
+        "Migration.WavePoleControl": "60c716c197c03c2d3a6fc7168eb9ff1834c751e56f97ca755c8d1a119b6ca763"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.speed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.bound_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveFinal",
+      "source_sha256": "25227f42c80ee9aa44435b8e048c61fae54786ef5df3c3853eef61da7b92b709",
+      "olean_sha256": "a01fea3791303d7b2ef471e07810717fcee84e001bacda3de5b1760ba182d7a8",
+      "direct_imports": {
+        "Migration.WaveGauge": "13fbae286f4dc52983b3c1e6f36370a2dab820674e52be6269b917be2f09ac19",
+        "Migration.WavePoleDerivative": "42ec086a5513e659768f7405a8eaa9393ac88cecfdf9fb9bbbc0bb28355a18ca"
+      },
+      "log": "'MigrationGeometry.Wave.Plane.Tip.Load.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "Migration.WaveAudit",
+      "source_sha256": "0b93b6e4f7a8d72a98ced4865c6d491c6f2d5aebd32354ddde6a9577374d1530",
+      "olean_sha256": "093db4adb8f38ce88cc16e3e44bf089023795eb97ecb0663c58fb64a27227f59",
+      "direct_imports": {
+        "Migration.WaveFinal": "a01fea3791303d7b2ef471e07810717fcee84e001bacda3de5b1760ba182d7a8"
+      },
+      "log": "Audited 812 phase declarations with only standard axioms.\n'MigrationGeometry.Wave.Sheet.dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.no_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.lift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.reverse_heat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.stability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Lift.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.equality_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.from_axes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.steady' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.level' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Variation.linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Response.closed_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.all_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.neutral_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.all' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.unique_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.projected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Sheet.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.iff_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.first_moments' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Base.thin_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Inverse.controlled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.on_thin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Inputs.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.bound_N' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Harmonic.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Wave.Plane.Tip.Load.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}

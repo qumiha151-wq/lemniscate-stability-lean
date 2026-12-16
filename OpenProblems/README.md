@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**迁移问题的辅助方程有了新的解析估计。** 椭圆上的线性方程只用三个积分判断可解性。椭圆压扁时，位移和导数的发散主项分别由两个端点公式决定。扣去一个固定切向函数乘一个系数，剩余部分和一阶导数都有统一上界。新证明只用标准公理。四阶自由弹性流的闭曲线迁移实例仍由独立的有限计算核验。[中文导读](Migration/Research/Phase/README.zh.md) · [英文证明](Migration/Research/Phase/Phase.tex) · [上下界](Migration/Migration/WaveEdgeSharp.lean) · [切向分解](Migration/Migration/WaveFinal.lean)
+
 **自相似解的解析分类已通过 Lean。** 去掉曲率和转数限制，只需一个全局实解析返回方程及有限次比较。五个实数区分有向闭浸入及其覆盖次数，去掉重复绕行后只需四个。只看图形时，同一份驻点表作四组符号比较即可处理反向和镜像。即使只知道一条四阶连续可微闭浸入包含在这样的图形中，也能推出它走完整个图形并满足自相似方程。给出的是一一对应的参数域，未穷举全部解析根。[中文导读](SolitonClassification/Research/Analytic/README.zh.md) · [英文证明](SolitonClassification/Research/Analytic/Analytic.tex) · [有向解](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图形分类](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [核验记录](SolitonClassification/Research/Analytic/verification.json)
 
 **同一参数域也有有理多项式判据。** 任意转数、任意曲率的有向闭浸入，按平移、旋转、正比例缩放和起点变化取等价类，保留覆盖次数。每个自相似类唯一对应一组五个数。参数域由有理多项式证书和可数个比较刻画，每组可行参数都实现为光滑纯法向流。仅在一列趋近初始时刻的正时刻看到相似像集，已足以推出初值满足自相似方程。[中文导读](SolitonClassification/Research/Parameters/README.zh.md) · [英文证明](SolitonClassification/Research/Parameters/Parameters.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/MomentAnswer.lean) · [核验记录](SolitonClassification/Research/Parameters/verification.json)

@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Exact reductions for the elastic phase equation}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.085}
+\begin{document}
+{\color{teal}\sffamily\bfseries GEOMETRIC ANALYSIS \quad / \quad RESEARCH DRAFT}\par
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Exact reductions for the elastic\\[2pt]phase equation}\par
+\vspace{2mm}
+{\large\color{teal}Three moments and one singular tangential profile}\par
+\vspace{3mm}
+
+A short-scale elastic wave motivates a second-order equation for its average position. This note treats that equation as a problem in its own right. The results give tools for an analytic approach to migration in the sense of \href{https://arxiv.org/abs/2404.12619}{Miura and Wheeler, \S 1.2}. The fourth-order elastic equation and its closed migrating example remain separate.
+
+\subsection*{The equation}
+Take a smooth regular curve \(X(t,x)\), periodic in \(x\) with period \(P>0\), in a Euclidean space. Fix a smooth positive periodic density \(M(x)\) and a constant \(a\in\R\). A prime denotes \(\partial_x\). Write
+\[
+ G=X',\qquad D=\frac{M}{|G|^2},\qquad W=DG,\qquad
+ V=X_t=-aX-DW'.\tag{1}
+\]
+For \(a=0\) the change \(d\xi=M\,dx\) gives
+\(X_t=-|X_\xi|^{-2}\partial_\xi(X_\xi/|X_\xi|^2)\).
+More generally, if \(X\) solves (1), then \(e^{at}X\), at time
+\(\int_0^t e^{4as}\,ds\), solves the unscaled equation.
+The principal part in (1) changes sign between tangential and normal variations.
+
+\subsection*{Main results}
+\tagline{I. A strict bound.}
+The maximum of \(a|X|^2+|W|^2\) is nonincreasing. Equality at two times forces \(a>0\) and a stationary ellipse in the scaled variables throughout the interval. Any nondegenerate planar ellipse occurs in this way.
+
+\tagline{II. A terminal condition.}
+Introduce a scalar field \(Y\) and use \(D=(2Y-a|X|^2)/M\). The evolution splits into a curve equation and a heat equation for \(Y\). Among regular solutions of this coupled system with \(D>0\), one scalar identity at the final time recovers (1) on the entire interval. The error estimate is quantitative.
+
+\tagline{III. An explicit inverse.}
+At a normalized planar ellipse \(E(x)\), let \(g=E'\). A smooth periodic vector \(v\) lies in the range of the spatial linearization if and only if
+\[
+ \boxed{\displaystyle
+ \int_0^{2\pi}g\cdot v\,dx=0,\qquad
+ \int_0^{2\pi}g v\,dx=0.}\tag{2}
+\]
+The second integral uses complex multiplication. Only the first harmonics of \(v\) enter. We give every preimage by integration with three independent real constants. As the ellipse flattens, a single tangential field carries the entire singular part of a right inverse in the \(C^1\) norm.
+
+\newpage
+\section{A scalar heat equation with a loss}
+Throughout, classical regularity up to the two time faces suffices. For convenience one may use functions smooth on an open neighborhood and impose the equations only on the closed slab. Put
+\[
+ R=\tfrac12(a|X|^2+|W|^2), \qquad J=-V\cdot W.
+\]
+For any constant symmetric bilinear form \(B\), the product rule gives
+\[
+ \partial_x\left(\tfrac a2 B(X,X)+\tfrac12 B(W,W)\right)
+    =-B(G,V).\tag{3}
+\]
+Indeed \(W=DG\) and \(DW'=-(V+aX)\). Every periodic solution therefore satisfies \(\int_0^P B(G,V)\,dx=0\). In two dimensions, the three forms in (2) are the scalar product and the real and imaginary parts of complex multiplication. Their appearance in the linear problem has a nonlinear origin.
+
+\tagline{Evolution of the trace.}
+In the scalar product case \(DR'=J\). Since \(|W|^2=MD=M^2/|G|^2\) and \(G_t=V'\),
+\[
+ R_t=a X\cdot V-D^2G\cdot V',\qquad DJ'=R_t+|V|^2.
+\]
+Consequently
+\[
+ \boxed{\displaystyle R_t=D(DR')'-|V|^2.}\tag{4}
+\]
+For any \(A(t)\) with \(A'(t)\le |V(t,x)|^2\) everywhere, the spatial maximum of \(R+A\) cannot increase. To prove this, subtract \(\epsilon(t-t_0)\) and consider a maximum on a compact slab. At a time after \(t_0\) the left time derivative is nonnegative, whereas the spatial flux derivative is nonpositive. Equation (4) gives a contradiction. Let \(\epsilon\) decrease to zero.
+
+\subsection*{A speed estimate}
+In particular, if \(R(t_0,\cdot)\le C\), then at each later time
+\[
+ M^2\le (2C-a|X|^2)|G|^2.\tag{5}
+\]
+When \(a\ge0\), this gives \(|G|\ge M/\sqrt{2C}\) on the slab. In the unscaled coordinate \(d\xi=M\,dx\) with \(a=0\), the minimum of \(|X_\xi|\) cannot decrease. No lower bound on curvature or on turning is involved. The estimate applies on an interval of regular existence. Existence of a coupled forward and backward evolution needs its own argument.
+
+\subsection*{Formal statements}
+The Lean declarations \lean{Sheet.projected} and \lean{Sheet.annihilate} prove (3) for \(B(z,w)=\ell(z)\ell(w)\). Linear combinations of these forms give the finite-dimensional statement. The scalar heat equation, the comparison with \(A\) and (5) are \lean{Sheet.dissipation}, \lean{Sheet.compare} and \lean{Sheet.no\_collapse}.
+
+\newpage
+\section{Equality forces a stationary ellipse}
+Suppose \(R\le C\) on \([s,t]\) and \(R(t,y)=C\), with \(s<t\). We show directly that strict inequality at a single earlier point reaches every later point. This also proves rigidity for recurrence up to a shift and orthogonal transformation whenever these preserve the maximum of \(R\).
+
+\subsection*{Transporting a strict inequality}
+If \(R(s,x)<C\), choose \(r>0\) and \(\eta>0\) so that
+\(R(s,z)+\eta r^3\le C\) for \(|z-x|\le\sqrt r\). On the real periodic lift set
+\[
+ c=\frac{y-x}{t-s},\quad u=z-x-c(\tau-s),\quad q=r-u^2,\quad
+ F=\eta e^{-k(\tau-s)}q^3.
+\]
+Choose \(k\) at least \(1+(c/D+D')^2+6D^2/r\) on the compact tube \(q\ge0\), \(s\le\tau\le t\). Divide \(F_\tau-D(DF')'\) by \(\eta e^{-k(\tau-s)}q\) where \(q>0\). The result is
+\[
+ -kq^2+6u(c+DD')q+6D^2q-24D^2u^2<0.
+\]
+Indeed the second term is at most \(9D^2u^2+(c/D+D')^2q^2\), while
+\(q\le q^2/r+u^2\). A maximum of \(R+F\) above \(C\) would be inside the tube and after \(s\), contradicting (4). Hence \(R(t,y)<C\). Applying this argument from any time before \(t\), then using continuity, proves \(R\equiv C\). Equation (4) now gives \(V\equiv0\).
+
+\subsection*{Stationary profiles}
+If \(a\le0\), then \((X\cdot W)'=(|W|^2-a|X|^2)/D>0\), impossible on a circle. For \(a>0\), introduce \(\theta'=\sqrt a/D\) and \(U=W/\sqrt a\).
+One has \(X'=\theta' U,\ U'=-\theta' X\). With \(\theta(0)=0\) this gives
+\[
+ X=A\cos\theta+B\sin\theta,\qquad
+ U=-A\sin\theta+B\cos\theta .
+\]
+The positive periodic derivative ensures that \(\theta\) covers the real line. Since \(U\) never vanishes, \(A,B\) are independent. An integer number of traversals is allowed. Conversely take \(a=1,\ \theta=x,\ M=|X'|^2\). Every regular ellipse then has \(D=1\) and constant \(R\).
+
+This proves the equality case in any dimension. See \lean{Sheet.strict}, \lean{Sheet.equality\_case} and the planar realization \lean{Plane.Base.steady}.
+
+\newpage
+\section{An equivalent system with a terminal constraint}
+
+Replace the quotient defining \(D\) in (1) by an independent scalar unknown \(Y\). Retain \(G=X'\) and \(W=DG\). Require
+\[
+ D=\frac{2Y-a|X|^2}{M}>0,\qquad
+ V=X_t=-aX-DW',\qquad
+ Y_t=D(DY')'-|V|^2.\tag{6}
+\]
+Here \(M\) remains independent of time. The division by the squared spatial speed has disappeared from the evolution. The scalar equation runs forward and the principal term of the vector equation runs backward when \(Y\) is held fixed. We impose a single compatibility condition at the later time \(b\),
+\[
+               D(b,x)|G(b,x)|^2=M(x).\tag{7}
+\]
+
+\subsection*{Propagation from the later time}
+Define \(R\) by the original quadratic expression, even when it differs from \(Y\), and put
+\[
+ Z=R-Y=\tfrac12(D^2|G|^2-MD).
+\]
+No positive lower bound on the spatial speed is needed to write (6) or \(Z\). By the same spatial calculation as before,
+\[
+ D R'=-V\cdot W,\qquad
+ D(DR')'=a X\cdot V-D^2 G\cdot V'+|V|^2 .
+\]
+Differentiating \(2Z\) and using \(M D_t/2=Y_t-a X\cdot V\) gives
+\[
+ Z_t=2\frac{D_t}{D}Z+Y_t-aX\cdot V+D^2G\cdot V'
+      =2\frac{D_t}{D} Z-D(DZ')'.\tag{8}
+\]
+Take any \(k\) with \(k+2D_t/D>0\) on the compact slab. At a positive spatial maximum of \(e^{kt} Z\) the time derivative is strictly positive. A positive maximum over space and time must therefore occur at the later face. Use the same argument for \(-Z\). For \(s\le b\),
+\[
+ \boxed{\displaystyle \|Z(s)\|_\infty\le e^{k(b-s)}\|Z(b)\|_\infty.}\tag{9}
+\]
+In particular (7) forces \(Z=0\) throughout, whence \(D|G|^2=M>0\).
+The recovered curve is regular and solves (1) without any change of labels. Every solution of (1) conversely gives (6) and (7) by taking \(Y=R\).
+
+\subsection*{Scope of the estimate}
+Only the scalar compatibility error is propagated in (9). The coupled differential equations in (6) are imposed exactly. The compactness needed is periodicity of the defect, joint continuity and a lower bound on \(2D_t/D\). See \lean{Lift.reverse\_heat}, \lean{Lift.stability}, \lean{Lift.recover} and \lean{Lift.unchanged}.
+
+\newpage
+\section{The spatial linearization at an ellipse}
+Work in the oriented plane identified with \(\C\). We normalize \(a=1\) and set
+\[
+ E=A\cos x+B_0\sin x,\quad g=E',\quad
+ \delta=[E,g]=[A,B_0]>0,\quad M=|g|^2,\quad D=1,
+\]
+where \([z,w]=\operatorname{Im}(\bar z w)\). Vary \(X,V,W,D\) at a single time by \(u,v,w,d\), respectively, with \(M\) fixed. Differentiating the defining relations gives
+\[
+ u'=w-dg,\qquad w'=-u-v+dE,\qquad
+ 2g\cdot w=dM.\tag{10}
+\]
+For example, \(d=-2g\cdot u'/M\) and \(w=u'+dg\). Thus any smooth \(u\) determines \(d,w,v\) uniquely. We call the spatial operator \(u\mapsto v\) the linearization. The exact differentiation with commuting mixed derivatives is \lean{Plane.Variation.linear}.
+
+\subsection*{A triangular pair}
+Introduce the real functions
+\[
+ p=g\cdot u,\quad F=[g,u],\quad B=F/M,
+ \qquad u=(p/M)g+B\,i g .
+\]
+Using \(g'=-E\) and (10) gives \(p'=-E\cdot u-g\cdot w\). Another derivative cancels both terms containing \(d\) and yields \(p''=g\cdot v\).
+Likewise
+\[
+ F'=-[E,u]+[g,w],\qquad F''=-2F-2[E,w]-[g,v].
+\]
+Set \(L=MB'=F'-M'B\). Substituting these identities and
+\(M'=-2E\cdot g,\ M''=2(|E|^2-M)\) into \(ML'\) gives
+\[
+ \boxed{\displaystyle
+ p''=g\cdot v,\qquad M(MB')'+4\delta^2 B=2\delta p'-M[g,v].}\tag{11}
+\]
+The algebra uses \((E\cdot g)^2+\delta^2=|E|^2M\) and
+\[
+ M[E,w]+(E\cdot g)\big([E,u]-[g,w]\big)
+  =|E|^2[g,u]+\delta(E\cdot u+g\cdot w).
+\]
+The two projections determine \(v\). These equations are equivalent to the spatial linearization. See \lean{Plane.Response.closed\_system}.
+
+For a time-dependent perturbation with \(v=u_t\), (11) reads
+\[
+ p_t=p'',\qquad M^2 B_t=-M(MB')'-4\delta^2 B+2\delta p' .
+\]
+In particular the first equation is the ordinary heat equation for every aspect ratio.
+
+\newpage
+\section{All periodic solutions by integration}
+Write \(T=2\pi\), \(Ih(x)=\int_0^x h\), and \(\overline h=T^{-1}Ih(T)\).
+Given a smooth \(T\)-periodic \(v\), set
+\[
+ A_1=g\cdot v,\quad H=[g,v],\quad Q=I A_1-\overline{I A_1},
+ \qquad Z_1+iZ_2=I(gv),\qquad C+iS=g^2/M .
+\]
+Here \(gv\) is the ordinary product of complex numbers. In particular \(C^2+S^2=1\), and differentiating gives \(C'=-2\delta S/M,\ S'=2\delta C/M\).
+
+\tagline{Explicit solution.}
+For a periodic solution to exist it is necessary and sufficient that
+\(I A_1(T)=Z_1(T)=Z_2(T)=0\). When these hold, take any \(t_0,r,s\in\R\). Then all periodic solutions are given, without repetition, by
+\[
+ \boxed{\begin{aligned}
+ p&=t_0+I Q,\\
+ B&=r C+s S+\frac{Q-CZ_1-SZ_2}{2\delta},\\
+ u&=(p/M)g+B\,i g.
+ \end{aligned}}\tag{12}
+\]
+
+\tagline{Proof.}
+For a periodic solution \(p'=Q\) and \(I A_1(T)=0\).
+Write \(h=MB'/(2\delta)\), \(Y_1=Q/M-H/(2\delta)\).
+The second equation of (11) becomes
+\[
+ B'=(2\delta/M)h,\qquad h'=-(2\delta/M)B+Y_1.
+\]
+Hence \(R_1=CB-Sh\) and \(R_2=SB+Ch\) satisfy
+\(R_1'=-S Y_1,\ R_2'=C Y_1\). Since
+\[
+ (C+iS)(A_1+iH)=gv,\qquad
+ (C Q-2\delta R_1)'=Z_1',\qquad (S Q-2\delta R_2)'=Z_2',
+\]
+periodicity implies both remaining conditions. Integration and \(B=CR_1+SR_2\) give (12).
+
+Conversely the three conditions make all primitives in (12) periodic. Taking
+\(R_1=r+(CQ-Z_1)/(2\delta)\), \(R_2=s+(SQ-Z_2)/(2\delta)\)
+recovers the two first-order equations with \(h=-SR_1+CR_2\).
+Equation (11) gives the prescribed \(v\). The constants are unique since \(p(0)=t_0\) and the Wronskian of \(C,S\) is \(2\delta/M>0\). \finish
+
+The Lean proof uses \lean{Plane.Inverse.first\_moments} and \lean{solution\_unique}. It also constructs the response for every permitted input.
+
+\newpage
+\section{A uniform estimate on thin ellipses}
+Take \(E(x)=(\cos x,\delta\sin x)\), with \(0<\delta\le1\). Then
+\[
+ \delta\le|g|\le1,\qquad |\operatorname{Im} g|\le\delta,\qquad
+ |S|\,|g|\le 2\delta .
+\]
+The last inequality follows from \(S=2\operatorname{Re}(g)\operatorname{Im}(g)/|g|^2\).
+For a smooth periodic input \(v\) satisfying (2), suppose
+\[
+  |\operatorname{Re} v|+\delta |\operatorname{Im} v|\le\delta K .
+\]
+The solution (12) with \(t_0=r=s=0\) then obeys the uniform estimate
+\[
+ \boxed{\displaystyle \sup |u|\le(\pi^2+2\pi)K.}\tag{13}
+\]
+In particular, for vertical input one may take \(K=\sup|v|\) regardless of the aspect ratio.
+
+\tagline{Proof.}
+One has \(|A_1|\le\delta K,\ |Z_1'|\le\delta K,\ |Z_2'|\le K\). A real periodic function with a zero is bounded by \(\pi\) times the supremum of its derivative, since a translate of the zero lies within distance \(\pi\). Each \(Z_j\) vanishes at zero. The function \(Q\) has mean zero, and \(p=I Q\) is periodic with a zero. Therefore
+\[
+ |Q|, |Z_1|\le\pi\delta K,\quad |Z_2|\le\pi K,\quad
+ |p|\le\pi^2\delta K.
+\]
+For the tangential part \(|p|/|g|\le\pi^2 K\). The normal part satisfies
+\[
+ |B|\,|g|
+ \le\frac{|Q|+|Z_1|+2\delta|Z_2|}{2\delta}
+ \le 2\pi K .
+\]
+This proves (13). \finish
+
+\subsection*{What the three tests measure}
+For the aligned ellipse the three moments in (2) are equivalent to
+\[
+ \int \sin x\, v_1=0,\qquad \int \cos x\,v_2=0,\qquad
+ \int \big(\delta\cos x\,v_1-\sin x\,v_2\big)=0,
+\]
+over one period. Independence also follows by pairing \(v\) with \(Ag\) for symmetric real matrices \(A\). The map \(A\mapsto Ag\) is injective since \(g\) spans the plane. The cokernel and kernel thus both have dimension three. In particular vertical loads on the ellipse are admissible precisely when both their first harmonics vanish.
+
+\lean{Base.thin\_aligned} and \lean{Inverse.controlled\_inverse} in the \lean{Plane} namespace verify the uniform estimate. It controls displacement for the spatial problem. For the sharp leading terms, we next choose the three constants differently.
+
+\newpage
+\section{Two endpoint identities and a balanced solution}
+Keep \(E=(c,\delta s)\), with \(c=\cos x,\ s=\sin x,\ 0<\delta\le1\). From here on we allow any input satisfying (2) with \(|v|\le K\). Two scalars govern what happens as the ellipse flattens. With \(Q,Z_2\) from Section 5, define
+\[
+ D_0= I Q(\pi),\qquad D_1=D_0+\delta Z_2(\pi).
+\]
+Every periodic solution of (10) satisfies
+\[
+ \boxed{\begin{aligned}
+ -\delta\big(u_2(0)+u_2(\pi)\big)&=D_0,\\
+ \delta^2\big(u_1'(0)+u_1'(\pi)\big)&=D_1 .
+ \end{aligned}}\tag{14}
+\]
+Indeed \(p'=Q\), while \(-(E u+g w)'=gv\) in complex notation. Integrate to \(\pi\) and take imaginary parts in the second identity. At both ends \(u_1'=w_1\). Thus \(\sup |u|\) is at least \(|D_0|/(2\delta)\) and \(\sup|u'|\) is at least \(|D_1|/(2\delta^2)\). The constants in the kernel cannot change either sum.
+
+\subsection*{Choosing the three free constants}
+We give a single linear choice of solution attaining both lower bounds up to an additive error bounded by a universal constant times \(K\). Put
+\[
+ H_0=I(c v_2),\quad J_0=Q-\delta H_0,\quad Z=Z_2,\quad P=-D_1/2+I Q .
+\]
+The derivatives are \(H_0'=cv_2,\ J_0'=-sv_1,\ Z'=\delta cv_1-sv_2\).
+All four functions are periodic by (2) and the zero mean of \(Q\). Define
+\[
+ \begin{aligned}
+ A_0&=(-cJ_0,-s H_0-c Z),& B_0&=(sJ_0,-cH_0+s Z),\\
+ N&=P+\delta c^2 Z-sc(J_0-\delta H_0),&
+ h&=N/M,\qquad e=c v_1 .
+ \end{aligned}
+\]
+Then \(N(0)=-D_1/2,\ N(\pi)=D_1/2\). Differentiation gives
+\[
+ \begin{aligned}
+ A_0'&=B_0-e g,\qquad B_0'=-A_0-v+eE,\\
+ N'&=2s^2J_0+2\delta c^2H_0-2\delta sc Z+cM v_1
+     = eM-2g\cdot B_0 .
+ \end{aligned}
+\]
+Consequently the following triple satisfies (10) exactly,
+\[
+ \boxed{u=A_0+hg,\qquad w=B_0-hE,\qquad d=e-h'.}\tag{15}
+\]
+For the projection identity use \(M'=-2E\cdot g\) and \(N'=M'h+Mh'\). No division by \(\delta\) is needed to compute \(H_0,J_0,Z\).
+
+\newpage
+\section{Sharp leading terms as the ellipse flattens}
+Set \(L_*=8\pi+1\), \(C_0=\pi L_*/2\) and \(C_1=4\pi+C_0\). For the solution (15),
+\[
+ \boxed{\begin{aligned}
+ \sup |u|&\le\frac{|D_0|}{2\delta}+(C_1+\pi/2)K,\\
+ \sup |u'|&\le\frac{|D_1|}{2\delta^2}+C_1 K .
+ \end{aligned}}\tag{16}
+\]
+Together with (14), these bounds give necessary and sufficient uniform tests for families with bounded input. A bounded displacement is possible exactly when \(D_0=O(\delta)\). Bounded displacement and first derivative are simultaneously possible exactly when \(D_1=O(\delta^2)\), since \(|Z(\pi)|\le\pi K\).
+
+\tagline{Proof.}
+As in Section 6, \(|Q|,|H_0|,|Z|\le\pi K\), so \(|J_0|\le2\pi K\) and
+\(|A_0|,|B_0|\le4\pi K\). Since \(|s|,\delta,M\le|g|\), the formula for \(N'\) gives
+\[
+ |N'|\le L_* K |g|.
+\]
+Choose a nearest multiple \(y\) of \(\pi\) to \(x\). Along the interval between them \(|g|\le |g(x)|\), by \(M=\delta^2+(1-\delta^2)s^2\). Also
+\(|x-y|\le(\pi/2)|s|\le(\pi/2)|g(x)|\). Thus
+\[
+ |N(x)-N(y)|\le C_0 K M(x),\qquad
+ |h(x)|\le\frac{|D_1|}{2M(x)}+C_0 K .\tag{17}
+\]
+In (10) the vectors \(u'\) and \(w\) are reflections of each other across the normal line to the ellipse, so \(|u'|=|w|\). Use (15), \(|E|\le1\), and
+\(|D_1|\le |D_0|+\delta\pi K\) to conclude. \finish
+
+\subsection*{The second harmonics already give both singular orders}
+For \(v=(a_1\sin 2x,b_1\cos 2x)\), integration yields
+\[
+ 9D_0=-8a_1+10\delta b_1,\qquad
+ 9D_1=(12\delta^2-8)a_1+16\delta b_1 .
+\]
+For example \(Q=\delta b_1 s-\tfrac23(a_1+\delta b_1)s^3\) and
+\(Z=\tfrac23(\delta a_1-b_1)(1-c^3)+b_1(1-c)\).
+The horizontal unit load forces a displacement of at least \(4/(9\delta)\) and derivative of at least \(|12\delta^2-8|/(18\delta^2)\). The vertical unit load allows a bounded displacement, yet every solution has \(\sup |u'|\ge8/(9\delta)\).
+
+\newpage
+\section{One tangential profile contains the singular part}
+The term \(hg\) in (15) is an infinitesimal change of parameter. After its removal the remaining pair \(A_0,B_0\) has uniformly bounded derivatives,
+\[
+ |A_0'|\le(4\pi+1)K,\quad |B_0'|\le(4\pi+2)K,\quad
+ 2g\cdot B_0-eM=-(Mh)' .
+\]
+The last term records the accompanying change of density. It accounts for the fact that changing the parameter also changes the coordinate expression for the fixed measure \(M\,dx\).
+
+\subsection*{A single profile suffices}
+One can remove just a single fixed field, multiplied by one linear functional of the input. More precisely, for the right inverse (15) set
+\[
+ S_\delta(x)=-\frac{\cos x}{2M(x)}g(x),\qquad
+ F=N+\tfrac12D_1\cos x,\qquad r=F/M .
+\]
+Then
+\[
+ \boxed{u=D_1 S_\delta+u_{\rm reg},\qquad
+  u_{\rm reg}=A_0+rg,\qquad \|u_{\rm reg}\|_{C^1}\le C_* K,}\tag{18}
+\]
+with an absolute \(C_*\). The singular field is tangential even at the tips of every regular ellipse. The coefficient is nonzero as a functional for each \(\delta>0\) by the vertical example.
+
+\tagline{Proof.}
+Let \(B_*=(\pi^2+\pi)/2\). The periodic primitive bounds give
+\(|D_1|/2\le B_*K\). With \(y\) as in (17), \(F(y)=0\) and
+\[
+ |\cos x-\cos y|=1-|\cos x|\le\sin^2 x\le M(x).
+\]
+By (17), \(|r|\le(C_0+B_*)K\). Also \(|M'|\le2|g|\) and
+\(|F'|\le(L_*+B_*)K|g|\), hence
+\[
+ |g||r'|=\frac{|F'-M'r|}{|g|}\le
+ (L_*+B_*+2(C_0+B_*))K .
+\]
+Differentiating \(u_{\rm reg}\) now gives (18), since \(g'=-E\). \finish
+
+\subsection*{Formal statements}
+Inside \lean{Plane.Tip}, see \lean{forced}, \lean{Inputs.canonical}, \lean{sharp} and \lean{Harmonic.evaluate} for (14)--(17) and the examples. See \lean{Load.gauge} and \lean{Load.decomposition} for (18) with separate explicit constants. These are spatial estimates in the fixed label \(x\). A large tangential derivative can matter in the nonlinear time evolution.
+
+\newpage
+\section{Normal modes and verification scope}
+The angle variable gives another explanation of the two normal constants. This section derives a consequence of (11) by elementary analysis. The index count below is supplementary to the Lean results.
+
+\subsection*{Why the number of modes is independent of eccentricity}
+Let \(\theta\) be a continuous argument of \(g\). Then \(\theta'=\delta/M\), so \(M\partial_x=\delta\partial_\theta\). During one circuit of a nondegenerate positively oriented ellipse, \(g\) winds once around zero. For \(p=0\), the normal evolution is
+\[
+ B_t=-\left(\frac{\delta}{M}\right)^2
+       \left(B_{\theta\theta}+4B\right).
+\]
+Apart from a positive factor, the associated quadratic form in the weighted space with measure \((M/\delta)^2\,d\theta\) is
+\[
+ \mathcal Q(B)=\int_0^{2\pi} \left(B_\theta^2-4B^2\right)d\theta .
+\]
+Its negative index is exactly three. The functions \(1,\cos\theta,\sin\theta\) exhibit a negative three-dimensional subspace. On the common kernel of the corresponding three Fourier functionals the form is nonnegative, since all remaining frequencies have modulus at least two. The nullspace of the associated bilinear form consists of \(\cos 2\theta,\sin 2\theta\). These are precisely \(C,S\) from (12). In the full static kernel the tangential coordinate \(p\) contributes one further constant.
+
+\subsection*{Reading the formalization}
+The independent Lean project is
+\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration}{\texttt{OpenProblems/Migration}}.
+The new files begin with \lean{Wave}. Use \lean{Migration.WaveAudit} to inspect the axiom dependencies. The nonlinear theorems use the namespace \lean{MigrationGeometry.Wave}. The planar linear theorems are under \lean{Plane} inside it. The scalar \(\delta\) is the determinant \([E,g]\). The symbols \(P,B,Q\) in the linear Lean files correspond to \(p,B,p'\) here.
+
+The proofs from (3) to (18) have formal counterparts as specified in the text. The statements about a macroscopic model do not assert an approximation theorem from free elastic flow. In particular, neither the limit \(\delta=0\) nor a time-uniform nonlinear construction through the two turns follows from (18). The separate formal example of closed migration still uses its verified finite data. The linear formula isolates one potential loss of uniform control at the turns.
+
+\end{document}
