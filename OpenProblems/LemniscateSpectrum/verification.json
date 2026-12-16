@@ -1,0 +1,201 @@
+{
+  "name": "LemniscateSpectrum",
+  "lean": "4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Direct lean -j1 -M5000 -o <object> <source>, empty local object tree, prebuilt dependencies",
+  "module_count": 22,
+  "successful": 22,
+  "warnings": 0,
+  "errors": 0,
+  "scope": "Periodic H4 and L2, normal graph jet, spectral gap, simple rotation, exact asymptotic coefficient",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit": "Lemniscate spectral audit passed for 1270 declarations using only standard axioms.",
+  "theorems": [
+    "'LemniscateSpectrum.Bernoulli.periodic_H4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LemniscateSpectrum.Bernoulli.physical_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LemniscateSpectrum.Bernoulli.simple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LemniscateSpectrum.Bernoulli.real_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LemniscateSpectrum.Bernoulli.spectral_stability' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LemniscateSpectrum.Bernoulli.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "modules": [
+    {
+      "module": "LemniscateSpectrum.Multipliers",
+      "source_sha256": "3f44d122ecb5c75ca5a005790a4363164770c4f44e7f52d0f69cb14ca003e648",
+      "imports": []
+    },
+    {
+      "module": "LemniscateSpectrum.Energy",
+      "source_sha256": "cc3efefb63ff3ad30c238154db9f4fc1f782ac4cdb731fad34c308c5862e065d",
+      "imports": [
+        "LemniscateSpectrum.Multipliers"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Comparison",
+      "source_sha256": "5637d3853a8bb55d0f3d0f86657c1747fb5e4b66fff0118a1bc74d237614c2c3",
+      "imports": [
+        "LemniscateSpectrum.Energy"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Quarter",
+      "source_sha256": "eaf0a53f6a8b0c353f37b7af2152900c8a6b97ee6419a85937e0a143606aef05",
+      "imports": [
+        "LemniscateSpectrum.Energy",
+        "LemniscateSpectrum.Multipliers",
+        "LemniscateSpectrum.Comparison"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.LinearSystems",
+      "source_sha256": "df744277ba5bb5bbe59ada56f846efcd53e0464cfcfa403ac59d98809c253b2a",
+      "imports": [
+        "LemniscateSpectrum.Multipliers"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Hill",
+      "source_sha256": "6eafb5691f78907e2b0177b655273d79480675079c0416f7984d1b15ad01722d",
+      "imports": [
+        "LemniscateSpectrum.Multipliers",
+        "LemniscateSpectrum.LinearSystems",
+        "LemniscateSpectrum.Quarter"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Evolution",
+      "source_sha256": "96f2ae543fd9dfc6e040dfd7ae5dea985d59def32947a6d309a1150fa34c2608",
+      "imports": [
+        "LemniscateSpectrum.LinearSystems",
+        "LemniscateSpectrum.Comparison"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Invariants",
+      "source_sha256": "4e8fb34d4b79147262f835373eb20945024ddb47a882dcfe6bf4f950f035b056",
+      "imports": [
+        "LemniscateSpectrum.Energy",
+        "LemniscateSpectrum.Hill",
+        "LemniscateSpectrum.Comparison",
+        "LemniscateSpectrum.Evolution"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Boundary",
+      "source_sha256": "84fb5915c15fe84f655293ed3b1baa6634f9394472b1c55c7af42c609bc2f3fd",
+      "imports": [
+        "LemniscateSpectrum.Evolution",
+        "LemniscateSpectrum.Invariants",
+        "LemniscateSpectrum.Quarter"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Band",
+      "source_sha256": "8afd9c827e7e00f3594cea4c7d1eadf57ae70074b40e509f9c1385d57e7dbdac",
+      "imports": [
+        "LemniscateSpectrum.Boundary"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Cyclic",
+      "source_sha256": "32f4410ae30e06c8ee38f855520a82344e23c30d40fdba07c42a4a58cf7ac4f3",
+      "imports": [
+        "LemniscateSpectrum.Evolution",
+        "LemniscateSpectrum.Invariants",
+        "LemniscateSpectrum.Comparison",
+        "LemniscateSpectrum.Boundary"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Neutral",
+      "source_sha256": "cf9d51da8aaf0814e53b07070afef85d32eb59cef8b9f753e3c568e61822f0c5",
+      "imports": [
+        "LemniscateSpectrum.Cyclic",
+        "LemniscateSpectrum.Band",
+        "LemniscateSpectrum.Comparison"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Asymptotic",
+      "source_sha256": "d210a920bd0cd08b0b4952e82ae0b54bb0cb7cefb20590d455686925f22b47fc",
+      "imports": [
+        "LemniscateSpectrum.Cyclic",
+        "LemniscateSpectrum.Neutral"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Geometry",
+      "source_sha256": "e38516a05030d35bc51bfec974e7619d84259ec3bebe47331445040285671955",
+      "imports": [
+        "LemniscateSpectrum.Quarter",
+        "LemniscateSpectrum.Invariants"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Variation",
+      "source_sha256": "7dc8d54bfd92237229a4bf15b37baca84f88d39b29fbfadb7e0c3ae07b13c26e",
+      "imports": [
+        "LemniscateSpectrum.Geometry",
+        "LemniscateSpectrum.Energy"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Integral",
+      "source_sha256": "426b661c7542e1f6b62ecd09db7918c59f3694409cb987504cac631533388af7",
+      "imports": [
+        "LemniscateSpectrum.Cyclic"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Inverse",
+      "source_sha256": "f98386e2032e38e02ebf750301d38c2dd7369bad1fa73efb9bbd3319928d8635",
+      "imports": [
+        "LemniscateSpectrum.Integral",
+        "LemniscateSpectrum.Asymptotic"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Domain",
+      "source_sha256": "2bce92bef0812db9e769261f6051cd5da814603778dcb9d98cc6217d825eb1a0",
+      "imports": [
+        "LemniscateSpectrum.Inverse"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Algebraic",
+      "source_sha256": "37c1febfbf64a71482cc866e43943204d31babfb7f32278aa38bccb3b407c62b",
+      "imports": [
+        "LemniscateSpectrum.Inverse",
+        "LemniscateSpectrum.Domain"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.Theorem",
+      "source_sha256": "b20dc61b6ef98af2394b7faf691d9bcd9996ba0b8b8ab6e19d7e2e8f79ead9d2",
+      "imports": [
+        "LemniscateSpectrum.Variation",
+        "LemniscateSpectrum.Algebraic"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum.AxiomAudit",
+      "source_sha256": "236a9506450ebba0d6d61ceb85c1b9782820b2e665b21a24dd1f7835c8f2530b",
+      "imports": [
+        "LemniscateSpectrum.Theorem"
+      ]
+    },
+    {
+      "module": "LemniscateSpectrum",
+      "source_sha256": "9f32148e3de300ca9628f63215fff1ad4a05e6271553651df594efee0f6d8d93",
+      "imports": [
+        "LemniscateSpectrum.AxiomAudit"
+      ]
+    }
+  ]
+}

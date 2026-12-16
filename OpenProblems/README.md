@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**双扭线的谱隙可以在一个固定半周期上求出。** 两条二次型估计和三个守恒量给出了谱隙的精确渐近首项。新证明不需要傅里叶截断，1,270 个声明全部只使用标准公理。[中文导读](LemniscateSpectrum/README.zh.md) · [英文证明](LemniscateSpectrum/LemniscateSpectrum.tex) · [独立 Lean 项目](LemniscateSpectrum/README.md)
+
 **整体迁移对形状扰动稳定。** 参考曲线的一个 $C^4$ 邻域内，每条光滑周期曲线在自由流下都能整体越线。给定任意有界的长度惩罚范围，整个邻域还共用一个正缩放阈值。证明用切角的前两阶导数恢复质心速度。新解析证明只用标准公理，具体例子共用同一条自由轨道。[中文导读](PenalizedMigration/Research/OpenMigration/README.zh.md) · [英文证明](PenalizedMigration/Research/OpenMigration/MigrationOpen.tex) · [自由流](Migration/Native/FreeOpenVerified.lean) · [带长度惩罚的流](PenalizedMigration/Native/PenalizedOpenVerified.lean)
 
 **迁移问题的辅助方程有了新的解析估计。** 椭圆上的线性方程只用三个积分判断可解性。椭圆压扁时，位移和导数的发散主项分别由两个端点公式决定。扣去一个固定切向函数乘一个系数，剩余部分和一阶导数都有统一上界。新证明只用标准公理。四阶自由弹性流的闭曲线迁移实例仍由独立的有限计算核验。[中文导读](Migration/Research/Phase/README.zh.md) · [英文证明](Migration/Research/Phase/Phase.tex) · [上下界](Migration/Migration/WaveEdgeSharp.lean) · [切向分解](Migration/Migration/WaveFinal.lean) · [两处转弯的方程与平移剖面的完整端值判据](Migration/Research/MovingChart/README.zh.md)
@@ -20,7 +22,7 @@
 
 | 公开问题 | 结论和证明范围 | 入口 |
 | --- | --- | --- |
-| 伯努利双扭线稳定性 | 原证明允许多重覆盖。一次覆盖时又得到一个明确的曲率距离条件，部分步骤已用 Lean 核验。 | [原有 Lean 证明](../Lemniscate.lean) · [一次覆盖的吸引域](LengthGrowth/Research/BernoulliBall/BernoulliBall.md) |
+| 伯努利双扭线稳定性 | 任意覆盖的旋转零模和谱隙已有独立解析证明。Lean 证明了 $M^2\mathrm{gap}_M\to\pi^2D>0$，且充分大覆盖的最慢相位恰为 $e^{\pm i\pi/M}$。一次覆盖的明确曲率距离条件已有部分步骤通过核验。 | [中文导读](LemniscateSpectrum/README.zh.md) · [谱定理](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) · [原有 Lean 证明](../Lemniscate.lean) · [一次覆盖的吸引域](LengthGrowth/Research/BernoulliBall/BernoulliBall.md) |
 | 弧长质心能否逃向无穷远？ | 能。新证给出弧长质心横坐标 $c(1+4t)^{1/4}$，其中 $0.5048248661035<c<0.5048248661036$。只用三个初值、72 段多项式和中点估计，Lean 内核核验通过。另有一份对无穷多条曲线的渐近论证，尚未全部形式化。 | [短证导读](CentroidEscape/Research/Chords/README.zh.md) · [Lean 总定理](CentroidEscape/CentroidEscape/ShortSolution.lean) · [英文稿](CentroidEscape/Research/Chords/CentroidChord.tex) · [旧版](CentroidEscape/FullVerification.txt) · [渐近论证](CentroidEscape/Research/Analytic/RadialCentroid.md) |
 | 闭曲线在自由弹性流下能否整体越过一条直线？ | 能。给定的光滑闭浸入有一条全时解，初始高度处处至少为 1/100，某个正时刻处处低于 −1/1000。附近的光滑周期初值均有纯法向迁移解。Lean 已核验全部 454 段，具体轨道依赖 908 次原生判定。 | [邻域定理](Migration/Native/FreeOpenVerified.lean) · [结论与复算](Migration/Native/README.zh.md) · [全时解](Migration/Native/MigrationVerified.lean) · [纯法向解](Migration/Native/FreeNormalVerified.lean) · [分析证明](Migration/Research/UnforcedFlow/Continuation/Assembly.zh.md) |
 | 带正长度惩罚的闭曲线能否整体迁移？ | 能。给定任意有界的正惩罚范围，一个形状邻域内的全部曲线共用同一缩放阈值。所有充分小的正比例缩放都能迁移。Lean 已核验纯法向光滑解和含初始时刻的方程。解析传递定理只使用标准公理，具体例子与自由流共用 908 次原生判定。 | [邻域定理](PenalizedMigration/Native/PenalizedOpenVerified.lean) · [最终定理](PenalizedMigration/Native/PenalizedVerified.lean) · [复算](PenalizedMigration/Native/README.zh.md) · [解析传递](PenalizedMigration/Research/ParameterTransfer.zh.md) · [解析部分的公理检查](PenalizedMigration/Research/ParameterVerification.json) |
