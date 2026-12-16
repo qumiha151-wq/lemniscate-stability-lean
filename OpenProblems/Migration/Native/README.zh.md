@@ -19,6 +19,8 @@ $$
 
 ## 验证边界
 
+另有一份[末段独立核验](../Kernel/README.zh.md)。只需约 321 KB 的输入，即可在 Lean 内核里检查物理时间最后一段的两组判定和衔接。完整证明的公理清单保持不变。
+
 [Wire.lean](Wire.lean) 把二进制输入变成 Lean 的自然数常量。表格只提供候选值。[Gates.lean](Gates.lean) 给出 455 组相邻边界。[Arrival.lean](Arrival.lean) 直接通过 `decide +kernel` 检查初末条件。剩余的 454 段中，每段用两个 `native_decide` 判定。第一组模块以 `Part` 开头，检查带符号整数编码的乘积和误差。第二组以 `Check` 开头，使用乘积结论，核实单段解析定理的输入条件。最后使用拼接定理连接相邻边界。
 
 因此具体存在性定理信任 Lean 的原生求值路径和编译器。最终的 `#print axioms` 除了 `propext`、`Classical.choice`、`Quot.sound`，还有恰好 908 个具名的原生判定依赖。每段各有一次 `actual` 和一次 `localFlow`。复核程序逐项检查这些名字。它还核对每个源文件和 3180 个输入文件的 SHA-256。[复核清单](verification.json) 里每个模块的 `computations` 含继承的依赖，不能相加。没有使用假定迁移本身成立的公理。
