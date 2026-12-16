@@ -1,5 +1,9 @@
 # Whole-curve migration for every positive length penalty
 
+[Open set of initial shapes](Native/PenalizedOpenVerified.lean) · [Geometric criterion and proof](Research/OpenMigration/MigrationOpen.tex) · [Verification instructions](Research/OpenMigration/README.zh.md)
+
+A single neighbourhood in the $C^4$ topology on smooth periodic maps works for every bounded range of length penalties. For each such range, one scale cutoff works for every shape in the neighbourhood. The separate [free-flow statement](../Migration/Native/FreeOpenVerified.lean) uses the original scale. Both results use the same free trajectory as the theorem below.
+
 [Unconditional theorem](Native/PenalizedVerified.lean) · [Verification instructions](Native/README.zh.md)
 
 The proof for every positive penalty uses one verified free trajectory. Its 454 intervals contribute 908 native decisions. The perturbation and scaling argument below uses only standard axioms. The final theorem constructs a smooth purely normal motion on a closed time interval containing the crossing in its interior.

@@ -1,0 +1,272 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Stability of whole-curve migration}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.085}
+
+\newcommand{\bb}{\overline B}
+\newcommand{\sm}[1]{\text{\small #1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\prim}{\mathcal P}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\per}{2\pi}
+\begin{document}
+
+{\sffamily\bfseries\small\color{teal}RESEARCH NOTE\quad / \quad SMOOTH CLOSED IMMERSIONS}\par
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Stability of whole-curve migration\par}
+\vspace{3pt}
+{\sffamily\large\color{teal}An open set of shapes for free and penalized elastic flow\par}
+\medskip
+
+A curve moves from strictly above a line to strictly below it. Does this persist if we change its shape and add a length penalty? We prove a stability theorem that uses a single strict passage of a free solution. We apply it to the two migration questions of \href{https://arxiv.org/abs/2404.12619v3}{Miura and Wheeler, §1.2}.
+
+\section{The conclusion in the original coordinates}
+Identify the plane with $\C$. Write $P=2\pi$, $T=\partial_s X$, $N=iT$, $\partial_s T=kN$, with $s$ arclength. Say that $y$ migrates at $\lambda$ if there exist $0<t_*<t_1$ and a smooth family of $P$-periodic immersions on $[0,t_1]$ such that
+\[
+ X(0,\cdot)=y,\quad
+ \partial_t X=(-k_{ss}-k^3/2+\lambda k)N,\quad
+ \im X(0,x)>0>\im X(t_*,x)\quad\text{for every }x .
+\]
+The equation holds also at the endpoints with one-sided derivatives. The position and the initial labels are prescribed. Self-intersections are allowed.
+
+\tagline{Theorem.} There is a smooth closed curve $\gamma_*$ of constant speed $8$ and an $\varepsilon>0$ with the following properties. Take all smooth $P$-periodic maps $y$ satisfying
+\[
+ \max_{0\le j\le4}\sup_{x\in\R}
+        \abs{y^{(j)}(x)-\gamma_*^{(j)}(x)}<\varepsilon .
+\]
+Every such $y$ is an immersion of turning number zero and migrates at $0$.
+Moreover, for each $B\ge0$ there exists $s_B>0$ such that, simultaneously for all these $y$,
+\[
+       0<c<s_B,\qquad |\lambda|\le B
+       \quad\Longrightarrow\quad c y\ \text{migrates at }\lambda .
+\]
+The neighbourhood is independent of $B$. We make no uniform assertion about physical crossing times and give no numerical radius.
+
+\tagline{Proof strategy.} Sections 2--7 work at any strict free passage in the angular coordinates below. The key identity in §3 needs only two derivatives of the angle to recover translation. Section 8 identifies the input for $\gamma_*$ and records the separate Lean conclusions.
+
+\file{BasinAnswer.lean\quad /\quad Charge.Basin.neighbourhood}
+\brk
+\section{A scale-free evolution}
+Use $x$ with $|X_x|=\rho=L/P$, and time $u$ with $dt/du=\rho^4$. The moving labels may have tangential velocity. Write
+\[
+ X_x=\rho T,\quad T=e^{i\theta},\quad N=iT,\quad
+ v=\theta_x,\quad w=v_x,\quad \mu=\lambda\rho^2 .
+\]
+We take $\theta$ itself to be real and $P$-periodic, so the turning number vanishes. For any periodic $g$ write $\avg g=P^{-1}\int_0^P g\,dx$, and let $\prim g$ be the unique periodic primitive of $g-\avg g$ with zero mean. Define
+\[
+ S=w^2-\tfrac12 v^4+\mu v^2,\qquad D=\avg S,\qquad
+ a=\prim S-vw,\qquad b=-w_x-\tfrac12 v^3+\mu v .
+\]
+The normal speed in $X_u=\rho(aT+bN)$ is prescribed by the physical equation since $k=v/\rho$. The choice of $a$ gives
+\[
+ a_x-vb=-D,\qquad
+ b_x+va=-\theta_{xxxx}-\tfrac52v^2w+v\prim S+\mu w .
+\]
+Differentiating $X_x$ in $u$ therefore leads to
+\begin{align}
+ \theta_u+\theta_{xxxx}&=-\tfrac52v^2w+v\prim S+\mu w, \tag{1}\\
+ \mu_u&=-2\mu D,\qquad \rho_u=-\rho D .                    \tag{2}
+\end{align}
+Solve for $(\theta,\mu)$ first. The independent scalar $\mu(0)$ will allow both variation in the physical parameter and changes of scale. For $R=\rho(0)>0$, integration gives
+\[
+ \rho(u)=R\exp\left(-\int_0^u D(z)\,\dd z\right),
+ \qquad \frac{\mu(u)}{\rho(u)^2}=\frac{\mu(0)}{R^2}.
+\]
+
+\subsection{The general reference hypothesis}
+Fix $h>0$. Take a smooth, real periodic solution of (1) on $[0,h]$ with $\mu=0$. Assume $\gamma_x=r e^{i\theta(0,x)}$, $r>0$, $\gamma$ periodic. The reconstructed position starting at $\gamma$ is strictly above the horizontal axis at $0$ and strictly below it at $h$, at every label. This is the only dynamical hypothesis on the reference. All perturbations will be taken on this same normalized time interval.
+
+\file{ChargePlane.lean\quad ChargeRadius.lean\quad BasinOpen.lean}
+\brk
+\section{Recovering translation with two derivatives}
+The angle and radius determine a curve up to translation. Evaluating the full velocity at one label would introduce the third derivative $w_x$. Instead use the arclength centroid $C(u)=\avg{X(u,\cdot)}$ and the identity
+\begin{equation}
+ \boxed{\displaystyle
+ aT+bN=(\prim S)T+\tfrac12 v^3 N
+             +\partial_x\big[(\mu-v^2)T-wN\big] .}             \tag{3}
+\end{equation}
+Indeed the last derivative equals $-vwT+(\mu v-v^3-w_x)N$, by $T_x=vN$ and $N_x=-vT$. Periodicity removes it upon integration. Thus
+\[
+ C_u=\rho\,\avg{(\prim S)T+\tfrac12v^3 N}=:V(u).
+\]
+No derivative of the angle above order two occurs on the right.
+
+\subsection{An observation map defined before imposing closure}
+Given a base point $d$ and initial radius $R$, put
+\[
+ A(u,x)=\rho(u)\int_0^x T(u,z)\,\dd z,\qquad
+ \bar A(u)=\avg{A(u,\cdot)} .
+\]
+On the compact rectangle $[0,h]\times[0,P]$ define
+\begin{equation}
+ \mathcal X(u,x)=d+\bar A(0)+\int_0^u V(z)\,\dd z
+                              +A(u,x)-\bar A(u) .             \tag{4}
+\end{equation}
+This expression varies continuously and uniformly with $d,R,\mu,\theta,v,w$ in the ordinary uniform norms. This follows from bounded integration intervals, the explicit exponential in §2 and continuity of products. The expression itself makes sense even for trial states with $\int_0^P T\,dx\ne0$.
+
+For classical solutions, $\partial_u(\rho T)=\partial_x(\rho(aT+bN))$. Integrating over the period shows that initial closure persists. Differentiating (4) in $x$ gives $\rho T$, so $\mathcal X_u-\rho(aT+bN)$ is spatially constant. Its mean vanishes by (3). Thus (4) recovers the exact velocity and it starts at $d+\int_0^x R T(0,z)\,\dd z$.
+
+This separates the shape equation from translation without losing an extra derivative when testing the position of the entire curve.
+
+\file{BasinBalance.lean\quad BasinSlice.lean\quad BasinCenter.lean\quad BasinRead.lean}
+\brk
+\section{Solvability on the reference interval}
+Write $\theta=\sum_n f_n(u)e^{inx}$ and work with conjugate-symmetric sequences. Give $Z=(f,\mu)$ the product norm of
+\[
+ \sum_{n\in\mathbb Z}(1+n^2)\sup_{[0,h]}|f_n|,\qquad
+ \sup_{[0,h]}|\mu|.
+\]
+Each coefficient is continuous in time. The sum of the suprema controls the three uniform norms in §3. The forcing $F(Z)$ consists of the right sides of (1) and the first equation of (2). It is a continuous polynomial into the corresponding space with weight $1$. Indeed up to two spatial differentiations are bounded into that space, convolution is bounded by the product of sums, and $\prim$ has multiplier $1/(in)$ for $n\ne0$, zero otherwise.
+
+Write the integral equation as
+\[
+       Z-K F(Z)=E Z_0,\qquad
+       (Kg)_n(u)=\int_0^u e^{-n^4(u-z)}g_n(z)\,\dd z .
+\]
+Here $Z_0$ is the initial value. The free term uses $e^{-n^4u}$ and the scalar uses the zero-mode rule. A smooth reference as above belongs to this space by periodic integration by parts with uniform bounds, and satisfies this equation mode by mode.
+
+\subsection{One inverse on the entire interval}
+For $q\ge1$ multiply paths by $e^{-q^2u}$ to define equivalent norms. In these norms the bound on $K$ from forcing to state is at most
+\[
+ \sup_n\frac{1+n^2}{n^4+q^2}\le\frac2q .
+\]
+The derivative $DF(Z)$ acts at each time separately, so it commutes with the common exponential weight. Thus $I-K DF(Z)$ is invertible by a Neumann series for sufficiently large $q$. For uniqueness of two solutions use the same argument with a bound for $DF$ along their compact line segment.
+
+The Banach inverse function theorem now gives a smooth solution map in a neighbourhood of the reference initial data on the full interval. The change to the original norm may be costly, but only openness is needed. In particular this argument makes no smallness assumption on the reference angle or on $h$.
+
+\file{ChargeWeight.lean\quad ChargeLocal.lean\quad ChargeInverse.lean\quad ChargeSolution.lean}
+\brk
+\section{Classical curves and one scale condition}
+For smooth periodic initial angles the translates $f(\cdot+\xi)$ depend smoothly on $\xi$ in the initial norm. Each translation multiplies Fourier mode $n$ by $e^{in\xi}$. Uniqueness and equivariance identify the solution from translated data with the translated solution. Differentiating in $\xi$ any number of times gives all spatial derivatives continuously up to both time endpoints. The mode equations then give time derivatives by induction. Real data stay real by conjugation symmetry.
+
+For the formal construction one can vary the scalar initial value through a smooth cutoff equal to the identity near zero, with range in the interval of solvability. This gives a smooth family in the scalar parameter. For zero initial scalar, (2) forces $\mu\equiv0$ by an integrating factor.
+
+\subsection{Using both strict signs}
+By §4 and (4) the initial and final heights depend continuously on the base point, initial radius, angular data and initial scalar, uniformly on $[0,P]$. Compactness and strict passage for the reference supply a common neighbourhood where both strict inequalities persist. Restrict to closed initial curves. Denote their initial radii by $R$. For any $c>0$ use
+\[
+                   \mu(0)=\lambda(cR)^2 .
+\]
+If this scalar is in the chosen interval about zero, dilate (4) by $c$. This multiplies the radius by $c$ and preserves the signs. By (2) the physical coefficient is now exactly $\lambda$.
+
+\subsection{Removing the tangential velocity}
+Solve $\partial_u\ell(u,x)=-a(u,\ell(u,x))$ with $\ell(0,x)=x$. Smooth periodicity on the compact time interval gives increasing smooth diffeomorphisms commuting with period shifts. Compose $c\mathcal X$ with $\ell$, and invert the strictly increasing clock
+\[
+                    t(u)=\int_0^u (c\rho(z))^4\,\dd z .
+\]
+The chain rule cancels $\rho a T$ in the unscaled velocity. The remaining normal speed is $b/(c\rho)^3$, exactly the equation of §1. The final strict sign persists at a slightly earlier time by compactness. A fixed initial reparametrization may then be undone without changing this normal equation.
+
+\file{BasinFamily.lean\quad BasinWindow.lean\quad BasinLift.lean\quad BasinRelabel.lean}
+\brk
+\section{A criterion in intrinsic coordinates}
+Let $y$ be a smooth periodic immersion of turning number zero. Put
+\[
+ s_y(p)=\int_0^p |y'(z)|\,\dd z,\qquad R=\frac{s_y(P)}P,\qquad
+ p_y(x)=s_y^{-1}(Rx),\qquad J_y(x)=R^3 k_{ss,y}(p_y(x)).
+\]
+Thus $y\circ p_y$ has constant speed $R$ and starts at $y(0)$. The four comparisons below are unchanged by increasing relabellings of degree one fixing the marked point. Use $\norm g_2^2=\avg{|g|^2}$.
+
+\tagline{Intrinsic theorem.} Under the hypothesis of §2 there exists $\delta>0$ such that if
+\[
+ \max\big\{|y(0)-\gamma(0)|,\ |R-r|,\ |T_y(0)-T_\gamma(0)|,\
+                \norm{J_y-J_\gamma}_2\big\}<\delta ,
+\]
+then $cy$ migrates at $\lambda$ whenever $c>0$ and $|\lambda|(cR)^2<\delta$.
+
+\tagline{Proof.} Take the difference $G$ of the periodic tangent angles of $y\circ p_y$ and $\gamma$. Adjust its constant by a multiple of $2\pi$ so that $G(0)$ is the small argument of $T_y(0)/T_\gamma(0)$. Since $\partial_x=R\partial_s$ on the first curve,
+\[
+              G'''=J_y-J_\gamma .
+\]
+Suppose $|G(0)|,\norm{G'''}_2<a$. The functions $G'$ and $G''$ each vanish somewhere in a period. Using $\int_0^P|G'''|\le Pa$ and integrating twice more gives $\sup|G|\le(1+P^3)a$. Thus $E=\avg{G^2+(G''')^2}<(2+P^3)^2 a^2$.
+
+Parseval gives $E=\sum_n(1+n^6)|\widehat G_n|^2$. For $\eta>0$,
+\[
+ \eta(1+n^2)|z|\le\frac{\eta^2}{1+n^2}+(1+n^6)|z|^2
+\]
+by $(1+n^2)^3\le4(1+n^6)$. With $\eta=(2+P^3)a$ the initial norm in §4 is less than $\eta(1+\sum_n(1+n^2)^{-1})$. First choose $a$ small, then $\delta$ small using continuity of the argument at $1$. Section 5 applies and undoing $p_y$ restores the prescribed labels.\finish
+
+\file{BasinNorm.lean\quad BasinOscillation.lean\quad BasinJet.lean\quad BasinIntrinsic.lean}
+\brk
+\section{From ordinary maps to intrinsic data}
+Suppose $y$ is smooth and periodic, and its first four derivatives and values differ from those of $\gamma$ by less than $\varepsilon$ uniformly. If $2\varepsilon<r$, the interpolating curves $\gamma+\tau(y-\gamma)$ are regular for $-1<\tau<2$. Their unit tangent maps form a homotopy. Equivalently, the total angle jump varies continuously and takes values in $2\pi\mathbb Z$. It is zero at $\tau=0$, hence zero at $\tau=1$. This supplies the periodic angle used in §6.
+
+The position and unit tangent at the marked point converge directly. From $\big||y'|-r\big|\le\varepsilon$ we get
+\[
+       |R-r|\le\varepsilon,\qquad
+       |s_y(p)-rp|\le P\varepsilon\quad(0\le p\le P).
+\]
+It remains to compare the two profiles at the same normalized arclength.
+
+\subsection{A compactness argument without differentiating an inverse}
+On the region of nonzero velocity $k_{ss}$ is a smooth function $K$ of the first four derivatives $j(y)=(y',y'',y''',y'''')$. To see this start with $k=\det(y',y'')/|y'|^3$. Each arclength derivative applies the differential to the shifted list of arguments and divides by $|y'|$. Two repetitions suffice.
+
+For $0\le x\le P$ take $p=p_y(x)\in[0,P]$. Put $e=s_y(p)-rp$, $d=R-r$ and $z=j(y)(p)-j(\gamma)(p)$. The desired difference is
+\[
+ (r+d)^3 K\big(j(\gamma)(p)+z\big)
+        - r^3 k_{ss,\gamma}\left(\frac{rp+e}{r+d}\right).
+\]
+This function of $(p,z,d,e)$ is continuous near $[0,P]\times\{0\}$ and vanishes there. Compactness gives uniform smallness for small $(z,d,e)$, hence the required mean-square bound. No derivatives of $p_y$ enter this comparison.
+
+Now take $\delta$ from §6 and choose one $\varepsilon$ for all four tests. Free flow uses $c=1$. For a bounded range of coefficients use $R<r+\delta$ and, for example, $s_B=\sqrt{\delta/(B+1)}/(r+\delta)$. This proves the open-set assertion for every reference of §2.\finish
+
+\file{BasinHomotopy.lean\quad BasinJetRead.lean\quad BasinMatch.lean\quad BasinOrdinary.lean}
+\brk
+\section{The reference and the verification boundary}
+Here is the precise point at which an existence example is needed. Let $(n,A_n,B_n)$ run through the 27 integer triples in \lean{Migration/SeedTables.lean}, with $n=1,3,\ldots,53$. Define
+\[
+ q(x)=2^{-20}\sum_n(A_n\cos nx+B_n\sin nx),\qquad
+ f_\alpha(x)=q(x)-\alpha\sin x-\pi/2 .
+\]
+Use a root $|\alpha|\le10^{-5}$ of $\avg{\exp(i f_\alpha)}=0$. The half-period sign change of $q-\alpha\sin x$ reduces this to a single real equation. The seed proof supplies existence. With the fixed vertical offset $d_*$ defined by \lean{Seed.anchor} from the same construction, put
+\[
+            \gamma_*(x)=d_*+8\int_0^x \exp(i f_\alpha(z))\,\dd z .
+\]
+This is the closed curve \lean{Seed.curve27} at that root. Its height is at least $1/100$ everywhere.
+
+\subsection{One existing trajectory}
+The earlier free-flow certificate supplies a chain of 454 consecutive intervals and its boundary conditions. The theorem \lean{Charge.from\_chain} extracts the reference of §2 from these data, including strict negativity for the entire final curve. Applying §§2--7 proves §1. No nearby trajectory and no second evolution at a positive penalty is certified by interval calculations.
+
+\subsection{What Lean checks}
+The shared argument in \lean{PenalizedMigration/Basin*.lean} is checked independently of the numerical witness. The audit enumerates the declarations in the \lean{Charge.Basin} namespace and accepts only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The concrete statements have separate entry files under their respective projects.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Flow & File in \lean{Native/} & In \lean{MigrationWitness} \\
+\midrule
+Free & \lean{FreeOpenVerified.lean} & \lean{free\_open} \\
+Penalized & \lean{PenalizedOpenVerified.lean} & \lean{penalized\_open} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both retain the same 908 native checks of the reference, two per interval. These use Lean's native evaluator in addition to its kernel. The openness proof adds none. A fully kernel-only or purely analytic construction of the reference remains a separate problem.
+
+\end{document}

@@ -1,5 +1,7 @@
 # 闭曲线的自由迁移
 
+**同一初值附近的整体迁移。** 现在还证明了参考曲线的一个 $C^4$ 邻域内，全部光滑周期映射在自由流下都会整体迁移，保留初始参数，无需缩放。[自由流邻域定理](FreeOpenVerified.lean) · [证明及复算](../../PenalizedMigration/Research/OpenMigration/README.zh.md)
+
 [初值定义和唯一闭合参数](../Migration/SeedFinal.lean) · [从单段到全路径的证明](../Research/UnforcedFlow/Continuation/Assembly.zh.md) · [整条自由流](MigrationVerified.lean) · [纯法向表示](FreeNormalVerified.lean) · [独立的正惩罚结论](../../PenalizedMigration/Native/PenalizedVerified.lean)
 
 ## 结论

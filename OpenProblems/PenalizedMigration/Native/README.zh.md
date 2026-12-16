@@ -1,5 +1,7 @@
 # 正长度惩罚下的闭曲线迁移
 
+**一个邻域内全部形状共用缩放阈值。** 对任意有界惩罚范围，邻域内所有曲线的充分小正比例缩放都能整体迁移。邻域可以在选定惩罚范围之前固定。[正惩罚邻域定理](PenalizedOpenVerified.lean) · [证明及复算](../Research/OpenMigration/README.zh.md)
+
 [最终定理](PenalizedVerified.lean) · [解析传递证明](../Research/ParameterTransfer.zh.md) · [解的精确定义](../PenalizedMigration/ChargeProof.lean) · [公理审计](../Research/ParameterVerification.json)
 
 给定任意 $\lambda>0$，有一条闭浸入在 $E_\lambda=\tfrac12\int k^2\,ds+\lambda L$ 的纯法向流下，从完全位于上半平面变为完全位于下半平面。初始曲线的形状与 $\lambda$ 无关。若 $c>0$ 是初始缩放，存在同一个 $\epsilon>0$，使 $|\lambda|(8c)^2<\epsilon$ 的所有选择都可行。
