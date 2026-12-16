@@ -1,5 +1,17 @@
 # Whole-curve migration for every positive length penalty
 
+## Perturb one free orbit, then rescale
+
+[Proof in Chinese](Research/ParameterTransfer.zh.md) · [Precise motion law](PenalizedMigration/ChargeProof.lean) · [Uniform scale window](PenalizedMigration/ChargeFinal.lean) · [Axiom audit](Research/ParameterVerification.json)
+
+For a free trajectory with a regular periodic angle on a finite normalized interval, suppose the initial image is strictly above a line and the terminal image is strictly below it. Write $r$ for the constant initial speed on a parameter circle of length $2\pi$. The same initial shape, scaled by $c>0$, has a purely normal length-penalized evolution with a strict crossing whenever $|\lambda|(cr)^2<\epsilon$ for some $\epsilon>0$ depending on that trajectory. Thus any prescribed positive penalty is allowed. The proof constructs the motion up to and beyond the crossing. It also recovers the one-sided equation at the initial time.
+
+The crucial estimate conjugates the linearized integral operator by an exponential time weight. This gives a smooth inverse on its open image over the **whole prescribed interval**. The proof needs one free witness and no penalty-specific numerical trajectory. The exact dyadic scale below belongs to a separate, quantitative argument.
+
+From this directory, run `lake build PenalizedMigration.ChargeAudit` with Lean 4.33.1. This checks the analytic implication. It shares the free orbit and the scalar characteristic lemmas with the sibling projects. The two inputs to `all_penalties` are precisely the chain and the endpoint test for the free witness. The proof of this implication does not import any native computation.
+
+## Earlier quantitative example
+
 For each $\lambda>0$ there is a smooth regular closed immersed planar curve initially in $\{y>0\}$ whose length-penalized elastic flow lies entirely in $\{y<0\}$ at a positive time. Here the energy is $\frac12\int k^2\,ds+\lambda L$. A constant rescaling of time and of the penalty converts the statement to the convention with bending energy $\int k^2\,ds$. This is the closed-curve version of Huisken's original question, as distinguished in Section 1.2 of Miura and Wheeler. The proof uses the strictly migrating **free** elastic flow as its input. [Free-flow example and full comparison](../Migration/Research/UnforcedFlow/CertifiedMigration.md) · [Miura and Wheeler](https://arxiv.org/html/2404.12619v3#S1.SS2) · [Earlier open-curve result](https://doi.org/10.1093/imrn/rnaf148)
 
 The free example itself works for all $0\le\mu\le 2^{-66}$. For a prescribed $\lambda>0$, apply the rigid motion in the free certificate and scale the resulting initial immersion by $2^{-33}/\sqrt{\lambda}$. Two rational replays bound the added terms in all 454 comparison intervals. One gives a separation of at least $0.010836722774823703$ at $\mu=2^{-66}$ before that last dilation. The corresponding separation for $\lambda$ is multiplied by the same spatial scale. [Explicit construction, analytic estimates and two replays](Research/ExplicitPenalty/README.md)

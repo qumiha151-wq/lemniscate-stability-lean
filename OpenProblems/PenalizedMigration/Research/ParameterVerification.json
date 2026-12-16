@@ -1,0 +1,420 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "entry": "PenalizedMigration.ChargeAudit",
+  "namespace": "MigrationGeometry.RestartDuhamel.Charge",
+  "declarations": 359,
+  "allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "method": "Lean --setup with checked local project imports. SHA-256 digests refer to the source blobs. Imported scalar ODE modules were rebuilt. No numerical certificate is assumed in the continuation theorem. Its application to the 27-mode seed takes a chain and endpoint tests as hypotheses.",
+  "files": [
+    {
+      "module": "PenalizedMigration.ChargeAudit",
+      "sha256": "8d2f90e8724cadcb21e35a8036e1b63618819ca494ee66960e262adb0622d2f8",
+      "imports": [
+        "PenalizedMigration.ChargeProof"
+      ],
+      "output": "Parameter transfer audit passed for 359 declarations using only standard axioms."
+    },
+    {
+      "module": "PenalizedMigration.ChargeBoundaryLaw",
+      "sha256": "77e6da47da6ee68d5384faf663e33b32382f265df86ffb7f310c932736a9e5ab",
+      "imports": [
+        "PenalizedMigration.ChargeMotion"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Physical.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Physical.law_closed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeClock",
+      "sha256": "7c329a17880344da89aa590c26a629a01a98294454dd95f6834e442de132662d",
+      "imports": [
+        "Migration.AngularPhysicalEvolution"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.clock_path' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeClosed",
+      "sha256": "675a78563ce5839dec9c0841160c70bc5798b74889e03448163019393b54d317",
+      "imports": [
+        "PenalizedMigration.ChargePlane"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.same_start' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.plane_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.plane_free' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeEndpoints",
+      "sha256": "ba7750ca03a844036f497284c104972c87c6c5869862eb9679fe7467f1c7b5cc",
+      "imports": [
+        "Migration.VariationComplex",
+        "Mathlib.Analysis.Calculus.FDeriv.Extend",
+        "Mathlib.Analysis.Calculus.TangentCone.Prod"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.derivative_to_edge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.joint_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.joint_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.plane_closed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeEquations",
+      "sha256": "7f05e693ce1fb952de3431b868383100be8e167216f93bddd89dd3cded8b43dd",
+      "imports": [
+        "PenalizedMigration.ChargeStrong",
+        "PenalizedMigration.ChargeNative",
+        "PenalizedMigration.ChargeRegular",
+        "PenalizedMigration.ChargeForcing"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Solves.initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Solves.derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeFamily",
+      "sha256": "bc561ea04f23c64a79ca38672a1dc4ff2199978885929c7b7621111fccd4141b",
+      "imports": [
+        "PenalizedMigration.ChargeFree",
+        "PenalizedMigration.ChargeEquations"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.deform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeFieldRate",
+      "sha256": "d62522b965bb34c5edcfce0f584c416f1a351b27aafa9a26fc423db9b7f30f45",
+      "imports": [
+        "PenalizedMigration.ChargeFieldSpace"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.along_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.carried_jets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.smooth_labels' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeFieldSpace",
+      "sha256": "e137b6dfd598d3d87b9fecdcd06f2ccdd7a08b13a4aedec75bb3a308deb6de61",
+      "imports": [
+        "LengthGrowth.ActualFlow.OdeSpatial",
+        "LengthGrowth.ActualFlow.OdeTraceDiffeo",
+        "Migration.VariationBootstrap",
+        "Migration.VariationTimeIntegral"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.spatial_regular' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.clip_space' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.carried_regular' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeFinal",
+      "sha256": "6ad5374a9a34d3ca9271745cc9ce3bb5532882eaa58a20d413e0b8b684bc2bd8",
+      "imports": [
+        "PenalizedMigration.ChargePanel",
+        "PenalizedMigration.ChargeTransfer"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.from_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeFlux",
+      "sha256": "3691f837651d23e5836e269f0e5401752d22ab599ed59bebe09b57ce024ff642",
+      "imports": [
+        "PenalizedMigration.ChargeJets"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.motion_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.motion_seam' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeForcing",
+      "sha256": "4bc8f7fd76a01b37fb0c870bd15461695b778fe4784cdc9732910e6f156fd796",
+      "imports": [
+        "PenalizedMigration.ChargeProjection"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.phase_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.loss_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.charge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeFrame",
+      "sha256": "0d25de60415e78958e63996ed4fe4aa44c0b2f6df8173c94f165d1bdb4f7312a",
+      "imports": [
+        "PenalizedMigration.ChargePlane"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.geometric_frame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.native_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.native_regular' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeFree",
+      "sha256": "deae4efda8839727300d455dc96148d444d0e6168dd2da22dd48d2345192c974",
+      "imports": [
+        "PenalizedMigration.ChargeSlab"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.slab_angle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.slab_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.free_solve' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeInverse",
+      "sha256": "45d8e3cbdb83cbae3cb01350b4347e46ae1c052d5075796703368c13855608d7",
+      "imports": [
+        "PenalizedMigration.ChargeJacobian"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Instant.injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Instant.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeJacobian",
+      "sha256": "9e2b34778cbbf178ae30f7bec67dcad0df8657446116cb8f2573557e9d07480e",
+      "imports": [
+        "PenalizedMigration.ChargeLocal"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Instant.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeJets",
+      "sha256": "b8aa640add50f11d32c1461a867fe2f82ceabcd5ee59bd576fdc2e962f6b653f",
+      "imports": [
+        "PenalizedMigration.ChargeFamily",
+        "Migration.VariationPosition"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Deformation.jets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Deformation.radius' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Deformation.plane' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeLabels",
+      "sha256": "0ef1b4017da564fab51a73ef4f0a6a8d84feae04ade41d29339e69c9a0336430",
+      "imports": [
+        "PenalizedMigration.ChargeTimeBoundary",
+        "PenalizedMigration.ChargeFieldRate",
+        "PenalizedMigration.ChargeFlux"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.drift_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.solve_labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeLaw",
+      "sha256": "8eca7ff6e713f4c53ccb8563e4f7835690c0f53463356693477b96e94e02cb0b",
+      "imports": [
+        "PenalizedMigration.ChargeLocal",
+        "Migration.VariationOperators",
+        "Migration.VariationShift"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Law.mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Law.join' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeLocal",
+      "sha256": "20a10c458268a9bf89ef5f7de99f5ce0af90b2a8c3b786bbc9a98dc5db01cf26",
+      "imports": [
+        "PenalizedMigration.ChargeWeight"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Instant.linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.integrate_gain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeMotion",
+      "sha256": "155866385b510c26252066eb43cc6ab1506e97350d92676fa0db94c5f7285c3b",
+      "imports": [
+        "PenalizedMigration.ChargeClock",
+        "PenalizedMigration.ChargeLabels",
+        "Migration.RestartMaterialRelabel"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Normalized.transport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Normalized.slice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Normalized.physical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeNative",
+      "sha256": "6d719f05b36804baaf0ff8f3c3f149b1f19730ae49b4a60846ff30cc120c6053",
+      "imports": [
+        "PenalizedMigration.ChargeStart",
+        "PenalizedMigration.ChargeProjection"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Solves.scalar_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.real_angles' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargePanel",
+      "sha256": "cb19a2ab8af4e45403ab70af905964c96265186df967bdc4ca3157706a7f0c05",
+      "imports": [
+        "Migration.AssemblyFinal"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.from_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.regain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.launch' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargePhysical",
+      "sha256": "03b1a211e2f5ce4638bad44d060b7c0d6193a96a44103cd0fc4a3f80b7f4cc6c",
+      "imports": [
+        "PenalizedMigration.ChargeMotion",
+        "PenalizedMigration.ChargeClosed",
+        "PenalizedMigration.ChargeFrame"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.radius_open' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.normalized_plane' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.physical_lift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargePlane",
+      "sha256": "848f3b49daaabe3169bde3386581bab41750ddc90946ad6a8dfd6ee6ad39a3af",
+      "imports": [
+        "PenalizedMigration.ChargeRadius",
+        "PenalizedMigration.ChargeFlux"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.slice_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.position_open' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.position_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.track_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.plane_rate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeProjection",
+      "sha256": "3848f62a670e0d1799dd23540368f68b7ce76b3ef1c51747a9e101e1a960d5de",
+      "imports": [
+        "PenalizedMigration.ChargeSystem"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.mean_read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.square_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.slide_field' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeProof",
+      "sha256": "73f7b59603509bf2dc2d4abadee8a7d7f9539e97d65c6a39b2d6f36fc73c61ac",
+      "imports": [
+        "PenalizedMigration.ChargeFinal",
+        "PenalizedMigration.ChargeBoundaryLaw"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Reaches.classical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.all_penalties' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.free_normal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeRadius",
+      "sha256": "9996313af95f761c4134db404574f7a2a59bb267f9ad382d94125e40e293e235",
+      "imports": [
+        "PenalizedMigration.ChargeJets"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Deformation.conserved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Deformation.scale_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeRegular",
+      "sha256": "8058fe2d4cf6a607b7f067efb97778e6a8afc2cafbab82aea58962b216e3f94c",
+      "imports": [
+        "PenalizedMigration.ChargeNative",
+        "Migration.VariationBootstrap"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.regularity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.angle_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.angle_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.data_symm' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeScaling",
+      "sha256": "8eda39e099638c7efcbbc44e69b1719c58fa482fa5b53f53284c85014880dd26",
+      "imports": [
+        "PenalizedMigration.ChargeClosed",
+        "PenalizedMigration.ChargeTube"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.robust' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.fit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeSlab",
+      "sha256": "80dbd0428235ae9d4633bb52070d96cc540b83389ee7b7af01826f512e49019e",
+      "imports": [
+        "PenalizedMigration.ChargeStart",
+        "Migration.VariationRestart"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.slab' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeSolution",
+      "sha256": "64d5d84f26bbbe31164c3663143aaac5fb0aa8c09bef9e5cee8125a681745a68",
+      "imports": [
+        "PenalizedMigration.ChargeSystem",
+        "PenalizedMigration.ChargeInverse"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.Solves.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Reachable.near' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Solves.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.Solves.real' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeStart",
+      "sha256": "11d6887ff9a820033832a50b55dd7d2c5792cebe04d22153cd35f041ab6a1949",
+      "imports": [
+        "PenalizedMigration.ChargeSolution",
+        "Migration.VariationShiftSmooth",
+        "Migration.VariationCutoff"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.start_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.small_launch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.smooth_shift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeStrong",
+      "sha256": "75361a48adfcf68c848d7a236f5d7fc2f1a43971c25335e3fb3097e8189b49b8",
+      "imports": [
+        "Migration.AngularRealSlices"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.spectrum_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.strong_time_rate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeSystem",
+      "sha256": "9dafda1f7bbfc144e2fe3b395248d941914236df627e90e42f327b691f02a543",
+      "imports": [
+        "PenalizedMigration.ChargeLaw"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.laws' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.smooth_system' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.instant_system' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeTimeBoundary",
+      "sha256": "418cc83a3d883c58652ffbda595c810c6aebe47ecaefc10a86da07c5719719ba",
+      "imports": [
+        "PenalizedMigration.ChargeClock",
+        "PenalizedMigration.ChargeEndpoints",
+        "PenalizedMigration.ChargeFieldRate"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.time_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.clock_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.labels_closed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeTransfer",
+      "sha256": "e05f5c106800407bf78595e71d72d9b4f4fca9491ec5b0ef89691c38c1675999",
+      "imports": [
+        "PenalizedMigration.ChargePhysical",
+        "PenalizedMigration.ChargeScaling"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.transfer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeTube",
+      "sha256": "70d63625c01f5cf6b137a1c5ac5c97e64c1cd25a501a8411cd7ce256857b0e29",
+      "imports": [
+        "Migration.AngularPhysicalEvolution"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.tube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "PenalizedMigration.ChargeWeight",
+      "sha256": "584d20dd971c99c77df4e815b3f69318a792e3db39b07cd69d83754ef015c5db",
+      "imports": [
+        "Migration.VariationLinear",
+        "Migration.VariationInverse",
+        "Migration.VariationReadout"
+      ],
+      "output": "'MigrationGeometry.RestartDuhamel.Charge.twist_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.RestartDuhamel.Charge.damped_gain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.OdeSpatial",
+      "sha256": "8b180e7d0066f2cd411ec48bcce5cbe7887a136d05867865d38ad7251537fdd8",
+      "imports": [
+        "LengthGrowth.ActualFlow.OdeTraceSmooth",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv"
+      ],
+      "output": "'LengthGrowth.RotatingFront.Rows.Join.AllSpace.cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.jet_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.of_jet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.static' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.const' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.neg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.comp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.sin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.cos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.exp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.AllSpace.retime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.OdeTrace",
+      "sha256": "01e3c65bf4cd5dfa6ae30b3f83af0dd32e5b4d88606f7e6be98f17b9a2efc09b",
+      "imports": [
+        "Mathlib.Analysis.ODE.ExistUnique",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "output": "'LengthGrowth.RotatingFront.Rows.Join.OdeData.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeData.solve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.shift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.OdeTraceDiffeo",
+      "sha256": "d3da755b32fe741a5a9b6a98adea21629ff4732c577c978ef738eb38d68fdc19",
+      "imports": [
+        "LengthGrowth.ActualFlow.OdeTracePeriodic",
+        "Mathlib.Topology.Order.MonotoneContinuity",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ],
+      "output": "'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.diffeo' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.OdeTraceJac",
+      "sha256": "4c1ada754bbc496f59533eb7223b3de15c6f59b71ece8604232c3d960e38db20",
+      "imports": [
+        "LengthGrowth.ActualFlow.OdeTrace",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Analysis.Calculus.DSlope",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ],
+      "output": "'LengthGrowth.RotatingFront.Rows.Join.ode_initial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.jacobian_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.jacobian_pos' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.OdeTracePeriodic",
+      "sha256": "c65e6e6b33598a6457337682a23ecb2d938932e8d7cae2bc5e632cc9d7050624",
+      "imports": [
+        "LengthGrowth.ActualFlow.OdeTraceSmooth",
+        "Mathlib.Algebra.Field.Periodic",
+        "Mathlib.Analysis.Calculus.MeanValue"
+      ],
+      "output": "'LengthGrowth.RotatingFront.Rows.Join.odeData_of_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.OdeTraceSmooth",
+      "sha256": "dbe128ad9a8947cd657e5757c8cfe7e7b9ff4f7cf4ebd07999a2820108096575",
+      "imports": [
+        "LengthGrowth.ActualFlow.OdeTraceJac",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs"
+      ],
+      "output": "'LengthGrowth.RotatingFront.Rows.Join.odeSpace_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.space' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.jet_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.RotatingFront.Rows.Join.OdeTrace.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
