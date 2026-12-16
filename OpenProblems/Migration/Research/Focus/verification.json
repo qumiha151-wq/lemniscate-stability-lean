@@ -1,0 +1,322 @@
+{
+  "name": "Migration.Focus",
+  "lean": "4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Direct lean -j1 -M5000 -o <object> <source>, fresh local object tree, prebuilt mathlib. Source hash uses LF, stripped outer whitespace and one final newline.",
+  "module_count": 38,
+  "successful": 38,
+  "warnings": 0,
+  "errors": 0,
+  "scope": "Auxiliary phase equation at one traversal of a regular ellipse. Continuous periodic Green operator, quadratic index, sharp thin mode, transfer to plane responses, reality, Jordan chains.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit": "Phase spectral audit passed for 739 declarations using only standard axioms.",
+  "theorems": [
+    "'MigrationGeometry.Focus.Oval.solvable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.sharp_solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Frame.bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Frame.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.normal_index' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.simple_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.thin_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.thin_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.system' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.at_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.vector_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.vector_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.no_nonreal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Focus.Oval.no_chain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "modules": [
+    {
+      "module": "Migration.WaveEntropy",
+      "source_sha256": "d2159c948136277caa0aed21021bd95071fbffde7271fe159b3b29002b1fbedb",
+      "imports": []
+    },
+    {
+      "module": "Migration.WavePlane",
+      "source_sha256": "33bf671f3b17071fd0d0832d17f26ec9e6c3c66d18b560670f2519fef0124f8e",
+      "imports": [
+        "Migration.WaveEntropy"
+      ]
+    },
+    {
+      "module": "Migration.WaveVariation",
+      "source_sha256": "37cceeab40850ce57a519243685efe13c1ab9a6cfc8527375bde0fbe95b46360",
+      "imports": [
+        "Migration.WavePlane"
+      ]
+    },
+    {
+      "module": "Migration.WaveComponents",
+      "source_sha256": "f0fbfce0701a16fff8e395d914029f26cced7d9e5154c583ddc79100e71dd84e",
+      "imports": [
+        "Migration.WaveVariation"
+      ]
+    },
+    {
+      "module": "Migration.WaveMaximum",
+      "source_sha256": "0b497defdc3e89310039721645098b22ed0027fb9e053474c242863a612967b5",
+      "imports": []
+    },
+    {
+      "module": "Migration.WaveTerminal",
+      "source_sha256": "57fd3105bb81ca4459e95c57c5d0dbbc15a35fb7ea3db34d2ca928a1151c7d7c",
+      "imports": [
+        "Migration.WaveMaximum"
+      ]
+    },
+    {
+      "module": "Migration.WaveLift",
+      "source_sha256": "0131caded29cfda4d96e6b6f58f5fc47d1d3f65aaf04f05b588d622e0e78cb44",
+      "imports": [
+        "Migration.WaveEntropy"
+      ]
+    },
+    {
+      "module": "Migration.WaveBarrier",
+      "source_sha256": "31f9062407c7aa59a326cf150d43503c47501905632d8330f360e7ea9b9e0d99",
+      "imports": [
+        "Migration.WaveMaximum",
+        "Migration.WaveEntropy"
+      ]
+    },
+    {
+      "module": "Migration.WaveReduction",
+      "source_sha256": "4999335c26f5a1ee5ea76657656019097bf9b47d20bea67e1a609bebdff44d53",
+      "imports": [
+        "Migration.WaveTerminal",
+        "Migration.WaveLift",
+        "Migration.WaveBarrier"
+      ]
+    },
+    {
+      "module": "Migration.WaveTransport",
+      "source_sha256": "e2f4acfbbe1a2ffe6cc3f5ab445d0a3a5f1ff2d09adb0ba66c21bfb7092a5a12",
+      "imports": [
+        "Migration.WaveReduction"
+      ]
+    },
+    {
+      "module": "Migration.WaveOscillator",
+      "source_sha256": "78a3a782acf96ff0853e7801b947cb6561f0e8a2bb50a1b263a9fd113cd4efdc",
+      "imports": [
+        "Migration.WaveTransport"
+      ]
+    },
+    {
+      "module": "Migration.WaveStrict",
+      "source_sha256": "6cca1739fe65f6a6c8566660f6a194d78399cf85a877fac27aee60f067318fc1",
+      "imports": [
+        "Migration.WaveTransport"
+      ]
+    },
+    {
+      "module": "Migration.WaveReach",
+      "source_sha256": "47d363aca9ffa0eb09e002a26a71d09c7da92a60d0e036070939c19078ecdd7d",
+      "imports": [
+        "Migration.WaveStrict"
+      ]
+    },
+    {
+      "module": "Migration.WaveRigidity",
+      "source_sha256": "c282f41ac9286be257417e1542b3f736cdf0dc538d2d457a310681eb45733691",
+      "imports": [
+        "Migration.WaveReach"
+      ]
+    },
+    {
+      "module": "Migration.WaveCircle",
+      "source_sha256": "005ec7c1b64e744885385bb5bc173f98ecd78e57b9d2539af2c70618d04513f3",
+      "imports": [
+        "Migration.WaveOscillator",
+        "Migration.WaveRigidity"
+      ]
+    },
+    {
+      "module": "Migration.WaveEllipse",
+      "source_sha256": "3c10be749cb19e099f8b26f0d870217463f03861bb5457192de92c054d2bd211",
+      "imports": [
+        "Migration.WaveCircle"
+      ]
+    },
+    {
+      "module": "Migration.WaveFrame",
+      "source_sha256": "c78adf424e8756f00db1cf9dc2a3596e06116981fba81d410941e7691ab6830b",
+      "imports": [
+        "Migration.WaveComponents",
+        "Migration.WaveEllipse"
+      ]
+    },
+    {
+      "module": "Migration.WaveVectors",
+      "source_sha256": "5763a77a6403429e78e5bde82cabf7a6f9827aeea9278e41ac97409f9b3b28ab",
+      "imports": [
+        "Migration.WaveFrame"
+      ]
+    },
+    {
+      "module": "Migration.WaveModes",
+      "source_sha256": "488c054aa43ee82ca12044664ac34ca88630420093fc141644873c684937e259",
+      "imports": [
+        "Migration.WaveFrame"
+      ]
+    },
+    {
+      "module": "Migration.WaveKernel",
+      "source_sha256": "fc6b6bb03ecf3a444748ecc096f4a26cb556c03cf9fdc48600e6cf0cef17e3c9",
+      "imports": [
+        "Migration.WaveVectors",
+        "Migration.WaveModes"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Geometry",
+      "source_sha256": "4e06197a427ba7a88dd72a08f2574911f3bc42d4935fe6bcf4a5346cf6c71f8f",
+      "imports": []
+    },
+    {
+      "module": "Migration.Focus.Averages",
+      "source_sha256": "3b7ecaf1eb2591df08a6fde345c11057d947c66b79563f143d325659850e73e4",
+      "imports": [
+        "Migration.Focus.Geometry"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Inverse",
+      "source_sha256": "017eb340dc32f3a7a7bb21c0897a77d641f9e79fd1d3534bb7c626868a113af2",
+      "imports": [
+        "Migration.Focus.Geometry",
+        "Migration.Focus.Averages"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Uniform",
+      "source_sha256": "f261e10257f95c1af58dc18625e22479ebbb5e1fb62615d2d0989f0f2089d960",
+      "imports": [
+        "Migration.Focus.Averages",
+        "Migration.Focus.Inverse"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Trigonometry",
+      "source_sha256": "4d3fdc4659c34094d8d5bdacbb4e418f6f2e813e2997b50b3f46b0012d58c1a3",
+      "imports": [
+        "Migration.Focus.Geometry",
+        "Migration.Focus.Averages"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Oscillator",
+      "source_sha256": "76f8c217898662aece72d9c88f3e38f96e8b733aa10dac69c4c14e5430257f5d",
+      "imports": [
+        "Migration.Focus.Trigonometry",
+        "Migration.Focus.Inverse"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Frame",
+      "source_sha256": "95cb2cc20f3bb3ce4147976689ddff0bfab28d0ad92b0ec78b322e7cce73378f",
+      "imports": [
+        "Migration.Focus.Trigonometry",
+        "Migration.Focus.Inverse",
+        "Migration.Focus.Oscillator"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Parity",
+      "source_sha256": "80f0a302e98d1715b054202c4686b62558b87e5f35de99c007fac7975f60a0c7",
+      "imports": [
+        "Migration.Focus.Frame",
+        "Migration.Focus.Uniform"
+      ]
+    },
+    {
+      "module": "Migration.Focus.ThinTest",
+      "source_sha256": "c47c31605e1d6ed32f7a0bf3634c5cc88935caa20e7c6905114d5fae5a7fcb92",
+      "imports": [
+        "Migration.Focus.Oscillator",
+        "Migration.Focus.Parity"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Extremal",
+      "source_sha256": "f20f8aad904cdfe7894f61252495d96ea9d6c7bd35d5d58e17f59cc97393d63a",
+      "imports": [
+        "Migration.Focus.Parity"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Compactness",
+      "source_sha256": "41c1a7743fb1aed00d2dfd8f0479dcbeda5cdc78ae212ad9073feebc36c40da0",
+      "imports": [
+        "Migration.Focus.Extremal"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Spectrum",
+      "source_sha256": "381b3a62c64f542c0d13597702e9a4a9d30e172f95074bf1d9f60c24e7fc1070",
+      "imports": [
+        "Migration.Focus.Compactness",
+        "Migration.Focus.Parity",
+        "Migration.Focus.ThinTest"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Heat",
+      "source_sha256": "808ba9c7c21dc936736283a4770091abc0c2ea02d2974a2d0bf504cf3c3c38fc",
+      "imports": [
+        "Migration.Focus.Oscillator"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Index",
+      "source_sha256": "3a40a344bc9aab4ba6566d244e1da73e202c259cedf8f147cd80f8d5d3690995",
+      "imports": [
+        "Migration.Focus.Parity",
+        "Migration.Focus.Heat"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Coordinates",
+      "source_sha256": "1a94393dc3c13eb4916e2f70085235f0c88e75d8786c72469bf9a167140dfa56",
+      "imports": [
+        "Migration.Focus.Geometry",
+        "Migration.Focus.Averages",
+        "Migration.WaveComponents",
+        "Migration.Focus.Heat",
+        "Migration.Focus.Inverse"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Rates",
+      "source_sha256": "7bdc44edd280db0f97b1a06f5dcf5eeb63f8815f5bb86bd45af0ff58c40ed414",
+      "imports": [
+        "Migration.Focus.Coordinates",
+        "Migration.Focus.Spectrum",
+        "Migration.WaveKernel"
+      ]
+    },
+    {
+      "module": "Migration.Focus.Theorem",
+      "source_sha256": "f510aca119147c736b13383197eaf95ef199d86b228536260d2915ca00432b20",
+      "imports": [
+        "Migration.Focus.Index",
+        "Migration.Focus.Rates"
+      ]
+    },
+    {
+      "module": "Migration.Focus.AxiomAudit",
+      "source_sha256": "b2b52b73dda44c43d344c1060ed260ef99a5140015f9a89c52344a444d833f88",
+      "imports": [
+        "Migration.Focus.Theorem"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A normal mode at the turns of a thin ellipse}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.17}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\begin{document}
+
+{\sffamily\bfseries\small\color{teal}RESEARCH NOTE\quad / \quad THE ELASTIC PHASE EQUATION}\par
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}A normal mode at the turns\\[2pt]of a thin ellipse\par}
+\vspace{3pt}
+{\sffamily\large\color{teal}A bounded Green kernel and an exact index count\par}
+\medskip
+
+A thin ellipse has two short regions where its tangent rotates very rapidly. In the phase equation this produces a potential with maximum of order $\eta^{-2}$, where $\eta$ is the ratio of the minor to the major axis. Its inverse, after removing the two zero modes, stays bounded. We determine its optimal mean-square constant to first order and identify the corresponding plane motion.
+
+\section{Main results}
+Use the single traversal $E(x)=(a\sin x,-b\cos x)$, with $0<b\le a$ and $x$ modulo $2\pi$. Write $\eta=b/a$. We use the decay convention $u(t,x)=e^{-kt}u(x)$ for the linearized phase equation of §2.
+
+\tagline{Theorem.} For $\eta\le1/10$ the only rates in $|k|<2$ are zero, one and a single further number $k_\eta$. The zero modes form a three-dimensional space. The rate one consists of the two translations. The last space is one-dimensional, purely normal and periodic with period $\pi$. Its rate satisfies
+\[
+ \boxed{\quad 1+\eta\ \le\ k_\eta\ \le\ 1+\eta+47\eta^2,\qquad k_\eta<2.\quad}
+\]
+For every aspect ratio all eigenvalues are real. No nontrivial Jordan chain exists at any real $k<4$. The negative index of the normal energy is exactly three. All counts here concern periodic eigenfunctions or quadratic forms.
+
+\tagline{Scope.} This is an analytic result for the auxiliary second-order equation studied in connection with the migration question of \href{https://arxiv.org/abs/2404.12619}{Miura and Wheeler, §1.2}. The fourth-order elastic flow requires a separate argument. No approximation of that flow by this equation is assumed.
+
+\file{Migration.Focus.Theorem \quad Oval.vector\_spectrum \quad Oval.no\_chain}
+
+\brk
+\section{The exact normal equation}
+Fix $M(x)=|E'(x)|^2$. The normalized phase equation for a regular plane curve $X$ with this density is
+\[
+ D_*=\frac{M}{|X'|^2},\qquad
+ W=D_*X',\qquad X_t=-X-D_*W'.
+\]
+Here the prime means $\partial_x$. At $X=E$ one has $D_*=1$ and $X_t=0$. Set
+\[
+ g=E',\quad D=|g|,\quad d=ab,\quad r=d/D^2,\quad
+ \T=g/D=(X_1,X_2),\quad \nn=(-X_2,X_1).
+\]
+Then $D''=(r^2-1)D$, $\T'=r\nn$, $\nn'=-r\T$, $r'=-2rD'/D$.
+
+Write $u,v,w,e$ for the variations of $X,X_t,W,D_*$. Differentiating at fixed density gives the real plane system
+\[
+ u'=w-eg,\qquad w'=-u-v+eE,\qquad 2g\cdot w=eM. \tag{1}
+\]
+We require periodic $u$, and use continuously differentiable $u,w$ with continuous $v$. The first and third identities determine $e,w$ from $u$.
+
+\subsection*{One heat equation and one scalar potential}
+Let $[z,y]$ denote oriented area. Put $p=g\cdot u$, $h=\nn\cdot u$ and $B=[g,u]/M=h/D$. As in the companion note \emph{Exact reductions for the elastic phase equation}, differentiating (1) gives
+\[
+ p''=g\cdot v,\qquad M(MB')'+4d^2 B=2d p'-M[g,v].
+\]
+In particular $(MB')'=Dh''-D''h$. Division by $D^3$ gives
+\[
+ \boxed{\quad \Lop h:=h''+Qh=\frac{2d}{D^3}p'-\nn\cdot v,\qquad Q=1+3r^2.\quad} \tag{2}
+\]
+For $v=-ku$ this reads $p''=-kp$ and $\Lop h=kh+2dp'/D^3$.
+
+Conversely every periodic solution $\Lop h=f$ lifts to (1) with
+\[
+ u=h\nn,\qquad v=-f\nn,\quad w=rh\T+h'\nn,\quad e=2rh/D .
+\]
+Substitution uses $E=-D'\T-Dr\nn$. This also checks the sign in (2).
+
+\file{Coordinates.lean \quad Oval.system \quad Oval.Solution.response}
+
+\brk
+\section{Cancellation in the Green kernel}
+Write $\avg f=(2\pi)^{-1}\int_0^{2\pi} f(x)\,\dd x$, $\ip f g=\avg{fg}$ and $m(f)=\avg{f^2}$. All scalar functions are real. Define
+\[
+ A=D(X_1^2-X_2^2),\qquad B_0=2DX_1X_2.
+\]
+The derivatives of the unit frame imply
+\[
+ \Lop A=\Lop B_0=0,\qquad AB_0'-A'B_0=2d .
+\]
+Both functions have period $\pi$. Inverting the Wronskian appears to cost a factor $1/d$. Instead, expand the double angle and use $[g(x),g(y)]=d\sin(y-x)$ to obtain
+\[
+ \boxed{\quad\frac{A(x)B_0(y)-B_0(x)A(y)}{2d}
+       =\sin(y-x)\,\T(x)\cdot\T(y).\quad} \tag{3}
+\]
+The right side is bounded by one independently of the axes.
+
+\subsection*{A periodic right inverse}
+Let $w(t)=(\pi-t)\sin t$ on $[0,2\pi]$. It is nonnegative, has mean one and is symmetric about $\pi$. Define
+\[
+ \Hh f(x)=\avg{w(t)\,\T(x)\cdot\T(x+t)\,f(x+t)}_t .
+\]
+For a periodic solution $\Lop h=f$, set $J_A=Ah'-A'h$ and use the analogous notation for $B_0$. Since $J_A'=Af$, periodic solvability requires
+\[
+ \ip A f=\ip{B_0} f=0 . \tag{4}
+\]
+These conditions suffice for continuous periodic $f$. Indeed, primitives of $Af,B_0f$ are periodic and variation of constants gives a solution. For any solution, integration by parts gives
+$\avg{(t-\pi)J_A'(x+t)}_t=J_A(x)-\avg{J_A}$. Combining this with (3) yields
+\[
+ h=\Hh f+\frac{B_0\avg{J_A}-A\avg{J_{B_0}}}{2d}. \tag{5}
+\]
+Thus $\Hh f$ solves the equation under (4), and the kernel is exactly the displayed pair. We also use $\Hh$ on unrestricted periodic functions.
+
+\file{Geometry.lean \quad Inverse.lean \quad Oval.solvable \quad Oval.inverse}
+
+\brk
+\section{Two estimates from a unit direction}
+For later use put $\K f(x)=\avg{w(t)f(x+t)}_t$. Positivity and translation invariance imply $\avg{\K f}=\avg f$. The identity
+\[
+ \Hh f=X_1\K(X_1 f)+X_2\K(X_2 f) \tag{6}
+\]
+also holds for any continuous unit frame. Both operators are symmetric for $\ip\cdot\cdot$. For $\K$, interchange the integrals, shift the inner variable and replace $t$ by $2\pi-t$. Equation (6) gives symmetry for $\Hh$.
+
+\subsection*{A pointwise bound}
+For the ellipse $D\le a$ implies
+\[
+ \abs{[\T(x),\T(x+t)]}\ge\eta\abs{\sin t}.
+\]
+The square of the scalar product is one minus the square of this determinant. The elementary integral $\avg{w(t)\sin^2 t}_t=2/3$ and weighted Cauchy--Schwarz give
+\[
+ \abs{\Hh f(x)}^2\le(1-2\eta^2/3)\,\K(f^2)(x). \tag{7}
+\]
+This bounds both the maximum norm and the mean-square norm. The second bound will improve if we use the half-turn symmetry.
+
+\subsection*{The principal directions}
+The second moments of the normalized tangent are
+\[
+ \ip{X_1}{X_2}=0,\quad m(X_1)=\frac a{a+b},\quad m(X_2)=\frac b{a+b}. \tag{8}
+\]
+Reflection proves the first identity. For the others, $\avg r=1$ follows by differentiating
+\[
+ x+\arctan\frac{(b-a)\sin x\cos x}{a\cos^2x+b\sin^2x}.
+\]
+Use $X_1^2+X_2^2=1$ and $X_1^2/a^2+X_2^2/b^2=1/D^2$ and take means. When $a=b$, direct integration gives $1/2$ in both directions.
+
+The rest of the norm estimate needs only a continuous unit frame with $\T(x+\pi)=-\T(x)$ and $\ip{X_1}{X_2}=0$. We put $\mu=\max_i m(X_i)$, so that $1/2\le\mu\le1$.
+
+\file{Uniform.lean \quad Trigonometry.lean \quad Oval.uniform \quad Oval.masses}
+
+\brk
+\section{An elementary half-period estimate}
+Use $[F]_\pi=\pi^{-1}\int_0^\pi F(t)\,\dd t$ on this page. Call a function even or odd under the half-turn according as $f(x+\pi)=f(x)$ or $-f(x)$. Splitting the integral defining $\K$ gives
+\[
+ \K f(x)=
+ \begin{cases}
+ [(\pi/2)\sin t\,f(x+t)]_\pi &\text{in the even case},\\
+ [(\pi/2-t)\sin t\,f(x+t)]_\pi &\text{in the odd case}.
+ \end{cases}
+\]
+The mean squares over $[0,\pi]$ of $(\pi/2)\sin t-1$ and $(\pi/2-t)\sin t$ are respectively $\pi^2/8-1$ and $\pi^2/24-1/4$, both below $1/4$. Cauchy--Schwarz therefore gives
+\[
+ \abs{\K f(x)-\avg f}^2\le m(f)/4
+\]
+in either case. For odd $f$, $\avg f=0$ and hence $\abs{\ip f{\K f}}\le m(f)/2$.
+
+\subsection*{A signed bound for even data}
+Let $U=\K f$ for even $f$. Differentiating the moving integral
+$U(x)=\tfrac12\int_x^{x+\pi}\sin(y-x)f(y)\,\dd y$ twice gives $U''+U=f$. The endpoints require only continuity of $f$. Thus $\ip f U=m(U)-m(U')$.
+
+For any $\pi$-periodic $C^1$ function $V$, integration by parts gives
+\[
+ V(x)-\avg V=[(t-\pi/2)V'(x+t)]_\pi .
+\]
+The mean square of the linear weight is $\pi^2/12<5/6$, so $m(V)-\avg V^2\le(5/6)m(V')$. With $V=U$ this proves
+\[
+ -\tfrac12 m(f)\le\ip f U\le\avg f^2-\tfrac16 m(U'). \tag{9}
+\]
+The lower bound follows by applying Cauchy--Schwarz to $U-\avg f$.
+
+For even $f$ of mean zero, if $L$ is periodic and $L'=\gamma f$, then
+\[
+ \gamma^2\ip f U\ge-6m(L). \tag{10}
+\]
+Indeed $\gamma\ip f U=-\ip L{U'}$ and $m(U')\le-6\ip f U$. Squaring and cancelling gives (10), including the zero case by continuity or directly.
+
+\file{Oscillator.lean \quad roll\_control \quad primitive\_test}
+
+\brk
+\section{Separation of a single direction}
+The half-turn preserves orthogonality between even and odd functions. The operator $\Hh$ respects this splitting. Set $B(f,g)=\ip f{\Hh g}$, and abbreviate $B(f,f)$ to $B(f)$. By (6),
+\[
+ B(f)=\sum_{i=1}^2\ip{X_i f}{\K(X_i f)},\qquad
+ m(X_1 f)+m(X_2 f)=m(f).
+\]
+For even $f$ both products $X_i f$ are odd, so $\abs{B(f)}\le m(f)/2$. For odd $f$, (9) gives
+\[
+ -m(f)/2\le B(f)\le\ip{X_1}f^2+\ip{X_2}f^2\le\mu m(f).
+\]
+For the last inequality set $z_i=\ip{X_i}f$ and $G=\sum z_iX_i$. Then $m(G)\le\mu\sum z_i^2$, and $\ip G f=\sum z_i^2$. Apply Cauchy--Schwarz.
+
+\subsection*{Bounds on the whole space}
+Decompose $f$ as the sum of its two half-turn components. With $m(X_1)\ge1/2$ we have
+\[
+ \boxed{\quad-\tfrac12 m(f)\le B(f)\le
+  \min\big\{\mu m(f),\,\tfrac12 m(f)+\ip{X_1}f^2\big\}.\quad} \tag{11}
+\]
+To get the second upper bound, use $m(X_2)\le1/2$ on the odd component. Thus a single linear constraint suffices to remove any excess above $1/2$.
+
+If $\abs{B(f)}\le K m(f)$ for all $f$, $K>0$, polarization gives $m(\Hh f)\le K^2m(f)$. Indeed, the difference of the values of $B$ at $\Hh f+Kf$ and $\Hh f-Kf$ equals $4K m(\Hh f)$. Bound it from above by the sum of the two mass bounds. The same argument works on each invariant subspace.
+
+For an ellipse (8) now gives $m(\Hh f)\le(1+\eta)^{-2}m(f)$. For even $f$ the bound is $m(f)/4$. For any solution of (2) with $h$ orthogonal to both null functions, (5) implies $m(h)\le m(\Hh \Lop h)$.
+
+\file{Frame.lean \quad Parity.lean \quad Frame.bound \quad Oval.Solution.gap}
+
+\brk
+\section{A test that sees the first-order term}
+Return to an ellipse. Take $f=X_1$ in (6) and put $Y=X_1^2$ and $Z=X_1X_2$. The pointwise bound $0\le Y,\K Y\le1$ gives $Y\K Y\ge Y+\K Y-1$. Therefore
+\[
+ B(X_1)=\ip Y{\K Y}+\ip Z{\K Z}
+          \ge 2m(X_1)-1+\ip Z{\K Z}. \tag{12}
+\]
+A direct estimate of the last term by $m(Z)$ can lose the first-order coefficient. Instead put $L=\log(a/D)$ and $\gamma=(a^2-b^2)/(ab)$. Then $Z$ is even under the half-turn, $\avg Z=0$ and $L'=\gamma Z$.
+
+\subsection*{Uniform control although the peak diverges}
+We claim $m(L)\le3$. Let $s=\sin x$, $c=\cos x$. Since $L\ge0$, $a|c|\le D$ and $\log t\le t/2$ for $t>0$,
+\[
+ c^2 L^2\le1/4,\qquad scL'=\frac{(a^2-b^2)s^2c^2}{D^2}\le s^2.
+\]
+The first inequality for the logarithm follows from $\log(t/2)\le t/2-1$ and $\log 2\le1$. Differentiate a single periodic expression to obtain
+\[
+ (scL^2)'=(2c^2-1)L^2+2scL'L
+              \le \tfrac12+2s^2-\tfrac12 L^2 .
+\]
+Here $2s^2L\le L^2/2+2s^4$. The derivative has zero mean, proving the claim.
+
+Consequently (10) gives $\gamma^2\ip Z{\K Z}\ge-18$. For $\eta\le1/4$ we have $\eta\gamma=1-\eta^2\ge15/16$, $m(X_1)\ge4/5$ and $2m(X_1)-1=(1-\eta)m(X_1)$. Inserting these into (12) yields
+\[
+ 1-\eta-26\eta^2\ \le\ \frac{B(X_1)}{m(X_1)}\ \le\ \frac1{1+\eta}. \tag{13}
+\]
+In particular the leading loss is linear in the aspect ratio. The turning regions are handled through one periodic primitive, without subdivision.
+
+\file{ThinTest.lean \quad Oval.logD\_mass \quad Oval.thin\_trial}
+
+\brk
+\section{Attainment without a spectral expansion}
+For continuous periodic $f$ set $\rr=\sup_{m(f)>0} B(f)/m(f)$. Assume $\rr>1/2$ and $m(X_1)\ge1/2$. The argument on this page works for any frame of §4. Define $d(f)=\rr m(f)-B(f)\ge0$ and $\alpha=\rr-1/2>0$.
+
+\subsection*{A normalized maximizing sequence}
+By (11), $\alpha m(f)\le d(f)+\ip{X_1}f^2$. For $d(f)<\alpha m(f)/2$ this gives $\ip{X_1}f^2>\alpha m(f)/2$. Thus we can choose a sequence $f_n$ with
+\[
+ \ip{X_1}{f_n}=1,\qquad d(f_n)\longrightarrow0 .
+\]
+The parallelogram identity $d(f+g)+d(f-g)=2d(f)+2d(g)$, together with (11) and the common normalization, gives
+\[
+ \alpha m(f_n-f_j)\le d(f_n-f_j)\le2d(f_n)+2d(f_j).
+\]
+Since $0\le w\le4$, $\avg{w^2}\le4$. From (6) and Cauchy--Schwarz, $|\Hh f(x)|^2\le4m(f)$. Hence $\Hh f_n$ converges uniformly on the whole line to a continuous periodic $u$.
+
+\subsection*{The limit equation}
+By polarization with $K=\rr$, $m(\Hh f)\le\rr^2m(f)$. It follows that
+\[
+ m(\Hh f_n-\rr f_n)\le2\rr\,d(f_n)\longrightarrow0 .
+\]
+Therefore $m(u-\rr f_n)\to0$. Taking the scalar product with $X_1$ gives $\ip{X_1}u=\rr$. Applying the same pointwise bound to $u-\rr f_n$ shows that $\Hh u=\rr u$ everywhere. Its even part must vanish, by the bound $1/2$ for the even sector. In particular $u$ satisfies (4) on an ellipse.
+
+This proves attainment in the continuous class. There is no appeal to an a priori completeness assertion about this class in the mean-square norm. The integral operator supplies the required uniform convergence.
+
+\file{Extremal.lean \quad Compactness.lean \quad Frame.attain \quad Frame.top\_eigen}
+
+\brk
+\section{The scalar mode and the best constant}
+For a nonzero periodic solution $\Lop h=kh$, $k\ne0$, (4) gives $h\perp A,B_0$. Formula (5), tested against any $v\perp A,B_0$, implies
+\[
+ B(v,h)=k^{-1}\ip v h .
+\]
+In particular $-1/2\le k^{-1}\le\rr\le1/(1+\eta)$. Every nonzero rate satisfies $k\le-2$ or $k\ge1+\eta$.
+
+\subsection*{Uniqueness despite the kernel correction}
+If $0<|k|<2$, then $r_0=1/k>1/2$. Conversely, if $\rr>1/2$, §8 supplies an odd $u$ with $\Hh u=\rr u$. Since $u$ satisfies (4), $\Lop u=\rr^{-1}u$. To compare $h$ and $u$ take $z=h+cu$ with $\ip{X_1}z=0$. The mixed identity above and symmetry give
+\[
+ B(z)=r_0 m(z)+c^2(\rr-r_0)m(u)\ge r_0 m(z).
+\]
+But (11) gives $B(z)\le m(z)/2$. Thus $z=0$ and $r_0=\rr$. This argument uses only the constrained pairings, so no assumption that $\Hh$ preserves the orthogonal complement of the kernel is needed.
+
+\subsection*{Sharpness and the flat limit}
+Assume $\rr>1/2$. Every compatible forcing admits a solution with $m(h)\le\rr^2 m(f)$. The squared constant $\rr^2$ is optimal even when the solution may be chosen afresh for each forcing. For $f=u$, $\Hh u$ is odd, and every other solution adds an even null function. This can only increase the mass.
+
+When $\eta\le1/10$, (13) gives $\rr\ge16/25$. Put $k_\eta=\rr^{-1}$.
+Since $27+26\eta\le47\rr$, elementary multiplication yields
+\[
+ 1+\eta\le k_\eta\le1+\eta+47\eta^2,\qquad
+ \lim_{\eta\downarrow0}\frac{k_\eta-1}{\eta}=1 .
+\]
+The limit holds along any family of ellipses. Rescaling both axes leaves $\T$ and $r$ unchanged, so both $\rr$ and $k_\eta$ depend only on $\eta$.
+
+\file{Spectrum.lean \quad Oval.simple\_edge \quad Oval.optimal \quad Oval.thin\_limit}
+
+\brk
+\section{All small modes of the plane equation}
+We now return to (1) with $v=-ku$. First take $k$ real.
+
+\subsection*{The tangential projection}
+From $p''=-kp$, integration by parts gives $m(p')=km(p)$. If $p$ is nonzero and $k\ne0$ then $k>0$. Write $\omega=\sqrt{k}$. Differentiate the right side below with respect to $s$ to verify
+\[
+ \omega p(x)=\omega\cos(\omega(x-s))p(s)+\sin(\omega(x-s))p'(s).
+\]
+Adding the identities for $x=s\pm2\pi$ forces $\cos(2\pi\omega)=1$, so $\omega$ is an integer. For $k<4$ this leaves only $k=1$ among nonzero rates with nontrivial $p$.
+
+\subsection*{Translations and stationary modes}
+When $k=1$, $p(x)=p(0)\cos x+p'(0)\sin x$. Subtract the translation $z=(p(0)/a,p'(0)/b)$ from $u$, adding $z$ to $v$. This preserves (1) and makes $p$ zero. Formula (2) now gives $\Lop h=h$, impossible for a nonzero $h$ by §9. Thus $u$ was constant. Every constant works, with $w=0$ and $e=0$.
+
+For $k=0$, $p$ is constant and $h$ is in the span of $A,B_0$. The three parameters are independent. In the notation of (1), the complete family is
+\[
+ u=\frac{t}{M}g+(cA+sB_0)\nn,\qquad t,c,s\in\R .
+\]
+This is precisely the kernel in the companion formalization.
+
+\subsection*{The extra mode}
+For $0<|k|<2$, $k\ne1$, we have $p=0$. Then $u=h\nn$ and (2) is the scalar problem of §9. Conversely the lift in §2 realizes every such mode. For $\eta\le1/10$ there is exactly one line of solutions at $k_\eta$. The scalar function changes sign after $\pi$, as does $\nn$. Their product has period $\pi$.
+
+\file{Heat.lean \quad Rates.lean \quad Theorem.lean \quad Oval.at\_one \quad Oval.vector\_spectrum}
+
+\brk
+\section{Reality and Jordan chains}
+The complex notation for points of the real plane should be distinguished from complexification of the operator. Here we encode a complexified vector by two real plane displacements $u_1,u_2$. Write $(p_i,h_i)$ for their scalar coordinates. Suppose the corresponding velocities satisfy
+\[
+ v_1=\alpha u_1+\beta u_2,\qquad
+ v_2=\alpha u_2+\gamma u_1.
+\]
+Integration of $(p_1p_2'-p_2p_1')'$ around the circle gives
+\[
+ \gamma m(p_1)=\beta m(p_2).
+\]
+If $p_1'=p_2'=0$, (2) gives the same identity in the normal coordinates,
+\[
+ \gamma m(h_1)=\beta m(h_2).
+\]
+The potential cancels from the second Wronskian.
+
+\subsection*{A nonreal eigenvalue is impossible}
+A nonreal eigenvalue would give $\gamma=-\beta\ne0$. The first identity forces $p_1=p_2=0$. By the second, $h_1=h_2=0$. Thus both vector components vanish. This part is independent of the magnitude of the eigenvalue.
+
+\subsection*{The exceptional rates also have no Jordan chain}
+A chain of length two at rate $k$ has $\alpha=-k$, $\beta=0$, $\gamma=1$. The first identity gives $p_1=0$. For $k=1$, the first vector has $\Lop h_1=h_1$, hence vanishes.
+
+If $k<4$ and $k\ne1$, the second coordinate obeys $p_2''=-kp_2$ because $p_1=0$. It has zero derivative by §10, including the case $k=0$. The normal identity therefore applies and gives $h_1=0$. In all cases the putative eigenvector at the beginning of the chain is zero.
+
+These arguments classify point modes of the stated spatial system. They do not use a forward evolution semigroup for the mixed-sign equation.
+
+\file{Theorem.lean \quad Oval.no\_nonreal \quad Oval.no\_chain}
+
+\brk
+\section{The exact normal index}
+Consider $I(h)=\avg{(h')^2-Qh^2}$ on real periodic $C^1$ functions. We compute the largest dimension of a strictly negative subspace without the change to tangent angle or any Fourier series.
+
+\subsection*{Three explicit directions}
+Put $v=u_1\cos x+u_2\sin x$. We have $\Lop D=4r^2D$ and $\Lop v=3r^2v$. Integration by parts and half-turn parity give
+\[
+ I(cD+v)=-4m(crD)-3m(rv)<0
+\]
+unless $c=u_1=u_2=0$. This proves the lower bound.
+
+\subsection*{Four simple nodes and one adjustable coefficient}
+The function $B_0$ of §3 has just the four zeros $0,\pi/2,\pi,3\pi/2$ modulo $2\pi$. Its Wronskian with $A$ implies each zero is simple. If $h$ vanishes at these nodes, define $J=h^2B_0'/B_0$ away from them and set $J=0$ there. At any node $x_0$, divide by $x-x_0$ and pass to the limit to get $J'(x_0)=h'(x_0)^2$. Elsewhere,
+\[
+ J'=h'^2-Qh^2-\left(h'-h\,B_0'/B_0\right)^2 .
+\]
+The primitive of $h'^2-Qh^2$ minus $J$ is nondecreasing everywhere. Comparing its values a period apart gives $I(h)\ge0$.
+
+For arbitrary $h$ put $\widetilde h=h-h(0)A/A(0)$. Since $\Lop A=0$, integration by parts gives $I(\widetilde h)=I(h)$. Now $\widetilde h(0)=0$. On any strictly negative subspace the map
+\[
+ h\longmapsto
+  \big(\widetilde h(\pi/2),\widetilde h(\pi),\widetilde h(3\pi/2)\big)
+\]
+is injective. Its three coordinates give the matching upper bound.\finish
+
+\file{Index.lean \quad Oval.picone \quad Oval.node\_bound \quad Oval.normal\_index}
+
+The
+\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration}{Migration project} hosts the code in \lean{Migration/Focus}. See \lean{Research/Focus} for the build record.
+
+\end{document}
