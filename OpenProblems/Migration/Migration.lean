@@ -1,3 +1,4 @@
+import Migration.FastRateFinal
 import Migration.FastTimeFinal
 import Migration.TimeDataFinal
 import Migration.CompactTestFinal
