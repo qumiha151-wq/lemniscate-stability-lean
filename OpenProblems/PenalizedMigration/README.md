@@ -1,5 +1,9 @@
 # Whole-curve migration for every positive length penalty
 
+[Unconditional theorem](Native/PenalizedVerified.lean) · [Verification instructions](Native/README.zh.md)
+
+The proof for every positive penalty uses one verified free trajectory. Its 454 intervals contribute 908 native decisions. The perturbation and scaling argument below uses only standard axioms. The final theorem constructs a smooth purely normal motion on a closed time interval containing the crossing in its interior.
+
 ## Perturb one free orbit, then rescale
 
 [Proof in Chinese](Research/ParameterTransfer.zh.md) · [Precise motion law](PenalizedMigration/ChargeProof.lean) · [Uniform scale window](PenalizedMigration/ChargeFinal.lean) · [Axiom audit](Research/ParameterVerification.json)

@@ -1,0 +1,130 @@
+import Wire
+
+open MigrationGeometry.RestartDuhamel
+open AngleRecovery.Parametric.AngularPiece.Discount.Grid.Bounds.ProductTest
+open MigrationWitness.Wire
+namespace MigrationWitness
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace P453
+def rawL : Nat := angleNat% "packed/p453/l.bin"
+def rawR : Nat := angleNat% "packed/p453/r.bin"
+def rawQ : Nat := angleNat% "packed/p453/q.bin"
+def rawB : Nat := angleNat% "packed/p453/b.bin"
+def rawP : Nat := angleNat% "packed/p453/p.bin"
+def rawMu : Nat := angleNat% "packed/p453/mu.bin"
+
+def trial := piece 111 18 100 100 7228154226 rawL rawR rawQ rawB rawP rawMu
+def limits : Band.Limits := ⟨489050155761026526720519014173218828265610907309071234970827130144146166458211765254109165781985243035437969172475535954944,1532426846675367820968117608364716200281090861859674827031253468988658569863792134568199699672094637651299480360845257626183904,3496200307506851588613471980218879449231963084681562835417572052229844108050204257609267828635994189776181438865563572556464483801013764823040⟩
+theorem actual : trial.Checks (limits.errors 703 111) :=
+  Band.sound (u:=trial) (l:=limits) (w:=703) (by native_decide)
+#print axioms actual
+end P453
+
+namespace P452
+def rawL : Nat := angleNat% "packed/p452/l.bin"
+def rawR : Nat := angleNat% "packed/p452/r.bin"
+def rawQ : Nat := angleNat% "packed/p452/q.bin"
+def rawB : Nat := angleNat% "packed/p452/b.bin"
+def rawP : Nat := angleNat% "packed/p452/p.bin"
+def rawMu : Nat := angleNat% "packed/p452/mu.bin"
+
+def trial := piece 111 20 101 100 8666638509 rawL rawR rawQ rawB rawP rawMu
+def limits : Band.Limits := ⟨1168940049921272300296780437691174700765766621464101022606497151719357802329345715401837581708385165209583048147078701095936,3402602577920936672410773346039333663967919078312318642138884466053887323030859833582806666989508828275644378977819941422642048,9856148122774950977583170247109908719574328492952105110493511407957138865625071993493847784380928793796615576834737971215188465150560045473792⟩
+theorem actual : trial.Checks (limits.errors 703 111) :=
+  Band.sound (u:=trial) (l:=limits) (w:=703) (by native_decide)
+#print axioms actual
+end P452
+
+namespace P451
+def rawL : Nat := angleNat% "packed/p451/l.bin"
+def rawR : Nat := angleNat% "packed/p451/r.bin"
+def rawQ : Nat := angleNat% "packed/p451/q.bin"
+def rawB : Nat := angleNat% "packed/p451/b.bin"
+def rawP : Nat := angleNat% "packed/p451/p.bin"
+def rawMu : Nat := angleNat% "packed/p451/mu.bin"
+
+def trial := piece 111 20 102 101 10457657811 rawL rawR rawQ rawB rawP rawMu
+def limits : Band.Limits := ⟨172996837590733064277746943650159877868032542132731418603615251397415982743468162203544946179931626143643400649077137440768,2460991482252589797872993852734929488830653970017227501877951977969917632534243184989910207745469158255290328950882214372036672,2563116259568863485825348847482198568605989637084240737699816321827641430972771969291114837016543715182476627248673947707948919459091227814912⟩
+theorem actual : trial.Checks (limits.errors 703 111) :=
+  Band.sound (u:=trial) (l:=limits) (w:=703) (by native_decide)
+#print axioms actual
+end P451
+
+namespace P450
+def rawL : Nat := angleNat% "packed/p450/l.bin"
+def rawR : Nat := angleNat% "packed/p450/r.bin"
+def rawQ : Nat := angleNat% "packed/p450/q.bin"
+def rawB : Nat := angleNat% "packed/p450/b.bin"
+def rawP : Nat := angleNat% "packed/p450/p.bin"
+def rawMu : Nat := angleNat% "packed/p450/mu.bin"
+
+def trial := piece 111 20 103 102 12804179669 rawL rawR rawQ rawB rawP rawMu
+def limits : Band.Limits := ⟨732245005483088706466567153736652385078631580923502866690482892444872787465180485288184153086840831544359456503536621783040,8696886117989045203934366535572484018232826940939979361522204783173108762134286960565808273042537112118981632797796047558900928,10036018585952857930579276985375191738540843125979772128538817579216601257108649456300911838199154815795571266572643460476493244437336263124992⟩
+theorem actual : trial.Checks (limits.errors 703 111) :=
+  Band.sound (u:=trial) (l:=limits) (w:=703) (by native_decide)
+#print axioms actual
+end P450
+
+namespace P449
+def rawL : Nat := angleNat% "packed/p449/l.bin"
+def rawR : Nat := angleNat% "packed/p449/r.bin"
+def rawQ : Nat := angleNat% "packed/p449/q.bin"
+def rawB : Nat := angleNat% "packed/p449/b.bin"
+def rawP : Nat := angleNat% "packed/p449/p.bin"
+def rawMu : Nat := angleNat% "packed/p449/mu.bin"
+
+def trial := piece 119 22 105 103 15283083266 rawL rawR rawQ rawB rawP rawMu
+def limits : Band.Limits := ⟨1399730452379746871214162495626293512712718470616457110347499518575660733149017526316976447576570676843395948256729009165952,3634428285706902857114852038059536559217978157909754041299003488995687465766695404796826743301951814688591969371810070402498944,32227105813278835119142849230622825728968179744071468529845523132607193634400162290088486376870931591448071032915866355234097021135027650245632⟩
+theorem actual : trial.Checks (limits.errors 703 119) :=
+  Band.sound (u:=trial) (l:=limits) (w:=703) (by native_decide)
+#print axioms actual
+end P449
+
+namespace P448
+def rawL : Nat := angleNat% "packed/p448/l.bin"
+def rawR : Nat := angleNat% "packed/p448/r.bin"
+def rawQ : Nat := angleNat% "packed/p448/q.bin"
+def rawB : Nat := angleNat% "packed/p448/b.bin"
+def rawP : Nat := angleNat% "packed/p448/p.bin"
+def rawMu : Nat := angleNat% "packed/p448/mu.bin"
+
+def trial := piece 119 22 107 105 18537637231 rawL rawR rawQ rawB rawP rawMu
+def limits : Band.Limits := ⟨446219461341796616124531256432957805323635096669505916512820323049109084007969857988354168914578427667850875845150542130944,1425923839431221552327085865249313923876890030781397450620950594927168905116526390865228705460395748593083925398929298249014656,9952254144990106995068843446822988060832203518652443765818108476634198349560939600221229547849908301228096115090295523303339594541663329931776⟩
+theorem actual : trial.Checks (limits.errors 703 119) :=
+  Band.sound (u:=trial) (l:=limits) (w:=703) (by native_decide)
+#print axioms actual
+end P448
+
+namespace P447
+def rawL : Nat := angleNat% "packed/p447/l.bin"
+def rawR : Nat := angleNat% "packed/p447/r.bin"
+def rawQ : Nat := angleNat% "packed/p447/q.bin"
+def rawB : Nat := angleNat% "packed/p447/b.bin"
+def rawP : Nat := angleNat% "packed/p447/p.bin"
+def rawMu : Nat := angleNat% "packed/p447/mu.bin"
+
+def trial := piece 119 24 109 107 22349852014 rawL rawR rawQ rawB rawP rawMu
+def limits : Band.Limits := ⟨1140671266797370567828479337155966262712631984863536755793304651802217168853517402012216457966549179818360415853695594135552,7857395673041729342004779786563969680843467770356328601705433989320231504308115731422292710992922438077629584802135176256408800,33381977077920163065698724215358883925872566292725532594322730240276231923552968540851378951898420081459987728705327213074012637757330757509120⟩
+theorem actual : trial.Checks (limits.errors 703 119) :=
+  Band.sound (u:=trial) (l:=limits) (w:=703) (by native_decide)
+#print axioms actual
+end P447
+
+namespace P446
+def rawL : Nat := angleNat% "packed/p446/l.bin"
+def rawR : Nat := angleNat% "packed/p446/r.bin"
+def rawQ : Nat := angleNat% "packed/p446/q.bin"
+def rawB : Nat := angleNat% "packed/p446/b.bin"
+def rawP : Nat := angleNat% "packed/p446/p.bin"
+def rawMu : Nat := angleNat% "packed/p446/mu.bin"
+
+def trial := piece 127 24 113 109 27140504736 rawL rawR rawQ rawB rawP rawMu
+def limits : Band.Limits := ⟨133841625898195023011495272144697143958188187100718886035604052245887263058741601905246019109720831365001013766781564689920,649666468414189936097373988066433185250156546419958153882698333342602411942535606339410687942522333015783156657962573751282624,12622128969989257687657350655870321393723626020303043325276880612416072361594192466630836651772164417271804888055068753854401945671149431947264⟩
+theorem actual : trial.Checks (limits.errors 703 127) :=
+  Band.sound (u:=trial) (l:=limits) (w:=703) (by native_decide)
+#print axioms actual
+end P446
+
+end MigrationWitness
