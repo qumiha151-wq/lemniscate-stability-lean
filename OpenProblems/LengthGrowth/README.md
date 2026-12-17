@@ -8,7 +8,7 @@ $$
 $$
 这里 $L$ 是由平面坐标的空间导数计算的周长，按完整参数周期计，允许自交。
 
-[中文证明](Research/RotatingFront/SmoothFlowExample.md) · [总定理](LengthGrowth/ActualFlow/SmoothOutcome.lean) · [公理审计](Research/RotatingFront/SmoothFlowExampleVerification.json) · [其他公开问题](../README.md)
+[中文证明](Research/RotatingFront/SmoothFlowExample.md) · [总定理](LengthGrowth/ActualFlow/SmoothOutcome.lean) · [单区间证明](Research/Barrier/README.zh.md) · [公理审计](Research/Barrier/verification.json) · [其他公开问题](../README.md)
 
 ## 所有解的上界
 
@@ -32,14 +32,14 @@ $$
 
 只需一个反例。选择转数零，在四分之一弧上把几何闭合化成一个终点横坐标 $q$。一次校正使 $q(0)=0$，演化方程给出 $q'=-q/2$。先在固定单位区间上对正弦频率分组，用同一不等式反复增阶，光滑后再反射。用一维常微分方程消去切向速度，最后从纯法向方程推出时空联合光滑性。
 
-[初始剖面](Research/RotatingFront/ShortShooting.md)仍使用 64 段有限证书。长期演化不需要数值时间步进。旧稿涉及任意指定转数及拐点个数的更强断言，超出上述总定理的范围。
+[初始剖面](Research/Barrier/README.zh.md)现在用一个完整区间上的 13 个多项式和一条误差不等式验证。[早期的 64 段构造](Research/RotatingFront/ShortShooting.md)保留作对照。长期演化不需要数值时间步进。旧稿涉及任意指定转数及拐点个数的更强断言，超出上述总定理的范围。
 
 ## 独立核验
 
 本目录与其他公开问题的 Lean 工程相互独立。使用项目的 Lean 4.33.1 和清单固定的依赖，在此目录运行
 
 ```sh
-lake build LengthGrowth.AxiomAudit
+lake build LengthGrowth.Barrier.FlowAudit
 ```
 
-上述存在性构造的独立公理审计覆盖 11,272 项声明，允许的三项标准公理是 `propext`、`Classical.choice`、`Quot.sound`。较早版本的进度记录留作对照。
+上述存在性构造的独立公理审计覆盖 7,928 项声明，允许的三项标准公理是 `propext`、`Classical.choice`、`Quot.sound`。较早版本的进度记录留作对照。

@@ -1,6 +1,6 @@
 import LengthGrowth.ActualFlow.ShortTriangular
 import LengthGrowth.ActualFlow.ShortLinearized
-import LengthGrowth.ActualFlow.ShortBalanced
+import LengthGrowth.Barrier.Theorem
 noncomputable section
 open scoped ContDiff
 open Set Real
@@ -72,7 +72,7 @@ theorem exists_stationary_front :
         |a.k s-1| + |a.G s+a.w| +
           ∑ j ∈ Finset.range m, |iteratedDeriv (j+1) a.k s| ≤ C*exp (-(1/8)*s)) ∧
       Localized a := by
-  obtain ⟨a,_,h,lo,hi,_⟩ := exists_balanced_front
+  obtain ⟨a,h,lo,hi⟩ := LengthGrowth.Barrier.exists_front
   exact ⟨a,h,lo,hi,h.stationary,h.left_boundary.1,h.left_boundary.2,
     h.exponential_jet,h.localized⟩
 

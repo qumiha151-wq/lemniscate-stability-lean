@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**长度反例的旋转剖面现在只用一个区间。** 旋转项在误差二次型中抵消，剩下四个交叉乘积满足一个平方和恒等式。同一个半径控制初值变化前后的两类误差。从 13 个多项式到全时光滑、纯法向的闭曲线，完整证明的 719 个模块通过 Lean 编译和内核重放。[中文导读](LengthGrowth/Research/Barrier/README.zh.md) · [英文证明](LengthGrowth/Research/Barrier/Barrier.tex) · [剖面定理](LengthGrowth/LengthGrowth/Barrier/Theorem.lean) · [完整核验](LengthGrowth/LengthGrowth/Barrier/FlowAudit.lean)
+
 **两个点就能证明质心逃逸。** 弧长参数下的投影每走一个单位最多降低一个单位。利用这一点，在半条曲线上观察两个位置，就能证明质心横坐标为 $c(1+4t)^{1/4}$，其中 $c>1/60$。闭合条件改用一组覆盖整个区间的多项式验证。40 个 Lean 模块已通过两次编译，1,097 个声明只用标准公理。[中文导读](CentroidEscape/Research/Intrinsic/README.zh.md) · [十页英文证明](CentroidEscape/Research/Intrinsic/Intrinsic.tex) · [Lean 定理](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) · [原高精度证明](CentroidEscape/Research/Chords/README.zh.md)
 
 **双扭线的谱隙可以在一个固定半周期上求出。** 两条二次型估计和三个守恒量给出了谱隙的精确渐近首项。新证明不需要傅里叶截断，1,270 个声明全部只使用标准公理。[中文导读](LemniscateSpectrum/README.zh.md) · [英文证明](LemniscateSpectrum/LemniscateSpectrum.tex) · [独立 Lean 项目](LemniscateSpectrum/README.md)
@@ -26,7 +28,7 @@
 
 **同一参数域也有有理多项式判据。** 任意转数、任意曲率的有向闭浸入，按平移、旋转、正比例缩放和起点变化取等价类，保留覆盖次数。每个自相似类唯一对应一组五个数。参数域由有理多项式证书和可数个比较刻画，每组可行参数都实现为光滑纯法向流。仅在一列趋近初始时刻的正时刻看到相似像集，已足以推出初值满足自相似方程。[中文导读](SolitonClassification/Research/Parameters/README.zh.md) · [英文证明](SolitonClassification/Research/Parameters/Parameters.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/MomentAnswer.lean) · [核验记录](SolitonClassification/Research/Parameters/verification.json)
 
-**长度增长问题已得到零转数反例。** 存在一条转数为零的光滑闭浸入平面曲线，其自由弹性流满足 $L(t)\sim c\,t^{1/4}\log t$，其中 $c>0$。所以所有闭曲线流都满足四次根上界的说法不成立。[Lean 总定理](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean)包括初始时刻的时空联合光滑性、纯法向速度方程和欧氏周长积分。构造允许自交。原始剖面的有限验证已从 896 段缩为 64 段，后续对整个时间半轴作解析估计。[中文证明](LengthGrowth/Research/RotatingFront/SmoothFlowExample.md) · [独立项目](LengthGrowth/) · [公理核验](LengthGrowth/Research/RotatingFront/SmoothFlowExampleVerification.json)
+**长度增长问题已得到零转数反例。** 存在一条转数为零的光滑闭浸入平面曲线，其自由弹性流满足 $L(t)\sim c\,t^{1/4}\log t$，其中 $c>0$。所以所有闭曲线流都满足四次根上界的说法不成立。[Lean 总定理](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean)包括初始时刻的时空联合光滑性、纯法向速度方程和欧氏周长积分。构造允许自交。原始剖面的有限验证从 896 段、64 段进一步简化成一个完整区间，后续对整个时间半轴作解析估计。[中文证明](LengthGrowth/Research/RotatingFront/SmoothFlowExample.md) · [独立项目](LengthGrowth/) · [公理核验](LengthGrowth/Research/Barrier/verification.json)
 
 **高应力分类的新进展。** 新的[研究稿](SolitonClassification/Research/HighStress/MultiplePass.md)在固定正转数、应力峰值足够大且最低应力满足下界时，推出所有解都具有镜面对称性。由此，在原来的三种形状分类中可以去掉预设的对称性。整体推导仍需同行复核，Lean 已核验若干关键不等式。[中文说明](AnalyticApproach.zh.md)
 

@@ -1,0 +1,485 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\usepackage{tikz}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A single polynomial approximation for the logarithmic growth example}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.16}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\os}{\operatorname{osc}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vz}[1]{\boldsymbol{#1}}
+\newcommand{\g}{\mathsf g}
+\newcommand{\ord}{\mathsf J}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bluebox}[1]{\par\smallskip\noindent\colorbox{teal!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\centering#1\vspace{4pt}}}\par\smallskip}
+\newcommand{\brief}[1]{{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\proofsource}[1]{\par\vfill\noindent{\color{teal}\rule{\linewidth}{0.45pt}}\par
+{\small\sffamily\color{teal}LEAN 4\quad\color{ink}\ttfamily #1}\par}
+\newcommand{\ann}[1]{\par{\small\sffamily\color{teal}#1}\par}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+\setcounter{tocdepth}{1}
+\def\eqn#1{\hyperref[eq:#1]{\textcolor{ink}{(#1)}}}
+\def\sref#1{\hyperref[s:#1]{Section~#1}}
+\def\eqtag#1{\tag{#1}\label{eq:#1}}
+\allowdisplaybreaks[1]
+\newcommand{\topic}[1]{\smallskip\par{\sffamily\bfseries\large\color{teal}#1}\par}
+\newcommand{\topichead}[2]{\par{\sffamily\bfseries\color{accent}#1}\par
+{\sffamily\bfseries\fontsize{21.7}{25}\selectfont\color{ink}#2\par}\smallskip}
+\newcommand{\checkline}[1]{\vfill{\color{teal}\rule{\linewidth}{.4pt}}\par
+{\footnotesize\sffamily\color{teal}Lean\quad{\color{ink}\ttfamily #1}}}
+\newcommand{\src}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/Barrier/#1.lean}{#2}}
+\newcommand{\imag}{\mathcal I}
+\newcommand{\slab}{[0,S]}
+
+\newcommand{\B}[1]{\mathcal B_{#1}}
+\newcommand{\ac}{\mathcal A}
+\newcommand{\mo}{\mathcal M}
+\newcommand{\spin}{\mathcal R}
+\newcommand{\cut}{\chi}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\ub}{\lesssim}
+\newcommand{\norms}[1]{\lvert #1\rvert}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\tfracpow}{\tfrac14}
+\newcommand{\qbox}{\mathcal Q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dob}[1]{\partial^\circ #1}
+\newcommand{\vc}{\mathcal V}
+\newcommand{\pb}[1]{\left(#1\right)}
+\newcommand{\spanT}[2]{{\color{ink}#1}\,\textcolor{teal}{#2}}
+\newcommand{\bign}{\mathsf N}
+\newcommand{\rot}{\mathbf J}
+\newcommand{\grid}{q}
+\newcommand{\bm}{\mathsf m}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\sour}[1]{\src{#1}{#1.lean}}
+\newcommand{\basefile}[1]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/#1.lean}{#1.lean}}
+\newcommand{\si}{\varsigma}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\gr}{\gamma_*}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\cost}{\mu}
+\newcommand{\amp}{\mathfrak a}
+\newcommand{\lin}{\mathsf E}
+\newcommand{\defect}{\varepsilon}
+\newcommand{\bco}{B_0}
+\newcommand{\interval}{[0,48]}
+\begin{document}
+\fontsize{13.5}{17.2}\selectfont
+\topichead{THE LENGTH QUESTION \quad / \quad 01}{A rotating profile for logarithmic growth}
+For a closed plane immersion moving by the free elastic flow
+\[
+  X_t=-\big(k_{ss}+\tfrac12 k^3\big)\nn ,
+\]
+$s$ denotes arclength and $\nn$ the positive quarter-turn of the tangent. Miura and Wheeler asked whether the length can exceed the order $t^{1/4}$ of circles and Bernoulli lemniscates.
+
+\bluebox{There is a smooth solution of turning number zero on $[0,\infty)$ with\\[3pt]
+$\displaystyle \lim_{t\to\infty}\frac{L(t)}{t^{1/4}\log t}=2\cdot 2^{1/4}\omega,\qquad
+ .115035<\omega<.115036.$}
+
+\begin{center}
+\begin{minipage}{.45\linewidth}
+\centering
+\begin{tikzpicture}[x=1.91cm,y=1.91cm]
+\draw[densely dashed,teal!60] (0,0) circle (1);
+\draw[teal,thick] plot coordinates {(0.0000,0.0000) (0.0833,-0.0002) (0.1666,-0.0018) (0.2499,-0.0062) (0.3328,-0.0147) (0.4149,-0.0285) (0.4956,-0.0491) (0.5739,-0.0775) (0.6485,-0.1146) (0.7177,-0.1609) (0.7797,-0.2164) (0.8324,-0.2809) (0.8738,-0.3531) (0.9022,-0.4313) (0.9162,-0.5133) (0.9151,-0.5966) (0.8989,-0.6782) (0.8683,-0.7556) (0.8247,-0.8265) (0.7698,-0.8891) (0.7057,-0.9422) (0.6345,-0.9853) (0.5581,-1.0185) (0.4783,-1.0421) (0.3963,-1.0570) (0.3133,-1.0641) (0.2300,-1.0646) (0.1468,-1.0596) (0.0640,-1.0503) (-0.0184,-1.0379) (-0.1005,-1.0234) (-0.1824,-1.0080) (-0.2643,-0.9928) (-0.3464,-0.9787) (-0.4289,-0.9667) (-0.5117,-0.9579) (-0.5949,-0.9533) (-0.6782,-0.9538) (-0.7613,-0.9602) (-0.8435,-0.9736) (-0.9242,-0.9945) (-1.0023,-1.0235) (-1.0766,-1.0610) (-1.1460,-1.1071) (-1.2090,-1.1616) (-1.2642,-1.2239) (-1.3103,-1.2932) (-1.3460,-1.3684) (-1.3706,-1.4480) (-1.3832,-1.5303) (-1.3836,-1.6135) (-1.3718,-1.6959) (-1.3482,-1.7758) (-1.3135,-1.8515) (-1.2686,-1.9216) (-1.2147,-1.9851) (-1.1529,-2.0409) (-1.0847,-2.0887) (-1.0112,-2.1278) (-0.9337,-2.1584) (-0.8534,-2.1803) (-0.7712,-2.1939) (-0.6880,-2.1993) (-0.6048,-2.1970) (-0.5220,-2.1875) (-0.4403,-2.1713) (-0.3601,-2.1487) (-0.2818,-2.1203) (-0.2056,-2.0866) (-0.1318,-2.0479) (-0.0605,-2.0048) (0.0082,-1.9576) (0.0740,-1.9066) (0.1371,-1.8521) (0.1973,-1.7945) (0.2547,-1.7341) (0.3091,-1.6709) (0.3605,-1.6054) (0.4090,-1.5376) (0.4545,-1.4678) (0.4970,-1.3961) (0.5364,-1.3227) (0.5727,-1.2477) (0.6058,-1.1712) (0.6356,-1.0934) (0.6621,-1.0144) (0.6852,-0.9344) (0.7048,-0.8534) (0.7208,-0.7716) (0.7330,-0.6892) (0.7414,-0.6063) (0.7457,-0.5231) (0.7460,-0.4397) (0.7420,-0.3565) (0.7336,-0.2736) (0.7207,-0.1913) (0.7031,-0.1098) (0.6809,-0.0295) (0.6538,0.0492) (0.6218,0.1262) (0.5849,0.2009) (0.5431,0.2730) (0.4964,0.3420) (0.4449,0.4075) (0.3888,0.4690) (0.3281,0.5261) (0.2631,0.5782) (0.1942,0.6251) (0.1217,0.6661) (0.0460,0.7008) (-0.0324,0.7290) (-0.1130,0.7501) (-0.1951,0.7640) (-0.2782,0.7704) (-0.3615,0.7691) (-0.4443,0.7601) (-0.5259,0.7433) (-0.6055,0.7188) (-0.6824,0.6868) (-0.7559,0.6476) (-0.8252,0.6014) (-0.8898,0.5487) (-0.9489,0.4900) (-1.0020,0.4259) (-1.0487,0.3569) (-1.0886,0.2838) (-1.1212,0.2071) (-1.1464,0.1277) (-1.1640,0.0463) (-1.1738,-0.0364) (-1.1760,-0.1197) (-1.1704,-0.2028) (-1.1573,-0.2851) (-1.1368,-0.3658) (-1.1092,-0.4444) (-1.0747,-0.5203) (-1.0338,-0.5928) (-0.9867,-0.6616) (-0.9340,-0.7261) (-0.8760,-0.7859) (-0.8132,-0.8407) (-0.7462,-0.8901) (-0.6753,-0.9338) (-0.6010,-0.9717) (-0.5240,-1.0035) (-0.4447,-1.0290) (-0.3637,-1.0482) (-0.2813,-1.0610) (-0.1983,-1.0673) (-0.1150,-1.0671) (-0.0319,-1.0605) (0.0504,-1.0475) (0.1314,-1.0283) (0.2108,-1.0028) (0.2879,-0.9714) (0.3624,-0.9341) (0.4339,-0.8913) (0.5018,-0.8431) (0.5659,-0.7898) (0.6256,-0.7317) (0.6807,-0.6692) (0.7307,-0.6026) (0.7755,-0.5323) (0.8146,-0.4587) (0.8478,-0.3823) (0.8748,-0.3035) (0.8956,-0.2228) (0.9098,-0.1407) (0.9174,-0.0578) (0.9183,0.0255) (0.9125,0.1086) (0.8999,0.1910) (0.8806,0.2720) (0.8547,0.3512) (0.8224,0.4280) (0.7838,0.5018) (0.7391,0.5721) (0.6888,0.6385) (0.6330,0.7004) (0.5722,0.7573) (0.5067,0.8089) (0.4372,0.8547) (0.3640,0.8945) (0.2876,0.9278) (0.2087,0.9545) (0.1278,0.9743) (0.0454,0.9871) (-0.0377,0.9927) (-0.1210,0.9912) (-0.2038,0.9826) (-0.2856,0.9668) (-0.3658,0.9441) (-0.4437,0.9145) (-0.5187,0.8784) (-0.5904,0.8360) (-0.6582,0.7876) (-0.7216,0.7335) (-0.7802,0.6743) (-0.8335,0.6103) (-0.8811,0.5419) (-0.9228,0.4698) (-0.9583,0.3944) (-0.9872,0.3163) (-1.0094,0.2360) (-1.0248,0.1541) (-1.0333,0.0712) (-1.0348,-0.0121) (-1.0294,-0.0952) (-1.0170,-0.1776) (-0.9978,-0.2586) (-0.9720,-0.3378) (-0.9396,-0.4146) (-0.9011,-0.4885) (-0.8565,-0.5589) (-0.8064,-0.6254) (-0.7509,-0.6875) (-0.6904,-0.7448) (-0.6255,-0.7970) (-0.5565,-0.8437) (-0.4839,-0.8846) (-0.4082,-0.9193) (-0.3299,-0.9478) (-0.2495,-0.9697) (-0.1676,-0.9850) (-0.0847,-0.9935) (-0.0014,-0.9951) (0.0817,-0.9900) (0.1642,-0.9780) (0.2453,-0.9593) (0.3247,-0.9340) (0.4017,-0.9022) (0.4759,-0.8643) (0.5467,-0.8203) (0.6136,-0.7707) (0.6762,-0.7157) (0.7340,-0.6557) (0.7867,-0.5912) (0.8338,-0.5225) (0.8751,-0.4501) (0.9103,-0.3746) (0.9390,-0.2964) (0.9612,-0.2161) (0.9766,-0.1343) (0.9852,-0.0514) (0.9868,0.0319) (0.9815,0.1150) (0.9692,0.1974) (0.9501,0.2785) (0.9243,0.3577) (0.8920,0.4345) (0.8534,0.5083) (0.8087,0.5787) (0.7583,0.6450) (0.7025,0.7069) (0.6417,0.7638) (0.5764,0.8155) (0.5070,0.8616) (0.4339,0.9016) (0.3578,0.9354) (0.2791,0.9627) (0.1983,0.9833) (0.1162,0.9971) (0.0332,1.0039) (-0.0502,1.0038) (-0.1332,0.9967) (-0.2153,0.9827) (-0.2959,0.9619) (-0.3746,0.9344) (-0.4506,0.9004) (-0.5236,0.8602) (-0.5930,0.8140) (-0.6582,0.7622) (-0.7189,0.7052) (-0.7747,0.6433) (-0.8250,0.5769) (-0.8697,0.5066) (-0.9084,0.4328) (-0.9408,0.3561) (-0.9667,0.2769) (-0.9859,0.1958) (-0.9984,0.1134) (-1.0039,0.0303) (-1.0025,-0.0530) (-0.9942,-0.1359) (-0.9790,-0.2178) (-0.9571,-0.2982) (-0.9286,-0.3764) (-0.8937,-0.4521) (-0.8526,-0.5246)};
+\fill[accent] (0,0) circle (1.35pt);
+\draw[accent,->] (0,0)--(.43,-.04);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}
+{\sffamily\bfseries\color{teal}The generating arc}\par
+The arc leaves the origin and winds towards a unit circle. It supplies a transition from signed curvature $-1$ to $1$ by reflection. The angular velocity $\omega$ also determines how much arclength the transition produces.
+\par{\small\color{ink}Illustration from the trial solution for $0\le s\le24$.}
+\end{minipage}
+\end{center}
+
+\topic{Scope of this proof}
+We give a new construction of the entire rotating profile using one polynomial approximation on $[0,48]$. A scalar differential inequality controls all shooting errors. The passage to a closed flow uses the previously verified evolution theorem described on page 3. The Lean target checks the composition, including the pure normal parametrization.
+\checkline{\sour{Theorem}\qquad\basefile{SmoothOutcome}\qquad\sour{FlowAudit}}
+\newpage
+\topichead{GEOMETRY \quad / \quad 02}{The primitive in the rotating frame}
+Consider
+\[
+ k'=p,\quad p'=F-k^3/2,\quad F'=kG+\alpha,\quad G'=\beta-kF .
+\]
+Write $T=e^{i\theta}$ with $\theta'=k$. If $F(0)=G(0)=0$, differentiation and integration give
+\bluebox{$\displaystyle (T(F+iG))'=(\alpha+i\beta)T,\qquad
+ (\alpha+i\beta)X=T(F+iG),\quad X(s)=\int_0^s T(r)\,\dd r.$}
+This identity recovers position without integrating oscillatory tangents. The same system at $\alpha=0$ describes expanding arcs without rotation. Here $(\alpha,\beta)=(\omega,1/2)$ and the equilibrium at $k=1$ has $F=1/2$, $G=-\omega$. Thus $X+iT$ tends to zero at the positive end. In the moving frame its modulus is precisely
+\[
+ \frac{|(F-1/2)+i(G+\omega)|}{|\omega+i/2|}.
+\]
+Also $-F''-k^2 F+G k'+k/2=0$ by differentiating the third equation.
+
+\topic{The profile we will construct}
+Denote its curvature by $K$. The functions $K,F,G$ are odd and $p$ is even. With $X_0=(K-1,p,F-1/2,G+\omega)$ we will show
+\[
+ \|X_0(s)\|_\infty\le 1.2\cdot10^{-5}e^{-(s-48)/5},\qquad s\ge48.
+\]
+\begin{center}
+\begin{tikzpicture}[x=.58cm,y=.82cm]
+\draw[ink!35,->] (0,0) -- (24.5,0) node[right] {$s$};
+\draw[ink!35] (0,-2.25) -- (0,1.9);
+\draw[teal!50,densely dashed] (0,1)--(24,1);
+\foreach \u in {6,12,18,24} \node[below,scale=.78] at (\u,-1.14) {$\u$};
+\foreach \v in {-2,1} \node[left,scale=.8] at (0,\v) {$\v$};
+\draw[teal,thick] plot coordinates {(0.0000,-0.0000) (0.0833,-0.1981) (0.1667,-0.3961) (0.2500,-0.5938) (0.3333,-0.7905) (0.4167,-0.9853) (0.5000,-1.1766) (0.5833,-1.3621) (0.6667,-1.5389) (0.7500,-1.7033) (0.8333,-1.8510) (0.9167,-1.9776) (1.0000,-2.0786) (1.0833,-2.1503) (1.1667,-2.1896) (1.2500,-2.1952) (1.3333,-2.1672) (1.4167,-2.1073) (1.5000,-2.0186) (1.5833,-1.9053) (1.6667,-1.7720) (1.7500,-1.6235) (1.8333,-1.4642) (1.9167,-1.2981) (2.0000,-1.1284) (2.0833,-0.9577) (2.1667,-0.7878) (2.2500,-0.6201) (2.3333,-0.4553) (2.4167,-0.2940) (2.5000,-0.1362) (2.5833,0.0180) (2.6667,0.1686) (2.7500,0.3157) (2.8333,0.4593) (2.9167,0.5992) (3.0000,0.7353) (3.0833,0.8671) (3.1667,0.9939) (3.2500,1.1151) (3.3333,1.2295) (3.4167,1.3360) (3.5000,1.4335) (3.5833,1.5205) (3.6667,1.5960) (3.7500,1.6588) (3.8333,1.7081) (3.9167,1.7432) (4.0000,1.7641) (4.0833,1.7707) (4.1667,1.7638) (4.2500,1.7443) (4.3333,1.7133) (4.4167,1.6724) (4.5000,1.6232) (4.5833,1.5672) (4.6667,1.5062) (4.7500,1.4416) (4.8333,1.3748) (4.9167,1.3072) (5.0000,1.2398) (5.0833,1.1735) (5.1667,1.1090) (5.2500,1.0470) (5.3333,0.9878) (5.4167,0.9317) (5.5000,0.8791) (5.5833,0.8301) (5.6667,0.7846) (5.7500,0.7429) (5.8333,0.7047) (5.9167,0.6702) (6.0000,0.6392) (6.0833,0.6117) (6.1667,0.5876) (6.2500,0.5667) (6.3333,0.5490) (6.4167,0.5343) (6.5000,0.5226) (6.5833,0.5138) (6.6667,0.5077) (6.7500,0.5043) (6.8333,0.5035) (6.9167,0.5050) (7.0000,0.5090) (7.0833,0.5152) (7.1667,0.5235) (7.2500,0.5339) (7.3333,0.5463) (7.4167,0.5605) (7.5000,0.5764) (7.5833,0.5940) (7.6667,0.6130) (7.7500,0.6335) (7.8333,0.6552) (7.9167,0.6781) (8.0000,0.7019) (8.0833,0.7266) (8.1667,0.7521) (8.2500,0.7781) (8.3333,0.8044) (8.4167,0.8311) (8.5000,0.8577) (8.5833,0.8843) (8.6667,0.9106) (8.7500,0.9364) (8.8333,0.9616) (8.9167,0.9859) (9.0000,1.0093) (9.0833,1.0314) (9.1667,1.0523) (9.2500,1.0717) (9.3333,1.0895) (9.4167,1.1056) (9.5000,1.1199) (9.5833,1.1323) (9.6667,1.1428) (9.7500,1.1513) (9.8333,1.1578) (9.9167,1.1624) (10.0000,1.1650) (10.0833,1.1658) (10.1667,1.1648) (10.2500,1.1622) (10.3333,1.1579) (10.4167,1.1522) (10.5000,1.1452) (10.5833,1.1371) (10.6667,1.1279) (10.7500,1.1179) (10.8333,1.1072) (10.9167,1.0959) (11.0000,1.0843) (11.0833,1.0723) (11.1667,1.0603) (11.2500,1.0483) (11.3333,1.0364) (11.4167,1.0247) (11.5000,1.0134) (11.5833,1.0025) (11.6667,0.9921) (11.7500,0.9822) (11.8333,0.9730) (11.9167,0.9645) (12.0000,0.9566) (12.0833,0.9495) (12.1667,0.9432) (12.2500,0.9376) (12.3333,0.9329) (12.4167,0.9289) (12.5000,0.9256) (12.5833,0.9232) (12.6667,0.9215) (12.7500,0.9205) (12.8333,0.9202) (12.9167,0.9206) (13.0000,0.9216) (13.0833,0.9232) (13.1667,0.9254) (13.2500,0.9281) (13.3333,0.9312) (13.4167,0.9348) (13.5000,0.9388) (13.5833,0.9431) (13.6667,0.9476) (13.7500,0.9524) (13.8333,0.9574) (13.9167,0.9625) (14.0000,0.9677) (14.0833,0.9730) (14.1667,0.9782) (14.2500,0.9833) (14.3333,0.9884) (14.4167,0.9934) (14.5000,0.9981) (14.5833,1.0027) (14.6667,1.0070) (14.7500,1.0111) (14.8333,1.0148) (14.9167,1.0183) (15.0000,1.0214) (15.0833,1.0242) (15.1667,1.0266) (15.2500,1.0287) (15.3333,1.0304) (15.4167,1.0317) (15.5000,1.0327) (15.5833,1.0334) (15.6667,1.0337) (15.7500,1.0337) (15.8333,1.0333) (15.9167,1.0327) (16.0000,1.0318) (16.0833,1.0307) (16.1667,1.0293) (16.2500,1.0277) (16.3333,1.0259) (16.4167,1.0240) (16.5000,1.0220) (16.5833,1.0198) (16.6667,1.0176) (16.7500,1.0153) (16.8333,1.0130) (16.9167,1.0107) (17.0000,1.0084) (17.0833,1.0061) (17.1667,1.0039) (17.2500,1.0017) (17.3333,0.9997) (17.4167,0.9977) (17.5000,0.9959) (17.5833,0.9941) (17.6667,0.9925) (17.7500,0.9911) (17.8333,0.9898) (17.9167,0.9886) (18.0000,0.9876) (18.0833,0.9868) (18.1667,0.9861) (18.2500,0.9856) (18.3333,0.9852) (18.4167,0.9850) (18.5000,0.9849) (18.5833,0.9849) (18.6667,0.9851) (18.7500,0.9854) (18.8333,0.9858) (18.9167,0.9863) (19.0000,0.9870) (19.0833,0.9877) (19.1667,0.9884) (19.2500,0.9893) (19.3333,0.9902) (19.4167,0.9911) (19.5000,0.9921) (19.5833,0.9931) (19.6667,0.9941) (19.7500,0.9951) (19.8333,0.9962) (19.9167,0.9972) (20.0000,0.9981) (20.0833,0.9991) (20.1667,1.0000) (20.2500,1.0009) (20.3333,1.0017) (20.4167,1.0025) (20.5000,1.0032) (20.5833,1.0038) (20.6667,1.0044) (20.7500,1.0049) (20.8333,1.0054) (20.9167,1.0058) (21.0000,1.0061) (21.0833,1.0063) (21.1667,1.0065) (21.2500,1.0066) (21.3333,1.0066) (21.4167,1.0066) (21.5000,1.0065) (21.5833,1.0064) (21.6667,1.0062) (21.7500,1.0060) (21.8333,1.0057) (21.9167,1.0054) (22.0000,1.0050) (22.0833,1.0047) (22.1667,1.0043) (22.2500,1.0038) (22.3333,1.0034) (22.4167,1.0030) (22.5000,1.0025) (22.5833,1.0021) (22.6667,1.0016) (22.7500,1.0012) (22.8333,1.0008) (22.9167,1.0003) (23.0000,0.9999) (23.0833,0.9996) (23.1667,0.9992) (23.2500,0.9989) (23.3333,0.9985) (23.4167,0.9983) (23.5000,0.9980) (23.5833,0.9978) (23.6667,0.9976) (23.7500,0.9974) (23.8333,0.9973) (23.9167,0.9972) (24.0000,0.9971)};
+\draw[accent,thick] plot coordinates {(0.0000,0.0000) (0.0833,0.0417) (0.1667,0.0837) (0.2500,0.1262) (0.3333,0.1693) (0.4167,0.2125) (0.5000,0.2554) (0.5833,0.2969) (0.6667,0.3354) (0.7500,0.3690) (0.8333,0.3955) (0.9167,0.4126) (1.0000,0.4184) (1.0833,0.4117) (1.1667,0.3921) (1.2500,0.3607) (1.3333,0.3194) (1.4167,0.2712) (1.5000,0.2196) (1.5833,0.1682) (1.6667,0.1199) (1.7500,0.0774) (1.8333,0.0424) (1.9167,0.0159) (2.0000,-0.0015) (2.0833,-0.0097) (2.1667,-0.0091) (2.2500,0.0001) (2.3333,0.0174) (2.4167,0.0424) (2.5000,0.0746) (2.5833,0.1137) (2.6667,0.1593) (2.7500,0.2110) (2.8333,0.2682) (2.9167,0.3302) (3.0000,0.3960) (3.0833,0.4644) (3.1667,0.5337) (3.2500,0.6020) (3.3333,0.6669) (3.4167,0.7256) (3.5000,0.7753) (3.5833,0.8129) (3.6667,0.8356) (3.7500,0.8413) (3.8333,0.8280) (3.9167,0.7951) (4.0000,0.7427) (4.0833,0.6722) (4.1667,0.5857) (4.2500,0.4862) (4.3333,0.3772) (4.4167,0.2624) (4.5000,0.1454) (4.5833,0.0296) (4.6667,-0.0821) (4.7500,-0.1876) (4.8333,-0.2849) (4.9167,-0.3731) (5.0000,-0.4515) (5.0833,-0.5198) (5.1667,-0.5783) (5.2500,-0.6272) (5.3333,-0.6673) (5.4167,-0.6991) (5.5000,-0.7234) (5.5833,-0.7409) (5.6667,-0.7523) (5.7500,-0.7583) (5.8333,-0.7596) (5.9167,-0.7567) (6.0000,-0.7502) (6.0833,-0.7405) (6.1667,-0.7281) (6.2500,-0.7134) (6.3333,-0.6966) (6.4167,-0.6781) (6.5000,-0.6581) (6.5833,-0.6369) (6.6667,-0.6147) (6.7500,-0.5915) (6.8333,-0.5677) (6.9167,-0.5432) (7.0000,-0.5183) (7.0833,-0.4930) (7.1667,-0.4675) (7.2500,-0.4418) (7.3333,-0.4159) (7.4167,-0.3901) (7.5000,-0.3642) (7.5833,-0.3384) (7.6667,-0.3128) (7.7500,-0.2874) (7.8333,-0.2622) (7.9167,-0.2373) (8.0000,-0.2128) (8.0833,-0.1887) (8.1667,-0.1651) (8.2500,-0.1421) (8.3333,-0.1198) (8.4167,-0.0982) (8.5000,-0.0775) (8.5833,-0.0577) (8.6667,-0.0390) (8.7500,-0.0215) (8.8333,-0.0052) (8.9167,0.0096) (9.0000,0.0229) (9.0833,0.0346) (9.1667,0.0445) (9.2500,0.0527) (9.3333,0.0590) (9.4167,0.0633) (9.5000,0.0658) (9.5833,0.0662) (9.6667,0.0648) (9.7500,0.0615) (9.8333,0.0564) (9.9167,0.0496) (10.0000,0.0413) (10.0833,0.0316) (10.1667,0.0206) (10.2500,0.0087) (10.3333,-0.0041) (10.4167,-0.0176) (10.5000,-0.0315) (10.5833,-0.0457) (10.6667,-0.0600) (10.7500,-0.0741) (10.8333,-0.0880) (10.9167,-0.1015) (11.0000,-0.1144) (11.0833,-0.1266) (11.1667,-0.1382) (11.2500,-0.1488) (11.3333,-0.1586) (11.4167,-0.1675) (11.5000,-0.1754) (11.5833,-0.1823) (11.6667,-0.1882) (11.7500,-0.1932) (11.8333,-0.1972) (11.9167,-0.2003) (12.0000,-0.2024) (12.0833,-0.2037) (12.1667,-0.2042) (12.2500,-0.2039) (12.3333,-0.2029) (12.4167,-0.2013) (12.5000,-0.1990) (12.5833,-0.1961) (12.6667,-0.1928) (12.7500,-0.1889) (12.8333,-0.1847) (12.9167,-0.1801) (13.0000,-0.1753) (13.0833,-0.1702) (13.1667,-0.1648) (13.2500,-0.1594) (13.3333,-0.1538) (13.4167,-0.1482) (13.5000,-0.1426) (13.5833,-0.1370) (13.6667,-0.1315) (13.7500,-0.1262) (13.8333,-0.1209) (13.9167,-0.1159) (14.0000,-0.1111) (14.0833,-0.1065) (14.1667,-0.1022) (14.2500,-0.0982) (14.3333,-0.0945) (14.4167,-0.0912) (14.5000,-0.0882) (14.5833,-0.0856) (14.6667,-0.0834) (14.7500,-0.0816) (14.8333,-0.0801) (14.9167,-0.0790) (15.0000,-0.0783) (15.0833,-0.0780) (15.1667,-0.0780) (15.2500,-0.0784) (15.3333,-0.0790) (15.4167,-0.0800) (15.5000,-0.0813) (15.5833,-0.0828) (15.6667,-0.0846) (15.7500,-0.0865) (15.8333,-0.0887) (15.9167,-0.0909) (16.0000,-0.0933) (16.0833,-0.0958) (16.1667,-0.0984) (16.2500,-0.1010) (16.3333,-0.1036) (16.4167,-0.1062) (16.5000,-0.1087) (16.5833,-0.1112) (16.6667,-0.1136) (16.7500,-0.1159) (16.8333,-0.1180) (16.9167,-0.1201) (17.0000,-0.1220) (17.0833,-0.1237) (17.1667,-0.1253) (17.2500,-0.1267) (17.3333,-0.1279) (17.4167,-0.1290) (17.5000,-0.1299) (17.5833,-0.1306) (17.6667,-0.1312) (17.7500,-0.1315) (17.8333,-0.1317) (17.9167,-0.1318) (18.0000,-0.1317) (18.0833,-0.1314) (18.1667,-0.1311) (18.2500,-0.1306) (18.3333,-0.1300) (18.4167,-0.1292) (18.5000,-0.1284) (18.5833,-0.1276) (18.6667,-0.1266) (18.7500,-0.1256) (18.8333,-0.1246) (18.9167,-0.1235) (19.0000,-0.1224) (19.0833,-0.1213) (19.1667,-0.1201) (19.2500,-0.1190) (19.3333,-0.1179) (19.4167,-0.1169) (19.5000,-0.1158) (19.5833,-0.1148) (19.6667,-0.1139) (19.7500,-0.1130) (19.8333,-0.1122) (19.9167,-0.1114) (20.0000,-0.1107) (20.0833,-0.1101) (20.1667,-0.1095) (20.2500,-0.1090) (20.3333,-0.1086) (20.4167,-0.1083) (20.5000,-0.1080) (20.5833,-0.1079) (20.6667,-0.1078) (20.7500,-0.1077) (20.8333,-0.1078) (20.9167,-0.1079) (21.0000,-0.1080) (21.0833,-0.1082) (21.1667,-0.1085) (21.2500,-0.1088) (21.3333,-0.1092) (21.4167,-0.1095) (21.5000,-0.1100) (21.5833,-0.1104) (21.6667,-0.1109) (21.7500,-0.1114) (21.8333,-0.1118) (21.9167,-0.1123) (22.0000,-0.1128) (22.0833,-0.1133) (22.1667,-0.1138) (22.2500,-0.1143) (22.3333,-0.1148) (22.4167,-0.1152) (22.5000,-0.1156) (22.5833,-0.1160) (22.6667,-0.1164) (22.7500,-0.1167) (22.8333,-0.1170) (22.9167,-0.1173) (23.0000,-0.1175) (23.0833,-0.1177) (23.1667,-0.1179) (23.2500,-0.1180) (23.3333,-0.1181) (23.4167,-0.1182) (23.5000,-0.1183) (23.5833,-0.1183) (23.6667,-0.1183) (23.7500,-0.1182) (23.8333,-0.1181) (23.9167,-0.1180) (24.0000,-0.1179)};
+\node[teal] at (21,1.67) {$K$};
+\node[accent] at (21,-.7) {$G$};
+\end{tikzpicture}
+\end{center}
+{\small Trial values. The convergence estimate uses the tail equation on page 11.}
+\checkline{\basefile{RotatingBalance}\qquad\basefile{ShortCurve}\qquad\sour{Tail}}
+\newpage
+\topichead{FROM THE PROFILE TO A LOOP \quad / \quad 03}{Where the logarithm comes from}
+Here is the evolution result used in the argument. It takes a profile as on page 2 with $-2.377542<p(0)<-2.377541$ and the frequency on page 1. For all sufficiently large initial quarter-lengths $R$ the construction gives a closed, four-piece solution in rescaled time $\tau$, with quarter-length $\ell$ satisfying
+\[
+ \ell'=-G[k](\ell),\qquad
+ G[k](s)=\int_0^s \big(\tfrac12-k(k''+k^3/2)\big)\,\dd r,\qquad
+ \ell(\tau)-\omega\tau\longrightarrow b\in\R .
+\]
+The positive quarter has mixed end conditions $k(0)=k''(0)=0$ and $k'(\ell)=k'''(\ell)=0$. Its tangent angle is fixed relative to the right endpoint by $\theta(s)=-\int_s^\ell k$. Closure requires the single condition $\int_0^\ell\cos\theta\,\dd s=0$.
+
+\topic{What the evolution proof supplies}
+A cutoff replaces the far part of $K$ by $1$. The construction solves for a decaying correction and a bounded change of length. It imposes the position condition initially and propagates it by the velocity equation. The endpoint conditions allow smooth reflections. A periodic change of labels eliminates the tangential velocity. Restarting at a positive time gives joint smoothness including the new initial slice.
+
+\topic{Return to physical units}
+For a fixed $\delta>0$ determined by the restart, the physical length is
+\[
+ L(t)=4(\delta+2t)^{1/4}\,\ell\big(\tfrac12\log(\delta+2t)\big).
+\]
+The scale divided by $t^{1/4}$ tends to $2^{1/4}$, and $\tau/\log t$ tends to $1/2$. This proves the asserted limit. The remaining pages establish the required profile independently of the evolution argument.
+\checkline{\basefile{BellOutcome}\quad\basefile{PassOutcome}\quad\basefile{PureCurve}\quad\basefile{SmoothOutcome}}
+\newpage
+\topichead{THE ERROR ESTIMATE \quad / \quad 04}{A quadratic form for both types of arcs}
+At a trial point $Y=(k,p,F,G)$ let $A$ be the derivative of the four active equations with respect to these four variables. For $a>0$ write
+\[
+ x=(a e_k,e_p,a e_F,a e_G),\qquad M(e)=|x|_2^2,\qquad
+ D=a-\frac{3k^2}{2a}.
+\]
+Use the associated inner product. Rotation in the last two coordinates contributes zero and
+\[
+ \ip{e}{Ae}_M
+ =D x_1x_2+Gx_1x_3-Fx_1x_4+a^{-1}x_2x_3 .
+\]
+The coefficients $\alpha,\beta$ do not occur. The four products on the right form a vector $v$ satisfying $3|v|_2^2\le M^2$. Indeed put $b=x_1^2$, $c=x_2^2+x_4^2$ and $d=x_3^2$. Then
+\[
+ 2(M^2-3|v|_2^2)=(b-c)^2+(b-d)^2+(c-d)^2+6x_3^2x_4^2.
+\]
+Equality is possible with $x_1=x_2=x_3$ and $x_4=0$.
+
+\topic{A polynomial growth rate}
+Apply Cauchy--Schwarz followed by the elementary inequality
+$AB\le u A^2+B^2/(4u)$ with $u>0$. We obtain
+\[
+ \ip{e}{Ae}_M\le
+ \left(\frac u3+\frac{D^2+G^2+F^2+a^{-2}}{4u}\right) M(e).
+\]
+The choice $a=3/2$, $u=1$ used in the formal proof gives
+\bluebox{$\displaystyle \mu(Y)=\tfrac13+\tfrac19+
+   \tfrac14\big((\tfrac32-k^2)^2+F^2+G^2\big).$}
+It also gives $\|e\|_\infty\le\sqrt{M(e)}$ and
+$|\ip{e}{z}_M|\le 8\sqrt{M(e)}\|z\|_\infty$. These estimates require no diagonalization along the orbit.
+\checkline{\sour{Metric}\qquad\sour{Comparison}}
+\newpage
+\topichead{THE SHOOTING SQUARE \quad / \quad 05}{One interval for the orbit and its variations}
+Let $f$ denote the five-component field on page 2 with $\alpha=\omega$, $\beta=1/2$ and $\omega'=0$. Use the maximum norm unless specified. Write $q_0=2^{128}$ and take
+\begin{align*}
+ q_0\bar p&=-809035527403023281106366189113116557190,\\
+ q_0\bar\omega&=39144488583636033607224698318675318085.
+\end{align*}
+The initial data are $Y(0)+W(0)\xi$, where the arguments here are arclengths and
+\[
+ Y(0)=(0,\bar p,0,0,\bar\omega),\qquad
+ W(0)=2^{-40}
+ \begin{pmatrix}
+ 0&0\\-33079&-1691909\\0&0\\0&0\\-1473659&-181365
+ \end{pmatrix}.
+\]
+The shooting square is $\|\xi\|_\infty\le\gamma=3\cdot10^{-8}$. It changes both initial parameters by less than $10^{-13}$.
+
+\topic{A change of independent variable}
+Parametrize $0\le s\le48$ by $-2\le x\le2$ using
+\[
+ s=16+12x+2x^2,\qquad h=\frac{\dd s}{\dd x}=12+4x\ge4.
+\]
+The arc $Y$ and the two columns of $W$ are polynomials in $x$ with constant fifth coordinates. Write $S$ for the sum of squares of the eight entries of the first four rows of $W$. With $\ee=10^{-24}$, the finite tests on pages 8--9 give, componentwise,
+\[
+ |Y_x-h f(Y)|\le\ee,\qquad |W_x-h f'(Y)W|\le\ee .
+\]
+Each active component of the polynomials has magnitude at most $8$. Only the stated inequalities and endpoint data will be needed.
+\checkline{\sour{Time}\qquad\sour{Equations}\qquad\sour{Endpoints}}
+\newpage
+\topichead{A SCALAR BARRIER \quad / \quad 06}{One inequality for the two error bounds}
+A final polynomial $r(x)$ satisfies $r(-2)>0$, $r(2)<10^{-9}$ and
+\[
+ \left|r_x-h\left((\mu+.001)r+1024\gamma^2 S+4\ee\right)\right|\le\ee .
+\]
+This implies $r_x>0$ wherever $r\ge0$, hence $0<r<10^{-9}$ throughout. Put $d=\gamma\sqrt{2S}+r$. We have $S\le512$, $d<.1$ and
+\[
+ 200d^2\le800\gamma^2 S+400r^2\le1024\gamma^2 S+.001r .
+\]
+As $h\ge4$, the barrier therefore satisfies
+\bluebox{$\displaystyle h\mu r+8\big(\tfrac32\ee+25h d^2\big)<r_x.$}
+
+\topic{Why the same radius will suffice twice}
+The fifth coordinate of an exact trajectory agrees identically with that of the affine trial $Y+W\xi$. If the active increment from $Y$ is $v$, the nonlinear remainder after linearization at $Y$ is
+\[
+ N(v)=\left(0,-\tfrac32kv_1^2-\tfrac12v_1^3,\ v_1v_4,\ -v_1v_3\right).
+\]
+For $\|v\|_\infty,\|w\|_\infty\le d$,
+\[
+ \|N(v)-N(w)\|_\infty
+ \le25d\,\|v-w\|_\infty,
+\]
+since $3|k|d+\tfrac32d^2\le25d$. This bound with $w=0$ controls a single orbit. For a pair it controls the difference divided by the parameter separation, with the same coefficient. We need only bound both increments and their divided difference by $d$.
+\checkline{\sour{Contact}\qquad\sour{Cubic}\qquad\sour{Barrier}}
+\newpage
+\topichead{COMPARISON \quad / \quad 07}{Controlling all exact trajectories}
+Let $y_\xi$ solve the initial value problem and denote the first four components of $y_\xi-Y-W\xi$ by $e_\xi$. For a pair $\xi\ne\zeta$ put $\sigma=\|\xi-\zeta\|_\infty/\gamma$. We prove
+\[
+ \sqrt{M(e_\xi)}<r,\qquad
+ \sqrt{M((e_\xi-e_\zeta)/\sigma)}<r .
+\]
+Both errors start at zero. For the first, let $v_\xi$ be the active part of $y_\xi-Y$. Up to and including first contact we have
+$\|v_\xi\|_\infty\le\gamma\sqrt{2S}+r=d$. The exact defect equation is
+\[
+ (e_\xi)_x=h A e_\xi+h N(v_\xi)-D_Y-D_W\xi ,
+\]
+where $D_Y,D_W$ are the active defects on page 5. Their combined contribution is bounded by $(1+2\gamma)\ee<3\ee/2$.
+
+\topic{The inward inequality}
+At a first contact, pages 4 and 6 give
+\[
+ \tfrac12(M(e_\xi))_x\le h\mu r^2+
+ 8r\big(\tfrac32\ee+25hd^2\big)<rr_x .
+\]
+This contradicts the left derivative inequality at contact. Boundedness and local existence for the polynomial field give continuation to $s=48$.
+
+With both individual bounds now available, argue by first contact for the divided difference $E=(e_\xi-e_\zeta)/\sigma$. Up to this contact,
+$\|(v_\xi-v_\zeta)/\sigma\|_\infty\le d$. The central defect cancels, the other costs at most $2\gamma\ee$, and the nonlinear difference costs at most $25hd^2$. The same strict inequality applies.
+
+\topic{A consequence at the right endpoint}
+Both $\sup_\xi\|e_\xi\|_\infty$ and $\sup_{\xi\ne\zeta}\|E\|_\infty$ are below $10^{-9}$ there. In particular the ordinary Lipschitz bound is $1/30$.
+\checkline{\sour{Perturbations}\qquad\sour{Comparison}\qquad\sour{Arclength}}
+\newpage
+\topichead{THE FINITE TESTS \quad / \quad 08}{Integer data for functions on an interval}
+Write $z=e^{i(\pi-u)}$, $x=z+z^{-1}$, $0\le u\le\pi$. Each row in \sour{Coefficients} defines a polynomial
+\[
+ y(x)=q^{-1}\sum_{j=0}^m a_j(z^j+z^{-j}),\qquad
+ q=2^{129},\quad m\le N=576.
+\]
+The constant term is doubled. The four $Y$ rows have degree at most $576$, the eight $W$ rows at most $464$, and the radius at most $352$. Together there are $6\,381$ integers. The three extra integers encode the constant frequencies in units of $q^{-1}$. Each row has $\sum|a_j|\le4q$.
+
+\topic{Two numerators with the same center}
+Multiplying by $qz^N$ gives reciprocal integer polynomials for $y$ and $y_x$. For the latter the result is
+\[
+ z^N\sum_{j=1}^m j a_j
+   (z^{1-j}+z^{3-j}+\cdots+z^{j-1}).
+\]
+This follows by differentiating with respect to $z$ and dividing by $1-z^{-2}$. The resulting polynomial identity extends to both endpoints. The coefficient masses are at most $8q$ and $4qN^2\le 2^{22}q$.
+
+\topic{Endpoint checks}
+The left and right values are $2\sum_j(-1)^j a_j/q$ and $2\sum_j a_j/q$. These give the initial conditions on page 5, both inequalities for the radius and the terminal data on page 10. In Lean the actual comparison is performed in $u$. Every derivative picks up the same factor $2\sin u$. The scalar comparison lemma allows that factor to vanish at the ends.
+\checkline{\sour{Harmonics}\qquad\sour{Coefficients}\qquad\sour{Endpoints}\qquad\sour{Contact}}
+\newpage
+\topichead{THE FINITE TESTS \quad / \quad 09}{One square gives the sum of squares}
+For a defect $\Delta$ on page 5 or 6, take $P=d z^n\Delta$ with the following parameters.
+\begin{center}
+\begin{tabular}{lccr}
+\toprule
+Equation& Center $n$ & Denominator $d$ & Rows\\
+\midrule
+Central and linearized & $4N$ & $2q^3$ & 12\\
+Radius & $6N$ & $9\cdot10^{24}q^5$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each $P$ is integral and reciprocal about $n$. Its coefficient mass $m(P)$ satisfies $m(P)^2<B/2$ for $B=2^{1664}$. This follows directly from page 8 by adding masses for sums and multiplying them for products. For example, before clearing the denominator the derivative has mass at most $2^{22}$, $h$ has mass $20$, and the right side inside the parentheses on page 6 has mass below $2^{14}$. Thus $m(P)<2^{23}d$ suffices in both cases.
+
+\topic{Exact evaluation}
+Write $P=\sum_{j=0}^{2n}p_j z^j$. Reciprocity and the mass bound give
+\[
+ \sum_j p_j^2=[z^{2n}]P^2=
+ \left\lfloor\frac{P(B)^2+B^{2n}/2}{B^{2n}}\right\rfloor \bmod B .
+\]
+Terms below the center of $P^2$ contribute an absolute value below $1/2$ after division. Higher terms contribute multiples of $B$. The middle coefficient is nonnegative and below $B/2$.
+
+For all thirteen rows the integer test gives $10^{56}\sum p_j^2\le d^2$. Thus on the unit circle $|\Delta|\le(2n+1)10^{-28}\le10^{-24}$. The test covers the whole interval. A second implementation multiplies the arrays by ordinary integer convolution.
+\checkline{\sour{Witness}\quad\sour{State}\quad\sour{DirectionA}\quad\sour{DirectionB}\quad\sour{Barrier}}
+\newpage
+\topichead{THE MATCHING PLANE \quad / \quad 10}{Two scalar conditions at arclength 48}
+For a state $y$ use the four-coordinate displacement
+$X_0(y)=(k-1,p,F-1/2,G+\omega)$ and let $J$ be its linear part. Take
+\[
+ B_0=10^{-5}
+ \begin{pmatrix}
+ -18162&57913&100000&0\\
+ -87855&-51701&0&100000
+ \end{pmatrix}.
+\]
+At $s=48$ the endpoint sums on page 8 give the following rational inequalities in the maximum norm and its induced matrix norm.
+\begin{align*}
+ \|X_0(Y)\|&\le3.5\cdot10^{-6},&
+ \|B_0 X_0(Y)\|&\le10^{-10},\\
+ \|W\|&\le2,&
+ \|I-B_0JW\|&\le10^{-3}.
+\end{align*}
+The last row of $W$ has norm at most $1$. Put $x_\xi=X_0(y_\xi(48))$, $z_\xi=\omega_\xi-\bar\omega$. For parameter-dependent data, brackets denote the supremum of the norm of a difference divided by $\sigma$ on page 7. Since $\|J\|=2$ and the error has fifth component zero,
+\[
+ \|x_\xi\|\le3.7\cdot10^{-6},\quad [x]\le1.21\cdot10^{-7},
+ \qquad |z_\xi|,[z]\le\gamma.
+\]
+
+\topic{The equation beyond the section}
+For fixed $z$ the variable $u=X_0(y)$ satisfies $u'=Au+g(u,z)$ where
+\[
+ A=\begin{pmatrix}
+ 0&1&0&0\\-3/2&0&1&0\\-\bar\omega&0&0&1\\-1/2&0&-1&0
+ \end{pmatrix},
+ \quad
+ g=\begin{pmatrix}
+ 0\\-3u_1^2/2-u_1^3/2\\u_1(u_4-z)\\-u_1u_3
+ \end{pmatrix}.
+\]
+Its two growing directions will determine the two shooting parameters.
+\checkline{\sour{Terminal}\qquad\sour{Shooting}\qquad\basefile{ShortEndpoint}}
+\newpage
+\topichead{THE LIMITING LINEAR SYSTEM \quad / \quad 11}{A stable plane with explicit bounds}
+The characteristic polynomial of $A$ is
+$P(\lambda)=\lambda^4+\tfrac52\lambda^2+\bar\omega\lambda+2$.
+There is a unique $a\in(.2895,.2896)$ satisfying
+\[
+ 16a^2\big((5/4+2a^2)^2-2\big)=\bar\omega^2
+\]
+by monotonicity and substitution. The two pairs of roots are
+$-a\pm ib$ and $a\pm ic$, where
+$b^2=5/4+a^2-\bar\omega/(4a)$ and
+$c^2=5/4+a^2+\bar\omega/(4a)$. In particular
+$1.111<b<1.112$ and $1.197<c<1.198$.
+
+\topic{Projection estimates}
+At a root the spectral projection is $V H/P'(\lambda)$, with
+\[
+ V=(1,\lambda,\lambda^2+3/2,\lambda^3+3\lambda/2+\bar\omega)^t,
+ \quad H=(\lambda^3+\lambda,\lambda^2+1,\lambda,1).
+\]
+Indeed $HV=P'(\lambda)$. In the two pairs the bounds for $|\lambda|$ are $1.15,1.233$, those for $|\lambda^2+1|$ are $.67,.78$ and $|\lambda^2+3/2|<.75$. The last entry of $V$ is $-(\lambda^2+2)/\lambda$, of modulus below $1$ by the same intervals. The distances to the other pair exceed $.579$ and $2.379$. Thus $|P'|>3.05,3.29$, respectively, and $2\|V\|_\infty\|H\|_1/|P'|<3$. Summing conjugate terms gives
+\[
+ \|e^{At}P_s\|\le3e^{-at},\qquad \|e^{At}P_u\|\le3e^{at}.
+\]
+
+\topic{Annihilating the stable pair}
+Put $v=a^2+b^2$, $h_*=3/2-v$. The kernel of
+\[ B_*=\begin{pmatrix}
+-h_*&2a&1&0\\-\bar\omega-2av&-h_*-4a^2&0&1
+\end{pmatrix}\]
+is the stable plane by substitution. The bound $1.31828<v<1.31844$ gives $\|B_0-B_*\|\le.001$ and both norms are below $4$.
+\checkline{\basefile{RealPlaneSharp}\qquad\basefile{ShortProfile}}
+\newpage
+\topichead{THE POSITIVE END \quad / \quad 12}{The decaying solution with fixed stable data}
+For each $\xi$ seek $u$ on $t=s-48\ge0$ with stable component $P_s x_\xi$ at $t=0$. The integral equation is
+\begin{align*}
+ u(t)={}&e^{At}P_s x_\xi+
+ \int_0^t e^{A(t-v)}P_s g(u(v),z_\xi)\,\dd v\\
+ &-\int_t^\infty e^{A(t-v)}P_u g(u(v),z_\xi)\,\dd v.
+\end{align*}
+Use the norm $\|u\|_w=\sup_{t\ge0} e^{t/5}\|u(t)\|_\infty$ on continuous functions. The sum of the convolution norms is bounded by $3(12+4)=48$ since $(a-1/5)^{-1}<12$ and $(a+1/5)^{-1}<4$.
+
+\topic{Contraction with a parameter}
+For $b_0=1.2\cdot10^{-5}$ and $\|u\|_w\le b_0$,
+$\|g(u,z)\|_w\le2b_0^2+\gamma b_0$. Lipschitz constants in $u,z$ are $5b_0+\gamma,b_0$, respectively. The two checks are
+\[
+ 3\cdot3.7\cdot10^{-6}+48(2b_0^2+\gamma b_0)<b_0,\qquad
+ 48(5b_0+\gamma)<.003.
+\]
+The fixed point solves the differential equation by differentiation and
+\[
+ [u]_w\le \frac{3\cdot1.21\cdot10^{-7}+48 b_0\gamma}
+                         {1-48(5b_0+\gamma)}<4\cdot10^{-7}.
+\]
+
+\topic{The missing two coordinates}
+Write $u(0)=P_s x_\xi+U_\xi$. Only the unstable integral contributes to $U_\xi$, giving
+\[
+ \|U_\xi\|\le12(2b_0^2+\gamma b_0)<3.5\cdot10^{-9},
+ \qquad [U]\le12((5b_0+\gamma)[u]_w+b_0\gamma)<3\cdot10^{-10}.
+\]
+\checkline{\basefile{ShortMiddle}\qquad\basefile{ShortFixed}\qquad\basefile{ShortExistence}}
+\newpage
+\topichead{CLOSING THE ARGUMENT \quad / \quad 13}{Solving the two matching equations}
+Define $\Psi(\xi)=\xi-B_*x_\xi+B_*U_\xi$. With $Y,W,e_\xi$ evaluated at $s=48$, this is exactly
+\[
+ \Psi=(I-B_0JW)\xi-B_0X_0(Y)-B_0e_\xi
+       +(B_0-B_*)x_\xi+B_*U_\xi .
+\]
+The two bounds needed for contraction on the shooting square are
+\begin{align*}
+ \|\Psi\|&\le .001\gamma+10^{-10}+4\cdot10^{-9}
+     +.001\cdot3.7\cdot10^{-6}+4\cdot3.5\cdot10^{-9}<\gamma,\\
+ [\Psi]&\le .001\gamma+4\cdot10^{-9}
+     +.001\cdot1.21\cdot10^{-7}+4\cdot3\cdot10^{-10}<\gamma/5 .
+\end{align*}
+At the fixed point $x_\xi-U_\xi$ is stable and $U_\xi$ unstable. Consequently $x_\xi=P_s x_\xi+U_\xi=u(0)$. Uniqueness gives a smooth solution across the join. The initial data and reflection symmetry give the required parity on the whole line.
+
+For $s\ge112$ the estimate on page 2 implies
+$\|X_0(s)\|\le2\cdot10^{-10}e^{-(s-112)/8}$ since $e^{64/5}>60000$. Thus the profile supplies all inputs to the construction on page 3. \finish
+
+\topic{Verification and references}
+The sources accompany this paper in the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/Barrier}{length project}. The integer inputs, a generator, an independent convolution check and the kernel replay script are listed there. Lean uses real invariant planes for the projections on page 11.
+
+\small T.~Miura and G.~Wheeler, \href{https://arxiv.org/abs/2404.12619}{The free elastic flow for closed planar curves}, \S1.2.
+The evolution argument is detailed in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/RotatingFront/SmoothFlowExample.md}{the construction of the smooth flow}, with links to the supporting estimates.
+\checkline{\sour{Shooting}\quad\sour{Tail}\quad\sour{Profile}\quad\sour{Theorem}\quad\sour{FlowAudit}}
+\end{document}
