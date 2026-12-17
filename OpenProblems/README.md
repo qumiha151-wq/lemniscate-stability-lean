@@ -6,6 +6,8 @@
 
 **整体迁移对形状扰动稳定。** 参考曲线的一个 $C^4$ 邻域内，每条光滑周期曲线在自由流下都能整体越线。给定任意有界的长度惩罚范围，整个邻域还共用一个正缩放阈值。证明用切角的前两阶导数恢复质心速度。新解析证明只用标准公理，具体例子共用同一条自由轨道。[中文导读](PenalizedMigration/Research/OpenMigration/README.zh.md) · [英文证明](PenalizedMigration/Research/OpenMigration/MigrationOpen.tex) · [自由流](Migration/Native/FreeOpenVerified.lean) · [带长度惩罚的流](PenalizedMigration/Native/PenalizedOpenVerified.lean)
 
+**自由弹性流在给定时间内最远能移到哪里？** 令 $E=\tfrac12\int k^2\,ds$，在时刻 $t$ 的曲线上任取一点，到初始曲线的距离 $r$ 都满足 $r^3\le16\,000\,000\,tE(0)$。只看初始曲线上的一个带权积分，还能排除指定位置在一段时间内被碰到。从等速参数下的速度方程起，Lean 核验了这两条估计和曲率上界。[中文导读](Migration/Research/Stress/README.zh.md) · [八页英文短文](Migration/Research/Stress/Stress.tex) · [Lean 证明](Migration/Migration/Stress/Displacement.lean)
+
 **整体迁移的三阶位移有一个通用的二比一关系。** 两次空间分部积分得到 $P_3=-2Q_3$。Lean 已核验这个关系、任意有限波形的显式构造、最优相位和唯一的最优高度分配。新解析研究稿从初始简单闭曲线出发，给出间隔相对初始长度任意大的构造。整篇非线性论证仍待形式化。[中文导读](Migration/Research/Simple/README.zh.md) · [解析研究稿](Migration/Research/Simple/Simple.tex) · [Lean 定理](Migration/Migration/Drift/Theorem.lean) · [长度惩罚问题](PenalizedMigration/Research/Simple/README.zh.md)
 
 **折返点的对数损失已经最优。** 薄椭圆的线性高度与通量方程对所有时间频率都有统一的逆估计。用两个极值控制未知量，在零频率用一个显式输入证明对数因子不能去掉。存在性、唯一性、上界和下界都通过了 Lean 检查，不需要数值证书。这一步处理迁移构造中的二阶辅助方程。[中文导读](Migration/Research/Density/README.zh.md) · [英文证明](Migration/Research/Density/Density.tex) · [Lean 主定理](Migration/Migration/Density/Theorem.lean)

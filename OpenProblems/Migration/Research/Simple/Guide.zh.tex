@@ -20,7 +20,7 @@
 \fancyhead[L]{\small\sffamily\color{sea}平面弹性流\quad / \quad 整体迁移}
 \fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
 \fancyfoot[L]{\small\sffamily\color{ink}解析证明与 Lean 验证范围}
-\fancyfoot[R]{\small\sffamily\bfseries\color{sea}0\thepage\quad / \quad 04}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}0\thepage\quad / \quad 05}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{sea!55}\leaders\hrule height .5pt\hfill}}
 \newcommand{\pagetitle}[2]{{\color{warm}\small\sffamily\bfseries #1}\par
 {\fontsize{21}{26}\selectfont\color{ink}\sffamily\bfseries #2}\par\smallskip}
@@ -64,7 +64,7 @@
 即使重心越过直线，闭曲线的末端也可能还留在原来的半平面。证明必须单独处理两端，并在中间两层曲线的\textbf{每个位置}得到同方向的严格余量。
 
 \vfill
-\note{这是供复核的解析研究稿。三阶位移、最优分配和折返点线性方程已通过 Lean 验证。完整非线性构造仍需逐步形式化。第 4 页列出了已验证的部分和仍需检查的步骤。}
+\note{这是供复核的解析研究稿。三阶位移、最优分配、折返点线性方程和自由流位移上界已通过 Lean 验证。完整非线性构造仍需逐步形式化。第 5 页列出了已验证的部分和仍需检查的步骤。}
 \newpage
 \pagetitle{02\qquad 核心机制}{起伏带来的位移，为什么能留下一半}
 以下把希望移动的方向记为正。英文稿在构造时取向上为正，最后旋转整幅图，便得到第 1 页的方向。考虑一段很浅的起伏
@@ -151,7 +151,45 @@
 \vfill
 \note{Lean 也检查了在积分号下求导、无穷远的边界项和 \(t=0\) 的单侧极限。这里用的是局部周期问题的线性演化和二阶密度方程。把这两个系数识别为非线性问题的泰勒系数，见英文稿第 4、6 节。}
 \newpage
-\pagetitle{04\qquad 核查路线}{从局部公式到一条真正的闭曲线}
+\pagetitle{04\qquad 几何估计}{闭曲线能在多短的时间内走多远}
+\topic{不必跟踪同一个点}
+取后来曲线上的一点 \(z\)，寻找初始曲线上离它最近的点。记两点的距离为 \(r\)。只要闭曲线按自由弹性流光滑演化，就有
+\[
+      \boxed{r^3\le 16\,000\,000\,E_0 t},
+      \qquad E_0=\tfrac12\int_{\Gamma_0} k^2\,ds .
+\]
+这个估计允许自交和拐点。它只测量后来曲线到初始曲线的距离，不给出反向距离或某个材料点走过的路程。常数未作最优性断言。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[sea,line width=1.3pt] (-4.5,.68) .. controls (-3,1.22) and (-1,.82) .. (-1,0)
+ .. controls (-1,-.95) and (-4.6,-1.3) .. (-5.1,.04)
+ .. controls (-5.2,.3) and (-4.9,.52) .. (-4.5,.68);
+\draw[warm,line width=1.25pt] (-3.1,-.2) .. controls (-3.2,.78) and (2.1,1.4) .. (2.1,0)
+ .. controls (2.1,-.96) and (-2.94,-1.2) .. (-3.1,-.2);
+\draw[ink,dashed] (-1,0)--(2.1,0) node[midway,above] {\(r\)};
+\fill[sea] (-1,0) circle(2pt);
+\fill[warm] (2.1,0) circle(2.4pt);
+\node[right,warm] at (2.18,0) {后来的点 \(z\)};
+\node[sea] at (-3.9,-.1) {初始曲线};
+\end{tikzpicture}
+\end{center}
+
+\topic{对整体迁移意味着什么}
+两条曲线隔着一条直线，间隔为 \(g>0\) 时，后来每一点的 \(r\) 都至少是 \(g\)。因此必须有 \(t\ge g^3/(16\,000\,000 E_0)\)。大间隔和这个时间下界相容，因为构造中的细波能携带很大的初始能量。
+
+\topic{为什么远处的弯曲影响较小}
+若要判断某个空白位置 \(z\) 会不会被碰到，可以用更精细的局部判据。初始曲线上记 \(d=|X-z|\)。只要
+\[
+ d^4\ge 1\,600\,000\,t\quad\text{处处成立},\qquad
+ 8\,000\,000\,t\int_{\Gamma_0}\frac{k^2}{d^3}\,ds\le1 ,
+\]
+那么截至时刻 \(t\)，曲线都不会经过 \(z\)。距离加倍，相同弯曲能的贡献就降到八分之一。第 7 节利用这一点单独控制两个折返点。
+
+\vfill
+\note{以上三个结论都经过 Lean 检查。英文短文《How far can a closed elastic curve move?》从弧上两点的配对估计开始，给出具体常数和证明。}
+\newpage
+\pagetitle{05\qquad 核查路线}{从局部公式到一条真正的闭曲线}
 \topic{最需要独立复核的三处}
 \textbf{一、让曲线闭合，并且一直保持正则。} 英文稿第 2 至 5 节构造一条很扁的闭曲线。两端折返时，横坐标的导数为零。证明先解带有共同端点值的线性方程，再处理厚度变化和非线性余项。线性估计中出现的对数损失有匹配的下界。
 
@@ -160,7 +198,7 @@
 \textbf{三、用同一个运动实现两个阶段。} 第 8 至 13 节沿辅助曲线放置更密的周期弹性波。证明要在很长的时间里控制波形与绝对位置，让细波在合适的时刻拉直，再衔接普通自由弹性流。这一段决定了辅助方程能否真正导出原题要求的运动。
 
 \topic{哪些结论可以直接在 GitHub 查到}
-下面链接分别通向本次研究的两组独立验证。点击条目可以查看定理和源码。
+下面链接分别通向本次研究的三组独立验证。点击条目可以查看定理和源码。
 
 \begin{tabular}{@{}p{.30\linewidth}p{.65\linewidth}@{}}
 \toprule
@@ -170,12 +208,13 @@
 \repo{Migration/Migration/Drift/Profile.lean}{任意有限波形} & 显式构造满足全部线性条件的解及其密度修正。\\[3pt]
 \repo{Migration/Migration/Drift/Spectrum.lean}{精确系数与相位} & 两个频率的通式、原例的 \(1/12\) 余量和最优相位。\\[3pt]
 \repo{Migration/Migration/Drift/Redistribution.lean}{全局分配} & 平均不变时的唯一最优解，以及在给定两端和中部误差界后的正余量。\\[3pt]
-\repo{Migration/Research/Density/README.zh.md}{折返点线性方程} & 对所有时间频率的存在性、唯一性和最优对数阶。\\
+\repo{Migration/Research/Density/README.zh.md}{折返点线性方程} & 对所有时间频率的存在性、唯一性和最优对数阶。\\[3pt]
+\repo{Migration/Migration/Stress/Displacement.lean}{位移和避碰} & 曲率峰值上界、带权能量、避碰条件和整体迁移所需时间。\\
 \bottomrule
 \end{tabular}
 
 \topic{怎样理解验证规模}
-三阶部分有 10 个模块。对 37 个主要结论逐条检查依赖，并审计该命名空间内的 403 项声明。折返点部分另有 28 个模块。两组证明只依赖 Lean 的三个标准公理。数字包括定义和辅助结果，不能据此推算全文完成比例。
+三阶部分有 10 个模块。对 37 个主要结论逐条检查依赖，并审计该命名空间内的 403 项声明。折返点部分另有 28 个模块，位移估计有 21 个模块。三组证明只用 Lean 标准公理。声明数包括定义和辅助结果，无法据此推算全文完成比例。
 
 \vfill
 \note{英文稿第 14 节列出验证边界。此前转数为零的具体轨道例子另有计算机辅助验证。本稿的解析构造不调用那条轨道。自由流与带长度惩罚的流在仓库内分别设有入口。}

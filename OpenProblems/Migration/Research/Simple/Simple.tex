@@ -1876,76 +1876,101 @@ normal gauge by a tangential reparametrization. Write \(s\) for arclength, \(T,N
 counting all arcs and repetitions. Without a subscript we take the whole
 period. Throughout this proof \(E'=-D\). Constants are uniform on the time interval specified below.
 
-\subsection{Two elementary local estimates}
+\subsection{A local test for motion}
 
-Let \(w\) be a positive smooth weight on the Euclidean plane, and suppose
-\(|\nabla w|\le C_0 a w,\ |\nabla^2 w|\le C_0 a^2 w\) for \(0<a\le1\).
-For \(b=0\) or \(b=a^2\) put
+Fix a positive inverse length \(a\) and a weight \(0<u\le1\) on the plane with
 \[
- P(t)=\int w(X)(K^2/2+b)\,ds .
+           |\nabla u|\le a u^2,\qquad
+           |\nabla^2u|\le4a^2u^3.
 \]
-Then, with \(c>0\),
+The main example is \(u(X)=(1+a^2|X-z|^2)^{-1/2}\).
+All spatial weights below are evaluated on the moving curve.
+Set \(w=u^3,\ P=\int w K^2/2,\ Z=\int wF^2\).
+The power three has a particular advantage. If \(M=\max u^2 K^2\),
+then
 \[
- P'+c\int wF^2\,ds
- \le C\int w(a^4+a^2 K^2)(K^2/2+b)\,ds.                    \eqtag{7.1}
+                M\le C\big(aP+(PZ)^{1/3}\big).                \eqtag{7.1}
 \]
-In fact \((ds)_t=K F ds\) and
-\(\partial_t(K^2\,ds/2)=(-F^2+\partial_s(K_s F-K F_s))\,ds\).
-Integrating twice by parts gives
-\[
- P'=\int\{-wF^2-F[2w_s K_s+w_{ss}K+
-       (\nabla w\cdot N)(K^2/2+b)-bwK]\}\,ds.
-\]
-Here \(w_{ss}=\nabla^2w(T,T)+K\nabla w\cdot N\).
-Young's inequality leaves only \(Ca^2\int w K_s^2\) in addition to the
-terms in \eqn{7.1} and a negative multiple of the weighted dissipation. Use
-\[
- \int w K_s^2=\int w(K^4/2-KF)-\int w_s KK_s
-\]
-and Young's inequality, absorbing first half of the left side, then an
-arbitrarily small multiple of the dissipation. This proves \eqn{7.1}.
-Both the pure bending case and the weighted length term will be useful.
+Here is a proof that does not require a graph at the turns.
 
-The following interior stress estimate holds at any point in a region
-containing the image of a one-sided arc of length \(l>0\) from the point.
-If the arc repeats its period, use the separate closed estimate below.
-With \(e,d\) the energy and dissipation on an unrepeated arc, one has
+\tagline{Pairing two points.} On any arc of length \(l>0\) with energy \(e\)
+and dissipation \(d\), put \(m=|K(0)|\). Then
 \[
- |K(0)|^6\le C\{ed+(e/l)^3+l^{-6}\}.                         \eqtag{7.2}
+             l m^2\le 200e\quad\text{or}\quad m^6\le3200ed .  \eqtag{7.2}
 \]
-For a complete closed curve \(M^6\le C E D\) with \(M=\max|K|\).
-Here are direct proofs. The stress \(V=K^2T/2+K_s N\) has \(V_s=FN\).
-Write \(v=|V(0)|>0,\ R=\min(l,v^2/(16d))\), using infinity for a zero
-denominator. On \([0,R]\) stress stays between \(3v/4\) and \(5v/4\).
-In particular \(|K|\le2\sqrt v,\ |K_s|\le 2v\).
-When \(R\ge 1/\sqrt v\), every interval of length \(1/\sqrt v\)
-contains a point with \(|K|\ge\sqrt v/8\). Otherwise \(K_s\) has
-constant sign and absolute value at least \(v/2\) throughout it.
-The derivative bound now gives \(e\ge c v R\) by partition into complete
-intervals. Thus \(v^3\le C ed\) or \(v\le C e/l\).
-When \(R<1/\sqrt v\), the choice \(R=l\) gives \(v<l^{-2}\).
-In the remaining case put \(m=|K(0)|\le2\sqrt v\). The derivative
-bound on \([0,R]\) gives \(e\ge c m^2\min(R,m/v)\).
-If the minimum is \(R\) then \(ed\ge c m^2v^2\). Otherwise
-\(d>v^{5/2}/16\) gives \(ed\ge c m^3 v^{3/2}\). Both imply \eqn{7.2}.
+Suppose \(m>0\). The stress \(V=K^2T/2+K_sN\) satisfies \(V_s=FN\).
+Write \(v=|V(0)|\ge m^2/2\) and
+\(r=\min(l,m^4/(16d))\), with \(r=l\) if \(d=0\).
+On \([0,r]\), Cauchy--Schwarz gives \(v/2\le|V|\le3v/2\).
 
-For a closed curve apply this argument at a maximum, where \(v=M^2/2\).
-To rule out nearly constant stress on the whole period, use
-\(V\cdot T=K^2/2\) and \(\int K_s^2=\int (K^4/2-KF)\). They imply
+Let \(h=m/(2v)\). On the initial length \(h\), truncated at \(r\),
+\(|K|\ge m/4\) by \(|K_s|\le3v/2\). For any pair \(x,x+h\)
+in the interval, \(K(x)^2+K(x+h)^2\ge m^2/50\). Otherwise
+the sum of the absolute endpoint values is less than \(m/5\).
+Adding the Lipschitz bounds from the two ends gives
+\(2|K|<m/5+3vh/2<m\) between them. The mean value theorem gives
+\(|K_s|\le 2v/5\) somewhere between them. There
+\(4|V|^2=K^4+4K_s^2\le(1/4+16/25)v^2<v^2\), a contradiction.
+Integrate the initial bound up to \(h\), then the pair bound
+from \(h\) to \(r\) with pairs \(x-h,x\). Each value of \(K^2\)
+is used at most twice, so \(r m^2\le100\int_0^r K^2\).
+This proves \eqn{7.2}.
+
+For a whole period the length alternative can be removed.
+Indeed \(\int V\cdot T=E\) and \(\int T=0\) imply
+\(E\le L^{3/2}\sqrt D\) by subtracting any one value of \(V\).
+Thus \(|K|^6\le C ED\) everywhere by \eqn{7.2}.
+A separate proof in the accompanying note gives \(C=24\).
+
+Start at a maximum in \eqn{7.1} and set \(l=1/(a u(0))\).
+Since \(|(1/u)_s|\le a\), the weight stays above \(u(0)/2\)
+for this entire length. Apply \eqn{7.2} if \(l\le L\), and the closed
+bound on one period if \(l>L\). Both local integrals are bounded
+by the corresponding weighted integrals times \(8/u(0)^3\).
+The powers cancel to give \eqn{7.1}.
+
+\tagline{Propagation.} Denote normal derivatives by a subscript \(\nu\).
+The identities \((ds)_t=KF\,ds\) and
+\(\partial_t(K^2 ds/2)=(-F^2+\partial_s(K_s F-KF_s))ds\) give
 \[
- (v-\sqrt{LD})_+^2 L\le\int |V|^2
-        \le 3 M^2 E/2+\sqrt{2 E D},
- \qquad E\le L\sqrt{LD}.
+ P'=-Z-\int F(2w_s K_s+w_{ss}K+w_\nu K^2/2)\,ds .
 \]
-Also \(ML\ge1\), since the unit tangent must have nonpositive
-projection onto its starting direction somewhere. Consequently
-\(\sqrt{LD}\ge c v\) for a numerical \(c>0\). In the argument for
-\eqn{7.2} take \(R=c^2 v^2/(16D)\le L\), with \(c\le 1\).
-There is then no alternative involving \(l\). This proves the closed
-estimate. In particular
+Here \(|w_s|+|w_\nu|\le6au^4\) and
+\(|w_{ss}|\le18a^2u^5+3au^4|K|\).
+By Young's inequality the only additional integral to control
+besides \(C(a^4+a^2M)P\) and a fraction of \(Z\) is
+\(Ca^2\int u^5K_s^2\). Use
 \[
- \int_0^S M^2\,dt\le C S^{2/3} E(0)^{2/3}.                        \eqtag{7.3}
+ \int u^5K_s^2=\int u^5(K^4/2-KF)-5\int u^4 u_s K K_s .
 \]
+Absorb half of the left side and an arbitrarily small multiple of \(Z\).
+Now \eqn{7.1} and Young's inequality yield
+\(P'+cZ\le C(a^4P+a^3P^2)\).
+
+To detect even a nearly straight arc, put \(q=(u-1/2)_+\)
+and \(J=\int q^2 ds\). Its derivative is
+\(J'=\int F(q^2 K-2qu_\nu)\,ds\).
+Since \(q\le u^2\), for any real \(b\) we have
+\(b J'\le Z/4+b^2(4P+8a^2J)\).
+The bending estimate above allows \(c=1/4\), by taking \(C\)
+large enough. Therefore both quantities
+\[
+        Y=P+a^2J,\qquad Y=P+\tfrac14\int_0^t Z
+\]
+satisfy \(Y'\le C(a^4+a^3Y)Y\).
+For a sufficiently small absolute \(c_*>0\) this proves
+\[
+     S\big(a^4+a^3Y(0)\big)\le c_*
+       \quad\Longrightarrow\quad
+       \sup_{[0,S]}Y\le2Y(0).                               \eqtag{7.3}
+\]
+At a point where \(u=1\), an arc of length \(1/(2a)\)
+has \(u\ge2/3\) and contributes \(a^2J\ge a/72\).
+If that length exceeds a period then \(P\ge a/4\)
+by \(EL\ge1\), which follows from Wirtinger's inequality on \(T\).
+Thus when \(J(0)=0,\ P(0)=o(a)\) and \eqn{7.3} applies, the curve never
+reaches \(u=1\). This last assertion holds uniformly over any family
+of targets with uniform estimates.
 
 \subsection{The shape at the switch}
 
@@ -1995,56 +2020,40 @@ slopes there are \(O(n^{-0.585})\). Initial heights on
 
 \subsection{Propagation from the caps}
 
-For a closed set \(B\) take a smooth weight comparable to
-\(\exp(-a\,{\rm dist}(X,B))\) satisfying the hypotheses of \eqn{7.1}.
-For instance smooth the distance by a unit-mass mollifier supported
-on radius \(1/a\) and exponentiate. Smoothing changes the exponent by
-at most one. Differentiating the Lipschitz function once and the
-mollifier once gives the Hessian bound.
-
-Write \(\Lambda=1+\log n\). By the length and energy identities,
-\(L(t)\le C\Lambda n\) up to time \(S\), and \eqn{7.3} gives
-\(\int_0^S\max|K|^2\,dt\le C\Lambda n^{2/3}\).
-First use \(B=\{|x|\ge(1-3c_0)n\}\), \(b=0\) and
-\(a=n^{-1/3}/\Lambda\) in \eqn{7.1}. Grönwall has bounded exponent.
-The weighted initial energy outside \(B_0\) is exponentially small.
-Consequently
+Write \(\Lambda=1+\log n\) and choose \(a=c_1\Lambda^{-1/4}\)
+with \(c_1>0\) sufficiently small for \eqn{7.3}.
+For a point \(z\) with \(|z_1|\ge R,\ z_2\le H/3\), use the radial
+weight in Section~7.1. All initial points are at least \(H/6\) away.
+Outside \(B_0\) the distance is at least \(c_0 n\).
+Thus \(J(0)=0\) and
 \[
-       \sup_t E_B(t)+\int_0^S D_B\,dt\le C n^{0.56}.
+ \frac{P(0)}a\le C a^{-4}
+       \left(\frac{n^{0.56}}{H^3}+\frac{n}{n^3}\right)
+       =O(\Lambda n^{-0.01})=o(1).
 \]
-From any point of \(B_1=\{|x|\ge(1-2c_0)n\}\) an arc of
-length \(c_0 n\) stays in \(B\). If this exceeds a period, the
-whole curve lies in \(B\). Apply \eqn{7.2} or the closed estimate,
-then integrate its cube root, to obtain
-\[
-       \int_0^S\sup_{X\in B_1}|K|^2\,dt
-                    \le C\Lambda n^{1.12/3}.
-\]
-The supremum over the empty region is taken to be zero.
+The test \eqn{7.3} excludes every such point for the entire time interval.
+In particular the two ends stay above \(H/3\).
 
-Now take \(a=n^{-0.188}\) and any closed target in
-\(\{|x|\ge(1-c_0)n\}\). Outside \(B_1\) the contribution to the
-right side of \eqn{7.1} has time integral bounded by a polynomial in \(n\)
-times \(e^{-a c_0 n}\), by the global bounds. On \(B_1\) the
-Grönwall exponent is bounded because \(2(0.188)>1.12/3\).
-Taking \(b=0\) with target \(||x|-R|\le W/4\) gives
+For each of the two strips \(||x|-R|\le W/4\) separately, take
+a weight equal to one on the strip and comparable to
+\((1+a\,{\rm dist}(X,\text{strip}))^{-1}\).
+For a strip \(b_-\le x\le b_+\) use
+\[
+ u=\big(1+\tau(\epsilon a(x-b_+))+
+              \tau(\epsilon a(b_--x))\big)^{-1}
+\]
+with \(\tau\) smooth, nonnegative, zero on the negative half-line
+and equal to the identity above one. A fixed small \(\epsilon>0\)
+ensures both derivative bounds since \(\tau''\) vanishes outside
+the bounded transition. On the wider collar of Section~7.2 the initial
+energy is \(O(n^{-0.61})\). The rest contributes at most
+\(C a^{-3}(n^{0.56}W^{-3}+n^{-2})=o(n^{-0.61})\).
+Using the second choice of \(Y\) in \eqn{7.3} and adding the two estimates
+gives, for the union of the target strips,
 \[
   \sup_{0\le t\le S}E_{\rm target}(t)+
-           \int_0^S D_{\rm target}\,dt\le C n^{-0.61}.
-                                                                  \eqtag{7.5}
+           \int_0^S D_{\rm target}\,dt\le C n^{-0.61}.        \eqtag{7.5}
 \]
-Indeed the initial energy on the larger collars has this bound,
-and \(aW\) grows as a positive power of \(n\).
-
-Take a single point on the moving curve in the target end regions
-as the target set, with \(b=a^2\). If the distance of this point
-from the initial image is \(r\), the weighted bound gives
-\(P(t)\le C n e^{-ar}+O(n^{-10})\).
-On the other hand \(L(t)\ge c/n\) by \(2 E L\ge1\).
-An arc of length \(c'/n\) starting at the point at time \(t\)
-contributes at least \(c''a^2/n\) to \(P(t)\). Thus
-\(r\le C n^{0.188}\Lambda=o(H)\). In particular every point
-with \(|x|\ge R\) stays above \(H/3\) throughout the interval.
 
 \subsection{The number of graphs at the cuts}
 
@@ -3520,6 +3529,55 @@ estimates as input. The nonlinear expansions, construction of the
 full phase history and its realization by one geometric flow remain
 outside these checks. All checked statements above use only the
 standard Lean axioms.
+
+\newpage
+\subsection{Testing motion without tracking a label}
+
+The third development \lean{Migration.Stress} starts with an
+arclength description of a closed planar immersion. The time
+derivative is taken at fixed fraction of a period. The definition
+\lean{Flow} specifies smooth data and the velocity equation, with
+arbitrary compatible tangential speed. It does not assume the
+dissipation formula or either of the weighted balances. All three
+follow from the geometric equation. Mixed derivatives are justified
+by differentiating integrals of the spatial derivatives.
+
+In \lean{MigrationGeometry.Stress}, \lean{Jet.local\_L2} proves
+\eqn{7.2}. The theorem \lean{Flow.curvature\_bound} gives
+\(M^6\le24ED\) for \(M=\max|K|\), using a periodic estimate that
+is also valid for open arcs whose curvature and first derivative
+match at the two ends. Theorem \lean{Flow.time\_integral} gives
+\[
+      \left(\int_0^t M^2\right)^3
+             \le12t^2\big(E(0)^2-E(t)^2\big).
+\]
+The main steps of the localization argument in Section~7.1 are
+\[
+ \text{\lean{Valid.weighted\_peak}},\qquad
+ \text{\lean{Watch.balance}},\qquad
+ \text{\lean{Balance.localization}}.
+\]
+For a point target, \lean{Flow.radial\_watch} proves the derivative
+bounds and chain rule. Theorems \lean{Flow.avoid\_by\_bending}
+and \lean{Flow.inverse\_cube} give sufficient conditions for
+the curve to avoid that point up to the observation time.
+
+The separate note \emph{How far can a closed elastic curve move?}
+gives the constants and a geometric consequence proved in
+\lean{Flow.outward}. For each later point there is an initial
+point at distance at most \(256(E(0)t)^{1/3}\). The estimate
+is one-sided. In particular a free-flow gap of \(B L(0)\) requires
+\[
+   B^3 L(0)^4 \le 8\,000\,000\,t\,(2E(0)L(0)).
+\]
+Large normalized gaps in the draft are consistent with this
+restriction because the initial microscopic oscillations can
+carry very large energy.
+
+These checks use the standard Lean axioms. The application of
+the estimates to the particular powers of \(n\), the construction
+of the strip cutoffs and the graph comparison in Section~7
+remain analytic arguments in this manuscript.
 
 \subsection{Literature}
 

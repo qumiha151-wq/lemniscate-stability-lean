@@ -1,0 +1,493 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\usepackage{tikz}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={How far can a closed elastic curve move?}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.058}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\os}{\operatorname{osc}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vz}[1]{\boldsymbol{#1}}
+\newcommand{\g}{\mathsf g}
+\newcommand{\ord}{\mathsf J}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bluebox}[1]{\par\smallskip\noindent\colorbox{teal!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\centering#1\vspace{4pt}}}\par\smallskip}
+\newcommand{\brief}[1]{{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\proofsource}[1]{\par\vfill\noindent{\color{teal}\rule{\linewidth}{0.45pt}}\par
+{\small\sffamily\color{teal}LEAN 4\quad\color{ink}\ttfamily #1}\par}
+\newcommand{\ann}[1]{\par{\small\sffamily\color{teal}#1}\par}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+\setcounter{tocdepth}{1}
+\def\eqn#1{\hyperref[eq:#1]{\textcolor{ink}{(#1)}}}
+\def\sref#1{\hyperref[s:#1]{Section~#1}}
+\def\eqtag#1{\tag{#1}\label{eq:#1}}
+\allowdisplaybreaks[1]
+\newcommand{\topic}[1]{\smallskip\par{\sffamily\bfseries\large\color{teal}#1}\par}
+\newcommand{\topichead}[2]{\par{\sffamily\bfseries\color{accent}#1}\par
+{\sffamily\bfseries\fontsize{21.7}{25}\selectfont\color{ink}#2\par}\smallskip}
+\newcommand{\checkline}[1]{\vfill{\color{teal}\rule{\linewidth}{.4pt}}\par
+{\footnotesize\sffamily\color{teal}Lean\quad{\color{ink}\ttfamily #1}}}
+\newcommand{\src}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/Migration/Migration/Stress/#1.lean}{#2}}
+\newcommand{\imag}{\mathcal I}
+\newcommand{\slab}{[0,S]}
+\begin{document}
+{\sffamily\bfseries\color{teal}GEOMETRIC ANALYSIS\qquad / \qquad FORMALIZED ESTIMATES}\par
+\vspace{3mm}
+{\sffamily\bfseries\fontsize{27.5}{32}\selectfont\color{ink}
+How far can a closed\\[3pt]elastic curve move?\par}
+\vspace{2mm}
+{\sffamily\large\color{teal}A distance bound and a local test for avoiding a point}\par
+\vspace{3mm}
+
+Let \(X\) be a smooth immersed closed plane curve evolving by
+free elastic flow on \([0,S]\). Write \(s\) for arclength,
+\(T=X_s,\ N=iT,\ T_s=kN\). The normal velocity and two integrals are
+\[
+ X_t\cdot N=-F,\qquad F=k_{ss}+k^3/2,\qquad
+ E=\tfrac12\int k^2\,ds,\qquad D=\int F^2\,ds .
+\]
+Let \(\Gamma_t\) be the image. All integrals count repetitions.
+No sign, turning number or small-energy assumption is needed.
+
+\topic{Theorem 1 \quad Distance from the initial image}
+For every \(0<t\le S\), each later point is close to some initial point.
+\bluebox{\(\displaystyle
+   \sup_{z\in\Gamma_t}\operatorname{dist}(z,\Gamma_0)^3
+                  \ \le\ 16\,000\,000\,tE(0).
+\)}
+The bound is one-sided. It need not compare the same material label.
+The numerical constants in this note are sufficient for the estimates.
+We make no optimality claim for them.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[teal,line width=1.35pt] (-4.6,.64) .. controls (-4.6,1.42) and (-2,1.4) .. (-1.32,.86)
+ .. controls (-1,.62) and (-1,.16) .. (-1,.0)
+ .. controls (-1,-.86) and (-2.75,-1.4) .. (-4.2,-.90)
+ .. controls (-5.4,-.5) and (-5.3,.14) .. (-4.6,.64);
+\draw[accent,line width=1.22pt] (-3.45,.28) .. controls (-2,1.8) and (.6,1.3) .. (1.12,1.00)
+ .. controls (1.7,.75) and (2.04,.43) .. (2,0)
+ .. controls (1.8,-1.36) and (-2.3,-1.3) .. (-3.35,-.53)
+ .. controls (-3.8,-.27) and (-3.78,-.04) .. (-3.45,.28);
+\draw[ink,dashed] (-1,.0)--(2,0) node[midway,above] {$r$};
+\fill[teal] (-1,0) circle(2pt);
+\fill[accent] (2,0) circle(2.5pt);
+\node[right,accent] at (2.16,0) {$z$ on $\Gamma_t$};
+\node[left,teal] at (-3.8,0) {$\Gamma_0$};
+\node[right,ink,align=left,font=\sffamily\footnotesize] at (2.8,-.81) {Distance to the\\nearest initial point};
+\end{tikzpicture}
+\end{center}
+
+\topic{Theorem 2 \quad An obstacle detected at time zero}
+For a fixed point \(z\) put \(d=|X(0)-z|\). The point stays off the curve
+through time \(S\) if
+\[
+ d^4\ge1\,600\,000\,S\quad\text{everywhere},\qquad
+ 8\,000\,000\,S\int_{\Gamma_0}\frac{k^2}{d^3}\,ds\le1.
+\]
+A high-energy bend can therefore have little influence on a distant
+target. The inverse cube comes from estimating the energy and the
+dissipation with the same weight.
+
+\checkline{\src{Displacement}{Flow.outward, Flow.inverse\_cube, Flow.migration\_time}}
+\clearpage
+\topichead{01\qquad CURVATURE ON AN ARC}{Two points control an entire arc}
+
+Consider a one-sided arc of length \(\ell>0\), with bending energy
+\(e=\frac12\int_0^\ell k^2\) and \(d=\int_0^\ell F^2\).
+Only \(C^2\) regularity of the signed curvature is used here.
+Set \(m=|k(0)|\). There is no boundary condition.
+
+\bluebox{\(\displaystyle
+ \ell m^2\le200e\qquad\text{or}\qquad m^6\le3200ed .
+\)}
+The first alternative is necessary. A segment of a nonzero solution
+of \(k''+k^3/2=0\) has zero dissipation.
+
+\topic{Why small force gives information away from the marked point}
+Define the elastic stress
+\[
+ V=\tfrac12 k^2T+k'N,\qquad V'=FN,\qquad |V|^2=(k')^2+k^4/4 .
+\]
+The identities follow by differentiation. Suppose \(m>0\) and
+\(v=|V(0)|\ge m^2/2\). On a subarc \([0,r]\) with
+\(\int_0^r|F|\le v/2\), one has
+\[
+  v/2\le |V|\le3v/2,\qquad |k'|\le3v/2 .
+\]
+Put \(h=m/(2v)\). For \(0\le s\le\min(h,r)\) the derivative bound
+gives \(|k(s)|\ge m/4\).
+
+\topic{A single use of the mean value theorem}
+If \(x,x+h\) lie in the subarc, then
+\[
+                  k(x)^2+k(x+h)^2\ge m^2/50.
+\]
+Otherwise the absolute endpoint values sum to less than \(m/5\).
+Adding the two Lipschitz estimates from the endpoints gives
+\(2|k|<m/5+3vh/2<m\) between them. At a point given by the mean
+value theorem one also has \(|k'|\le2v/5\). At that point
+\[
+       v^2\le4|V|^2\le m^4/16+16v^2/25
+             \le (1/4+16/25)v^2<v^2.
+\]
+Integrate the initial estimate up to \(\min(h,r)\). If \(r>h\),
+integrate the pair estimate with \(x=s-h\) for \(h\le s\le r\).
+Each value of \(k^2\) occurs at most twice. Hence
+\(rm^2\le100\int_0^r k^2\le200e\).
+
+Taking \(r=\ell\) gives the first alternative whenever
+\(\int_0^\ell |F|\le v/2\). Otherwise \(m^2\le4\int_0^\ell |F|\).
+For the stated squared-force bound take
+\(r=\min(\ell,m^4/(16d))\), using \(r=\ell\) when \(d=0\).
+Cauchy--Schwarz gives the subarc hypothesis, and substitution proves the claim.
+
+\checkline{\src{Pairing}{Band.pair, Band.mass, Jet.local\_L1, Jet.local\_L2}}
+\clearpage
+\topichead{02\qquad PERIODIC CURVATURE}{A derivative that cancels the large term}
+
+Suppose \(k\) and \(k'\) agree at the endpoints of \([0,L]\), \(L>0\).
+Write \(M=\max|k|\). Geometric closure will only enter on the next page.
+\bluebox{\(\displaystyle M^3\le 6EM/L+4\sqrt{ED}.\)}
+
+\topic{A free choice of spatial derivative}
+If \(H'=2f\) and \(H(0)=H(L)\), then
+\[
+                 H(x)\le H(y)+\int_0^L |f|.
+\]
+Indeed the two paths on the parameter circle each bound the absolute
+change by twice their own integral of \(|f|\). Average these bounds.
+Consequently for any \(R\) with \(R(L)=R(0)\),
+\[
+                 LH(x)\le\int_0^L (H+L|f|-R').
+\]
+The elementary freedom to choose \(R\) removes a curvature-gradient
+term from the right side.
+
+\topic{Completing one square}
+For any \(c>0\), choose \(a=2c(c+1/L)\). Put
+\[
+ H=(k')^2+k^4/4+ak^2,\quad f=k'(F+ak),\quad R=(1+Lc)kk'.
+\]
+Then \(H'=2f\). By \( |f|\le c(k')^2+(F+ak)^2/(4c)\), the coefficient
+of \((k')^2\) cancels in \(H+L|f|-R'\). So does the mixed term \(kF\),
+since \(La/(2c)=1+Lc\). What remains is at most
+\[
+   \frac{L}{4c}F^2+
+   \left(\frac34+\frac{Lc}2\right)k^4+
+   \left(\frac32+\frac{Lc}2\right)ak^2 .
+\]
+At a point of maximum absolute curvature we obtain
+\[
+ L(M^4/4+aM^2)\le \frac{LD}{4c}+
+                  \big[(3/2+Lc)M^2+(3+Lc)a\big]E .
+\]
+If \(LM^2\ge(3+Lc)E\), the terms involving \(a\) can be dropped.
+Otherwise the next inequality follows already from this upper bound
+on \(LM^2\). Thus for every \(c>0\),
+\[
+          4LEM^2c^2-M(LM^3-6EM)c+LD\ge0.
+\]
+When \(LM^3>6EM\) this also holds for \(c\le0\).
+Its discriminant is nonpositive, giving the boxed estimate.
+The opposite case is immediate.
+
+\checkline{\src{Corrector}{osc\_half, complete\_square, Jet.completed, Jet.periodic\_peak}}
+\clearpage
+\topichead{03\qquad GEOMETRIC CLOSURE}{A bound independent of the length}
+
+For a closed curve \(T,k,k'\) are periodic and \(\int T=0\).
+With \(M=\max|k|\), one has
+\bluebox{\(\displaystyle
+      M^6\le24ED,\qquad
+      \left(\int_0^S M^2\,dt\right)^3\le12S^2\big(E(0)^2-E(S)^2\big).
+\)}
+
+\topic{Two uses of the stress}
+Let \(A=L^{-1}\int V\). Since \(V\cdot T=k^2/2\), closure gives
+\(E=\int(V-A)\cdot T\). By Cauchy--Schwarz and the periodic
+Wirtinger inequality,
+\[
+      4\pi^2 E^2\le 4\pi^2 L\int|V-A|^2\le L^3D.
+\]
+Also \(V=(kN)'+3k^2T/2\), so \(|LA|\le3E\). At any point \(x\)
+integrate the derivative of \((s-x-L/2)V(s)\) over \([x,x+L]\).
+The squared linear weight integrates to \(L^3/12\). It follows that
+\[
+        LM^2/2\le L\max|V|\le 3E+\sqrt{L^3D/12}.
+\]
+
+\topic{Combining three scalar inequalities}
+Assume \(M>0\) and write \(b=6E/(LM^2)\), \(d=ED/M^6\).
+If \(d<1/24\), the first inequality gives \(b^3\le6d<1/4\)
+using \(\pi>3\). In particular \(b<7/11<1\).
+The periodic bound on the preceding page gives
+\((1-b)^2\le16d<2/3\), so \(b>1/6\).
+The point estimate now gives \(b(1-b)^2\le2d<1/12\).
+But the cubic \(x(1-x)^2\) is concave on \([1/6,7/11]\)
+and exceeds \(1/12\) at both ends. This proves the first bound.
+
+\topic{Integrating without locating the moving maximum}
+For free flow \(E'=-D\), as shown on the next page.
+Hence \(M^6\le-12(E^2)'\). Integrate and use Hölder's inequality.
+Equivalently, for any constant \(c\ge0\), the function
+\[
+      3c^2\int_0^t M^2\,d\tau-2c^3t+12E(t)^2
+\]
+is nonincreasing by \((M^2-c)^2(M^2+2c)\ge0\).
+Use the time average of \(M^2\) for \(c\).
+This second argument also works when the primitive has a smaller,
+possibly negative derivative.
+
+\checkline{\src{Virial}{Loop.virial}, \src{Closed}{Loop.closed}, \src{Displacement}{Flow.curvature\_bound, Flow.time\_integral}}
+\clearpage
+\topichead{04\qquad LOCALIZATION}{Why the power three occurs}
+
+Let \(a>0\) and \(0<u\le1\) be a fixed smooth function of position.
+Assume \(|\nabla u|\le a u^2\) and
+\(|\nabla^2 u|\le4a^2u^3\). Write \(\nu\) for the normal derivative.
+Evaluate all weights at \(X\), and put
+\[
+     w=u^3,\qquad P=\tfrac12\int w k^2,\qquad
+     Z=\int w F^2,\qquad H=\max u^2k^2 .
+\]
+At a maximizing point with \(u=u_0\), consider the forward length
+\(\ell=1/(a u_0)\). Because \(|(1/u)_s|\le a\), the weight \(u\)
+stays above \(u_0/2\). The energy and dissipation on this arc are
+at most \(8P/u_0^3\) and \(8Z/u_0^3\) when \(\ell\le L\).
+Apply the arc estimate on page 2. If \(\ell>L\), use the bound
+on page 4 for one full period instead. In both cases
+\bluebox{\(\displaystyle H\le1600aP\qquad\text{or}\qquad H^3\le204800 PZ .\)}
+The two integrals with weight \(u^3\) account for precisely the
+six powers of \(u_0\) in \(H^3\).
+
+\topic{Where the balance laws come from}
+Write the curve in equal-speed labels \(q=s/L(t)\) and take
+time derivatives at fixed \(q\). Let \(X_t=-F N+vT\) and
+\(T_t=\alpha N\). Comparing the mixed derivatives of
+\(X_q=LT\) and \(T_q=LkN\) gives
+\[
+ v_s+kF=L'/L,\quad \alpha=-F_s+vk,\quad
+ k_t=-F_{ss}-k^2F+vk_s .
+\]
+Thus with \(\Phi=k_sF-kF_s+vk^2/2\),
+\[
+           \partial_t(Lk^2/2)=L(-F^2+\Phi_s).
+\]
+Indeed \(\Phi_s=k_{ss}F-kF_{ss}+v_sk^2/2+vkk_s\).
+Use \(k_{ss}=F-k^3/2\) and \(v_s=L'/L-kF\) on the right.
+The integral of the flux derivative vanishes by periodicity.
+This proves \(E'=-D\).
+For \(w_t=v w_s-F w_\nu\), the weighted flux is
+\(w\Phi+w_s kF\). Differentiating and cancelling the flux yields
+\[
+ P'=-Z-\int F B,\qquad B=2w_s k_s+w_{ss}k+w_\nu k^2/2 .
+\]
+For \(j=(u-1/2)_+\) set \(J=\int j^2\).
+The cut is continuously differentiable after squaring.
+The length flux is \(vj^2\), which gives
+\[
+                 J'=\int F(k j^2-2ju_\nu).
+\]
+
+\checkline{\src{Window}{Valid.weighted\_peak}, \src{Flow}{Flow.first\_law, Flow.curvature\_t}, \src{Balance}{Watch.balance}}
+\clearpage
+\topichead{05\qquad THE WEIGHTED INEQUALITY}{Closing the estimate on the same window}
+
+Put \(A=au\), \(X=|k|\), \(Y=|k_s|\), \(Z_0=|F|\) on this page.
+From \(|w_s|,|w_\nu|\le3au^4\) and
+\(|w_{ss}|\le18a^2u^5+3au^4|k|\),
+\[
+           |B|\le w\left(6AY+18A^2X+5AX^2\right).
+\]
+To remove \(Y^2\), subtract the derivative of
+\(R=64a^2u^5 k k_s\), whose integral vanishes. Since
+\(k_{ss}=F-k^3/2\),
+\[
+   R_s/w\ge64A^2(Y^2-XZ_0-X^4/2)-320A^3XY .
+\]
+Completion of squares yields
+\[
+ -w F^2/2-FB
+   \le R_s + w(11000 A^4 X^2+132 A^2 X^4).
+\]
+To check the constants, subtract the upper estimate on the left
+from the lower estimate on the right, and divide by \(w\).
+The result is the sum
+\[
+\begin{aligned}
+ &\tfrac14(Z_0-12AY)^2+\tfrac1{16}(Z_0-144A^2X)^2
+                +\tfrac1{16}(Z_0-40AX^2)^2\\
+ &\quad+\tfrac18(Z_0-256A^2X)^2
+        +(5AY-32A^2X)^2+3A^2Y^2+488A^4X^2 .
+\end{aligned}
+\]
+After integration,
+\[
+             P'+Z/2\le (22000a^4+264a^2H)P .
+\]
+Either alternative on page 5 gives
+\(264a^2HP\le Z/4+1\,500\,000 a^3P^2\).
+In the cubic case multiply by \(P\) and use
+\((H-8500aP)^2(H+17000aP)\ge0\). If \(P=0\) the claim is immediate.
+
+\topic{Adding a test for nearby length}
+Since \(j=(u-1/2)_+\le u^2\), one has
+\((kj^2-2ju_\nu)^2\le w(2wk^2+8a^2j^2)\).
+For every real \(b\), completion of the square gives
+\[
+ \begin{aligned}
+ P'+Z/4&\le22000a^4P+1\,500\,000 a^3P^2,\\
+ bJ'&\le Z/4+b^2(4P+8a^2J).
+ \end{aligned}
+\]
+Both right sides involve only quantities localized by this same
+choice of \(u\). No upper bound on total length is used.
+
+\checkline{\src{Bending}{five\_squares, Valid.bending}, \src{Contact}{Valid.pace\_bound}}
+\clearpage
+\topichead{06\qquad A POINT TARGET}{Two regimes for the observation time}
+
+For \(Y=P+a^2J\), the two inequalities on page 6 give
+\(Y'\le(A+BY)Y\), with \(A=22008a^4\), \(B=1\,500\,000a^3\).
+The same bound holds for \(P+\frac14\int_0^t Z\).
+For a nonnegative \(Y\), the function
+\((1-At)Y/(A+BY)\) is nonincreasing while \(At\le1\). Cross multiplication gives
+\[
+       [1-t(A+BY(0))]Y(t)\le Y(0).
+\]
+Consequently \(Y(t)\le2Y(0)\) when \(2(A+BY(0))t\le1\).
+
+Take \(u=(1+a^2|X-z|^2)^{-1/2}\). The bounds on page 5 follow
+by differentiation, using \(a|X-z|u\le1\). At a contact with \(z\)
+we have \(u=1\). On the next length \(1/(2a)\) we have \(u\ge2/3\)
+and \(j\ge1/6\). Thus \(72aJ\ge1\) if this arc fits in a period.
+Otherwise \(P\ge E/8\ge a/4\), since \(EL\ge2\pi^2\)
+by Wirtinger applied to \(T\). In either case \(72Y\ge a\).
+This proves a sufficient condition for avoidance throughout \([0,S]\).
+\bluebox{\(\displaystyle
+        100000\,Sa^4\le1,\qquad 160\,Y(0)\le a
+        \qquad\Longrightarrow\qquad z\notin\bigcup_{0\le t\le S}\Gamma_t .
+\)}
+
+\topic{Distant initial image}
+Choose \(100000\,Sa^4=1\). If the initial distance \(r\) satisfies
+\(ar\ge2\), then \(J(0)=0\) and
+\(P(0)\le(2a^3)^{-1}\int_{\Gamma_0} k^2/|X-z|^3\).
+Thus \(160P(0)\le a\) if the second condition in Theorem 2 holds.
+The first condition gives \(ar\ge 2\), completing that proof.
+
+At a contact at time \(S\), using
+\(P(0)\le E(0)/(ar)^3\) instead shows
+\(r^3<16\,000\,000\,S E(0)\).
+
+\topic{Nearby initial image}
+For \(r>0\) in the remaining case, reset \(a=2/r\).
+Now \(100000\,Sa^4\ge1\), and still \(J(0)=0\).
+Set \(c=1/(1024\,Sa^2)\), \(U=E+cJ\).
+Take \(b=c\) on page 6 and use \(Z\le D\), \(P\le E\).
+Then \(U'\le(4c^2+8ca^2)U\). Since \(c\le100a^2\),
+\(2S(4c^2+8ca^2)\le1\), so \(U(S)\le2E(0)\).
+At a contact, \(P\ge a/4\) implies \(a\le8E(0)\), whereas
+\(72aJ\ge1\) implies \(c\le144aE(0)\). The first possibility
+gives \(1\le800000\,Sa^3E(0)\) by the lower bound on \(Sa^4\).
+The second gives \(1\le147456\,Sa^3E(0)\).
+Both imply \(1\le2\,000\,000\,Sa^3E(0)\). This proves Theorem 1 by
+\(ar=2\) and time restriction. The case \(r=0\) is immediate.
+
+\checkline{\src{Propagation}{Balance.localization}, \src{Radius}{Balance.near\_contact, radius\_test}, \src{Radial}{Flow.radial\_watch}}
+\clearpage
+\topichead{07\qquad CONSEQUENCES AND VERIFICATION}{A time requirement for migration}
+
+Let \(g\ge0\) be the gap in a unit direction between the whole later
+image and the whole initial image. Any final point is at distance at
+least \(g\) from the initial image. Write \(L_0=L(0)\) and
+\(U_0=2E(0)L_0\). Theorem 1 gives
+\[
+   g\ge B L_0,\quad B\ge0
+          \quad\Longrightarrow\quad
+          B^3 L_0^4\le 8\,000\,000\,S\,U_0 .
+\]
+In particular, very large normalized gaps must be paid for in
+normalized time, initial normalized energy, or both. The same
+argument controls the advance of a single support value.
+The result is a necessary condition. Existence of a migrating
+flow is treated separately.
+
+\topic{An application to two bent ends}
+In the accompanying construction, the time is \(O(\log n)\).
+An initially empty target has distance at least \(c n^{0.19}\)
+from the ends, whose initial bending energy is \(O(n^{0.56})\).
+The remaining energy is \(O(n)\) and is at least \(cn\) away.
+The inverse-cube test bounds the quantity on the left of its second
+condition by
+\[
+             C\log n\,\big(n^{0.56-3(0.19)}+n^{-2}\big)=o(1).
+\]
+This excludes the target even though the global energy is much
+too large to use Theorem 1 at that distance.
+
+\topic{What the formal proof checks}
+The Lean development starts with the \src{Flow}{\lean{Flow}} structure.
+It records arclength curves, their moving lengths, continuous
+derivative data, periodicity and the free velocity at fixed fraction
+of a period. The derivative of the tangent has an unspecified normal
+coefficient. The proofs recover this coefficient, the curvature
+equation and all three integral balances. They verify both distance
+tests and the curvature bounds. As a check on the hypotheses,
+\src{Round}{\lean{Round.solution}} constructs the expanding unit circle.
+It satisfies \(R^4=1+2t\), \(EL=2\pi^2\) and \(4\pi^2E^2=L^3D\).
+
+The conclusions presume a smooth free flow on the stated interval.
+Global existence, arbitrary-chart reparametrization and the
+nonlinear construction in the companion research draft are separate questions.
+The estimates here concern zero length penalty. For the original
+questions see Miura and Wheeler, \href{https://doi.org/10.1016/j.jfa.2025.111030}{J. Funct. Anal. 289 (2025), 111030}, Section 1.2.
+
+\checkline{\src{Theorem}{Migration.Stress.Theorem}\qquad\src{AxiomAudit}{Migration.Stress.AxiomAudit}}
+\end{document}

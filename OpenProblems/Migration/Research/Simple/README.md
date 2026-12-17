@@ -2,7 +2,7 @@
 
 [中文导读](README.zh.md) · [Research draft](Simple.tex) · [Chinese typesetting source](Guide.zh.tex) · [Theorem list](../../Migration/Drift/Theorem.lean) · [Audit record](verification.json)
 
-The draft gives an analytic construction starting from an embedded loop with a projected gap arbitrarily large in units of initial length. Its main geometric conclusion remains under review. The separate Lean development below concerns the cubic mechanism and its optimal redistribution.
+The draft gives an analytic construction starting from an embedded loop with a projected gap arbitrarily large in units of initial length. Its main geometric conclusion remains under review. The Lean development below concerns the cubic mechanism and its optimal redistribution. The [distance and curvature estimates](../Stress/README.md) used in Section 7 have a separate proof from the geometric free flow equation.
 
 ## Checked statements
 
@@ -23,8 +23,8 @@ lake build Migration.Drift.AxiomAudit
 
 The [source checker](verify_sources.py) checks hashes, direct project imports, the reachable file set and build configuration. The Lake command checks the proofs. The recorded run built the ten project modules in a fresh object directory with the mathlib cache. It reported no errors or warnings. All 37 selected declarations have standard axiom reports. [AxiomAudit](../../Migration/Drift/AxiomAudit.lean) checks all 403 declarations in the namespace against `propext`, `Classical.choice` and `Quot.sound`.
 
-Typeset the paper and the four-page guide with XeLaTeX, twice on each file. The guide uses Fandol fonts.
+Typeset the paper and the five-page guide with XeLaTeX, twice on each file. The guide uses Fandol fonts.
 
 ## Scope
 
-The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the cap and sheet estimates, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
+The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
