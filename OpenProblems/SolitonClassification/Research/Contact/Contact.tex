@@ -1,0 +1,688 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\usepackage{tikz}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Finite sampling of closed elastic solitons}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.13}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\os}{\operatorname{osc}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vz}[1]{\boldsymbol{#1}}
+\newcommand{\g}{\mathsf g}
+\newcommand{\ord}{\mathsf J}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bluebox}[1]{\par\smallskip\noindent\colorbox{teal!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\centering#1\vspace{4pt}}}\par\smallskip}
+\begin{document}
+
+{\sffamily\bfseries\color{teal}GEOMETRY OF SELF-SIMILAR SOLUTIONS\quad / \quad RESEARCH NOTE}
+
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{27}{31}\selectfont\color{ink}
+Finite sampling of closed\\elastic solitons\par}
+\vspace{1mm}
+{\large An explicit intersection bound at arbitrary relative scale\par}
+
+Consider a smooth immersed closed plane curve evolving by the free elastic
+flow, with normal speed $-k_{ss}-k^3/2$. Suppose that its evolution preserves
+its image up to similarities. How many points can it share with a different
+such image? There is a bound even if we allow different turning numbers,
+self-intersections and arbitrary relative magnification.
+
+\tagline{Theorem A} Let $S,T$ be two images with normalized traversal lengths
+$L,M$ as in Section~1. If $S\ne T$, then
+\bluebox{\(\displaystyle
+ \#(S\cap T)\ \le\ \BB(L,M)
+ =13\big(\lfloor16L^2\rfloor+1\big)\big(\lfloor16M^2\rfloor+1\big).
+\)}
+For a primitive traversal of length $L$, the number of \emph{ordered}
+pairs of distinct labels with equal positions is at most $\BB(L,L)$.
+All counts refer to distinct points or pairs, without weighting by contact order.
+
+\tagline{Theorem B} Within the class of images admitting a normalized
+traversal of length at most $A$, any $\BB(A,A)+1$ distinct points of an
+image determine it uniquely. A similarity placing the sample in another
+member places the entire image onto it. With at most $e$ arbitrary outliers,
+$\BB(A,A)+2e+1$ distinct points suffice for uniqueness in fixed coordinates.
+
+\tagline{Method} Periodic stress and torque identities give a scale
+on which short arcs are graphs. A general argument with polynomial
+differential equations gives a quartic bound. To obtain the displayed
+integers we use a separate argument. A thirteen-dimensional linear system
+records the difference of the two arcs. A disconjugacy lemma and a
+polynomial identity replace numerical integration.
+
+These results refine the parameter classification associated with
+\href{https://arxiv.org/pdf/2404.12619v3#page=4}{Miura and Wheeler, Section 1.2}.
+They do not enumerate the roots of the closure equation or assert
+optimality of the constants.
+
+\file{SolitonClassification.Contact.Theorem \quad and\quad Contact.Global}
+
+\brk
+\section{Lengths and placements}
+
+Write $s$ for arclength, $X'=T$, $N=JT$, $T'=kN$, where $J$ is the
+positive quarter turn. The infinitesimal similarity condition takes the form
+\[
+ aX+b_0JX+c=U_0T+W_0N,\qquad W_0=-k''-\tfrac12 k^3 .
+\]
+It is equivalent to a self-similar evolution up to tangential relabelling.
+Indeed the similarity with this generator has scale $(1+4at)^{1/4}$ and
+angle $(b_0/a)\log\big((1+4at)^{1/4}\big)$ about $-(aI+b_0J)^{-1}c$ when $a>0$.
+The normal velocity then has exactly the required scaling. The converse
+and the removal of tangential velocity are part of the underlying
+classification.
+
+\subsection{Dilation sets the unit}
+One has $U_0'=a+kW_0$, $W_0'=b_0-kU_0$. The periodic function
+$k^2U_0/2+k'W_0-b_0k$ has derivative $ak^2/2-W_0^2$. Thus $a\ge0$.
+If $a=0$, then $W_0=0$ and $k''+k^3/2=0$. The vector $k^2T/2+k'N$
+is constant. Its scalar product with $X'$ integrates to zero by closure,
+so $k=0$, impossible for a closed immersion.
+
+Scale space and arclength by $d=a^{1/4}$. The new length is $L=dL_0$,
+the angular coefficient is $b=b_0/a$ and the two velocity components
+are divided by $d^3$. In these units put $v=k'$. The periodic system is
+\begin{equation}
+ k'=v,\qquad v'=-W-\tfrac12 k^3,\qquad
+ U'=1+kW,\qquad W'=b-kU. \tag{1}
+\end{equation}
+Constant curvature gives a circle. A rotation of a circle is invisible
+in the normal equation, so choose $b=0$ there. All position maps in
+these coordinates are real analytic by the analytic ODE.
+
+\subsection{What a length means}
+We allow an arbitrary plane similarity of each normalized image.
+The resulting drawing $Z(s)$ has constant speed $d_Z>0$ in the normalized
+parameter, with turning rate $\epsilon k(s)$ for a sign
+$\epsilon=\pm1$. Its label period remains $L$. Multiple covers are
+allowed. An upper bound on the displayed diameter alone cannot bound
+this normalized period.
+
+\file{MomentEquivalence, ArcConclusion, Contact.Charts, Contact.Images}
+
+\brk
+\section{A geometric bound for the stress}
+
+\tagline{Complementary arcs} If $f,g$ are $L$-periodic and
+$f',g'\ge -B$, then for all $s,t$,
+\begin{equation}
+ f(s)-f(t)+g(t)-g(s)\le BL. \tag{2}
+\end{equation}
+Apply the mean value theorem first from $s$ to the next copy of $t$,
+then from there to $s+L$. This estimates the oscillation of $f-g$ even
+when neither derivative has an upper bound.
+
+Take $O=(X(0)+X(L/2))/2$, $P_0=\ip{X-O}{N}$,
+$Q_0=\ip{X-O}{T}$. Every unit projection is $1$-Lipschitz in arclength.
+The two distances along either half of the curve to its endpoints sum
+to $L/2$. Averaging the endpoint bounds gives $\abs{P_0}\le L/4$.
+Define
+\[
+ \mathcal J=v^2+k^4/4,\qquad R=k^2U/2+vW-bk,\qquad
+ C=4(k^2Q_0/2+vP_0)-2R.
+\]
+From (1), $P_0'=-kQ_0$, $Q_0'=1+kP_0$ we obtain
+\[
+ \mathcal J'=-2vW,\qquad R'=k^2/2-W^2,\qquad
+ C'=k^2+2W^2-4WP_0 .
+\]
+Completing squares proves three estimates with different uses,
+\begin{equation}
+ \begin{aligned}
+ C'&\ge k^2+W^2-L^2/4,\\
+ C'&\ge k^2-L^2/8,\qquad
+ (C-2R)'\ge 2W^2-L^2/8 .
+ \end{aligned}\tag{3}
+\end{equation}
+Since $(C+2U)'\ge 2+(k+W)^2-L^2/4$, periodicity gives $L^2\ge8$.
+
+\subsection{At one point and across the period}
+Let $D=\max\sqrt{1+\mathcal J}$. Then $k^2\le2D$, $\abs v\le D$ and
+$(kv+U)'=1+\mathcal J-3k^4/4$. At a critical point $t$ of
+$kv+U+3DC/2$, (3) implies $1+\mathcal J(t)\le 3DL^2/16$.
+The derivatives of $2D(C-2R)\pm L\mathcal J$ are at least $-DL^2/2$,
+since $2L\abs W\le4W^2+L^2/4$. By (2),
+$\mathcal J(s)-\mathcal J(t)\le DL^2/4$. Taking the maximum gives
+\[
+ \boxed{D\le7L^2/16},\qquad k^2\le7L^2/8,\qquad \abs v\le7L^2/16.
+\]
+\file{Contact.Midpoint, Contact.Stress \quad peak\_bound and load}
+
+\brk
+\section{Rotation measured by curvature oscillation}
+
+The preceding argument used a centre chosen from the curve. To read off
+the angular coefficient, use the centre of similarity. Put
+\[
+ P=\frac{W-bU}{1+b^2},\quad Q=\frac{U+bW}{1+b^2},\quad
+ \rho=\frac{P^2+Q^2}2,\quad S=vQ-\frac{k^2}2P-k .
+\]
+The support functions satisfy $P'=-kQ$, $Q'=1+kP$. Hence
+$\rho'=Q$, $W=P+bQ$ and $S'=-WQ$. If $\rho$ is constant, $Q=0$,
+so $P$ is constant and $kP=-1$. This is the circle case.
+
+Let $c$ be the midpoint of the range of $\rho$, let $H$ be its half-width
+and put $z=\rho-c$. We may suppose $H>0$. For any $r\in\R$ and
+$K>0$ with $\abs{k-r}\le K$, form
+\[
+ A=S+Pz+\frac r2 z^2,\qquad
+ G(z)=Hz-\frac{z\abs z}2 .
+\]
+The reason for centring both variables is the identity
+\[
+ A'=-bQ^2-(k-r)zQ,\qquad G'(z)=H-\abs z.
+\]
+The two functions $f_\pm=-bA\pm\abs b K G(z)$ have a common derivative
+bound
+\[
+ f_\pm'\ge b^2Q^2-\abs b K\big(\abs z+H-\abs z\big)\abs Q
+ \ge -K^2H^2/4 .
+\]
+Take $s,t$ with $z(s)=H$, $z(t)=-H$. The left hand side of (2) for
+$f_+,f_-$ is $2\abs b K H^2$. Cancelling gives
+\[
+ 8\abs b\le KL .
+\]
+With $r=(\max k+\min k)/2$ and with $r=0$ respectively we have proved
+\bluebox{\(\displaystyle
+ 16\abs b\le L\,\os k,\qquad \abs b \le L^2/8 .
+\)}
+These inequalities also hold for the circle with the convention in
+Section~1. In particular nearly constant curvature limits the rotation
+independently of the location of the similarity centre.
+\file{Contact.Rotation, Contact.Stress, Contact.Theorem \quad oscillation}
+
+\brk
+\section{The velocity field and curvature zeros}
+
+The two derivatives of $C/2+U$ and $C/2$ are bounded below by
+$-L^2/8$ by (3). Thus (2) gives $\os U\le L^3/8$. For each sign
+$\sigma=\pm1$ take a critical point $t$ of
+$(1+b^2)\rho+\sigma LC/4$. Since $(1+b^2)\rho'=U+bW$,
+\[
+ \sigma U(t) \le \tfrac18 L^2\abs{W(t)}
+       -\tfrac L4 W(t)^2+\tfrac1{16}L^3 \le \tfrac5{64}L^3 .
+\]
+It follows that $\abs U\le L^3/4$. Also $\abs{W'}=\abs{b-kU}\le L^4$.
+The derivatives of $3L^4 C+W^3$ and $3L^4 C$ are at least $-3L^6/4$.
+Consequently $\os(W^3)\le3L^7/4$. At a critical point of $C$ we have
+$\abs W\le L/2$, and $L^2\ge8$ gives $\abs W\le L^3$ everywhere.
+In particular for any $D_0\ge L$ the five normalized quantities
+\begin{equation}
+ \frac{k}{D_0},\quad\frac v{D_0^2},\quad\frac U{D_0^3},\quad
+ \frac W{D_0^3},\quad \frac b{D_0^4} \tag{4}
+\end{equation}
+have absolute value at most one.
+
+\subsection{A smaller table of possible starting points}
+For $r=k''$, direct differentiation of (1) gives
+\[
+\begin{aligned}
+ k^{(4)}&=(1-k^4/2-3v^2)k+Uv-\tfrac52 k^2r,\\
+ v^{(4)}&=(2-\tfrac52k^4+kW-3v^2)v+(U-11kv)r-\tfrac52 k^2 r'.
+\end{aligned}
+\]
+Thus both $y=k$ and $y=v$ satisfy, for $M\ge L$,
+\[
+ \abs{y^{(4)}}\le12M^4\abs y+12M^3\abs{y'}+3M^2\abs{y''}.
+\]
+Four zeros on an interval of length $\ell\le 1/(4M)$ give zeros of each
+derivative up to order three by Rolle's theorem. With
+$A=\max\abs{y^{(4)}}$, one gets $\abs{y^{(i)}}\le A\ell^{4-i}$ for
+$i<4$, hence $A\le(27/64)A$. The resulting vanishing extends by
+analyticity. For a noncircle, neither function vanishes identically.
+Covering a period gives at most $3(\lfloor4M^2\rfloor+1)$ inflections
+and the same bound for stationary curvature labels, even counting both
+ends of the interval.
+\file{Contact.Stress, Contact.Curvature \quad quadratic}
+
+\brk
+\section{Two arcs, one coordinate}
+
+Let $Z_1,Z_2$ have normalized periods $L_1,L_2$ and displayed
+speeds $d_1,d_2$. Count pairs $(s,t)$ with $Z_1(s)=Z_2(t)$, excluding
+\emph{retracings}. A retracing through this pair means
+\[
+ Z_2(u)=Z_1(s+\lambda(u-t))\quad\text{for every }u,\qquad
+ \abs{\lambda}=d_2/d_1 .
+\]
+If the two arcs agree as graphs over a nontrivial interval starting at
+the common point, the change of parameter there has derivative of
+constant magnitude $d_2/d_1$ and constant sign. Analyticity continues
+the affine identity to the whole line. Such a pair has been excluded.
+
+\subsection{A common direction without an angle hypothesis}
+Identify the plane with $\C$. Let $u,v$ be the unit tangents at the two
+left labels. Choose $e=\bar u+\bar v$ if $\Re(\bar u v)\ge0$ and
+$e=\bar u-\bar v$ otherwise. Then $\abs e\le2$ and
+$\abs{\Re(eu)},\abs{\Re(ev)}\ge1$. On each arc use the coordinates
+\[
+ x+iY=eZ,\qquad H+iV=eZ'/d .
+\]
+An arc of label length $\ell\le1/(8L)$ satisfies $\abs{H'}\le2L$.
+On the open interval obtained by adding $\ell$ on each side,
+$\abs H\ge1/2$. Thus $x$ is a coordinate, including at the endpoints
+of the original compact arc. The graph slope is $V/H$.
+For $\ell\le1/(16L)$ we have $\abs H\ge7/8$ on the arc.
+
+\begin{center}
+\begin{tikzpicture}[x=1.07cm,y=.88cm]
+\fill[teal!6] (2.1,0) rectangle (9.6,2.45);
+\draw[ink,->] (0,0) -- (11.9,0) node[right] {$x$};
+\draw[ink!45,dashed] (2.1,0) -- (2.1,2.55) (9.6,0) -- (9.6,2.55);
+\draw[line width=1.2pt,teal,->] (.1,.75) .. controls (3.7,2.35) and (7.2,2.15) .. (9.6,1.0);
+\draw[line width=1.2pt,accent,->] (11.5,2.05) .. controls (8.1,1.75) and (5.4,.3) .. (2.1,2.18);
+\node[teal,above] at (.85,1.16) {$Y_1$};
+\node[accent,above] at (10.75,2) {$Y_2$};
+\draw[ink,<->] (2.1,-.34) -- (9.6,-.34);
+\node[ink,below,font=\small\sffamily] at (5.85,-.34) {common projection};
+\end{tikzpicture}
+\end{center}
+{\small The schematic shows opposite orientations. The horizontal span
+of the overlap is at most $2\min_i d_i\ell_i$, regardless of placement.}
+\file{Contact.Charts, Contact.Comparison \quad Patch.no\_arc}
+
+\brk
+\section{A short proof of uniform finiteness}
+
+\tagline{Polynomial observation lemma} Fix a polynomial vector field $F$,
+a polynomial $p$ and a compact box. There are $n\ge1$ and $\delta>0$
+such that if $z'=r(t)F(z)$ stays in the box on $I$, $0<|r|\le K$ and
+$K\abs I\le\delta$, then $n$ distinct zeros of $p(z)$ force $p(z)=0$
+throughout $I$.
+
+Let $p_0=p$, $p_{i+1}=\nabla p_i\cdot F$. The ideals generated by the
+initial segments stabilize by the Hilbert basis theorem. In particular
+$p_n=\sum_{i<n}c_i p_i$ for polynomial coefficients. On the box let
+$B\ge1$ bound $\sum\abs{c_i}$. Each $p_i(z)$ for $i<n$ has a zero by
+Rolle's theorem since $r$ never vanishes. If $S$ is the maximum of their
+absolute values on $I$, their derivatives have size at most $KBS$.
+Consequently $S\le KB\abs I S$. Take $\delta=1/(2B)$. \finish
+
+\subsection{Why magnification cancels}
+Take $\mu_0=\max_i L_i/d_i$ and $D_i=\mu_0 d_i$. On each arc use
+\[
+ z_i=(H,V,k/D_i,v/D_i^2,U/D_i^3,W/D_i^3,D_i^{-4},b/D_i^4,\epsilon)
+     =(H,V,K,J_1,u,w,a,\beta,\epsilon) .
+\]
+Every entry has size at most two by (4). In the common $x$ coordinate
+the joint state has speed factor $\mu_0/(H_1 H_2)$. Its polynomial field
+on side $i$ is $H_{3-i}$ times
+\[
+ (-\epsilon K V,\epsilon K H,J_1,-w-K^3/2,
+        a+Kw,\beta-Ku,0,0,0).
+\]
+The graph gap has derivative $(V_1H_2-V_2H_1)/(H_1H_2)$.
+Use the lemma with the numerator as $p$. If $\ell_i=1/(C L_i)$,
+$C\ge8$, the speed factor times the common span is at most
+$4\mu_0\cdot2\min_i d_i\ell_i=8/C$.
+
+Choose $C\ge8/\delta$. Then $n+1$ contacts force the gap to vanish
+between the first and last. By Section~5 this is a retracing. The product
+cover in Section~12 gives a quartic bound with universal constants.
+The next argument makes both constants explicit.
+
+\file{Contact.Observation, Contact.Synchronization, Contact.Cover}
+
+\brk
+\section{A dimension-independent zero test}
+
+\tagline{Lemma} On $I=[a,b]$ let $X'=A(t)X$ in $\R^n$, with continuous
+coefficients and indices $0,\ldots,n-1$. Suppose $A_{ij}=0$ for $j>i+1$,
+$A_{i,i+1}\ne0$ for $i<n-1$ and $\max_i\sum_j\abs{A_{ij}}\le B$.
+If $B(b-a)<1$, then $n$ distinct zeros of $X_0$ imply $X\equiv0$.
+
+\subsection{Mixed data}
+Whenever every component of a solution has a zero, possibly at different
+times, its maximum absolute component $S$ satisfies $S\le B(b-a)S$,
+so it vanishes. Let $E_m(t)$ consist of values at $t$ of solutions whose
+initial data are supported in slots $0,\ldots,m-1$. A vector in $E_m(t)$
+with these first $m$ slots zero must be zero, by applying the preceding
+observation at $a$ and $t$.
+
+\subsection{Eliminate one coordinate at a time}
+For each solution $P$, start with $Y=P$ at stage $m=0$. At stage $m$ we
+maintain
+\[
+ Y_i=0\ (i<m),\qquad Y-P\in E_m(t),\qquad Y'-AY\in E_m(t).
+\]
+For $P=X$ also require at least $n-m$ zeros of $Y_m$. Apply the same
+elimination so far to the solution starting at the unit vector in slot $m$.
+Write $Z$ for its result. Then $Z\in E_{m+1}(t)$ and $Z_m$ is nowhere
+zero. Otherwise mixed data would force the lifted solution to vanish,
+contradicting its initial entry $1$ in slot $m$.
+
+Set $q=Y_m/Z_m$ and $\widetilde Y=Y-qZ$. The invariants pass to $m+1$
+because $\widetilde Y'-A\widetilde Y\in E_m(t)-q'Z$. For $P=X$, Rolle's
+theorem supplies $n-m-1$ zeros of $q'$. At any such point the error lies
+in $E_m(t)$ and its first $m$ entries vanish by the matrix pattern.
+It is zero. Row $m$ then forces $\widetilde Y_{m+1}=0$ if $m+1<n$.
+
+If $X(a)\ne0$, choose its last nonzero index $m$. At a zero of $Y_m$
+all the first $m+1$ entries of $Y\in E_{m+1}(t)$ vanish. Hence $X_m(a)=0$,
+a contradiction. \finish
+
+\file{Contact.Disconjugacy, Contact.Elimination, Contact.Rolle \quad Law.disconjugate}
+
+\brk
+\section{Synchronized equations for the two graphs}
+
+Set $\ell_i=1/(16L_i)$, $\mu=6\max_i L_i/d_i$, $D_i=\mu d_i$.
+On either arc, with $D=D_i$, let $\sigma$ be the constant sign of $H$.
+Use the positively oriented horizontal components
+\[
+ h=\sigma H,\qquad y=\sigma V,\qquad h\ge7/8,\qquad \abs y\le2 .
+\]
+The slope is $y/h$. Both pairs $(h,y)$ lie on the same circle of radius
+$\abs e$, in the half-plane $h>0$. Thus the slopes agree exactly when
+the $y$ entries agree.
+
+\subsection{Signs and scale}
+For the rest of the local argument use lower-case letters for the scaled
+data on each side. With the right hand side in the old variables of (1),
+the replacement is
+\[
+ (k,v,u,w,a,\beta)\ \longleftarrow\
+ \left(\frac{\sigma\epsilon k}{D},\frac{\epsilon v}{D^2},
+       \frac{\sigma U}{D^3},\frac{\sigma\epsilon W}{D^3},
+       \frac{1}{D^4},\frac{\epsilon b}{D^4}\right).
+\]
+This accounts separately for reversing the parameter and for reflecting
+the plane. Write $\dot f=\mu^{-1}\dd f/\dd x$ and put
+\[
+ r=-w-k^3/2,\qquad p=a+kw,\qquad q=\beta-ku .
+\]
+Then each arc satisfies
+\begin{equation}
+ \dot y=k,\qquad h(\dot k,\dot v,\dot u,\dot w)=(v,r,p,q),\qquad
+ \dot a=\dot\beta=0 .\tag{5}
+\end{equation}
+For example, $\dd x/\dd s=d_i H$ in the old orientation and
+$\dd V/\dd s=\epsilon k_{\rm old}H$. This gives $\dot y=k$ with no
+remaining denominator.
+
+By (4) and $D_i\ge6L_i$, the scaled variables lie in the box
+\[
+ \abs k\le\tfrac16,\quad \abs v\le\tfrac1{36},\quad
+ \abs u,\abs w\le\tfrac1{216},\quad
+ \abs a,\abs\beta\le\tfrac1{1296}.
+\]
+In particular $\abs p,\abs q\le2/1296$. On the common projection $I$
+we have $\mu\abs I\le 3/4$. This leaves room for a row bound of $5/4$
+in the dotted equations.
+\file{Contact.Projection, Contact.Local, Contact.Global \quad Patch.oriented}
+
+\brk
+\section{An identity for two unknown coefficients}
+
+Along the first arc use $\dif=(h/\mu)\,\dd/\dd x$, so $\dif f=h\dot f$. Let $K_i=\dif^i k$, $r=K_2$ and $j=K_3$.
+Differentiating (5) gives the following polynomial derivation,
+\[
+\begin{aligned}
+ (\dif k,\dif v,\dif r)&=(v,r,j),\qquad
+ \dif u=a-kr-k^4/2,\qquad \dif a=0,\\
+ \dif j&=ak+uv-k^5/2-3kv^2-5k^2r/2.
+\end{aligned}
+\]
+For any reals $H_*,\alpha$ put $G_i=K_{i+1}H_*+(i+1)K_i\alpha$.
+The useful fact is that a single relation works for both coefficients,
+\begin{equation}
+ G_8=\sum_{i=0}^6 c_i G_i . \tag{6}
+\end{equation}
+Here is the full identity in the six variables $k,v,r,j,u,a$.
+{\small
+\[
+\begin{aligned}
+80 c_0&=-144kju-240k^3vu-7320j^2+1168kra+5664v^4-6416v^2a\\
+  &\quad -878vru-17886k^2r^2+400k^4a-800a^2,\\[2pt]
+80 c_1&=-13360v^2u-8916kva+11814kv^3-6041k^3j+480k^4u-640ua\\
+  &\quad +2282k^5v+1519k^2vr-298kru-18400rj,\\[2pt]
+80 c_2&=-4702k^2a-20728k^2v^2+8073k^3r-4060kvu-13200r^2\\
+  &\quad +2047k^6-14600vj-80u^2,\\[2pt]
+80 c_3&=-9769k^3v+352k^2u-6090kj-21250vr,\\[2pt]
+80 c_4&=-6262kr+880a-3152v^2-980k^4,\\[2pt]
+80 c_5&=-3306kv+160u,\\[2pt]
+80 c_6&=-352k^2.
+\end{aligned}
+\]
+}
+\tagline{Verification} Generate $K_0,\ldots,K_9$ by the derivation above.
+In (6), the coefficients of $H_*$ and $\alpha$ reduce respectively to
+$K_9-\sum c_i K_{i+1}=0$ and $9K_8-\sum(i+1)c_i K_i=0$ by expansion.
+The file \lean{Identity.lean} gives all ten polynomials and checks the
+two coefficients together by the ring tactic.
+
+One way to find the relation is to give the variables weights
+$(1,2,3,4,3,4)$. The derivation raises weight by one, so each $c_i$
+can be sought among monomials of weight $8-i$ by linear algebra.
+No division by $k$ or a minor of a jet matrix occurs.
+\file{Contact.Identity \quad Data.relation and Evolves.jets}
+
+\brk
+\section{The difference is a linear system}
+
+Use the first arc without a subscript and use bars for the second.
+Write $\Delta f=f-\bar f$. Two entries not directly measured are
+$H_*=u-\bar u$ and $\alpha=a-\bar a$. Define
+\[
+ \begin{aligned}
+ \theta&=\frac{y+\bar y}{h\bar h(h+\bar h)},&
+ \gamma&=(k^2+k\bar k+\bar k^2)/2,\\
+ E&=h^{-1}(k\Delta w+\bar w\Delta k)+\theta\bar p\Delta y,&
+ Q&=\beta-\bar\beta-kH_* .
+ \end{aligned}
+\]
+Since $h^2+y^2=\bar h^2+\bar y^2$, we have
+$h^{-1}-\bar h^{-1}=\theta\Delta y$. Equation (5) now gives
+$\dot H_*=\alpha/h+E$. Introduce $G_i$ from Section~9 at each $x$.
+Although $H_*$ varies, the product rule takes a particularly simple form,
+\[
+ \dot G_i=h^{-1}G_{i+1}+K_{i+1}E .
+\]
+The derivative of the factor $(i+1)K_i\alpha$ supplies $i+1$ of the
+$i+2$ copies of $K_{i+1}\alpha$ required in $G_{i+1}$.
+
+\subsection{The thirteen coordinates}
+Use, in order, $\Delta y,\Delta k,\Delta v,\Delta w,Q,G_0,\ldots,G_7$.
+The exact difference equations are
+\begin{equation}
+\begin{aligned}
+ \tfrac{1}{\mu}\tfrac{\dd}{\dd x}(\Delta y)&=\Delta k,\\
+ \tfrac{1}{\mu}\tfrac{\dd}{\dd x}(\Delta k)&=h^{-1}\Delta v+\theta\bar v\Delta y,\\
+ \tfrac{1}{\mu}\tfrac{\dd}{\dd x}(\Delta v)&=h^{-1}(-\Delta w-\gamma\Delta k)+\theta\bar r\Delta y,\\
+ \tfrac{1}{\mu}\tfrac{\dd}{\dd x}(\Delta w)&=h^{-1}(Q-\bar u\Delta k)+\theta\bar q\Delta y,\\
+ \dot Q&=-h^{-1}G_0-kE,\\
+ \dot G_i&=h^{-1}G_{i+1}+K_{i+1}E,\qquad 0\le i\le7 .
+\end{aligned}\tag{7}
+\end{equation}
+Substitute (6) in the last row. For these fixed arcs this is a linear
+homogeneous system with continuous coefficients. Every row except the
+last has a nonzero next coefficient. None uses a later entry. The
+argument treats exact differences even for arcs far apart in state space.
+\file{Contact.Thirteen, Contact.Differences \quad State.Regular.rate}
+
+\brk
+\section{Why fourteen contacts force coincidence}
+
+\subsection{Bounds that can be checked with fractions}
+From Section~8, $\abs r\le2/216$ and
+$\abs j=\abs{-q-3k^2v/2}\le4/1296$. The derivation in Section~9
+and the coefficients in (6) give the following convenient majorants.
+\[
+ \begin{aligned}
+ &\abs{K_i}\le1/6\qquad (0\le i\le8),\\
+ &\big(\abs{c_0},\dots,\abs{c_6}\big)\le
+   \big(\tfrac1{64},\tfrac1{64},\tfrac1{16},\tfrac18,
+              \tfrac14,\tfrac14,\tfrac18\big).
+ \end{aligned}
+\]
+The inequalities are entrywise. For each polynomial first expand it,
+take absolute values of its coefficients, then evaluate at
+$(1/6,1/36,2/216,4/1296,1/216,1/1296)$. In particular
+$\sum\abs{c_i}\le27/32$.
+
+\subsection{Bound every row of (7)}
+One has $1/h\le8/7$, $\abs{\theta}\le3$ and $\abs{\gamma}\le1/24$.
+Test the right sides on an arbitrary vector of maximum norm one.
+Then $\abs E\le(8/7)(1/6+1/216)+6/1296\le1/4$. In order, the first
+four bounds are
+\[
+ 1,\qquad
+ \tfrac87+\tfrac3{36},\qquad
+ \tfrac87(1+\tfrac1{24})+\tfrac6{216},\qquad
+ \tfrac87(1+\tfrac1{216})+\tfrac6{1296}.
+\]
+Each remaining bound is at most $8/7+1/24$, using (6) for the last.
+These bounds are at most $5/4$. Thus in the original coordinate $x$ we have
+\[
+ B\abs I\le\tfrac54\mu\abs I\le\tfrac{15}{16}<1.
+\]
+
+\subsection{From positions to the first component}
+Suppose there are fourteen distinct contact pairs in the pair of arcs.
+Their projections are distinct by injectivity on each side. Between the
+extreme projections, Rolle's theorem yields thirteen zeros of the slope
+difference, hence thirteen zeros of $\Delta y$. Section~7 forces (7)
+to vanish identically there. The slope difference vanishes everywhere
+between the extremes and the graph gap is zero at the first contact.
+Thus the graphs agree, contradicting the exclusion of retracings. \finish
+\file{Contact.Coefficients, Contact.Local, Contact.Global \quad Patch.thirteen}
+
+\brk
+\section{The product cover and determination of the image}
+
+Cover $[0,L]$ by $\lfloor16L^2\rfloor+1$ closed intervals of length
+$1/(16L)$, allowing the last one to extend beyond the endpoint. Do the
+same for $[0,M]$. Section~11 gives at most thirteen admissible pairs in
+each rectangle. Overlap only increases the sum of the bounds. Hence the
+number of admissible ordered pairs is at most $\BB(L,M)$.
+
+\subsection{Which coincidences count}
+For distinct images no retracing is possible because the affine relabelling
+is onto. Every common point gives at least one pair of labels in the
+period rectangle, proving the first claim of Theorem~A.
+
+On one drawing, a retracing has slope $1$ or $-1$. Slope $-1$ would
+force zero velocity at the fixed label of the reflection. Slope $1$ forces
+the difference of labels to be a period. Distinct labels in a half-open
+primitive period therefore contribute to the admissible pairs whenever
+their positions coincide. This proves the second claim, including points
+where more than two branches meet.
+
+\subsection{Exact data and outliers}
+Let $F\subset S$ have more than $\BB(A,A)$ distinct points and let
+$\Phi$ be a similarity. If $\Phi(F)\subset T$, then $\Phi(S)$ and $T$
+have more common points than two distinct members of the class can
+have. Hence $T=\Phi(S)$. The converse is immediate. The existence of
+samples of the stated size follows from local injectivity of the immersion.
+
+If $F$ is a set of observations, and two competing images $S,T$ miss at
+most $e,f$ of its points respectively, then
+\[
+ F\ \subset\ (S\cap T)\cup(F\setminus S)\cup(F\setminus T).
+\]
+Consequently $\#F>\BB(A,A)+e+f$ forces $S=T$. Taking $f=e$ proves
+Theorem~B. The retained points are exact. An error in the coordinates of
+every observation is outside this model.
+
+In particular the four-component real image codes in the underlying classification
+are equal exactly when one similarity fits the entire exact sample.
+A sample of positions alone cannot detect the covering number.
+\file{Contact.Cover, Contact.Images, Contact.Theorem \quad finite\_identification}
+
+\brk
+\section{Relation to the classification and verification}
+
+\subsection{Reading a normalized presentation}
+An oriented traversal is recorded by
+$(L,b,k(0),U(0),W(0))$ after choosing a lexicographic maximum of
+$(k,U,W)$. At this point $v(0)=0$. Normalize the initial position to zero
+and the initial tangent to $(1,0)$. Solve (1) with the Frenet equations.
+Require the position, tangent, $k$ and $v$ to return at $L>0$ and the
+initial data to win the lexicographic comparisons. For a noncircle one
+only needs comparisons at zeros of $v$, bounded in Section~4.
+
+Dropping $L$ forgets the covering number. Allowing both directions and
+both ambient orientations gives at most four candidate records. Choosing
+the least of these gives the code of the image. In Lean, \lean{Presented}
+allows a similarity of any such normalized presentation and \lean{Class}
+requires the existence of one with length at most $A$. Earlier results
+identify their union with exactly the images of closed self-similar
+immersions. The classification describes a parameter set. The number of
+roots of its analytic return equation is a separate question.
+
+\subsection{Guide to the formal proof}
+The modules are in \lean{SolitonClassification.Contact}. Run this audit
+from the root of the classification project.
+\begin{center}
+\lean{lake build SolitonClassification.Contact.AxiomAudit}
+\end{center}
+{\small
+\begin{tabular}{@{}p{.37\linewidth}p{.58\linewidth}@{}}
+\toprule
+\textbf{Assertion}&\textbf{Lean declaration in the contact namespace}\\
+\midrule
+Stress and rotation & \lean{load}, \lean{oscillation}\\
+Curvature zero counts & \lean{quadratic}\\
+Polynomial observation & \lean{Observation.window}\\
+Linear zero test & \lean{Chain.Law.disconjugate}\\
+Identity and graph result & \lean{Explicit.Data.relation}, \lean{Explicit.State.fourteen}\\
+Contact constants & \lean{explicit}, \lean{Universal.distinct}\\
+Sampling and outliers & \lean{finite\_identification}, \lean{unique\_with\_outliers}\\
+\bottomrule
+\end{tabular}\par}
+The target audits dependencies against \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. The larger polynomials
+are checked by exact identities and rational inequalities.
+No computed trajectory is an input to the theorem.
+
+{\small\color{ink}Context\quad T. Miura and G. Wheeler,
+\href{https://doi.org/10.1016/j.jfa.2025.111030}{The free elastic flow for closed planar curves},
+J. Funct. Anal. (2025), 111030. See also the companion
+\emph{Analytic classification} in this project.}
+\end{document}
