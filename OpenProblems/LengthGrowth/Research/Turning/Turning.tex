@@ -1,0 +1,218 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A sharp one-sided force bound from the signed turn}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIGNED TURN}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}One-sided control of the elastic force}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/Turning/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\linespread{1.21}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}A sharp one-sided force bound\\[3pt] from the signed turn\par}
+\vspace{5pt}
+Suppose $k\colon [0,L]\to\R$ is $C^2$ with $L>0$, and both $k$ and $k_s$ agree at the endpoints. Write
+\[
+ F_\lambda=k_{ss}+\tfrac12 k^3-\lambda k,\qquad K=\int_0^L k\ds,\qquad m=K/L.
+\]
+For a smooth immersed closed plane curve, $s$ is arclength, $k$ is signed curvature and $K=2\pi\omega$ includes the covering multiplicity. The normal velocity of the free elastic flow is $-F_0$. We integrate over one full period.
+
+\tagline{Theorem.} Let $m\ne0$, $\sigma=\operatorname{sgn}m$, and $2\lambda\le m^2$. Then
+\begin{equation}
+ \int\pos{\sigma F_\lambda}\ds
+ \ \ge\ L|m|\,\bigl(m^2/2-\lambda\bigr)
+ +\frac{|m|^3}{2}\int\frac{(k-m)^2}{k^2+m^2}\ds .
+ \label{eq:main}
+\end{equation}
+Here $z_+=\max\{z,0\}$. Dropping the last term gives a sharp bound with equality exactly for constant $k$, including the critical case $2\lambda=m^2$.
+
+\tagline{Free case.} Set
+\[
+ R=1+\frac1L\int\frac{(k-m)^2}{k^2+m^2}\ds,\qquad 1\le R\le3.
+\]
+For $K\ne0$ we obtain the two estimates
+\begin{equation}
+ \int |F_0|\ds\ \ge\ \frac{|K|^3 R}{2L^2},\qquad
+ D:=\int F_0^2\ds\ \ge\ \frac{K^6 R^2}{4L^5}.
+ \label{eq:free}
+\end{equation}
+For a circle traversed any nonzero number of times, $R=1$ and both estimates are equalities. For $K=0$ the bounds without $R$ reduce to nonnegativity. No rigidity at zero turn is asserted here.
+
+\tagline{Idea.} The linear primitive $k_s$ has exactly the derivative needed near a positive constant, but a cubic has no global lower supporting line. A regularized angle controls the negative tail. At each point we keep the one of smaller absolute value. Their derivatives need only be tested on the regions where each is used.
+
+This gives a signed-turn estimate related to the length question in
+\href{https://arxiv.org/abs/2404.12619}{Miura and Wheeler, §1.2}. The length counterexample with zero turn is \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/Barrier/Barrier.tex}{a separate construction}.
+\audit{Estimate}{Slice.oriented\quad Slice.free\_absolute\quad Slice.free\_square}
+\newpage
+\section{Two derivative inequalities}
+
+Fix any $r>0$ with $2\lambda\le r^2$. For now $r$ need not be the average. At one point write $x=k$, $v=k_s$, and set
+\[
+ c=\max\{r^2,-2\lambda\},\quad A=x^2+c,\quad H=A^2+4v^2,\quad
+ b=(3r^2-2\lambda)/2.
+\]
+The two primitives are $v$ and $\phi=b\arctan(2v/A)$. The desired common upper bound for their derivatives on the respective regions is
+\[
+ G=(F_\lambda)_+ - b x + r^3 - P(x),
+ \qquad P(x)=\frac{r^3(x-r)^2}{2(x^2+r^2)} .
+\]
+
+\tagline{Linear branch.} When $A\le 2b$, we have $x^2\le3r^2$ and
+\[
+ v_s= F_\lambda-bx+r^3-\tfrac12(x-r)^2(x+2r).
+\]
+Here $(x+2r)(x^2+r^2)\ge r^3$. Indeed, putting $u=x/r\ge-7/4$ gives
+\[
+ (u+2)(u^2+1)-1
+ = (u+7/4)\bigl((u+1/8)^2+35/64\bigr)+1/64.
+\]
+It follows that $v_s\le G$.
+
+\tagline{Angular branch.} Differentiation using $A_s=2xv$ gives
+\[
+ \phi_s=\frac{2bA}{H}F_\lambda-bx+
+              \frac{b(c+2\lambda)x A}{H}.
+\]
+If $2bA\le H$, the first coefficient lies in $[0,1]$. Moreover
+$0\le b(c+2\lambda)\le 2r^4$. For $c=-2\lambda$ this product vanishes. Otherwise it equals $2r^4-(r^2-2\lambda)^2/2$.
+
+For $x\le0$ the last term is nonpositive and $P(x)\le r^3$. For $x\ge0$, since $H\ge A(x^2+r^2)$, it is at most
+\[
+ \frac{2r^4 x}{x^2+r^2}
+ = r^3-\frac{r^3(x-r)^2}{x^2+r^2}
+ \le r^3-P(x).
+\]
+Thus $\phi_s\le G$ on the entire angular region.
+
+\tagline{Why the angle works.} The term in $v^2$ from differentiating the denominator cancels the same term in $-bx$. This leaves a force coefficient that can be controlled without an upper bound on $k_s$.
+\audit{Calibration}{Clip.direct\_budget\quad Clip.angular\_budget\quad Clip.gauge\_deriv}
+\newpage
+\section{Choosing the smaller primitive}
+
+The derivative of $\arctan$ decreases on $[0,\infty)$. Integrating its endpoint bounds and using oddness gives
+\[
+ \frac{t^2}{1+t^2}\le t\arctan t\le t^2\qquad(t\in\R).
+\]
+Substitution of $t=2v/A$ gives the key comparison
+\begin{equation}
+ \frac{2bA}{H}v^2\ \le\ v\phi\ \le\ \frac{2b}{A}v^2 .
+ \label{eq:choice}
+\end{equation}
+
+\tagline{A closed cover.} Use $v$ on the first set below, $\phi$ on the second,
+\[
+ S=\{A\le2b,\ v^2\le v\phi\},\qquad
+ T=\{2bA\le H,\ v\phi\le v^2\}.
+\]
+If $v\ne0$, \eqref{eq:choice} shows that choosing the smaller absolute value automatically enforces the needed derivative condition. If $v=0$, both candidates vanish, and $A\le2b$ or $2bA\le A^2=H$. Thus the two closed sets cover the interval. The chosen values agree on the overlap. Call the resulting continuous function $p$.
+
+\tagline{No counting of switches.} Let $J(s)=\int_0^s G(u)\dd u$. For every $\epsilon>0$ the continuous function
+\[
+ J(s)-p(s)+\epsilon s
+\]
+can attain its maximum only at $L$. In fact, at any $s<L$, every branch available at $s$ has strictly positive derivative in this expression. Every unavailable branch stays unavailable in a neighborhood by closedness. At all sufficiently close points on the right the value is therefore larger. This argument applies even at accumulation points of switches.
+
+Since $p(L)=p(0)$, letting $\epsilon\downarrow0$ gives $\int G\ds\ge0$. We have proved the supporting inequality
+\begin{equation}
+ \int (F_\lambda)_+\ds \ \ge\ bK-Lr^3+\int P(k)\ds .
+ \label{eq:support}
+\end{equation}
+For $m>0$ take $r=m$. For $m<0$ use $-k$ and $r=-m$. This proves \eqref{eq:main} and its equality assertion, since $P\ge0$ is continuous and vanishes only at $r$.
+
+\tagline{Arbitrary regular parameter.} If $\dd s=w(u)\dd u$ with $w>0$, both derivative inequalities acquire the same factor $w$. The proof thus uses the original curve parameter throughout.
+\audit{Calibration}{Clip.cover\quad Patch.comparison\quad Slice.budget\_nonneg}
+\newpage
+\section{Convex losses and the time budget}
+
+Let $m\ne0$, $2\lambda\le m^2$, and put
+\[
+ z_\lambda=|m|\bigl(m^2R/2-\lambda\bigr)\ge0.
+\]
+Equation \eqref{eq:main} gives $Lz_\lambda\le\int |F_\lambda|\ds$. For a continuous loss $\Phi$ with a supporting line of slope $d\ge0$ at $z_\lambda$ on $[0,\infty)$, integration gives
+\[
+ \int\Phi(|F_\lambda|)\ds
+ \ge L\Phi(z_\lambda)+d\left(\int|F_\lambda|\ds-Lz_\lambda\right)
+ \ge L\Phi(z_\lambda).
+\]
+In particular, for $p\ge1$, the normalized $L^p$ norm of $F_\lambda$ is at least $z_\lambda$. For the square loss this reads
+\begin{equation}
+ \int (F_0-\lambda k)^2\ds\ge Lm^2(m^2 R/2-\lambda)^2 .
+ \label{eq:shift}
+\end{equation}
+The power statement uses the ordinary supporting line of $y^p$. The formal theorem accepts a supporting line as input and specializes it to $p=2$.
+
+\tagline{Application to smooth free elastic flow.} Write $E=\tfrac12\int k^2\ds$. For a closed immersion evolving with normal speed $-F_0$, the variation formulas give
+\[
+ K(t)=K(0),\quad E'=-D,\qquad L'=\int k F_0\ds.
+\]
+These identities for the material curve, including the integral energy identity starting at time zero, are part of the formal dependencies. Assume $K\ne0$ and set
+\[
+ C(t)=\frac{K^6 R(t)^2}{4 L(t)^5}.
+\]
+Using $C\le D$ and $E\ge0$ gives, for $0\le a\le b$,
+\[
+ \int_a^b C(t)\dd t\le E(a)-E(b),\qquad
+ \int_a^\infty C(t)\dd t\le E(a).
+\]
+The second estimate holds for a global solution. The integrand is continuous and nonnegative, so the uniform bound on finite intervals proves integrability. For $a<b$, equality in the first estimate with $R$ replaced by $1$ is equivalent to constant curvature on every slice of $[a,b]$. Indeed the gap is continuous, and equality requires $R=1$ throughout. Conversely $k_s=0$ gives $F_0=k^3/2$.
+\audit{Evolution}{Flow.budget\quad Flow.tail\quad Flow.interval\_rigidity}
+\newpage
+\section{A lower bound for the length rate}
+
+The penalty parameter can be optimized even on a free flow. Define
+\[
+ B=\frac{L m^4 R}{2},\qquad V=2E-Lm^2,\qquad W=D-C .
+\]
+Here $V=\int(k-m)^2\ds\ge0$ and $W\ge0$. Expanding \eqref{eq:shift} shows that
+\[
+ 2\lambda (L'-B)-\lambda^2 V\le W\qquad(2\lambda\le m^2).
+\]
+For $\lambda\le0$ alone, the optimum already implies
+\begin{equation}
+ L'\ \ge\ B-\sqrt{VW}.
+ \label{eq:rate}
+\end{equation}
+In fact, if $J=L'-B<0$ and $V>0$, take $\lambda=J/V$. When $V=0$, letting $\lambda$ tend to $-\infty$ forces $J\ge0$. Thus contraction requires $VW>B^2$.
+
+\tagline{Two times.} Integrate the entire family for fixed $\lambda\le0$ on $[a,b]$ before optimizing. With all integrals below over this interval, we obtain
+\[
+ L(b)-L(a)\ \ge\ \int B\dd t -
+  \sqrt{\left(\int V\dd t\right)
+     \left(E(a)-E(b)-\int C\dd t\right)} .
+\]
+This keeps the positive circle contribution to the length rate. Only the variance and the excess dissipation can offset it. Both errors vanish for a round solution, including multiple covers. The inequality does not require small initial energy or a bound on the number of inflections.
+
+\tagline{Scope.} These estimates hold for nonzero turn. In particular they do not supply an upper growth law for zero-turn solutions. They do not require a numerical trajectory, interval arithmetic, or a prescribed Fourier cutoff.
+
+\tagline{Formal proof.} The files
+\file{Calibration}{Calibration},
+\file{Estimate}{Estimate} and
+\file{Evolution}{Evolution}
+follow the order of this note. The formal scalar jet is a triple $k,v,f$ in a regular parameter $u$, with $k_u=vw$ and $v_u=(f-k^3/2)w$. It is defined on $\R$ with matching endpoint data on the chosen period. The estimates on a compact interval use only the indicated jets. The application derives the hypotheses from the immersed curve. The \file{Audit}{audit} inspects axiom dependencies.
+\audit{Evolution}{Flow.parabolas\quad Flow.length\_rate\quad Flow.secant}
+\end{document}

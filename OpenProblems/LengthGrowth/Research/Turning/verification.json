@@ -1,0 +1,845 @@
+{
+  "name": "LengthGrowth.Turning",
+  "lean": "4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean -j1 --setup (Mathlib dependencies) for the new sources, hash-matched transitive project objects, then a full dependency-ordered Lean.Environment.replay including all older project modules. Duplicate theorem statements checked, additional proofs rechecked under fresh names.",
+  "scope": "Scalar jets, arbitrary regular parametrization, smooth closed material immersion, smooth normal free flow. One-sided and quantitative bounds assume nonzero signed turn and 2*lambda <= mean^2. No statement about the zero-turn length example is needed.",
+  "successful": 105,
+  "new_modules": 4,
+  "older_modules_with_warnings": [],
+  "errors": 0,
+  "new_module_warnings": 0,
+  "audit": "Axiom audit passed for 1300 declarations including 176 in the Turning namespace.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "kernel_replay": [
+    "Kernel replay passed for 105 modules and 1366 safe entries. 0 unsafe or partial entries skipped, 0 project axioms, 5 duplicate theorem proofs rechecked under fresh names.",
+    "Rechecking LengthGrowth.ActualFlow.curvature.eq_1 from (some ArclengthTransport.olean) as RecheckedPrivateProof.0",
+    "Rechecking LengthGrowth.ActualFlow.speed.eq_1 from (some ArclengthTransport.olean) as RecheckedPrivateProof.1",
+    "Replayed 25 modules, 544 safe entries",
+    "Rechecking LengthGrowth.ActualFlow.curvatureSecond.eq_1 from (some FourJetForce.olean) as RecheckedPrivateProof.2",
+    "Rechecking LengthGrowth.ActualFlow.curvatureGradient.eq_1 from (some FourJetForce.olean) as RecheckedPrivateProof.3",
+    "Rechecking LengthGrowth.ActualFlow.SmoothPeriodicImmersion.velocityGradientTangent.eq_1 from (some FamilyPeriodicity.olean) as RecheckedPrivateProof.4",
+    "Replayed 50 modules, 897 safe entries",
+    "Replayed 75 modules, 1175 safe entries",
+    "Replayed 100 modules, 1313 safe entries"
+  ],
+  "theorems": [
+    "'LengthGrowth.Turning.Slice.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Patch.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Patch.integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Clip.atan_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Clip.cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Clip.second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Clip.direct_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Clip.angular_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Clip.fraction_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Clip.gauge_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Clip.angular_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.budget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.support' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.positive_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.excess_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.quantitative_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.free_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.free_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.material_slice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.energy_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.factor_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.equality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.interval_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.shifted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Slice.excess_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.length_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.parabolas' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'LengthGrowth.Turning.Flow.secant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "modules": [
+    {
+      "module": "LengthGrowth.Turning.Calibration",
+      "source_sha256": "ad70f22e2fbf80f225aa0b6935ec12ef14701f023b6167cfc551385a7b668c0b",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.Turning.Estimate",
+      "source_sha256": "8cd1c921cb54d8f6edb08a627a9446797ace9bdead26d77d328214c42b8fa4b3",
+      "imports": [
+        "LengthGrowth.Turning.Calibration"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.IntrinsicCurve",
+      "source_sha256": "c87069beefce3a69cbe728ff3f36c85c3233b329d84582fd4915365311272766",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.IntervalL2",
+      "source_sha256": "ada5d680e83d658c4ebd9c72310c011deb271684e03d4658b9b7c93b4bf9c904",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MaterialIntegrals",
+      "source_sha256": "05a94cf64caf950b5cec7b99ed08f360a9ea214e003abab95d11bcf48f2659a5",
+      "imports": [
+        "LengthGrowth.ActualFlow.IntrinsicCurve",
+        "LengthGrowth.IntervalL2"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.SpatialPeriodicity",
+      "source_sha256": "028ea07209b8675c7515b297c29d4ed5c100cf53bc3e72fde415b23ddcf76009",
+      "imports": [
+        "LengthGrowth.ActualFlow.IntrinsicCurve"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ArclengthCoordinate",
+      "source_sha256": "e318ec6a58f5b7ff7cc626818d80b59067ab9ee7065dbd365b72d9ff5bbee019",
+      "imports": [
+        "LengthGrowth.ActualFlow.MaterialIntegrals",
+        "LengthGrowth.ActualFlow.SpatialPeriodicity"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ArclengthSmooth",
+      "source_sha256": "4acb3ad93ff88eb488319e4904af1c5b7d664b2fe4048ad5d60aee258d9060b4",
+      "imports": [
+        "LengthGrowth.ActualFlow.ArclengthCoordinate"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ElasticStress",
+      "source_sha256": "81dd4061bac9a16649cb98056df2c2aab0c306c62f5858ee52cfc68169b15e2f",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.IntervalOscillation",
+      "source_sha256": "341e7c1125c374a5ef9c72ae2ed55264dbe787ce76d11ba1ce86e960715f03e4",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.StressIntegralEstimates",
+      "source_sha256": "2c5aa9d5979d2a89cdad837be582b5cb7b24417922e666538719a3b845b9dbf7",
+      "imports": [
+        "LengthGrowth.ElasticStress",
+        "LengthGrowth.IntervalL2",
+        "LengthGrowth.IntervalOscillation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.CurvaturePeak",
+      "source_sha256": "e161729610e162af232205e6f942cad02ba4a2658c45ae07cc981edca1984097",
+      "imports": [
+        "LengthGrowth.StressIntegralEstimates"
+      ]
+    },
+    {
+      "module": "LengthGrowth.StressDirection",
+      "source_sha256": "35cec55a6e78e05276fca555da5f2c043da659b063c8a926ac26dbd8515cb1ec",
+      "imports": [
+        "LengthGrowth.CurvaturePeak"
+      ]
+    },
+    {
+      "module": "LengthGrowth.StressDirectionBounds",
+      "source_sha256": "88aaa96f66e9ccc1492eece90766cc235a5dca80e844cd731826dcbe322adb09",
+      "imports": [
+        "LengthGrowth.StressDirection"
+      ]
+    },
+    {
+      "module": "LengthGrowth.StressClosureBounds",
+      "source_sha256": "aaa02242dd563467e18f50421db640171467dc553e638d5d6301a889ac0043c7",
+      "imports": [
+        "LengthGrowth.StressDirectionBounds"
+      ]
+    },
+    {
+      "module": "LengthGrowth.StressNormVariation",
+      "source_sha256": "10039e33b53f8e8d0d8811e2f49c8c79a22768e56ee0ea77dad911ee44cd097f",
+      "imports": [
+        "LengthGrowth.CurvaturePeak"
+      ]
+    },
+    {
+      "module": "LengthGrowth.StressAlgebra",
+      "source_sha256": "411bfde138db64c3a43206d24e2997b91041218be64ccecf755842e263469099",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.StressNormalization",
+      "source_sha256": "acdf58e11bc41fac2582f90aa01bdcce24dadde9f9fab87673bb59748b4a4fae",
+      "imports": [
+        "LengthGrowth.StressAlgebra"
+      ]
+    },
+    {
+      "module": "LengthGrowth.StressClosingAlgebra",
+      "source_sha256": "1f07593bb49209a06973ba9a8969db10a92998f07881215d375709e90c960eaf",
+      "imports": [
+        "LengthGrowth.StressNormalization"
+      ]
+    },
+    {
+      "module": "LengthGrowth.StressCoercivity",
+      "source_sha256": "6a35e0b6caadfc9c9d3686e53816a2a56a8fce275a299a3e30be4c7ba59d43d3",
+      "imports": [
+        "LengthGrowth.StressClosureBounds",
+        "LengthGrowth.StressNormVariation",
+        "LengthGrowth.StressNormalization",
+        "LengthGrowth.StressClosingAlgebra"
+      ]
+    },
+    {
+      "module": "LengthGrowth.AbsoluteCurvatureCoercivity",
+      "source_sha256": "65080285cf467810a0d7c9315c653a4729a071b6b16cc7de4aeed024601b7a46",
+      "imports": [
+        "LengthGrowth.StressCoercivity"
+      ]
+    },
+    {
+      "module": "LengthGrowth.CurveFromPosition",
+      "source_sha256": "149569946036658549063c5a36bfa0643670ed12fdf31636353fa4b1125b1993",
+      "imports": [
+        "LengthGrowth.AbsoluteCurvatureCoercivity"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ArclengthTransport",
+      "source_sha256": "64b963a6615410798db670643f210f99a43f990c54a2deae0a280d5be90985a4",
+      "imports": [
+        "LengthGrowth.ActualFlow.IntrinsicCurve",
+        "LengthGrowth.CurveFromPosition"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ArclengthIntegrals",
+      "source_sha256": "05a09dc220fca02a59a99c109421071f2508925226adfd2fcc8e9e8e87dfd122",
+      "imports": [
+        "LengthGrowth.ActualFlow.ArclengthSmooth",
+        "LengthGrowth.ActualFlow.ArclengthTransport"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FamilyRegularity",
+      "source_sha256": "336a39e7ecfec57ef68163fc35ffe47a83b663393612d4f776611f73f37111f0",
+      "imports": [
+        "LengthGrowth.ActualFlow.IntrinsicCurve"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CompactParameterIntegral",
+      "source_sha256": "a4fa2790570ff1600dc88dc167053a0d7643eee7edcff2f82482092b1051c079",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FamilyIntegrals",
+      "source_sha256": "53f8a9c7d6b5ae0425e3c3c648c2ae20f73818c777057493679ed92a0eb2a5d5",
+      "imports": [
+        "LengthGrowth.ActualFlow.FamilyRegularity",
+        "LengthGrowth.ActualFlow.MaterialIntegrals",
+        "LengthGrowth.ActualFlow.CompactParameterIntegral"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.JetGeometry",
+      "source_sha256": "a37c4934ef97c44373fcc776173219fb35d26955f4fee075f762d7c05a24f445",
+      "imports": [
+        "LengthGrowth.ActualFlow.IntrinsicCurve"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FourJetForce",
+      "source_sha256": "00d6f86bce7e4fdd20f3e1f5d47e89b8f8df1a3540128a6894ef58df9f404f98",
+      "imports": [
+        "LengthGrowth.ActualFlow.JetGeometry"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ForwardGeometry",
+      "source_sha256": "010c570cc45d57fd5254bfeed830d53aebf748e2a5947069136ca08e67bd7362",
+      "imports": [
+        "LengthGrowth.ActualFlow.FamilyIntegrals",
+        "LengthGrowth.ActualFlow.FourJetForce"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ArclengthCoercivity",
+      "source_sha256": "1676e62c2448a8249eca499418a20acee6583574279233a1552566f13ac37514",
+      "imports": [
+        "LengthGrowth.ActualFlow.ArclengthIntegrals",
+        "LengthGrowth.ActualFlow.ForwardGeometry"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.AbsoluteCurvatureCS",
+      "source_sha256": "a86ac87f2b43797bdb5eaa0456ce550fe178ee3219dae67d0174b66de72e6969",
+      "imports": [
+        "LengthGrowth.ActualFlow.ArclengthCoercivity"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MixedPartials",
+      "source_sha256": "e9b9982e60e7d56742b7bf10770e423436af5be6f7b3dd30b2a74be85b8c9b6b",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FamilyDerivatives",
+      "source_sha256": "5f66d5c830721cd8ac4fd43d008949a197350ce8cb776e0e0fcde788ef4baa56",
+      "imports": [
+        "LengthGrowth.ActualFlow.FamilyRegularity",
+        "LengthGrowth.ActualFlow.MixedPartials"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FamilyPeriodicity",
+      "source_sha256": "1bd69952c9a2105423b3e33914a01a58a5c9c8b2f23a40b191f012857c418db7",
+      "imports": [
+        "LengthGrowth.ActualFlow.SpatialPeriodicity",
+        "LengthGrowth.ActualFlow.FamilyRegularity"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.PeriodicIntegration",
+      "source_sha256": "8597c8126814efb2492458d86a45d6fed072b517b8eadf4da5b0befa1b2d3b6c",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.SpatialFirstVariation",
+      "source_sha256": "b5b235b1c2769f1d02bd6b85742e7e6292a925bad52495efe2a73ec098aae7ea",
+      "imports": [
+        "LengthGrowth.ActualFlow.SpatialPeriodicity",
+        "LengthGrowth.ActualFlow.PeriodicIntegration"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ScalarDissipation",
+      "source_sha256": "5821cfc380e9307a07e58e9e369e7451b29c65548547edcab58c73f83a82825b",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CurveFirstVariation",
+      "source_sha256": "3775cb0032910105af10a623b35402530c102e5568e379a769183f516fab72e8",
+      "imports": [
+        "LengthGrowth.ActualFlow.FamilyIntegrals",
+        "LengthGrowth.ActualFlow.FamilyDerivatives",
+        "LengthGrowth.ActualFlow.FamilyPeriodicity",
+        "LengthGrowth.ActualFlow.SpatialFirstVariation",
+        "LengthGrowth.ScalarDissipation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.SubsqrtGrowth",
+      "source_sha256": "697b30a3b42e0b31a1580f4a44636665ea55f1e69eec1979c964a816c43a8bad",
+      "imports": [
+        "LengthGrowth.ScalarDissipation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ForwardDissipation",
+      "source_sha256": "e3cd7fc567a67322369119a9338a234b01e6b757f9406908731751e841e0e8b1",
+      "imports": [
+        "LengthGrowth.ActualFlow.ForwardGeometry",
+        "LengthGrowth.ActualFlow.CurveFirstVariation",
+        "LengthGrowth.SubsqrtGrowth"
+      ]
+    },
+    {
+      "module": "LengthGrowth.EnergyDecay",
+      "source_sha256": "b956757ef024cb0ade167f5ef9e3b2e4e2c0197d1cbd1c4f06601aa77e47646e",
+      "imports": [
+        "LengthGrowth.ScalarDissipation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.WeightedLengthComparison",
+      "source_sha256": "1e2bcb980850973e2809e5bb0746ab5d207c8a99243f2af931665108fb4a76e9",
+      "imports": [
+        "LengthGrowth.EnergyDecay"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ConditionalQuarterGrowth",
+      "source_sha256": "63c0bf9eabe74f8110cbbc89d25baffd7a974d9ef74a04a746145b4614454bad",
+      "imports": [
+        "LengthGrowth.ActualFlow.ArclengthCoercivity",
+        "LengthGrowth.ActualFlow.ForwardDissipation",
+        "LengthGrowth.WeightedLengthComparison"
+      ]
+    },
+    {
+      "module": "LengthGrowth.EnergyFromLength",
+      "source_sha256": "9545d9bb08adec6e34cdb7aa5d6dc0fc2235194342d898b6e513758d3770a688",
+      "imports": [
+        "LengthGrowth.WeightedLengthComparison"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.GrowthEquivalence",
+      "source_sha256": "2f070a8ee3ff45a8c2487abe2227c2a8a1e930cac161622124793174a7246a17",
+      "imports": [
+        "LengthGrowth.ActualFlow.AbsoluteCurvatureCS",
+        "LengthGrowth.ActualFlow.ConditionalQuarterGrowth",
+        "LengthGrowth.EnergyFromLength"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.EventualCurvatureSign",
+      "source_sha256": "5772f796d94bebc405908b3f21831bed72357a88cea601ba6f624ee0707c920d",
+      "imports": [
+        "LengthGrowth.ActualFlow.GrowthEquivalence"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.SharpWirtinger",
+      "source_sha256": "9bb1d5ad5819f670f263be486d736af690655730d13f3ecd559455e411b6463b",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.SharpVirial",
+      "source_sha256": "889100b1f941bf0655a41f134a72246eba47c7734bee9daf9230b62e927dca82",
+      "imports": [
+        "LengthGrowth.ActualFlow.ArclengthCoercivity",
+        "LengthGrowth.ActualFlow.SharpWirtinger"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.NormalizedProduct",
+      "source_sha256": "ab826f872a5e30ce4852c1de3f668719aae42bd5de1d016493cccbcde1aab5b5",
+      "imports": [
+        "LengthGrowth.ActualFlow.ForwardDissipation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ProductWindow",
+      "source_sha256": "e274a49276077c981bdf918cf216a18e36ac544589ed150f62c4373705b14221",
+      "imports": [
+        "LengthGrowth.ActualFlow.NormalizedProduct",
+        "LengthGrowth.ActualFlow.ArclengthCoercivity"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RelativeEnergy",
+      "source_sha256": "76c042ca45694d14977d8db8e77993da27b25eb851bed574b675c7706544e73e",
+      "imports": [
+        "LengthGrowth.ActualFlow.ProductWindow"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.SignedAreaVariation",
+      "source_sha256": "b98b551712d3d2ad71c44a524af3b2c4fba92ea0257dc35d4c694dbcaeb33561",
+      "imports": [
+        "LengthGrowth.ActualFlow.ForwardDissipation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ConvexAreaEnergy",
+      "source_sha256": "aba4004b9e4d8f46bc979bbccf1d1a4b6e92ba118d6408fa9a8c392f709e6520",
+      "imports": [
+        "LengthGrowth.ActualFlow.EventualCurvatureSign",
+        "LengthGrowth.ActualFlow.SignedAreaVariation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CubicMomentGrowth",
+      "source_sha256": "36ab67235af670626e533b4e161d7b93007e99d6a6edf9c8f32c41e4a4339d72",
+      "imports": [
+        "LengthGrowth.ActualFlow.ConvexAreaEnergy",
+        "LengthGrowth.ActualFlow.NormalizedProduct"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CubicMomentDissipation",
+      "source_sha256": "a049fc137caf6a794aa45d326d09a4fa39798e4f3b8140a1f5bea1a1aade97ef",
+      "imports": [
+        "LengthGrowth.ActualFlow.CubicMomentGrowth"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteRecordWindow",
+      "source_sha256": "573a42ee9d0d9f9e94e3d24e3e19e54238272690e470bae961bb2779133b8f3e",
+      "imports": [
+        "LengthGrowth.ActualFlow.RelativeEnergy"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.RecordSelection",
+      "source_sha256": "2ea9fe23571ac6d587c47520b37044941ed30917e48ab6a9d015a1a4475c1f73",
+      "imports": [
+        "LengthGrowth.ActualFlow.GrowthEquivalence",
+        "LengthGrowth.ActualFlow.FiniteRecordWindow"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CubicHalfThreshold",
+      "source_sha256": "db9ae697d423681f02fe1531e56c86535f151ff9b1eba1cd3a9dcd197ae13776",
+      "imports": [
+        "LengthGrowth.ActualFlow.CubicMomentDissipation",
+        "LengthGrowth.ActualFlow.RecordSelection"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MacroscopicTurningRecords",
+      "source_sha256": "29953822300e1c1ed7778f359f2e566afd89db745907c8791e99742400ef7fd6",
+      "imports": [
+        "LengthGrowth.ActualFlow.CubicHalfThreshold"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ForcePersistence",
+      "source_sha256": "cb6fc08dc1edd071a799497f58ed89bfeb123bee321302ad9a244dd53dd82933",
+      "imports": [
+        "LengthGrowth.ActualFlow.SharpVirial",
+        "LengthGrowth.ActualFlow.RelativeEnergy",
+        "LengthGrowth.ActualFlow.MacroscopicTurningRecords"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ForceAngularSpeed",
+      "source_sha256": "a082c1446a550db877a2eef4ea609859c205da5e6748027c52604e7f90d5cc85",
+      "imports": [
+        "LengthGrowth.ActualFlow.ForcePersistence"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.ExponentialPosition",
+      "source_sha256": "fae96d566ead9edd7efd046b46c1d0e516ee0ca42e17af67c0475d4987b04038",
+      "imports": [
+        "LengthGrowth.ActualFlow.ForceAngularSpeed"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.WeightedForceRate",
+      "source_sha256": "69efb0b624396191f70192bf289bcdbc288f1188483d269f86d82b23c9c000e5",
+      "imports": [
+        "LengthGrowth.ActualFlow.ExponentialPosition"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.WeightedEnergyVariation",
+      "source_sha256": "2748557a5bd231b6b77b62ffd13de3a417d6823fae3583edfddef8ec7a265de4",
+      "imports": [
+        "LengthGrowth.ActualFlow.WeightedForceRate"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MaterialWeightedRate",
+      "source_sha256": "b6b075a11608cdf6d4cb99ea81ba904f0a316b5234e9fc6664bc1485d2e9a1b9",
+      "imports": [
+        "LengthGrowth.ActualFlow.WeightedEnergyVariation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MaterialTurnFlux",
+      "source_sha256": "c331a3da9b74ae97baceec456dc9ff1950353782deba3c526f90b021b20d01c5",
+      "imports": [
+        "LengthGrowth.ActualFlow.EventualCurvatureSign",
+        "LengthGrowth.ActualFlow.MaterialWeightedRate"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StrongArcCover",
+      "source_sha256": "b4df33d130b9fada308e668e61ee12dbd5b19726606815f865a2ba00d2d7946a",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StrongArcIntegrals",
+      "source_sha256": "4b03a290846a8f6831e002097642c50a9b155cc91fd1d8029db40b9eda615a8e",
+      "imports": [
+        "LengthGrowth.ActualFlow.StrongArcCover"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignPartition",
+      "source_sha256": "042a51b0f98d6ab9dbc6af508001e8b65b0f16cb56d94b7fca8043f60f870f03",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalDensityPieces",
+      "source_sha256": "7ced0f84c341947597894c5f862aa9e2c64ca7f99eb265ab63f7729206a33883",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignPartition"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignWindow",
+      "source_sha256": "eadbda1f2c0b8847dc13e782da50e00eb5fb9938370964562c95bf93ae60c3f4",
+      "imports": [
+        "LengthGrowth.IntervalOscillation"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignScale",
+      "source_sha256": "7df24cc60f433e4f09fc8e57a95362e72d35d72bdf748aba81da631814269f25",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignPartition",
+        "LengthGrowth.ActualFlow.FiniteSignWindow"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignGeneralWindow",
+      "source_sha256": "711bfb9830201de3397766db0673e4e4a9f425115dabc77a114060439e72cde1",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignWindow"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignCharge",
+      "source_sha256": "73b7be2af0fcce6b86b83107a6d26dd2be8cbffbd905b3495d128611222a8ad8",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignScale",
+        "LengthGrowth.ActualFlow.FiniteSignGeneralWindow"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalDensityWindow",
+      "source_sha256": "56739b255db737278d82c62518ec42d69da3183033419e74aea494791aff97b2",
+      "imports": [
+        "LengthGrowth.ActualFlow.CriticalDensityPieces",
+        "LengthGrowth.ActualFlow.FiniteSignCharge"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalDensityTent",
+      "source_sha256": "a7edeaa81489d4ea455ca9bcce59e4420fd2b06221e5b69d1ff5ae9379bc2d78",
+      "imports": [
+        "LengthGrowth.ActualFlow.CriticalDensityPieces"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignIntegrals",
+      "source_sha256": "e417fed199dba9856fcdd3134509f9c5aa4e0aa04acf5d68b0f7a13c79e300d1",
+      "imports": [
+        "LengthGrowth.IntervalL2"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignBudget",
+      "source_sha256": "3785b10af09ebea6b43176af45bcd43bd87c7ae882b213ca2334d9baf5bfda51",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignWindow"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalDensityEstimates",
+      "source_sha256": "ca5b1e093018e314db79b0aaa698b44b1817b85ed36a0c700a82cb41157d154d",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignIntegrals",
+        "LengthGrowth.ActualFlow.FiniteSignBudget"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignGrowth",
+      "source_sha256": "ed26b42d3a8bb83639cae0d6591aa05a270d429689f201f4a197e34f89024e05",
+      "imports": [
+        "LengthGrowth.ActualFlow.SharpVirial",
+        "LengthGrowth.ActualFlow.RelativeEnergy",
+        "LengthGrowth.ActualFlow.GrowthEquivalence"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignTime",
+      "source_sha256": "06a333ff5da8ad34709cdbd9dd364228fe7a3fd5adb660560dea6f9f5677383d",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignGrowth"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignSlice",
+      "source_sha256": "70db6d38974d0912df874f7a174d1981613a545e0f4f19dee30e215ab4e8765f",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignGrowth"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignFlow",
+      "source_sha256": "bb61c390ae44aa57da834dbc2831a766107305f91c6791a0c1e13eb97a6897d8",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignTime",
+        "LengthGrowth.ActualFlow.FiniteSignSlice"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StrictHalfTransfer",
+      "source_sha256": "5a99c196343fc97c815f077c57efb4b7106dd336d3e0f35a45ff028a698a1d14",
+      "imports": [
+        "LengthGrowth.ActualFlow.CubicHalfThreshold"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalRMSAdapter",
+      "source_sha256": "7b27aa68cbc897d9737030748efb0f3ac8a464d969132dd39d034bf679f65fa6",
+      "imports": [
+        "LengthGrowth.ActualFlow.StrictHalfTransfer",
+        "LengthGrowth.ActualFlow.ArclengthIntegrals"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignMaterial",
+      "source_sha256": "5bcff3e67396843305ac7b5a2042cbedec3fb6cd13edf62263b9ba3743d13e62",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignFlow",
+        "LengthGrowth.ActualFlow.FiniteSignPartition",
+        "LengthGrowth.ActualFlow.CriticalRMSAdapter"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.FiniteSignTheorem",
+      "source_sha256": "babd3414663e5380396a302bdc898cb90cc1c9960be21a0474d97c60f2a144ea",
+      "imports": [
+        "LengthGrowth.ActualFlow.FiniteSignMaterial",
+        "LengthGrowth.ActualFlow.FiniteSignCharge",
+        "LengthGrowth.ActualFlow.FiniteSignIntegrals",
+        "LengthGrowth.ActualFlow.FiniteSignBudget"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalDensityScalar",
+      "source_sha256": "dc4ba65f3f30a4e51e262de1c32baf91216676848d5fa1f97e1ae1a19ed545d2",
+      "imports": [
+        "LengthGrowth.ActualFlow.CriticalDensityWindow",
+        "LengthGrowth.ActualFlow.CriticalDensityTent",
+        "LengthGrowth.ActualFlow.CriticalDensityEstimates",
+        "LengthGrowth.ActualFlow.FiniteSignTheorem"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalDensityMaterial",
+      "source_sha256": "c3dc71f7f146589324647335654f98f3f51f351b078cb8eb027ffe783b142adc",
+      "imports": [
+        "LengthGrowth.ActualFlow.CriticalDensityScalar"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.SmallTurnArcs",
+      "source_sha256": "3618e45362f8e58cfd3df2df42127e6bd6acf0f9f66f3991af1bf9cb4f8b82f2",
+      "imports": [
+        "LengthGrowth.ActualFlow.CriticalDensityMaterial"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StrongArcEnergy",
+      "source_sha256": "0b9df9cf219fe9bb191ec505881ebac73a39cecf67ab5382a6760a99abf280d8",
+      "imports": [
+        "LengthGrowth.ActualFlow.StrongArcIntegrals",
+        "LengthGrowth.ActualFlow.SmallTurnArcs"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.TurningPacking",
+      "source_sha256": "ed14d9813bafe8c022a09a7cf811da962ddda9e3e122cdc518c5ed7aa479d7fc",
+      "imports": [
+        "LengthGrowth.ActualFlow.StrongArcCover"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.TurningFamily",
+      "source_sha256": "571c619d0b7191ad5d0d293eb83439eef1032a8fe786a7097e9b5d8669238789",
+      "imports": []
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.StrongArcScalar",
+      "source_sha256": "3ef00845a15c265d77e67d6ad691560a3b965edb6a948a96f398eeb7a8262e5f",
+      "imports": [
+        "LengthGrowth.ActualFlow.StrongArcEnergy",
+        "LengthGrowth.ActualFlow.TurningPacking",
+        "LengthGrowth.ActualFlow.TurningFamily"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalLowDissipation",
+      "source_sha256": "7be03a18f2f94fe78f89f624c274787ff9780f97ed94e3a8f95f2d4f92bec529",
+      "imports": [
+        "LengthGrowth.ActualFlow.CriticalDensityScalar"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.CriticalLowDissipationMaterial",
+      "source_sha256": "08e8c4fc074c63dc0063415b8c84984c98c4b64014d279c1775f8a8e78be72e4",
+      "imports": [
+        "LengthGrowth.ActualFlow.CriticalLowDissipation",
+        "LengthGrowth.ActualFlow.CriticalDensityMaterial",
+        "LengthGrowth.ActualFlow.SharpVirial"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.TurningSlice",
+      "source_sha256": "53fd20fddf7506e929c87681ab9d63b0b1533c258fd3050239815ea1412bbf39",
+      "imports": [
+        "LengthGrowth.ActualFlow.CriticalLowDissipationMaterial"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.TurningExcursions",
+      "source_sha256": "88e1ea94a7226cc495df23dfed885f0ed4f4b6ae733cca2a0b3f51b2208bad60",
+      "imports": [
+        "LengthGrowth.ActualFlow.TurningSlice",
+        "LengthGrowth.ActualFlow.TurningFamily"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.TurningMaterial",
+      "source_sha256": "1dd8b564690f30310fb4a89c37496d72407bbc30f84befa5bf570f0fc7bd6e6f",
+      "imports": [
+        "LengthGrowth.ActualFlow.StrongArcScalar",
+        "LengthGrowth.ActualFlow.TurningExcursions"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.TurningQuarterFlow",
+      "source_sha256": "369ea0bb76a1ae350db72306da467e0ae27296d0235d6cd0aad039964c7358c6",
+      "imports": [
+        "LengthGrowth.ActualFlow.MacroscopicTurningRecords",
+        "LengthGrowth.ActualFlow.TurningMaterial"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.MaterialTurnContinuity",
+      "source_sha256": "bc641232a3c4a30a11a5ddad58fa999abd77e00a7d8eabee4b2ba069ab161723",
+      "imports": [
+        "LengthGrowth.ActualFlow.MaterialTurnFlux",
+        "LengthGrowth.ActualFlow.TurningQuarterFlow"
+      ]
+    },
+    {
+      "module": "LengthGrowth.ActualFlow.NashTurningConservation",
+      "source_sha256": "2f8f26ee944e2d2343ba7f037b07e5338a9c76be6317ace4da4db7df38384f98",
+      "imports": [
+        "LengthGrowth.ActualFlow.MaterialTurnContinuity",
+        "LengthGrowth.ActualFlow.ArclengthCoercivity"
+      ]
+    },
+    {
+      "module": "LengthGrowth.Turning.Evolution",
+      "source_sha256": "c6a8bb585972e7347b6c521cd0f910e260cb3cbf51889d0ef1640c1ca9da0035",
+      "imports": [
+        "LengthGrowth.Turning.Estimate",
+        "LengthGrowth.ActualFlow.NashTurningConservation",
+        "LengthGrowth.ActualFlow.AbsoluteCurvatureCS"
+      ]
+    },
+    {
+      "module": "LengthGrowth.Turning.Audit",
+      "source_sha256": "498588d8d9e8fc4754aa4c92a007658d4500ace5596e0c8d4ce92e50ae83edf3",
+      "imports": [
+        "LengthGrowth.Turning.Evolution"
+      ]
+    }
+  ],
+  "project_files": {
+    "lakefile.lean": "8d502de2a3fc9ea814fe4f1bd6d82667c5f6a2bcea0ba7c3fbe399d040f28d55",
+    "lake-manifest.json": "d77155f6740fe85b2a6a7c6bb239ccb1a9b14af7015e0e75a7daf7c23974aa6a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  }
+}

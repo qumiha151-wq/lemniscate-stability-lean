@@ -1,5 +1,7 @@
 # 自由弹性流的长度增长
 
+**一个角度给出弹性力的单侧下界。** 设总转角 $K\ne0$。长度为 $L$ 的闭曲线满足 $\int |F|\,ds\ge |K|^3/(2L^2)$，$\int F^2\,ds\ge K^6/(4L^5)$。多重覆盖的圆恰好取等。比较曲率导数和一个角度的绝对值，还得到带余项的单侧估计和比较两个时刻长度的公式。105 个模块已通过 Lean 内核重放。[中文导读](Research/Turning/README.zh.md) · [五页证明](Research/Turning/Turning.tex) · [曲线与流](LengthGrowth/Turning/Evolution.lean)
+
 **长度多出的对数因子来自反复绕圈。** 按 $t^{1/4}$ 的量级缩小这个例子，直径趋于常数，水平宽度持续振荡，质心始终在原点。按弧长取平均时，位置分布却以 $1/\log t$ 的准确量级趋向单位圆上的均匀分布。切线坐标中的一次抵消给出一阶修正，一个三角形面积证明该修正确实可以随相位变化。[中文导读](Research/Winding/README.zh.md) · [英文证明](Research/Winding/Winding.tex) · [Lean 主定理](LengthGrowth/Winding/Theorem.lean) · [完整核验](LengthGrowth/Winding/AxiomAudit.lean)
 
 [Miura–Wheeler 的第 1.2 节](https://arxiv.org/pdf/2404.12619v3#page=4)问是否存在长度增长超出 $O(t^{1/4})$ 的自由弹性流。答案是肯定的。

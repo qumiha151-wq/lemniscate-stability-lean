@@ -1,0 +1,142 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={转数怎样约束弹性力},pdfsubject={单侧估计、取等与长度变化率}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 转数与长度}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}转数怎样约束弹性力}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/Turning/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\head{01\quad 结论}{只看一个方向的力就够了}
+给一条光滑闭曲线选定走向，沿弧长 $s$ 走一周，切线转过的总角度是 $K$。设曲线长度为 $L$，带符号曲率为 $k$，平均曲率为 $m$。于是
+\[
+ K=\int k\ds=2\pi\omega,\qquad m=\frac{K}{L}.
+\]
+这里 $\omega$ 是转数。多绕一圈要照算，自交也无妨。先选定 $K>0$ 的走向。
+自由弹性流中的力是 $F_0=k_{ss}+k^3/2$，曲线沿法向以速度 $-F_0$ 运动。
+
+\note{一个看似自然的办法为什么不够}
+把 $F_0$ 沿曲线积分，二阶导数的积分为零，只剩下 $\tfrac12\int k^3\ds$。
+如果曲率处处非负，凸性可以直接给出下界。曲率会变号时，负的尖峰却能把这个积分拉低。
+
+\note{单侧估计}
+只算力为正的部分，记 $z_+=\max\{z,0\}$。带长度惩罚时写
+$F_\lambda=F_0-\lambda k$。只要 $2\lambda\le m^2$，就有
+\[
+ \boxed{\displaystyle
+ \int (F_\lambda)_+\ds\ \ge\
+ Lm\Bigl(\frac{m^2}{2}-\lambda\Bigr)
+ + \frac{m^3}{2}\int\frac{(k-m)^2}{k^2+m^2}\ds .}
+\]
+当 $K<0$ 时，把左边的力换成 $-F_\lambda$，右边的系数用 $|m|$，分式内仍保留带符号的 $m$。最后一项为零当且仅当曲率恒定。即使第一项在临界值处消失，这一项仍能区分恒定曲率和变化的曲率。
+
+\note{常数为什么不能再大}
+取任意多重覆盖的圆，曲率恒为 $m$，公式两边恰好相等。去掉余项后，常数仍然最优。举例来说，半径为 $a$ 的圆走 $n$ 次，$L=2\pi na$，$m=1/a$。在 $\lambda=0$ 时，整条曲线上的力为常数 $1/(2a^3)$，正部积分恰好是 $\pi n/a^2$。
+
+\note{适用范围}
+这个估计只需 $k$ 和 $k_s$ 在周期两端相同，证明中甚至用不到曲线闭合。转数为零时上面用于取等的论证不适用。\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/Barrier/README.zh.md}{长度多出对数因子的反例}走的是另一条路线。
+\refnote{Estimate}{单侧不等式、反向与凸函数版本}
+\newpage
+\head{02\quad 证明的关键}{用一个角度补上三次函数的缺口}
+把问题归一化到 $m=1$，先看 $\lambda=0$。令 $x=k,\ v=k_s$。想找一个周期函数 $p$，使它的导数满足
+\[
+ p_s\le (F_0)_+ -\frac32 x+1-\frac{(x-1)^2}{2(x^2+1)} .
+\]
+把它沿曲线积分，左端为零，右端就给出第一页的结论。
+
+\note{第一个选择是 $v$}
+因为 $v_s=F_0-\tfrac32 x+1-\tfrac12(x-1)^2(x+2)$，当 $x^2\le3$ 时，直接比较就够了。对很大的负曲率，这个选择失效。
+
+\note{另一个选择是角度}
+令 $A=x^2+1,\ H=A^2+4v^2$。求导得到
+\[
+ \phi=\frac32\arctan\frac{2v}{A},\qquad
+ \phi_s=\frac{3A}{H}F_0-\frac32 x+\frac{3xA}{H}.
+\]
+当 $3A\le H$ 时，力的系数在 $0$ 与 $1$ 之间。利用 $H\ge A^2$，末项也满足所需上界。
+\begin{center}
+\begin{tikzpicture}[x=1.48cm,y=.91cm]
+\draw[->,ink!65] (0,0)--(3.9,0) node[right] {$v$};
+\draw[->,ink!65] (0,0)--(0,3.3) node[above] {$p$};
+\draw[thick,dashed,accent] (0,0)--(3.08,3.08) node[right] {$v$};
+\draw[thick,dashed,ink,domain=0:3.7,samples=100,smooth] plot (\x,{1.5*atan(2*\x)*pi/180}) node[right] {$\phi$};
+\draw[very thick,teal,domain=0:3.7,samples=185] plot (\x,{min(\x,1.5*atan(2*\x)*pi/180)});
+\draw[teal,line width=1.4pt] (4.8,2.66)--(5.35,2.66);
+\node[anchor=west,text width=5.6cm,align=left,ink] at (4.75,1.24) {\small 曲率 $x=0$ 时的两个选择。\\只画了 $v\ge0$ 的一半。\\交点处两种取法给出同一数值。};
+\node[anchor=west,teal] at (5.36,2.66) {\small 实际采用的函数};
+\end{tikzpicture}
+\end{center}
+\note{怎样选}
+取绝对值较小的那个。反正切的导数在正半轴递减，由此得到
+$3Av^2/H\le v\phi\le 3v^2/A$。若 $v\ne0$，选中的函数就自动满足自己的适用条件。若 $v=0$，两者都为零，至少有一种适用。把上述条件用非严格不等式写出，得到两个闭集，交集上两种选择相等。
+
+\note{切换点为什么不妨碍积分}
+记目标不等式的右边为 $G$，取任意 $\varepsilon>0$，考虑连续函数
+$\int_0^sG(u)\,\mathrm du-p(s)+\varepsilon s$。在右端点之前，当前位置可用的每个分支都给出正导数。不可用的分支在一个邻域内仍不可用。因此向右走足够小的一步，函数值一定增加。最大值只能在右端点取得。由 $p(L)=p(0)$，再让 $\varepsilon$ 趋于零，就得到所需积分不等式。
+\refnote{Calibration}{两个分支的估计与闭集上的比较原理}
+\newpage
+\head{03\quad 应用}{曲线要缩短，需要付出多少能量}
+令 $K\ne0$。把曲率相对平均值的偏差记成一个无量纲的数
+\[
+ R=1+\frac1L\int\frac{(k-m)^2}{k^2+m^2}\ds .
+\]
+总有 $1\le R\le3$。自由流的力和耗散分别满足
+\[
+ \int |F_0|\ds\ge\frac{|K|^3R}{2L^2},\qquad
+ D:=\int F_0^2\ds\ge C:=\frac{K^6R^2}{4L^5}.
+\]
+第二式只需再用一次柯西不等式。
+
+\note{这给出整段时间的限制}
+自由流保持总转角 $K$，弯曲能量 $E=\tfrac12\int k^2\ds$ 满足 $E'=-D$。因此从任意时刻 $a\ge0$ 起，
+\[
+  \int_a^\infty C(t)\,\mathrm dt\le E(a).
+\]
+在任意有正时长的有限区间上，把 $R$ 换成 $1$ 后，积分恰好等于能量降幅，当且仅当每个时刻曲率都恒定。
+
+\note{把惩罚参数当作工具}
+对同一条自由流曲线应用第一页的估计。将 $F_\lambda^2$ 展开，用 $L'=\int k F_0\ds$ 代入，再对所有 $\lambda\le0$ 取最强的结果。写
+\[
+ B=\frac{Lm^4R}{2},\qquad V=\int(k-m)^2\ds,\qquad W=D-C .
+\]
+那么
+\[
+ \boxed{\displaystyle L'\ge B-\sqrt{VW}.}
+\]
+圆的 $V$ 和 $W$ 都是零，所以上式给出圆的准确膨胀速度。一般闭曲线如果在收缩，就必须有 $VW>B^2$。这个限制适用于任意非零转数，无需假设初始曲线接近圆。
+
+\note{比较两个时刻的长度}
+先积分再选参数，还能得到下式。各积分都在 $[a,b]$ 上，
+\[
+ L(b)-L(a)\ge \int B\,\mathrm dt-
+ \sqrt{\left(\int V\,\mathrm dt\right)
+   \left(E(a)-E(b)-\int C\,\mathrm dt\right)} .
+\]
+\note{如何核验}
+\urllean{Evolution}{曲线与流的证明}从位置函数出发，保留原参数下的弧长密度。完整记录见\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/Turning/verification.json}{核验文件}。完整数学推导见\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/Turning/Turning.tex}{五页英文稿}。
+\refnote{Audit}{公理核验入口}
+\end{document}
