@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**两个点就能证明质心逃逸。** 弧长参数下的投影每走一个单位最多降低一个单位。利用这一点，在半条曲线上观察两个位置，就能证明质心横坐标为 $c(1+4t)^{1/4}$，其中 $c>1/60$。闭合条件改用一组覆盖整个区间的多项式验证。40 个 Lean 模块已通过两次编译，1,097 个声明只用标准公理。[中文导读](CentroidEscape/Research/Intrinsic/README.zh.md) · [十页英文证明](CentroidEscape/Research/Intrinsic/Intrinsic.tex) · [Lean 定理](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) · [原高精度证明](CentroidEscape/Research/Chords/README.zh.md)
+
 **双扭线的谱隙可以在一个固定半周期上求出。** 两条二次型估计和三个守恒量给出了谱隙的精确渐近首项。新证明不需要傅里叶截断，1,270 个声明全部只使用标准公理。[中文导读](LemniscateSpectrum/README.zh.md) · [英文证明](LemniscateSpectrum/LemniscateSpectrum.tex) · [独立 Lean 项目](LemniscateSpectrum/README.md)
 
 **整体迁移对形状扰动稳定。** 参考曲线的一个 $C^4$ 邻域内，每条光滑周期曲线在自由流下都能整体越线。给定任意有界的长度惩罚范围，整个邻域还共用一个正缩放阈值。证明用切角的前两阶导数恢复质心速度。新解析证明只用标准公理，具体例子共用同一条自由轨道。[中文导读](PenalizedMigration/Research/OpenMigration/README.zh.md) · [英文证明](PenalizedMigration/Research/OpenMigration/MigrationOpen.tex) · [自由流](Migration/Native/FreeOpenVerified.lean) · [带长度惩罚的流](PenalizedMigration/Native/PenalizedOpenVerified.lean)

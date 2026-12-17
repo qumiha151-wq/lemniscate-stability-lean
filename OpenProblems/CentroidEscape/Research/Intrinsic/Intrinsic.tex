@@ -1,0 +1,404 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\usepackage{tikz}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={An escaping centroid from two observations of a closed elastic expander}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.16}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\os}{\operatorname{osc}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vz}[1]{\boldsymbol{#1}}
+\newcommand{\g}{\mathsf g}
+\newcommand{\ord}{\mathsf J}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bluebox}[1]{\par\smallskip\noindent\colorbox{teal!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\centering#1\vspace{4pt}}}\par\smallskip}
+\newcommand{\brief}[1]{{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\proofsource}[1]{\par\vfill\noindent{\color{teal}\rule{\linewidth}{0.45pt}}\par
+{\small\sffamily\color{teal}LEAN 4\quad\color{ink}\ttfamily #1}\par}
+\newcommand{\ann}[1]{\par{\small\sffamily\color{teal}#1}\par}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+\setcounter{tocdepth}{1}
+\def\eqn#1{\hyperref[eq:#1]{\textcolor{ink}{(#1)}}}
+\def\sref#1{\hyperref[s:#1]{Section~#1}}
+\def\eqtag#1{\tag{#1}\label{eq:#1}}
+\allowdisplaybreaks[1]
+\newcommand{\topic}[1]{\smallskip\par{\sffamily\bfseries\large\color{teal}#1}\par}
+\newcommand{\topichead}[2]{\par{\sffamily\bfseries\color{accent}#1}\par
+{\sffamily\bfseries\fontsize{21.7}{25}\selectfont\color{ink}#2\par}\smallskip}
+\newcommand{\checkline}[1]{\vfill{\color{teal}\rule{\linewidth}{.4pt}}\par
+{\footnotesize\sffamily\color{teal}Lean\quad{\color{ink}\ttfamily #1}}}
+\newcommand{\src}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/CentroidEscape/CentroidEscape/Intrinsic/#1.lean}{#2}}
+\newcommand{\imag}{\mathcal I}
+\newcommand{\slab}{[0,S]}
+
+\newcommand{\B}[1]{\mathcal B_{#1}}
+\newcommand{\ac}{\mathcal A}
+\newcommand{\mo}{\mathcal M}
+\newcommand{\spin}{\mathcal R}
+\newcommand{\cut}{\chi}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\ub}{\lesssim}
+\newcommand{\norms}[1]{\lvert #1\rvert}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\tfracpow}{\tfrac14}
+\newcommand{\qbox}{\mathcal Q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dob}[1]{\partial^\circ #1}
+\newcommand{\vc}{\mathcal V}
+\newcommand{\pb}[1]{\left(#1\right)}
+\newcommand{\spanT}[2]{{\color{ink}#1}\,\textcolor{teal}{#2}}
+\newcommand{\bign}{\mathsf N}
+\newcommand{\rot}{\mathbf J}
+\newcommand{\grid}{q}
+\newcommand{\bm}{\mathsf m}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\sour}[1]{\src{#1}{#1.lean}}
+\newcommand{\basefile}[1]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/CentroidEscape/CentroidEscape/#1.lean}{#1.lean}}
+\newcommand{\si}{\varsigma}
+\begin{document}
+\fontsize{12.7}{15.3}\selectfont
+\topichead{FREE ELASTIC FLOW \quad / \quad 01}{An escaping centroid from two observations}
+Let $X$ be a smooth immersed closed plane curve, parametrized by arclength $s$ when taking spatial derivatives. Write $\T=X_s$, $\nn=i\T$ in complex coordinates and $\T_s=k\nn$. The free elastic flow has velocity $-(k_{ss}+k^3/2)\nn$. The centroid is the average of $X$ with respect to arclength, counting multiplicities.
+
+\topic{Theorem}
+There exist $0<L\le 15/2$, $c>1/60$ and a smooth periodic solution $\Gamma(t,u)$ of period $2L$ in $u$, immersed for all $t\ge0$, such that
+\bluebox{$\displaystyle
+ \frac{\int_0^{2L}\Gamma_1(t,u)\,\lvert\Gamma_u(t,u)\rvert\,du}
+      {\int_0^{2L}\lvert\Gamma_u(t,u)\rvert\,du}
+       =c(1+4t)^{1/4}\ \longrightarrow +\infty.$}
+The parametrization is jointly smooth for $t>-1/4$. Its time derivative for $t\ge0$ is exactly the stated normal velocity. This answers the centroid question in \href{https://arxiv.org/abs/2404.12619v3}{Miura and Wheeler, \S1.2}. Self-intersections are allowed.
+
+\topic{What makes the mean positive?}
+We construct a reflection-symmetric expander. The chosen half-arc starts on the reflection axis and has length $L$. A projection of any unit-speed curve is $1$-Lipschitz. Two lower observations, at $0$ and $35L/64$, force the integral of that projection to be positive. The other half contributes the same amount.
+
+\topic{What needs to be verified?}
+The remaining existence problem has three scalar endpoint conditions. In a moving frame it has four coupled coordinates and one passive angle. We use one polynomial on the entire interval for each coordinate and its three responses. An integrated energy estimate controls the error and its variation with the parameters. Exact integer inequalities, checked in Lean, supply the finite input.
+
+The distinction between escape and migration matters here. This argument proves divergence of the centroid. It gives no half-plane separation of the entire curve at two times.
+
+\checkline{\sour{Solution}\qquad \sour{Flow}\qquad \sour{AxiomAudit}}
+\newpage
+\topichead{GEOMETRY \quad / \quad 02}{A sharp bound between two points}
+Let $x$ be $1$-Lipschitz on $[a,b]$. Put $\ell=b-a$, $A=x(a)$ and $B=x(b)$. Then
+\[
+ x(s)\ge \max\{A-(s-a),\,B-(b-s)\}.
+\]
+The two lines meet at $a+(\ell+A-B)/2\in[a,b]$. Integrating the two pieces gives
+\bluebox{$\displaystyle
+ \int_a^b x(s)\,ds\ \ge\
+ \frac{\ell(A+B)}2-\frac{\ell^2}4+\frac{(A-B)^2}4.$}
+The maximum itself attains equality in the Lipschitz class. With just $x(0),x(h)\ge m$ and $0\le h\le L$, apply the bound on $[0,h]$ and use $m-(s-h)$ on $[h,L]$. For $L>0$ this yields
+\[
+ \frac{1}{L}\int_0^L x(s)\,ds\ \ge\
+ m-L\left(\frac{(h/L)^2}4+\frac{(1-h/L)^2}2\right).
+\]
+Set $m=27/20$, $h/L=35/64$. At the worst allowed $L=15/2$, the right side is $0.019281005859375>1/60$.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round]
+\begin{scope}[x=1.09cm,y=1.09cm]
+  \draw[ink!42,thin,->] (-.35,0)--(2.25,0) node[right,ink] {$x$};
+  \draw[ink!42,thin] (0,-2.52)--(0,2.52);
+  \draw[teal,line width=1.25pt] plot coordinates {(1.3629,-0.0000) (1.3596,0.0467) (1.3498,0.0925) (1.3338,0.1364) (1.3120,0.1779) (1.2849,0.2161) (1.2533,0.2506) (1.2177,0.2810) (1.1790,0.3073) (1.1377,0.3293) (1.0944,0.3472) (1.0497,0.3612) (1.0040,0.3715) (0.9577,0.3785) (0.9110,0.3825) (0.8642,0.3840) (0.8174,0.3835) (0.7706,0.3812) (0.7239,0.3777) (0.6772,0.3734) (0.6306,0.3686) (0.5840,0.3639) (0.5374,0.3596) (0.4907,0.3562) (0.4439,0.3540) (0.3970,0.3535) (0.3502,0.3551) (0.3036,0.3592) (0.2572,0.3662) (0.2115,0.3764) (0.1668,0.3902) (0.1234,0.4078) (0.0818,0.4294) (0.0427,0.4551) (0.0065,0.4848) (-0.0260,0.5185) (-0.0544,0.5557) (-0.0779,0.5962) (-0.0962,0.6392) (-0.1089,0.6843) (-0.1155,0.7307) (-0.1162,0.7775) (-0.1108,0.8240) (-0.0996,0.8694) (-0.0829,0.9131) (-0.0611,0.9546) (-0.0347,0.9932) (-0.0042,1.0288) (0.0298,1.0610) (0.0668,1.0897) (0.1062,1.1150) (0.1475,1.1370) (0.1904,1.1558) (0.2345,1.1716) (0.2794,1.1848) (0.3250,1.1955) (0.3711,1.2042) (0.4174,1.2111) (0.4639,1.2167) (0.5105,1.2211) (0.5572,1.2247) (0.6040,1.2280) (0.6507,1.2311) (0.6974,1.2344) (0.7441,1.2383) (0.7907,1.2430) (0.8372,1.2488) (0.8835,1.2561) (0.9295,1.2650) (0.9750,1.2759) (1.0200,1.2889) (1.0642,1.3044) (1.1074,1.3225) (1.1493,1.3434) (1.1897,1.3672) (1.2281,1.3939) (1.2643,1.4236) (1.2979,1.4563) (1.3285,1.4917) (1.3556,1.5299) (1.3791,1.5704) (1.3984,1.6130) (1.4134,1.6574) (1.4238,1.7031) (1.4293,1.7496) (1.4299,1.7964) (1.4256,1.8430) (1.4164,1.8889) (1.4023,1.9336) (1.3837,1.9765) (1.3606,2.0172) (1.3335,2.0554) (1.3026,2.0906) (1.2684,2.1226) (1.2312,2.1511) (1.1915,2.1759) (1.1497,2.1969) (1.1061,2.2141) (1.0612,2.2275) (1.0154,2.2370) (0.9689,2.2428) (0.9221,2.2449) (0.8753,2.2435) (0.8287,2.2387) (0.7826,2.2307) (0.7371,2.2197) (0.6923,2.2058) (0.6486,2.1891) (0.6058,2.1700) (0.5642,2.1485) (0.5238,2.1248) (0.4847,2.0990) (0.4468,2.0714) (0.4103,2.0421) (0.3751,2.0112) (0.3412,1.9789) (0.3087,1.9452) (0.2775,1.9102) (0.2476,1.8742) (0.2189,1.8371) (0.1915,1.7991) (0.1654,1.7603) (0.1404,1.7206) (0.1166,1.6803) (0.0939,1.6393) (0.0723,1.5978) (0.0517,1.5557) (0.0321,1.5131) (0.0136,1.4701) (-0.0041,1.4267) (-0.0208,1.3830) (-0.0366,1.3389) (-0.0516,1.2945) (-0.0658,1.2499) (-0.0792,1.2050) (-0.0919,1.1599) (-0.1038,1.1146) (-0.1150,1.0691) (-0.1256,1.0235) (-0.1355,0.9777) (-0.1448,0.9318) (-0.1536,0.8858) (-0.1617,0.8396) (-0.1693,0.7934) (-0.1763,0.7471) (-0.1829,0.7007) (-0.1889,0.6542) (-0.1944,0.6077) (-0.1995,0.5612) (-0.2041,0.5146) (-0.2083,0.4679) (-0.2121,0.4212) (-0.2154,0.3745) (-0.2183,0.3277) (-0.2208,0.2809) (-0.2229,0.2342) (-0.2246,0.1873) (-0.2260,0.1405) (-0.2269,0.0937) (-0.2275,0.0468) (-0.2277,0.0000)};
+  \draw[teal!74!ink,line width=1.25pt] plot coordinates {(1.3629,0.0000) (1.3596,-0.0467) (1.3498,-0.0925) (1.3338,-0.1364) (1.3120,-0.1779) (1.2849,-0.2161) (1.2533,-0.2506) (1.2177,-0.2810) (1.1790,-0.3073) (1.1377,-0.3293) (1.0944,-0.3472) (1.0497,-0.3612) (1.0040,-0.3715) (0.9577,-0.3785) (0.9110,-0.3825) (0.8642,-0.3840) (0.8174,-0.3835) (0.7706,-0.3812) (0.7239,-0.3777) (0.6772,-0.3734) (0.6306,-0.3686) (0.5840,-0.3639) (0.5374,-0.3596) (0.4907,-0.3562) (0.4439,-0.3540) (0.3970,-0.3535) (0.3502,-0.3551) (0.3036,-0.3592) (0.2572,-0.3662) (0.2115,-0.3764) (0.1668,-0.3902) (0.1234,-0.4078) (0.0818,-0.4294) (0.0427,-0.4551) (0.0065,-0.4848) (-0.0260,-0.5185) (-0.0544,-0.5557) (-0.0779,-0.5962) (-0.0962,-0.6392) (-0.1089,-0.6843) (-0.1155,-0.7307) (-0.1162,-0.7775) (-0.1108,-0.8240) (-0.0996,-0.8694) (-0.0829,-0.9131) (-0.0611,-0.9546) (-0.0347,-0.9932) (-0.0042,-1.0288) (0.0298,-1.0610) (0.0668,-1.0897) (0.1062,-1.1150) (0.1475,-1.1370) (0.1904,-1.1558) (0.2345,-1.1716) (0.2794,-1.1848) (0.3250,-1.1955) (0.3711,-1.2042) (0.4174,-1.2111) (0.4639,-1.2167) (0.5105,-1.2211) (0.5572,-1.2247) (0.6040,-1.2280) (0.6507,-1.2311) (0.6974,-1.2344) (0.7441,-1.2383) (0.7907,-1.2430) (0.8372,-1.2488) (0.8835,-1.2561) (0.9295,-1.2650) (0.9750,-1.2759) (1.0200,-1.2889) (1.0642,-1.3044) (1.1074,-1.3225) (1.1493,-1.3434) (1.1897,-1.3672) (1.2281,-1.3939) (1.2643,-1.4236) (1.2979,-1.4563) (1.3285,-1.4917) (1.3556,-1.5299) (1.3791,-1.5704) (1.3984,-1.6130) (1.4134,-1.6574) (1.4238,-1.7031) (1.4293,-1.7496) (1.4299,-1.7964) (1.4256,-1.8430) (1.4164,-1.8889) (1.4023,-1.9336) (1.3837,-1.9765) (1.3606,-2.0172) (1.3335,-2.0554) (1.3026,-2.0906) (1.2684,-2.1226) (1.2312,-2.1511) (1.1915,-2.1759) (1.1497,-2.1969) (1.1061,-2.2141) (1.0612,-2.2275) (1.0154,-2.2370) (0.9689,-2.2428) (0.9221,-2.2449) (0.8753,-2.2435) (0.8287,-2.2387) (0.7826,-2.2307) (0.7371,-2.2197) (0.6923,-2.2058) (0.6486,-2.1891) (0.6058,-2.1700) (0.5642,-2.1485) (0.5238,-2.1248) (0.4847,-2.0990) (0.4468,-2.0714) (0.4103,-2.0421) (0.3751,-2.0112) (0.3412,-1.9789) (0.3087,-1.9452) (0.2775,-1.9102) (0.2476,-1.8742) (0.2189,-1.8371) (0.1915,-1.7991) (0.1654,-1.7603) (0.1404,-1.7206) (0.1166,-1.6803) (0.0939,-1.6393) (0.0723,-1.5978) (0.0517,-1.5557) (0.0321,-1.5131) (0.0136,-1.4701) (-0.0041,-1.4267) (-0.0208,-1.3830) (-0.0366,-1.3389) (-0.0516,-1.2945) (-0.0658,-1.2499) (-0.0792,-1.2050) (-0.0919,-1.1599) (-0.1038,-1.1146) (-0.1150,-1.0691) (-0.1256,-1.0235) (-0.1355,-0.9777) (-0.1448,-0.9318) (-0.1536,-0.8858) (-0.1617,-0.8396) (-0.1693,-0.7934) (-0.1763,-0.7471) (-0.1829,-0.7007) (-0.1889,-0.6542) (-0.1944,-0.6077) (-0.1995,-0.5612) (-0.2041,-0.5146) (-0.2083,-0.4679) (-0.2121,-0.4212) (-0.2154,-0.3745) (-0.2183,-0.3277) (-0.2208,-0.2809) (-0.2229,-0.2342) (-0.2246,-0.1873) (-0.2260,-0.1405) (-0.2269,-0.0937) (-0.2275,-0.0468) (-0.2277,-0.0000)};
+  \fill[ink] (0,0) circle(1.85pt) node[above left=7pt] {$O$};
+  \fill[accent] (1.3629,-0.0000) circle(2.2pt) node[above right=1pt] {$A$};
+  \fill[accent] (1.4099,1.9114) circle(2.2pt) node[right=1pt] {$B$};
+\end{scope}
+\begin{scope}[shift={(3.93cm,0.26cm)},x=1.17cm,y=1.2cm]
+  \draw[ink!55,thin,->] (0,-2.28)--(0,1.9) node[above,ink] {$x$};
+  \draw[ink!55,thin,->] (-.15,0)--(8.14,0) node[right,ink] {$s$};
+  \draw[ink!32,dashed] (4.10156,1.56)--(4.10156,-.15);
+  \draw[ink!32,dashed] (7.50,0)--(7.50,-2.05);
+  \draw[teal,line width=1.3pt] plot coordinates {(0.0000,1.3629) (0.0469,1.3596) (0.0938,1.3498) (0.1406,1.3338) (0.1875,1.3120) (0.2344,1.2849) (0.2813,1.2533) (0.3281,1.2177) (0.3750,1.1790) (0.4219,1.1377) (0.4688,1.0944) (0.5156,1.0497) (0.5625,1.0040) (0.6094,0.9577) (0.6563,0.9110) (0.7031,0.8642) (0.7500,0.8174) (0.7969,0.7706) (0.8438,0.7239) (0.8906,0.6772) (0.9375,0.6306) (0.9844,0.5840) (1.0313,0.5374) (1.0781,0.4907) (1.1250,0.4439) (1.1719,0.3970) (1.2188,0.3502) (1.2656,0.3036) (1.3125,0.2572) (1.3594,0.2115) (1.4063,0.1668) (1.4531,0.1234) (1.5000,0.0818) (1.5469,0.0427) (1.5938,0.0065) (1.6406,-0.0260) (1.6875,-0.0544) (1.7344,-0.0779) (1.7813,-0.0962) (1.8281,-0.1089) (1.8750,-0.1155) (1.9219,-0.1162) (1.9688,-0.1108) (2.0156,-0.0996) (2.0625,-0.0829) (2.1094,-0.0611) (2.1563,-0.0347) (2.2031,-0.0042) (2.2500,0.0298) (2.2969,0.0668) (2.3438,0.1062) (2.3906,0.1475) (2.4375,0.1904) (2.4844,0.2345) (2.5313,0.2794) (2.5781,0.3250) (2.6250,0.3711) (2.6719,0.4174) (2.7188,0.4639) (2.7656,0.5105) (2.8125,0.5572) (2.8594,0.6040) (2.9063,0.6507) (2.9531,0.6974) (3.0000,0.7441) (3.0469,0.7907) (3.0938,0.8372) (3.1406,0.8835) (3.1875,0.9295) (3.2344,0.9750) (3.2813,1.0200) (3.3281,1.0642) (3.3750,1.1074) (3.4219,1.1493) (3.4688,1.1897) (3.5156,1.2281) (3.5625,1.2643) (3.6094,1.2979) (3.6563,1.3285) (3.7031,1.3556) (3.7500,1.3791) (3.7969,1.3984) (3.8438,1.4134) (3.8906,1.4238) (3.9375,1.4293) (3.9844,1.4299) (4.0313,1.4256) (4.0781,1.4164) (4.1250,1.4023) (4.1719,1.3837) (4.2188,1.3606) (4.2656,1.3335) (4.3125,1.3026) (4.3594,1.2684) (4.4063,1.2312) (4.4531,1.1915) (4.5000,1.1497) (4.5469,1.1061) (4.5938,1.0612) (4.6406,1.0154) (4.6875,0.9689) (4.7344,0.9221) (4.7813,0.8753) (4.8281,0.8287) (4.8750,0.7826) (4.9219,0.7371) (4.9688,0.6923) (5.0156,0.6486) (5.0625,0.6058) (5.1094,0.5642) (5.1563,0.5238) (5.2031,0.4847) (5.2500,0.4468) (5.2969,0.4103) (5.3438,0.3751) (5.3906,0.3412) (5.4375,0.3087) (5.4844,0.2775) (5.5313,0.2476) (5.5781,0.2189) (5.6250,0.1915) (5.6719,0.1654) (5.7188,0.1404) (5.7656,0.1166) (5.8125,0.0939) (5.8594,0.0723) (5.9063,0.0517) (5.9531,0.0321) (6.0000,0.0136) (6.0469,-0.0041) (6.0938,-0.0208) (6.1406,-0.0366) (6.1875,-0.0516) (6.2344,-0.0658) (6.2813,-0.0792) (6.3281,-0.0919) (6.3750,-0.1038) (6.4219,-0.1150) (6.4688,-0.1256) (6.5156,-0.1355) (6.5625,-0.1448) (6.6094,-0.1536) (6.6563,-0.1617) (6.7031,-0.1693) (6.7500,-0.1763) (6.7969,-0.1829) (6.8438,-0.1889) (6.8906,-0.1944) (6.9375,-0.1995) (6.9844,-0.2041) (7.0313,-0.2083) (7.0781,-0.2121) (7.1250,-0.2154) (7.1719,-0.2183) (7.2188,-0.2208) (7.2656,-0.2229) (7.3125,-0.2246) (7.3594,-0.2260) (7.4063,-0.2269) (7.4531,-0.2275) (7.5000,-0.2277)};
+  \draw[accent,line width=1.1pt] (0,1.35)--(2.05078,-.70078)--(4.10156,1.35)--(7.50,-2.04844);
+  \fill[accent] (0,1.36288) circle (2.2pt) node[above right=1pt] {$A$};
+  \fill[accent] (4.10156,1.40995) circle (2.2pt) node[above=2pt] {$B$};
+  \node[ink,below left=1pt] at (0,0) {$0$};
+  \node[ink,below=3pt] at (4.10156,0) {$h$};
+  \node[ink,above=1pt] at (7.50,0) {$L$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\color{ink}Left, the candidate expander with its dilation center $O$. Right, horizontal projection along the first half. The red broken line uses the two lower bounds at $A$ and $B$. The drawing uses approximate coefficients and a rescaled horizontal axis. No estimate is taken from the plot.}
+\checkline{\sour{TwoPoints}\qquad \sour{Reconstruction}}
+\newpage
+\topichead{MOVING FRAME \quad / \quad 03}{A fixed interval and a free dilation rate}
+For real constants $\alpha,\beta$ consider
+\[
+ k'=p,\qquad p'=F-k^3/2,\qquad
+ F'=\alpha+kG,\qquad G'=\beta-kF,\qquad \theta'=k.
+\]
+The pair $(F,G)$ has a special role. With $Z=e^{i\theta}(F+iG)$ we have
+\bluebox{$\displaystyle Z'=(\alpha+i\beta)e^{i\theta}.$}
+This cancellation reconstructs a plane curve without integrating its two coordinates. It also accounts for the absence of two large terms in the energy estimate on page~6.
+
+\topic{The closing problem}
+Here $\alpha=0$ throughout. Fix $T=15/2$, let $r$ denote the independent variable and impose
+\[
+ (p,G,\theta)(0)=(0,0,0),\qquad (p,G,\theta)(T)=(0,0,\pi).
+\]
+The adjustable data are $k(0),F(0),\beta$. We will obtain $0<\beta<1$. Allowing $\beta$ to vary absorbs the unknown length into one constant component of the vector field.
+
+Every initial condition is available on the full interval. Indeed
+\[
+ H=1+\tfrac14 k^4+p^2+F^2+G^2+\beta^2,\qquad
+ H'=2pF+2\beta G,\qquad |H'|\le2H.
+\]
+Hence the first four coordinates remain bounded on bounded intervals. Local existence and continuation for a smooth finite-dimensional field give a global solution in both directions. The angle is its curvature primitive.
+
+\topic{Recovering arclength}
+Set $d=\beta^{1/4}$ and $L=dT$. At $r=s/d$ put
+\[
+ X(s)=d^{-3}Z(r),\quad \T=i e^{i\theta(r)},\quad
+ \nn=-e^{i\theta(r)},\quad \kappa(s)=k(r)/d.
+\]
+Then $X_s=\T$, $\T_s=\kappa\nn$ and
+$\kappa_{ss}+\kappa^3/2=F/d^3=-X\cdot\nn$.
+The scale factor $d^{-3}$ will only increase positive projection bounds.
+\checkline{\sour{Existence}\qquad \sour{Reconstruction}\qquad \sour{Equations}}
+\newpage
+\topichead{GEOMETRIC FLOW \quad / \quad 04}{From a half-arc to a purely normal solution}
+Suppose the endpoint conditions on page 3 hold. The endpoints have real position, vertical tangent and $\kappa_s=0$. Extend $X$ for $L\le s\le2L$ by $\overline{X(2L-s)}$ and then by periodicity.
+
+\topic{Why the joins are smooth}
+The six real coordinates of $(X,\T,\kappa,\kappa_s)$ solve
+\[
+ X_s=\T,\quad \T_s=i\kappa\T,\quad \kappa_s=v,\quad
+ v_s=-X\cdot(i\T)-\kappa^3/2 .
+\]
+Reflection and reversal take these coordinates to $(\overline X,-\overline\T,\kappa,-v)$ at the reversed argument. Direct substitution gives the same system. At both joins the states agree. The smooth autonomous equation now gives matching derivatives of every order. The horizontal mean is exactly $c=L^{-1}\int_0^L\Re X(s)\,ds$ by reflection.
+
+\topic{Why dilation gives the right velocity}
+Let $R(t)=(1+4t)^{1/4}$. The scaled curve $R X$ has normal velocity
+$R'(X\cdot\nn)\nn$, with $R'=R^{-3}$. The force scales by $R^{-3}$, so page 3 gives the equation in its normal component. To remove the tangent part solve
+\[
+ \partial_t\phi=-\frac{X(\phi)\cdot\T(\phi)}{1+4t},
+ \qquad \phi(0,u)=u,\qquad
+ \Gamma(t,u)=R(t) X(\phi(t,u)).
+\]
+This scalar field is smooth and periodic in space. On compact time intervals in $t>-1/4$ it and its spatial derivative are bounded. Thus $\phi$ is global there, jointly smooth, and commutes with translation by $2L$. Writing $V(t,u)$ for the right side of the scalar equation at $u$, one has
+\[
+ \phi_u(t,u)=\exp\!\left(\int_0^t V_u(v,\phi(v,u))\,dv\right)>0.
+\] Differentiating $\Gamma$ cancels the entire tangent part.
+
+A change of variables in both arclength integrals gives centroid coordinate $R(t)c$. It remains to establish closure and the two observations on page 2.
+
+\checkline{\sour{Flow}\qquad \basefile{PeriodicOrbit}\qquad \basefile{HigherRegularity}}
+\newpage
+\topichead{EXISTENCE \quad / \quad 05}{One approximation for a family of shots}
+Put $x=2\cos(\pi-u)$, $0\le u\le\pi$, $r=\lambda(2+x)$, $\lambda=15/8$. Then $r$ runs from $0$ to $T$ and $w=dx/du=2\sin(\pi-u)$ lies in $[0,2]$. Work in $x$ for polynomial derivatives, in $u$ for mean squares and in $r$ for the exact initial value problem. No estimate divides by $w$.
+
+\topic{The polynomial data}
+Use $Y=(k,p,F,G,\theta)$ and three columns $W_j$, all polynomials in $x$. In this part of the proof $k,p,F,G,\theta$ refer to $Y$. Adjoin constants $\beta_0,\beta_j$ respectively. Let $f(Y,\beta)$ denote the five right sides on page 3 with $\alpha=0$. A subscript $x$ means polynomial differentiation. For instance, for $W_j=(a,b,c,d,e)$ the five linearized terms are
+\[
+ (b,\ c-\tfrac32 k^2a,\ Ga+kd,\ \beta_j-Fa-kc,\ a).
+\]
+The finite bounds are
+\begin{align*}
+ \norm{Y_x-\lambda f(Y,\beta_0)}_\infty &\le10^{-28},\\
+ \norm{W_{j,x}-\lambda Df_{(Y,\beta_0)}(W_j,\beta_j)}_\infty
+ &\le10^{-12},\quad j=1,2,3.
+\end{align*}
+Each polynomial and constant has absolute value at most $10$. For $Y$ and each $W_j$, the components $p,G,\theta$ vanish initially. The exact tests appear on pages 9 and 10.
+
+\topic{Exact solutions for nearby data}
+For $\norm a_\infty\le R_*=10^{-16}$ put
+\[
+ P_a=Y+\sum_j a_jW_j,\qquad b_a=\beta_0+\sum_j a_j\beta_j.
+\]
+Solve the exact equation in $r$ with the initial value $P_a(-2)$ and constant $b_a$. Pull it back to $u$ and subtract $P_a(x(u))$. Write $e_a$ for the resulting first four errors and $\eta_a$ for the angle error. Both start at zero.
+
+The combined linear defects of $P_a$ have size at most $4\cdot10^{-28}$ since $10^{-28}+3R_*10^{-12}=4\cdot10^{-28}$. Their differences for $a,b$ have the same bound multiplied by $\sigma=\norm{a-b}_\infty/R_*$. The nonlinear remainder is handled separately on page 7.
+\checkline{\sour{Scale}\qquad \sour{Equations}\qquad \sour{Responses}\qquad \sour{Existence}}
+\newpage
+\topichead{COMPARISON \quad / \quad 06}{An energy that ignores the frame rotation}
+For $e=(e_k,e_p,e_F,e_G)$ let $(a,b,c,d)=(2e_k,e_p,2e_F,2e_G)$. Write $M=a^2+b^2+c^2+d^2$ and use its inner product $\ip{\cdot}{\cdot}_M$. The derivative $A$ in the four moving variables satisfies
+\[
+ Ae=(e_p,e_F-\tfrac32 k^2e_k,Ge_k+ke_G,-Fe_k-ke_F).
+\]
+The terms $k e_F e_G$ cancel exactly. Put $D=2-3k^2/4$ and $Q=D^2+G^2+F^2$. Then
+\[
+ \ip{e}{Ae}_M=Dab+Gac-Fad+\tfrac12bc.
+\]
+The four products obey $3[(ab)^2+(ac)^2+(ad)^2+(bc)^2]\le M^2$. Indeed twice the difference is
+\[
+ (a^2-b^2-d^2)^2+(a^2-c^2)^2+(b^2+d^2-c^2)^2+6c^2d^2.
+\]
+Cauchy--Schwarz followed by $\sqrt{v/3}\le1+v/12$ for $v\ge0$ now gives
+\bluebox{$\displaystyle
+ \ip{e}{Ae}_M\le\mu M,\qquad
+ \mu=\frac{49}{48}+\frac{Q}{12}.$}
+Here $v=Q+1/4$. The coefficient $3$ in the four-product inequality is optimal, as seen at $a=b=c=1$, $d=0$.
+
+\topic{Only one integral is needed}
+The finite data give $\int_0^\pi Q\,du\le7\pi$. Since $0\le r'\le15/4$, define
+\[
+ \Phi(u)=\tfrac{49}{48}r(u)+\tfrac{5}{16}\int_0^u Q(v)\,dv.
+\]
+Then $\Phi'\ge r'\mu$ and $0\le\Phi\le(49/48)(15/2)+35\pi/16<15$. Thus the changing rate can be bounded using the mean square of three polynomials. A single large instantaneous value incurs only its integrated cost.
+
+\checkline{\sour{Metric}\qquad \sour{Parseval}\qquad \sour{Integral}}
+\newpage
+\topichead{COMPARISON \quad / \quad 07}{One bound for errors and their differences}
+For $u\in[0,\pi]$ define
+\[
+ \rho(u)=10^{-25}(1+u)e^{\Phi(u)}\le R_*/50.
+\]
+Here $e^{15}\le4\cdot10^6$ and $1+\pi<5$. We claim, with $\norm e_M=\sqrt{M(e)}$,
+\[
+ \norm{e_a}_M\le\rho,\qquad
+ \norm{e_a-e_b}_M\le\sigma\rho,\quad \sigma=\norm{a-b}_\infty/R_* .
+\]
+For a single error take $\sigma=1$. Prove the single estimate first. For the difference the case $a=b$ is immediate.
+
+\topic{The nonlinear term}
+The exact remainder in the first four equations at increment $v$ is
+\[
+ N(v)=(0,-\tfrac32 k v_k^2-\tfrac12 v_k^3,\,v_kv_G,\,-v_kv_F).
+\]
+For $\norm v_\infty,\norm z_\infty\le B\le1/10$ and $|k|\le10$, factoring the powers gives $\norm{N(v)-N(z)}_\infty\le31 B\norm{v-z}_\infty$. At a first contact in the claimed estimates the exact increments from $Y$ have size at most $30R_*+\rho\le B=32R_*$. Their difference has size at most $\sigma B$.
+
+Let $\delta_a$ denote the combined polynomial defect on page 5 and $v_a$ the exact increment from $Y$. In the single estimate the forcing is $z=\lambda N(v_a)-\delta_a$ in the four active components. For the second estimate take the difference of these forcings. In both cases
+\[
+ e'=w(\lambda Ae+z),\qquad
+ \norm z_\infty\le\sigma(4\cdot10^{-28}+\lambda\,31B^2)
+ \le 2\sigma\cdot10^{-27}.
+\]
+At contact $\ip{e}{z}_M\le13\sigma\rho\norm z_\infty$. The derivative of $M(e)$ there is strictly less than $(\sigma^2\rho^2)'$, since
+$w\lambda\mu\le\Phi'$ and $2\cdot13\cdot2\cdot10^{-27}<10^{-25}e^\Phi$.
+This contradicts first contact from below.
+
+Integrating the angle error equation gives $|\eta_a|\le R_*/4$ and $|\eta_a-\eta_b|\le\sigma R_*/4$, using $2\pi(\lambda R_*/50+4\cdot10^{-28})<R_*/4$.
+\checkline{\sour{Comparison}\qquad \sour{Cubic}\qquad \sour{Control}}
+\newpage
+\topichead{CLOSURE \quad / \quad 08}{Three scalar equations and two observations}
+Let $J$ read the components $(p,G,\theta)$. The endpoint discrepancy of the exact solution at $r=T$ is
+\[
+ b+Ua+\epsilon(a),\qquad b=JY(2)-(0,0,\pi),\quad U_j=JW_j(2),
+\]
+where $\epsilon(a)$ reads the corresponding errors. The data give $\norm b_\infty\le R_*/100$ and $\norm{U_j-\mathbf e_j}_\infty\le1/100$ for each standard vector $\mathbf e_j$.
+
+\topic{A contraction in the target coordinates}
+By page 7, $\norm{\epsilon(0)}_\infty\le R_*/4$ and $\epsilon$ is $1/4$-Lipschitz. On the closed parameter ball the correction map
+\[
+ a\longmapsto -b-(U-I)a-\epsilon(a)
+\]
+has Lipschitz constant at most $3/100+1/4<1/2$. Its value at zero has norm below $R_*/2$. It maps the ball into itself, so its fixed point solves all three equations exactly. The columns can thus be chosen for convenience by estimating the inverse of a shooting matrix. The proof uses only their verified endpoint values and defects.
+
+\topic{The signs survive the correction}
+At the center we check $\beta_0\in[0.99,0.999]$ and $F(-2)\ge1.351$. At $x=3/16$, corresponding to $r=35T/64$, we check
+\[
+ F\ge1.91,\qquad 1\le G\le1.4,\qquad 0.301\le\theta\le0.309.
+\]
+Every listed coordinate changes by less than $32R_*$, including the constant. Thus $0<b_a<1$ and the initial horizontal coordinate before scaling exceeds $1.35$. At the second point the corrected values satisfy
+\[
+ F\cos\theta-G\sin\theta
+ \ge 1.9\cdot0.95-1.41\cdot0.31>1.35,
+\]
+by $0\le\theta\le0.31$ and $\cos\theta\ge1-\theta^2/2$. Taking $\beta=b_a$ on page 3 proves both observations and hence the theorem, subject only to the finite checks below.
+\checkline{\sour{Closing}\qquad \sour{Window}\qquad \sour{Conditions}\qquad \sour{Flow}}
+\newpage
+\topichead{FINITE INPUT \quad / \quad 09}{Reading an integral from an integer}
+Write $z=e^{i(\pi-u)}$ and $x=z+z^{-1}$. The row $(a_0,\ldots,a_n)$ in \sour{Coefficients} represents
+\[
+ y(x)=\frac{1}{q}\sum_{j=0}^{n} a_j(z^j+z^{-j}),
+ \qquad q=2^{144},\quad n\le N=336.
+\]
+The constant $a_0$ occurs twice. A separately stored scalar $c$ represents $c/q$. Each row satisfies $\sum|a_j|\le5q$ and every scalar satisfies $|c|\le10q$.
+The centered numerator $P=q z^N y$ is an integer polynomial of degree at most $2N$, reciprocal about $N$. The numerator for $y_x$ at the same center is
+\[
+ \frac{z}{z^2-1}\sum_j j a_j (z^{N+j}-z^{N-j}).
+\]
+This is polynomial by the finite geometric sum. The identity for the derivative therefore extends to the endpoints.
+
+\topic{A single coefficient}
+Let $P=\sum_{i=0}^{2n}p_i z^i$ be reciprocal about $n>0$. Define $S(P)=[z^{2n}]P^2$. Symmetry and cosine orthogonality give
+\[
+ S(P)=\sum_i p_i^2
+ =\frac1\pi\int_0^\pi (z^{-n}P(z))^2\,du.
+\]
+If $(\sum|p_i|)^2<B/2$ for $B=2^{1024}$, the following formula uses one integer evaluation.
+\[
+ S(P)=\left\lfloor\frac{P(B)^2+B^{2n}/2}{B^{2n}}\right\rfloor\bmod B.
+\]
+Indeed the mass of $P^2$ is below $B/2$. Terms below degree $2n$ contribute absolute value below $1/2$ after division. Higher terms are multiples of $B$ and the target is nonnegative and less than $B$. For $|z|=1$ we also get $|P(z)|\le(2n+1)\sqrt{S(P)}$.
+
+The proof tracks degree, mass, reciprocal symmetry and values through sums and products. This justifies the integer calculation even for negative coefficients.
+\checkline{\sour{Middle}\qquad \sour{Witness}\qquad \sour{Harmonics}\qquad \sour{Parseval}}
+\newpage
+\topichead{FINITE INPUT \quad / \quad 10}{The inequalities checked for this expander}
+The five central rows have degree at most $312$ and the fifteen response rows at most $184$. The $4\,340$ coefficients and four scalars are explicit in \sour{Coefficients}. They define the entire witness. The approximation method used to find them has no role in the proof.
+
+\topic{Differential equations}
+For each component $\delta$ of the two defects on page 5 form
+$P=16q^3 z^{3N}\delta$. Products and derivatives on page 9 give a reciprocal integer polynomial. The signal and derivative numerators have masses at most $10q$ and $2^{22}q$. The numerator of each right side with denominator $2q^3$ has mass at most $2^{14}q^3$. Hence the mass of $P$ is below $2^{27}q^3$, which satisfies the digit condition. The five central and fifteen response tests give
+\[
+ S(P)H^2\le(16q^3)^2,\qquad
+ H=10^{32}\ \text{or}\ 10^{16},\ \text{respectively}.
+\]
+Since $6N+1\le10^4$, these are precisely sufficient for page 5.
+
+\topic{Mean square and point values}
+With $P_k,P_F,P_G$ the centered numerators on page 9 and $J=qz^N$, the remaining integral test is
+\[
+ S(8J^2-3P_k^2)+16q^2\big(S(P_F)+S(P_G)\big)\le112q^4.
+\]
+Dividing by $16q^4$ gives the required mean of $Q$. The mass condition follows directly from the signal bounds. Endpoint values use $z=\pm1$. For the central terminal angle we check the interval
+$[31415926535897932384,31415926535897932385]/10^{19}$
+and use the bounds on $\pi$ in Mathlib. The interior point uses the integers
+\[
+ b_0=2,\quad b_1=3,\quad b_{j+2}=3b_{j+1}-256b_j.
+\]
+At $x=3/16$, $b_j/16^j=z^j+z^{-j}$. This reduces every observation on page 8 to integer inequalities. Together these checks finish the proof.\finish
+\checkline{\sour{Samples}\enspace \sour{State}\enspace \src{ColumnA}{ColumnA}\enspace \src{ColumnB}{ColumnB}\enspace \src{ColumnC}{ColumnC}\enspace \sour{Anchors}}
+\end{document}
