@@ -1,0 +1,271 @@
+{
+  "name": "Migration.Density",
+  "lean": "4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Direct lean -j1 -M5100 --setup <mathlib only> -o <object> <source>, fresh local project object tree. Source hashes normalize line endings to LF.",
+  "module_count": 28,
+  "density_modules": 28,
+  "successful": 28,
+  "density_warnings": 0,
+  "errors": 0,
+  "older_module_warnings": [],
+  "scope": "A sharp logarithmic inverse for the periodic shifted linear height and flux equations (2). Includes all continuous reflection-compatible inputs, matching, uniqueness and the lower example. The geometric transfer and whole-line uniqueness results are independent supplements.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit": "Elastic density audit passed for 853 declarations using only standard axioms.",
+  "theorems": [
+    "'MigrationGeometry.Density.gap_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.SignFlux.entire' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.LineEquation.liouville' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Turn.finite_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Turn.infinite_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.TwoExtrema.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Oscillator.resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Mass.forced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Phase.dp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Phase.dR' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Phase.dv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Crest.crest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Transport.pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Damped.helmholtz' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Peaks.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Phase.Data.low' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Phase.Data.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Phase.Data.resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Phase.uniform_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Volterra.Problem.exists_solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Cubic.differentiated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Chart.solve_piece' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.shoot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Chart.match_edges' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Parity.derive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Phase.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Chart.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Chart.unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Chart.has_size' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Chart.resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Chart.bounded_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Sharp.lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Density.Sharp.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "modules": [
+    {
+      "module": "Migration.Density.Chord",
+      "source_sha256": "ee5fe3aa505f38e35e9411342759803e5efb0de33711df0f6bed0c4bf6d140c9",
+      "imports": []
+    },
+    {
+      "module": "Migration.Density.Gap",
+      "source_sha256": "eb6646f9854a6467ad3a59fc15a32cc51a4714b3953b85c3d5e950c756c88bfa",
+      "imports": [
+        "Migration.Density.Chord"
+      ]
+    },
+    {
+      "module": "Migration.Density.Riccati",
+      "source_sha256": "75ee8f301e02ce165dbe717816e73e54140c76f8d7a2fdd2c90a38581ef2f57f",
+      "imports": [
+        "Migration.Density.Chord"
+      ]
+    },
+    {
+      "module": "Migration.Density.Turn",
+      "source_sha256": "a7252c91cdc4b99c4abeb580df546d3e462a98519ef84cf71467a1efcc4460d7",
+      "imports": [
+        "Migration.Density.Riccati"
+      ]
+    },
+    {
+      "module": "Migration.Density.Comparison",
+      "source_sha256": "e63b362b8aad571c879fe4d6929b470ad78b2b91ef07f0126207f3078bb984f0",
+      "imports": [
+        "Migration.Density.Chord",
+        "Migration.Density.Riccati"
+      ]
+    },
+    {
+      "module": "Migration.Density.Envelope",
+      "source_sha256": "a68221030f75143ad92d7ae5c9b432a3f590b14f51bd4c8cf166a9417d7b6048",
+      "imports": [
+        "Migration.Density.Comparison"
+      ]
+    },
+    {
+      "module": "Migration.Density.Mass",
+      "source_sha256": "b10550de86e295f68ee001c70063b4fd9a46966b4ad16014f702c764dc30ebaa",
+      "imports": [
+        "Migration.Density.Envelope"
+      ]
+    },
+    {
+      "module": "Migration.Density.Equations",
+      "source_sha256": "13f910292ee497a34e935d25460dfe2d536e5296bdcb2347c12fc2b02fa01c02",
+      "imports": [
+        "Migration.Density.Riccati"
+      ]
+    },
+    {
+      "module": "Migration.Density.Stretch",
+      "source_sha256": "85df2c58782986a9ef02efd60e8afd2132fbb97968ef256fe65222218c616267",
+      "imports": [
+        "Migration.Density.Mass",
+        "Migration.Density.Equations"
+      ]
+    },
+    {
+      "module": "Migration.Density.Recovery",
+      "source_sha256": "b0591a5a604b579ab5b3d6205ab4f7582f6e2293f4b04668d55e473aee68d778",
+      "imports": [
+        "Migration.Density.Stretch"
+      ]
+    },
+    {
+      "module": "Migration.Density.High",
+      "source_sha256": "7043121e61750e6a4b2ffd3d89ba2fcef99b0c452c371f38fd0734ffc8a0539f",
+      "imports": [
+        "Migration.Density.Recovery",
+        "Migration.Density.Equations"
+      ]
+    },
+    {
+      "module": "Migration.Density.Transport",
+      "source_sha256": "55436fa7cef3c7559bdcdd938b6f632921f63c896bd801e7a0dcd4d7fdbcbdad",
+      "imports": [
+        "Migration.Density.Recovery",
+        "Migration.Density.High"
+      ]
+    },
+    {
+      "module": "Migration.Density.Lap",
+      "source_sha256": "076e0c70a681dbc2ec90148b5b3ed33b77300b9dc880f74b20fd68cac5ea8cc8",
+      "imports": [
+        "Migration.Density.Transport",
+        "Migration.Density.Recovery",
+        "Migration.Density.High"
+      ]
+    },
+    {
+      "module": "Migration.Density.Source",
+      "source_sha256": "fe218b712594ce2b57d62a06c8c40e8785a0923b4777baf907a6adee5101764b",
+      "imports": [
+        "Migration.Density.Transport"
+      ]
+    },
+    {
+      "module": "Migration.Density.Peaks",
+      "source_sha256": "7ebfcdeb5f74668cf21ed0b8243fd8938e16131e102061770b1604154d3cc810",
+      "imports": [
+        "Migration.Density.Lap"
+      ]
+    },
+    {
+      "module": "Migration.Density.Center",
+      "source_sha256": "dfcb83d11301dd605b1b400e30b8c9949d6a17099e33416c136d1872f742b245",
+      "imports": [
+        "Migration.Density.Source",
+        "Migration.Density.Peaks"
+      ]
+    },
+    {
+      "module": "Migration.Density.Primitive",
+      "source_sha256": "1aeade7139e70ccddb44f551be635f286b667ccd60c7dc92c64cf48b7c80064b",
+      "imports": [
+        "Migration.Density.Lap",
+        "Migration.Density.Center"
+      ]
+    },
+    {
+      "module": "Migration.Density.Height",
+      "source_sha256": "820b517113a6fa2e0308515078fbcdc4fb04f755787aaa060b55938f60ccac7f",
+      "imports": [
+        "Migration.Density.Primitive"
+      ]
+    },
+    {
+      "module": "Migration.Density.Resolvent",
+      "source_sha256": "54ade87ed17fa834366b8516e06d2b82b971cb77941b879751801d67de0c1dc3",
+      "imports": [
+        "Migration.Density.Height"
+      ]
+    },
+    {
+      "module": "Migration.Density.Cubic",
+      "source_sha256": "f3cab7a9e70c2fc2950a84a7c059b872c273c53a01a496e20c5d3963bc770f1e",
+      "imports": [
+        "Migration.Density.Equations",
+        "Migration.Density.Lap"
+      ]
+    },
+    {
+      "module": "Migration.Density.Volterra",
+      "source_sha256": "962a13f6a714719510647fe27619e2d6ab4a0a4c5411b792d163c685563eb2db",
+      "imports": [
+        "Migration.Density.Chord"
+      ]
+    },
+    {
+      "module": "Migration.Density.Initial",
+      "source_sha256": "43b98a5e61d8cb0a9cc0c184f77690aa03c806fcbf066d8750e3004abb4121de",
+      "imports": [
+        "Migration.Density.Cubic",
+        "Migration.Density.Volterra"
+      ]
+    },
+    {
+      "module": "Migration.Density.Shooting",
+      "source_sha256": "e227a99ef65170041120bb3d1c85941146f94192d0a947eb49514290bdde841d",
+      "imports": [
+        "Migration.Density.Cubic",
+        "Migration.Density.Initial"
+      ]
+    },
+    {
+      "module": "Migration.Density.Reflection",
+      "source_sha256": "192820e9713b0c43aa9c9f025a4cf6b57efe25c4e1c2661b7b77680d8d13564f",
+      "imports": [
+        "Migration.Density.Cubic",
+        "Migration.Density.Shooting"
+      ]
+    },
+    {
+      "module": "Migration.Density.Inverse",
+      "source_sha256": "ceb46509101abbd643fe9fa287ce4a52cb63ffd2071847af029156fd79e43db0",
+      "imports": [
+        "Migration.Density.Resolvent",
+        "Migration.Density.Reflection"
+      ]
+    },
+    {
+      "module": "Migration.Density.Sharp",
+      "source_sha256": "8b419f8f4030bb958f7d1c8f7c94bbb9b5dcf2640a16a9a3f6026da98adf8cb7",
+      "imports": [
+        "Migration.Density.Inverse"
+      ]
+    },
+    {
+      "module": "Migration.Density.Theorem",
+      "source_sha256": "6245bd793523338d4b3c3d7b722a25e29e908858ac9d07171845f1f316a3e898",
+      "imports": [
+        "Migration.Density.Gap",
+        "Migration.Density.Turn",
+        "Migration.Density.Sharp"
+      ]
+    },
+    {
+      "module": "Migration.Density.AxiomAudit",
+      "source_sha256": "2cbfb29cfb34652fd754280640997631cda84e79a430a3153db6dd872caf903e",
+      "imports": [
+        "Migration.Density.Theorem"
+      ]
+    }
+  ],
+  "project_files": {
+    "lakefile.lean": "099ea0bf8978cfea71c45c10913b46910172a45ad004d52d78fcd03c7dc72fbc",
+    "lake-manifest.json": "a360b0441917623234611b7343b39b834327c7068d3257413618ceccbac0388a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  }
+}

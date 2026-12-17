@@ -1,0 +1,576 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\usepackage{tikz}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A sharp logarithmic estimate at two turns}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.095}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\os}{\operatorname{osc}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vz}[1]{\boldsymbol{#1}}
+\newcommand{\g}{\mathsf g}
+\newcommand{\ord}{\mathsf J}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bluebox}[1]{\par\smallskip\noindent\colorbox{teal!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\centering#1\vspace{4pt}}}\par\smallskip}
+\newcommand{\brief}[1]{{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\proofsource}[1]{\par\vfill\noindent{\color{teal}\rule{\linewidth}{0.45pt}}\par
+{\small\sffamily\color{teal}LEAN 4\quad\color{ink}\ttfamily #1}\par}
+\newcommand{\ann}[1]{\par{\small\sffamily\color{teal}#1}\par}
+\begin{document}
+{\color{teal}\sffamily\bfseries GEOMETRIC ANALYSIS \quad / \quad RESEARCH DRAFT}\par
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{26}{30}\selectfont
+A sharp logarithmic estimate\\[3pt]at two turns}\par
+\vspace{2mm}
+{\large\color{teal}A uniform inverse for the phase equation on a thin ellipse}\par
+\vspace{3mm}
+On a thin ellipse horizontal projection loses rank at two points. A material coordinate avoids that singularity at the price of a variable density. We solve the resulting coupled linear system for every shifted temporal frequency and every sufficiently small positive thickness \(d\).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.03, font=\sffamily\small]
+\draw[ink!30] (-5.45,0)--(5.45,0);
+\draw[ink!30] (0,-1.20)--(0,1.23);
+\draw[teal, line width=1.45pt] (0,0) ellipse [x radius=4.8,y radius=.82];
+\draw[accent,line width=2.7pt] (4.8,0) arc[start angle=0,end angle=11,x radius=4.8,y radius=.82];
+\draw[accent,line width=2.7pt] (4.8,0) arc[start angle=0,end angle=-11,x radius=4.8,y radius=.82];
+\draw[accent,line width=2.7pt] (-4.8,0) arc[start angle=180,end angle=191,x radius=4.8,y radius=.82];
+\draw[accent,line width=2.7pt] (-4.8,0) arc[start angle=180,end angle=169,x radius=4.8,y radius=.82];
+\fill[accent] (-4.8,0) circle(1.8pt) (4.8,0) circle(1.8pt);
+\node[above,accent] at (-4.98,.24) {\(q=\pi\)};
+\node[above,accent] at (4.98,.24) {\(q=0\)};
+\node[above,teal] at (1.9,.89) {\((\cos q,d\sin q)\)};
+\draw[ink,<->] (.17,.035)--(.17,.785);
+\node[right,ink] at (.18,.42) {\(d\)};
+\draw[ink!45,dashed] (3.51,0)--(3.51,.56);
+\fill[teal] (3.51,.56) circle(1.6pt);
+\node[below,ink] at (0,-1.03) {The horizontal scale is fixed. The two orange arcs shrink with \(d\).};
+\end{tikzpicture}
+\end{center}
+
+\bluebox{\(\displaystyle
+  \frac{\log(1/d)}{16}\ <\
+        \sup_{N\le 1}X \ \le\ C\big(1+\log(3/d)\big)
+\)\\[4pt]
+\small The supremum includes all temporal frequencies. The lower bound uses just one continuous source at frequency zero.}
+
+\subsection*{The method}
+A constant-coefficient equation determines the flux. For small \(\mu d\), explicit primitives distinguish two narrow peaks. For larger \(\mu d\), a weighted current evaluated at two extrema controls both the solution and its derivative. The last step uses an identity at a maximum to recover the height without dividing by zero.
+
+\subsection*{Scope}
+The theorem concerns a linear auxiliary problem in the study of migrating closed elastic flows. The nonlinear construction and the passage to a fourth-order flow require further arguments. We state the exact formal scope on the last page.
+\proofsource{Migration.Density.Inverse \quad / \quad Migration.Density.Sharp}
+\newpage
+\section{The moving chart}
+We work on the parameter circle of period \(2\pi\), with reflection in
+the vertical axis. Write \(s=\sin q,\ c=\cos q\). The unknowns \(y,b\)
+are invariant under \(q\mapsto\pi-q\), and the flux \(I\) changes sign.
+Equivalently we work on \(Q=[-\pi/2,\pi/2]\) with \(y'=I=0\) at its
+ends. A prime is a spatial derivative.
+
+The auxiliary equation for a periodic plane curve \(Y(T,u)\) with
+material coordinate \(u\) is
+\[
+ Y_T=-\frac1{|Y_u|^2}\partial_u
+                 \left(\frac{Y_u}{|Y_u|^2}\right).
+\]
+Write \(Y(T(t),u(t,q))=\mathcal A(t)X(t,q)\) where \(X=(c,y)\),
+\(T_t=\mathcal A^4\), \(\alpha=\mathcal A_t/\mathcal A\),
+\(m=u_q>0,\ I=u_t,\ \beta=I/m\). The chain rule gives
+\[
+ X_t+\alpha X-\beta X'=-D(DX')',\qquad m_t=I',\qquad
+ D=m/|X'|^2 .
+\]
+The horizontal component at \(q=0\) forces \(\alpha=D(t,0)^2\). Put
+\[
+ z=y',\quad D=m/(s^2+z^2),\quad b=(D^2-1)/2,\quad
+ a=b(t,0),\quad \alpha=1+2a,\quad f=s^2(b-a).
+\]
+Now \(\beta=b'+2c(b-a)/s\). The two component equations become
+\[
+ \begin{split}
+ y_t+y''+y&=2(b-a)c z/s-2b z'-2a y,\\
+ f'&=\frac{s^2}{D(s^2+z^2)}I,\qquad I'=\partial_t[D(s^2+z^2)] .
+ \end{split}                                                    \tag{1}
+\]
+The same continuous
+flux must occur on both sides of \(q=0\). At a regular turn the equation
+for \(f'\), with \(f(0)=0\), implies \(b-a=O(q)\), and the quotient
+extends smoothly for smooth data. The symmetry gives the same \(a\) at
+the other turn. Conversely, a smooth solution with \(D>0,\ z(t,0)\ne0\)
+reconstructs a closed material solution. Indeed \(m_t=I'\) gives a
+single constant period of the label and \(m>0\) gives an increasing
+diffeomorphism. Also \(f'=s^2\beta\) where \(\beta=I/m\). Substituting
+in the equations of the moving chart verifies the phase equation,
+including at the two turns by continuity.
+
+\subsection*{Freezing the thickness}
+We linearize at \(y=d s,\ b=I=0\), with fixed \(d>0\), using \(y,b,I\)
+again for the variations. Set
+\[
+ M=s^2+d^2 c^2,\qquad R=|s|+d,\qquad L=s^2/M.
+\]
+Here \(M\asymp R^2\) uniformly for \(0<d\le1/2\). Take a Fourier
+frequency \(\xi\) in time after multiplication by \(e^{-t/2}\), and put
+\(\omega=1/2+i\xi,\ \mu=(1+|\xi|)^{1/2}\). The shifted linear equations,
+with three inhomogeneous terms \(G,J,P\), are
+\[
+ \begin{split}
+ (\omega+1)y+y''&=2d(b-a)/s+G,\\
+ f'&=L(I+J),\qquad
+ I'=\omega(M b+2dc\,y'+P),\qquad f=s^2(b-a).
+ \end{split}                                                    \tag{2}
+\]
+We require \(f(0)=0\), \(b\) continuous with \(b(0)=a\), and \(y,y',I\)
+continuous across zero. We use \(r=(b-a)/s\) with a continuous
+value at each turn. Equivalently, the flux equation is
+\[
+ b=a+sr,\qquad b'=(I+J)/M-2cr.
+\]
+The equivalence follows from (9).
+\newpage
+\section{A sharp bound uniform in the frequency}
+For continuous complex data with the indicated reflection parity
+(even for \(G,P\), odd for \(J\)) define
+\[
+ N=\sup_Q\left(\frac{|G|}{\mu+1/R}+
+                \frac{|J|}{1+\mu R}+\frac{|P|}{R}\right).
+\]
+\tagline{Theorem.} There are absolute constants \(d_*>0,C>0\) such that for
+\(0<d\le d_*\) equation (2) has a unique solution, and
+\[
+ \begin{split}
+ X:=\sup_Q\bigg(&\mu |y|+|y'|+\frac{|y''|}{\mu+1/R}
+    +R|b|+\frac{|I|}{1+\mu R}\\
+    &+(\mu^{-1}+d)|a|
+     +\frac{R^2}{1+\mu R}\left|\frac{b-a}{s}\right|\bigg)
+ \le C(1+|\log d|)N .                                         \end{split} \tag{3}
+\]
+The solution has \(y\in C^2,\ b,I\in C^1,\ (b-a)/s\) continuous.
+The constants do not require a relation between \(\xi\) and \(d\).
+The order of the logarithm is sharp, already at zero temporal frequency.
+
+\subsection*{The lower bound}
+Let \(X(q)\) denote the expression in parentheses, extended continuously at both turns. One can take
+\[
+ d_*=\frac1{200\,000\,000}
+\]
+in (3). This is a sufficient threshold. At every such thickness there is an explicit input with \(N\le1\) and a point \(q\) with \(16X(q)>\log(1/d)\). The norms and the dependence on \(d\) are part of the assertion.
+
+\subsection*{The proof in three steps}
+\begin{tabular}{@{}p{.19\linewidth}p{.76\linewidth}@{}}
+\toprule
+\textsf{Step} & \textsf{What it controls}\\
+\midrule
+Flux & Two scalar first-order equations with opposite signs determine all remaining fields up to the height.\\[4pt]
+Height & The dimensionless product \(D=\mu d\) compares the turn with the spatial scale \(1/\mu\). Two estimates cover the full range, with an overlap at \(10^{-8}\).\\[4pt]
+Existence & A Volterra integral equation prescribes the central data. The bound makes the four endpoint conditions attainable by a linear correction.\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+In the Lean formulation the three normalized input terms may each be bounded by \(N\). This convention gives a slightly stronger upper estimate than the sum convention displayed above. We use \(1+\log(3/d)\), equivalent here to \(1+|\log d|\).
+\proofsource{Chart.bounded\_inverse \quad / \quad Sharp.optimal}
+\newpage
+\section{Elimination of the flux}
+The useful combination is
+\[
+ p=dc\,y-I/\omega.
+\]
+Equations (2) and differentiation give
+\[
+ \begin{split}
+ p'+P&=-d(sy+c y')-M b,\\
+ p''-\omega p&=-2(1-d^2)sc\,a-dc\,G-J-P',\qquad
+ p(\pm\pi/2)=0 .                                               \end{split} \tag{4}
+\]
+For the second line use \(M'=2(1-d^2)sc\) and
+\(M b'=I+J-2M c(b-a)/s\). The singular terms combine to
+\(2(M-d^2)c(b-a)/s=M'(b-a)\). Derivatives of continuous data in
+(4) are distributional. In particular
+\[
+ p=2(1-d^2)sc\,a/(\omega+4)+p_0,\qquad
+ |\omega p_0|+\mu|p_0'+P|\le C(1+\mu R)N.                     \tag{5}
+\]
+There is a short proof that uses continuous data directly. Put
+\(Z=p_0'+P\). Then \(p_0'=Z-P,\ Z'=\omega p_0-dcG-J\).
+We work with periodic fields. Only the symmetric solution needs the endpoint conditions on \(p\).
+Choose a square root \(l^2=\omega\). Then \(|l|\le\mu\) and
+\(2|\Re l|\ge\mu\). For either sign the quantity \(X=Z+l p_0\)
+satisfies
+\[
+ X'=lX-dcG-J-lP,\qquad |dcG+J+lP|\le3(1+\mu R)N .
+\]
+With \(T=(4+\mu d)^2+\mu^2 s^2\) one has
+\((1+\mu R)^2/2\le T\le16(1+\mu R)^2,\ 2|T'|\le\mu T\).
+At a maximum of \(|X|^2/T\), differentiation gives
+\(\mu|X|\le4|dcG+J+lP|\) there. Thus
+\(\mu|X|\le72(1+\mu R)N\) everywhere. Add and subtract the two
+signs to get (5). This argument for the first-order pair also
+applies for \(d=0\).
+
+\subsection*{The common bound for the remaining fields}
+In the a priori argument take all suprema over the full circle. For solutions with the prescribed parity these agree with the suprema on \(Q\). From now on \(D\) denotes a rescaled width. Write \(A_*=\sup(\mu|y|+|y'|),\ D=\mu d,\ A=2a/(\omega+4)\).
+We can take \(H=N+\min(1,D)A_*\), or any larger value.
+At zero the first line of (4) reads
+\[
+ [2+d^2(\omega+2)]A=-2[Z(0)+dy'(0)] .
+\]
+The real part and the absolute value of the imaginary part on the left
+give \(1+D^2\le 2|2+d^2(\omega+2)|\).
+Since \(D A_*\le(1+D)H\), (5) implies
+\[
+ (1+D)\mu|A|+(\mu^{-1}+d)|a|\le C H,\qquad
+ |I|\le C(1+\mu R)H .                                         \tag{6}
+\]
+For the second estimate substitute
+\(I=\omega(dcy-(1-d^2)sc A-p_0)\).
+Integrating \(f'=L(I+J)\) from the nearest zero of \(s\) gives
+\[
+ R^2|(b-a)/s|\le C(1+\mu R)H.                                 \tag{7}
+\]
+In fact the segment has length at most \(2|s|\) and along it
+\(L(u)\le16 s^2/R^2\) and \(1+\mu R(u)\le2(1+\mu R)\).
+The value at zero is obtained by continuity.
+
+For \(\mu R\le1\), (6)--(7) give \(R|b|\le CH\).
+For \(\mu R\ge1\) use
+\(M b=-d(sy+cy')-Z-(1-d^2)(c^2-s^2)A\). Each term on the
+right is \(O(RH)\).
+The original height equation now shows \(X\le C(A_*+N)\) in (3).
+Thus only \(A_*\) remains.
+\newpage
+\section{Two different peaks at small width}
+By (7) the equation \(y''+(1+\omega)y=F_0\) has forcing bounded by
+\[
+ |F_0|\le N(\mu+1/R)+H_0(\mu+d/R^2),\qquad H_0=C H .
+\]
+Here \(d(1+\mu R)/R^2\le d/R^2+\mu\).
+We show that \(A_*\le C_1[(1+\log(3/d))N+H_0]\), so for
+\(\mu d\le\epsilon_0\) sufficiently small the term with \(A_*\)
+on the right is absorbed. The distinction between the two peaks is
+important. Only the first costs a logarithm.
+
+For completeness, a direct proof uses the bounded primitive
+\[
+ \phi=c\big[N\operatorname{arsinh}(s/d)+H_0\arctan(s/d)\big].
+\]
+Setting \(L_d=1+\log(3/d)\), one has
+\(|\phi|\le C_0=L_d N+2H_0\) and \(|F_0|\le\mu M_0+\phi'\),
+where \(M_0=2L_d N+4H_0\). Indeed
+\[
+ \begin{split}
+  1/R&\le L_d+(c\operatorname{arsinh}(s/d))',\\
+  d/R^2&\le3+(c\arctan(s/d))'.
+ \end{split}
+\]
+These follow on differentiating, using \(c^2=1-s^2\) and
+\(|\operatorname{arsinh}(s/d)|\le\log(3/d)\).
+
+For either root \(l^2=-1-\omega\), set \(X=y'+l y\), so
+\(X'=lX+F_0\). By reversing the parameter if necessary assume
+\(b_0=\Re l\ge0\). On reversal use \(-\phi(-q)\).
+One has \(\mu\le 2|l|\), \(\mu\le6 b_0+2\), and
+\(|1-e^{-2\pi l}|\ge1/2\). For the last claim, use exponential
+decay if \(b_0\ge1/4\). Otherwise
+\(7/6\le|\Im l|=\sqrt{3/2+b_0^2}\le3/2\), so
+\(\cos(2\pi\Im l)\le1/2\).
+For \(0\le t\le2\pi\) the norm of the derivative of
+\(e^{-lt}X(q+t)\) is bounded by the derivative of
+\[
+ e^{-b_0 t}[\phi(q+t)-C_0-6M_0]+2M_0 t.
+\]
+This follows from \(\phi\le C_0\) and the second bound on \(\mu\).
+Comparison on one period gives \(|X(q)|\le4C_0+44M_0\).
+Adding and subtracting the two roots proves the stated estimate.
+For example the constants in the formal proof allow
+\(\epsilon_0=10^{-8}\).
+In detail, the inequality used for absorption is
+\[
+ A_*\le560L_dN+47\,093\,760(N+\mu d A_*).
+\]
+Thus \(\mu d\le10^{-8}\) gives \(A_*\le10^8 L_d N\). The constants here were chosen to simplify the arithmetic.
+
+\subsection*{Where the loss occurs}
+The integral of \(1/R\) on a fixed interval containing a turn grows like \(\log(1/d)\). The peak \(d/R^2\) has bounded integral. Treating both by the larger \(1/R\) would put the logarithm on the feedback term \(\mu d A_*\). That would leave a gap between the two frequency regimes.
+\proofsource{Damped.helmholtz \quad / \quad Peaks.estimate \quad / \quad Phase.Data.low}
+\newpage
+\section{A comparison at two extrema}
+There is a second useful scalar equation. Put
+\[
+ A=\frac{2a}{\omega+4},\qquad Z=p_0'+P,\qquad
+ U=s y+d A,\qquad F=sG-\frac{2d}{M} Z.
+\]
+Then
+\[
+ U''=\frac{M'}M U'
+        -\left(\omega+\frac{2(1+d^2)}M\right)U + F.             \tag{8}
+\]
+Indeed expand \(U''=s(y''-y)+2c y'\), multiply by \(M\), and use
+\(Z=-d(sy+cy')-Mb-(1-d^2)(c^2-s^2)A\). The remaining terms cancel
+by \(s^2+c^2=1\) and \((\omega+4)A=2a\). No derivative of \(P\)
+is needed. The boundary conditions give \(U'=0\) at both ends, so
+one may reflect to the full circle. All these identities are valid
+at the turns by continuity.
+
+We give a direct estimate for (8). Its elementary principle applies
+to scalar equations with complex coefficients on circles of any size.
+
+\tagline{Two extrema.} Suppose \(h'=v,\ v'=f+\beta v-W h\). Let \(w>0\)
+be real with \(w'=(r-\beta)w\), where \(r,\beta\) are real.
+Assume \(h,v,w\) are periodic of the same period. Suppose
+\[
+ |r|,|\beta|,|W|\le K,\quad a_0=1+|\ell|,\qquad
+ |r|a_0\le1,\qquad \ell\Im W-\Re W\ge2
+\]
+for a real constant \(\ell\). Write \(l(z)=\Re z-\ell\Im z\) and
+\[
+ H=2w\,l(\bar h v),\quad Q=w(|h|^2+|v|^2),\quad
+ E=a_0^2\sup w|f|^2,\quad B=2+3K.
+\]
+Then \(|H|\le a_0 Q\), and
+\[
+ \begin{split}
+ H'&=2w\big[|v|^2+(\ell\Im W-\Re W)|h|^2+
+           l(\bar h f)+r\,l(\bar h v)\big],\\
+ Q'&=w\big[(r-\beta)|h|^2+(r+\beta)|v|^2+
+           2\Re(\bar v(f+(1-W)h))\big],
+ \end{split}
+\]
+Thus \(H'\ge Q-E\) and \(|Q'|\le BQ+E\). Only \(2ab\le a^2+b^2\) is used here. At a maximum of
+\((B+1)H+Q\) or a minimum of \((B+1)H-Q\), the zero derivative
+implies \(Q\le(B+2)E\). Bounding the two extremal values in absolute
+value and subtracting the two inequalities at a common point gives
+\[
+ \sup Q\le[(B+1)a_0+1](B+2)E .
+\]
+In particular the constant uses no positive lower bound on \(w\).
+
+\subsection*{Why the pair works}
+The derivative of either test quantity at a stationary point is bounded below by
+\[
+ (B+1)(Q-E)-(BQ+E)=Q-(B+2)E.
+\]
+At any point the two test quantities differ by exactly \(2Q\). Using the upper extremum for the first and the lower extremum for the second therefore eliminates the current \(H\) pointwise.
+\proofsource{Phase.dv \quad / \quad TwoExtrema.envelope \quad / \quad Oscillator.resolvent}
+\newpage
+\section{Resolving the turn and recovering the height}
+Take \(\mu d\ge\epsilon_0\), keeping \(d_*\) small
+enough that \(\mu^2\ge2\). In \(x=\mu q\) set
+\[
+ \begin{gathered}
+ S=\mu\sin(x/\mu),\qquad D=\mu d,\\
+ m=\mu^2M=(1-d^2)S^2+D^2,\qquad h(x)=\mu^2 U(x/\mu),\\
+ W=\omega/\mu^2+2(1+d^2)/m,\quad
+ \beta=m_x/m,\qquad f(x)=F(x/\mu).
+ \end{gathered}
+\]
+Equation (8) is exactly the preceding equation for \(h\).
+Since \(D\ge\epsilon_0\), the bounds \(|W|,|\beta|\le K\) hold
+with \(K\ge1\) depending only on \(\epsilon_0\). Also
+\(|\Im W|\ge1/2\). Choose \(\ell=2(K+2)\operatorname{sgn}\xi\).
+The useful weight is a sum of two elementary fractions,
+\[
+ g=a_0^2+S^2,\qquad
+ w=\frac{1+D^2/g}{m},\qquad
+ r=(\log(wm))_x=\frac{-2SS_xD^2}{g(g+D^2)} .
+\]
+Here \(|S_x|\le1\) gives \(a_0|r|\le1\), and
+\(w\asymp_{\epsilon_0}(1+S^2)^{-1}\).
+Indeed \(m\le g+D^2\), whereas \(w\le1/m+1/g\).
+The same choice works for general differentiable \(S\) with
+\(|S_x|\le1\), and \(m=k S^2+D^2\) for \(1/2\le k\le1\).
+
+By (5),
+\(|F|\le N(1+|S|)+C d N(R+\mu^{-1})/R^2\le C_{\epsilon_0}N(1+|S|)\).
+The two-extrema estimate and then the equation itself give
+\[
+ \mu^4|U|^2+\mu^2|U'|^2+|U''|^2\le C N^2(1+\mu^2 s^2).
+\]
+\subsection*{Recovery at a maximum}
+To return to the height no division at a turn is necessary.
+Since \(s y=U-U(0)\), the same bound holds for \(s y\) and its
+first two derivatives. At a maximum of \(|Y|^2\), with \(Y=y\)
+or \(Y=y'\), one has \(\Re(\bar Y Y')=0\). Hence for \(k\ge1\),
+at this point,
+\[
+ \mu^2|sY|^2+|k c Y+sY'|^2
+ \ge(\mu^2s^2+k^2c^2)|Y|^2
+ \ge\tfrac12(1+\mu^2s^2)|Y|^2 .
+\]
+Apply this first with \((Y,k)=(y,1)\), and then with
+\((Y,k)=(y',2)\), using \(s y'=U'-c y\) and
+\(2c y'+s y''=U''+s y\). This proves \(A_*\le C N\) and completes
+the a priori estimate.
+\proofsource{Mass.forced \quad / \quad Crest.crest \quad / \quad Phase.Data.resolvent}
+\newpage
+\section{Solvability at fixed thickness}
+For fixed \(d>0\), prescribe \(a,y(0),z(0),I(0)\). With
+\(g=(I+J)/M\) define the quotient
+\[
+ \begin{split}
+ r(q)&=s(q)^{-3}\int_0^q s(u)^2g(u)\,du\\
+     &=\operatorname{sinc}(q)^{-3}
+         \int_0^1 v^2\operatorname{sinc}(vq)^2 g(vq)\,dv ,
+ \end{split}                                                   \tag{9}
+\]
+where \(\operatorname{sinc}(x)=\sin(x)/x\), with value one at zero.
+The second formula defines \(r(0)=g(0)/3\). Set \(b=a+sr\).
+Differentiating the first formula off zero and using the second at
+zero gives \(b'=g-2cr\) throughout the interval.
+
+\subsection*{A contraction in a weighted norm}
+Set \(V=(y,z,I)\). The first and last equations in (2), together
+with \(y'=z\), now have the form \(V'=\mathcal F[V]\).
+The right side maps continuous paths to continuous paths and satisfies
+\[
+ |\mathcal F[V](q)-\mathcal F[W](q)|
+ \le K\sup_{|u|\le|q|}|V(u)-W(u)|.
+\]
+This follows from (9), \(M\ge d^2\), and \(\operatorname{sinc}(q)>1/2\)
+on \(Q\). The finite constant \(K>0\) may depend on \(d,\omega\).
+In the norm \(\sup e^{-2K|q|}|V(q)|\), the integral map
+\(V_0+\int_0^q\mathcal F[V](u)\,du\) contracts by at most \(1/2\).
+This proves existence and uniqueness for all initial values at once.
+
+\subsection*{Four initial values and four boundary conditions}
+For homogeneous data take the map from the four complex initial values to the four boundary values,
+\[
+ (a,y(0),z(0),I(0))\longmapsto
+ (z(-\pi/2),z(\pi/2),I(-\pi/2),I(\pi/2)).
+\]
+Linearity follows by superposition and uniqueness for the initial problem.
+If these are zero, extend \(y,b,r\) evenly and \(z,I\) oddly by
+reflection. The derivatives match, since \(z=I=0\) at the endpoints
+and \(b'=0\) there by \(J=c=0\). We obtain a periodic solution of (2),
+hence zero by (3). The linear map is therefore injective, and so
+surjective. Add a homogeneous correction to any solution with the given
+data to set all four boundary values to zero. The same reflection gives the
+required solution on the circle. Taking differences proves uniqueness
+even among periodic solutions with the same turn value at both tips
+but without prescribed reflection parity.
+\proofsource{Cubic.differentiated \quad / \quad Chart.solve\_piece \quad / \quad Chart.unique}
+\newpage
+\section{Why a logarithm is necessary}
+Take \(\xi=0,\ \mu=1,\ J=P=0\) and the continuous even datum
+\(G=1/R\). Its input norm is at most one. Let \(H\) be an upper
+bound for the expression inside the supremum in (3) over the circle.
+Then \(|y|,|z|\le H\) and \(R^2|r|\le H(1+R)\).
+On \(0\le q\le1\), put \(B(q)=c\arctan(s/d)\). The second
+peak estimate gives
+\[
+ |2dr|\le 2H(1+d/R^2)\le 2H(4+B'),\qquad
+ G\ge \frac{1}{q+d}.
+\]
+Consequently
+\[
+ q\longmapsto \Re z(q)-\log(q+d)+2H[5q+B(q)]
+\]
+is nondecreasing, by the equation \(z'=2dr+G-3y/2\).
+Since \(B(0)=0,\ B(1)\le2\), comparison at the two endpoints
+gives \(\log(1/d)<16H\). In particular there is some \(q\)
+at which the pointwise expression inside (3) exceeds
+\(\log(1/d)/16\). This settles the order of the loss in the full
+weighted estimate. The argument makes no claim about the optimal
+multiplicative constant.
+
+\subsection*{A consequence for parameter differentiation}
+\emph{This last observation is an analytic supplement to the formal theorem.}
+
+We record a parameter estimate used for a moving thickness.
+Keep \(\omega\) fixed and differentiate the solution operator
+in \(\log d\), with the data held fixed. Each fixed order \(j\)
+obeys (3) with the right side replaced by
+\(C_j(1+|\log d|)^{j+1}N\). In fact a change \(|\Delta d|\le d/2\)
+in (2) moves to the right side with data norm
+\(O(|\Delta d|(X+N)/d)\). This uses \(d|(b-a)/s|\),
+\((M_d/M_{d+\Delta d}-1)(I+J)\) and differences in \(M b+2dc y'\).
+All higher logarithmic derivatives have the analogous bounds.
+The difference equation or a locally convergent Neumann series gives
+the assertion by induction. It also applies if each of the data
+is first multiplied by its weight from the definition of \(N\)
+and each computed component divided by its allowed weight in (3).
+All these multipliers have bounded logarithmic derivatives relative
+to their size.
+
+For clarity, writing \(D_0=d\partial_d\) and keeping the unknowns fixed when differentiating coefficients, the induced data for the first variation are
+\[
+  2d r,\qquad
+  -\frac{2d^2c^2}{M}(I+J),\qquad
+  2d^2c^2 b+2dc\,y'.
+\]
+Their parity is correct, and \(d\le R\) and \(d^2c^2\le M\) give the claimed bound. Repeating this argument for \(D_0^j\) adds at most one factor of \(1+|\log d|\) per differentiation.
+\proofsource{Sharp.lower \quad / \quad Sharp.optimal}
+\newpage
+\section{Formal statements and scope}
+This paper separates the auxiliary boundary problem from the geometric construction for which it was developed. The formal proof begins with the shifted equations (2). The chart on page 2 and the parameter argument on page 9 explain how to use the result.
+
+\subsection*{Where to start}
+The namespace is \lean{MigrationGeometry.Density}.\\
+Look for \lean{Chart.bounded\_inverse}, \lean{Phase.uniform\_resolvent} and \lean{Sharp.optimal}.
+
+In \lean{Phase}, the field \lean{p} is the remainder \(p_0\) from (5), the field \lean{R} is \(Z\), and \lean{radius} is \(R=|\sin q|+d\). The equation for \(b'\) is imposed even at a turn. \lean{Chart.Solves} includes the continuity of \(r\) and the common trace relation at both turns.
+
+\begin{tabular}{@{}p{.36\linewidth}p{.59\linewidth}@{}}
+\toprule
+\textsf{Modules} & \textsf{Role in the argument}\\
+\midrule
+\lean{Equations}, \lean{Transport} & First-order formulation of (4), weighted bound (5), scalar equation (8).\\[5pt]
+\lean{Center}, \lean{Primitive} & Central trace, current, integration to a nearest zero, removal of the singular quotient.\\[5pt]
+\lean{Lap}, \lean{Peaks}, \lean{Height} & Nonresonance on one period, two primitives and the quantitative absorption.\\[5pt]
+\lean{Comparison}, \lean{Envelope}, \lean{Mass} & General comparison lemma for the value and the derivative, and a weight for the stretched equation.\\[5pt]
+\lean{Stretch}, \lean{Recovery}, \lean{High}, \lean{Source}, \lean{Resolvent} & Forced estimate in the resolved regime, height recovery and the complete a priori bound.\\[5pt]
+\lean{Volterra}, \lean{Cubic}, \lean{Initial} & Existence for any four initial values, regularization and differentiation in (9).\\[5pt]
+\lean{Shooting}, \lean{Reflection}, \lean{Inverse}, \lean{Sharp} & Matching the endpoints, uniqueness in the periodic class, and the sharp lower example.\\
+\bottomrule
+\end{tabular}
+
+\subsection*{Checks and limits}
+The package also checks two independent arguments, one about transferring separation and embeddedness of curves and one about uniqueness on the line. The logarithmic estimate uses the direct periodic proof above. The 28 modules build with Lean 4.33.1. The proof audit covers 853 declarations and allows only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+The nonlinear correction and the realization by genuine closed elastic flows lie outside this check. In particular a solution of (2) alone does not prove migration.
+\proofsource{lake build Migration.Density.AxiomAudit}
+\end{document}

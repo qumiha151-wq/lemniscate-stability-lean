@@ -6,6 +6,8 @@
 
 **整体迁移对形状扰动稳定。** 参考曲线的一个 $C^4$ 邻域内，每条光滑周期曲线在自由流下都能整体越线。给定任意有界的长度惩罚范围，整个邻域还共用一个正缩放阈值。证明用切角的前两阶导数恢复质心速度。新解析证明只用标准公理，具体例子共用同一条自由轨道。[中文导读](PenalizedMigration/Research/OpenMigration/README.zh.md) · [英文证明](PenalizedMigration/Research/OpenMigration/MigrationOpen.tex) · [自由流](Migration/Native/FreeOpenVerified.lean) · [带长度惩罚的流](PenalizedMigration/Native/PenalizedOpenVerified.lean)
 
+**折返点的对数损失已经最优。** 薄椭圆的线性高度与通量方程对所有时间频率都有统一的逆估计。用两个极值控制未知量，在零频率用一个显式输入证明对数因子不能去掉。存在性、唯一性、上界和下界都通过了 Lean 检查，不需要数值证书。这一步处理迁移构造中的二阶辅助方程。[中文导读](Migration/Research/Density/README.zh.md) · [英文证明](Migration/Research/Density/Density.tex) · [Lean 主定理](Migration/Migration/Density/Theorem.lean)
+
 **薄椭圆的法向模式。** 迁移研究中的二阶相位方程有一个额外的纯法向衰减方向。短长轴比 $\eta\le 1/10$ 时，它的衰减率满足 $1+\eta\le k_\eta\le 1+\eta+47\eta^2$。任意正轴比下，法向能量的负指数恰好是三。新结果由标准 Lean 公理核验，四阶流的迁移实例仍单独验证。[中文导读](Migration/Research/Focus/README.zh.md) · [解析证明](Migration/Research/Focus/Focus.tex) · [平面模式分类](Migration/Migration/Focus/Theorem.lean)
 
 **迁移问题的辅助方程有了新的解析估计。** 椭圆上的线性方程只用三个积分判断可解性。椭圆压扁时，位移和导数的发散主项分别由两个端点公式决定。扣去一个固定切向函数乘一个系数，剩余部分和一阶导数都有统一上界。新证明只用标准公理。四阶自由弹性流的闭曲线迁移实例仍由独立的有限计算核验。[中文导读](Migration/Research/Phase/README.zh.md) · [英文证明](Migration/Research/Phase/Phase.tex) · [上下界](Migration/Migration/WaveEdgeSharp.lean) · [切向分解](Migration/Migration/WaveFinal.lean) · [两处转弯的方程与平移剖面的完整端值判据](Migration/Research/MovingChart/README.zh.md)
