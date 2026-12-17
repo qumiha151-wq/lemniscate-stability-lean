@@ -1,0 +1,471 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\usepackage{tikz}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Where the extra length goes in free elastic flow}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.16}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\os}{\operatorname{osc}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vz}[1]{\boldsymbol{#1}}
+\newcommand{\g}{\mathsf g}
+\newcommand{\ord}{\mathsf J}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bluebox}[1]{\par\smallskip\noindent\colorbox{teal!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\centering#1\vspace{4pt}}}\par\smallskip}
+\newcommand{\brief}[1]{{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\proofsource}[1]{\par\vfill\noindent{\color{teal}\rule{\linewidth}{0.45pt}}\par
+{\small\sffamily\color{teal}LEAN 4\quad\color{ink}\ttfamily #1}\par}
+\newcommand{\ann}[1]{\par{\small\sffamily\color{teal}#1}\par}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+\setcounter{tocdepth}{1}
+\def\eqn#1{\hyperref[eq:#1]{\textcolor{ink}{(#1)}}}
+\def\sref#1{\hyperref[s:#1]{Section~#1}}
+\def\eqtag#1{\tag{#1}\label{eq:#1}}
+\allowdisplaybreaks[1]
+\newcommand{\topic}[1]{\smallskip\par{\sffamily\bfseries\large\color{teal}#1}\par}
+\newcommand{\topichead}[2]{\par{\sffamily\bfseries\color{accent}#1}\par
+{\sffamily\bfseries\fontsize{21.7}{25}\selectfont\color{ink}#2\par}\smallskip}
+\newcommand{\checkline}[1]{\vfill{\color{teal}\rule{\linewidth}{.4pt}}\par
+{\footnotesize\sffamily\color{teal}Lean\quad{\color{ink}\ttfamily #1}}}
+\newcommand{\src}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/Winding/#1.lean}{#2}}
+\newcommand{\imag}{\mathcal I}
+\newcommand{\slab}{[0,S]}
+
+\newcommand{\B}[1]{\mathcal B_{#1}}
+\newcommand{\ac}{\mathcal A}
+\newcommand{\mo}{\mathcal M}
+\newcommand{\spin}{\mathcal R}
+\newcommand{\cut}{\chi}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\ub}{\lesssim}
+\newcommand{\norms}[1]{\lvert #1\rvert}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\tfracpow}{\tfrac14}
+\newcommand{\qbox}{\mathcal Q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dob}[1]{\partial^\circ #1}
+\newcommand{\vc}{\mathcal V}
+\newcommand{\pb}[1]{\left(#1\right)}
+\newcommand{\spanT}[2]{{\color{ink}#1}\,\textcolor{teal}{#2}}
+\newcommand{\bign}{\mathsf N}
+\newcommand{\rot}{\mathbf J}
+\newcommand{\grid}{q}
+\newcommand{\bm}{\mathsf m}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\sour}[1]{\src{#1}{#1.lean}}
+\newcommand{\basefile}[1]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/#1.lean}{#1.lean}}
+\newcommand{\si}{\varsigma}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\gr}{\gamma_*}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\cost}{\mu}
+\newcommand{\amp}{\mathfrak a}
+\newcommand{\lin}{\mathsf E}
+\newcommand{\defect}{\varepsilon}
+\newcommand{\bco}{B_0}
+\newcommand{\interval}{[0,48]}
+\newcommand{\W}{\mathcal W}
+\newcommand{\rp}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dia}{\operatorname{diam}}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\radius}{\rho}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\corr}{\mathcal D}
+\begin{document}
+\fontsize{13.5}{17.2}\selectfont
+\topichead{GEOMETRY OF THE LENGTH EXAMPLE \quad / \quad 01}{Where the extra length goes}
+A smooth closed solution of the free elastic flow can have length of order $t^{1/4}\log t$. What accounts for the logarithm? At the scale $t^{1/4}$, most of its length winds around a fixed circle. A bounded part of the normalized length controls how far the curve reaches.
+
+\bluebox{The arclength distribution approaches the uniform circle law.\\
+The rescaled diameter tends to a constant larger than the circle diameter.\\
+The rescaled horizontal width continues to oscillate.}
+\begin{center}
+\begin{tikzpicture}[x=1.26cm,y=1.26cm,line join=round]
+\foreach \ang/\offset in {25/0,115/5.86} {
+ \begin{scope}[shift={(\offset,0)}]
+  \fill[teal!4] (0,0) circle (1);
+  \foreach \sxi/\syi in {1/1,-1/1,1/-1,-1/-1}{
+   \begin{scope}[xscale=\sxi,yscale=\syi]
+    \begin{scope}[rotate=\ang]
+     \draw[teal,line width=.58pt] plot coordinates {(0.0000,0.0000) (0.0833,-0.0002) (0.1666,-0.0018) (0.2499,-0.0062) (0.3328,-0.0147) (0.4149,-0.0285) (0.4956,-0.0491) (0.5739,-0.0775) (0.6485,-0.1146) (0.7177,-0.1609) (0.7797,-0.2164) (0.8324,-0.2809) (0.8738,-0.3531) (0.9022,-0.4313) (0.9162,-0.5133) (0.9151,-0.5966) (0.8989,-0.6782) (0.8683,-0.7556) (0.8247,-0.8265) (0.7698,-0.8891) (0.7057,-0.9422) (0.6345,-0.9853) (0.5581,-1.0185) (0.4783,-1.0421) (0.3963,-1.0570) (0.3133,-1.0641) (0.2300,-1.0646) (0.1468,-1.0596) (0.0640,-1.0503) (-0.0184,-1.0379) (-0.1005,-1.0234) (-0.1824,-1.0080) (-0.2643,-0.9928) (-0.3464,-0.9787) (-0.4289,-0.9667) (-0.5117,-0.9579) (-0.5949,-0.9533) (-0.6782,-0.9538) (-0.7613,-0.9602) (-0.8435,-0.9736) (-0.9242,-0.9945) (-1.0023,-1.0235) (-1.0766,-1.0610) (-1.1460,-1.1071) (-1.2090,-1.1616) (-1.2642,-1.2239) (-1.3103,-1.2932) (-1.3460,-1.3684) (-1.3706,-1.4480) (-1.3832,-1.5303) (-1.3836,-1.6135) (-1.3718,-1.6959) (-1.3482,-1.7758) (-1.3135,-1.8515) (-1.2686,-1.9216) (-1.2147,-1.9851) (-1.1529,-2.0409) (-1.0847,-2.0887) (-1.0112,-2.1278) (-0.9337,-2.1584) (-0.8534,-2.1803) (-0.7712,-2.1939) (-0.6880,-2.1993) (-0.6048,-2.1970) (-0.5220,-2.1875) (-0.4403,-2.1713) (-0.3601,-2.1487) (-0.2818,-2.1203) (-0.2056,-2.0866) (-0.1318,-2.0479) (-0.0605,-2.0048) (0.0082,-1.9576) (0.0740,-1.9066) (0.1371,-1.8521) (0.1973,-1.7945) (0.2547,-1.7341) (0.3091,-1.6709) (0.3605,-1.6054) (0.4090,-1.5376) (0.4545,-1.4678) (0.4970,-1.3961) (0.5364,-1.3227) (0.5727,-1.2477) (0.6058,-1.1712) (0.6356,-1.0934) (0.6621,-1.0144) (0.6852,-0.9344) (0.7048,-0.8534) (0.7208,-0.7716) (0.7330,-0.6892) (0.7414,-0.6063) (0.7457,-0.5231) (0.7460,-0.4397) (0.7420,-0.3565) (0.7336,-0.2736) (0.7207,-0.1913) (0.7031,-0.1098) (0.6809,-0.0295) (0.6538,0.0492) (0.6218,0.1262) (0.5849,0.2009) (0.5431,0.2730) (0.4964,0.3420) (0.4449,0.4075) (0.3888,0.4690) (0.3281,0.5261) (0.2631,0.5782) (0.1942,0.6251) (0.1217,0.6661) (0.0460,0.7008) (-0.0324,0.7290) (-0.1130,0.7501) (-0.1951,0.7640) (-0.2782,0.7704) (-0.3615,0.7691) (-0.4443,0.7601) (-0.5259,0.7433) (-0.6055,0.7188) (-0.6824,0.6868) (-0.7559,0.6476) (-0.8252,0.6014) (-0.8898,0.5487) (-0.9489,0.4900) (-1.0020,0.4259) (-1.0487,0.3569) (-1.0886,0.2838) (-1.1212,0.2071) (-1.1464,0.1277) (-1.1640,0.0463) (-1.1738,-0.0364) (-1.1760,-0.1197) (-1.1704,-0.2028) (-1.1573,-0.2851) (-1.1368,-0.3658) (-1.1092,-0.4444) (-1.0747,-0.5203) (-1.0338,-0.5928) (-0.9867,-0.6616) (-0.9340,-0.7261) (-0.8760,-0.7859) (-0.8132,-0.8407) (-0.7462,-0.8901) (-0.6753,-0.9338) (-0.6010,-0.9717) (-0.5240,-1.0035) (-0.4447,-1.0290) (-0.3637,-1.0482) (-0.2813,-1.0610) (-0.1983,-1.0673) (-0.1150,-1.0671) (-0.0319,-1.0605) (0.0504,-1.0475) (0.1314,-1.0283) (0.2108,-1.0028) (0.2879,-0.9714) (0.3624,-0.9341) (0.4339,-0.8913) (0.5018,-0.8431) (0.5659,-0.7898) (0.6256,-0.7317) (0.6807,-0.6692) (0.7307,-0.6026) (0.7755,-0.5323) (0.8146,-0.4587) (0.8478,-0.3823) (0.8748,-0.3035) (0.8956,-0.2228) (0.9098,-0.1407) (0.9174,-0.0578) (0.9183,0.0255) (0.9125,0.1086) (0.8999,0.1910) (0.8806,0.2720) (0.8547,0.3512) (0.8224,0.4280) (0.7838,0.5018) (0.7391,0.5721) (0.6888,0.6385) (0.6330,0.7004) (0.5722,0.7573) (0.5067,0.8089) (0.4372,0.8547) (0.3640,0.8945) (0.2876,0.9278) (0.2087,0.9545) (0.1278,0.9743) (0.0454,0.9871) (-0.0377,0.9927) (-0.1210,0.9912) (-0.2038,0.9826) (-0.2856,0.9668) (-0.3658,0.9441) (-0.4437,0.9145) (-0.5187,0.8784) (-0.5904,0.8360) (-0.6582,0.7876) (-0.7216,0.7335) (-0.7802,0.6743) (-0.8335,0.6103) (-0.8811,0.5419) (-0.9228,0.4698) (-0.9583,0.3944) (-0.9872,0.3163) (-1.0094,0.2360) (-1.0248,0.1541) (-1.0333,0.0712) (-1.0348,-0.0121) (-1.0294,-0.0952) (-1.0170,-0.1776) (-0.9978,-0.2586) (-0.9720,-0.3378) (-0.9396,-0.4146) (-0.9011,-0.4885) (-0.8565,-0.5589) (-0.8064,-0.6254) (-0.7509,-0.6875) (-0.6904,-0.7448) (-0.6255,-0.7970) (-0.5565,-0.8437) (-0.4839,-0.8846) (-0.4082,-0.9193) (-0.3299,-0.9478) (-0.2495,-0.9697) (-0.1676,-0.9850) (-0.0847,-0.9935) (-0.0014,-0.9951) (0.0817,-0.9900) (0.1642,-0.9780) (0.2453,-0.9593) (0.3247,-0.9340) (0.4017,-0.9022) (0.4759,-0.8643) (0.5467,-0.8203) (0.6136,-0.7707) (0.6762,-0.7157) (0.7340,-0.6557) (0.7867,-0.5912) (0.8338,-0.5225) (0.8751,-0.4501) (0.9103,-0.3746) (0.9390,-0.2964) (0.9612,-0.2161) (0.9766,-0.1343) (0.9852,-0.0514) (0.9868,0.0319) (0.9815,0.1150) (0.9692,0.1974) (0.9501,0.2785) (0.9243,0.3577) (0.8920,0.4345) (0.8534,0.5083) (0.8087,0.5787) (0.7583,0.6450) (0.7025,0.7069) (0.6417,0.7638) (0.5764,0.8155) (0.5070,0.8616) (0.4339,0.9016) (0.3578,0.9354) (0.2791,0.9627) (0.1983,0.9833) (0.1162,0.9971) (0.0332,1.0039) (-0.0502,1.0038) (-0.1332,0.9967) (-0.2153,0.9827) (-0.2959,0.9619) (-0.3746,0.9344) (-0.4506,0.9004) (-0.5236,0.8602) (-0.5930,0.8140) (-0.6582,0.7622) (-0.7189,0.7052) (-0.7747,0.6433) (-0.8250,0.5769) (-0.8697,0.5066) (-0.9084,0.4328) (-0.9408,0.3561) (-0.9667,0.2769) (-0.9859,0.1958) (-0.9984,0.1134) (-1.0039,0.0303) (-1.0025,-0.0530) (-0.9942,-0.1359) (-0.9790,-0.2178) (-0.9571,-0.2982) (-0.9286,-0.3764) (-0.8937,-0.4521) (-0.8526,-0.5246)};
+    \end{scope}
+   \end{scope}}
+  \draw[accent,dash pattern=on 4pt off 2pt,line width=1.25pt] (0,0) circle (1);
+  \fill[accent] (0,0) circle (1.3pt);
+  \foreach \sxi in {-1,1} {\draw[ink!48,densely dotted] (1.48*\sxi,-2.43)--(1.48*\sxi,2.43);}
+ \end{scope}}
+\node[ink,font=\small\sffamily] at (0,-2.76) {Narrow projection};
+\node[ink,font=\small\sffamily] at (5.86,-2.76) {Wide projection};
+\end{tikzpicture}
+\end{center}
+{\small\color{ink}Two orientations of the same generating arc, each reflected in both axes. The dashed circle has radius one. The vertical lines mark a common strip. These trial arcs stop at arclength 24 and illustrate the mechanism only.}
+
+\topic{A measurable difference}
+The leading circular law has a sharp error of order $1/\log t$. We give its first correction for all Lipschitz observables at once. A single observable that vanishes throughout the unit disk still detects an oscillation in this correction. All statements refer to the same solution.
+\checkline{\sour{Theorem}\qquad\sour{Distribution}\qquad\sour{Signal}}
+\newpage
+\topichead{STATEMENT \quad / \quad 02}{One flow, two notions of convergence}
+Write $\gamma_t$ for a closed plane immersion at time $t$, $L(t)$ for its length, $\kappa$ for signed curvature, $s_{\rm phys}$ for arclength and $N$ for the left unit normal. We consider the equation
+\[
+ \partial_t\gamma=-\big(\partial_{s_{\rm phys}}^2\kappa+\kappa^3/2\big)N .
+\]
+\tagline{Theorem.} There is a jointly smooth solution for $t\ge0$ of turning number zero. For this solution set
+\[
+ \rho=(e^2+2+2t)^{1/4},\quad \tau=2\log\rho,\qquad
+ \ell=L/(4\rho).
+\]
+For constants $0.115035<\omega<0.115036$ and $b_0\in\R$ we have
+\[
+ \ell=\omega\tau+b_0+o(1),\qquad L\sim 2\cdot 2^{1/4}\omega\,t^{1/4}\log t .
+\]
+Each curve passes through the origin and has arclength centroid zero. For the image $\Gamma_t=\rho^{-1}\gamma_t(\R)$ and $H(t)=\max_{w\in\Gamma_t}|\rp w|$ there exist $M>41/40$ and $1<b<d$ with
+\[
+ \dia\Gamma_t\to2M,\qquad
+ H(t)\le b\ \text{arbitrarily late},\qquad
+ H(t)\ge d\ \text{arbitrarily late}.
+\]
+Thus $\Gamma_t$ has no Hausdorff limit in the fixed frame, since $H$ is 1-Lipschitz in Hausdorff distance.
+\topic{Sampling by length}
+For real $1$-Lipschitz $f$ on $\C$ put $c(u)=-i e^{iu}$ and
+\[
+ \mu_t f=\frac1{L(t)}\int_{\gamma_t} f(w/\rho)\,\dd s_{\rm phys},\qquad
+ \nu f=\frac1{2\pi}\int_0^{2\pi} f(c(u))\,\dd u .
+\]
+Each traversal contributes its length. The claims on page 3 describe these probabilities.
+\checkline{\sour{Theorem}\qquad\sour{Limits}\qquad\sour{Oscillation}}
+\newpage
+\topichead{STATEMENT \quad / \quad 03}{An expansion uniform over all tests}
+For each test $f$ as on page 2 there is a $2\pi$-periodic function $D_f$ with a bound independent of $f$. The theorem continues with
+\bluebox{$\displaystyle
+ \sup_{\operatorname{Lip}(f)\le1}
+ \big|\ell(\mu_t f-\nu f)-D_f(-\ell)\big|\longrightarrow 0 .
+$}
+Additive constants in $f$ have no effect. Page 7 gives the formula for $D_f$. The argument of this function is a phase in arclength and need not be periodic in physical time.
+\topic{Two particular tests}
+Let $f_0(w)=\big||w|-1\big|$. This is the distance to the unit circle. Then
+\[
+ \ell\mu_t f_0\longrightarrow d_*\ge\tfrac12,\qquad
+ \ell\mu_t f_0\ge\tfrac12\quad\text{as soon as }\ell\ge1 .
+\]
+As $\nu f_0=0$, the two sides of
+\[
+ \frac{1}{2\ell}\ \le\ \sup_{\operatorname{Lip}(f)\le1}|\mu_t f-\nu f|
+ \ \le\ \frac{B}{\ell}
+\]
+hold for all sufficiently large times with some constant $B$. This proves the sharp order $1/\log t$ for the dual Lipschitz distance.
+
+For $f_b(w)=(|\rp w|-b)_+$, with $b$ on page 2, there are arbitrarily late times with $\mu_t f_b=0$ and arbitrarily late times with
+\[
+ \ell\mu_t f_b\ \ge\ (d-b)^2/2 .
+\]
+Thus the first correction is constant for the radial test and genuinely varies with phase for the strip test. This last conclusion follows from the displayed expansion and the two separated ranges.
+\checkline{\sour{Distribution}\qquad\sour{Lower}\qquad\sour{Signal}}
+\newpage
+\topichead{THE GEOMETRIC ARGUMENT \quad / \quad 04}{A comparison in the tangent frame}
+We first prove an estimate for any plane arc. Write $s=\ell z$, $0\le z\le1$, with $\ell>0$. Assume
+\[
+ X(0)=0,\qquad X_z=\ell T,\qquad |T|=1,\qquad T_z=i\ell k T.
+\]
+The curvature $k$ is measured per unit of $s$. A model in its own moving frame consists of a real continuous curvature $K$ and a complex function $P$ on the half-line satisfying
+\[
+ P(0)=0,\qquad P'=1-iKP .
+\]
+Indeed, $(e^{i\int_0^s K}P)'=e^{i\int_0^s K}$. Assume $|P|\le A$ and $|k(z)-K(\ell z)|\le\eps$. Derivatives at the endpoints can be read using smooth extensions.
+
+\topic{The cancellation}
+Transport the model by the tangent of the actual arc. Then
+\bluebox{$\displaystyle
+ \frac{\dd}{\dd z}\big[X(z)-T(z)P(\ell z)\big]
+  =i\ell\big[K(\ell z)-k(z)\big]T(z)P(\ell z) .
+$}
+The two terms $\ell T$ cancel. Integration gives, with no bound on the individual curvatures,
+\[
+ \big||X(z)|-|P(s)|\big|\ \le\ |X(z)-T(z)P(s)|\ \le\ A\eps s .
+\]
+In fact the same identity gives the weighted integral of $|K(u)-k(u/\ell)|\,|P(u)|$ over $[0,s]$ as an upper bound. Only the uniform version is needed below.
+
+This controls the radius without any choice of angular origin. The angle of the last tangent will enter only when we locate the arc in the plane.
+\checkline{\sour{Frame}\qquad\sour{Force}}
+\newpage
+\topichead{THE GEOMETRIC ARGUMENT \quad / \quad 05}{What a circular end contributes}
+Suppose now that $T=e^{i\phi}$ where $\phi(z)=\int_1^z\ell k(v)\,\dd v$. With $C\ge1$ assume for $s\ge0$ that
+\[
+ |K(s)-1|,\ |P(s)+i|\ \le\ C e^{-s/8}.
+\]
+Take $A=C+1$ on page 4. Integrating from the last tangent gives
+\[
+ |\phi(z)-(s-\ell)|\le\ell\eps + 8C e^{-s/8}.
+\]
+As $|e^{ix}-e^{iy}|\le |x-y|$, comparison first with $TP$, then with $-iT$ and finally with $c(s-\ell)$ gives
+\[
+ |X(z)-c(s-\ell)|\le (C+2)\ell\eps +9C e^{-s/8}.
+\]
+\topic{Only a partial turn remains}
+Let $g$ be any test as on page 2. The difference between the integrals of $g(X(s/\ell))$ and $g(c(s-\ell))$ on $[0,\ell]$ is bounded by $(C+2)\ell^2\eps+72C$ in absolute value. The centered function $g(c(u))-\nu g$ has zero integral over every complete period. Its absolute value is at most the circle diameter 2 by comparison with the mean. The remaining interval has length below $2\pi$. Thus
+\bluebox{$\displaystyle
+ \ell\left|\int_0^1 g(X(z))\,\dd z-\nu g\right|
+ \le (C+2)\ell^2\eps+72C+4\pi .
+$}
+This already proves uniform equidistribution as $\ell\to\infty$ with $\ell^2\eps$ bounded. The argument uses only the integrals of the tail estimates. We sharpen it for $\ell^2\eps\to0$.
+\checkline{\sour{Angles}\quad\sour{Tracking}\quad\sour{Mean}\quad\sour{Average}}
+\newpage
+\topichead{THE GEOMETRIC ARGUMENT \quad / \quad 06}{Matching the phase at infinity}
+The circular approximation loses the shape near the origin. We now keep that shape and rotate it by one angle depending on the total length. Define
+\[
+ \Theta(s)=\int_0^s K(u)\,\dd u-\int_0^\infty (K(u)-1)\,\dd u ,
+ \qquad A_q(s)=e^{i(q+\Theta(s))}P(s).
+\]
+The second integral converges absolutely, and
+\[
+ \Theta'(s)=K(s),\quad
+ |\Theta(s)-s|=\left|\int_s^\infty(K(u)-1)\,\dd u\right|
+ \le 8C e^{-s/8}.
+\]
+In particular $A_q$ is a unit-speed arc. Uniformly in $q$,
+\[
+ |A_q(s)-c(q+s)|\le9C e^{-s/8}.
+\]
+\topic{A single rotation for the entire arc}
+Compare $\phi(z)$ with $\Theta(s)-\Theta(\ell)$ using the curvature bound. The difference is at most $\ell\eps$. Replacing $\Theta(\ell)$ by $\ell$ costs at most $8C e^{-\ell/8}$, independently of $s$. Combining this with page 4 gives
+\bluebox{$\displaystyle
+ \sup_{0\le s\le\ell}|X(s/\ell)-A_{-\ell}(s)|
+ \le a_\ell=(C+1)(2\ell\eps+8C e^{-\ell/8}) .
+$}
+If $\ell\to\infty$ and $\ell^2\eps\to0$, then even $\ell a_\ell\to0$. The same model therefore approximates both the extreme points and the unnormalized integral along this growing arc. The phase $-\ell$ comes from the terminal tangent. The additive constant in $\Theta$ makes the comparison with the circle integrable on the entire half-line.
+\checkline{\sour{PhaseAtInfinity}\qquad\sour{Rotation}\qquad\sour{Rates}}
+\newpage
+\topichead{THE GEOMETRIC ARGUMENT \quad / \quad 07}{The two terms in the correction}
+Define, for a test $g$,
+\begin{align*}
+ \corr_g(q)={}&\int_0^\infty\big[g(A_q(s))-g(c(q+s))\big]\,\dd s\\
+ &+\int_q^0\big[g(c(u))-\nu g\big]\,\dd u.
+\end{align*}
+The first integral accounts for the part away from the circle and converges absolutely by page 6. The second is oriented and accounts for the unfinished turn. It is a periodic primitive because the integrand has zero period integral. Both terms are $2\pi$-periodic and
+\[
+ |\corr_g(q)|\le72C+4\pi .
+\]
+\topic{The finite interval identity}
+Set $q=-\ell$ and $\Delta_q(s)=g(A_q(s))-g(c(q+s))$. Substitution gives
+\begin{align*}
+ &\ell\left(\int_0^1 g(X(z))\,\dd z-\nu g\right)-\corr_g(q)\\
+ &\quad=\int_0^\ell \big[g(X(s/\ell))-g(A_q(s))\big]\,\dd s
+       -\int_\ell^\infty \Delta_q(s)\,\dd s .
+\end{align*}
+Consequently the absolute error is at most
+\[
+ \ell a_\ell+72C e^{-\ell/8}=o(1).
+\]
+The estimate is independent of the test. To pass to the closed curve we use the average over the four coordinate reflections,
+\[
+ \bar f(w)=\tfrac14\big(f(w)+f(-\overline w)+f(\overline w)+f(-w)\big),
+ \qquad D_f(q)=\corr_{\bar f}(q).
+\]
+This preserves the Lipschitz bound and $\nu\bar f=\nu f$ by symmetry.
+\checkline{\sour{Period}\qquad\sour{Expansion}\qquad\sour{Reflections}}
+\newpage
+\topichead{CLOSED CURVES \quad / \quad 08}{Four copies and arbitrary moving labels}
+The normalized loop of period 4 is made of the following consecutive arcs in a coordinate $v$.
+\[
+ Y(v)=
+ \begin{cases}
+ X(v),&0\le v\le1,\\
+ -\overline{X(2-v)},&1\le v\le2,\\
+ \overline{X(v-2)},&2\le v\le3,\\
+ -X(4-v),&3\le v\le4 .
+ \end{cases}
+\]
+The identities at the joins hold in the construction on page 13. The speed is $\ell$ on each piece. Write the physical curve as $\rho Y(Z(u))$, where $Z$ is continuously differentiable with $Z'>0$ and $Z(u+4)=Z(u)+4$. Both $Y$ and $Z$ may change with time.
+
+\topic{Keeping arclength as the sampling weight}
+The physical speed is $\rho\ell Z'(u)$. Substitution, periodicity and the four reflection formulas give
+\begin{align*}
+ \mu_t f
+ &=\tfrac14\int_0^4 f(Y(Z(u)))Z'(u)\,\dd u\\
+ &=\tfrac14\int_0^4 f(Y(v))\,\dd v
+ =\int_0^1\bar f(X(z))\,\dd z .
+\end{align*}
+This proves the expansion on page 3. The coordinate functions have zero reflection averages, proving the centroid assertion.
+
+The label map covers a full period. The image contains $0$ and the pair $\pm X(z)$ for every $z$. Every point of the image has both the radius and the absolute horizontal projection of a point of $X$. Hence
+\[
+ \dia\Gamma_t=2\max_{[0,1]}|X|,\qquad H(t)=\max_{[0,1]}|\rp X| .
+\]
+\checkline{\sour{Copies}\qquad\sour{Parameters}\qquad\sour{Width}}
+\newpage
+\topichead{CLOSED CURVES \quad / \quad 09}{How a peak affects the length integral}
+If $g\ge0$ is a $1$-Lipschitz test with $g(0)=0$, then for every $z\in[0,1]$,
+\bluebox{$\displaystyle
+  \ell\int_0^1g(X(u))\,\dd u\ \ge\ \tfrac12 g(X(z))^2 .
+$}
+Indeed $h=g(X(z))\le\ell z$. On $[z-h/\ell,z]$, one has $g(X(u))\ge h-\ell(z-u)$ by the speed bound. The area of this triangle is $h^2/(2\ell)$.
+
+\topic{The strip test}
+For $b>1$ the function $f_b(w)=(|\rp w|-b)_+$ satisfies all these hypotheses and equals its own reflection average. When $H(t)\le b$, $\mu_t f_b=0$. If $H(t)\ge d>b$, choose a point with $|\rp X(z)|\ge d$. Then
+\[
+ \ell\mu_t f_b\ge\tfrac12(d-b)^2 .
+\]
+The two types of times will be produced on page 12.
+
+\topic{The distance to the circle}
+Now $f_0(w)=\big||w|-1\big|$ has value one at the origin. If $\ell\ge1$, the initial unit of length gives a triangle in the other direction,
+\[
+ \ell\mu_t f_0\ge\int_0^1(1-s)\,\dd s=\tfrac12 ,
+\]
+since $|X(s/\ell)|\le s$. In the correction on page 7 the unfinished turn contributes zero, and rotation preserves the radius. Thus
+\[
+ D_{f_0}(q)=d_*=\int_0^\infty\big||P(s)|-1\big|\,\dd s .
+\]
+The expansion proves $d_*\ge1/2$ and the radial limit on page 3.
+\checkline{\sour{Cone}\qquad\sour{Signal}\qquad\sour{Lower}\qquad\sour{Limits}}
+\newpage
+\topichead{THE ELASTIC PROFILE \quad / \quad 10}{A chord outside the unit disk}
+For the application we use the rotating profile
+\[
+ K'=p,\quad p'=F-K^3/2,\quad F'=KG+\omega,\quad G'=1/2-KF
+\]
+with $K(0)=F(0)=G(0)=0$, $|p(0)|<12/5$ and $\omega$ on page 2. It has the circular end of page 5 with
+\[
+ P=\frac{F+iG}{\omega+i/2},\qquad P'=1-iKP .
+\]
+We prove $|P(5/4)|>41/40$ without locating any maximum. Since the reconstructed arc has unit speed, $|P(s)|\le s$, and
+$|F(s)|\le\sqrt{1/4+\omega^2}\,s\le9s/16$ for $s\ge0$.
+
+\topic{An energy and one projection}
+Put $E=p^2+K^4/4$, $B=12/5+9s^2/32$. Then $E'=2pF$ and
+\[
+ (E/B-B)'=\frac{2pFB-B'(E+B^2)}{B^2}\le0
+\]
+because $B'\ge |F|$ and $2|p|B\le E+B^2$. Initially $E<B^2$. Hence $|p|\le B$ and $|K|\le(12/5)s+(3/32)s^3\le(51/20)s$ on $[0,5/4]$.
+
+Let $T_0(s)=e^{i\int_0^s K}$ and $u=3/4$. We have $|T_0(s)-T_0(u)|\le(51/40)|s^2-u^2|$. Project the chord onto $T_0(u)$ and use $\ip{T}{V}=1-|T-V|^2/2$ for unit vectors. This gives
+\[
+ |P(5/4)|\ge\int_0^{5/4}
+ \left[1-\tfrac12(51/40)^2(s^2-u^2)^2\right]\dd s
+ >\tfrac{41}{40}.
+\]
+\checkline{\sour{Slope}\qquad\sour{InitialBend}\qquad\sour{Excursion}}
+\newpage
+\topichead{THE ELASTIC PROFILE \quad / \quad 11}{Only finitely many farthest points}
+Since $|P(s)|\to1$ and $|P(5/4)|>41/40$, the maximum $M$ is attained at some $s_*\ge0$. The radial estimate on page 4, applied to every point and at $s_*$, proves for $\ell\ge s_*$
+\[
+ \big|\dia\Gamma_t-2M\big|\le2(C+1)\ell\eps .
+\]
+To study the horizontal projection we also need information on how many points can attain $M$.
+
+\topic{A four-derivative test}
+Write $P=U+iV$. Then $U'=1+KV$, $V'=-KU$ and $F=\omega U-V/2$. Fix $r>1$. For $h=(|P|^2-r^2)/2$ we have
+\begin{align*}
+ h'&=U,\qquad h''=1+KV,\\
+ h'''&=pV-K^2U,\\
+ h^{(4)}&=(F-K^3/2)V-3KpU-K^2(1+KV).
+\end{align*}
+All zeros on the half-line lie in a compact interval. If there were infinitely many, there would be an accumulation point. Rolle's theorem between successive zeros produces zeros of the derivative accumulating there. Repeat and use continuity. At this point $h,h',\ldots,h^{(4)}$ all vanish.
+
+Thus $U=0$, $KV=-1$ and $F=-V/2$. Vanishing of the fourth derivative gives $(F-K^3/2)V=0$, hence $V^2=K^2$. Together these imply $|P|=1$, contradicting $r>1$.
+
+In particular the set of parameters $s\ge0$ with $|P(s)|=M$ is finite. No nondegeneracy or uniqueness of the maximum is assumed.
+\checkline{\sour{Outer}\qquad\sour{Accumulation}\qquad\sour{Contact}\qquad\sour{OuterLevel}}
+\newpage
+\topichead{THE ELASTIC PROFILE \quad / \quad 12}{A direction that keeps changing}
+Since $A_q=e^{iq}A_0$, choose a phase $p_*$ such that $A_{p_*}(s_*)=M$. For another phase $q_*$ choose a rotation sending none of the finitely many outermost points onto the real axis. Each point rules out only two directions modulo $2\pi$. Consequently
+\[
+ |\rp A_{q_*}(s)|<M\qquad (s\ge0).
+\]
+The inequality is uniform. On a tail it follows from $|A_{q_*}|=|P|\to1$, and on the remaining compact interval the maximum is achieved. We can therefore choose $1<B<M$ with
+\[
+ \sup_{s\ge0}|\rp A_{q_*}(s)|\le B .
+\]
+\topic{Returning to these phases}
+Assume $\ell(t)$ is continuous and tends to infinity. Given a starting time $t_0$ and a phase $q$, choose an integer $n$ with $2\pi n-q>\ell(t_0)$. At some later time $\ell$ reaches this value by continuity. Thus $-\ell$ takes each prescribed phase modulo $2\pi$ arbitrarily late. Monotonicity plays no role.
+
+Let $\delta=(M-B)/3$. At sufficiently late times $a_\ell<\delta$ on page 6 and $s_*\le\ell$. At the phase $q_*$ we get $H(t)\le B+\delta$. At the phase $p_*$ the point $s_*/\ell$ shows that $H(t)\ge M-\delta$. Set
+\[
+ b=B+\delta,\qquad d=M-\delta .
+\]
+Then $1<b<d$, proving the recurrent bounds on page 2. The triangle argument on page 9 now proves the oscillation of the first correction.
+\checkline{\sour{Orient}\qquad\sour{Width}\qquad\sour{Oscillation}\qquad\sour{Signal}}
+\newpage
+\topichead{APPLICATION \quad / \quad 13}{The exact solution supplies the estimates}
+We use the existence proof for the logarithmic length example. Its \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/Barrier}{rotating profile} has $-2.377542<p(0)<-2.377541$, the frequency on page 2 and exponential decay to $(1,0,1/2,-\omega)$ in $(K,p,F,G)$. The formula for $P$ on page 10 gives the common tail bound on page 5 after enlarging $C$.
+
+\topic{The curvature estimate at every point}
+In rescaled time $\tau$ the verified evolution constructs $\ell=R+\omega\tau+\beta(\tau)$ with $R\ge2$, $|\beta|\le1/2$ and $\beta$ convergent. Its curvature on the first quarter is
+\[
+ k(z)=1+\chi_\ell(\ell z)(K(\ell z)-1)
+       +u(\tau,(R+\omega\tau)z) .
+\]
+Here $0\le\chi_\ell\le1$, $\chi_\ell=1$ up to $\ell/8$, and $|u|\le B_1e^{-\eta\tau}$ with $0<\eta\le\omega/64$. Wherever the cutoff may differ from one we have $e^{-\ell z/8}\le e^{-\ell/64}\le e^{-\eta\tau}$. Hence, including both endpoints,
+\[
+ |k(z)-K(\ell z)|\le(C+B_1)e^{-\eta\tau}=\eps,\qquad
+ \ell^2\eps\to0 .
+\]
+The angle is fixed at the right endpoint, and the position starts at zero. The condition $\rp X(1)=0$ and the smooth reflection laws give the loop of page 8. The label change there gives pure normal velocity. Restarting one physical time unit later gives the clock of page 2 and joint smoothness up to the new initial time.
+
+This verifies the hypotheses used above for the same flow. The length asymptotic follows from $\rho/t^{1/4}\to2^{1/4}$ and $\tau/\log t\to1/2$.\finish
+\checkline{\sour{Uniform}\quad\sour{Evolution}\quad\sour{Realization}\quad\sour{Physical}}
+\newpage
+\topichead{PROOF GUIDE \quad / \quad 14}{What the geometric proof uses}
+\tagline{An arbitrary arc.} The tangent-frame identity on page 4 needs only a starting point and unit speed in arclength. Matching at infinity on pages 5--7 needs an integrable tail with a controlled first moment. In the formal estimates we specify an exponential majorant. The triangle bound on page 9 is independent of the model and the evolution.
+
+\tagline{A family of loops.} The arclength expansion uses the four reflections, $\ell\to\infty$ and $\ell^2\eps\to0$. The diameter argument already works under $\ell\eps\to0$ with one point beyond the unit circle. The projection argument adds finitely many farthest points and continuous phase traversal.
+
+\tagline{The elastic equation.} Pages 10--11 verify the excursion and finiteness directly from the profile ODE. Page 13 uses the earlier PDE construction. The 35 geometric modules add no numerical certificate. Existence of the original rotating arc uses checked polynomial inequalities.
+
+\topic{How to check the statement}
+The theorem \lean{LengthGrowth.Winding.winding\_flow} includes the original equation and growth law together with \lean{Distribution}, \lean{Oscillation} and \lean{Signal}. The latter states the two bounds and failure of convergence for a single test. The Hausdorff observation is an immediate consequence in the text. For the complete audit use
+\begin{center}
+\lean{lake build LengthGrowth.Winding.AxiomAudit}
+\end{center}
+The links below point to the theorem and the audit. The original length question appears in T. Miura and G. Wheeler, \href{https://arxiv.org/abs/2404.12619}{\emph{The free elastic flow for closed planar curves}}, \S1.2. This geometric result concerns one constructed solution. It makes no claim of a universal logarithmic upper bound.
+\checkline{\sour{Theorem}\qquad\sour{AxiomAudit}\qquad\basefile{SmoothOutcome}}
+\end{document}

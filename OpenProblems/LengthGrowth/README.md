@@ -1,5 +1,7 @@
 # 自由弹性流的长度增长
 
+**长度多出的对数因子来自反复绕圈。** 按 $t^{1/4}$ 的量级缩小这个例子，直径趋于常数，水平宽度持续振荡，质心始终在原点。按弧长取平均时，位置分布却以 $1/\log t$ 的准确量级趋向单位圆上的均匀分布。切线坐标中的一次抵消给出一阶修正，一个三角形面积证明该修正确实可以随相位变化。[中文导读](Research/Winding/README.zh.md) · [英文证明](Research/Winding/Winding.tex) · [Lean 主定理](LengthGrowth/Winding/Theorem.lean) · [完整核验](LengthGrowth/Winding/AxiomAudit.lean)
+
 [Miura–Wheeler 的第 1.2 节](https://arxiv.org/pdf/2404.12619v3#page=4)问是否存在长度增长超出 $O(t^{1/4})$ 的自由弹性流。答案是肯定的。
 
 **存在一族时空光滑的闭合浸入平面曲线，转数为零，满足纯法向的自由弹性流方程，并且**

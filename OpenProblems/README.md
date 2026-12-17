@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**长度多出的对数因子来自反复绕圈。** 按 $t^{1/4}$ 的量级缩小这个例子，直径趋于常数，水平宽度持续振荡，质心始终在原点。按弧长取平均时，位置分布却以 $1/\log t$ 的准确量级趋向单位圆上的均匀分布。切线坐标中的一次抵消给出一阶修正，一个三角形面积证明该修正确实可以随相位变化。[中文导读](LengthGrowth/Research/Winding/README.zh.md) · [英文证明](LengthGrowth/Research/Winding/Winding.tex) · [Lean 主定理](LengthGrowth/LengthGrowth/Winding/Theorem.lean) · [完整核验](LengthGrowth/LengthGrowth/Winding/AxiomAudit.lean)
+
 **长度反例的旋转剖面现在只用一个区间。** 旋转项在误差二次型中抵消，剩下四个交叉乘积满足一个平方和恒等式。同一个半径控制初值变化前后的两类误差。从 13 个多项式到全时光滑、纯法向的闭曲线，完整证明的 719 个模块通过 Lean 编译和内核重放。[中文导读](LengthGrowth/Research/Barrier/README.zh.md) · [英文证明](LengthGrowth/Research/Barrier/Barrier.tex) · [剖面定理](LengthGrowth/LengthGrowth/Barrier/Theorem.lean) · [完整核验](LengthGrowth/LengthGrowth/Barrier/FlowAudit.lean)
 
 **两个点就能证明质心逃逸。** 弧长参数下的投影每走一个单位最多降低一个单位。利用这一点，在半条曲线上观察两个位置，就能证明质心横坐标为 $c(1+4t)^{1/4}$，其中 $c>1/60$。闭合条件改用一组覆盖整个区间的多项式验证。40 个 Lean 模块已通过两次编译，1,097 个声明只用标准公理。[中文导读](CentroidEscape/Research/Intrinsic/README.zh.md) · [十页英文证明](CentroidEscape/Research/Intrinsic/Intrinsic.tex) · [Lean 定理](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) · [原高精度证明](CentroidEscape/Research/Chords/README.zh.md)
