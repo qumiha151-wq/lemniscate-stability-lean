@@ -1,0 +1,43 @@
+# 一段起伏怎样推动整条闭曲线
+
+[四页中文导读源码](Guide.zh.tex) · [英文解析研究稿](Simple.tex) · [Lean 定理目录](../../Migration/Drift/Theorem.lean) · [复核记录](verification.json)
+
+Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲线做自由弹性流时，能否从一条直线的一侧整体移到另一侧。要让最后一点也越过直线，只控制重心还不够。
+
+**解析稿中的更强结论。** 给定 $B>0$，稿件构造一条初始光滑、没有自交的闭曲线，使初始曲线与后来曲线沿同一方向的间隔大于初始总长度的 $B$ 倍。每个 $B$ 都可以换一条初始曲线。自由流还可以指定初始长度。适当缩放后，给定有界区间内的所有非负长度惩罚系数可以共用初始曲线、分隔线和观察时刻。允许以后的曲线有自交。[长度惩罚问题单独说明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/PenalizedMigration/Research/Simple)
+
+**验证范围。** 这是供审查的解析研究稿。新做的 Lean 验证覆盖第 6 节的三阶公式及最优分配。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。把这些结论用于一条真正的非线性闭曲线流仍有工作要做。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
+
+## 为什么会保留一半
+
+把第一段辅助运动和第二段普通松弛的平均高度变化按波形振幅展开，记三阶系数为 $P_3,Q_3$。在周期性、衰减和光滑性条件下，
+
+$$P_3=-2Q_3,\qquad P_3+Q_3=P_3/2.$$
+
+推导只要两个空间恒等式。令 $u$ 同时按热方程和四阶热方程演化，令 $v$ 为密度的二阶修正。尖括号表示一个周期的平均。
+
+$$
+J(t,s)=\langle u(t,s)^3\rangle,\qquad A(t)=\langle v(t)u(t,0)\rangle,
+\qquad A'=J(t,0),\qquad J_{tt}=-2J_s.
+$$
+
+于是 $Q(t)=-\frac12\int_0^\infty J(t,s)\,ds$ 满足 $Q''=-A'$。无穷远的衰减给出 $A=-Q'$。对时间积分就得到公式。第 23 至 25 页给出了证明。
+
+对 $a\cos(kx+\alpha)+b\cos(2kx+\beta)$，精确公式是 $Q_3=k^2a^2b\cos(2\alpha-\beta)/12$。取 $\cos x-\cos 2x$，得到 $P_3=1/6$，$Q_3=-1/12$，最后留下 $1/12$。这些是三阶系数，有限振幅还有高阶余项。
+
+任意有限个频率都可以分别指定相位。只有满足 $k_i+k_j=k_l$ 的三项才可能有贡献。固定频率和振幅绝对值，让所有波峰对齐可以使 $|Q_3|$ 达到最大。若各处变化的强弱用连续函数 $w$ 表示，取平均为零的高度调整 $g=P_3(\langle w\rangle-w)/2$，使最后各处的三阶系数都等于 $-Q_3\langle w\rangle$。任何调整后的最小值都不能超过平均值，等号要求处处相等。这就是唯一最优的连续分配。
+
+## Lean 证明怎样分工
+
+| 结果 | 文件 |
+| --- | --- |
+| 空间平均与分部积分 | [Average](../../Migration/Drift/Average.lean) |
+| 无穷区间求导、端点和整体平衡 | [Integration](../../Migration/Drift/Integration.lean) |
+| 从微分方程推出二比一恒等式 | [Law](../../Migration/Drift/Law.lean) |
+| 构造任意有限波形的全部线性演化和二阶密度修正 | [Modes](../../Migration/Drift/Modes.lean) · [Profile](../../Migration/Drift/Profile.lean) |
+| 频率筛选、时间积分、最优相位与具体系数 | [Resonance](../../Migration/Drift/Resonance.lean) · [Spectrum](../../Migration/Drift/Spectrum.lean) |
+| 唯一最优分配及给定误差界后的正余量 | [Redistribution](../../Migration/Drift/Redistribution.lean) |
+
+[构建步骤](README.md)列出了复核命令。此次独立编译 10 个模块，对 37 个主要结论逐一检查公理依赖，并对该命名空间的 403 项声明执行[公理审计](../../Migration/Drift/AxiomAudit.lean)。使用 Lean 标准公理，无数值证书。
+
+还需形式化非线性泰勒展开、变系数反演、闭曲线两端和中部的误差界、长时间振荡近似及其转入普通弹性流的过程。请结合英文稿第 14 节阅读。

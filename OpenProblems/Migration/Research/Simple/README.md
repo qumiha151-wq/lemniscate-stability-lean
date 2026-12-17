@@ -1,0 +1,30 @@
+# Cubic drift in closed elastic migration
+
+[中文导读](README.zh.md) · [Research draft](Simple.tex) · [Chinese typesetting source](Guide.zh.tex) · [Theorem list](../../Migration/Drift/Theorem.lean) · [Audit record](verification.json)
+
+The draft gives an analytic construction starting from an embedded loop with a projected gap arbitrarily large in units of initial length. Its main geometric conclusion remains under review. The separate Lean development below concerns the cubic mechanism and its optimal redistribution.
+
+## Checked statements
+
+* [Cell.factor_two](../../Migration/Drift/Law.lean) proves $P_3=-2Q_3$ from the heat, biharmonic and density coefficient equations. It includes spatial integration by parts, the improper time integrals, differentiation and the trace at zero. The quantification is over all fields satisfying the displayed hypotheses in the Cell structure, without a frequency cutoff.
+* [Profile.realization](../../Migration/Drift/Profile.lean) constructs these fields for arbitrary finite sums of real modes with positive integer frequencies, independent phases and repeated frequencies permitted.
+* [Profile.Q_formula and Profile.sharp_range](../../Migration/Drift/Spectrum.lean) give the resonant triple formula and sharp phase bounds. The two-frequency example is computed exactly.
+* [Cell.best and Cell.unique](../../Migration/Drift/Redistribution.lean) prove that the unique optimal continuous zero-mean shift is half of the early coefficient times the difference between the mean envelope and its local value. The last lemma transfers uniform error estimates to a strict positive lower bound.
+
+## Reproduction
+
+Run these commands inside the Migration project. The checkout pins Lean 4.33.1 and mathlib. For the standalone archive the same working directory contains the Lake files.
+
+```sh
+python Research/Simple/verify_sources.py
+lake exe cache get
+lake build Migration.Drift.AxiomAudit
+```
+
+The [source checker](verify_sources.py) checks hashes, direct project imports, the reachable file set and build configuration. The Lake command checks the proofs. The recorded run built the ten project modules in a fresh object directory with the mathlib cache. It reported no errors or warnings. All 37 selected declarations have standard axiom reports. [AxiomAudit](../../Migration/Drift/AxiomAudit.lean) checks all 403 declarations in the namespace against `propext`, `Classical.choice` and `Quot.sound`.
+
+Typeset the paper and the four-page guide with XeLaTeX, twice on each file. The guide uses Fandol fonts.
+
+## Scope
+
+The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the cap and sheet estimates, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

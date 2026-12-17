@@ -1,0 +1,137 @@
+{
+  "name": "Migration.Drift",
+  "lean": "4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Direct lean -j1 -M5100 --setup <mathlib only> -o <object> <source>, fresh local project object tree. Source hashes normalize line endings to LF.",
+  "module_count": 10,
+  "drift_modules": 10,
+  "successful": 10,
+  "drift_warnings": 0,
+  "errors": 0,
+  "older_module_warnings": [],
+  "scope": "The cubic drift identity from two linear evolutions, realization for finite profiles, sharp phase bounds and optimal redistribution. The nonlinear closed-loop theorem is an analytic research draft.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit": "Elastic drift audit passed for 403 declarations using only standard axioms.",
+  "theorems": [
+    "'MigrationGeometry.Drift.avg_flux' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.avg_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.drop_slope_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.density_flux' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.cubic_flux' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Decay.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Kernel.mass_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Kernel.mass_cont' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Transport.balance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Transport.total' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.transport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.integrals' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.factor_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.sign' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Mode.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Mode.force' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Mode.v_t' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.backward' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.realization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Mode.avg_triple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Mode.resonant_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.Q_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.P_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.two_Q' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.two_P' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.example_graph' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.example_drift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Profile.sharp_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.unique_level' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.optimal_level' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.best' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MigrationGeometry.Drift.Cell.one_patch' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "modules": [
+    {
+      "module": "Migration.Drift.Average",
+      "source_sha256": "54fd17e01fd04d47fb24ab2af2eaecada942eba43128daabd7f214799be1b2b9",
+      "imports": []
+    },
+    {
+      "module": "Migration.Drift.Integration",
+      "source_sha256": "afc016edd8890081966a42a2cf159391120137f870df7bcd810c0f27fd3e55d2",
+      "imports": [
+        "Migration.Drift.Average"
+      ]
+    },
+    {
+      "module": "Migration.Drift.Law",
+      "source_sha256": "cb7aa37ca5092c5d1e82955f1981c8f62d2a36de17ef758a42286100af93143b",
+      "imports": [
+        "Migration.Drift.Average",
+        "Migration.Drift.Integration"
+      ]
+    },
+    {
+      "module": "Migration.Drift.Modes",
+      "source_sha256": "fdb00174abea93be82ce19f99267734a9eed6b6928a0faa96b695ea124ab90cf",
+      "imports": [
+        "Migration.Drift.Law"
+      ]
+    },
+    {
+      "module": "Migration.Drift.Profile",
+      "source_sha256": "d4f6e523a17ce598b878540ac440ae73e1e31ae911f0e4bc18cdef52970961c5",
+      "imports": [
+        "Migration.Drift.Modes"
+      ]
+    },
+    {
+      "module": "Migration.Drift.Resonance",
+      "source_sha256": "574480adb6288bcf59e99146d2e8c8c0c2ad5aeeba74f7ae40ed48ac01e19096",
+      "imports": [
+        "Migration.Drift.Modes"
+      ]
+    },
+    {
+      "module": "Migration.Drift.Spectrum",
+      "source_sha256": "5e43b19d98b5a2117e37c5c4a66579df0282614ed068600ea6e1582c6e8e9ba8",
+      "imports": [
+        "Migration.Drift.Profile",
+        "Migration.Drift.Resonance"
+      ]
+    },
+    {
+      "module": "Migration.Drift.Redistribution",
+      "source_sha256": "7b0d58cf71b7bbfa6e09236191da70c63054ad5c21b9da390e40b853f04aa0e5",
+      "imports": [
+        "Migration.Drift.Resonance"
+      ]
+    },
+    {
+      "module": "Migration.Drift.Theorem",
+      "source_sha256": "8e0ca998b8b76739ca4fd5c6fa6da1a175d64a3aa369bdee91d85b2f48c1f8cd",
+      "imports": [
+        "Migration.Drift.Spectrum",
+        "Migration.Drift.Redistribution"
+      ]
+    },
+    {
+      "module": "Migration.Drift.AxiomAudit",
+      "source_sha256": "3f687fe6c2755788fb5fe611262b7d55d599c7ccc3366a251987c6d8d6982fef",
+      "imports": [
+        "Migration.Drift.Theorem"
+      ]
+    }
+  ],
+  "project_files": {
+    "lakefile.lean": "099ea0bf8978cfea71c45c10913b46910172a45ad004d52d78fcd03c7dc72fbc",
+    "lake-manifest.json": "a360b0441917623234611b7343b39b834327c7068d3257413618ceccbac0388a",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  }
+}

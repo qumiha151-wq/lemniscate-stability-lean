@@ -1,0 +1,3541 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\usepackage{tikz}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Elastic migration from a simple closed curve}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.058}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\os}{\operatorname{osc}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vz}[1]{\boldsymbol{#1}}
+\newcommand{\g}{\mathsf g}
+\newcommand{\ord}{\mathsf J}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bluebox}[1]{\par\smallskip\noindent\colorbox{teal!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\centering#1\vspace{4pt}}}\par\smallskip}
+\newcommand{\brief}[1]{{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\proofsource}[1]{\par\vfill\noindent{\color{teal}\rule{\linewidth}{0.45pt}}\par
+{\small\sffamily\color{teal}LEAN 4\quad\color{ink}\ttfamily #1}\par}
+\newcommand{\ann}[1]{\par{\small\sffamily\color{teal}#1}\par}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+\setcounter{tocdepth}{1}
+\def\eqn#1{\hyperref[eq:#1]{\textcolor{ink}{(#1)}}}
+\def\sref#1{\hyperref[s:#1]{Section~#1}}
+\def\eqtag#1{\tag{#1}\label{eq:#1}}
+\allowdisplaybreaks[1]
+\begin{document}
+{\color{teal}\sffamily\bfseries GEOMETRIC ANALYSIS \quad / \quad RESEARCH DRAFT}\par
+\vspace{3mm}
+{\sffamily\bfseries\color{ink}\fontsize{27.5}{32}\selectfont
+Elastic migration from\\[3pt]a simple closed curve}\par
+\vspace{2mm}
+{\large\color{teal}A gap arbitrarily large relative to the initial length}\par
+\vspace{4mm}
+Can a closed loop move entirely across a line while evolving by the
+gradient of its bending energy? We give an analytic construction
+from an embedded initial loop. Its separation from a later image,
+divided by its initial length, can be as large as prescribed.
+A common scaled example works over any bounded range of nonnegative
+length penalties.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,x=1cm,y=1cm]
+\draw[thin,ink!45](-6.6,0)--(6.6,0);
+\node[below,ink!80] at (-4.66,-.03) {Separating line};
+\draw[teal!60,dashed](-5.42,-1.27)--(4.78,-1.27);
+\draw[accent!60,dashed](-5.42,1.29)--(4.78,1.29);
+\draw[teal,line width=1.20pt,domain=0:360,samples=281,smooth,variable=\t]
+ plot ({3.9*cos(\t)},{-1.70+0.43*sin(\t)-0.53*(cos(\t))^12});
+\draw[accent,line width=1.12pt,domain=0:360,samples=401,smooth,variable=\t]
+ plot ({.94*cos(\t)+.044*cos(\t)*sin(19*\t)},{1.66+.29*sin(\t)+.080*sin(\t)*sin(19*\t)});
+\draw[<->,line width=.8pt,ink] (4.50,-1.24)--(4.50,1.26);
+\node[fill=white,inner sep=3pt,text=ink] at (4.5,0) {gap};
+\node[below,teal] at (0,-2.38) {Later image};
+\node[left,accent] at (-1.24,1.69) {Initial loop};
+\end{tikzpicture}
+
+{\small\itshape Schematic of the conclusion. The scales and shapes are illustrative.}
+\end{center}
+\bluebox{\(\displaystyle
+  \min v\cdot X(t_*)-\max v\cdot X(0)>B\,L(X(0))
+\)\\[4pt]
+\small For every \(B>0\) there is a smooth closed example.}
+
+\subsection*{Mechanism}
+Two harmonics create a cubic change in height. A train of much finer
+stationary elastic waves lets a single flow follow an auxiliary motion
+before returning to ordinary motion on the scale of the loop. The
+proof controls the smallest final height, including both turns.
+
+\vfill
+{\color{teal}\rule{\linewidth}{.6pt}}\par
+{\small The analytic proof is presented for review. Section 14 identifies the results already checked in Lean and the steps that remain outside that verification.}\par
+\newpage
+\section*{Reading the proof}
+The theorem and an outline are in Section 1. The sign computation
+is short. The longer estimates justify the change of scale and
+preserve a strict inequality under perturbation.
+
+\begingroup\renewcommand{\contentsname}{Contents}\tableofcontents\endgroup
+\subsection*{Two different numbers of waves}
+The first \(n\) counts oscillations of the coarse loop. It determines
+the positive height after the ordinary graph calculation. It is fixed
+before starting Section 8. The second \(n\) counts much finer periods
+of a stationary elastic wave. Only this second number tends to infinity
+in the realization argument. Section 13 calls it \(N\) when both
+numbers occur together.
+
+\vfill
+\ann{The cover uses the opposite vertical orientation to the calculation in Sections 4--7.}
+\clearpage
+\section{A gap for closed curves}\label{s:1}
+
+Let \(X\) be a regular closed plane curve. Write \(s\) for arclength,
+\(T=X_s\) for the unit tangent, \(N=iT\) for the normal, and
+\(T_s=kN\). Work with the geometric velocity law
+\[
+       X_t\cdot N=-F+\gamma k,\qquad F=k_{ss}+\tfrac12k^3.
+\]
+Here \(\gamma=0\) gives free elastic flow. For \(\gamma>0\) this
+is gradient flow of bending energy plus \(\gamma\) times length,
+with bending energy \(E=\tfrac12\int k^2\,ds\).
+The tangential component can always be removed on a smooth compact
+time interval by solving the scalar reparametrization equation.
+Write \(L(X)\) for the length of one parametrized traversal. For
+a unit vector \(v\) set
+\[
+         g_v(X,Z)=\min v\cdot Z-\max v\cdot X .
+\]
+
+\tagline{Main theorem.} Given \(B>0\) and a finite \(\Gamma\ge0\), there
+are a smooth embedded initial curve \(X\), a unit vector \(v\),
+and a time \(t_*>0\) such that for every
+\(0\le\gamma\le\Gamma\) the elastic flow from \(X\) exists through
+\(t_*\) and
+\[
+                 g_v(X,X(\cdot,t_*))> B L(X).                  \eqtag{1.1}
+\]
+For the free law alone one may prescribe any positive initial length.
+One may prescribe either orientation. Allowing multiple traversals
+in place of initial simplicity gives any nonzero turning number.
+
+A common rigid motion places \(X\) strictly above the horizontal axis
+and the whole later curve strictly below it. The rigid motion can
+be fixed for the whole interval of coefficients. We claim simplicity
+at the start and during the early oscillatory part. We make no
+simplicity claim for the final observation. All curves remain regular
+immersions. The proof is analytic and uses no computed trajectory
+or numerical sign tests. The formal verification completed so far
+covers specified parts only, as described in the last section.
+
+\subsection{Context}
+
+Miura and Wheeler [MW] ask about migration of closed curves for the
+free law and recall Huisken's question for the length penalty. The
+open-curve constructions of Kemmochi and Miura [KM] and Miura [M]
+have endpoint conditions. Closing up a migrating strand could
+introduce arcs which fail the required height inequality. We control
+both ends of a closed loop, including the region of largest curvature.
+The small-energy obstruction in Novaga [N] for free flow applies
+when \(L\int k^2\,ds\le4\pi^2+8/3\) initially. In the construction
+below the initial scale-invariant energy becomes arbitrarily large
+as the number of microscopic oscillations increases.
+
+\subsection{How the two motions fit together}
+
+First construct a closed auxiliary motion in a material variable \(a\)
+using
+\[
+              Y_t=-|Y_a|^{-2}\partial_a(Y_a/|Y_a|^2).          \eqtag{1.2}
+\]
+Its past shrinks to a point. Its terminal shape consists of two close
+graphs with a train of short waves and two lifted ends. Follow that
+terminal shape by ordinary free elastic flow. The desired inequality
+is between a sufficiently early auxiliary slice and the last ordinary
+slice. The two motions have different time scales.
+
+The sign is determined by the same two harmonics in both calculations.
+In units where a wave in the middle has period \(2\pi\), an amplitude
+\(\lambda\) produces a mean of \(\lambda^3/6\) to leading order in
+the auxiliary problem. Its ordinary relaxation loses
+\(\lambda^3/12\). This ratio is universal at cubic order. It follows from
+two integrations by parts for the heat and biharmonic heat equations.
+We leave half of the first change in place to pay exactly for the
+local cubic loss and spread the other half evenly around the loop.
+Thus a pulse train in any fixed nonempty interior patch suffices.
+
+The main issue is to realize these observations by one fourth-order
+flow. A stationary periodic elastica has a horizontal displacement
+per period. Placing many rotated and scaled copies along a closed
+curve gives an approximate solution whose solvability condition
+is exactly \eqn{1.2}. A correction controls the entire long time interval,
+including the actual positions. A single unstable direction of the
+periodic wave lets the small oscillations straighten near the end
+of this interval. Ordinary stability then realizes the last part on
+a longer physical time scale. The construction uses the same spatial
+placement at the two observations.
+
+\subsection{Order of choices}
+
+Sections 2--4 solve the auxiliary problem. Sections 5--7 control
+the subsequent ordinary motion, with all lengths temporarily
+multiplied by the wave count \(n\). Fix \(\kappa>0\) sufficiently
+small in the estimates there, put \(\lambda=n^{-\kappa}\), and
+then fix a sufficiently large even \(n\). Undo that spatial scaling
+and choose the initial time so far in the past of \eqn{1.2} that the
+initial length is small compared with the positive height margin.
+
+Sections 8--12 prove the realization theorem for any such fixed
+compact history. First choose a small departure size, then a finite
+time to straighten one period to the required accuracy, then the
+number of microscopic periods. This last integer is independent of
+the number of waves already fixed. \sref{13} controls initial
+simplicity and length, restarts at a smooth time and handles the
+length penalty by common scaling.
+
+\subsection*{The four decisive estimates}
+\begin{tabular}{@{}p{.19\linewidth}p{.76\linewidth}@{}}
+\toprule
+\textsf{Location}&\textsf{Use}\\ \midrule
+\eqn{6.5} and \eqn{6.7} & The two cubic changes have opposite signs and a ratio of two for every profile with nonzero cubic effect.\\[5pt]
+\eqn{7.5} and \eqn{7.8} & The ends stay above the height required for the complete loop to separate.\\[5pt]
+\eqn{10.2} and \eqn{10.7} & The average stress and its variation give the auxiliary equation and its linearization.\\[5pt]
+\eqn{12.4} and \eqn{12.8} & The short wave can straighten without losing the absolute position of the long curve.\\
+\bottomrule
+\end{tabular}
+
+\clearpage
+\section{A uniform resolvent at the two turning points}\label{s:2}
+
+We work on the parameter circle of period \(2\pi\), with reflection in
+the vertical axis. Write \(s=\sin q,\ c=\cos q\). The unknowns \(y,b\)
+are invariant under \(q\mapsto\pi-q\), and the flux \(I\) changes sign.
+Equivalently we work on \(Q=[-\pi/2,\pi/2]\) with \(y'=I=0\) at its
+ends. A prime is a spatial derivative.
+
+\subsection{The height and the flux}
+
+The auxiliary equation for a periodic plane curve \(Y(T,u)\) with
+material coordinate \(u\) is
+\[
+ Y_T=-\frac1{|Y_u|^2}\partial_u
+                 \left(\frac{Y_u}{|Y_u|^2}\right).
+\]
+Write \(Y(T(t),u(t,q))=\mathcal A(t)X(t,q)\) where \(X=(c,y)\),
+\(T_t=\mathcal A^4\), \(\alpha=\mathcal A_t/\mathcal A\),
+\(m=u_q>0,\ I=u_t,\ \beta=I/m\). The chain rule gives
+\[
+ X_t+\alpha X-\beta X'=-D(DX')',\qquad m_t=I',\qquad
+ D=m/|X'|^2 .
+\]
+The horizontal component at \(q=0\) forces \(\alpha=D(t,0)^2\). Put
+\[
+ z=y',\quad D=m/(s^2+z^2),\quad b=(D^2-1)/2,\quad
+ a=b(t,0),\quad \alpha=1+2a,\quad f=s^2(b-a).
+\]
+Now \(\beta=b'+2c(b-a)/s\). The two component equations become
+\[
+ \begin{aligned}
+ y_t+y''+y&=2(b-a)c z/s-2b z'-2a y,\\
+ f'&=\frac{s^2}{D(s^2+z^2)}I,\qquad I'=\partial_t[D(s^2+z^2)] .
+ \end{aligned}                                                    \eqtag{2.1}
+\]
+The same continuous
+flux must occur on both sides of \(q=0\). At a regular turn the equation
+for \(f'\), with \(f(0)=0\), implies \(b-a=O(q)\), and the quotient
+extends smoothly for smooth data. The symmetry gives the same \(a\) at
+the other turn. Conversely, a smooth solution with \(D>0,\ z(t,0)\ne0\)
+reconstructs a closed material solution. Indeed \(m_t=I'\) gives a
+single constant period of the label and \(m>0\) gives an increasing
+diffeomorphism. Also \(f'=s^2\beta\) where \(\beta=I/m\). Substituting
+in the equations of the moving chart verifies the phase equation,
+including at the two turns by continuity.
+
+We linearize at \(y=d s,\ b=I=0\), with fixed \(d>0\), using \(y,b,I\)
+again for the variations. Set
+\[
+ M=s^2+d^2 c^2,\qquad R=|s|+d,\qquad L=s^2/M.
+\]
+Here \(M\asymp R^2\) uniformly for \(0<d\le1/2\). Take a Fourier
+frequency \(\xi\) in time after multiplication by \(e^{-t/2}\), and put
+\(\omega=1/2+i\xi,\ \mu=(1+|\xi|)^{1/2}\). The shifted linear equations,
+with three inhomogeneous terms \(G,J,P\), are
+\[
+ \begin{aligned}
+ (\omega+1)y+y''&=2d(b-a)/s+G,\\
+ f'&=L(I+J),\qquad
+ I'=\omega(M b+2dc\,y'+P),\qquad f=s^2(b-a).
+ \end{aligned}                                                    \eqtag{2.2}
+\]
+We require \(f(0)=0\), \(b\) continuous with \(b(0)=a\), and \(y,y',I\)
+continuous across zero. We use \(r=(b-a)/s\) with a continuous
+value at each turn. Equivalently, the flux equation is
+\[
+ b=a+sr,\qquad b'=(I+J)/M-2cr.
+\]
+The equivalence through the turns follows from \eqn{2.9} below.
+
+\subsection{Uniform estimate}
+
+For continuous complex data with the indicated reflection parity
+(even for \(G,P\), odd for \(J\)) define
+\[
+ N=\sup_Q\left(\frac{|G|}{\mu+1/R}+
+                \frac{|J|}{1+\mu R}+\frac{|P|}{R}\right).
+\]
+\tagline{Theorem.} There are absolute constants \(d_*>0,C>0\) such that for
+\(0<d\le d_*\) equation \eqn{2.2} has a unique solution, and
+\[
+ \begin{aligned}
+ X:=\sup_Q\bigg(&\mu |y|+|y'|+\frac{|y''|}{\mu+1/R}
+    +R|b|+\frac{|I|}{1+\mu R}\\
+    &+(\mu^{-1}+d)|a|
+     +\frac{R^2}{1+\mu R}\left|\frac{b-a}{s}\right|\bigg)
+ \le C(1+|\log d|)N .                                         \end{aligned} \eqtag{2.3}
+\]
+The solution has \(y\in C^2,\ b,I\in C^1,\ (b-a)/s\) continuous.
+The constants do not require a relation between \(\xi\) and \(d\).
+The order of the logarithm is sharp, already at zero temporal frequency.
+In what follows we work with the full-circle extension. The a priori
+bound is valid for any periodic solution with continuous quotient,
+using full-circle suprema even without reflection.
+
+\subsubsection*{A scalar equation with constant coefficients}
+
+The useful combination is
+\[
+ p=dc\,y-I/\omega.
+\]
+Equations \eqn{2.2} and differentiation give
+\[
+ \begin{aligned}
+ p'+P&=-d(sy+c y')-M b,\\
+ p''-\omega p&=-2(1-d^2)sc\,a-dc\,G-J-P',\qquad
+ p(\pm\pi/2)=0 .                                               \end{aligned} \eqtag{2.4}
+\]
+For the second line use \(M'=2(1-d^2)sc\) and
+\(M b'=I+J-2M c(b-a)/s\). The singular terms combine to
+\(2(M-d^2)c(b-a)/s=M'(b-a)\). Derivatives of continuous data in
+\eqn{2.4} are distributional. In particular
+\[
+ p=2(1-d^2)sc\,a/(\omega+4)+p_0,\qquad
+ |\omega p_0|+\mu|p_0'+P|\le C(1+\mu R)N.                     \eqtag{2.5}
+\]
+There is a short proof that uses continuous data directly. Put
+\(Z=p_0'+P\). Then \(p_0'=Z-P,\ Z'=\omega p_0-dcG-J\).
+We work with periodic fields. Only the symmetric solution needs the endpoint conditions on \(p\).
+Choose a square root \(l^2=\omega\). Then \(|l|\le\mu\) and
+\(2|\Re l|\ge\mu\). For either sign the quantity \(X=Z+l p_0\)
+satisfies
+\[
+ X'=lX-dcG-J-lP,\qquad |dcG+J+lP|\le3(1+\mu R)N .
+\]
+With \(T=(4+\mu d)^2+\mu^2 s^2\) one has
+\((1+\mu R)^2/2\le T\le16(1+\mu R)^2,\ 2|T'|\le\mu T\).
+At a maximum of \(|X|^2/T\), differentiation gives
+\(\mu|X|\le4|dcG+J+lP|\) there. Thus
+\(\mu|X|\le72(1+\mu R)N\) everywhere. Add and subtract the two
+signs to get \eqn{2.5}. This argument for the first-order pair also
+applies for \(d=0\).
+
+\subsubsection*{A common bound for the two remaining fields}
+
+Write \(A_*=\sup(\mu|y|+|y'|),\ D=\mu d,\ A=2a/(\omega+4)\).
+We can take \(H=N+\min(1,D)A_*\), or any larger value.
+At zero the first line of \eqn{2.4} reads
+\[
+ [2+d^2(\omega+2)]A=-2[Z(0)+dy'(0)] .
+\]
+The real part and the absolute value of the imaginary part on the left
+give \(1+D^2\le 2|2+d^2(\omega+2)|\).
+Since \(D A_*\le(1+D)H\), \eqn{2.5} implies
+\[
+ (1+D)\mu|A|+(\mu^{-1}+d)|a|\le C H,\qquad
+ |I|\le C(1+\mu R)H .                                         \eqtag{2.6}
+\]
+For the second estimate substitute
+\(I=\omega(dcy-(1-d^2)sc A-p_0)\).
+Integrating \(f'=L(I+J)\) from the nearest zero of \(s\) gives
+\[
+ R^2|(b-a)/s|\le C(1+\mu R)H.                                 \eqtag{2.7}
+\]
+In fact the segment has length at most \(2|s|\) and along it
+\(L(u)\le16 s^2/R^2\) and \(1+\mu R(u)\le2(1+\mu R)\).
+The value at zero is obtained by continuity.
+
+For \(\mu R\le1\), \eqn{2.6}--\eqn{2.7} give \(R|b|\le CH\).
+For \(\mu R\ge1\) use
+\(M b=-d(sy+cy')-Z-(1-d^2)(c^2-s^2)A\). Each term on the
+right is \(O(RH)\).
+The original height equation now shows \(X\le C(A_*+N)\) in \eqn{2.3}.
+Thus only \(A_*\) remains.
+
+\subsubsection*{Frequencies with small \texorpdfstring{\(\mu d\)}{width}}
+
+By \eqn{2.7} the equation \(y''+(1+\omega)y=F_0\) has forcing bounded by
+\[
+ |F_0|\le N(\mu+1/R)+H_0(\mu+d/R^2),\qquad H_0=C H .
+\]
+Here \(d(1+\mu R)/R^2\le d/R^2+\mu\).
+We show that \(A_*\le C_1[(1+\log(3/d))N+H_0]\), so for
+\(\mu d\le\epsilon_0\) sufficiently small the term with \(A_*\)
+on the right is absorbed. The distinction between the two peaks is
+important. Only the first costs a logarithm.
+
+For completeness, a direct proof uses the bounded primitive
+\[
+ \phi=c\big[N\operatorname{arsinh}(s/d)+H_0\arctan(s/d)\big].
+\]
+Setting \(L_d=1+\log(3/d)\), one has
+\(|\phi|\le C_0=L_d N+2H_0\) and \(|F_0|\le\mu M_0+\phi'\),
+where \(M_0=2L_d N+4H_0\). Indeed
+\[
+ \begin{aligned}
+  1/R&\le L_d+(c\operatorname{arsinh}(s/d))',\\
+  d/R^2&\le3+(c\arctan(s/d))'.
+ \end{aligned}
+\]
+These follow on differentiating, using \(c^2=1-s^2\) and
+\(|\operatorname{arsinh}(s/d)|\le\log(3/d)\).
+
+For either root \(l^2=-1-\omega\), set \(X=y'+l y\), so
+\(X'=lX+F_0\). By reversing the parameter if necessary assume
+\(b_0=\Re l\ge0\). On reversal use \(-\phi(-q)\).
+One has \(\mu\le 2|l|\), \(\mu\le6 b_0+2\), and
+\(|1-e^{-2\pi l}|\ge1/2\). For the last claim, use exponential
+decay if \(b_0\ge1/4\). Otherwise
+\(7/6\le|\Im l|=\sqrt{3/2+b_0^2}\le3/2\), so
+\(\cos(2\pi\Im l)\le1/2\).
+For \(0\le t\le2\pi\) the norm of the derivative of
+\(e^{-lt}X(q+t)\) is bounded by the derivative of
+\[
+ e^{-b_0 t}[\phi(q+t)-C_0-6M_0]+2M_0 t.
+\]
+This follows from \(\phi\le C_0\) and the second bound on \(\mu\).
+Comparison on one period gives \(|X(q)|\le4C_0+44M_0\).
+Adding and subtracting the two roots proves the stated estimate.
+For example the constants in the formal proof allow
+\(\epsilon_0=10^{-8}\).
+
+\subsubsection*{Frequencies which resolve the turn}
+
+There is a second useful scalar equation. Put
+\[
+ A=\frac{2a}{\omega+4},\qquad Z=p_0'+P,\qquad
+ U=s y+d A,\qquad F=sG-\frac{2d}{M} Z.
+\]
+Then
+\[
+ U''=\frac{M'}M U'
+        -\left(\omega+\frac{2(1+d^2)}M\right)U + F.             \eqtag{2.8}
+\]
+Indeed expand \(U''=s(y''-y)+2c y'\), multiply by \(M\), and use
+\(Z=-d(sy+cy')-Mb-(1-d^2)(c^2-s^2)A\). The remaining terms cancel
+by \(s^2+c^2=1\) and \((\omega+4)A=2a\). No derivative of \(P\)
+is needed. The boundary conditions give \(U'=0\) at both ends, so
+one may reflect to the full circle. All these identities are valid
+at the turns by continuity.
+
+We give a direct estimate for \eqn{2.8}. Its elementary principle applies
+to scalar equations with complex coefficients on circles of any size.
+
+\tagline{Two extrema.} Suppose \(h'=v,\ v'=f+\beta v-W h\). Let \(w>0\)
+be real with \(w'=(r-\beta)w\), where \(r,\beta\) are real.
+Assume \(h,v,w\) are periodic of the same period. Suppose
+\[
+ |r|,|\beta|,|W|\le K,\quad a_0=1+|\ell|,\qquad
+ |r|a_0\le1,\qquad \ell\Im W-\Re W\ge2
+\]
+for a real constant \(\ell\). Write \(l(z)=\Re z-\ell\Im z\) and
+\[
+ H=2w\,l(\bar h v),\quad Q=w(|h|^2+|v|^2),\quad
+ E=a_0^2\sup w|f|^2,\quad B=2+3K.
+\]
+Then \(|H|\le a_0 Q\), and
+\[
+ \begin{aligned}
+ H'&=2w\big[|v|^2+(\ell\Im W-\Re W)|h|^2+
+           l(\bar h f)+r\,l(\bar h v)\big]\ge Q-E,\\
+ Q'&=w\big[(r-\beta)|h|^2+(r+\beta)|v|^2+
+           2\Re(\bar v(f+(1-W)h))\big],\qquad |Q'|\le BQ+E .
+ \end{aligned}
+\]
+Only \(2ab\le a^2+b^2\) is used here. At a maximum of
+\((B+1)H+Q\) or a minimum of \((B+1)H-Q\), the zero derivative
+implies \(Q\le(B+2)E\). Bounding the two extremal values in absolute
+value and subtracting the two inequalities at a common point gives
+\[
+ \sup Q\le[(B+1)a_0+1](B+2)E .
+\]
+In particular the constant uses no positive lower bound on \(w\).
+
+\tagline{Application.} Take \(\mu d\ge\epsilon_0\), keeping \(d_*\) small
+enough that \(\mu^2\ge2\). In \(x=\mu q\) set
+\[
+ \begin{gathered}
+ S=\mu\sin(x/\mu),\qquad D=\mu d,\qquad
+ m=\mu^2M=(1-d^2)S^2+D^2,\qquad h(x)=\mu^2 U(x/\mu),\\
+ W=\omega/\mu^2+2(1+d^2)/m,\quad
+ \beta=m_x/m,\qquad f(x)=F(x/\mu).
+ \end{gathered}
+\]
+Equation \eqn{2.8} is exactly the preceding equation for \(h\).
+Since \(D\ge\epsilon_0\), the bounds \(|W|,|\beta|\le K\) hold
+with \(K\ge1\) depending only on \(\epsilon_0\). Also
+\(|\Im W|\ge1/2\). Choose \(\ell=2(K+2)\operatorname{sgn}\xi\).
+The useful weight is a sum of two elementary fractions,
+\[
+ g=a_0^2+S^2,\qquad
+ w=\frac{1+D^2/g}{m},\qquad
+ r=(\log(wm))_x=\frac{-2SS_xD^2}{g(g+D^2)} .
+\]
+Here \(|S_x|\le1\) gives \(a_0|r|\le1\), and
+\(w\asymp_{\epsilon_0}(1+S^2)^{-1}\).
+Indeed \(m\le g+D^2\), whereas \(w\le1/m+1/g\).
+The same choice works for general differentiable \(S\) with
+\(|S_x|\le1\), and \(m=k S^2+D^2\) for \(1/2\le k\le1\).
+
+By \eqn{2.5},
+\(|F|\le N(1+|S|)+C d N(R+\mu^{-1})/R^2\le C_{\epsilon_0}N(1+|S|)\).
+The two-extrema estimate and then the equation itself give
+\[
+ \mu^4|U|^2+\mu^2|U'|^2+|U''|^2\le C N^2(1+\mu^2 s^2).
+\]
+To return to the height no division at a turn is necessary.
+Since \(s y=U-U(0)\), the same bound holds for \(s y\) and its
+first two derivatives. At a maximum of \(|Y|^2\), with \(Y=y\)
+or \(Y=y'\), one has \(\Re(\bar Y Y')=0\). Hence for \(k\ge1\),
+at this point,
+\[
+ \mu^2|sY|^2+|k c Y+sY'|^2
+ \ge(\mu^2s^2+k^2c^2)|Y|^2
+ \ge\tfrac12(1+\mu^2s^2)|Y|^2 .
+\]
+Apply this first with \((Y,k)=(y,1)\), and then with
+\((Y,k)=(y',2)\), using \(s y'=U'-c y\) and
+\(2c y'+s y''=U''+s y\). This proves \(A_*\le C N\) and completes
+the a priori estimate.
+
+\subsubsection*{Solvability at fixed thickness}
+
+For fixed \(d>0\), prescribe \(a,y(0),z(0),I(0)\). With
+\(g=(I+J)/M\) define the quotient
+\[
+ \begin{aligned}
+ r(q)&=s(q)^{-3}\int_0^q s(u)^2g(u)\,du\\
+     &=\operatorname{sinc}(q)^{-3}
+         \int_0^1 v^2\operatorname{sinc}(vq)^2 g(vq)\,dv ,
+ \end{aligned}                                                   \eqtag{2.9}
+\]
+where \(\operatorname{sinc}(x)=\sin(x)/x\), with value one at zero.
+The second formula defines \(r(0)=g(0)/3\). Set \(b=a+sr\).
+Differentiating the first formula off zero and using the second at
+zero gives \(b'=g-2cr\) throughout the interval.
+
+Set \(V=(y,z,I)\). The first and last equations in \eqn{2.2}, together
+with \(y'=z\), now have the form \(V'=\mathcal F[V]\).
+The right side maps continuous paths to continuous paths and satisfies
+\[
+ |\mathcal F[V](q)-\mathcal F[W](q)|
+ \le K\sup_{|u|\le|q|}|V(u)-W(u)|.
+\]
+This follows from \eqn{2.9}, \(M\ge d^2\), and \(\operatorname{sinc}(q)>1/2\)
+on \(Q\). The finite constant \(K>0\) may depend on \(d,\omega\).
+In the norm \(\sup e^{-2K|q|}|V(q)|\), the integral map
+\(V_0+\int_0^q\mathcal F[V](u)\,du\) contracts by at most \(1/2\).
+This proves existence and uniqueness for all initial values at once.
+
+For homogeneous data take the map from the four complex initial values to the four boundary values,
+\[
+ (a,y(0),z(0),I(0))\longmapsto
+ (z(-\pi/2),z(\pi/2),I(-\pi/2),I(\pi/2)).
+\]
+Linearity follows by superposition and uniqueness for the initial problem.
+If these are zero, extend \(y,b,r\) evenly and \(z,I\) oddly by
+reflection. The derivatives match, since \(z=I=0\) at the endpoints
+and \(b'=0\) there by \(J=c=0\). We obtain a periodic solution of \eqn{2.2},
+hence zero by \eqn{2.3}. The linear map is therefore injective, and so
+surjective. Add a homogeneous correction to any solution with the given
+data to set all four boundary values to zero. The same reflection gives the
+required solution on the circle. Taking differences proves uniqueness
+even among periodic solutions with the same turn value at both tips
+but without prescribed reflection parity.
+
+\subsubsection*{The logarithmic loss is necessary}
+
+Take \(\xi=0,\ \mu=1,\ J=P=0\) and the continuous even datum
+\(G=1/R\). Its input norm is at most one. Let \(H\) be an upper
+bound for the expression inside the supremum in \eqn{2.3} over the circle.
+Then \(|y|,|z|\le H\) and \(R^2|r|\le H(1+R)\).
+On \(0\le q\le1\), put \(B(q)=c\arctan(s/d)\). The second
+peak estimate gives
+\[
+ |2dr|\le 2H(1+d/R^2)\le 2H(4+B'),\qquad
+ G\ge \frac{1}{q+d}.
+\]
+Consequently
+\[
+ q\longmapsto \Re z(q)-\log(q+d)+2H[5q+B(q)]
+\]
+is nondecreasing, by the equation \(z'=2dr+G-3y/2\).
+Since \(B(0)=0,\ B(1)\le2\), comparison at the two endpoints
+gives \(\log(1/d)<16H\). In particular there is some \(q\)
+at which the pointwise expression inside \eqn{2.3} exceeds
+\(\log(1/d)/16\). This settles the order of the loss in the full
+weighted estimate. The argument makes no claim about the optimal
+multiplicative constant.
+
+\subsubsection*{Dependence on \texorpdfstring{\(d\)}{d}}
+
+We record a parameter estimate used for a moving thickness.
+Keep \(\omega\) fixed and differentiate the solution operator
+in \(\log d\), with the data held fixed. Each fixed order \(j\)
+obeys \eqn{2.3} with the right side replaced by
+\(C_j(1+|\log d|)^{j+1}N\). In fact a change \(|\Delta d|\le d/2\)
+in \eqn{2.2} moves to the right side with data norm
+\(O(|\Delta d|(X+N)/d)\). This uses \(d|(b-a)/s|\),
+\((M_d/M_{d+\Delta d}-1)(I+J)\) and differences in \(M b+2dc y'\).
+All higher logarithmic derivatives have the analogous bounds.
+The difference equation or a locally convergent Neumann series gives
+the assertion by induction. It also applies if each of the data
+is first multiplied by its weight from the definition of \(N\)
+and each computed component divided by its allowed weight in \eqn{2.3}.
+All these multipliers have bounded logarithmic derivatives relative
+to their size.
+
+Here is a precise way to obtain this conclusion. For positive base
+thickness \(d\) and nearby thickness \(d'\), apply the inverse at
+\(d\) to the original inputs plus
+\[
+ \left(
+ 2(d'-d)r,\quad
+ (M_d/M_{d'}-1)(I+J),\quad
+ (M_{d'}-M_d)b+2(d'-d)c y'
+ \right).
+\]
+The weights in \eqn{2.3} at \(d\) control the transformed data. The map
+is affine on the continuous tuples \((y,y',r,b,I,a)\) with the
+corresponding fixed supremum weights. The linear part has norm
+\(O((1+|\log d|)|d'-d|/d)\), and the coefficients depend analytically
+on \(d'\) in this norm. The series therefore gives the actual inverse
+locally, including \(y''\) by the equation. Differentiating \(j\)
+times always puts at least one derivative on a coefficient in the
+feedback term at \(d'=d\). This proves the stated powers by induction.
+At a fixed frequency a similar bounded perturbation of the equations
+gives local continuity in \(\omega\) along the shifted line.
+This ensures measurability for the Fourier synthesis below.
+
+\bigskip
+\section{A right inverse for a moving thickness}\label{s:3}
+
+We use the equations and the resolvent estimate in \sref{2}. We keep
+the derivative on the full mass, including the time-dependent coefficients.
+This matters even when the thickness tends uniformly to zero.
+
+\subsection{Time estimates}
+
+Let \(n\) be large and \(d=d(t)\) be positive and smooth on the line,
+constant at the same value on the two tails in the sense specified below.
+Assume
+\[
+ n^{-1.01}\le d(t)\le n^{-0.77},\qquad
+ \int_{\mathbb R}|(\log d)'(t)|\,dt\le C(1+\log n)^C.          \eqtag{3.1}
+\]
+The difference of \(\log d\) from its common limit at infinity has
+time integral of its absolute value \(O((1+\log n)^C)\).
+For \(j\ge1\) assume
+\[
+ \|\partial_t^j\log d\|_\infty+
+ \|\partial_t^j\log d\|_{L^1}\le C_j n^{0.47j}.
+\]
+Only finitely many orders are needed for any fixed regularity below.
+A constant on an entire tail is allowed, as is exponential convergence.
+
+Fix an integer \(K\ge 6\), which may be chosen arbitrarily large
+before the construction. Write
+\[
+ \mu=\sqrt{1+|\xi|},\qquad
+ E(\xi)=\frac1{1+|\xi|}(1+|\xi|/n^2)^{-K},\qquad
+ \Lambda=1+\log n.
+\]
+For real \(\ell\), the space \(\mathcal A_\ell\) consists of functions
+whose time Fourier coefficients with values in \(C(Q)\) are bounded
+in supremum norm by \(C\mu^\ell E(\xi)\). The norm is the least \(C\),
+using essential suprema. We abbreviate \(\mathcal A=\mathcal A_0\).
+We always use ordinary integrable Fourier densities, adjoining constants
+in time separately for multipliers. Use sum norms on sums of spaces,
+in particular
+\[
+ \mathcal J=\mathcal A+R\mathcal A_1,\qquad
+ \mathcal G=R^{-1}\mathcal A+\mathcal A_1,\qquad R=|s|+d(t).
+\]
+Spatial functions are restricted to the corresponding reflection
+symmetries. The same arguments apply to estimates pointwise in \(q\)
+with uniform constants, including at the two ends of \(Q\).
+All statements with a factor \(\Lambda^C\) allow a different fixed
+exponent at each use. These losses are smaller than any positive
+power of \(n\).
+
+Here are the elementary Fourier facts used below.
+
+\begin{itemize}
+\item Multiplication by a member of \(\mathcal A\) costs \(C\Lambda\) on
+  \(\mathcal A\) and on \(\mathcal A_1\), times its norm.
+  Indeed \(E*E\le C\Lambda E\) and \(E*(\mu E)\le C\Lambda\mu E\).
+  Split into the region where the frequency carrying \(E\) is small
+  compared with the output, the region where its partner is small,
+  and the remaining tail. In the second region use
+  \(\int_{|\zeta|\le r}\mu E\,d\zeta\le C\sqrt{1+r}\).
+  In the tail integrate \((1+|\zeta|)^{-3/2}\), taking one decay
+  factor \((1+|\xi|/n^2)^{-K}\) from a large frequency.
+  The same proof without \(\mu\) gives the first bound.
+
+\item Suppose a family of operators on the spatial data depends on \(d\)
+  and on the input frequency. Suppose that after the stated spatial
+  weights are applied its operator norm and each fixed number of
+  logarithmic \(d\)-derivatives are bounded by powers of \(\Lambda\).
+  Along \(d(t)\) its time Fourier transform, apart from the common
+  constant, is bounded in operator norm by
+  \[
+   C_j\Lambda^{C_j}\min\{(1+|\zeta|)^{-1},
+                           n^{0.47j}(1+|\zeta|)^{-j}\}.         \eqtag{3.2}
+  \]
+  This follows by the chain rule, \eqn{3.1}, the integral bound on the
+  deviation from the limit, and integration by parts. One may equally
+  apply the bounds to a single complex input at each frequency.
+  Thus synthesis by integrating the output against \(e^{it\xi}\)
+  preserves \(\mathcal A\) and \(\mathcal A_1\) with a
+  \(\Lambda^C\) loss. In a bound \(1+\mu R\), decompose into the
+  two indicated parts by dividing by \(1+\mu R\) before synthesis,
+  and putting the outside factor \(R(t)\) back after synthesis.
+  The same procedure works for \(\mu+1/R\).
+
+\item On input frequencies \(|\xi|\ge n^{0.74}\), synthesis also respects
+  the weight \(\mu^{-1}\), and one can change any fixed power of
+  \(\mu\) from input to output. Indeed on
+  \(|\zeta|\le|\xi|/2\) they are comparable and the envelope \(E\)
+  is comparable. For larger shifts \eqn{3.2} gives an arbitrarily small
+  \(O(n^{-B})\) contribution in any one of the fixed norms by increasing
+  \(j\). More explicitly, for \(|\zeta|\ge n^{0.74}/2\) the second
+  bound in \eqn{3.2} is \(O_B(n^{-B}(1+|\zeta|)^{-B})\) for any fixed
+  \(B\) if \(j\) is large. Polynomial losses from the envelope ratio
+  are harmless, since \(E(\xi)/E(\xi+\zeta)\le(1+|\zeta|)^{K+1}\).
+  Likewise data with \(|\xi|\le C n^{0.74}\) have negligible output
+  beyond \((C+1)n^{0.74}\) after any fixed finite number of such
+  multiplications. We use this observation only with a fixed number
+  of spatial derivatives or none.
+
+\end{itemize}
+\subsection{The linear problem}
+
+Write \(T=\partial_t+1/2\). We seek an inverse for
+\[
+ \begin{aligned}
+ (T+1)y+y''-2d(b-a)/s &=G,\\
+ [s^2(b-a)]'&=L(I+J),\\
+ I'&=T(Mb+2dc z+P),\qquad z=y',                              \end{aligned} \eqtag{3.3}
+\]
+where \(M=s^2+d^2 c^2,\ L=s^2/M\). Throughout, primes on spatial
+fields mean \(q\)-derivatives. We take the data as a tuple \(G_0,G_1,J_0,J_1,P\), with
+\(G=G_0/R+G_1,\ J=J_0+R J_1\). The data norm is
+\[
+ \|G_0,J_0\|_{\mathcal A}+\|G_1,J_1\|_{\mathcal A_1}+\|P/R\|_{\mathcal A}.
+\]
+Define the solution norm as the sum of these component norms.
+\[
+ \begin{array}{c|l}
+ \mathcal A_{-1}& y\\
+ \mathcal A & z,\ R b,\ d a\\
+ \mathcal A_1 & a\\
+ \mathcal G & y''\\
+ \mathcal J & I,\ R^2(b-a)/s .
+ \end{array}                                                  \eqtag{3.4}
+\]
+The scalar \(a\) has no spatial dependence. We impose the endpoint
+conditions in \sref{2}, including continuity of \((b-a)/s\) and
+\(a=b(t,0)\).
+
+\tagline{Theorem.} For all sufficiently large \(n\) there is a real linear
+right inverse of \eqn{3.3} with norm at most \(C\Lambda^C\).
+The solution operator is linear on the displayed tuple of inputs.
+In particular the construction can always return the summands in
+\(\mathcal G\) and \(\mathcal J\) separately. This convention avoids
+any choice of a lifting for abstract sums of Banach spaces.
+
+\subsection{High temporal frequencies}
+
+Split the Fourier densities of \(G_0,G_1,J_0,J_1,P/R\) at
+\(|\xi|=n^{0.74}\). On the high part, at each input frequency solve \eqn{2.2} with \(d=d(t)\) and the actual weights at \(t\), and
+synthesize. For instance the last datum in that equation is
+\(R(t)\widehat{(P/R)}(\xi)\). Throughout the proof we omit the constant
+Fourier normalization factor from descriptions of synthesis.
+The solution has norm \eqn{3.4} at most \(C\Lambda^C\) on data of norm one.
+This follows from \eqn{2.3}, its parameter estimate, and \eqn{3.2}.
+
+The middle equation of \eqn{3.3} is exact. In the first equation the error
+is obtained by differentiating the dependence on \(d(t)\) of the
+height symbol. Its \(\mathcal A_1\) norm is \(O(n^{-1/100})\).
+In the last equation write \(H=M b+2dc z+P\) for the mass symbol,
+including the input weights. The discrepancy as a mass datum is
+\[
+  \pm T^{-1}\int e^{it\xi}\partial_t H(t,\xi)\,d\xi.              \eqtag{3.5}
+\]
+After division by \(R\) it has \(\mathcal A\) norm \(O(n^{-1/100})\).
+Here are explicit losses justifying these estimates. For a symbol
+of normalized size one the derivative in \(t\) has Fourier kernel
+bounded in \(L^1_\zeta\) by \(C\Lambda^C n^{0.48}\).
+Use \eqn{3.2} times \(|\zeta|\) on \(|\zeta|\le n^{0.48}\),
+and the second bound in \eqn{3.2} with sufficiently large fixed \(j\)
+on the complement.
+On comparable frequencies the gain in the height error, from its
+\(\mu^{-1}\) bound to the target \(\mu\), is \(O(n^{-0.74})\).
+In \eqn{3.5} the gain is the same by \(T^{-1}\). For \eqn{3.5} first estimate
+\(H\) relative to \(R_+=|s|+n^{-0.77}\), and after inversion
+multiply by \(R_+/R\), whose size and normalized logarithmic
+derivatives cost at most \(C_j n^{0.24}\). All large frequency
+shifts are negligible by \eqn{3.2}. These powers prove the two error
+bounds, with room to absorb the logarithms.
+
+\subsection{Low frequencies and a flux primitive}
+
+Write \(B=n^{0.37}\), so the low part has \(\mu\le C B\).
+The following construction applies also with this threshold enlarged
+by any fixed factor. First use the two data
+\[
+       J^0=J_0+|s|J_1,\qquad P^0=|s|(P/R).
+\]
+At this step use their actual input Fourier coefficients. We describe all spatial formulas for a
+single temporal frequency.
+
+Take \(p_0\) to solve the Dirichlet equation
+\(p_0''-\omega p_0=-J^0-(P^0)'\). Solve it as the continuous
+first-order system for \(p_0,Z=p_0'+P^0\) used in \eqn{2.5}.
+The homogeneous Dirichlet kernel is zero by integration by parts and
+\(\Re\omega>0\), so ordinary linear shooting gives existence.
+Define
+\[
+ \begin{aligned}
+ a&=-(\omega+4)(p_0'+P^0)(0)/2,\\
+ p&=p_0+2a sc/(\omega+4),\qquad I^0=-\omega p,\\
+ f^0&=-(p'+P^0)-a s^2 .
+ \end{aligned}
+\]
+Then \(f^0(0)=0,\ (f^0)'=I^0+J^0\) and
+\((I^0)'=\omega(f^0+s^2 a+P^0)\).
+If \(|J^0|\le N(1+\mu |s|), |P^0|\le N|s|\), the first-order
+comparison in \eqn{2.5} at \(d=0\) gives
+\[
+ |a|\le C\mu N,\quad |I^0|\le C(1+\mu |s|)N,\qquad
+ |f^0+a s^2|\le C(\mu^{-1}+|s|)N.                            \eqtag{3.6}
+\]
+
+Use \(I=I^0\) and the displayed \(a\), but \emph{reintegrate the flux}
+with the true coefficient,
+\[
+ f(q)=\int_0^q L(I^0+J^0)\,du,\qquad b=a+f/s^2 .              \eqtag{3.7}
+\]
+The missing \(dJ_1\) has norm \(O(\Lambda^C n^{-0.77}B)\) in
+\(\mathcal A\) on unit low data, and will be kept as an error
+in the \(J_0\) slot.
+We claim the pointwise estimates
+\[
+ \begin{aligned}
+ |f-f^0|&\le C d N,\\
+ R|b|+d|a|+
+   \frac{R^2}{1+\mu R}|(b-a)/s|&\le C N .                      \end{aligned} \eqtag{3.8}
+\]
+For the first line use
+\(|1-L|\le C d^2/(|s|+d)^2\). Integration of
+\((1+\mu |s|)d^2/(|s|+d)^2\) costs
+\(O(d(1+\mu d\Lambda))=O(d)\).
+The last term in the second line follows directly from \eqn{3.7}.
+When \(\mu |s|\le1\) this bound also controls \(R|b|\) since
+\(\mu d\ll1\). Otherwise use the last estimate of \eqn{3.6} and the
+first line of \eqn{3.8}, recalling again \(\mu d\ll1\).
+All these estimates hold also for each fixed number of logarithmic
+derivatives with respect to \(d\), by the same integral bounds
+on \(L\), \(1-L\) and their derivatives.
+
+After synthesis solve the first equation of \eqn{3.3} exactly by the
+Neumann inverse on the time line. This last step sees a source
+in \(\mathcal G\), since
+\[
+ d(b-a)/s=(d/R)R^{-1}\,[R^2(b-a)/s].
+\]
+For any source of norm one in \(\mathcal G\) its Fourier coefficients
+are bounded by
+\(C\Lambda^C(\mu+1/(|s|+n^{-1.01}))E\), by the multiplier estimates.
+At each frequency the Neumann problem has a unique solution by
+linear shooting, since \(1+\omega\) never equals a square of an
+integer. Reflect evenly across the ends and use the primitive
+estimate for small widths in \sref{2} with the second peak absent.
+This gives \(y\in\mathcal A_{-1},\ z\in\mathcal A\) at cost
+\(C\Lambda^C\). The equation gives \(y''\in\mathcal G\)
+by returning to the original decomposition. This proves \eqn{3.4} for the
+low construction, at cost \(C\Lambda^C\), or \(C B\Lambda^C\) for
+the alternative mass datum of norm one.
+
+\subsection{Repair by a spatial primitive}
+
+Here is a simple observation that will also be used for a small
+nonlinear mass discrepancy. Suppose the mass on the right of the
+last equation in \eqn{3.3} is too large by \(W_0\), with
+\(W_0,\partial_t W_0\in\mathcal A\) of the required parity. Put
+\[
+ \begin{aligned}
+ C_0(t)&=-\langle W_0\rangle/\langle M\rangle,\\
+ I_c(t,q)&=\int_{-\pi/2}^q T(W_0+C_0 M)(t,v)\,dv .
+ \end{aligned}                                                   \eqtag{3.9}
+\]
+Here brackets are the circle mean, equal to the mean on \(Q\).
+Add \(C_0\) to both \(a,b\) and \(I_c\) to \(I\). This restores the
+mass equation exactly, without changing the height equation. It
+amounts to a new middle datum \(-I_c\) in addition to the old one.
+Both endpoint fluxes vanish for \(I_c\), by its defining subtraction.
+The norm of the correction in \eqn{3.4} and the size of \(I_c\) in
+\(\mathcal A\) are at most
+\[
+ C\Lambda^C(\|W_0\|_{\mathcal A}+\|\partial_tW_0\|_{\mathcal A}).
+\]
+Indeed \(M\), \(1/\langle M\rangle\) and their first time derivatives
+are bounded multipliers with these losses by \eqn{3.1}--\eqn{3.2}, since
+\(\langle M\rangle=(1+d^2)/2\) and
+\(n^{-1.54}n^{0.48}\le1\).
+
+For the low construction use
+\[
+ W_0=f-f^0+P-P^0+d^2c^2 b+2dc z.
+\]
+This is the excess mass because \(Mb=f+s^2 a+d^2 c^2 b\).
+Each term has \(\mathcal A\) norm at most \(C\Lambda^C n^{-0.77}\)
+on unit data, by \eqn{3.8} and \(P-P^0=d(P/R)\).
+A time derivative of this expression costs at most an additional
+\(C\Lambda^C n^{0.74}\). Indeed a derivative on an input costs
+\(n^{0.74}\), a derivative of a normalized multiplier costs
+\(C\Lambda^C n^{0.48}\) by \eqn{3.2} as in Section~3.3, and the final
+Neumann inverse commutes with time differentiation. Equivalently,
+the fixed number of multiplications and the diagonal inverse leave
+a negligible tail above a fixed multiple of \(n^{0.74}\). Formula
+\eqn{3.9} thus has size \(O(\Lambda^C n^{-0.03})\).
+
+Combining the repaired low construction and the high construction
+gives a bounded approximate right inverse. Its error has norm \(o(1)\)
+in the original data tuple, assigning the three errors to
+\(G_1,J_0,P/R\), respectively. The convergent geometric series of
+corrections proves \eqn{3.3}--\eqn{3.4} with no loss beyond \(C\Lambda^C\).
+All steps preserve conjugation of negative and positive temporal
+frequencies, so real data give real solutions.
+
+\subsubsection*{Regularity}
+
+The estimates and geometric series give the equations in distributions,
+with continuous spatial fields and continuous quotients as in \sref{2}.
+The Fourier decay gives as many fixed time derivatives of the fields
+in \eqn{3.4} as needed by first choosing \(K\) sufficiently large.
+For fixed \(n\) the formulation with \(I'\) is an ordinary spatial
+integral, so the stated boundary and matching conditions are preserved
+under convergence. At a turn, a spatial derivative of a normalized
+flux primitive can be taken using
+\[
+ s^{-3}\int_0^q s(u)^2 H(u)\,du
+ = (q/\sin q)^3\int_0^1 v^2
+       \left(\frac{\sin(vq)}{vq}\right)^2 H(vq)\,dv .
+\]
+This identity uses the continuous value one for the sine quotient at
+zero. It permits differentiation without a loss from the apparent
+cubic denominator. For nonlinear equations in which \(H\) depends on
+\(b\) it is helpful first to use \(b=a+s[(b-a)/s]\) and
+\(b'=(I+J)/M-2c(b-a)/s\). These equations give the first spatial
+derivative of \(b\) from continuous fields. Then use the integral
+formula and the equations successively at higher orders.
+
+\bigskip
+\section{A regular closed phase trajectory}\label{s:4}
+
+The initial curve for the ordinary part of the construction has two
+gently corrugated sheets and small, sharply bent ends. We construct the
+entire preceding phase trajectory directly in the chart \eqn{2.1}. The sheets stay distinct, including in the construction of
+the solution. The only nonlinear problem needed for the interior
+approximation is on a fixed periodic cell. All the slower prescribed
+heights solve the linear heat equation in reversed time.
+
+\subsection{The target at the switch}
+
+Take a large even integer \(n\). Fix \(0<\kappa<10^{-4}\), to be
+decreased once in the ordinary-flow estimate, and put
+\[
+ \lambda=n^{-\kappa},\quad e=n^{-1}\lambda^{7/2},\quad
+ D_*=n^{-0.78},\quad H=n^{0.19},\quad W=n^{0.61},\quad
+ \rho=\sqrt{W/n}=n^{-0.195}.
+\]
+The decimals in powers of \(n\) are exact rationals. Use
+\(s=\sin q,\ c=\cos q,\ \psi(\theta)=\cos\theta-\cos(2\theta)\).
+Let \(d_1\) be smooth, odd in \(q\), invariant under \(q\mapsto\pi-q\),
+zero near the two turns, between zero and one for \(0\le q\le\pi\).
+The only further requirement is that \(d_1\) be nonzero. Thus
+\[
+                 m_0=\langle s d_1^3\rangle>0 .
+\]
+Its support can be arbitrarily small, fixed in advance and respecting
+the reflections. Here and below brackets mean the
+average over a full circle in the indicated variable.
+Take a smooth cutoff \(0\le\chi\le1\), one on \([0,2]\) and zero on
+\([3,\infty)\), and define
+\[
+ l(q)=\frac Hn\chi\left(\frac{n(1-|c|)}{W}\right).
+\]
+The mean of \(l\) is \(O((H/n)\rho)=O(n^{-1.005})\).
+
+\tagline{Proposition.} There is a regular solution of \eqn{2.1} on
+the entire past \(t\le0\), to any prescribed finite order of
+regularity. With \(\mathcal A(0)=1\) its scaled past shrinks to the
+origin. At the switch its normalized height is
+\[
+ \begin{gathered}
+ y(0,q)=C_n+\frac{k(q)}{2n}+\frac{\lambda}{n}s d_1(q)\psi(nq)
+                             +l(q)+u_n(q)+g_n(q),\\
+ n C_n=\lambda^3(m_0/12+o(1)),\qquad
+ k(q)=\lambda^3 s d_1(q)^3/6+O(\lambda^5).
+ \end{gathered}                            \eqtag{4.1}
+\]
+Here \(k\) is a slow height profile defined in \eqn{4.7}, unrelated to curvature. Its remainder estimate also holds in every fixed required spatial norm. The odd height \(u_n\) specified below has size \(O(e)\), satisfies
+\(u_n\ge e\sin q\) on the upper half-circle, and has derivative
+\(D_*+e\) at zero. The error satisfies
+\[
+ \|g_n\|_\infty+\|g_n'\|_\infty\le e\lambda^{1/8},\qquad
+                         \|g_n''\|_\infty\le\lambda^{1/8}.     \eqtag{4.2}
+\]
+The phase curves are simple at every time. The scale of their
+minimum speed may depend on \(n\) and on the compact time interval.
+
+\subsection{The interior cell}
+
+First suppress the turns entirely by working on the support of \(d_1\),
+which stays a fixed distance from them. Set \(h=1/n,\ r=n^2t\),
+\(\theta=nq\), and write \(\delta_h=\partial_\theta+h\partial_q\).
+For a fast height \(h Y(r,q,\theta)\) and density \(s^2(1+V)\), set
+\[
+  z=\delta_hY,\quad
+  D=\frac{1+V}{1+(z/s)^2},\qquad B=(D^2-1)/2.
+\]
+With \(a=0\) the exact equations in these variables are
+\[
+ \begin{aligned}
+ Y_r+D^2\delta_h^2Y-2h(c/s)B\delta_hY+h^2Y&=0,\\
+ V_r-s^{-2}\delta_h[(1+V)\delta_h(s^2B)]&=0 .                 \end{aligned} \eqtag{4.3}
+\]
+In fact \(I=n(1+V)\delta_h(s^2B)\) satisfies the middle equation of
+\eqn{2.1}. We will need \eqn{4.3} only through the first power of \(h\).
+
+At \(h=0\) use \(Y_0=s P\), \(V_0=V\) and denote the scalar amplitude
+by \(a_1=\lambda d_1(q)\). This leaves one fixed problem
+\[
+ \begin{aligned}
+ P_r&=-(1+2B)P_{\theta\theta},&
+ V_r&=\partial_\theta[(1+V)B_\theta],\\
+ 1+2B&=(1+V)^2/(1+P_\theta^2)^2,&
+ P(0)-\langle P(0)\rangle_\theta&=a_1\psi .                  \end{aligned} \eqtag{4.4}
+\]
+All fields vanish as \(r\to-\infty\). Both means are fixed by that
+condition. In particular the mean of \(V\) is zero.
+
+Here are details of the inverse used in \eqn{4.4}. For any fixed \(j\ge0\)
+use the coefficient norm
+\[
+ \|U\|_j=\sum_{k\in\mathbb Z}(1+|k|)^j
+        \sup_{r\le0} e^{-r/2}|\widehat U_k(r)|
+\]
+on continuous time coefficients. Invert
+\(\partial_r+\partial_\theta^2\) on nonconstant modes from time zero
+backwards and \(\partial_r-\partial_\theta^2\) from minus infinity
+forwards. Integrate both mean forcings from minus infinity. The
+inverses map forcing norm \(j\) to solution norm \(j+2\) with fixed
+bounds, since the denominators are \(k^2-1/2\), \(k^2+1/2\) on
+nonzero modes and \(1/2\) for the means. Prescribed terminal modes
+cost their absolute sum with \(j+2\) powers. The nonlinearities after
+removal of the linear parts start at degree two. In the second
+equation the two derivatives of \(B\) use \emph{three} derivatives
+of \(P\). Thus take \(P\) in norm \(j+3\) and \(V\) in norm
+\(j+2\). The first forcing is in norm \(j+1\), since it uses just
+\(V,P_\theta,P_{\theta\theta}\). The second is in norm \(j\).
+Multiplication follows from submultiplicativity of the frequency
+weights. The convergent power series for the reciprocal shows that
+on a small ball of radius \(b_1\) the forcing norm is \(O(b_1^2)\)
+and the Lipschitz constant \(O(b_1)\). This proves \eqn{4.4} by contraction,
+also for small complex \(a_1\). Consequently derivatives of any
+fixed order in \(a_1\) exist by uniform convergence of analytic
+iterates. Time derivatives follow from the equations with sufficiently
+many preliminary spatial powers.
+
+Write \(\mathfrak m(a_1)=\langle P(0)\rangle_\theta\). It is odd
+by symmetry. We claim
+\[
+                  \mathfrak m(a_1)=a_1^3/6+O(a_1^5).          \eqtag{4.5}
+\]
+Indeed \(P=a_1p+O(a_1^3)\), \(V=a_1^2v+O(a_1^4)\), with
+\[
+ p=e^r\cos\theta-e^{4r}\cos(2\theta),\qquad
+ v_r=(v-p_\theta^2)_{\theta\theta}.
+\]
+The quadratic coefficient of \(B\) is \(v-p_\theta^2\).
+Averaging the first equation gives the cubic coefficient
+\[
+ -2\int_{-\infty}^0\langle (v-p_\theta^2)p_{\theta\theta}\rangle_\theta\,dr.
+\]
+The general identity \eqn{6.5} below evaluates this as \(-2(-1/12)=1/6\)
+using only the ordinary graph calculation. Its proof uses the linear
+fields just defined and is independent of the later construction.
+Analyticity and the
+weighted bounds give the error uniformly, also with any fixed number
+of slow derivatives after substituting \(a_1=\lambda d_1\).
+
+\subsubsection*{The first correction}
+
+Insert \(Y=Y_0+hY_1,\ V=V_0+hV_1\) in \eqn{4.3}, setting both first
+coefficients of the residual to zero. More precisely, if the left
+side of \eqn{4.3} is \(\mathcal F(h,Y,V)\), solve
+\[
+ D_{Y,V}\mathcal F(0,Y_0,V_0)(Y_1,V_1)
+                     =-\partial_h\mathcal F(0,Y_0,V_0)
+\]
+with zero terminal nonconstant modes of \(Y_1\), and decay in the
+past. This is the same inverse perturbed by an operator of norm
+\(O(\lambda)\). The scalar factor \(s\) is bounded away from zero
+where needed. The right side consists of derivatives of the already
+smooth leading profiles, of size \(O(\lambda)\) in any fixed required
+norm. The inverse above therefore gives \(Y_1,V_1=O(\lambda)\).
+This includes slow derivatives by differentiating the equation and
+using the same inverse, starting with finitely many extra derivatives
+on \(Y_0,V_0\). All coefficients vanish on the open sets where
+\(d_1\) vanishes identically. They extend by zero across the turns.
+Uniqueness gives invariance of both fields under
+\((q,\theta)\mapsto(-q,-\theta)\) and
+\((q,\theta)\mapsto(\pi-q,-\theta)\).
+Here \(\delta_h\) changes sign under each reflection, and the quotient
+\(c/s\) changes sign as well. Even \(n\) gives the required symmetries
+on substitution of \(\theta=nq\).
+
+Let \(y_p=hY,\ z_p=y_p',\ b_p=B,\ D_p=(1+2b_p)^{1/2}\) and
+\(I_p=n(1+V)\delta_h(s^2 B)\) after this substitution, computing \(B\)
+by its full formula with the two-term profiles. The middle equation
+holds exactly in the form \([s^2 b_p]'=I_p/(1+V)\). Define
+\[
+ \begin{aligned}
+ E_p&=(y_p)_t+y_p''+y_p-2b_p c z_p/s+2b_p z_p',\\
+ P_p&=\int_{-\infty}^t I_p'(v)\,dv-[D_p(s^2+z_p^2)-s^2].
+ \end{aligned}                                                  \eqtag{4.6}
+\]
+Taylor expansion of \eqn{4.3} now gives
+\[
+ |E_p|\le C\lambda n^{-1} e^{r/2},\qquad
+ |P_p|\le C\lambda n^{-2} e^{r/2}.
+\]
+The residuals of \eqn{4.3} cost \(O(h^2\lambda)\) in the decaying norms.
+The height equation regains a factor \(n\). In the mass equation the
+factor \(n^2\) cancels upon integration in time. These bounds persist
+with any prescribed finite number of \(r\)-derivatives. At \(t=0\)
+the result is
+\[
+  y_p(0,q)=\frac{\lambda}{n}s d_1(q)\psi(nq)
+           +\frac{1}{n}k(q)+\frac1{n^2}Y_1(0,q),\qquad
+  k(q)=s\,\mathfrak m(\lambda d_1(q)).                        \eqtag{4.7}
+\]
+The last \(Y_1\) is independent of its fast argument at this time.
+
+\subsection{Three linear heat solutions}
+
+In addition to the interior pulse, evolve three heights by
+\(\partial_t U=-U''-U\) into \(t\le0\). Their terminal values are
+\[
+ b_1(0,q)=(\langle k\rangle-k(q))/(2n),\qquad
+ b_2(0,q)=l(q)-\langle l\rangle,\qquad u(0,q)=u_n(q).
+\]
+Here \(b_1,b_2\) denote heights only, independent of the density
+variable \(b\). The first two are even and have zero mean. The first
+spreads half of the mean gain in \eqn{4.5} uniformly over the curve and leaves the other half at the pulses. The second
+puts the two distant tips above the middle, at a negligible cost
+in mean height. To prescribe the third take
+\[
+ \begin{aligned}
+ m&=\lceil n^{0.23}\rceil,\qquad
+ L_m=\sum_{j\ge1,\ j\ {\rm odd}} j\,\varphi(j/m),\\
+ u_n(q)&=e\,s+\frac{D_*}{L_m}
+   \sum_{j\ge1,\ j\ {\rm odd}}\varphi(j/m)\sin(jq).
+ \end{aligned}                                                   \eqtag{4.8}
+\]
+Use a smooth nonincreasing cutoff \(\varphi\) which equals one on
+\([0,1]\) and zero on \([2,\infty)\). We have \(L_m\asymp m^2\).
+On \(0<q<\pi\) the partial sums
+\(\sum_{i=1}^j\sin((2i-1)q)=\sin^2(jq)/\sin q\) are nonnegative.
+Summation by parts gives \(u_n\ge e\,s\), also valid at every
+earlier time for \(u\), since the additional multipliers
+\(\exp((j^2-1)t)\) are decreasing in \(j\). The extra height in \eqn{4.8}
+is at most \(C D_*/m=O(n^{-1.01})=o(e)\), while its derivative at
+zero is precisely \(D_*\).
+
+Put \(Z=u'\), \(d(t)=Z(t,0)\) and
+\(d_\infty=e+D_*/L_m\). Then
+\[
+ d(t)=e+\frac{D_*}{L_m}\sum_{j\ge1,\ j\ {\rm odd}}
+       j\varphi(j/m)\exp((j^2-1)t).
+\]
+Extend \(u\) and \(d\) to positive times by replacing \(t\) in these
+finite sums by \(t\,\gamma(m^2t)\), with a fixed smooth \(\gamma\)
+equal to one on \((-\infty,0]\), decreasing to minus one by argument
+one and equal to minus one thereafter. This extension satisfies
+all assumptions of \sref{3}. Indeed \(e\le d(t)\le e+C D_*\).
+On the negative half-line \(\log d\) is monotone with variation
+\(O(\log n)\). The positive tail is its reflection. On the intervening
+interval of length \(m^{-2}\) the derivative of \(\log d\) is
+\(O(m^2)\). Everywhere, for positive integer \(i\),
+\[
+       |\partial_t^i\log d|\le C_i m^{2i}.
+\]
+This follows by bounding derivatives of each positive summand
+by \(C_i m^{2i}\) times that summand. On the tails \(|t|\ge1\)
+the nonconstant terms and all their fixed derivatives are
+\(O_i(D_* m^{-2}\exp(-8|t|))\). These facts give the integral
+bounds as well, since \(m^2=O(n^{0.46})\).
+
+\subsubsection*{Time Fourier estimates for the profiles}
+
+Use \(|\cdot|_0,|\cdot|_1\) for the norms of
+\(\mathcal A,\mathcal A_1\) in \sref{3}, allowing constants
+in time as multipliers. Write \(\lesssim_*\) to allow a fixed power
+of \(\Lambda=1+\log n\). Statements off the turns mean multiplication by
+a fixed smooth cutoff supported away from them, in particular one
+equal to one throughout the interior pulse region.
+
+For profiles other than \(u\), a decaying extension to \(t>0\) is
+obtained by a finite linear combination of reflections \(F(-jt)\),
+\(1\le j\le J\), times a smooth cutoff on \([0,1]\) equal to one
+near zero. Choose the coefficients by the Vandermonde equations
+\(\sum c_j(-j)^i=1\) for \(0\le i<J\), with \(J\) as large as
+required. The following estimates hold also for the decaying fields
+multiplied by \(\exp(-t/2)\), subtracting the limiting harmonic from
+\(u\) or its derivatives before using this weight.
+
+First, with \(Z_\infty=d_\infty c\), we have
+\[
+ \begin{array}{c|c}
+  \text{field in }\mathcal A & \text{bound up to logarithms}\\ \hline
+  u & e\\
+  Z,\quad Z-Z_\infty & D_*\\
+  Z',\quad (Z-dc)/s & mD_*\\
+  u,\quad Z,\quad Z'\quad\text{off the turns} & e .
+ \end{array}                                                   \eqtag{4.9}
+\]
+The time derivative of \(Z\) has bound \(m^2D_*\).
+For the global estimates, sum the absolute coefficients of \eqn{4.8}.
+Their time variations are bounded by a constant multiple of their
+initial sizes. Each additional time derivative costs \(O(m^2)\).
+The quotient follows from the fundamental theorem of calculus at
+the two turns. For the localized estimates we give the cancellation
+argument. Up to the common factor \(D_*/L_m\), a spatial derivative
+of order \(a\le2\) and \(i\) time derivatives of the sum on
+\(-1\le t\le0\) use coefficients
+\[
+          j^a(j^2-1)^i\varphi(j/m)e^{(j^2-1)t}.
+\]
+Let \(L=\min(m,|t|^{-1/2})\). The sum of the absolute \(a\)-th
+differences with step two, setting coefficients zero to the left,
+is at most \(C_i L^{2i+1}\). For the interior differences, integrate
+the \(a\)-th derivative of the same smooth expression in the real
+variable \(j\), then rescale \(j=Lx\). Either the Gaussian has fixed
+decay or the cutoff has fixed support. Derivatives of the rescaled
+cutoff are bounded, and the finitely many endpoint terms are bounded
+as well. Thus multiplication of the series by
+\((1-e^{2iq})^a\) gives the claimed size away from the turns.
+For \(i=0\) the bound is \(O(m)\) and for \(i=1\) the time integral
+is \(O(m)\). For \(i>1\) the time integral is \(O_i(m^{2i-1})\).
+On the short extension use the same estimates at \(L=m\), by
+the chain rule. The tails after removal of the first mode have
+already been estimated. Division by \(L_m\) gives the required
+improvement to \(O(D_*/m)\) for the extra term, also for time
+variation.
+
+For the two even heights we have
+\[
+ \begin{array}{c|c}
+ \text{field in }\mathcal A & \text{bound up to logarithms}\\ \hline
+ b_1,\ b_1',\ b_1'',\ b_1'/s & \lambda^3/n\\
+ b_2,\ b_2',\ b_2'' & n^{-0.81},\ n^{-0.615},\ n^{-0.42}
+                         \quad\text{respectively}\\
+ b_2'/s & n^{-0.42}\\
+ b_2,\ b_2',\ b_2''\quad\text{off the turns} & n^{-1.005}.
+ \end{array}                                                    \eqtag{4.10}
+\]
+Indeed all prescribed fixed derivatives of \(k\) are
+\(O(\lambda^3)\). For \(b_2\) the terminal nonconstant Fourier
+coefficients are bounded by
+\(C_j(H/n)\rho(1+\rho |k_1|)^{-j}\) at frequency \(k_1\), by
+support and integration by parts. The allowed frequencies are even
+and at least two in modulus, with decay rates \(k_1^2-1\).
+Thus each spatial power costs \(\rho^{-1}\) and each extra time
+derivative costs \(\rho^{-2}\), also for integrated variation.
+The quotient again follows from the bound on the second derivative.
+For the last line use the heat kernel off the support of \(l\).
+On ages up to one the fixed positive distance gives bounded kernel
+derivatives of every prescribed order, by the periodized Gaussian.
+On larger ages use the spectral gap after mean subtraction. The
+bounds then use just \(\|l\|_{L^1}=O(n^{-1.005})\).
+
+For clarity, these variation estimates imply the stated Fourier norms
+by integrating by parts once and \(K+1\) times. At frequencies up to
+\(n^2\) the first integration suffices, using also the time integral
+after removal of constants at very low frequencies. Above \(n^2\) the
+extra \(K\) differentiations cost at most \(C_K n^{2K}\). The fixed
+extensions preserve these bounds. In particular
+\[
+ W_s=e^{-t/2}(Z^2-d_\infty^2 c^2),\qquad
+ |W_s|_0+|\partial_t W_s|_0\lesssim_* m^2D_*^2
+                                   =O(n^{-1.10}) .           \eqtag{4.11}
+\]
+Here \(e^{-t/2}\) denotes the exponential, irrespective of the
+small positive number \(e\).
+
+The fast profiles satisfy
+\[
+ \begin{aligned}
+ |y_p|_0+|z_p|_0+|b_p|_0+|V|_0
+      +|z_p'|_1+|I_p|_1&\lesssim_*\lambda,\\
+ |E_p|_1+|P_p|_0&\lesssim_* \lambda n^{-2}.
+ \end{aligned}                                                   \eqtag{4.12}
+\]
+In fact a decaying field of size \(A\) on the scale \(r=n^2t\)
+with the indicated derivative estimates has time transform bounded
+by \(C_j A n^{-2}(1+|\xi|/n^2)^{-j}\). Its norms of type zero and
+one cost \(O(A)\) and \(O(A/n)\), respectively. This proves \eqn{4.12}
+from \eqn{4.3}--\eqn{4.6}. The estimates also hold with the exponential weight.
+Algebraic dependencies can be preserved by extending \(Y,V\) and
+using the formulas for \(D_p,b_p,I_p\). Extend the two residuals
+of \eqn{4.6} independently. No evolution identity is needed at positive
+times.
+
+\subsection{The regular correction}
+
+Write
+\[
+ \begin{gathered}
+ w=b_1+b_2+u,\qquad L=w',\qquad
+ y=y_p+w+\epsilon Y,\quad z=z_p+L+\epsilon Y',\\
+ b=b_p+\epsilon B,\quad a=\epsilon A_0,\quad I=I_p+\epsilon U,
+ \qquad A_0=B(t,0).
+ \end{gathered}
+\]
+Here \(\epsilon=\exp(t/2)\) for \(t\le0\), and \(L\) now denotes
+a height derivative. Use the solution norm \eqn{3.4}
+on \(Y,B,U\) and their associated fields, retaining the summands
+of split norms separately. Use the closed ball of radius
+\[
+                         r_*=e\lambda^{1/4}.
+\]
+In expressions used on the full line, cancel any factor of
+\(\epsilon\) against its reciprocal before extension. The remaining
+positive powers use a smooth extension with compact support on the
+positive side. A remaining negative power is always applied to a
+decaying background term as in Section~4.3. For a quotient of a
+difference by \(\epsilon\) one may use its integral along the line
+segment in the corrections. This defines the extension even where
+the extended \(\epsilon\) vanishes.
+
+Use \(R=|s|+d(t)\), \(M=s^2+d(t)^2c^2\),
+\(D=(1+2b)^{1/2}\). We will use only products of types
+\(0\cdot0\) and \(0\cdot1\) in the temporal norms. The multipliers
+\(d/R,s/R,R^2/M\) have bounded norms up to logarithms, and
+\(1/R\) costs at most \(C\Lambda^C/e\) by \sref{3}.
+Equations \eqn{4.9}--\eqn{4.12} give
+\[
+ \begin{aligned}
+ |w|_0+|L'|_0+|(L-dc)/R|_0&\lesssim_* n^{-0.42},\\
+ |w|_0+|L|_0+|L'|_0&\lesssim_* \lambda^3/n
+                      \qquad\text{on the pulse support}.
+ \end{aligned}                                                  \eqtag{4.13}
+\]
+The first line uses \((Z-dc)/s\) and the ratios \(b_j'/s\).
+On the ball, putting \(\delta=\lambda+r_*/e\), we get
+\[
+ |b|_0+|a|_0+|(z-dc)/R|_0+
+        \left|\frac{M}{D(s^2+z^2)}-1\right|_0\lesssim_*\delta. \eqtag{4.14}
+\]
+In fact \((z^2-d^2c^2)/M\) is a product of the small difference
+and a bounded sum with the displayed weights. Power series converge
+in these norms since \(\Lambda^C\delta\to0\) for each fixed \(C\).
+The Lipschitz cost of each field on the left of \eqn{4.14} is at most
+\(C\Lambda^C/e\) per unit correction. On the fixed pulse support
+the cost is at most \(C\Lambda^C\) for the fields using the local
+\(b,z\), because \(R\) is bounded below there.
+
+\subsubsection*{The height}
+
+With \(T=\partial_t+1/2\), the first correction equation is
+\[
+ (T+1)Y+Y''-2d(B-A_0)/s=G.
+\]
+Its datum at zero correction is
+\[
+ G^0=\epsilon^{-1}[-E_p+2b_p c L/s-2b_p L'] .
+\]
+This has \(\mathcal G\) norm \(\lesssim_*\lambda^4/n\), by
+\eqn{4.12}--\eqn{4.13} and the support of \(b_p\). In the products one can use
+the time weight on \(b_p\). The rest of \(G\), divided by two, is
+\[
+ \begin{aligned}
+ &(B-A_0)c(z_p+L-dc)/s-B(z_p'+L'+ds)-A_0(y_p+w-ds)\\
+ &\quad + b_p cY'/s-b_pY''
+       +\epsilon[(B-A_0)cY'/s-BY''-A_0Y].
+ \end{aligned}                                                   \eqtag{4.15}
+\]
+The Lipschitz norm of \eqn{4.15} into the data space is
+\(\lesssim_*\delta\). For the first product use
+\(R^2(B-A_0)/s\in\mathcal J\) and
+\(R^{-1}\mathcal J=\mathcal G\) with \eqn{4.13}. For the second use
+\(RB\in\mathcal A\) and \(z_p'\in\mathcal J\) with small norm by
+its support. The scalar \(A_0\) is controlled in \(\mathcal A_1\)
+and also satisfies \(|A_0|_0\lesssim_* r_*/e\) by the trace
+of \(RB\). The same products treat the quadratic terms using
+\(|Y'/R|_0+|B|_0\lesssim_* r_*/e\). All displayed estimates specify
+actual summands of the split spaces.
+
+\subsubsection*{Flux and mass}
+
+Put \(C=M/[D(s^2+z^2)]\). Subtract the exact middle identity
+for the pulse. The datum for \([s^2(B-A_0)]'=(s^2/M)(U+J)\) is
+\[
+ J=(C-1)U+\epsilon^{-1} I_p
+       \left[C-\frac{M}{D_p(s^2+z_p^2)}\right].               \eqtag{4.16}
+\]
+The second product is taken only on the fixed interior support.
+There the bracket has type-zero norm
+\(\lesssim_*\lambda^3/n+r_*\) and Lipschitz bound \(\lesssim_*1\).
+Use the time weight on \(I_p\). By \eqn{4.12} and \eqn{4.14}, \(J\) has
+\(\mathcal J\) norm at zero \(\lesssim_*\lambda^4/n\)
+and Lipschitz norm \(\lesssim_*\delta\).
+
+The last equation is \(U'=T(MB+2dcY'+P)\), where
+\[
+ P=\epsilon^{-1}
+ [D(s^2+z^2)-D_p(s^2+z_p^2)-d_\infty^2 c^2-P_p]
+        -MB-2dcY'.                                          \eqtag{4.17}
+\]
+This uses \eqn{4.6} and the fact that the subtracted harmonic square
+is independent of time. At zero correction, subtract the fixed
+datum \(W_s\) of \eqn{4.11}. Setting \(L_e=b_1'+b_2'\), the remainder is
+\[
+ \epsilon^{-1}\big[2D_p z_p L+(D_p-1)L^2+
+                         2Z L_e+L_e^2-P_p\big] .
+\]
+After division by \(R\) it has type-zero norm
+\(\lesssim_*\lambda^4/n\). For the two interior terms use
+\eqn{4.12}--\eqn{4.13}. For the other products \eqn{4.9}--\eqn{4.10} give
+\[
+ |L_e/R|_0\lesssim_* n^{-0.42},\qquad
+ |L_e|_0\lesssim_* n^{-0.615},\qquad |Z|_0\lesssim_* n^{-0.78}.
+\]
+In particular \(L_e^2/R\) costs only \(n^{-1.035}\) up to logarithms.
+This is the useful consequence of separating the height and width
+of the lifted ends. There is no need to solve a nonlinear equation
+on a singular double strand.
+
+For arbitrary variations within the ball the derivative of \eqn{4.17} is
+\[
+   [(s^2+z^2)/D-M]\dot B+2(Dz-dc)\dot Y'.
+\]
+After division by \(R\) the bound is
+\(C\Lambda^C\delta(|R\dot B|_0+|\dot Y'|_0)\) by \eqn{4.14}.
+The fixed slow input \(W_s\) is handled before weighting by \(1/R\).
+Indeed use \eqn{3.9} with \(W_0=W_s\), and correct
+the induced middle datum by the bounded right inverse there.
+This solves the linear problem with the single mass input \(W_s\)
+at cost \(O(\Lambda^C n^{-1.10})\).
+
+\subsubsection*{Completion and simplicity}
+
+Apply the right inverse of \sref{3} to \(G,J,P-W_s\)
+and add that fixed solution. This is a contraction on the stated
+ball. Its norm at the origin is \(O(\Lambda^C\lambda^4/n)=o(r_*)\),
+and its Lipschitz constant is \(O(\Lambda^C\delta)=o(1)\).
+The spaces are complete by the weighted supremum norms of the
+Fourier densities. The spatial derivative identities, continuous
+quotients, and equalities to the sums of split fields are closed,
+by uniform Fourier convergence for fixed \(n\).
+The limit solves \eqn{2.1} on \(t\le0\). The Fourier bounds
+give every fixed required number of time derivatives if \(K\)
+was chosen large enough. For spatial regularity use
+\[
+ I'=\partial_t[D(s^2+z^2)],\qquad
+ b'=I/[D(s^2+z^2)]-2c(b-a)/s .
+\]
+Compute the first derivative of \(b\) from continuous fields, then
+differentiate the primitive formula \eqn{2.9} for its quotient.
+Solve the height equation for \(y''\) by division by \(D^2\).
+Iteration with mixed derivatives loses at most one available time
+derivative per step. Reflection across the ends of \(Q\) preserves the
+equations, since \(I=y'=0\) there and \(b'=0\). The iteration thus
+applies on the whole circle.
+
+In these arguments \(D>0\) and \(1+2a>1/2\) by \eqn{4.14}.
+At a turn \(z(t,0)=d(t)+\epsilon Y'(t,0)\ge e-C\Lambda r_*>0\),
+with the opposite sign at \(\pi\) by reflection. Thus the material
+curve is regular. Since \(y,y'\) are bounded and
+\(\mathcal A(t)\le\exp(t/2)\), its diameter, length and maximum
+distance from zero tend to zero at minus infinity.
+
+At time zero, \eqn{4.7} and the three added heights give \eqn{4.1} with
+\(C_n=\langle k\rangle/(2n)-\langle l\rangle\). The fast correction
+\(Y_1(0,\cdot)/n^2\) has fixed derivatives \(O(\lambda/n^2)\).
+The remaining height and slope errors are \(O(\Lambda r_*)\).
+The second derivative error is \(O(\Lambda^C(n+1/e)r_*)\) by
+\(\int\mu E\le C n\) and the split \(\mathcal G\). This yields \eqn{4.2}.
+
+Finally, only \(q,-q\) can give distinct points of a period with
+the same horizontal coordinate. All heights except \(u,\epsilon Y\)
+are even. For \(0<q<\pi\) the first gives a difference at least
+\(2e\sin q\), and the absolute contribution of the second is at
+most \(C\Lambda r_*\min(q,\pi-q)\) by integrating its derivative.
+Thus the phase curves are simple.
+
+\subsubsection*{A check on the powers}
+
+The following is a summary of the strict inequalities used in the
+correction. All costs may be multiplied by fixed powers of
+\(1+\log n\). First,
+\[
+ m^2D_*^2=O(n^{-1.10}),\qquad
+  \frac{H^2}{n^2\rho^3}=n^{-1.035},\qquad
+  \frac{H\rho}{n}=n^{-1.005}.
+\]
+These control the time derivative of the extra mass, the square of
+the lift slope in the weighted mass norm, and the mean removed from
+the lift. Each is \(o(\lambda^4/n)\). The remaining smallness follows
+from
+\[
+        \lambda^4/n\ll r_*=\lambda^{15/4}/n
+                     \ll e=\lambda^{7/2}/n\ll\lambda^3/n,
+\]
+where each ratio to the next quantity tends to zero. Thus one and
+the same choice leaves room for the fixed point, for separation of
+the strands, and for the cubic height gain. In the ordinary stage
+\(H\) itself must dominate the distance a tip can travel. That is
+why the small integral of the lift is as important as its large
+value at a turn.
+
+\clearpage
+\section{Continuation in the equal-speed gauge}\label{s:5}
+
+We give some existence details to specify the continuation used here.
+On a closed curve, or a single translation period of fixed displacement, use \(x\) of period \(2\pi\) in the equal-speed
+gauge. Write \(ds=\rho\,dx,\ dt_{\rm phys}=\rho^4\,d\sigma\),
+\(K=\theta_x,\ f=K_{xx}+K^3/2,\ h=\langle K f\rangle\).
+If \(\mathcal D\) is the mean-zero periodic primitive annihilating the
+constant mode, put
+\(U=-K K_x+\mathcal D(K_x^2-K^4/2)\). The equations
+\[
+ \theta_\sigma=-f_x+UK,\qquad \rho_\sigma=h\rho,\qquad
+ X_\sigma=\rho(-fN+UT)
+\]
+are compatible by differentiation, since \(U_x=h-Kf\).
+In particular \(X_x=\rho T\) and displacement is conserved.
+The equation for \(K\) in its cubic and quintic spatial form is
+\[
+ K_\sigma=-K_{xxxx}-\tfrac56(K^3)_{xx}
+        +\partial_x[K\mathcal D(K_x^2-K^4/2)].                  \eqtag{5.1}
+\]
+A lift of the angle, \(\rho\) and the position can be recovered by the
+preceding equations. We include a direct continuation argument.
+
+For initial curvature coordinate \(K_0\in L^2\), use the norm
+\(\sup_{0<\sigma\le a}(\|K\|_2+\sigma^{1/4}\|K_x\|_2)\),
+with \(a\le1\). On a ball of radius \(D\), the spatial supremum
+is at most \(C D\sigma^{-1/8}\) by one dimensional interpolation.
+The \(L^2\) norms of \(K^3\) and the primitive product inside the
+last derivative of \eqn{5.1} are therefore at most
+\(C_D\sigma^{-1/4}\) and \(C_D\sigma^{-1/2}\), respectively,
+using \(\|\mathcal Dg\|_\infty\le C\|g\|_1\).
+Differences obey the same bounds times the difference norm on this
+ball. The biharmonic heat operator at age \(r\le1\) gains \(j\)
+derivatives with \(L^2\) bound \(C_j r^{-j/4}\) by Fourier series.
+Thus the two Duhamel terms have norms and Lipschitz bounds
+\(C_D a^{1/4}\). For one output derivative the two integrals before
+the time weight have exponents \((3/4,1/4)\) and \((1/2,1/2)\)
+in age and input time. Contraction gives continuation for an
+interval depending only on \(\|K_0\|_2\). The solution is smooth
+for positive time. Indeed on a compact interior interval it is
+bounded in \(H^1\). For \(K\in H^1\) the cubic belongs to \(H^1\)
+and the primitive product to \(L^2\), so Duhamel gains \(H^2\)
+on a smaller interior interval by integrable kernels. For integer
+\(j\ge2\), \(K\in H^j\) gives a cubic and a primitive product in
+\(H^j\) by the algebra property. The same argument gains \(H^{j+1}\).
+The equation now gives all time derivatives. From \(H^j\) initial
+data with \(j\ge2\) one can instead start by contraction directly in
+continuous \(H^j\) with the same integrable kernels, giving continuity
+to zero. Uniqueness follows by these contractions and covering compact
+intervals. Reparametrization to equal speed with mean-zero tangential
+gauge is obtained by arclength followed by a time-dependent shift,
+so a classical solution agrees geometrically with this continuation.
+
+For a closed curve these statements give global existence. Indeed
+write \(E=\frac12\int k^2\,ds\), \(D=\int F^2\,ds\), and let
+\(L\) be the length. The energy identity \(E'=-D\) in physical
+time and \(|L'|\le\sqrt{2ED}\) give an upper bound for \(L\)
+on each bounded time interval. The lower bound \(2EL\ge1\) follows
+from \(\int |k|\,ds\ge1\), since some tangent must have nonpositive
+scalar product with the starting tangent. Thus \(\rho=L/(2\pi)\)
+is bounded above and below, and \(\|K\|_2^2=2\rho E\) with the
+unnormalized integral. The local result continues the solution. The
+mean of \(K\) is the turning number and need not vanish. On a period
+with nonzero displacement the length lower bound follows directly
+from that displacement. The upper bound on compact times is unchanged.
+All geometric identities can first be applied to positive times, then
+extended to the initial slice by continuity for the finite high
+regularity used here.
+
+For the law with added normal speed \(\gamma k\) the same local
+uniqueness and positive-time regularity hold for smooth data.
+Replace \(f\) by \(f-\gamma\rho^2K\) and \(U\) by
+\(U+\gamma\rho^2\mathcal D(K^2)\), using the modified \(h\).
+This adds
+\(\gamma\rho^2(K_{xx}+\partial_x[K\mathcal D(K^2)])\)
+to the curvature equation. In the continuous \(H^j\) argument
+for \(j\ge2\) solve also for the scalar \(\rho\).
+Its right side is locally Lipschitz by integration by parts
+in \(\langle K K_{xx}\rangle\). The new terms require at most
+two derivatives of smoothing, so the contraction and subsequent
+regularity argument persist. We use this only on fixed compact
+times of existence given by a comparison argument.
+
+\clearpage
+\section{The ordinary periodic graph}\label{s:6}
+
+The sign needed for migration is decided by one more scalar
+calculation. Start ordinary free elastic flow on a periodic graph
+with
+\[
+                    v(0,x)=\lambda\psi(x),\qquad
+                    \psi(x)=\cos x-\cos(2x).                 \eqtag{6.1}
+\]
+In this calculation \(s\ge0\) denotes time. Let \(P_*\) remove
+the spatial mean. We may use any fixed absolute Fourier weight
+\(e^{\sigma|k|}\), \(\sigma>0\).
+
+For \(q=(1+v_x^2)^{1/2}\), the graph free elastic flow is
+\[
+ v_s+v_{xxxx}=
+ \partial_x^2[(1-q^{-4})v_{xx}]
+ -\partial_x[v_x q^{-6}v_{xx}^2]-\tfrac12 q^{-8}v_{xx}^3 .
+                                                                    \eqtag{6.2}
+\]
+
+Indeed \(k=v_{xx}q^{-3}\), \(\partial_{\rm arc}=q^{-1}\partial_x\),
+and \(v_s=-q(\partial_{\rm arc}^2 k+k^3/2)\). This also verifies the
+sign of the cubic contribution to the mean.
+
+For completeness solve \eqn{6.2} on \(s\ge0\) on the nonconstant modes
+by Duhamel with kernel \(e^{-n^4(s-v)}\) for \(v\le s\). Use
+\(\sum_{n\ne0} n^4 e^{\sigma|n|}\sup_{s\ge0}e^{s/2}|v_n(s)|\)
+as norm. The forcing space uses the same weights without \(n^4\)
+and includes the zero mode. Expanding the displayed spatial
+derivatives in \eqn{6.2} involves derivatives of \(v\) of orders one
+through four. Each is bounded in the forcing norm. The right hand
+side is analytic near zero and begins at degree three, so on a
+ball of radius \(d\) it has norm \(O(d^3)\) and Lipschitz constant
+\(O(d^2)\). Since \(n^4/(n^4-1/2)\le2\), contraction gives a smooth solution for all \(s\ge0\) and
+\[
+ P_*v=\lambda(e^{-s}\cos x-e^{-16s}\cos 2x)+O(\lambda^3)
+\]
+in this norm. The mean is obtained by integration of
+\(-\tfrac12\langle q^{-8}v_{xx}^3\rangle_x\), and converges. Using
+\(\langle\cos^2 x\cos(2x)\rangle=1/4\) gives
+\[
+ \frac{d}{ds}\langle v\rangle_x=
+       -\tfrac32\lambda^3e^{-18s}
+           +O(\lambda^5e^{-s/2}),\qquad
+ \lim_{s\to\infty}\langle v\rangle_x=-\frac1{12}\lambda^3+O(\lambda^5).         \eqtag{6.3}
+\]
+
+We will write \(v_b\) for the corresponding solution with \(\lambda\)
+replaced by \(\lambda b\), \(0\le b\le1\). Uniformly in this range
+the nonconstant harmonics and their required fixed derivatives in
+space, time and \(b\) are \(O(\lambda e^{-s/2})\) in a smaller
+strip. The mean and its \(b\)-derivatives are uniformly bounded,
+and all its positive time derivatives decay at the same exponential
+rate. Indeed the contraction works on a larger fixed complex disk
+in \(b\), so one can use Cauchy's formula. For time derivatives use
+the equation with finitely many reductions of strip width. In
+particular
+\[
+    \min_x v_b(s,x)\ge-(\lambda b)^3/12
+                   -C\lambda^5-C\lambda e^{-s/2}.             \eqtag{6.4}
+\]
+The limiting mean has the opposite sign and half the size of the
+leading mean in \eqn{4.5}.
+
+\subsection{The factor of two for general waves}
+
+The ratio in the two cubic mean formulas holds for every smooth
+periodic wave. We give a proof in physical space. Fix a real smooth
+mean-zero profile \(\psi\) and use it in both mean calculations.
+Write \(P_3\) for the cubic Taylor coefficient of the first mean
+in \eqn{4.5} and \(Q_3\) for that of the ordinary limiting mean.
+The contraction proofs above apply with any sufficiently high
+finite polynomial Fourier weight, using smoothness of \(\psi\).
+Then
+\[
+                          P_3=-2Q_3 .                         \eqtag{6.5}
+\]
+
+To see this, let \(p(t,x)\) be the heat evolution of \(\psi\) at
+age \(t\ge0\), so the earlier cell time is \(r=-t\).
+Write \(z=p_x\), and let \(v\) be the decaying second coefficient
+of the density \(V\) at the same age. Then
+\[
+ z_t=z_{xx},\quad v_t=-v_{xx}+(z^2)_{xx},\quad
+ A(t)=\langle v p_{xx}\rangle,\qquad
+ P_3=-2\int_0^\infty A(t)\,dt .
+\]
+Here \(\langle z^2p_{xx}\rangle=0\) by periodicity.
+Differentiation cancels the two linear second derivatives by
+integration by parts. The remaining product gives
+\[
+      A'(t)=\langle (z^2)_{xx} z_x\rangle
+            =\langle z_x^3\rangle .                           \eqtag{6.6}
+\]
+Indeed \(2z z_x z_{xx}=(z z_x^2)_x-z_x^3\).
+
+Evolve \(p_{xx}\) also by the biharmonic heat equation in a second
+time \(s\ge0\), and put
+\[
+ u(t,s)=e^{-s\partial_x^4}e^{t\partial_x^2}\psi'',\qquad
+ J(t,s)=\langle u(t,s)^3\rangle .
+\]
+Thus \(u_t=u_{xx}\) and \(u_s=-u_{xxxx}\).
+Twice integrating by parts gives
+\[
+ \langle u^2 u_{xxxx}\rangle=2\langle u u_{xx}^2\rangle ,
+ \qquad  J_{tt}+2J_s=0 .                                     \eqtag{6.7}
+\]
+Indeed the remaining integral is a multiple of
+\(\langle u_x^2 u_{xx}\rangle=0\). Introduce the ordinary mean
+coefficient at heat age \(t\),
+\[
+ Q(t)=-\tfrac12\int_0^\infty J(t,s)\,ds,\qquad Q_3=Q(0).
+\]
+All required derivatives of \(u\) are \(O(e^{-t-s})\) by the
+absolutely convergent Fourier series. The decaying density
+coefficient is bounded by the cell inverse. Thus differentiation
+and integration at infinity are justified. By \eqn{6.6}--\eqn{6.7},
+\(Q''(t)=-J(t,0)=-A'(t)\). Both \(Q'\) and \(A\) vanish at
+infinity, so \(A=-Q'\). This proves \eqn{6.5}.
+
+\subsubsection*{Frequency interpretation}
+
+For Fourier coefficients \(\psi_j\) in the convention
+\(\psi=\sum_j\psi_j e^{ijx}\), direct time integration gives
+\[
+ Q_3=\sum_{\substack{a+b+c=0\\(a,b,c)\ne(0,0,0)}}
+    \frac{(abc)^2}{(a^2+b^2+c^2)^2}\,\psi_a\psi_b\psi_c.       \eqtag{6.8}
+\]
+In fact \(2(a^4+b^4+c^4)=(a^2+b^2+c^2)^2\) under the displayed
+constraint. The sum is over ordered triples. It is absolutely
+convergent, for example by the weighted absolute Fourier sum with
+two powers on each coefficient. The weight in \eqn{6.8} is nonnegative.
+A single cosine gives zero. For \(\cos x-\cos(2x)\) the six
+permutations and signs of \((1,1,-2)\) contribute a total of
+\(-1/12\). This explains the sign choice without solving a coupled
+evolution numerically.
+
+More generally the cubic functional is continuous in that weighted
+norm. Nonvanishing is open and dense among real smooth mean-zero
+profiles, also in the even subspace. Adding a small real multiple
+of the two-cosine example gives a polynomial with nonzero leading
+coefficient, so only finitely many multipliers can give zero.
+For the closed construction one may take any fixed even smooth
+profile with \(Q_3<0\). Replace \(1/6\) by \(-2Q_3\) and the
+ordinary cubic coefficient by \(Q_3\). The cutoff and all powers
+in the error estimates stay unchanged.
+
+\newpage
+\subsection{Two sharp choices at cubic order}
+
+Consider first an arbitrary finite sum of real modes, indexed by
+\(i\). Set
+\[
+ \psi(x)=\sum_i a_i\cos(k_i x+\theta_i),\quad
+ k_i\in\{1,2,\ldots\},\quad
+ H_i(t,s)=a_i e^{-k_i^2t-k_i^4s},\quad \varphi_i=k_ix+\theta_i .
+\]
+Repeated frequencies are allowed. For direct verification,
+\(u=-\sum_i k_i^2 H_i\cos\varphi_i\) and
+\(z=-\sum_i k_i H_i(t,0)\sin\varphi_i\).
+An explicit density correction is
+\[
+ \begin{aligned}
+ W_{ij}(h)&=\frac{h^2}{k_i^2+k_j^2+h^2},\\
+ v&=\sum_{i,j}\frac{k_i k_j H_i(t,0) H_j(t,0)}2
+ \big[W_{ij}(k_i-k_j)\cos(\varphi_i-\varphi_j)\\
+ &\hspace{44mm}-W_{ij}(k_i+k_j)\cos(\varphi_i+\varphi_j)\big].
+ \end{aligned}
+\]
+Indeed applying \(\partial_t+\partial_x^2\) gives
+\(\partial_x^2(z^2)\), including when \(k_i=k_j\).
+Put \(R_{ijl}=\mathbf 1_{k_i+k_j=k_l}\cos(\theta_i+\theta_j-\theta_l)\).
+By the product of three cosines and integration in \(s\),
+\[
+ Q_3=\sum_{i,j,l}
+ \frac{(k_ik_jk_l)^2a_i a_j a_l}
+      {8(k_i^4+k_j^4+k_l^4)}(R_{ijl}+R_{jli}+R_{lij}).       \eqtag{6.9}
+\]
+In particular for \(a\cos(kx+\alpha)+b\cos(2kx+\beta)\),
+\[
+               Q_3=k^2a^2b\cos(2\alpha-\beta)/12 .
+\]
+At fixed frequencies and amplitude moduli, the largest possible
+\(Q_3\) is attained by taking all amplitudes nonnegative and
+\(\theta_i=k_i\delta\) for any common \(\delta\). Every active cosine
+of a phase difference then equals one. The triangle inequality gives
+the sharp bound on \(|Q_3|\) as well. Reversing all amplitudes attains
+the minimum. The same argument applies to absolutely convergent
+weighted series by truncation.
+
+Second, let \(w\) be the continuous envelope of the local cubic
+change. In the construction \(w(q)=\sin q\,d_1(q)^3\). Among continuous
+corrections \(g\) with \(\langle g\rangle=0\),
+\[
+ \max_g\min_q \big[(P_3+Q_3)w(q)+g(q)\big]=-Q_3\langle w\rangle,
+ \qquad
+ g_{\mathrm{opt}}=\tfrac{P_3}{2}(\langle w\rangle-w).          \eqtag{6.10}
+\]
+The mean bounds the minimum, and this choice makes the sum constant.
+Equality forces constancy by continuity, so the correction is unique.
+When \(Q_3<0\), positivity of the mean of \(w\) is necessary and
+sufficient for a strictly positive cubic floor. Any continuous
+nonnegative \(w\) positive at some point already suffices.
+The construction realizes this shift to leading order by a linear
+heat evolution. The next section controls the higher order errors.
+
+\clearpage
+\section{Keeping the two ends above the middle}\label{s:7}
+
+At the terminal phase curve of \eqn{4.1},
+multiply all lengths by \(n\) and ordinary times by \(n^4\). We start
+ordinary closed free elastic flow at this curve. In these units a turn
+may have radius comparable to \(n^{-0.56}\). We show that it cannot
+move far enough to use up a height \(H=n^{0.19}\) by the time
+\[
+                       S=10\kappa\log n .
+\]
+We do not estimate the speed at a fixed material label.
+Use the equal-speed continuation proved above, changing to the pure
+normal gauge by a tangential reparametrization. Write \(s\) for arclength, \(T,N\) for the unit frame,
+\(K\) for signed curvature and \(F=K_{ss}+K^3/2\). We have \(X_t=-FN\). Put
+\(E_U=\frac12\int_{X\in U}K^2\,ds,\ D_U=\int_{X\in U}F^2\,ds\),
+counting all arcs and repetitions. Without a subscript we take the whole
+period. Throughout this proof \(E'=-D\). Constants are uniform on the time interval specified below.
+
+\subsection{Two elementary local estimates}
+
+Let \(w\) be a positive smooth weight on the Euclidean plane, and suppose
+\(|\nabla w|\le C_0 a w,\ |\nabla^2 w|\le C_0 a^2 w\) for \(0<a\le1\).
+For \(b=0\) or \(b=a^2\) put
+\[
+ P(t)=\int w(X)(K^2/2+b)\,ds .
+\]
+Then, with \(c>0\),
+\[
+ P'+c\int wF^2\,ds
+ \le C\int w(a^4+a^2 K^2)(K^2/2+b)\,ds.                    \eqtag{7.1}
+\]
+In fact \((ds)_t=K F ds\) and
+\(\partial_t(K^2\,ds/2)=(-F^2+\partial_s(K_s F-K F_s))\,ds\).
+Integrating twice by parts gives
+\[
+ P'=\int\{-wF^2-F[2w_s K_s+w_{ss}K+
+       (\nabla w\cdot N)(K^2/2+b)-bwK]\}\,ds.
+\]
+Here \(w_{ss}=\nabla^2w(T,T)+K\nabla w\cdot N\).
+Young's inequality leaves only \(Ca^2\int w K_s^2\) in addition to the
+terms in \eqn{7.1} and a negative multiple of the weighted dissipation. Use
+\[
+ \int w K_s^2=\int w(K^4/2-KF)-\int w_s KK_s
+\]
+and Young's inequality, absorbing first half of the left side, then an
+arbitrarily small multiple of the dissipation. This proves \eqn{7.1}.
+Both the pure bending case and the weighted length term will be useful.
+
+The following interior stress estimate holds at any point in a region
+containing the image of a one-sided arc of length \(l>0\) from the point.
+If the arc repeats its period, use the separate closed estimate below.
+With \(e,d\) the energy and dissipation on an unrepeated arc, one has
+\[
+ |K(0)|^6\le C\{ed+(e/l)^3+l^{-6}\}.                         \eqtag{7.2}
+\]
+For a complete closed curve \(M^6\le C E D\) with \(M=\max|K|\).
+Here are direct proofs. The stress \(V=K^2T/2+K_s N\) has \(V_s=FN\).
+Write \(v=|V(0)|>0,\ R=\min(l,v^2/(16d))\), using infinity for a zero
+denominator. On \([0,R]\) stress stays between \(3v/4\) and \(5v/4\).
+In particular \(|K|\le2\sqrt v,\ |K_s|\le 2v\).
+When \(R\ge 1/\sqrt v\), every interval of length \(1/\sqrt v\)
+contains a point with \(|K|\ge\sqrt v/8\). Otherwise \(K_s\) has
+constant sign and absolute value at least \(v/2\) throughout it.
+The derivative bound now gives \(e\ge c v R\) by partition into complete
+intervals. Thus \(v^3\le C ed\) or \(v\le C e/l\).
+When \(R<1/\sqrt v\), the choice \(R=l\) gives \(v<l^{-2}\).
+In the remaining case put \(m=|K(0)|\le2\sqrt v\). The derivative
+bound on \([0,R]\) gives \(e\ge c m^2\min(R,m/v)\).
+If the minimum is \(R\) then \(ed\ge c m^2v^2\). Otherwise
+\(d>v^{5/2}/16\) gives \(ed\ge c m^3 v^{3/2}\). Both imply \eqn{7.2}.
+
+For a closed curve apply this argument at a maximum, where \(v=M^2/2\).
+To rule out nearly constant stress on the whole period, use
+\(V\cdot T=K^2/2\) and \(\int K_s^2=\int (K^4/2-KF)\). They imply
+\[
+ (v-\sqrt{LD})_+^2 L\le\int |V|^2
+        \le 3 M^2 E/2+\sqrt{2 E D},
+ \qquad E\le L\sqrt{LD}.
+\]
+Also \(ML\ge1\), since the unit tangent must have nonpositive
+projection onto its starting direction somewhere. Consequently
+\(\sqrt{LD}\ge c v\) for a numerical \(c>0\). In the argument for
+\eqn{7.2} take \(R=c^2 v^2/(16D)\le L\), with \(c\le 1\).
+There is then no alternative involving \(l\). This proves the closed
+estimate. In particular
+\[
+ \int_0^S M^2\,dt\le C S^{2/3} E(0)^{2/3}.                        \eqtag{7.3}
+\]
+
+\subsection{The shape at the switch}
+
+The initial curve has \(x=n\cos q\) and height
+\[
+ n C_n+k(q)/2+\lambda\sin q\,d_1(q)\psi(nq)+
+     H\chi((n-|x|)/W)+j(q),\qquad j=n(u_n+g_n).
+\]
+The preceding construction gives
+\[
+ |j|\le C\lambda^{7/2},\qquad
+ |j'|/n\le C D_*,\quad |j''|/n\le C,\quad
+             |j'(0)|/n,\ |j'(\pi)|/n\ge D_*/2 .
+\]
+Here primes refer to \(q\). In this section put \(s_0=\sin q\),
+\(c_q=\cos q\) and \(z=j'/n\), reserving \(s\) for arclength.
+Within \(n-|x|\le W/2\), the other pieces of the height are
+constant. Thus
+\[
+ s_0^2+z^2\ge c(s_0^2+D_*^2),\qquad
+ |c_qz-s_0 z'|\le C(D_*+|s_0|).
+\]
+For the first bound use the derivative at the tip on
+\(|s_0|\le c_1 D_*\) with \(c_1\) sufficiently small, and use
+\(s_0^2\) elsewhere. The energy of these two caps is at most
+\[
+ \frac Cn\int_0^\infty \frac{(D_*+v)^2}{(v^2+D_*^2)^{5/2}}\,dv
+                        \le C n^{0.56}.                       \eqtag{7.4}
+\]
+
+For \(n-|x|\ge W/2\) the two sheets are graphs, and on each
+\[
+ |j_x|\le CD_*/|s_0|\le C n^{-0.585},\qquad
+ |j_{xx}|\le C/(n s_0^2)\le C n^{-0.61}.
+\]
+Indeed \(|s_0|\ge c\rho\), \(D_*=o(\rho)\), and
+\(\partial_x=-(ns_0)^{-1}\partial_q\). The lift has spatial
+derivatives of order \(i\ge1\) bounded by \(C_i H/W^i\).
+The slow profile \(k\) and pulses have bounded derivatives through each fixed order because
+their support stays away from the turns. It follows that
+\(E(0)+L(0)=O(n)\). For some fixed small \(c_0>0\) the pulses vanish
+on \(B_0=\{|x|\ge(1-4c_0)n\}\), so \(E_{B_0}(0)=O(n^{0.56})\).
+On the two collars \(||x|-R|\le W/3,\ R=n-W\), the lift is constant.
+The initial energy on the collars is \(O(n^{-0.61})\) and the
+slopes there are \(O(n^{-0.585})\). Initial heights on
+\(|x|\ge R-2H\) exceed \(H/2\).
+
+\subsection{Propagation from the caps}
+
+For a closed set \(B\) take a smooth weight comparable to
+\(\exp(-a\,{\rm dist}(X,B))\) satisfying the hypotheses of \eqn{7.1}.
+For instance smooth the distance by a unit-mass mollifier supported
+on radius \(1/a\) and exponentiate. Smoothing changes the exponent by
+at most one. Differentiating the Lipschitz function once and the
+mollifier once gives the Hessian bound.
+
+Write \(\Lambda=1+\log n\). By the length and energy identities,
+\(L(t)\le C\Lambda n\) up to time \(S\), and \eqn{7.3} gives
+\(\int_0^S\max|K|^2\,dt\le C\Lambda n^{2/3}\).
+First use \(B=\{|x|\ge(1-3c_0)n\}\), \(b=0\) and
+\(a=n^{-1/3}/\Lambda\) in \eqn{7.1}. Grönwall has bounded exponent.
+The weighted initial energy outside \(B_0\) is exponentially small.
+Consequently
+\[
+       \sup_t E_B(t)+\int_0^S D_B\,dt\le C n^{0.56}.
+\]
+From any point of \(B_1=\{|x|\ge(1-2c_0)n\}\) an arc of
+length \(c_0 n\) stays in \(B\). If this exceeds a period, the
+whole curve lies in \(B\). Apply \eqn{7.2} or the closed estimate,
+then integrate its cube root, to obtain
+\[
+       \int_0^S\sup_{X\in B_1}|K|^2\,dt
+                    \le C\Lambda n^{1.12/3}.
+\]
+The supremum over the empty region is taken to be zero.
+
+Now take \(a=n^{-0.188}\) and any closed target in
+\(\{|x|\ge(1-c_0)n\}\). Outside \(B_1\) the contribution to the
+right side of \eqn{7.1} has time integral bounded by a polynomial in \(n\)
+times \(e^{-a c_0 n}\), by the global bounds. On \(B_1\) the
+Grönwall exponent is bounded because \(2(0.188)>1.12/3\).
+Taking \(b=0\) with target \(||x|-R|\le W/4\) gives
+\[
+  \sup_{0\le t\le S}E_{\rm target}(t)+
+           \int_0^S D_{\rm target}\,dt\le C n^{-0.61}.
+                                                                  \eqtag{7.5}
+\]
+Indeed the initial energy on the larger collars has this bound,
+and \(aW\) grows as a positive power of \(n\).
+
+Take a single point on the moving curve in the target end regions
+as the target set, with \(b=a^2\). If the distance of this point
+from the initial image is \(r\), the weighted bound gives
+\(P(t)\le C n e^{-ar}+O(n^{-10})\).
+On the other hand \(L(t)\ge c/n\) by \(2 E L\ge1\).
+An arc of length \(c'/n\) starting at the point at time \(t\)
+contributes at least \(c''a^2/n\) to \(P(t)\). Thus
+\(r\le C n^{0.188}\Lambda=o(H)\). In particular every point
+with \(|x|\ge R\) stays above \(H/3\) throughout the interval.
+
+\subsection{The number of graphs at the cuts}
+
+Cover the smaller strips \(||x|-R|\le W/5\) by intervals of
+width two. For a smooth cutoff \(\phi(x)\) equal to one on a
+unit enlargement of such an interval and supported within ten
+units of its center, \(0\le\phi\le1,\ |\phi'|\le C\sqrt{\phi}\),
+put \(l=\int\phi\,ds\). The length identity gives
+\[
+ |l'|\le C\sqrt{D_{\rm target}}(\sqrt{l}+\sqrt{E_{\rm target}}).
+\]
+Thus \(l=O(1)\) by \eqn{7.5} and the initial graphs. Also
+\[
+ \left|\frac{d}{dt}\int\phi T_2^2\,ds\right|
+ \le C\sqrt{D_{\rm target}}(\sqrt l+\sqrt{E_{\rm target}}),
+\]
+since \(T_t=-F_sN\) and we integrate the \(F_s\) term by parts.
+This gives \(\int\phi T_2^2\,ds=O(\Lambda n^{-0.305})\).
+A curve of length less than one through the smaller strips would lie
+entirely in the low energy region, contradicting \(2 E L\ge1\).
+On unit arcs starting there the tangent oscillates by
+\(O(n^{-0.305})\) by Cauchy--Schwarz. Hence pointwise
+\(|T_2|=O(\Lambda n^{-0.1525})\) on the smaller strips.
+
+The number of sheets over these strips stays two. The map to \((t,x)\)
+is a proper local diffeomorphism over closed substrips with open
+margins, including the one-sided statement at the two time faces.
+At fixed \(x\) follow both sheets continuously, even if they cross.
+Writing \(v\) for either graph, with frame chosen for positive
+horizontal tangent, gives
+\[
+         v_t=-\sqrt{1+v_x^2}F,\qquad K=v_{xx}(1+v_x^2)^{-3/2}.
+\]
+On intervals of length two within four units of either cut, \eqn{7.5}
+bounds the height change by \(O(\Lambda n^{-0.305})\) in \(L^2_x\),
+the second derivative by \(O(n^{-0.305})\) in \(L^2_x\), and the
+time derivative by \(O(n^{-0.305})\) in \(L^2_{t,x}\).
+These conclusions concern all passages of the parametrized curve.
+
+\subsection{Comparison with an ordinary periodic graph}
+
+On \([-R-4,R+4]\) mollify \(j\) as a function of \(x\) on each
+sheet separately, by a smooth probability density supported on
+\([-1,1]\). Call the result \(j_*\). By the bounds in Section~7.2
+its first through fourth derivatives and the error in position are
+\(O(n^{-0.585})\). Write \(Q=\arccos(x/n)\), \(s_+=\sin Q\).
+Use the trial graph on each sheet
+\[
+ V(t,x)=nC_n+k(Q)/2+s_+ v_{d_1(Q)}(t/s_+^4,nQ)
+                 +H\chi((n-|x|)/W)+j_*(x).
+\]
+Here \(v_b\) is the ordinary periodic solution just constructed.
+Extend the time-dependent part by zero off the support of \(d_1\).
+At time zero the two waves agree with both initial sheets by parity.
+The initial difference from each trial has \(H^2\) norm
+\(O(n^{-0.585})\) on each unit interval.
+
+The free graph equation has the form
+\[
+ v_t=-A(v_x)v_{xxxx}+B(v_x)v_{xx}v_{xxx}+C(v_x)v_{xx}^3,
+            \qquad A(p)=(1+p^2)^{-2}>0,                       \eqtag{7.6}
+\]
+with smooth coefficients. All first through fourth spatial derivatives
+of the trials are bounded. Within four units of either cut they are
+\(O(n^{-0.585})\), with zero time derivative. On the pulse support
+a slow differentiation costs \(1/n\), while the fast derivative is
+\(-s_+^{-1}\partial_\theta\). By scaling and reflection the fast
+evolution alone solves \eqn{7.6}. Slow derivatives of the clock give
+powers of \(t/s_+^4\) accompanied by positive time derivatives, hence
+are harmless by exponential decay. The lift vanishes on this support. The spatial derivatives of \(k(Q)\) there cost \(O(1/n)\) or less.
+Elsewhere its second through fourth derivatives are
+\(O(H/W^2)=O(n^{-1.03})\), and the slope is bounded. Consequently
+the residual in \eqn{7.6} is \(O(n^{-1/2})\) everywhere.
+
+Continue
+while both sheets are graphs and the error \(u=v-V\) on every unit
+interval has \(H^2\) norm at most one. Use the cuts with the additional
+two-unit margins outside. The preceding section already gives smallness
+in these margins. The two labels are followed in time at fixed \(x\),
+even at a crossing of the two images. As long as the tangent does not
+become vertical this continuation is unambiguous. Bounded slope suffices
+to continue because the original closed solution is smooth and regular
+on its compact slab.
+
+For \(u_t+A(v_x)u_{xxxx}=G\), on each interval \(I\) of length between
+one and two we have for any \(\varepsilon>0\)
+\[
+ \int_I(|G|^2+|u_{xxx}|^2)\le
+ \varepsilon\int_I |u_{xxxx}|^2 + C_\varepsilon\int_I
+                 (u^2+u_x^2+u_{xx}^2)+C n^{-1}.                 \eqtag{7.7}
+\]
+Indeed the coefficient functions are bounded and Lipschitz on the
+slope range. In addition to the linear terms and the trial residual
+we have at most \(h^2,h^3,hh'\) for \(h=u_{xx}\). On such intervals
+\[
+ \|h\|_\infty\le C(\|h\|_2^{3/4}\|h''\|_2^{1/4}+\|h\|_2),
+\qquad
+ \|h'\|_2\le C(\|h\|_2^{1/2}\|h''\|_2^{1/2}+\|h\|_2).
+\]
+The standard one-dimensional interpolation inequalities here require
+no boundary conditions. The powers of \(\|h''\|_2\) after squaring are
+at most \(3/2\). Young's inequality gives \eqn{7.7}. In the outer margins,
+\(\int_0^S\int |u_t|^2=O(n^{-0.61})\), and the uniform spatial \(H^2\)
+norm is \(O(\Lambda n^{-0.1525})\) by Section~7.4 and the trial bounds. From \eqn{7.7}, \eqn{7.6} and the lower bound on \(A\) we get
+\(\int_0^S\int (|u_{xxxx}|^2+|u_{xxx}|^2)=O(\Lambda^3 n^{-0.305})\) there, by absorption.
+
+Take a weight \(\omega_p(x)=\exp(-\sqrt{1+(x-p)^2})\) with \(p\in[-R,R]\).
+Multiply by a smooth cutoff equal to one on \([-R,R]\) and vanishing
+outside the outer margins. Write the resulting weight as \(w\).
+Twice integrating by parts gives
+\[
+ \tfrac12\partial_t\int w u_{xx}^2
+ =\int (wu_{xxxx}+2w'u_{xxx}+w''u_{xx})u_t.
+\]
+Use also \(\tfrac12\partial_t\int w u^2=\int w u u_t\).
+In the central interval \(|w'|+|w''|\le Cw\), and the leading
+term is \(-w A |u_{xxxx}|^2\). The terms in the margins have total
+absolute integral \(O(\Lambda^3 n^{-0.305})\) by the previous bounds. Partition
+\([-R,R]\) into intervals of lengths in \([1,2]\). On each such interval the weight
+has bounded ratio of maximum to minimum, and the sum of their maxima
+is bounded independently of \(R,p\). Sum \eqn{7.7} with those weights,
+use the interpolation bound for \(u_x\) with \(u,u_{xx}\), and absorb
+the fourth derivatives. We obtain
+\[
+ \int w(u^2+u_{xx}^2)(t)\le
+      C\Lambda^3 n^{-0.305}+C_1\int_0^t\int w(u^2+u_{xx}^2).
+\]
+All bounds are uniform in \(p\) and up to the continuation time.
+
+Here the initial discrepancy and the time integral of the squared
+trial residual are smaller than the first term displayed. The
+constant \(C_1\) is independent of \(n,\kappa\), since only the
+uniform derivative and slope bounds, the weights and fixed
+interpolation constants enter it. Fix \(\kappa\) small enough that
+\(10 C_1\kappa<0.05\). Grönwall gives squared \(H^2\) error
+\(O(\Lambda^3 n^{-0.255})\) on every unit interval, by centering
+the weight there. Thus the \(C^1\) error is \(o(\lambda^3)\).
+This closes the continuation, since the slopes stay bounded and
+the two sheet counts in the margins were obtained independently.
+
+\subsection{Strict separation}
+
+Use \eqn{6.4} at each value
+\(b=d_1(Q)\), with \(s_+\le1\). The part of the height left in
+place cancels the leading loss pointwise,
+\[
+ \begin{aligned}
+ k(Q)/2+s_+v_b(S/s_+^4,nQ)
+ &\ge \lambda^3s_+b^3/12-\lambda^3s_+b^3/12\\
+ &\quad -C\lambda^5-C\lambda e^{-S/2}.
+ \end{aligned}
+\]
+Both terms on the left vanish off the pulse support.
+The last error is \(O(\lambda^6)\), the lift is nonnegative, and
+\(|j_*|=O(\lambda^{7/2})\). Using the value of \(C_n\) together
+with the much larger lower bound \(H/3\) at the ends gives
+\[
+ \boxed{\displaystyle
+   \min Y_{\rm ordinary}(S)\ge
+         \lambda^3(m_0/12+o(1))>0 .}                     \eqtag{7.8}
+\]
+This is a minimum over the entire image. Restoring the original scale
+divides the height by \(n\) and time by \(n^4\). We now fix one
+sufficiently large \(n\). The phase solution shrinks to the origin
+in its past, so every sufficiently early phase slice lies strictly
+below this ordinary slice.
+
+On a chosen compact phase interval relabel by a constant factor
+to obtain period \(2\pi\). If the old label is \(a=c_1 x\), the
+phase right side in \(x\) is \(c_1^{-2}\) times that in \(a\), so
+use \(t_{\rm old}=c_1^{-2}t_{\rm new}\) up to a shift. This gives
+the geometric input for the realization argument below. Up to this
+point there have been two different evolution laws. We still need a
+single free elastic flow approaching both observations.
+
+\clearpage
+\section{Realization of a closed phase trajectory}\label{s:8}
+
+For the rest of the construction we fix a smooth phase trajectory
+on a compact time interval. The large integer \(n\) used from now
+on is a new parameter, independent of the already fixed pulse count
+in the preceding sections. It counts periods of a microscopic wave.
+Likewise \(\kappa\) below is the fixed change of clock determined by
+this wave. The equations are in ordinary Euclidean coordinates.
+The realization result applies to immersed phase curves of any
+turning number.
+
+Let \(Y(a,t)\), of period \(2\pi\) in \(a\), be a family of sufficiently high finite regularity of
+closed immersed plane curves on \([-T,0]\) satisfying
+\[
+ Y_t=-|Y_a|^{-2}\partial_a\left(\frac{Y_a}{|Y_a|^2}\right)
+       =\frac{\overline{Y_{aa}}}{Y_a\overline{Y_a}^{\,3}} .      \eqtag{8.1}
+\]
+Regard the plane as complex for products. Write \(Z=Y_a,\ r=|Z|\). We assume \(\min r>0\) on the compact slab. No proximity to a
+straight strand is assumed. Let \(Y^+(a,s)\) be a regular
+free elastic flow for \(0\le s\le S\), beginning at \(Y(\cdot,0)\),
+in any smooth tangential gauge.
+
+\tagline{Realization statement.} For every \(\epsilon>0\), there is a
+single closed immersed planar free elastic flow with two positive
+time slices within Hausdorff error \(\epsilon\) of \(Y(\cdot,-T)\)
+and \(Y^+(\cdot,S)\), respectively. Both errors use the same placement
+of the images, with no independent translation of either slice.
+The family may be taken with the same turning number as \(Y\).
+
+One can use a phase trajectory and reference free solution with
+a sufficiently large fixed number of continuous derivatives throughout.
+For definiteness take 600 joint derivatives on the compact slab,
+using the high finite regularity of the previous construction.
+The proof uses derivatives only to make a finite number of absolute
+Fourier sums converge. We first give the cell geometry, then the two
+linear inverses and the short-time comparison, and finally construct
+the actual evolution. The proof will give uniform position comparison
+during the entire phase interval after a change of clock.
+
+\subsection{Stationary wave and Jacobi operator}
+
+Use \(T=X_x/|X_x|,\ N=iT\), identifying plane vectors with complex
+numbers when multiplying them. Write \(D_s=|X_x|^{-1}\partial_x\),
+\(k=D_s T\cdot N\), \(F=D_s^2 k+k^3/2\), and
+\(S=k^2 T/2+(D_s k)N\). Then \(\partial_x S=|X_x|F N\).
+The flow equation is \(X_\tau\cdot N=-F\).
+
+Choose the unit-speed stationary wave \(X_0(x)=b x e_1+P(x)\),
+with \(P\) of period \(2\pi\), zero mean, and
+\(S_0=C e_1\) for a constant \(C>0\). It is given by
+\[
+ \theta'=k,\quad k'=-C\sin\theta,\quad k^2/2=C\cos\theta
+\]
+on a full oscillation between \(-\pi/2,\pi/2\). The travel time is a
+finite positive constant times \(C^{-1/2}\), determining \(C\).
+Here and below brackets are period averages. In particular \(b\) is
+\(\langle\cos\theta\rangle>0\). Also \(\langle\sin\theta\rangle=0\).
+The identities \(k''=-k^3/2\) and \(k'^2+k^4/4=C^2\) give
+\(\langle k^4\rangle=4C^2/3\). Thus
+\[
+ M=\langle N_0\otimes N_0\rangle
+      =\operatorname{diag}(2/3,1/3),\qquad \kappa=3C/b .
+\]
+The mixed moment vanishes by the symmetry of the oscillation.
+
+Let \(\mathcal J\) be the first variation of \(F\) on
+\(X_0+vN_0\). With primes denoting \(x\)-derivatives,
+\[
+ \mathcal J v=v^{(4)}+\tfrac52(k^2 v')'
+       +(3k'^2+4kk''+\tfrac32 k^4)v .
+\]
+Indeed \(\delta D_s=kv D_s,\ \delta k=v''+k^2v\).
+Tangential variations at the stationary wave have zero effect on \(F\).
+The expression is self-adjoint, with the usual quasi-periodic boundary
+conditions through order three. The four solutions of \(\mathcal J v=0\)
+are spanned by
+\[
+ (N_0)_1,\ (N_0)_2,\ X_0\cdot N_0,\ X_0\cdot T_0 .
+\]
+They follow by translating, dilating and rotating the wave. Taking a
+period difference in the last two yields respectively \(2\pi b(N_0)_1\)
+and \(2\pi b(N_0)_2\), proving independence. Thus there is no zero
+eigenvalue for any quasi-periodic multiplier other than one. At
+multiplier one the kernel comprises the two translations.
+
+We use the complexified operator
+\(\mathcal J_\xi=e^{-i\xi x}\mathcal J e^{i\xi x}\) on periodic
+scalar functions. For \(|\xi|\le 1\) with distance from the integers
+bounded below, the gap around zero is uniform. Indeed otherwise
+normalized eigenfunctions with eigenvalues tending to zero have
+uniform \(H^4\) bounds by the equation and interpolation, hence
+converge along a subsequence in \(H^3\) to a normalized kernel vector
+at a limiting nonintegral frequency. At zero we have the same gap on
+the complement of the translations, by compact resolvent. The
+self-adjoint realizations used here follow by adding the symmetric
+lower order operator to the diagonal fourth derivative, with relative
+bound zero by interpolation. The resolvent maps into \(H^4\), which
+embeds compactly into \(L^2\).
+
+\subsection{The stationary barrier}
+
+Write \(p_0=2\pi b\). Consider a zero-turning period of displacement
+\(p_0 e_1\). For a periodic real lift \(\theta\) of the tangent angle put
+\(d=\operatorname{osc}\theta\) and
+\[
+ B(D)=2\left(\int_{-D/2}^{D/2}\sqrt{\cos r}\,dr\right)^2,\qquad
+ 0\le D\le\pi .
+\]
+
+If on one slice \(d<\pi,\ p_0 E<B(\pi)\), choose \(D<\pi\) with
+\(B(D)\ge p_0 E\) there. Then \(d\le D\) throughout its future. Indeed,
+when \(d\le\pi\), let \(\alpha\) be the middle of the angle interval.
+The total variation of the primitive of
+\(\sqrt{\cos(\theta-\alpha)}\) in the angle variable gives
+\[
+ B(d)\le\tfrac12\left(\int |k|\sqrt{\cos(\theta-\alpha)}\,ds\right)^2
+ \le E p_0\cos\alpha\le E p_0 .
+\]
+
+Here one traverses the angle range in each direction. Since
+\(E_t=-\int F^2\,ds\), the first crossing of \(d=\pi\) is excluded.
+Equality in the bound at \(d=\pi\) is attained by the stationary
+elastic wave \(k^2/2=c\cos\theta\) with \(c>0\), alternating signs
+of \(k\) at \(\theta=\pm\pi/2\). Indeed \(k_s=-c\sin\theta\) and
+the two endpoint travel times are finite, so this is a smooth periodic
+solution of \(F=0\). Its period displacement is horizontal.
+
+On the trapped side \(L\le p_0/\cos(D/2)\). We give an explicit gap
+even for \(D\) close to \(\pi\). On a component of \(k\ne0\) let
+\(\alpha_I,d_I\) be the midpoint and width of its angle interval and
+set
+\[
+ \psi_I(\theta)=\frac{\cos(\theta-\alpha_I)}{\cos(d_I/2)}-1 .
+\]
+
+Since \(\psi_I\) vanishes at both ends, \(k=0\) there, and
+\(\psi_I''+\psi_I=-1\), two integrations by parts yield
+\[
+ \int_I |k|^3\,ds=-2\int_I \operatorname{sgn}(k)\,\psi_I F\,ds .
+\]
+
+This identity sums over all components by absolute integrability.
+With \(c_0=\cos(D/2)\), we have
+\(\psi_I\le d^2/(8c_0)\) and \(4d^2\le 2EL\). Hence for \(E>0\),
+\[
+ \frac{(2E)^{3/2}}{\sqrt L}
+ \le \int |k|^3\,ds
+ \le\frac{E L^{3/2}}{8c_0}\|F\|_{L^2(ds)},\qquad
+ \|F\|_{L^2(ds)}\ge \frac{16\sqrt2\,c_0^3}{p_0^2}\sqrt E .
+\]
+
+Thus \(E\) decays exponentially, the angular oscillation vanishes,
+and the displacement gives uniform convergence of the tangent to
+\(e_1\) and of the length to the displacement.
+
+\subsection{Choosing the side of the stationary wave}
+
+Put \(p_0=2\pi b,\ I=\int_{-\pi/2}^{\pi/2}\sqrt{\cos r}\,dr\).
+For one short cell the dimensionless energy \(p_0 E\) at the carrier
+equals \(2 I^2\). Write \(d\) for the range width of the lifted angle.
+By the preceding barrier, each smooth
+cell with displacement \(p_0 e_1\), zero turning and \(d=\pi\) has
+\(p_0 E\ge 2 I^2\).
+
+There exists a negative periodic eigenvector \(\phi\) of
+\(\mathcal J\) such that the variation \(X_0+\delta\phi N_0\)
+has strictly negative first derivative of \(d\) at \(\delta=0\).
+Here are details. The bending Hessian on a normal variation \(vN_0\)
+is \(\int v\mathcal J v\). The first variation is
+\(\int Fv\,ds\) by integration by parts. At a stationary point
+reparametrization invariance allows tangential parts to be removed
+in the Hessian. Vary the angle to \(\alpha\theta\) with constant
+speed chosen to preserve the horizontal displacement. Reflection
+symmetry ensures vanishing vertical displacement. The resulting
+energy is a positive constant times
+\(\alpha^2\langle\cos(\alpha\theta)\rangle\). Its first derivative
+vanishes at 1. Thus
+\(\langle\theta\sin\theta\rangle=2b\). Its second derivative at 1,
+apart from the same constant, is
+\(-6b-\langle\theta^2\cos\theta\rangle<0\).
+The spectral theorem gives a smooth negative eigenvector, necessarily
+orthogonal to both translation fields.
+
+The angle extrema at the carrier are unique on the cell and
+nondegenerate since \(k'=\mp C\) there. Consequently \(d\) is smooth
+nearby in sufficiently high spatial regularity, with a nontrivial
+differential by the variation just used. If any negative direction
+annihilated that differential, one could add a correction of order
+\(\delta^2\) along the scaling of the angle to keep \(d=\pi\) by
+the implicit function theorem (all displacements remain fixed).
+Its energy is strictly below the barrier since the Hessian is
+negative on the original direction, a contradiction. This also shows
+that the negative eigenspace is one-dimensional. Choose its unit
+generator so the derivative of \(d\) is negative.
+
+\clearpage
+\section{A free-end inverse for the macroscopic linearization}\label{s:9}
+
+The
+spatial variable \(a\) has period \(2\pi\), and \(t\) belongs to a
+fixed compact interval \([-T,0]\) with \(T>0\). For \(p=1,\infty\) put
+\[
+ \|g\|_p=\sum_{m\in\mathbb Z}\|\widehat g_m\|_{L^p_t}.
+\]
+For \(p=\infty\) use continuous coefficient functions. Write
+\(\|g\|_{j,p}\) for insertion of \((1+|m|)^j\) in the sum.
+
+\tagline{Lemma.} Suppose \(A,B,C\) are real sufficiently regular periodic two-by-two
+matrices and \(A=R\operatorname{diag}(c,-c)R^t\), with \(c>0\)
+and \(R\) a smooth periodic orthogonal matrix. With no endpoint
+conditions there is a single linear right inverse of
+\[
+  {\cal L}u=u_t-Au_{aa}-B u_a-Cu
+\]
+such that for \({\cal L}u=f\) it satisfies
+\[
+ \|u_t\|_p+\|u\|_{2,p}\le C_*\|f\|_p,\qquad
+ \|u\|_\infty\le C_*\|f\|_1 .                                  \eqtag{9.1}
+\]
+The symbol \(C_*\) denotes a constant depending on this fixed problem.
+The same statement holds for the complexification. In the proof a fixed finite number of smooth derivatives, for example 100, suffices.
+
+Multiplication by any fixed smooth matrix is bounded in the indicated
+spaces by summing its coefficient suprema. Rotating the unknown by
+\(R\) only adds lower order terms, so assume \(A=\operatorname{diag}(c,-c)\).
+We give the details because one forward and one backward heat equation
+can have an obstruction for prescribed mixed endpoint conditions.
+
+\subsection{A parametrix and compact remainders}
+
+For the first component use
+\[
+ (Pg)(a,t)=\sum_m e^{ima}
+       \int_{-T}^t e^{-m^2\int_s^t c(a,v)\,dv}\widehat g_m(s)\,ds.
+\]
+For the second use minus the integral from \(t\) to 0 with exponential
+\(e^{-m^2\int_t^s c(a,v)\,dv}\). This solves the principal equation
+when spatial derivatives hit only \(e^{ima}\). All fixed \(a\)-derivatives
+of a kernel factor for \(s,t\) in the appropriate order are bounded
+by \(C_j e^{-c_*m^2 |t-s|}\) for \(c_*=\min c/2\). Indeed each spatial
+differentiation contributes at most a polynomial in \(m^2|t-s|\).
+Integrating by parts in \(a\) gives absolute coefficient bounds
+\(C_j(1+|l-m|)^{-j}e^{-c_*m^2|t-s|}\) for output mode \(l\).
+The finite interval takes care of \(m=0\). The integrals of the
+exponential in either time variable are \(O((1+|m|)^{-2})\).
+The time derivative gives the data plus the same kernel multiplied
+by \(\mp m^2 c(a,t)\). These estimates prove \eqn{9.1} for \(P\), including
+the last estimate by bounding the kernel directly.
+
+Write \({\cal L}P=I+K\). For every fixed \(j\) used below the operator norm of each
+entry \(K_{lm}\) on the scalar time space is bounded by
+\[
+         C_j(1+|l-m|)^{-j}(1+|m|)^{-1}.                        \eqtag{9.2}
+\]
+The error involves at most one derivative on the exponential
+\(e^{ima}\). Truncating to finitely many input and output modes
+therefore approximates \(K\) in both operator norms. Each retained
+entry is a sum of integral operators with smooth kernels on one
+time triangle. They are compact on \(C\) by equicontinuity and on
+\(L^1\) by boundedness into \(W^{1,1}\). The latter compactness
+also follows by approximation by averages on intervals of length
+\(h\), with error at most \(h\|v'\|_1\). In particular \(I+K\) has
+closed range of finite codimension and finite-dimensional kernel.
+For this conclusion one may approximate \(K\) in norm by finite
+rank, invert the identity plus the small remainder, and reduce
+to a finite-dimensional map.
+
+\subsection{There is no obstruction with free ends}
+
+First work on the coefficient-sum space for \(p=1\). If smooth
+free-end inputs of \(\mathcal L\) did not span the quotient by
+\({\rm Ran}(I+K)\), there would be a nonzero annihilator \(w\)
+in its dual, a uniformly bounded family of \(L^\infty_t\) coefficients.
+Because \(w=-K^*w\), \eqn{9.2} gives a gain of one power of
+\(1+|m|\) on the coefficient bounds. Repetition gives as many powers as needed here. For example, take ten iterations with twenty powers of off-diagonal decay. Also \({\cal L}^* w=0\) in distributions after extension
+of \(w\) by zero past the endpoints, by testing with arbitrary smooth
+functions and extending the coefficients smoothly to a neighborhood.
+The spatial regularity just proved gives a bounded distributional
+time derivative with several spatial derivatives bounded.
+Consequently \(w\) is continuous through the endpoints, vanishes
+there and has the derivatives needed below by the equation.
+
+Here is uniqueness for this adjoint equation. Its principal part,
+up to signs and lower order terms, is
+\(\operatorname{diag}(c,-c)\partial_a^2\).
+Change the space coordinate to
+\[
+  z=2\pi\frac{\int_0^a c(v,t)^{-1/2}\,dv}
+                   {\int_0^{2\pi} c(v,t)^{-1/2}\,dv}.
+\]
+Reparametrize time by the resulting positive time-dependent common
+coefficient. This gives
+\[
+  w_t=Dw+g,\quad D=\operatorname{diag}(1,-1)\partial_z^2
+  \quad\text{or its negative},\qquad
+  \|g\|_{L^2}\le C(\|w\|_{L^2}+\|w_z\|_{L^2}).
+\]
+On any component of \(\|w\|_{L^2}>0\) set
+\[
+ \lambda=(w,Dw)/\|w\|^2,\qquad
+ b_1=\|(D-\lambda)w\|/\|w\|,
+\]
+where norms and the real inner product in this paragraph are spatial
+\(L^2\). Then \(\|w_z\|^2/\|w\|^2\le b_1+|\lambda|\), since
+\(\|w_{zz}\|=\|Dw\|\). Differentiating the quotient gives
+\[
+ \lambda'\ge 2 b_1^2-2b_1\|g\|/\|w\|
+          \ge b_1^2-C(1+|\lambda|).
+\]
+Starting at an interior point, \(\lambda\) is bounded below up to
+the right endpoint by comparison with this scalar inequality.
+Dividing by \(1+\lambda^2\) and integrating the derivative of
+\(\arctan\lambda\) shows that \(b_1/(1+|\lambda|)\) is square
+integrable there. Finally
+\[
+ (\log\|w\|)'\ge
+ \lambda-C(1+\sqrt{|\lambda|}+\sqrt{b_1})
+ \ge \lambda-\tfrac12|\lambda|-C'
+       \left(1+\frac{b_1}{1+|\lambda|}\right).
+\]
+The right side has an integrable lower bound. This prevents vanishing
+at the right endpoint, a contradiction. This argument handles the
+indefinite second derivative without assuming that its quadratic form
+controls \(\|w_z\|^2\).
+
+\subsection{A common inverse}
+
+Choose finitely many smooth free-end inputs whose images form a
+basis of the missing quotient for \(p=1\). Subtract the corresponding
+linear combination from the forcing using bounded \(p=1\) quotient
+functionals. Solve \((I+K)v\) equal to the remainder on a fixed
+closed complement of its kernel, boundedly in the \(p=1\) space.
+Then use \(Pv\) plus the chosen smooth inputs with their coefficients.
+For data with continuous coefficient functions and finite supremum
+sum, \(v\) belongs to that space as well. \eqn{9.2} gains one power in
+the \(p=1\) sum, and the time-triangle kernels of \(K\) from input
+\(L^1\) to output \(C\) have bounds
+\(C_j(1+|l-m|)^{-j}(1+|m|)\).
+Thus \(K^2\) maps the \(p=1\) space into the supremum space.
+With \(h\) the remainder, \(v=h-Kh+K^2v\) gives the required bound.
+The finite-rank correction also has both bounds. This proves the
+lemma.
+
+For \(Y_a=Z\ne0\) and complex
+plane coordinates, the coarse equation is
+\(Y_t=\overline{Y_{aa}}/(Z\bar Z^3)\).
+Its linearized principal action on a vector is a reflection in the
+direction \(Z\) times \(|Z|^{-4}\). Thus the lemma applies with
+the two columns \(Z/|Z|\) and \(iZ/|Z|\), irrespective of winding.
+
+\clearpage
+\section{Linear inversion in moving periodic cells}\label{s:10}
+
+The notation for the short stationary carrier, including
+\(b,C,\kappa,P,T_0,N_0,M,\mathcal J\), is that of the stationary wave calculation. The interval of physical time is
+\(-n^2T/\kappa\le\tau\le0\), and
+\[
+       a=x/n,\qquad t=\kappa\tau/n^2,\qquad
+       x\in\mathbb R/(2\pi n\mathbb Z).
+\]
+Suppose \(Y(a,t)\) is a fixed smooth periodic solution of
+\(Y_t=\overline{Y_{aa}}/(Z\bar Z^3)\) with \(Z=Y_a\ne0\). Set \(r=|Z|,\ c=r^{-4}\). The complex products below identify
+plane vectors with complex numbers. Fourier coefficients of real
+vectors may also be complexified in the usual separate sense.
+
+\subsection{An approximate wave with its first correction}
+
+For a trial immersion \(X\) use the scalar normal defect
+\[
+       {\cal E}(X)=(X_\tau\cdot N+F)/r .
+\]
+The divisor \(r\) is that of the given slow solution. Consider
+\[
+ X_b=nbY(a,t)+P(x)Z(a,t)+n^{-1} Z(a,t)N_0(x)\eta(a,t,x),        \eqtag{10.1}
+\]
+where \(\eta\) is to be a smooth real scalar periodic separately
+in \(a,x\). If \(\eta=0\), the leading derivative is \(Z T_0\). The frozen wave is exactly stationary. Expand by replacing
+\(\partial_x\) on a two-variable factor by
+\(\partial_x+n^{-1}\partial_a\) and the physical time derivative by
+\(\kappa n^{-2}\partial_t\). For any smooth trial \(Y\) with
+nonzero \(Z\) the term of order \(n^{-1}\) in \({\cal E}\) has
+the form \(g+c{\cal J}\eta\). This follows from scaling the
+normal Jacobi operator by \(r^{-4}\), since \(Z N_0\eta\) is a
+normal displacement of size \(r\eta\) for the frozen wave.
+The coefficient \(g\) is smooth and periodic in both spatial variables.
+
+For an explicit identification of its translation projection, average
+the vector identity
+\[
+     \sigma r N{\cal E}=\sigma (N\otimes N)X_\tau+\partial_x S,
+                  \qquad \sigma=|X_x| ,
+\]
+over the fast argument at fixed \(a,t\) at order \(n^{-1}\). The
+leading mass matrix has average \(M_*(Z)=r R M R^t\), with
+\(R\) rotation by \(Z/r\). The leading stress is \(C Z/r^3\).
+The fast derivative of every periodic correction integrates to zero.
+Consequently, with brackets denoting the fast average,
+\[
+ r Z\langle N_0g\rangle
+       =\kappa b M_*(Z)Y_t+\partial_a(C Z/r^3).                 \eqtag{10.2}
+\]
+This vanishes by the phase equation since \(\kappa b=3C\).
+The kernel calculation for the wave now gives a unique smooth
+periodic \(\eta\) orthogonal in each cell to both translation modes
+solving \(c\mathcal J\eta=-g\).
+It follows that \({\cal E}(X_b)=O(n^{-2})\) in every fixed smooth
+two-variable norm, including the time suprema of any fixed number
+of spatial derivatives. This is a Taylor estimate on a compact
+set since \(\min r>0\).
+
+\subsection{The linearized problem}
+
+For \(p=1,\infty\) use the absolute coefficient sums in physical
+time and space,
+\[
+ |u|_{j,p}=\sum_{\zeta\in n^{-1}\mathbb Z}
+    (1+|\zeta|)^j\|\widehat u_\zeta\|_{L^p(d\tau)} .
+\]
+Use continuous coefficient paths for \(p=\infty\) and take \(j=10\)
+unless indicated otherwise. The corresponding product estimate places
+one factor in time \(L^p\) and all other factors in the supremum
+norm, by convolution. A smooth
+factor \(D(a,t,x)\) with sufficiently many uniformly bounded
+derivatives is a bounded multiplier in these norms independently
+of \(n\). This follows by summing its double Fourier series, since
+the frequency of \(e^{ima+ilx}\) is \(l+m/n\). Consider variations
+\[
+           H=U+(P/b)U_x+Z N_0 V,                               \eqtag{10.3}
+\]
+with \(U\) a two-vector at physical frequencies \(|\zeta|<2h\)
+and \(V\) a scalar at unrestricted frequencies. Here \(h\) is a
+sufficiently small fixed positive number. The redundancy in \eqn{10.3} is intentional. Only a right inverse is needed.
+
+Write \({\cal L}_n(U,V)=D{\cal E}(X_b)[H]\), and set
+\[
+ \begin{aligned}
+ B_p(U,V)={}&|U_\tau|_{0,p}+|U_{xx}|_{0,p}
+                         +|V_\tau|_{j,p}+|V|_{j+4,p}.
+ \end{aligned}
+\]
+\tagline{Inverse claim.} For all sufficiently large integers \(n\), there
+is a common linear right inverse with
+\[
+ B_p(U,V)\le C_h |f|_{j,p},\qquad
+ |U|_{0,\infty}+|V|_{j,\infty}\le C_h |f|_{j,1}.                \eqtag{10.4}
+\]
+The constant may depend on the fixed \(Y,T,h\), including all its
+positive lower bounds. The estimates allow a nonzero mean for \(U\).
+
+For the \(V\) part of the operator the leading terms are
+\[
+ {\cal L}_n(0,V)=V_\tau+c\,\mathcal J V+
+                  O_{j,p}\big(n^{-1}B_p(0,V)\big).             \eqtag{10.5}
+\]
+Indeed differentiating a slow coefficient costs \(1/n\) in space,
+the base velocity is \(O(1/n)\), and the leading frozen variation
+is the normal Jacobi operator. In \eqn{10.5}, \(\mathcal J\) acts on the
+physical \(x\) argument including all frequencies.
+
+For the \(U\) part let \(\mathcal L_Y\) be the slow phase equation
+linearized with time derivative on the left, including the spatial
+terms on that side. Lift an \(x\)-low function \(U\) to a function
+\(\tilde U(a,t)\) by \(x=na,\ \tau=n^2t/\kappa\). In the expansion
+of \({\cal L}_n(U,0)\) keep the terms of the forms
+\[
+  D_0 U_\tau+D_2 U_{xx}+n^{-1}D_1 U_x,                          \eqtag{10.6}
+\]
+where \(D_i=D_i(a,t,x)\) are smooth, independent of \(n\). The
+discarded terms in the order-\(j\) norms are bounded by
+\(C(h+n^{-1})B_p(U,0)\). The terms involving \(U_{x\tau}\) or
+three or more spatial derivatives gain \(2h\). There is no term in
+\(U\) without derivatives, and no order-one coefficient of \(U_x\)
+by exact stationarity under a constant dilation and rotation. The
+error \(O(n^{-2})U_x\) is controlled by
+\(|U_x|_{0,p}\le n|U_{xx}|_{0,p}\).
+
+The average of \eqn{10.6} multiplied by \(N_0\), with the derivatives of
+\(U\) held fixed in the average, is
+\[
+          (\kappa/n^2)\, M Z^{-1}\mathcal L_Y\tilde U .          \eqtag{10.7}
+\]
+Here \(Z^{-1}\) is complex multiplication before applying \(M\).
+To verify the coefficients, first take \(U=nb\,u(a,t)\) for an
+arbitrary smooth test \(u\). Linearize \eqn{10.2} by \(Y\mapsto Y+\epsilon u\).
+The factors multiplying the phase residual can be frozen since
+that residual vanishes. Differentiating the divisor \(r\) in
+\(\mathcal E\) has no effect on the order considered since the
+corrected base has zero leading defect. The \(n^{-1}\) correction
+in \eqn{10.1} can be held fixed. Its frozen linearized stress contributes
+a fast derivative of zero average, and changes of its own value
+would have zero translation projection for the same reason.
+Since \((r Z)^{-1}M_*(Z)=M Z^{-1}\), the linearized result is
+\eqn{10.7} for this test. The three derivatives \(u_t,u_{aa},u_a\)
+can be prescribed independently at a point, which proves the
+identity of the coefficients for every \(U\) in \eqn{10.6}.
+In particular \eqn{10.6} has norm bounded by \(C B_p(U,0)\) for \(h<1/10\).
+
+\subsection{Frozen frequency inverses}
+
+Here are estimates for a carrier cell with an additional continuous
+slow spatial argument. Denote its fast coordinate by \(y\).
+Norms in the two spatial variables sum over \(e^{ima+ily}\) with
+weight \((1+|l|)^j\), no weight on \(m\). A modulation
+\(e^{i\xi_*x}\) is kept outside these sums. On functions with
+\(|m|\le n/3\), evaluation at \(a=x/n,y=x\) after such a modulation
+is bounded into the long-period norms when \(|\xi_*|\le1\) and
+\(\xi_*\in n^{-1}\mathbb Z\), since \(|\xi_*+l+m/n|\le 1+|l|+1/3\).
+The reverse bound holds as well for a band of this width since
+the frequencies are distinct. The same upper bound holds with
+any fixed bounded support in \(m/n\).
+
+Use the cell operator \(\mathcal J_\xi\) with \(\partial_y+i\xi\)
+for \({\rm dist}(\xi,\mathbb Z)\) bounded
+away from zero. We also use \(\mathcal J_0\) on the orthogonal
+complement of the two translations. Denote that projection by \(Q_0\).
+For either operator \(D\) the problem
+\[
+             v_\tau+c(a,t) Dv=f                                 \eqtag{10.8}
+\]
+has an inverse bounded from the order-\(j\) coefficient norms to
+\(v_\tau\) at order \(j\) and \(v\) at order \(j+4\), for both
+time exponents. For \(p=1\) it controls \(v\) also in the
+order-\(j\) supremum norm. The constants depend only on the
+gap, the fixed carrier, time-uniform smooth bounds of \(c\)
+in \(a\) and its positive lower bound. Solve positive eigenvalues
+from the left with zero initial value, negative ones from the right
+with zero terminal value.
+
+We justify these coefficient estimates. The normalized eigenfunctions
+of \(D\) form an orthonormal basis on the relevant space. Assign to
+each eigenvalue \(\nu\) the frequency size
+\(q=(1+|\nu|)^{1/4}\). The change between this basis and cell Fourier
+coefficients is bounded in both directions on weighted absolute sums
+with weight \(q^s\) or \((1+|l|)^s\) for each fixed \(s\ge0\).
+Indeed the ordered eigenvalues differ from the corresponding ordered
+diagonal values \((l+\xi)^4\) by \(O(1+l^2)\) by the min-max
+principle. The quadratic form error is bounded by
+\(C(\|v'\|_2^2+\|v\|_2^2)\). The increasing rearrangements of
+\(x^4\pm C(1+x^2)\) agree with their order in \(|x|\) outside a
+fixed finite set. The two removed translations can simply be
+included as two extra zero eigenvectors when \(\xi=0\).
+This shows a uniform bound on the number of \(q\)'s per unit interval.
+For a normalized eigenfunction \(e\),
+\(\|e\|_{H^k}\le C_k q^k\) by the fourth-order equation and
+interpolation. Its Fourier coefficients obey
+\[
+ |(l+\xi)^4-\nu|\,|e_l|\le C_k (1+|l|)^{-k}q^{k+2}
+\]
+by using the order-two remainder. In the region where \(1+|l|\)
+and \(q\) are comparable and \(||l+\xi|-q|\ge2\), the \(k=0\)
+bound gives \(C/(q\,||l+\xi|-q|)\) for large \(q\).
+The remaining comparable frequencies within distance two have
+bounded multiplicity and coefficients at most one. For
+\(1+|l|\ll q\) the bound is \(C q^{-2}\), and for
+\(1+|l|\gg q\) it is \(C_k q^{k+2}(1+|l|)^{-k-4}\).
+Thus the absolute column sums after weighting by
+\((1+|l|)^s/q^s\) are bounded. For the reverse weighted sums,
+the low Fourier coefficients at \(1+|l|\ll q\) require a sharper
+bound when \(s>0\). For every integer \(b_1\ge1\),
+\[
+ |e_l|\le C_{b_1} ((1+|l|)/q)^{4b_1}
+\]
+there, by moving \(D^{b_1}\) onto the test exponential in the
+inner product. Taking the geometric mean with weights \(1/4,3/4\)
+of this estimate and \(Cq^{-2}\), respectively, gives
+\(C_{b_1}q^{-3/2}((1+|l|)/q)^{b_1}\).
+Summing with \(b_1>s\) proves the reverse bound. These bounds
+also hold for coefficientwise time norms by the triangle inequality.
+
+For each eigenvalue the time integral in \eqn{10.8} has multiplier
+\(\exp(-|\nu|\int c\,d\tau)\) over the intervening time segment.
+As in the preceding section, its absolute Fourier
+coefficients in \(a\) are bounded by
+\(C_k(1+|m|)^{-k}e^{-c_*|\nu|\,|\tau-s|}\) for any fixed \(k\).
+The gap and integration give gain of \(q^4\), and the equation
+bounds the time derivative. Direct use of the kernel gives the
+supremum bound from time \(L^1\). This proves the asserted estimates.
+
+
+\subsection{A right inverse with a small error}
+
+Split the forcing into disjoint groups according to the fractional
+part of each physical frequency modulo the integers. The central
+group is \(|\xi|<h\) with \(\xi\in[-1/2,1/2)\). The other groups
+have widths at most \(d_0\ll h\), with centers \(\xi_*\) rounded to
+the nearest multiple of \(1/n\). For sufficiently large \(n\),
+all the latter centers have distance at least \(h/2\) from the
+integers and their groups lie within \(2d_0\) of them. Unfold each
+frequency uniquely as
+\[
+         \zeta=\xi_*+l+m/n,\qquad l,m\in\mathbb Z
+\]
+with \(m/n\) in the corresponding narrow interval around zero,
+taking \(\xi_*=0\) for the central group. Group input norms in
+the two-variable sums of Section~10.3 add up to at most a constant
+times the original norm. The sum is an absolute sum, so estimates
+on the accumulated errors need no factor for the number of groups.
+
+Use smooth cutoffs \(\chi(m/n)\), supported on a slightly larger
+interval than a group and equal to one on the group. For every
+fixed smooth multiplier \(D(a,t,y)\), including matrix coefficients,
+the commutator with \(\chi\) has operator norm at most \(C_\chi/n\)
+in these two-variable spaces. This follows by convolution from
+\(|\chi(m/n)-\chi(k/n)|\le\|\chi'\|_\infty |m-k|/n\) and the
+summable weighted coefficients of \(D\). We shall also use that
+multiplying a band by such a coefficient and dropping frequencies
+outside a fixed larger band costs \(O_\chi(n^{-1})\) in the
+long-period norm, even for a fixed number of physical derivatives.
+Indeed the discarded part requires slow coefficient index of
+order at least a fixed multiple of \(n\), and any additional
+factor \((1+|m|/n)^k\) on output is absorbed by the smooth
+coefficient tail.
+
+For a noncentral group take \(U=0\) and apply \eqn{10.8} with
+\(D=\mathcal J_{\xi_*}\), then a cutoff supported in
+\(|m|/n<3d_0\) and equal to one on \(|m|/n\le2d_0\).
+Evaluate and restore the modulation. In physical derivatives
+\(\partial_y+i\xi_*\) gains \(n^{-1}\partial_a\), costing
+\(O(d_0)\) as an error in the operator from order \(j+4\) to
+order \(j\). By \eqn{10.5} and the commutator bound, the total error for
+this group is at most
+\(C_h d_0+C_{h,d_0}/n\) times its input norm. All estimates hold
+for both \(p\). The bound on the inverse itself is independent of
+\(n\) after \(h,d_0\) are fixed.
+
+For the central group \(f_0(a,t,y)\), first solve the macroscopic
+equation \eqn{10.7} with right side \(\langle N_0 f_0\rangle\) by
+the free-end inverse in the preceding section, then apply a cutoff in \(m/n\)
+supported in \((-2h,2h)\) and equal to one on \([-h,h]\).
+Upon scaling back, the estimates in \eqn{10.4} for \(U\) follow from the
+macroscopic bounds. The inverse forcing multiplier \(n^2/\kappa\)
+is canceled by the derivatives \(\partial_\tau,\partial_x^2\),
+or by \(dt=(\kappa/n^2)d\tau\) for the final supremum from time
+\(L^1\). The commutator with the slow coefficients in \eqn{10.7} costs
+\(C_h/n\) times the input, including the term of lower order.
+In \eqn{10.6} treat \(U\) as a function of the slow argument and retain
+the fast coefficients. Let \(g\) be \(f_0\) minus this expression.
+By \eqn{10.7},
+\[
+ \|\langle N_0 g\rangle\|_p\le(C_h/n)\|f_0\|_{j,p}
+\]
+in the two-variable norms in physical time. Thus the part of
+\(g\) removed by \(Q_0\) is just as small.
+
+Solve \eqn{10.8} with \(D=\mathcal J_0\) on the complementary space
+and right side \(Q_0g\). Apply a second cutoff supported in
+\(|m|/n<3h\), equal to one on \(|m|/n\le 5h/2\).
+The dropped forcing comes only from smooth coefficient tails in
+\eqn{10.6}, and costs \(C_h/n\) by the estimate above. As in the noncentral
+groups the cutoff commutator, \eqn{10.5} and replacing \(\partial_y\) by
+the total physical derivative give an error \(C h+C_h/n\).
+The constant before \(h\) here and in the errors of \eqn{10.6} is
+independent of \(h\), since only the fixed complementary cell
+inverse and fixed macroscopic inverse were used. This proves the
+central-group assertion.
+
+Add the candidate inverses. Choose \(h>0\) sufficiently small,
+then \(d_0>0\) sufficiently small depending on \(h\), then \(n\)
+large enough that the error on the right is less than \(1/2\)
+in each of the two time norms. The Neumann series on the forcing
+side yields \eqn{10.4}. For real data one may take the real part of
+the approximate right inverse before inversion. This also handles
+a possible splitting of conjugate frequencies at the fractional
+endpoints. The field \(V\) in \eqn{10.3} is periodic, with no prescribed time traces.
+
+\bigskip
+\section{Stability from position and slope}\label{s:11}
+
+The next step permits self-intersections, a growing parameter period, and large
+higher derivatives in the initial difference. Norms refer to periodic
+lifts to the real line, in the original parameter \(z\). We assume
+period at least \(2\pi\). All estimates are independent of that period.
+
+\tagline{Lemma.} On a fixed finite time interval \([0,S]\) let \(Y\) be a
+regular smooth reference curve, possibly repeated or with a fixed
+period displacement. Assume uniform upper bounds for derivatives of
+\(Y_z,Y_t\) through order six and a positive lower bound for \(|Y_z|\).
+It suffices here to bound spatial derivatives of these functions and
+\(\partial_t Y_z\). Let the normal error be
+\(e=Y_t\cdot N+F(Y)\), with \(F=D_{\rm arc}^2 k+k^3/2\).
+For a fixed \(0<\alpha<1/4\), suppose a smooth initial curve
+\(X_0\) has the same period displacement, and
+\[
+ d=\|X_0-Y(0)\|_{C^1}+\sup_t\|e(t)\|_{C^\alpha}
+\]
+is sufficiently small. There is a free elastic evolution from \(X_0\)
+on this time interval in a gauge satisfying
+\(\sup_t\|X(t)-Y(t)\|_{C^1}\le C d\).
+Finite high initial regularity (e.g. \(C^8\)) suffices, with geometric
+smoothing on the positive time interior. The constants depend only on the bounds stated, \(S,\alpha\).
+The same comparison holds for the normal speed \(-F+\gamma k\)
+with sufficiently small \(|\gamma|\) if \(|\gamma|\) is added to
+the error \(d\).
+
+\subsection{A scalar estimate}
+
+On an interval of length \(H\le1\), reset time to zero and put
+\[
+ \begin{aligned}
+ \|u\|_X&=\sup_{0<t\le H}\left\{
+ \|u\|_{C^1}+\sum_{j=2}^4 t^{(j-1)/4}\|\partial_z^j u\|_\infty+
+             t^{(3+\alpha)/4}[\partial_z^4u]_\alpha\right\},\\
+ \|f\|_Y&=\sup_{0<t\le H}\left\{
+ t^{3/4}\|f\|_\infty+t^{(3+\alpha)/4}[f]_\alpha\right\}.
+ \end{aligned}
+\]
+Use classical spatial derivatives with these bounds and continuity
+in time at positive times in the uniform norms through order four.
+The spatial Hölder seminorms are at fixed time. Use continuity to
+zero in \(C^1\) and vanishing of the weighted terms at zero for the
+solution, and analogously vanishing weighted terms for forcing. These
+are complete spaces. The same proof works for smooth periodic functions
+and their limits in these spaces.
+
+For \(L=\partial_t+c(z,t)\partial_z^4\) with \(0<c_*\le c\le c^*\)
+and bounded first derivatives, the problem with zero initial data
+has a right inverse of bounded norm \(Y\to X\) for sufficiently
+small \(H\). There is also a lift with prescribed smooth initial
+value and zero right side of norm at most \(C\|u_0\|_{C^1}\).
+
+Here are details. For a positive constant \(c\), the line kernel
+\(K_t\) has
+\[
+ \int_{\mathbb R}|\partial_z^k K_t(z)|\,|z|^\nu dz
+            \le C_{k,\nu}t^{(\nu-k)/4}
+\]
+by scaling the inverse Fourier transform of \(e^{-c\xi^4}\).
+The translates act directly on periodic lifts. In Duhamel the
+derivatives of order \(j\le3\) are bounded by
+\(C t^{(1-j)/4}\|f\|_Y\). For order four, subtract the value of the
+input at the center by cancellation and integrate
+\[
+ C\|f\|_Y\int_0^t(t-v)^{-1+\alpha/4}v^{-(3+\alpha)/4}\,dv .
+\]
+This is bounded by \(C t^{-3/4}\|f\|_Y\). For a spatial increment of
+length \(h\), the kernel bound after cancellation is the smaller
+of \(C u^{-1+\alpha/4}\) and \(C h u^{-5/4+\alpha/4}\) at age \(u=t-v\).
+For the second bound differentiate the convolution at intermediate
+centers and use cancellation for the fifth derivative there. Split at
+\(u=t/2\) and, on the younger half, at \(u=h^4\). On the older half
+use the second estimate if \(h\le t^{1/4}\), the first otherwise.
+The result is \(C h^\alpha t^{-(3+\alpha)/4}\|f\|_Y\). This proves the
+constant coefficient inverse estimate, also with the vanishing
+conditions by taking the forcing norm on shrinking initial intervals.
+Termwise differentiation up to the fourth order is justified by
+the integrable bounds. The time derivative then follows by the heat
+equation, or by differentiating the coefficient equations. Lower
+derivatives obey the interpolated Hölder bounds
+\([\partial_z^j u]_\alpha\le C t^{-(j-1+\alpha)/4}\|u\|_X\)
+for \(1\le j\le3\). The homogeneous heat lift from initial \(C^1\)
+data has the indicated solution bound by putting one derivative
+on the data. Smoothness of the data gives the vanishing conditions.
+
+For variable \(c\), choose a smooth periodic partition
+\((\chi_i)\) into intervals of radius \(r\le1/10\), with companion
+cutoffs \(\psi_i=1\) on the corresponding supports, supported on
+intervals of radius \(2r\). Use bounded overlap and derivatives
+bounded by \(C_j r^{-j}\). These constants are independent of the
+period, by using equally spaced intervals at spacing comparable to
+\(r\). Solve with coefficient \(c_i\) frozen at each center and
+initial time, forcing \(\chi_i f\), and zero data. Multiply the
+solutions \(u_i\) by \(\psi_i\) and sum. For \(H\le r^4\) the cost of
+\(\chi_i\) on the forcing norm is uniformly bounded, since the Hölder
+term on the cutoff costs at most \(C(H^{1/4}/r)^\alpha\).
+The sum has bounded solution norm at fixed \(r\). The residual is
+the sum of
+\[
+   \psi_i(c-c_i)\partial_z^4u_i+
+       c\,[\partial_z^4,\psi_i]u_i .
+\]
+The first term costs \(C(r+H)\) in the forcing norm when
+\(H\le r^4\). Its coefficient has supremum \(O(r+H)\) and Hölder
+seminorm \(O((r+H)r^{-\alpha})\), the latter multiplied by
+\(H^{\alpha/4}\). The commutator costs \(C_r H^{1/4}\) since
+there are at most three spatial derivatives. In a Hölder difference
+of the sum only terms supported at one of the two endpoints need
+be counted, so bounded overlap also controls the total error.
+Choose \(r\) small, then \(H\) small. A Neumann series on the forcing
+gives the inverse. Lift initial data by the constant-coefficient heat
+solution, correcting its residual with this inverse. This proves
+the scalar assertions.
+
+\subsection{Application to normal velocity}
+
+Write
+\[
+ Z_t=-|Z_z|^{-4}\partial_z^4 Z+
+                G(Z_z,Z_{zz},Z_{zzz})+g(z,t) Z_z .
+\]
+The normal component is exactly \(-F\) by taking \(G\) purely normal. Indeed in \(D_s^2 k\) the only fourth derivative is \(|Z_z|^{-4}\partial_z^4 Z\cdot N\). Every remaining term comes from differentiating the lower derivatives and speed factors.
+In particular \(G\) is a sum of terms bilinear in \(Z_{zz},Z_{zzz}\)
+and terms cubic in \(Z_{zz}\), with coefficients smooth in \(Z_z\ne0\).
+Choose \(g\) using the reference tangent component, so \(Y\)
+satisfies this equation with additional term \(eN_Y\).
+For \(u=X-Y\) put \(c=|Y_z|^{-4}\). The equation for \(Lu\) has
+forcing \(-eN_Y\), plus
+\[
+ [c-|Y_z+u_z|^{-4}](Y_{zzzz}+u_{zzzz})
+      +G(X_z,X_{zz},X_{zzz})-G(Y_z,Y_{zz},Y_{zzz})+g u_z .
+\]
+On a solution ball of radius \(a\ll1\) the displayed expression
+has Lipschitz constant \(C(a+H^{1/4})\) from \(X\) to the forcing
+space. Indeed products are bounded with the spatial norm
+\(\|w\|_\infty+t^{\alpha/4}[w]_\alpha\) at each \(t\).
+A derivative \(\partial_z^j u\) costs \(C a t^{-(j-1)/4}\)
+there for \(1\le j\le4\). The terms reaching total power \(3/4\)
+are the product of a small coefficient difference with \(u_{zzzz}\),
+or have at least two factors of derivatives of \(u\). All linear
+terms have a spare power at least \(1/4\). Smooth composition and
+the same product rules give the difference estimate. The vanishing
+conditions hold also for the nonlinear terms by the weighted bounds.
+A contraction on a short interval now gives \(\|u\|_X\le C d\).
+The term \(\gamma kN\) contributes at most
+\(C|\gamma|(1+a)\) in the forcing norm and has Lipschitz bound
+\(C|\gamma|\), by the same product estimates using only the first
+two derivatives. Iterate a finite number of times to reach \(S\), decreasing the
+allowable initial error as necessary.
+
+The solutions are classical at positive times, and initially have
+the prescribed \(C^1\) trace. For finite high initial regularity one
+can ensure ordinary classical regularity to the initial slice by
+the following observation. For the fixed point on the first interval,
+the estimates can also be applied with no singular time weight on
+the first four derivatives when working with smooth data. More
+explicitly, the zero-data constant-coefficient inverse maps
+\(\sup\|f\|_{C^\alpha}\) into \(\sup\|u\|_{C^{4,\alpha}}\) by the
+same cancellation integrals with input time exponent zero. For
+derivatives through order three the bound has a factor \(H^\nu\)
+for some \(\nu>0\), including their Hölder seminorms, and for the
+fourth derivative in supremum norm it has a factor \(H^{\alpha/4}\).
+The localization proof still works. The cutoff on the forcing may
+cost \(C r^{-\alpha}\), while the leading coefficient error is
+\(O(r^{1-\alpha})\) in \(C^\alpha\), making their product small. Lower derivatives have a spare power of time. On a sufficiently
+short initial interval (which can depend on the higher initial
+norms), iterate the same solution map with also a fixed bound on
+the unweighted \(C^{4,\alpha}\) norms. To avoid any smallness
+requirement on the initial \(C^\alpha\) slope seminorm, use the
+refined leading-product estimate
+\[
+ [A\,u_{zzzz}]_\alpha
+ \le\|A\|_\infty [u_{zzzz}]_\alpha+[A]_\alpha\|u_{zzzz}\|_\infty,
+ \quad A=c-|Y_z+u_z|^{-4}.
+\]
+Here the first coefficient is small by the \(C^1\) estimate.
+On the initial subinterval the lower derivatives and the fourth
+supremum are bounded by their heat lifts plus a small power of the
+subinterval length times the forcing bound. This follows for the
+localized inverse and its forcing series as well, by restriction
+to the shorter time interval. Thus one first fixes bounds on those
+lower norms and the fourth supremum exceeding their initial lift
+bounds, then chooses the \(C^{4,\alpha}\) bound sufficiently large
+to absorb all their products, then shortens the interval to
+preserve the lower bounds. The iterations starting at the linear
+lift have these bounds uniformly. The weighted limit inherits them
+and its derivatives through order four are continuous in supremum
+norm to the initial slice. The equation gives the initial time
+derivative. In particular equal-speed reparametrization and the
+equal-speed continuation above apply across all
+such junctions. At positive interior restarting times one already
+has the weighted estimates away from zero.
+
+\clearpage
+\section{A single exact evolution}\label{s:12}
+
+\subsection{A one-cell departure}
+
+Use the stationary wave already constructed, with
+unit speed, period displacement \(2\pi b e_1\), \(X_0(x)=bx+P(x)\),
+stress \(C e_1\), and \(\kappa=3C/b\). Its normal and Jacobi
+operator are \(N_0,\mathcal J\).
+By the width argument, \(\mathcal J\)
+on one cell has a simple negative eigenvalue \(\mu\), with real
+unit eigenfunction \(\phi\) of sign chosen to decrease the angle
+width under the variation \(\phi N_0\).
+
+We need an exact one-cell history \(X^d=X_0+N_0 v(x,s)\),
+\(-\infty<s\le0\), satisfying the free normal law. Choose a small
+fixed \(\delta>0\) and prescribe the terminal negative projection
+of \(v\) equal to \(\delta\phi\).
+Here and below, one may take any sufficiently large fixed finite
+regularity. To see existence, divide \(X^d_s\cdot N+F=0\) by
+\(N_0\cdot N\), positive for small \(v_x,v\), obtaining
+\(v_s+\mathcal J v=\mathcal R(v)\) with remainder at least quadratic,
+an analytic expression in \(v\) through four derivatives and smooth
+periodic factors. For \(0<\nu<-\mu\) substitute \(v=e^{\nu s}w\).
+The shifted operator \(\mathcal J+\nu\) is invertible, now with
+the translations in its positive space. The spectral inverse in the proof of \eqn{10.8} applies on the half-line. Integrate positive eigenvalues
+from minus infinity and the negative one from zero, adding
+\(\delta e^{-(\mu+\nu)s}\phi\) for its prescribed terminal mode.
+The right side
+\(e^{-\nu s}\mathcal R(e^{\nu s}w)\) has norm \(O(\|w\|^2)\)
+with loss four derivatives and Lipschitz constant \(O(\|w\|)\)
+on small balls. Contraction thus gives an exact solution with
+\[
+ v(\cdot,0)=\delta\phi+O(\delta^2),\qquad
+ \|\partial_s^i v(\cdot,s)\|_{C^j_x}\le C_{i,j}\delta e^{\nu s} \eqtag{12.1}
+\]
+for all orders needed below. For instance start the contraction
+with 400 spatial derivatives in absolute coefficient sums, and take
+\(4i+j\le360\) by differentiating the equation. This fixes only
+finitely many constants before choosing \(\delta\).
+The one-cell endpoint is on the straightening side by the strict
+width derivative and negative Hessian. By the barrier and the equal-speed continuation it continues under ordinary free flow
+and tends to a straight line in tangent and length. Write this
+continuation as \(X^d(x,s)=b x+P^d(x,s)\), \(s\ge0\), choosing a
+smooth gauge agreeing with the given initial parametrization and
+becoming the equal-speed gauge after time one. This is possible by
+composing the equal-speed continuation with an interpolation from
+the initial increasing parameter change to the identity using a
+smooth scalar cutoff. The interpolated lifts have positive derivative.
+In particular \(X^d_x\to b e_1\) uniformly as \(s\to\infty\).
+
+\subsection{An approximate orbit with an actual departure layer}
+
+On the long parameter period \(2\pi n\) put
+\[
+ a=x/n,\qquad t=\kappa\tau/n^2,\qquad
+ -n^2T/\kappa\le\tau\le0.
+\]
+The corrected carrier in \eqn{10.1} is
+\[
+ X_b=nbY(a,t)+P(x)Z(a,t)+n^{-1} Z(a,t)N_0(x)\eta(a,t,x).      \eqtag{12.2}
+\]
+Here \(x\) in the last argument of \(\eta\) is the fast variable
+of period \(2\pi\). Its scalar defect
+\(\mathcal E(X)=(X_\tau\cdot N+F)/r\) has size \(O(n^{-2})\)
+in all fixed two-variable smooth norms required below.
+A residual of this size alone costs order one on a slab of length
+\(n^2\), which is not automatically small. We remove that cost
+by a separate slow solve in the next subsection.
+
+Add the localized release
+\[
+     D^d(x,\tau)=Z(a,t)N_0(x)\,
+                      v(x,c(a,t)\tau),\qquad c=r^{-4}.          \eqtag{12.3}
+\]
+This is exponentially small in negative physical time. In the physical
+coefficient norms, for \(j=10\) and \(p=1,\infty\),
+\[
+ |D^d|_{j+4,p}+|\partial_\tau D^d|_{j,p}\le C\delta,\qquad
+ |{\cal E}(X_b+D^d)-{\cal E}(X_b)|_{j,p}\le C\delta/n .          \eqtag{12.4}
+\]
+Indeed with the slow variables frozen and \(n^{-1}\) formally
+zero, \eqn{12.3} gives the rotated and dilated exact one-cell solution
+at time \(r^{-4}\tau\). Thus the difference of the two defects
+vanishes at order zero. Each remaining term contains a factor
+\(n^{-1}\) and a derivative of \(v\) or \(v\) itself. Differentiating
+\(c(a,t)\tau\) costs at most polynomial factors in \(|\tau|\). The additional term in its physical time derivative is
+\(\tau\kappa c_t/n^2\). All fixed spatial derivatives in the
+two variables are bounded by a constant times
+\(\delta n^{-1}(1+|\tau|)^k e^{\nu\min c\,\tau}\)
+for a fixed \(k\), by the chain rule or Taylor expansion in \(1/n\).
+The speeds in the denominators are bounded below because the frozen
+departure has speed close to \(r\). Integration by parts in the
+two periodic variables transfers these estimates to the coefficient
+norms. For order 10 it suffices to sum with decay
+\((1+|m|)^{-12}(1+|l|)^{-12}\) on slow and fast indices, respectively.
+Both physical time norms then give \eqn{12.4}.
+
+\subsection{Exact long orbit}
+
+Use the variations and inverse \(I_n\) for moving periodic cells, namely
+\[
+ H(W)=U+(P/b)U_x+Z N_0 V,\qquad W=(U,V),\qquad
+ \mathcal L_n=D{\cal E}(X_b)H .
+\]
+We give the estimates of the two nonlinear solves explicitly.
+Let \(B_p(W)\) be as in that section, and
+\[
+ \mathcal S(W)=n B_\infty(W),\qquad
+ \mathcal A(W)=B_1(W)+B_\infty(W)
+                  +|U|_{0,\infty}+|V|_{j,\infty}.
+\]
+Use the coefficient paths with the displayed suprema and integrals
+of their derivatives, with continuous time coefficients. They are
+complete in these norms with the following provision. For
+\(\mathcal S\) take the mean of \(U\) modulo a constant and choose
+the representative with mean zero at the left end. Subtracting
+this constant does not affect \(\mathcal L_n\), so the supremum
+inverse can be used with this convention. The bound
+\(|U|_{0,\infty}\le C_T n\,\mathcal S(W)\) follows from the second
+derivative on nonzero frequencies and time integration on the mean.
+For the correction space use the inverse without this convention.
+
+Put
+\[
+ {\cal R}(W)={\cal E}(X_b+H(W))-{\cal E}(X_b)-{\cal L}_n W .
+\]
+On \(\mathcal S(W)\le d\ll1\),
+\[
+        n|{\cal R}(W)|_{j,\infty}\le C d^2                       \eqtag{12.5}
+\]
+with the corresponding \(C d\) Lipschitz bound. For
+\(\mathcal A(W')\le e\ll1\),
+\[
+ |{\cal R}(W+W')-{\cal R}(W)|_{j,p}
+       \le C(d+e)e,\qquad p=1,\infty,                          \eqtag{12.6}
+\]
+and differences in \(W'\) cost \(C(d+e)\) times the difference norm.
+These estimates are uniform in \(n\).
+
+For verification, the defect is analytic in derivatives of the
+variations near zero with uniformly bounded coefficients in the
+supremum Wiener algebra. Indeed the base speed squared is
+\(r^2+O(n^{-1})\), so powers of its reciprocal have uniformly
+convergent expansions about the fixed smooth positive function
+\(r^2\). The Taylor coefficients of degree at least two have
+uniform geometric bounds, also after the fixed number of derivatives
+used in the coefficient sums. Every variation factor is either
+\(U_x\), or one of
+\[
+  \partial_x^{2,\ldots,5}U,\quad U_\tau,\quad U_{x\tau},
+  \quad \partial_x^{0,\ldots,4}V,\quad V_\tau.                  \eqtag{12.7}
+\]
+Terms containing \emph{only} \(U_x\) have an additional coefficient
+\(O(n^{-1})\) with the same geometric bounds, because a constant
+change in slope with all other entries zero is a stationary
+rotation and dilation at frozen order. For the slow state \(U_x\)
+has size at most \(C d\) since its lowest nonzero frequency is
+\(1/n\). All \eqn{12.7} have size \(C d/n\) in order-\(j\) supremum sums.
+For a correction all factors including \(U_x\) have supremum size
+\(C e\), and all in \eqn{12.7} have time \(L^1\) size \(C e\). The lone
+exception is the time integral of the correction's \(U_x\), bounded
+by \(C n e\). In a difference monomial with a correction from \eqn{12.7}
+use that correction in \(L^1\). Otherwise the factor \(n\) is paid
+by a slow factor \eqn{12.7} or by the \(O(n^{-1})\) coefficient.
+Since the low function \(U\) has bounded frequency, all its norms
+up to the fixed order matter only by fixed factors. This proves
+\eqn{12.5}--\eqn{12.6} by the algebra inequality.
+
+First solve
+\(W=I_n(-{\cal E}(X_b)-{\cal R}(W))\)
+in \(\mathcal S\), with the mean convention above. The linear
+size is \(O(1/n)\), and \eqn{12.5} gives contraction in a ball \(C/n\).
+Denote the exact background by \(X_s=X_b+H(W)\).
+In particular \(H(W)\) has bounded position, and
+\[
+ |U_x|_{j,\infty}=O(n^{-1}),\qquad
+ \text{all of (7) for \(W\) are } O_{j,\infty}(n^{-2}).
+\]
+Next write \(D^d=H(W^d)\) with \(U^d=0,\ V^d=v(x,c\tau)\).
+Then \(\mathcal A(W^d)\le C\delta\).
+In the difference \({\cal R}(W+W^d)-{\cal R}(W)-{\cal R}(W^d)\)
+every term contains a slow factor and a release factor. Put the
+release factor in the time norm of choice. It always comes from
+\eqn{12.7}. The bound is \(C\delta/n\). Together with \eqn{12.4} this implies
+\[
+        |{\cal E}(X_s+D^d)|_{j,p}\le C\delta/n,\quad p=1,\infty.
+\]
+Finally seek \(X_n=X_s+D^d+H(W^c)\) by solving
+\[
+ W^c=I_n\big(-{\cal E}(X_s+D^d)
+      -[{\cal R}(W+W^d+W^c)-{\cal R}(W+W^d)]\big).
+\]
+By \eqn{12.6} and the simultaneous estimates on \(I_n\), the Lipschitz
+constant is \(C(\delta+1/n)\) in a ball of size \(C'\delta/n\)
+in \(\mathcal A\). Take \(\delta\) sufficiently small depending on
+the fixed trajectory, then \(n\) large. This gives a true solution
+with positive speed. These choices require no dependence of
+\(\delta\) on \(n\).
+
+
+\subsection{Geometry of the two comparisons}
+
+All functions in \eqn{12.2}, \eqn{12.3} and the two corrections are periodic on the long parameter circle. Thus positions close exactly,
+without any adjustment by an average tangent. Moreover
+\[
+ \sup_{x,\tau}\left|X_n(x,\tau)/(nb)-Y(x/n,\kappa\tau/n^2)\right|
+                                                            =O(1/n)
+\]
+by the actual bounds on the mean and the nonconstant part of \(U\). No time-dependent translation has been dropped. The leading
+spatial derivative is \(Z T_0\) up to \(O(\delta+n^{-1})\).
+Its turning number is that of \(Z\), since the carrier tangent
+has zero turning per period. This remains true for the actual
+derivative by regular homotopy. At the terminal slice in microscopic
+units,
+\[
+ X_n(x,0)=nbY(a,0)+Z(a,0) P^d(x,0)+U(x,0)+O_{C^6_x}(1/n),      \eqtag{12.8}
+\]
+where \(U\) is the slow solution from the first solve, with
+\(\|U\|_\infty\le C_T\) and all required positive derivatives
+\(O(1/n)\). In particular \eqn{12.8} retains a bounded microscopic translation which may vary in space.
+
+For a fixed time \(s_*>0\) form the comparison on \(0\le s\le s_*\)
+\[
+ Y_n^d(x,s)=nbY(a,0)+Z(a,0)
+          P^d(x,s/r(a,0)^4)+U(x,0).
+\]
+It starts \(O(1/n)\) close to \(X_n(x,0)\) in \(C^1\) and has
+normal error \(O(1/n)\) in \(C^\alpha\) uniformly on this interval. With slow coefficients frozen the evolution is exactly the rotated
+and dilated one-cell flow, and every derivative of a slow multiplier
+costs \(1/n\). The leading derivative of \(nbY\) is \(bZ\),
+as needed for the cell displacement. The derivatives of the frozen
+profiles are uniformly bounded for fixed \(s_*\), the speeds have a
+uniform lower bound, and the positive derivatives of \(U\) cost
+\(O(1/n)\). The estimates include one spatial derivative of the
+error, enough for the Hölder assertion. By the uniform comparison lemma the same
+actual evolution continues with \(C^1\) error \(O_{s_*}(1/n)\).
+
+At time \(s_*\) rescale the whole trajectory by \(1/(nb)\) in space
+and use \(a=x/n\) as parameter. Its positions are \(O_{s_*}(1/n)\)
+from \(Y(a,0)\). Its derivatives with respect to \(a\) differ from
+\(Y_a(a,0)\) by at most
+\[
+ \frac{\max r}{b}
+      \sup_{s\ge s_*/(\max r)^4}\|X^d_x(\cdot,s)-b e_1\|_\infty
+                     +O_{s_*}(1/n).
+\]
+Choose \(s_*\) sufficiently large, then \(n\) sufficiently large,
+to make the resulting \(C^1\) error as small as required by a second
+application of the uniform comparison lemma, this time about \(Y^+\) on the
+fixed macroscopic interval \([0,S]\). This yields the prescribed
+position accuracy on the last slice. The physical time in microscopic
+units for this last stage is \((nb)^4 S\).
+Both comparisons preserve the chosen placement. Smoothness at positive
+times and identification across the changes of gauge follow by
+arclength reparametrization and uniqueness in the equal-speed equation.
+Starting at a
+slightly later positive slice if necessary preserves the strict
+accuracy margins by continuity. Parabolic rescaling of the entire
+trajectory gives the stated units.
+
+\bigskip
+\section{Initial simplicity and the gap in units of length}\label{s:13}
+
+\subsection{Preservation of simplicity over the phase interval}
+
+Let \(Y\) be a regular simple closed phase curve on a compact time
+interval, with \(Z=Y_a\). In this section \(N\)
+denotes the number of carrier periods, independent of the already
+fixed integer \(n\) of the phase construction. In microscopic units the constructed
+curves \(X_N\) have
+\[
+ |X_N(x,\tau)-NbY(x/N,t)|\le C,\qquad
+ |(X_N)_x-Z(x/N,t)T_0(x)|\le C(\delta+1/N).
+\]
+Here \(\delta\) is the one-cell departure size. The constants are
+uniform for sufficiently small \(\delta\) and sufficiently large \(N\)
+once the compact phase solution is fixed. In particular the position
+estimate comes from a background correction bounded independently of
+the departure and an \(O(\delta/N)\) adjustment. This order of
+dependence avoids choosing the departure size before knowing the
+chord scale.
+
+There are constants \(m,z_*>0\), uniform in the compact phase interval,
+such that \(|Z|\ge z_*\) and
+\[
+ |Y(a+h,t)-Y(a,t)|\ge m h\qquad(0<h\le\pi).
+\]
+For short increments use uniform continuity of the tangent and for
+the rest use compactness and simplicity. Therefore two points of
+\(X_N\) at positive parameter distance \(h\le\pi N\) can agree only
+for \(h\le D=(2C+1)/(bm)\).
+On the range \(0<h\le D\) the carrier satisfies
+\(|X_0(x+h)-X_0(x)|\ge m_D h\) for a positive \(m_D\). Indeed the horizontal coordinate is strictly increasing since its derivative
+is nonnegative and vanishes only at isolated points. The tangent
+has unit length, and the chord is periodic in \(x\).
+Freeze \(Z\) at the start of the interval and integrate the speed
+estimate to get
+\[
+ |X_N(x+h)-X_N(x)|\ge
+ [z_* m_D-C(\delta+1/N)-\omega_Z(D/N)]h,
+\]
+where \(\omega_Z\) is a common modulus of continuity. First choose
+\(\delta>0\) small, then \(N\) large. This proves simplicity during
+the long phase history. In fact, for simplicity of the initial slice
+alone the departure term there is exponentially small in \(N^2\),
+so no additional choice of \(\delta\) is necessary.
+
+\subsection{Separation relative to the original total length}
+
+For a unit vector \(v\) define the gap of two curve slices \(X,Z\)
+in that direction by
+\[
+    g_v(X,Z)=\min v\cdot Z-\max v\cdot X.
+\]
+Fix any \(B>0\). The terminal ordinary height in the separation estimate has a
+fixed positive lower bound \(h_*\) after \(n\) has been chosen.
+Choose a finite initial phase time sufficiently far in the past
+that the maximum height is below \(h_*/8\) and the length is below
+\(b h_*/(16(1+B))\). On the resulting fixed slab the construction
+just proved gives a genuine closed free elastic flow.
+At the initial slice in the macroscopic length units \(1/(Nb)\),
+\[
+ \operatorname{Length}(X_N/(Nb))
+ = b^{-1}\operatorname{Length}(Y_{\rm initial})+o(1).
+\]
+Indeed the initial departure is exponentially small, and the remaining
+derivative errors are \(O(1/N)\) before rescaling, while
+\(|Z(x/N)T_0(x)|=|Z(x/N)|\).
+Taking both position errors smaller than \(h_*/8\) leaves a gap
+larger than \(h_*/2\). Thus \(g_v>B\,\operatorname{Length}(X)\)
+for the genuine initial and later slices. Starting a little later
+preserves all strict inequalities, including simplicity by \(C^1\)
+openness, and gives smooth initial data.
+
+For completeness the scaled initial bending energy is of order
+\(N^2\) on this fixed phase slab. Indeed in microscopic units the
+curvature is \(k_0(x)/|Z(x/N)|+O(1/N)\), where \(k_0\) is the
+stationary wave curvature. This follows from the first two position
+derivatives, since each positive derivative of the slow translation
+correction is \(O(1/N)\) and the departure at the initial time is
+exponentially small. The speed is \(|Z(x/N)|+O(1/N)\). Thus
+\[
+  \lim_{N\to\infty}\frac{E(X_N/(Nb))}{N^2}
+  =\frac{b}{2}\langle k_0^2\rangle
+                    \int_0^{2\pi}\frac{da}{|Z(a)|}>0 .
+\]
+Partitioning into complete periods and using uniform continuity of
+\(1/|Z|\) proves this average directly. In restarting one may keep
+at least half that initial energy by continuity. This also explains
+why the small-energy obstruction does not apply.
+
+The free-flow conclusion is invariant under common rotation,
+translation and positive scaling. In particular even at prescribed
+initial total length the possible separation has no finite upper bound.
+For the length-penalized normal speed \(-F+\gamma k\), fix \(B\)
+and first take a strict free example. The uniform comparison lemma on this fixed smooth slab gives
+a flow with the same initial data for every sufficiently small
+absolute coefficient and keeps the strict margin. For a fixed finite \(\Gamma\), choose a common \(a>0\)
+so small that all \(a^2\gamma\), \(0\le\gamma\le\Gamma\), lie
+in this interval of persistence. Solve with coefficient \(a^2\gamma\)
+and then dilate lengths by \(a\) and times by \(a^4\). The ratio and initial simplicity are
+preserved. This last argument does not prescribe the initial length
+for a fixed nonzero coefficient. The original observations are made at the same times for every coefficient. The proof leaves a common strict lower bound for the vertical gap, so the same separating line and rigid motion work throughout.
+
+The phase tangent has turning number one with the chosen orientation.
+Indeed interpolate the phase height linearly to \(\sin q\). Its
+derivatives at \(0,\pi\) retain opposite nonzero signs, and elsewhere
+the horizontal derivative is nonzero. This is a regular homotopy to
+a circle. One may reverse orientation and take multiple traversals to obtain
+any nonzero turning number at the cost of initial simplicity for
+multiple traversals. For a given multiplicity first increase the
+target ratio by that factor.
+
+\clearpage
+\section{Verification and references}\label{s:14}
+
+This manuscript presents an analytic argument for the main theorem.
+It is a research draft. The entire nonlinear argument has not been
+checked in a proof assistant. The following checked results are
+useful for an independent review.
+
+\subsection{The linear problem}
+
+The separate Lean 4 development in \lean{Migration.Density}
+starts at the shifted system \eqn{2.2}, including the
+continuous quotient and common trace conditions. It proves a
+bounded inverse for every continuous reflection-compatible input,
+and uniqueness among periodic solutions in the quotient formulation.
+The upper bound is uniform in frequency for
+\(0<d\le1/200000000\), with loss \(1+\log(3/d)\). The lower example
+already at zero frequency proves sharpness in order.
+The key declarations in the namespace
+\lean{MigrationGeometry.Density} are
+\[
+ \text{\lean{Chart.bounded\_inverse}},\qquad
+ \text{\lean{Phase.uniform\_resolvent}},\qquad
+ \text{\lean{Sharp.optimal}} .
+\]
+The same development includes an abstract transfer result
+\lean{gap\_transfer} for the geometry in \sref{13}. Its hypotheses
+still have to be established for the constructed flows. The checks
+use the standard Lean axioms. They do not supply the variable
+coefficient inverse of \sref{3}, the nonlinear closed solution,
+the cap estimates, or the oscillatory realization.
+
+The earlier proof by a specific trajectory concerns an immersed
+zero-turning example. That verification is separate and is not
+an input to the construction here.
+
+\subsection{Cubic change and redistribution}
+
+The independent development \lean{Migration.Drift} proves
+\eqn{6.5} directly from the two linear evolutions. It checks the
+spatial flux identities, differentiation under both integrals,
+decay at infinity and the trace at zero. It constructs all the
+fields for arbitrary finite sums of real modes with positive integer
+frequencies. It also proves \eqn{6.9}, the sharp bounds over phases,
+the two-frequency formula, and \eqn{6.10}. In the namespace
+\lean{MigrationGeometry.Drift} the corresponding entry points are
+\[
+ \begin{gathered}
+ \text{\lean{Cell.factor\_two}},\quad
+ \text{\lean{Profile.realization}},\quad
+ \text{\lean{Profile.Q\_formula}},\quad
+ \text{\lean{Profile.sharp\_range}},\\
+ \text{\lean{Profile.two\_Q}},\quad
+ \text{\lean{Profile.example\_drift}},\quad
+ \text{\lean{Cell.best}},\quad \text{\lean{Cell.unique}} .
+ \end{gathered}
+\]
+The general law assumes the differential equations for the linear
+coefficients, periodic traces and regularity and decay bounds.
+The theorem \lean{Cell.one\_patch} takes the sheet and cap error
+estimates as input. The nonlinear expansions, construction of the
+full phase history and its realization by one geometric flow remain
+outside these checks. All checked statements above use only the
+standard Lean axioms.
+
+\subsection{Literature}
+
+[KM] T. Kemmochi and T. Miura, \emph{Migrating elastic flows},
+J. Math. Pures Appl. 185 (2024), 47--62.
+\href{https://doi.org/10.1016/j.matpur.2024.02.003}{doi 10.1016/j.matpur.2024.02.003}.
+
+[M] T. Miura, \emph{Migrating elastic flows II}, Int. Math. Res.
+Not. IMRN 2025, no. 11, rnaf148.
+\href{https://doi.org/10.1093/imrn/rnaf148}{doi 10.1093/imrn/rnaf148}.
+
+[MW] T. Miura and G. Wheeler, \emph{The free elastic flow for
+closed planar curves}, J. Funct. Anal. 289 (2025), no. 7, 111030,
+especially Section~1.2.
+\href{https://doi.org/10.1016/j.jfa.2025.111030}{doi 10.1016/j.jfa.2025.111030}.
+
+[N] M. Novaga, \emph{Non-migration for planar elastic flows},
+preprint (2026), \href{https://arxiv.org/abs/2611.07242}{arXiv 2611.07242}.
+\end{document}

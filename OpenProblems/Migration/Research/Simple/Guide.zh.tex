@@ -1,0 +1,182 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=26pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{sea}{HTML}{096B65}
+\definecolor{warm}{HTML}{A43F22}
+\definecolor{soft}{HTML}{DFEFEB}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,pdftitle={一段起伏如何推动整条闭曲线},pdfsubject={自由弹性流与长度惩罚流的整体迁移}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.23}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}平面弹性流\quad / \quad 整体迁移}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}解析证明与 Lean 验证范围}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}0\thepage\quad / \quad 04}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea!55}\leaders\hrule height .5pt\hfill}}
+\newcommand{\pagetitle}[2]{{\color{warm}\small\sffamily\bfseries #1}\par
+{\fontsize{21}{26}\selectfont\color{ink}\sffamily\bfseries #2}\par\smallskip}
+\newcommand{\topic}[1]{\vspace{3pt}{\large\color{sea}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\repo}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/#1}{#2}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\begin{document}
+\color{ink}
+\pagetitle{01\qquad 问题与结论}{一段起伏如何推动整条闭曲线}
+把一根有弯曲能量的细线首尾接起来，任它自由松弛。曲线可能向外膨胀，也可能局部移到一条直线的另一边。更强的要求是，开始时\textbf{所有点}都在直线上方，过了一段时间，\textbf{所有点}都在直线下方。这样的运动叫作整体迁移。
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,x=1cm,y=1cm]
+\draw[ink!45](-7,0)--(7,0);
+\node[fill=white,inner sep=3pt] at (-5.45,0) {固定的分隔线};
+\draw[sea!65,dashed](-4.1,-1.05)--(5.15,-1.05);
+\draw[warm!65,dashed](-1.65,1.05)--(5.15,1.05);
+\draw[sea,line width=1.25pt,domain=0:360,samples=280,smooth,variable=\t]
+ plot ({4*cos(\t)},{-1.47+.42*sin(\t)-.48*(cos(\t))^12});
+\draw[warm,line width=1.15pt,domain=0:360,samples=500,smooth,variable=\t]
+ plot ({1.34*cos(\t)+.04*cos(\t)*sin(21*\t)},{1.49+.35*sin(\t)+.09*sin(\t)*sin(21*\t)});
+\node[left,warm] at (-1.65,1.46) {开始时};
+\node[below,sea] at (0,-1.97) {同一条曲线在稍后时刻的位置};
+\draw[<->,ink,line width=.75pt](4.85,-1.02)--(4.85,1.02);
+\node[fill=white,inner sep=2pt] at (4.85,0) {间隔 \(g\)};
+\end{tikzpicture}
+
+{\small 几何示意图。两幅轮廓只说明分隔条件，未使用数值模拟。}
+\end{center}
+
+\topic{研究稿提出了多强的结论}
+用 \(L_0\) 表示一开始的总长度，\(g\) 表示开始时最低点与后来最高点之间的竖直距离。给定任意倍数 \(B>0\)，稿件构造的初始闭曲线光滑、没有自交，且
+\[
+                         g>B\,L_0 .
+\]
+每个 \(B\) 都允许重新选择初始曲线。只要求自由流时，可以事先指定 \(L_0\)。在长度惩罚系数限定于一个有界非负区间时，适当缩小尺度后，整个区间可以共用初始曲线、分隔线和观察时刻。观察时刻允许自交。
+
+\topic{为什么只看重心还不够}
+即使重心越过直线，闭曲线的末端也可能还留在原来的半平面。证明必须单独处理两端，并在中间两层曲线的\textbf{每个位置}得到同方向的严格余量。
+
+\vfill
+\note{这是供复核的解析研究稿。三阶位移、最优分配和折返点线性方程已通过 Lean 验证。完整非线性构造仍需逐步形式化。第 4 页列出了已验证的部分和仍需检查的步骤。}
+\newpage
+\pagetitle{02\qquad 核心机制}{起伏带来的位移，为什么能留下一半}
+以下把希望移动的方向记为正。英文稿在构造时取向上为正，最后旋转整幅图，便得到第 1 页的方向。考虑一段很浅的起伏
+\[
+                        \lambda(\cos x-\cos 2x),\qquad 0<\lambda\ll1 .
+\]
+把局部平均高度按振幅 \(\lambda\) 展开，首个非零变化是三次项。第一段辅助运动的三阶系数记作 \(P_3\)，起伏随后在普通自由弹性流中消退的三阶系数记作 \(Q_3\)。
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,x=1cm,y=1cm]
+\draw[ink!30](-5.45,-.15)--(5.45,-.15);
+\draw[sea!40,densely dashed](-5.45,.95)--(5.45,.95);
+\draw[ink!30,densely dashed](-5.45,2.05)--(5.45,2.05);
+\draw[ink,very thick](-5.15,-.15)--(-3.55,-.15);
+\draw[sea,very thick,->](-3.55,-.15)--(-1.15,2.05);
+\draw[sea,very thick](-1.15,2.05)--(1.15,2.05);
+\draw[warm,very thick,->](1.15,2.05)--(3.55,.95);
+\draw[ink,very thick](3.55,.95)--(5.15,.95);
+\node[below] at (-4.35,-.24) {开始};
+\node[above,sea] at (0,2.12) {第一段 \(+1/6\)};
+\node[above,warm] at (3.48,1.65) {第二段 \(-1/12\)};
+\node[below] at (4.35,.86) {保留 \(1/12\)};
+\end{tikzpicture}
+
+{\small 图中比较的是三阶系数。斜线连接三个状态，不表示实际运动速度。}
+\end{center}
+
+\topic{波形可以改变}
+只要满足相应的线性方程、周期性和衰减条件，就有 \(P_3=-2Q_3\)。选这两个余弦是为了确定方向。对
+\(a\cos(kx+\alpha)+b\cos(2kx+\beta)\)，精确公式是
+\[
+             Q_3=\frac{k^2a^2b}{12}\cos(2\alpha-\beta).
+\]
+例如把第二个余弦的相位转过四分之一个周期，就能让原例的三阶效应消失。对任意有限项，只有满足 \(k_i+k_j=k_l\) 的频率组合可能贡献位移。把各项的波峰对齐，可以使三阶位移的绝对值最大。
+
+\topic{怎样把局部变化分给整条曲线}
+设 \(w(q)\) 描述各处产生三阶位移的强弱，括号 \(\mean{\cdot}\) 表示沿参数取平均。增加一个平均值为零的缓慢高度调整 \(g\)，取
+\[
+ g(q)=\tfrac12 P_3\big(\mean{w}-w(q)\big).
+\]
+这样每个位置最后都得到 \((P_3+Q_3)w(q)+g(q)=-Q_3\mean{w}\)。任何调整后的最低值都不可能超过平均值，因而这正是唯一最优的连续分配。
+
+\vfill
+\note{在 \(Q_3<0\) 时，连续的 \(w\ge0\) 只要在某一点为正，平均值就为正。构造可以把起伏限于预先选定、任意窄且满足反射对称的内部区段。要把这个结论用于实际曲线，还必须证明其余误差比三阶余量小。}
+\newpage
+
+\pagetitle{03\qquad 短证明}{两次空间分部积分给出的恒等式}
+\topic{第一步\quad 把密度修正换成一个三次平均}
+让 \(p(t,x)\) 从原波形出发满足热方程 \(p_t=p_{xx}\)，记 \(z=p_x\)。这里 \(t\) 是向过去计算的时间长度。密度的二阶修正 \(v\) 满足
+\[
+             v_t=-v_{xx}+(z^2)_{xx},\qquad A(t)=\mean{v z_x}.
+\]
+周期性给出 \(\mean{z^2z_x}=0\)，所以
+\(P_3=-2\int_0^\infty A(t)\,dt\)。
+对 \(A\) 求导，来自两个线性项的贡献抵消，剩下
+\[
+ A'(t)=\mean{(z^2)_{xx}z_x}=\mean{z_x^3}.
+\]
+这里 \(\mean{f}=\frac1{2\pi}\int_0^{2\pi} f(x)\,dx\)。最后一步只用 \(2zz_xz_{xx}=(z z_x^2)_x-z_x^3\) 与周期性。
+
+\topic{第二步\quad 让同一个波形再作四阶扩散}
+用第二个时间 \(s\) 表示普通自由弹性流线性化后的演化。令 \(u(t,0,x)=p_{xx}(t,x)\) 且 \(u_t=u_{xx}\)、\(u_s=-u_{xxxx}\)。定义
+\[
+ J(t,s)=\mean{u^3},\qquad Q(t)=-\tfrac12\int_0^\infty J(t,s)\,ds,\qquad Q_3=Q(0).
+\]
+对空间变量分部积分两次就有
+\[
+ \mean{u^2u_{xxxx}}=2\mean{u u_{xx}^2}+2\mean{u_x^2u_{xx}}
+                  =2\mean{u u_{xx}^2}.
+\]
+第二个平均是 \((u_x^3/3)_x\) 的平均。因此
+\[
+ \begin{aligned}
+ J_{tt}+2J_s
+   &=6\mean{u u_{xx}^2}-3\mean{u^2u_{xxxx}}=0,\\
+ Q''(t)&=\int_0^\infty J_s(t,s)\,ds=-J(t,0)=-A'(t).
+ \end{aligned}
+\]
+\(A\) 和 \(Q'\) 在无穷远处都趋于零，所以 \(A=-Q'\)。再用 \(Q(\infty)=0\)，便得到
+\[
+                \boxed{\displaystyle P_3=-2\int_0^\infty A(t)\,dt=-2Q_3.}
+\]
+
+\vfill
+\note{Lean 也检查了在积分号下求导、无穷远的边界项和 \(t=0\) 的单侧极限。这里用的是局部周期问题的线性演化和二阶密度方程。把这两个系数识别为非线性问题的泰勒系数，见英文稿第 4、6 节。}
+\newpage
+\pagetitle{04\qquad 核查路线}{从局部公式到一条真正的闭曲线}
+\topic{最需要独立复核的三处}
+\textbf{一、让曲线闭合，并且一直保持正则。} 英文稿第 2 至 5 节构造一条很扁的闭曲线。两端折返时，横坐标的导数为零。证明先解带有共同端点值的线性方程，再处理厚度变化和非线性余项。线性估计中出现的对数损失有匹配的下界。
+
+\textbf{二、控制两端和中间的全部位置。} 第 6 至 7 节用三阶恒等式决定中间部分需要的高度，并预先抬高两个弯曲最强的末端。局部弯曲能估计控制两端，带权误差估计控制两层曲线的中部。式 (7.8) 是对整条曲线最低位置的估计。
+
+\textbf{三、用同一个运动实现两个阶段。} 第 8 至 13 节沿辅助曲线放置更密的周期弹性波。证明要在很长的时间里控制波形与绝对位置，让细波在合适的时刻拉直，再衔接普通自由弹性流。这一段决定了辅助方程能否真正导出原题要求的运动。
+
+\topic{哪些结论可以直接在 GitHub 查到}
+下面链接分别通向本次研究的两组独立验证。点击条目可以查看定理和源码。
+
+\begin{tabular}{@{}p{.30\linewidth}p{.65\linewidth}@{}}
+\toprule
+\textbf{入口}&\textbf{Lean 已核验的内容}\\
+\midrule
+\repo{Migration/Migration/Drift/Law.lean}{三阶位移定律} & 双时间方程、积分、衰减条件给出 \(P_3=-2Q_3\)。\\[3pt]
+\repo{Migration/Migration/Drift/Profile.lean}{任意有限波形} & 显式构造满足全部线性条件的解及其密度修正。\\[3pt]
+\repo{Migration/Migration/Drift/Spectrum.lean}{精确系数与相位} & 两个频率的通式、原例的 \(1/12\) 余量和最优相位。\\[3pt]
+\repo{Migration/Migration/Drift/Redistribution.lean}{全局分配} & 平均不变时的唯一最优解，以及在给定两端和中部误差界后的正余量。\\[3pt]
+\repo{Migration/Research/Density/README.zh.md}{折返点线性方程} & 对所有时间频率的存在性、唯一性和最优对数阶。\\
+\bottomrule
+\end{tabular}
+
+\topic{怎样理解验证规模}
+三阶部分有 10 个模块。对 37 个主要结论逐条检查依赖，并审计该命名空间内的 403 项声明。折返点部分另有 28 个模块。两组证明只依赖 Lean 的三个标准公理。数字包括定义和辅助结果，不能据此推算全文完成比例。
+
+\vfill
+\note{英文稿第 14 节列出验证边界。此前转数为零的具体轨道例子另有计算机辅助验证。本稿的解析构造不调用那条轨道。自由流与带长度惩罚的流在仓库内分别设有入口。}
+\end{document}
