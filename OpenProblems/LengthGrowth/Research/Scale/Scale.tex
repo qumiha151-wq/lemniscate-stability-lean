@@ -1,0 +1,727 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec}
+\usepackage{tikz}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{teal}{HTML}{086761}
+\definecolor{accent}{HTML}{A13B1C}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Energy decay and length growth for free elastic flow}]{hyperref}
+\ifdefined\ForPrint\pagestyle{empty}\else\pagestyle{plain}\fi
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\linespread{1.11}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\file}[1]{\smallskip\par{\footnotesize\sffamily\color{teal}Lean\quad\ttfamily #1}\par}
+\newcommand{\brk}{\newpage}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\el}{\mathcal E}
+\newcommand{\rr}{\varrho}
+\newcommand{\T}{\mathbf T}
+\newcommand{\nn}{\mathbf N}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\oh}{\mathcal O}
+\newcommand{\os}{\operatorname{osc}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vz}[1]{\boldsymbol{#1}}
+\newcommand{\g}{\mathsf g}
+\newcommand{\ord}{\mathsf J}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bluebox}[1]{\par\smallskip\noindent\colorbox{teal!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\centering#1\vspace{4pt}}}\par\smallskip}
+\newcommand{\brief}[1]{{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\proofsource}[1]{\par\vfill\noindent{\color{teal}\rule{\linewidth}{0.45pt}}\par
+{\small\sffamily\color{teal}LEAN 4\quad\color{ink}\ttfamily #1}\par}
+\newcommand{\ann}[1]{\par{\small\sffamily\color{teal}#1}\par}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+\setcounter{tocdepth}{1}
+\def\eqn#1{\hyperref[eq:#1]{\textcolor{ink}{(#1)}}}
+\def\sref#1{\hyperref[s:#1]{Section~#1}}
+\def\eqtag#1{\tag{#1}\label{eq:#1}}
+\allowdisplaybreaks[1]
+\newcommand{\topic}[1]{\smallskip\par{\sffamily\bfseries\large\color{teal}#1}\par}
+\newcommand{\topichead}[2]{\par{\sffamily\bfseries\color{accent}#1}\par
+{\sffamily\bfseries\fontsize{21.7}{25}\selectfont\color{ink}#2\par}\smallskip}
+\newcommand{\checkline}[1]{\vfill{\color{teal}\rule{\linewidth}{.4pt}}\par
+{\footnotesize\sffamily\color{teal}Lean\quad{\color{ink}\ttfamily #1}}}
+\newcommand{\src}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/Scale/#1.lean}{#2}}
+\newcommand{\imag}{\mathcal I}
+\newcommand{\slab}{[0,S]}
+
+\newcommand{\B}[1]{\mathcal B_{#1}}
+\newcommand{\ac}{\mathcal A}
+\newcommand{\mo}{\mathcal M}
+\newcommand{\spin}{\mathcal R}
+\newcommand{\cut}{\chi}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\ub}{\lesssim}
+\newcommand{\norms}[1]{\lvert #1\rvert}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\tfracpow}{\tfrac14}
+\newcommand{\qbox}{\mathcal Q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dob}[1]{\partial^\circ #1}
+\newcommand{\vc}{\mathcal V}
+\newcommand{\pb}[1]{\left(#1\right)}
+\newcommand{\spanT}[2]{{\color{ink}#1}\,\textcolor{teal}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{teal}GEOMETRIC ANALYSIS\quad / \quad RESEARCH NOTE}\par
+\vspace{3mm}
+{\sffamily\bfseries\fontsize{26}{31}\selectfont\color{ink}
+Energy decay and length growth\\[3pt]for free elastic flow\par}
+\vspace{2mm}
+{\sffamily\large\color{teal}A local balance in arbitrary codimension}\par
+\vspace{3mm}
+
+Let a smooth closed immersed curve in a real Hilbert space evolve
+by the negative normal gradient of its bending energy. In arclength
+\(s\), write
+\[
+ T=X_s,\quad K=T_s,\quad e=\tfrac12|K|^2,\quad
+ E=\int e\ds,\qquad L=\int 1\ds.
+\]
+All integrals follow the parametrization with multiplicity. The free
+flow imposes no constraint on length, area or position.
+
+\topic{Theorem}
+There are universal constants \(0<\beta<1/4\) and \(C_*>0\).
+On every interval \(0\le t\le S\) of smooth existence, \(S>0\), set
+\(H_0=L(0)^\beta E(0)\). Then
+\bluebox{\(\displaystyle
+\begin{aligned}
+ \max_{0\le t\le S} L(t)&\le 2L(0)+C_* H_0\,S^{(2-\beta)/4},\\
+ E(S)&\le C_* H_0^{\,3/(3-\beta)} S^{-\beta/(6-2\beta)} .
+\end{aligned}\)}
+In particular every global smooth solution satisfies
+\[
+ E(t)\longrightarrow0,\qquad \operatorname{diam}X(t)\longrightarrow\infty,
+ \qquad L(t)/\sqrt t\longrightarrow0 .
+\]
+No smallness, embeddedness, turning or finite-dimensional hypothesis
+is imposed. The proof gives no claim of optimal exponents.
+
+\topic{The idea}
+The dissipation measures the variation of elastic stress and
+misses any constant component. Cutting off just the local bending
+energy loses a first-order term in the stress variation. We recover
+the stress from two balance laws and add a correction built from the
+bending moment. Skew symmetry makes the error quadratic. A maximum
+over the smaller observation radii then gives a power gain.
+
+The proof is analytic. The links at the foot of each page lead to the
+corresponding Lean arguments.
+\checkline{\src{Power}{dimension\_free}\qquad\src{Intrinsic}{Solution.length\_bound}\qquad\src{Intrinsic}{Immortal.consequences}}
+\clearpage
+\fontsize{12.4}{15.55}\selectfont
+\section{Stress and the moving period}
+Set
+\[
+ W=K_s+3eT,\qquad F=W_s,\qquad X_t=vT-F .
+\]
+Time derivatives hold the arclength coordinate fixed on the lift to
+\(\R\). The last equation specifies free elastic flow since
+\(W=eT+\nabla_s K\) and \(F=\nabla_s^2K+eK\), with \(\nabla_s\)
+normal projection after differentiation. In particular
+\[
+ T\cdot K=0,\quad T\cdot W=e,\quad T\cdot F=0,\quad
+ e_s=W\cdot K .
+\]
+Write \(\lambda=K\cdot F\). From \(T_t=(vT-F)_s\) and
+\(|T|=1\), we get \(v_s=-\lambda\). Differentiating the periodicity
+identity for \(X\) gives
+\[
+ v(t,s+L(t))=v(t,s)-L'(t).
+\]
+All spatial geometric data are periodic. The drift of \(v\)
+accounts for variation of the endpoint in each integral.
+
+\topic{An arbitrary initial parametrization}
+Take a period-one label \(q\), speed \(g=|X_q|>0\) and tangential
+velocity \(v_0\) in those labels. The map
+\(s=\ell(t,q)=\int_0^q g(t,u)\,\dd u\) increases onto \(\R\)
+because \(\ell(t,q+1)=\ell(t,q)+L(t)\). Its inverse \(q(t,s)\) has \(q_s=1/g\) and \(q_t=-\ell_t/g\).
+For the time derivative, subtract the equations for two nearby
+inverse points at fixed \(s\). The spatial secant of \(\ell\) tends
+to \(g>0\), and the temporal one tends to \(\int_0^q g_t(t,u)\du\).
+Thus \(v=v_0-\ell_t\) at the inverse point. This includes pure
+normal motion. Changing variables recovers both \(L\) and \(E\)
+computed directly in \(q\).
+
+\topic{Two balances}
+Let \(\phi=W\cdot F-K\cdot F_s\). Taking \(K_t=(T_t)_s\) gives
+\[
+ e_t=-|F|^2+(\phi+ve)_s,\qquad T_t=(vT-F)_s .
+\]
+For the first identity, insert \(T_t=vK-\lambda T-F_s\) and
+\(T\cdot F_s=-\lambda\). The boundary term from \(ve\) cancels
+\(L'e(t,L)\). Consequently, for \(D=\int |F|^2\ds\),
+\[
+ E'=-D,\qquad E(t)+\int_0^tD(u)\,\dd u=E(0).
+\]
+\checkline{\src{Geometry}{Curve.pure}\qquad\src{Motion}{Flow.total}\qquad\src{Solution}{Solution.lift}\qquad\src{Intrinsic}{Solution.energy\_eq}}
+\clearpage
+\section{Recovering a constant stress locally}
+Use the skew operator \((a\wedge b)z=a(b\cdot z)-b(a\cdot z)\).
+It has norm at most \(2|a||b|\). The bending moment obeys
+\[
+ \spin=K\wedge T,\qquad \spin_s=W\wedge T .
+\]
+A single compact averaging kernel will suffice. At unit radius write
+\[
+ \rho(u)=\tfrac{315}{256}(1-u^2)^4\quad (|u|\le1),
+ \qquad \B w f(x)=\int_{-1}^1w(u) f(x-u)\du,\quad
+ \bar f=\B\rho f .
+\]
+It has mass one, \(0\le\rho\le2\), \(|\rho'|+|\rho''|\ub\sqrt\rho\)
+and \(|\rho'''|\le300\). All implicit constants in the note are
+absolute. The first three derivatives vanish at both ends, as does
+\(\rho\). Spatial derivatives may therefore be put on the kernel.
+A window can traverse a closed curve several times.
+
+\topic{Four observations}
+\[
+ A=\bar e,\qquad B=\bar T,\qquad U=\overline{\spin},
+ \qquad C=U_s=\overline{W\wedge T}.
+\]
+If \(W\) is constant on the window, \(A=W\cdot B\) and \(C=W\wedge B\).
+The identity
+\[
+ (W\cdot B)B+(W\wedge B)B=|B|^2 W
+\]
+recovers the vector \(W\), provided \(B\ne0\).
+We use this same formula when \(W\) varies.
+
+\topic{A safe denominator}
+Set \(\delta=1/256\). By monotonicity of \(\rho\) in \(|u|\) and
+Cauchy--Schwarz along the segment,
+\[
+ \rho(u)|T(x-u)-T(x)|^2
+ \le |u|\int_{\min(0,u)}^{\max(0,u)}\!\!\rho(v)|K(x-v)|^2\,\dd v
+ \le 2A.
+\]
+Thus \(|B-T(x)|\le4\sqrt A\). On \(A\le\delta\) we have
+\(1/2<|B|\le1\), and with
+\[
+ Z=\frac{AB+CB}{|B|^2},\qquad G=C-Z\wedge B ,
+\]
+skew symmetry gives \(Z\cdot B=A\) and \(GB=0\). The first equality
+is exact even for variable stress. The operator \(G\) measures
+the part of the averaged moment derivative that the projection
+onto the direction \(B\) cannot detect.
+\checkline{\src{Geometry}{recover}\qquad\src{Kernel}{weight\_derivs}\qquad\src{Observation}{Curve.Bfloor}\qquad\src{Observation}{Data.dot}}
+\clearpage
+\section{Two bounds on the same derivative}
+Keep \(A(x)\le\delta\). Measure local variation by
+\[
+ d=\pb{\int_{-1}^1 |F(x-u)|^2\du}^{1/2},\qquad
+ w=\sqrt{1+d}.
+\]
+The letter \(w\) now denotes a number. In this section all averaged
+quantities are evaluated at \(x\).
+
+\topic{Small dissipation}
+We have \(|W(x-u)-W(x)|\le d\) for \(|u|\le1\).
+Averaging the errors in \(e=W\cdot T\) and \(\spin_s=W\wedge T\)
+with \(W(x)\) held fixed gives
+\[
+ |A-W(x)\cdot B|+\norm{C-W(x)\wedge B}\ub d .
+\]
+The recovery identity yields \(|Z-W(x)|\ub d\), so \(\norm G\ub d\).
+The same error estimates with kernel \(\rho'\), freezing \(Z(x)\), give
+\(|A_s-Z\cdot B_s|+\norm{C_s-Z\wedge B_s}\ub d\).
+Since
+\[
+ |B|^2Z_s=(A_s-Z\cdot B_s)B+(C_s-Z\wedge B_s)B+GB_s ,
+\]
+we obtain \(|Z_s|\ub d\). Here and below we use
+\[
+ |B_s|+\norm U+\norm C+\norm{C_s}+|Z|\ub\sqrt A ,
+\]
+by Cauchy--Schwarz, \(B_s=\bar K\), and the kernel bounds.
+
+\topic{Large dissipation}
+It follows that \(|W(x-u)|\ub w^2\), hence \(|K(x-u)|\ub w\).
+Thus \(\int|\rho^{(i)}|e(x-u)\du\ub w\) for \(i=1,2\), by
+factoring out \(\sup |K|\) and using \(\int\sqrt\rho\,|K|\ub\sqrt A\).
+In particular \(|A_s|\ub w\). Differentiating the recovery formula gives
+\[
+ Z_s=\frac{B}{|B|^2} A_s+O(1),\qquad
+ |Z_s|\ub\min(d,w),\qquad \norm G\ub\min(d,1).
+\]
+Here the remainder is
+\(\big(AB_s+C_sB+CB_s-2(B\cdot B_s)Z\big)/|B|^2\).
+Both arguments hold for every \(d\). Using the first for \(d\le1\)
+and the second for \(d\ge1\) gives \(w|Z_s|\ub d\) and \(w^2\norm G\ub d\).
+\checkline{\src{Recovery}{Curve.dz\_noise}\qquad\src{Curvature}{Curve.As\_cap}\qquad\src{Alternating}{Curve.dz\_linear}}
+\clearpage
+\section{Transport in a unit window}
+Write \(\dot f=f_t-v(x)f_s\) at the observation point.
+In each average put \(\Delta v(y)=v(y)-v(x)\).
+The fluxes
+\[
+ P=\overline{\phi+\Delta v\,e},\qquad Q=\overline{\Delta v\,T-F}
+\]
+satisfy \(A_t=-\overline{|F|^2}+(P+vA)_s\) and \(B_t=(Q+vB)_s\).
+On \(A\le\delta\) we claim
+\begin{align*}
+ |P|+|Q|+|\dot B|+\norm{\dot U}+\norm{\dot C}&\ub wd,\\
+ |\dot A|&\ub w^2d,\qquad
+ \dot Z=\tfrac{B}{|B|^2}\dot A+O(wd).
+\end{align*}
+
+\topic{Removing derivatives of the force}
+Since \(v_s=-\lambda\), \(\sup |\Delta v|\ub wd\).
+The identity \(e_{ss}=|K_s|^2+\lambda-6e^2\) gives
+\[
+ \overline{|K_s|^2}=\B{\rho''}e-\bar\lambda+6\overline{e^2}\ub w^2.
+\]
+Indeed \(|\bar\lambda|\ub d\) and \(\overline{e^2}\le A\sup e\).
+Also \(\phi=2K_s\cdot F-\lambda_s\). For \(j=\rho,\rho'\),
+\(\B j\phi=2\B j(K_s\cdot F)-\B{j'}\lambda=O(wd)\).
+This proves the bounds for \(P,Q\). For \(\dot B,\dot A\) use
+the same expressions with kernel \(\rho'\), subtracting
+\(\overline{|F|^2}\) in the energy equation. The term
+\(\B{\rho'}(\Delta v\,e)\) costs \(O(w^2d)\).
+
+\topic{The moment equation}
+Expanding \(\spin_t=(T_t\wedge T)_s+2K\wedge T_t\) yields
+\[
+ \spin_t=(v\spin)_s-(F\wedge T)_{ss}-3(K\wedge F)_s
+       +2(K_s\wedge F-\lambda\spin).
+\]
+Average with \(j=\rho,\rho'\) and subtract \(v(x)\B{j'}\spin\).
+This leaves \(\B{j'}(\Delta v\,\spin)\) and the last three terms
+with derivatives on the weights. The first costs \(O(wd)\).
+For the second derivative use \(|j''|\le300\) and \(|T|=1\), at
+cost \(O(d)\). For the single derivative use
+\(|j'|\ub\sqrt\rho\) and \(\int\rho|K|^2=2A\), again at cost \(O(d)\).
+The remaining terms cost \(O(wd)\) by \(|j|\ub\sqrt\rho\),
+\(\norm{\lambda\spin}\le2|K|^2|F|\) and the bound on
+\(\overline{|K_s|^2}\). Differentiating \(Z\) proves the claim.
+\checkline{\src{Curvature}{Curve.ks\_weight}\quad\src{Transport}{Flow.At\_cost}\quad\src{Moment}{Flow.turn\_avg}\quad\src{Alternating}{Flow.rem\_t}}
+\clearpage
+\section{The correction and its cancellation}
+Let \(\theta=\delta^2/16\) and take \(0\le\chi\le1\) smooth,
+one up to \(\theta\) and zero from \(2\theta\) on. In the region
+\(A\le\delta\), put
+\[
+ \sigma=|Z|^2,\quad h=2\chi'(\sigma),\quad g=\sigma h,\quad
+ c=\chi(\sigma)+g,\quad H=gZ .
+\]
+Since \(|Z|\ge A\), these coefficients vanish already at
+\(A\ge\delta/2\) in this region. Extend by zero beyond it.
+Equivalently, use the denominator \(\max(1/4,|B|^2)\) in \(Z\) and
+\(\max(|Z|^2,A^2)\) in \(\sigma\). Neither maximum affects the
+active formulas. Write \(h'=2\chi''(\sigma)\).
+
+\topic{How to find the correction}
+Split the cutoff energy as \(cA-H\cdot B\) to use both balance laws.
+This leaves a term linear in \(\dot Z\) with coefficient
+\(-h(Z\wedge B)Z\). Since \(Z\wedge B\) approximates \(U_s\),
+a primitive in space suggests adding \(h\ip{UZ}{Z_s}\).
+The resulting density and flux are
+\begin{align*}
+ I&=cA-H\cdot B+h\ip{UZ}{Z_s}
+    =\chi(\sigma)A+h\ip{UZ}{Z_s},\\
+ \Phi&=c(P+vA)-H\cdot(Q+vB)+h\ip{UZ}{Z_t}.
+\end{align*}
+Throughout this note \(\ip{a}{b}=a\cdot b\). The corrected loss
+\(J=\Phi_s-I_t\) is
+\begin{align*}
+ J={}&c\,\overline{|F|^2}+c_s P-H_s\cdot Q\\
+ &+h\big(\ip{GZ}{\dot Z}-\ip{\dot U Z}{Z_s}
+                        -2\ip{U\dot Z}{Z_s}\big)\\
+ &-2h'\ip{(UZ\wedge Z)\dot Z}{Z_s}.
+\end{align*}
+
+\topic{Derivation}
+For the first two terms of \(I\), the product rule leaves
+\(c\,\overline{|F|^2}+c_sP-H_s\cdot Q-A\dot c+\dot H\cdot B\).
+The last pair equals \(-h\ip{(Z\wedge B)Z}{\dot Z}\) by \(Z\cdot B=A\).
+In the correction the mixed derivatives cancel. Differentiating \(U\)
+and the first \(Z\) gives
+\(h(\ip{CZ}{\dot Z}-\ip{\dot U Z}{Z_s}-2\ip{U\dot Z}{Z_s})\).
+Differentiating \(h\) gives the last skew term above. All these
+differences are unchanged on replacing time derivatives by dotted
+ones. The linear term now has the small coefficient \(hGZ\).
+\checkline{\src{Forms}{Data.reduce}\qquad\src{Forms}{Data.charge\_move}\qquad\src{Forms}{Data.exact\_charge}}
+\clearpage
+\section{Three tests for two quantities}
+For any skew operator \(J_0\) we have on \(A\le\delta\)
+\[
+ \abs{\ip{J_0\dot Z}{Z_s}}\ub\norm{J_0}d^2 .
+\]
+Indeed the \(O(wd)\) remainder in \(\dot Z\) costs at most
+\(O(\norm{J_0}d^2)\) since \(w|Z_s|\ub d\).
+In its leading term only the component of \(Z_s\) orthogonal to
+\(B\) contributes. That component is \(O(\min(d,1))\) by Section~3,
+and \(w^2\min(d,1)\le 2d\). This argument applies to both \(U\)
+and \(UZ\wedge Z\), whose norms are bounded. The two largest
+derivative terms both point along \(B\), so their pairing vanishes
+before we estimate any norms.
+
+Since \(|c_s|+|H_s|\ub |Z_s|\), the flux terms cost \(O(d^2)\).
+So do \(\norm G|\dot Z|\) and \(\norm{\dot U}|Z_s|\). In particular
+\(|J|\ub d^2\). For \(I\), bound \(|A_s|\) directly by
+\(300\int_{-1}^1e(x-u)\du\), obtaining
+\[
+ |I|\ub 1+\int_{-1}^1e(x-u)\du .
+\]
+Put \(\ee=\theta/(2\cdot4096^2)\). The kernel estimates give
+\(|Z|\le4096\sqrt A\) on \(A\le\delta\), so \(A\le\ee\) implies
+\(\sigma<\theta\). On \(A\ge\ee\), the constant in the preceding
+bound can be absorbed since \(A\le 2\int_{-1}^1e(x-u)\du\).
+
+\topic{The two tests have the same form}
+Use either \((Y,f)=(I,e)\) or \((Y,f)=(J,|F|^2)\).
+For some universal \(M\ge0\) we have
+\[
+ \begin{array}{rll}
+  A\le\ee       &\Longrightarrow&Y=\bar f,\\
+  A\ge\delta    &\Longrightarrow&Y=0,\\
+  \ee\le A\le\delta &\Longrightarrow&
+                  Y\ge-M\displaystyle\int_{-1}^1 f(x-u)\du .
+ \end{array}
+\]
+Finally \(Z_t(x+L)=Z_t(x)-L'Z_s(x)\) on the active set. Thus
+\(\Phi(x+L)=\Phi(x)-L'I(x)\), giving
+\(\frac{\dd}{\dd t}\int I\ds=-\int J\ds\).
+\checkline{\src{Alternating}{Flow.alternating}\qquad\src{Bounds}{Flow.pay\_test}\qquad\src{Budget}{Flow.budget}}
+\clearpage
+\section{Fitting a smaller interval inside a window}
+At physical radius \(r>0\), apply the unit argument to
+\(X(t,s)/r\) in variables \(t/r^4,s/r\). The observed energy and the
+unweighted quantity at any radius \(\ell\) are
+\[
+ A_r(x)=r^2\int_{-1}^1 \rho(u)e(x-ru)\du,\qquad
+ Q_\ell(y)=\ell\int_{y-\ell}^{y+\ell} e(s)\ds .
+\]
+Here \(Q_\ell\) is scalar. Write \(I_r=r^{-2}I\) and \(J_r=r^{-6}J\)
+using the rescaled data. The tests persist with \(A_r\), \(x-ru\)
+and the physical \(f\). Also \((\int I_r\ds)'=-\int J_r\ds\).
+
+Choose \(a,b>0\) so that \(4a\le\ee,\ b\le1/4,\ 32b\delta\le a\).
+Let \(\zeta\) equal one on \([0,a]\), zero on \([2a,\infty)\),
+and be affine between. Write \(H_\ell(y)=\zeta(Q_\ell(y))\). For
+\(|u|\le1\), set
+\[
+ R=2r,\qquad y=x-ru,\qquad \ell=bR(1-|u|)^4 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+ \fill[teal!8] (-4,0) rectangle (4,.98);
+ \draw[teal,very thick,domain=-4:4,samples=101] plot (\x,{.98*(1-(\x/4)^2)^4});
+ \draw[ink] (-4.6,0)--(4.6,0);
+ \foreach \x/\s in {-4/{x-r},0/x,4/{x+r}} {\draw[ink] (\x,.1)--(\x,-.09) node[below] {\(\s\)};}
+ \draw[accent,very thick] (-1.88,.04)--(-1.12,.04);
+ \draw[accent] (-1.5,-.07)--(-1.5,.99) node[above] {\(y\)};
+ \draw[accent,<-] (-1.15,.05)--(.88,.87) node[above right] {\([y-\ell,y+\ell]\)};
+\end{tikzpicture}\\[-1pt]
+{\footnotesize\sffamily\color{teal}The inner interval is enlarged for clarity.}
+\end{center}
+If \(A_r(x)\le\delta\), first suppose \(v=1-|u|>0\).
+We have \(\ell\le rv/2\). On \([y-\ell,y+\ell]\),
+\(\rho((x-s)/r)\ge(v/2)^4\), so \(Q_\ell(y)\le32bA_r(x)\le a\).
+Thus \(H_\ell(y)=1\), also true for \(v=0\) since \(Q_0=0\). Taking \(u=0\) also shows
+\(H_{bRz^4}(x)=1\) for all \(0\le z\le1\).
+
+If \(A_r(x)\ge\ee\), then \(Q_R(y)\ge Q_r(x)\ge A_r(x)/2\ge2a\),
+so \(H_R(y)=0\). Always \(H_\ell\ge H_R\) by monotonicity in radius.
+The fourth power in \(\ell\) accounts for how the weight vanishes at
+the edge. It lets us use the entire kernel, including its thin ends.
+\checkline{\src{Scaling}{Flow.zoom}\qquad\src{Gates}{Choice.inside}\quad\src{Gates}{Choice.outside}\quad\src{Gates}{Choice.center}}
+\clearpage
+\section{A comparison across radii}
+For a nonnegative periodic function \(f\) define
+\[
+ F_R[f]=\int H_R f\ds,\qquad
+ \mo_R F[f]=\int_0^1 F_{bRz^4}[f]\,\dd z .
+\]
+We also write \(\mo_R P=\int_0^1P(bRz^4)\,\dd z\) for a scalar
+function of radius. With \(y,\ell\) as in Section~7 the three tests imply
+\begin{align*}
+ Y_r(x)\ \ge{}&\int_{-1}^1\rho(u)H_R(y)f(y)\du\\
+   &-M\int_{-1}^1\big(H_\ell(y)-H_R(y)\big)f(y)\du .
+\end{align*}
+For low \(A_r\) the first term is bounded by the average, and
+the subtracted integral is nonnegative. For high \(A_r\) the first
+term vanishes. In the transition region the first term still vanishes
+and the difference of cutoffs is exactly one.
+
+Periodicity permits translation in \(x\) at each \(u\). Once \(x\) has
+been integrated out of the second term, the two halves of the
+\(u\)-interval contribute equally, since
+\[
+ \int_{-1}^1 F_{bR(1-|u|)^4}[f]\du
+       =2\int_0^1 F_{bRz^4}[f]\,\dd z .
+\]
+Using \(\int\rho=1\), we obtain
+\[
+ \int Y_r\ds\ \ge\ F_R[f]-2M\big(\mo_R F[f]-F_R[f]\big).
+\]
+Write \(E_R=F_R[e]\), \(D_R=F_R[|F|^2]\), and at a fixed terminal
+time \(t\) set
+\[
+ P(R)= E_R(t)+\int_0^t D_R(u)\,\dd u .
+\]
+These functions of \(R\) are continuous, and \(0\le P(R)\le E(0)\).
+Apply the last comparison to \(I_r\) at the terminal time and to
+\(J_r\) throughout the time interval. Adding, using Fubini and the
+integrated balance, gives
+\bluebox{\(\displaystyle
+ P(R)\ \le\ \int I_r(0,s)\ds+2M\big(\mo_R P-P(R)\big).
+\)}
+Although \(I_r\) can have either sign, both terms defining \(P\)
+are nonnegative. This allows a single estimate to control the two
+terms separately.
+\checkline{\src{Gates}{total\_fine}\qquad\src{Tests}{Choice.payment}\qquad\src{Comparison}{Comparison.closure}}
+\clearpage
+\section{One maximum gives a power gain}
+We first record the elementary closure bound \(1\le2LE\).
+Indeed \(\int T\ds=0\) gives
+\[
+ 1=\frac1L\int (T-T(0))\cdot T\ds
+ \le\int |K|\ds\le\sqrt{2LE}.
+\]
+Set \(R_0=4L(0)\). For \(R=2r\ge R_0\) the central half of every
+initial window contains a whole period, and
+\[
+ A_r(0,x)\ge rE(0)/16\ge1/16\ge\delta .
+\]
+Here \(\rho\ge1/16\) for \(|u|\le1/2\). The initial density therefore
+vanishes at these radii.
+
+\topic{The scalar argument}
+Put \(K_0=2M\). By continuity at zero choose a universal
+\(0<\beta<1/4\) such that
+\[
+ K_0\Lambda<1+K_0,\qquad
+ \Lambda=\frac{b^{-\beta}}{1-4\beta}.
+\]
+Indeed \(\Lambda=1\) at \(\beta=0\). For \(K_0>0\) one can take
+\[
+ \beta=\min\left(\frac18,
+ \frac{\log(1+1/K_0)}{2(\log(1/b)+8)}\right)
+\]
+since \(-\log(1-4\beta)\le8\beta\) on that interval.
+On any \([0,R]\) take \(q\) maximizing \(q^\beta P(q)\).
+If \(q>R_0\) and the maximum is positive, the comparison implies
+\[
+ (1+K_0)q^\beta P(q)
+ \le K_0 q^\beta\mo_q P
+ \le K_0\Lambda q^\beta P(q).
+\]
+The last inequality uses only \(bqz^4\le q\) and
+\(\int_0^1 z^{-4\beta}\,\dd z=(1-4\beta)^{-1}\).
+This contradicts the choice of \(\beta\). A positive maximum must therefore occur
+at some \(q\le R_0\), where \(P(q)\le E(0)\). For every terminal
+time \(t\) and radius \(R>0\),
+\bluebox{\(\displaystyle R^\beta P(R)\le H,\qquad
+       H=(4L(0))^\beta E(0).\)}
+Applying the same averaging bound once more yields
+\[
+ \mo_R E(t)+\int_0^t \mo_R D(u)\,\dd u\le \Lambda H R^{-\beta},
+\]
+where \(\mo_R E\) and \(\mo_R D\) average the cut quantities.
+\checkline{\src{Radii}{power\_exists}\qquad\src{Radii}{record}\qquad\src{Universal}{Flow.all\_scales}}
+\clearpage
+\section{Recovering the length}
+Put \(V(t,R)=\int\chi(A_{R/2})\ds\), so \(V(t,0)=L(t)\) and
+\(0\le V\le L\). For \(R>0\) we will use
+\begin{align*}
+ -V_R(t,R)&\le C_1 R\,\mo_R E(t),\\
+ V_t(t,R)&\le C_1 R^2\,\mo_R D(t)+L(t)/(2R^4).
+\end{align*}
+
+\topic{Varying the radius}
+At \(r=R/2\), differentiating \(A_r\) and integrating by parts gives
+\[
+ \partial_r A_r=r\int_{-1}^1(\rho-u\rho')e(x-ru)\du .
+\]
+Where \(\chi'\) can be nonzero we have \(A_r\le\delta\). Insert
+\(H_\ell(x-ru)=1\) as in Section~7. Since \(|\rho-u\rho'|\le302\),
+translate at each \(u\) as before to get the first bound.
+
+\topic{Varying time}
+First let \(r=1\). The derivative after integration is the integral of
+\(\chi'(A)\dot A+\lambda\chi(A)\), by subtracting
+\((v\chi(A))_s\) in the moving period. This is zero for \(A\ge\delta\).
+Else it is bounded above by
+\[
+ C(d+d^2+w|F(x)|)\le C_2(d^2+|F(x)|^2)+1/32
+\]
+using \(w\le1+d\) and Young's inequality.
+Insert \(H_\ell(x-u)\) in the integral for \(d^2\), and average
+\(H_{bRz^4}(x)\) against \(|F(x)|^2\). The two terms then cost
+\(2\mo_R D\) and \(\mo_R D\), respectively. Scaling by
+\(r^{-3}\) for a length derivative turns \(r^5\mo_R D\) into
+\(r^2\mo_R D\) and \(L/(32r)\) into \(L/(2R^4)\).
+
+\topic{A time of maximum length}
+Choose \(R=S^{1/4}\), \(L(t_*)=\max_{[0,S]} L\).
+Integrate the first bound in radius up to \(R\) at \(t_*\), and
+the second in time up to \(t_*\) at \(R\). Use
+\(\int_0^R x^{1-\beta}\,\dd x\le R^{2-\beta}\) and \(t_*\le R^4\).
+Section~9 gives
+\[
+ L(t_*)\le L(0)+2C_1\Lambda H R^{2-\beta}+\tfrac12 L(t_*).
+\]
+This proves the length bound with a universal constant.
+\checkline{\src{Filtered}{Flow.view\_rate}\qquad\src{Radial}{Curve.radial\_rate}\qquad\src{Power}{Flow.growth}}
+\clearpage
+\section{Peak curvature from two global quantities}
+Let \(m=\max e\) and \(M_K=\max |K|\). We prove
+\[
+                         M_K^6\le512 ED .
+\]
+Since \(\int T=0\), the identity
+\(E=\int (W-W(0))\cdot T\ds\) gives \(E\le L\sqrt{LD}\).
+Hence if \(Lm\le4E\), then \(m^3\le64 ED\).
+
+\topic{Canceling the square of the stress}
+For \(c_0>0\) choose \(\alpha>0\) by
+\(L\alpha=2c_0(1+Lc_0)\). Put
+\[
+ H_\alpha=|W|^2+2\alpha e,\qquad B_0=W\cdot K .
+\]
+We have \(H_\alpha'=2W\cdot(F+\alpha K)\) and
+\(B_0'=|W|^2-3e^2+\lambda\), where primes denote \(s\) derivatives.
+The oscillation of a periodic scalar is at most half its total
+variation, by integrating along both arcs between extrema.
+Average the upper bound \(H_\alpha(x)\le H_\alpha(y)+
+\tfrac12\int|H_\alpha'|\ds\) in \(y\), and use \(\int B_0'\ds=0\).
+This gives
+\[
+ L H_\alpha(x)\le \int\big(H_\alpha+L|W\cdot(F+\alpha K)|
+                         -(1+Lc_0)B_0'\big)\ds .
+\]
+Bound the absolute value by \(c_0|W|^2+|F+\alpha K|^2/(4c_0)\).
+The coefficients of both \(|W|^2\) and \(\lambda\) cancel. Since
+\(e^2\le me\), evaluation at a point of maximum \(e\) gives
+\[
+ L(m^2+2\alpha m)\le \frac{L}{4c_0}D+
+      \big[3(1+Lc_0)m+(3+Lc_0)\alpha\big]E .
+\]
+Here \(|W|\ge e\) is sufficient.
+
+If \(Lm>4E\), take \(c_0=m/(24E)\). Then
+\(3(1+Lc_0)E\le7Lm/8\) and \((3+Lc_0)E\le2Lm\).
+It follows that \(m^2/8\le D/(4c_0)\), hence \(m^3\le48ED\).
+Combining the cases gives \(M_K^6=8m^3\le512ED\).
+\checkline{\src{Virial}{Curve.virial}\qquad\src{Peak}{Curve.corrected}\qquad\src{Peak}{Curve.peak}}
+\clearpage
+\section{Decay and escape from bounded sets}
+At any time \(M_K>0\) by closure. Taking \(R=\sqrt a/M_K\)
+gives \(Q_R(x)\le R^2M_K^2=a\) everywhere.
+At this radius all the energy is retained, so
+\[
+ E\le H(M_K/\sqrt a)^\beta,\qquad
+ E^{6/\beta-1}\le512(H/a^{\beta/2})^{6/\beta}D .
+\]
+With \(q=6/\beta-2>0\), the derivative of \(E^{-q}\) is at least
+\(q/[512(H/a^{\beta/2})^{6/\beta}]\).
+Integration up to any \(S>0\) gives
+\[
+ E(S)\le\left(\frac{512(H/a^{\beta/2})^{6/\beta}}{qS}\right)^{1/q}.
+\]
+Since \(H=4^\beta H_0\) and \(1/q=\beta/(6-2\beta)\), this proves
+the stated energy bound.
+
+\topic{A moving center is allowed}
+For any center \(z\), integrate
+\(\partial_s(T\cdot(X-z))=1+K\cdot(X-z)\) over the period.
+Cauchy--Schwarz yields
+\[
+ L^2\le 2E\int |X-z|^2\ds,\qquad
+ \max_s |X(s)-z|\ge\sqrt{\frac L{2E}}\ge\frac1{2E}.
+\]
+The last inequality uses \(2LE\ge1\).
+Thus every enclosing ball has radius tending to infinity, even
+if its center changes with time. Taking \(z=X(0)\) on each time
+slice proves divergence of the diameter. The length diverges as
+well, while the bound in Section~10 yields \(L(t)/\sqrt t\to0\).
+
+\topic{What the estimate measures}
+Length, energy and the infimum of enclosing radii over all centers
+are invariant under translation. These estimates describe the size
+of a curve. They do not determine the motion of its centroid or
+give a lower bound on its distance from the initial image. The circle of initial
+radius one has \(r^4=1+2t\), \(L=2\pi r\) and \(E=\pi/r\).
+The exponents in the theorem leave room for this example.
+\checkline{\src{Power}{Flow.energy\_bound}\qquad\src{Limits}{Curve.reach}\qquad\src{Circle}{Circle.formulas}}
+\clearpage
+\section{Scope of the verification}
+\topic{Hypotheses}
+The formal proof permits any complete real inner product space.
+In a period-one parameter \(q\), prescribe continuous fields
+\(X,T,K,W,F,F_1,F_2,v_0,g\), with \(g\) positive and periodic,
+\(X\) periodic, \(|T|=1\), and
+\[
+ \partial_q(X,T,K,W,F,F_1)=g(T,K,W-3eT,F,F_1,F_2).
+\]
+The velocity is \(X_t=v_0T-F\) in these labels.
+The witnesses for \(T_t,K_t,g_t\) are continuous and \(v_0\) is
+spatially differentiable in the interior time interval. All these
+derivatives are taken where used. Continuous fields are defined on
+the real time line for convenience, with the equations imposed on the
+given interval. Constant extension of the fields at the endpoints
+suffices. No global existence theorem is invoked in the estimates.
+
+\topic{Proof map}
+The Lean namespace is \lean{LengthGrowth.Scale}. The entry
+\src{Solution}{\lean{Solution.lift}} constructs the arclength lift.
+The proof of \src{Power}{\lean{dimension\_free}} includes the
+estimate for \(P(R)\), the growth bound and the energy bound
+with one choice of constants. \src{Intrinsic}{\lean{Immortal.consequences}}
+gives the limits in the initial parametrization. The example
+\src{Circle}{\lean{Circle.solution}} verifies the hypotheses with
+\(v_0=0\). To replay the checks inside the length project, run
+\begin{center}
+ \lean{lake build LengthGrowth.Scale.AxiomAudit}
+\end{center}
+The audit checks every declaration in the namespace for dependencies
+outside the standard axioms of Lean. It covers 1,362 declarations, and the entry module also reports
+the dependencies of 43 selected results. The proof uses no
+numerical trajectories or native decision procedures.
+
+\topic{Relation to the original question}
+Miura and Wheeler ask about existence of length growth beyond
+\(O(t^{1/4})\) in
+\href{https://arxiv.org/pdf/2404.12619v3\#page=4}{Section~1.2} of
+\href{https://doi.org/10.1016/j.jfa.2025.111030}{\emph{The free elastic flow for closed planar curves}}.
+The separate \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean}{rotating front construction}
+addresses existence. The present proof gives an upper bound for
+arbitrary solutions. It does not settle the optimal universal rate.
+\checkline{\src{Theorem}{LengthGrowth.Scale.Theorem}\qquad\src{AxiomAudit}{LengthGrowth.Scale.AxiomAudit}}
+\end{document}

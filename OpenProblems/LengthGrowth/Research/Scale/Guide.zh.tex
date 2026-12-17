@@ -1,0 +1,182 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=26pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{172F44}
+\definecolor{sea}{HTML}{096B65}
+\definecolor{warm}{HTML}{A43F22}
+\definecolor{soft}{HTML}{DFEFEB}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,pdftitle={一条自由弯曲的闭曲线能长多快},pdfsubject={任意维自由弹性流的能量衰减与长度增长}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.35}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}自由弹性流\quad / \quad 长度与能量}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}从局部平衡到整体估计}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}0\thepage\quad / \quad 05}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea!55}\leaders\hrule height .5pt\hfill}}
+\newcommand{\pagetitle}[2]{{\color{warm}\small\sffamily\bfseries #1}\par
+{\fontsize{21}{26}\selectfont\color{ink}\sffamily\bfseries #2}\par\smallskip}
+\newcommand{\topic}[1]{\vspace{3pt}{\large\color{sea}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\repo}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/#1}{#2}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\begin{document}
+\fontsize{12.7}{15.65}\selectfont
+\color{ink}
+\pagetitle{01\quad 结论}{一条自由弯曲的闭曲线能长多快？}
+
+想象一圈可以自由变长的细线。它的法向速度由弯曲能量的负梯度决定。最简单的例子是圆。若起初半径为一，以后半径为 \((1+2t)^{1/4}\)，长度与半径成正比，弯曲能量与半径成反比。
+
+圆只给出一种增长速度。换成弯折许多次、甚至与自身相交的曲线，还能断言什么？
+
+\note{\textbf{只要解一直光滑存在，}弯曲能量必定趋于零，直径与长度都趋于无穷。长度除以 \(\sqrt t\) 则趋于零。无论初始形状、转数及所处空间的维数如何，这三件事都成立。}
+
+\topic{两个可以直接核对的不等式}
+
+沿曲线以弧长 \(s\) 计，记 \(K\) 为曲率向量。用 \(L\) 表示按参数完整走一圈的长度，令
+\[
+  E=\frac12\int |K|^2\,ds,\qquad H_0=L(0)^\beta E(0).
+\]
+存在与曲线和维数都无关的常数 \(0<\beta<1/4\) 和 \(C>0\)。只要解在 \([0,S]\) 光滑，且 \(S>0\)，就有
+\[
+ \begin{aligned}
+ \max_{0\le t\le S} L(t)
+     &\le 2L(0)+C H_0 S^{\,1/2-\beta/4},\\
+ E(S)&\le C H_0^{\,3/(3-\beta)} S^{-\beta/(6-2\beta)} .
+ \end{aligned}
+\]
+这里没有要求初始曲线接近圆，也没有要求每一点按同一参数速度运动。证明允许任意实希尔伯特空间。取平面就回到原论文的环境。
+
+\topic{为什么需要新的论证}
+
+总能量下降只能说明它有非负极限。要证明这个极限恰好为零，还得排除一种可能，即越来越长的曲线上，许多越来越平的弧段共同保留了一份正能量。后面几页解释如何排除它。
+\clearpage
+\pagetitle{02\quad 局部结构}{耗散看不见的那部分应力}
+
+记单位切向量为 \(T\)，曲率向量为 \(K=T_s\)，单位长度的弯曲能量为 \(e=|K|^2/2\)。把力学中的应力 \(W\) 和它的导数 \(F\) 写成
+\[
+ W=K_s+3eT,\qquad F=W_s .
+\]
+曲线的法向速度是 \(-F\)，总能量的减少率为 \(D=\int|F|^2\,ds\)。因此，耗散能直接控制应力沿曲线的变化，但一个常向量的导数恒为零。
+
+\topic{在一小段上，怎样恢复这个常向量？}
+
+先看应力在这段上恰好恒定的情形。沿弧段作加权平均，权重非负且总和为一，用横线表示这一平均。几何关系直接给出
+\[
+ W\cdot T=e,\qquad (K\wedge T)_s=W\wedge T .
+\]
+其中 \((a\wedge b)z=a(b\cdot z)-b(a\cdot z)\)。在平面上它相当于旋转九十度再乘一个实数，同一公式在更高维也能使用。
+
+第一式读出应力沿平均切向的分量，第二式给出垂直分量。记
+\[
+ A=\bar e,\quad B=\bar T,\quad U=\overline{K\wedge T},\quad C=U_s .
+\]
+只要 \(B\ne0\)，两条信息就能拼出完整向量。
+\note{\[
+ Z=\frac{AB+CB}{|B|^2},\qquad
+ (W\cdot B)B+(W\wedge B)B=|B|^2W .
+\]
+应力恰好恒定时 \(Z=W\)。应力变化时，仍然有精确等式 \(Z\cdot B=A\)。}
+
+\topic{分母会不会很小？}
+
+只在平均弯曲能量很小的区间使用这个式子。把观察半径缩放到一，若 \(A\le1/256\)，切向量在加权意义下变化很小，\(|B|>1/2\)。估计中只出现内积、长度和积分，因而不会随空间维数增大而恶化。
+\clearpage
+\pagetitle{03\quad 最关键的抵消}{为什么要把弯矩放进能量里？}
+
+要跟踪平坦弧段上的能量，最直接的做法是给它乘一个光滑的权重 \(\chi\)。应力很小时权重取一，较大时取零，中间逐渐过渡。问题出在权重变化的地方。
+
+\topic{先把误差写出来，再决定怎样修正}
+
+令 \(\sigma=|Z|^2\)，\(h=2\chi'(\sigma)\)。利用 \(Z\cdot B=A\)，可以把 \(\chi(\sigma) A\) 写为
+\[
+  (\chi+\sigma h)A-(\sigma h Z)\cdot B .
+\]
+这样能同时利用能量和切向量的演化方程。求导之后，除去可以积分消掉的通量，剩下一个棘手的项
+\[
+       -h\langle (Z\wedge B)Z,\dot Z\rangle .
+\]
+点表示扣除切向运动后的时间导数。这一项对时间导数是线性的，耗散却是法向速度的平方积分。小量的一次方比它的平方大，不能直接用耗散控制。
+
+\topic{把同一个导数交给弯矩}
+
+上一页告诉我们 \(Z\wedge B\) 近似于 \(C=U_s\)。沿弧长积分一次，就提示了该加入哪个量。取修正密度
+\[
+              I=\chi(\sigma) A+h\langle UZ,Z_s\rangle .
+\]
+交换空间和时间微分，修正项贡献 \(+h\langle U_sZ,\dot Z\rangle\)。相加后，危险项变为
+\note{\[
+       h\langle (C-Z\wedge B)Z,\dot Z\rangle .
+\]
+括号内的误差随应力变化一起趋零。现在两份小量相乘，正好可以用耗散控制。}
+
+另一个可能偏大的乘积也会消失。\(Z_s\) 和 \(\dot Z\) 中最难估计的部分都沿着 \(B\)，而反对称算子 \(J\) 总满足 \(\langle JB,B\rangle=0\)。这两次抵消是整篇证明的核心。
+\clearpage
+\pagetitle{04\quad 从一段到整圈}{为什么比较不同大小的区间？}
+
+修正密度可能取负值，不能直接当作能量。改用另一个简单判据。在点 \(y\) 两侧各取弧长 \(R\)，测量
+\[
+               Q_R(y)=R\int_{y-R}^{y+R} e(s)\,ds.
+\]
+它很小时保留该点，很大时舍去，中间连续过渡。把保留下来的能量加上从初始到当前时刻按同一规则保留的累计耗散，称为 \(P(R)\)。两项都非负。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+ \fill[soft] (-5,0) rectangle (5,1.25);
+ \draw[sea,very thick,domain=-5:5,samples=101] plot (\x,{1.23*(1-(\x/5)^2)^4});
+ \draw[ink] (-5.4,0)--(5.4,0);
+ \foreach \x/\s in {-5/{x-r},0/x,5/{x+r}} {\draw[ink] (\x,.1)--(\x,-.09) node[below] {\(\s\)};}
+ \draw[warm,ultra thick] (-2.45,.04)--(-1.25,.04);
+ \draw[warm] (-1.85,-.07)--(-1.85,1.25) node[above] {\(y\)};
+ \draw[warm,<-] (-1.23,.05)--(1.1,1.13) node[above right] {内层区间};
+\end{tikzpicture}\par
+{\small\color{sea}绿色曲线表示平均权重。越靠近边缘，内层区间就要取得越短。图中已将它放大。}
+\end{center}
+
+\topic{负误差只出现在改变判定的地方}
+
+在过渡区域，大区间已舍去该点，较小的区间还保留它。因此，可以用两个尺度保留量的差来控制负误差。对所有较小区间积分，大尺度下得到
+\[
+ (1+K_0)P(R)\le K_0\int_0^1 P(bRz^4)\,dz
+ \qquad(R\ge 4L(0)),
+\]
+其中 \(K_0>0\)，\(0<b<1\) 都是固定常数。图中 \(r=R/2\)，\(z=1-|x-y|/r\)。四次方来自权重在边缘的消失速度。大区间起初能覆盖整条曲线，初始修正密度为零。
+
+\topic{一次取最大值就够了}
+
+取很小的 \(\beta>0\)，使 \(K_0 b^{-\beta}/(1-4\beta)<1+K_0\)。在从零到任意给定半径的范围内，若 \(R^\beta P(R)\) 的正最大值出现在大尺度，上式右边就会严格小于左边。因此最大值只能在小尺度取得，得到 \(R^\beta P(R)\le (4L(0))^\beta E(0)\)。
+\clearpage
+\pagetitle{05\quad 结论的边界}{曲线变大、质心远移和整条迁移}
+
+\topic{怎样从区间估计回到原来的曲线？}
+
+记 \(m=\max |K|\)。在 \(R=\sqrt a/m\) 时，所有点都满足 \(Q_R\le a\)，其中 \(a>0\) 是保留全部能量的阈值。于是上一页的估计能控制总能量。再由闭合性和分部积分得到
+\[
+       m^6\le512 E D,\qquad D=-E' .
+\]
+上一页的结论给出 \(E\le (4L(0)m/\sqrt a)^\beta E(0)\)。消去 \(m\) 得到只含 \(E\) 和 \(E'\) 的不等式，积分便得第一页的衰减率。估计长度时，在长度最大的时刻对半径积分，再在固定半径 \(S^{1/4}\) 对时间积分。
+
+\topic{即使球心可以移动，曲线也装不进固定大小的球}
+
+对于任意一点 \(z\)，沿闭曲线积分 \(\partial_s\langle T,X-z\rangle\)，就有
+\[
+       \max_s |X(s)-z|\ \ge\sqrt{L/(2E)}\ \ge 1/(2E).
+\]
+令 \(z\) 是当时曲线上的一点，就知道直径会趋于无穷。圆的直径也趋于无穷，圆心却不动。要证明质心发散，或者整条曲线从上半平面进入下半平面，还需要别的论证。
+
+\note{\textbf{原论文问的是存在性。}长度能否超过 \(O(t^{1/4})\)？另一个已形式化的\repo{LengthGrowth/Research/RotatingFront}{旋转前沿构造}给出 \(L(t)\sim c\,t^{1/4}\log t\)，其中 \(c>0\)。该构造的初始剖面仍用 64 段证书。本篇给出对所有解的上界，最优普遍增长率仍未确定。}
+
+\topic{核验与阅读}
+
+这份研究稿的\repo{LengthGrowth/LengthGrowth/Scale}{独立证明}共 39 个 Lean 文件，未用数值轨迹。公理检查覆盖 1,362 项声明，只依赖三项标准公理。结论以给定时间段上存在光滑解为前提。英文稿第 5 节给出抵消恒等式，第 9 节是最大值论证，末节列出精确假设和核验方法。
+\end{document}

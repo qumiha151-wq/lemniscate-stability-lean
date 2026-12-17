@@ -10,6 +10,18 @@ $$
 
 [中文证明](Research/RotatingFront/SmoothFlowExample.md) · [总定理](LengthGrowth/ActualFlow/SmoothOutcome.lean) · [公理审计](Research/RotatingFront/SmoothFlowExampleVerification.json) · [其他公开问题](../README.md)
 
+## 所有解的上界
+
+对任意实希尔伯特空间内的全时间光滑自由弹性闭曲线，存在普遍常数 $0<\beta<1/4$，使得
+
+$$
+ L(t)=O(t^{1/2-\beta/4}),\qquad E(t)=O(t^{-\beta/(6-2\beta)}).
+$$
+
+这里 $E$ 是曲率平方积分的一半。因此能量趋于零，长度与直径趋于无穷。上界和开头的存在性构造是两个独立证明。上界部分不需要初始剖面证书，运行 `lake build LengthGrowth.Scale.AxiomAudit` 可核验 39 个模块及 1,362 项声明。
+
+[中文导读](Research/Scale/README.zh.md) · [英文证明](Research/Scale/Scale.tex) · [Lean 定理](LengthGrowth/Scale/Theorem.lean) · [核验记录](Research/Scale/verification.json)
+
 ## 先核对命题
 
 1. [FreeLoop](LengthGrowth/ActualFlow/PureCurve.lean) 用正的参数速度、实值周期切角和两坐标定义浸入。列出曲率、两次弧长微分以及纯法向时间方程。
@@ -30,4 +42,4 @@ $$
 lake build LengthGrowth.AxiomAudit
 ```
 
-本次公理审计覆盖长度项目 11,272 项声明，允许的三项标准公理是 `propext`、`Classical.choice`、`Quot.sound`。较早版本的进度记录留作对照。
+上述存在性构造的独立公理审计覆盖 11,272 项声明，允许的三项标准公理是 `propext`、`Classical.choice`、`Quot.sound`。较早版本的进度记录留作对照。
