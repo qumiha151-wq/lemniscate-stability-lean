@@ -4,6 +4,7 @@
 
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
+| 闭合解能否用互不重复、可以自由取值的实数坐标表示 | [解析族与可数例外](Research/Families/README.zh.md) | [参数分类和变形](SolitonClassification/Families/Theorem.lean) |
 | 如何给所有自相似解建立一一对应的参数分类 | [全局实解析返回方程](Research/Analytic/README.zh.md) | [总定理](SolitonClassification/ArcConclusion.lean) |
 | 闭合自相似解的前两个能级是什么 | [一重圆与双扭线](Research/Minimum/README.zh.md) | [能量集合、等号条件和显式构造](SolitonClassification/Minimum/Theorem.lean) |
 | 零总转角、归一化弯曲能至多为 $36\pi$ 时有哪些解 | [两个拐点与刚性](Research/Turning/README.zh.md) | [不需要曲率符号假设的分类](SolitonClassification/Turning/Theorem.lean) |
@@ -16,6 +17,6 @@
 | 双扭线附近有哪些解，走几段才闭合 | [一个正积分与局部分类](Research/HillReturn/README.zh.md) | [完整局部定理](SolitonClassification/HillReturn/Theorem.lean) |
 | 哪些带拐点的候选也可以排除 | [单侧曲率判据](Research/Threshold/README.zh.md) | [几何定理](SolitonClassification/Threshold/Curves.lean) |
 | 怎样由有限个点确定整张图形 | [交点与采样](Research/Contact/README.zh.md) | [交点定理](SolitonClassification/Contact/Theorem.lean) |
-| 能量较低时有哪些形状 | [最低能量非圆解研究稿](Research/BernoulliComparison/LeastNoncircle.md) | 该研究稿尚未全部形式化 |
+| 能量较低时有哪些形状 | [最低能量非圆解研究稿](Research/BernoulliComparison/LeastNoncircle.md) | [精确最小值与等号条件已在后续工作中形式化](SolitonClassification/Minimum/Theorem.lean) |
 
 解析参数化给出了必要充分条件。所有返回方程根的数目和分布尚未逐族确定。各篇研究稿的证明状态以对应说明与核验记录为准。

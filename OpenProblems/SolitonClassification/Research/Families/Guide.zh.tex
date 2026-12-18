@@ -1,0 +1,102 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={闭合自相似解的解析族},pdfsubject={无重复参数与解析变形}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 摘要}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}闭合自相似解的解析族}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Families/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\head{01\quad 结论}{给每条曲线一个不重复的编号}
+
+一条闭曲线被放大、转动、平移后，仍可代表相同的形状。若自由弹性流始终只做这样的改变，我们就称它为自相似解。Miura 与 Wheeler 的问题是，在不限制曲率的前提下，这些曲线有哪些？
+
+\note{先分清两种计数。}沿着同一个圆走一圈和走三圈，在平面上留下的点集完全相同。若关心一次运动中经过每一点多少次，这两条曲线就要分开。我们分别证明了两份参数表存在。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}lll@{}}
+\toprule
+计数方式 & 唯一的输入 & 消去的重复\\
+\midrule
+有方向的闭曲线 & 标签、实数坐标、圈数 & 起点和保向相似变换\\
+平面图像 & 标签、实数坐标 & 另消去反向、镜像和圈数\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+标签至多可数。每个标签需要 $d$ 个实数，$0\le d\le4$。每个实数都可以在 $(0,1)$ 里自由选择。若 $d=0$，这一个标签本身就给出一个代表。若 $d>0$，在这个标签里改变坐标，得到的仍然是闭合的自相似解，且同一张表里没有重复。各坐标和弧长共同决定位置、切向、曲率和曲率导数，依赖关系是实解析的。
+
+\note{这一步解决了什么。}以前的五个实数要满足返回方程。现在证明，可以把符合条件的所有数据分成互不重叠的块，选定块以后，块内的实数坐标不再需要解方程。每个块里的转数固定。
+
+\note{仍需区分。}这是存在性定理。证明没有逐项列出所有标签，也没有断定一定存在正维的块。即使每个块都只有一个点，定理也成立。因而尚不能据此宣布已经数清所有高能量形状。
+
+\refnote{Theorem}{classification\_by\_families\quad 与\quad parameters}
+\newpage
+\head{02\quad 证明}{把重根变成可以定位的简单根}
+
+把膨胀率归一为 $1$，把起点移到原点，初始切向取水平向右。沿弧长记位置为 $X$，切向为 $T$，法向为 $N$，曲率为 $k$，再记 $v=k_s$。从曲率的驻点出发，用五个实数记录长度 $L$、相对旋转率 $b$、初始曲率 $K$ 和常向量 $(U,W)$。归一化后的方程是
+\[
+ X_s=T,\qquad T_s=kN,\qquad k_s=v,\qquad
+ v_s=-\langle X+bJX+(U,W),N\rangle-\frac{k^3}{2}.
+\]
+其中 $J$ 表示逆时针转动 $90^\circ$。位置、切向、曲率和曲率导数走过长度 $L$ 后都回到原值，才算闭合。
+
+\note{怎样识别重复走了几遍。}如果最短周期是 $r$，给定长度 $L=nr$，且 $n\ge2$，那么在第 $\lfloor n/2\rfloor$ 圈结束时必然已经返回，且
+\[
+           \frac13\ \le\ \frac{\lfloor n/2\rfloor}{n}\ \le\ \frac23 .
+\]
+因此只需在整个周期的中间三分之一检查有没有返回。两个端点都要包括在内，走三圈时正会遇到端点。
+
+\note{怎样比较所有候选起点。}非圆情形要在 $v=0$ 的各点比较曲率和另外两个投影。若某个零点是 $r$ 重根，就同时保留
+\[
+          v=v'=\dots=v^{(r-1)}=0,\qquad v^{(r)}\ne0 .
+\]
+用 $v^{(r-1)}=0$ 定位，因其导数不为零，可以用隐函数定理。其余等式全部保留，用来筛掉不是真正重根的候选。
+
+在一个足够小的区间里，$v^{(r)}$ 始终不为零。如果再出现一个根，反复使用罗尔定理就会产生矛盾。用有限个这样的区间和无根区间盖住整个周期，就能检查全部候选点。即使不同曲线的驻点数不同，这个证明仍然成立。
+
+\refnote{Universal}{test\_all\quad 紧区间上的全部零点检验}
+\newpage
+\head{03\quad 推论}{哪些形状可以连续变成别的形状}
+
+\note{适用于其他方程的部分。}在一个开集里考察实解析方程 $f=0$。若零点附近整个小球都满足方程，球内坐标自然可以自由选取。否则，从零点沿某个方向走一小段，能够到达 $f\ne0$ 的点。沿这个方向，某阶导数第一次不为零。前一阶导数等于零，便描述了一张光滑的解析曲面。
+
+在这张曲面上保留原方程，问题就少了一个维度。递归降维，再消除局部描述之间的重叠。最后把留下的开集用大小不同的半开方格铺满，把边和角分开编号，就得到完整的开立方体。五维数据至少会降一次，因为直线段不会闭合，解析的返回方程不可能在一个开球上恒为零。
+
+\note{至多可数个例外。}在正维的块里，任取一个初始坐标 $0<a<1$，让它按下面的公式随参数 $t$ 变化
+\[
+                 a(t)=\frac{1}{1+\frac{1-a}{a}\,e^t},\qquad t\in\mathbb R .
+\]
+它从 $a(0)=a$ 出发，严格递减，导数永不为零。把每个坐标都这样改变，利用坐标可以解析地读回这一点，得到一条处处正则的解析变形。这里的 $t$ 给不同的解编号，与弹性流的演化时间分开。
+
+在图像表中，这条变形上的任意两个不同参数都给出互不相似的图像。只有零维块才可能带来例外，故例外至多可数。零维块本身也可能是切分时留下的边界点，并不必然孤立。
+
+\note{对所有图像的结论。}每个块选一个中心点，任意输入沿直线到中心点，就得到保持转数的解析变形。这样至多可数个代表便能覆盖全部图像的变形类型。一点的块直接取自身为代表。
+
+\refnote{Deformation}{deformation\quad 例外至多可数}\par
+\end{document}

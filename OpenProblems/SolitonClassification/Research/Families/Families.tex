@@ -1,0 +1,276 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Analytic families of closed elastic similarities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Analytic families of closed elastic similarities}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Families/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ec}{E_*}
+\newcommand{\fc}{F_*}
+\newcommand{\gc}{G_*}
+\newcommand{\vc}{V_*}
+\newcommand{\ML}{\mathcal M}
+\newcommand{\lem}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/#1.lean}{#2}}
+\linespread{1.15}
+\newcommand{\ep}[2]{\lem{Endpoint/#1}{#2}}
+\newcommand{\qedmark}{\hfill\textcolor{teal}{$\square$}}
+\newcommand{\nr}[1]{\lVert #1\rVert_2}
+\newcommand{\raw}[1]{\lVert #1\rVert_{L^2}}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\tA}{\mathcal T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pose}{\mathop{\rm pos}}
+\begin{document}
+{\sffamily\bfseries\color{teal}FREE ELASTIC FLOW\quad /\quad GLOBAL PARAMETERS}\par
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Analytic families of closed\\elastic similarities\par}
+\vspace{2pt}
+
+A closure equation identifies the admissible initial data for a closed orbit. It leaves open how one can vary those data while keeping the curve closed. We give a countable decomposition on which \emph{every} choice of the continuous parameters works. No curvature, turning or symmetry hypothesis enters the result.
+
+\tagline{Theorem}For closed self-similar plane immersions under free elastic flow there exist two countable lists of analytic parametrizations. Each label $i$ comes with an integer $0\le d_i\le4$. Its real inputs fill the entire open cube $(0,1)^{d_i}$. Dimension zero gives one point.
+\begin{enumerate}
+\item The first list describes directed primitive profiles up to shift of arclength and orientation-preserving plane similarity. Adjoin one positive integer to specify the number of traversals.
+\item The second describes images up to all plane similarities, forgetting direction and multiplicity. It also applies to immersed curves with self-intersections.
+\end{enumerate}
+In each convention the description is unique. Within a label, normalized position, tangent, signed curvature and its derivative are jointly real analytic in the inputs and arclength. The signed turning of the chosen representative is constant. Its five normalized data recover the inputs analytically.
+
+\tagline{Deformation}Up to similarity, only countably many images can fail to lie on regular real analytic families of pairwise inequivalent images. A countable set of images meets every class up to analytic deformation.
+
+\tagline{Scope}The construction is existential. It leaves the nonempty labels and their dimensions undetermined. In particular it allows a list consisting solely of points. Directions, representatives and charts need no numerical approximation in the proof.
+\audit{Theorem}{classification\_by\_families}
+\newpage
+\section{Normalized data for a closed profile}
+Write $X_s=T$, $N=JT$, $T_s=kN$, where $J$ is the positive quarter turn. The normal velocity is $-(k_{ss}+k^3/2)N$. The
+\lem{MomentEquivalence}{image criterion} identifies closed self-similar profiles with solutions whose normal velocity is the normal part of $\alpha X+\beta JX+c$. It suffices for a smooth flow to return to similar images along a sequence of positive times tending to zero.
+
+The dilation rate is positive by the energy identity. Normalize it to one by scaling, fix the initial frame by a direct isometry, and start at $k_s=0$. For
+$p=(L,b,K,U,W)\in\R^5$, set $A=X+bJX+(U,W)$ and solve
+\[
+\begin{aligned}
+ X_s&=T, & T_s&=kJT, & k_s&=v, & v_s&=-\langle A,JT\rangle-k^3/2,\\
+ X(0)&=0, & T(0)&=(1,0), & k(0)&=K, & v(0)&=0 .
+\end{aligned}
+\]
+Denote the six entries by $Z(p,s)$. The
+\lem{ArcReturn}{analytic evolution theorem} gives joint analyticity for all real $(p,s)$. The vector field is independent of $L$.
+Let $R(p)=|Z(p,L)-Z(p,0)|^2$.
+Require $L>0$ and $R(p)=0$. Set $u=\langle A,T\rangle$, $w=\langle A,N\rangle$.
+
+\tagline{Fixing the origin}For a noncircle choose the lexicographically greatest $(k,u,w)$ at the zeros of $v$ in $[0,L]$. Thus $(K,U,W)$ must dominate every such triple. Ties give the same data. Constant curvature is recognized by
+\[
+ W=-K^3/2,\qquad b=KU,\qquad K^4=2 .
+\]
+In this case require $b=0$. These rules define $\cc$. The
+\lem{ArcAnswer}{directed correspondence} gives exactly one $p\in\cc$ for each directed class with traversal count, and supplies an actual smooth flow for each $p$.
+
+Finally $R$ cannot vanish on an open set. Analytic continuation would give $R\equiv0$, yet $(1,0,0,0,0)$ gives a straight segment. Thus $\cc$ has empty interior, which will save one dimension.
+\audit{Selection}{canonical\_tame, no\_interior}
+\newpage
+\section{Period and symmetry as compact tests}
+\tagline{Primitive period}Write $p[l]$ for the data obtained by replacing $L$ by $l$. For $p\in\cc$, positive return times are exactly the positive integer multiples of a least period $r$. Each such time still satisfies the selection rule. In particular the primitive data form
+\[
+ \pp=\{p\in\cc:R(p[tL])>0\ \text{for every } 1/3\le t\le 2/3\}.
+\]
+Indeed, if $L=nr$ and $n\ge2$, then $\lfloor n/2\rfloor/n$ lies in this closed interval and gives a return. Conversely, any such return disproves minimality. The extra condition is open in $p$ by compactness. For directed profiles the removed integer $n$ is free.
+
+\tagline{Images}Drop $L$ from $p$ and write $q=(b,K,U,W)$. The time set $H$ consists of all zeros of $v$ in $[0,L]$ on a noncircle and just zero on a circle. For each choice of plane handedness $\epsilon=\pm1$ and traversal direction $\delta=\pm1$ put
+\[
+ F_{\epsilon,\delta}(s)=(\epsilon b,\epsilon\delta k(s),\delta u(s),
+            \epsilon\delta w(s)).
+\]
+Take the lexicographic maximum over $H$ separately for each sign pair, then the lexicographic minimum of the four maxima. The
+\lem{ArcSigns}{image correspondence} and
+\lem{ArcConclusion}{rigidity for images} show that this last quadruple is complete for images even when two curves can cross themselves.
+
+\tagline{Four witnesses}Since the original signs already give $q$ as one maximum, membership of the minimal representative is precisely
+\[
+    \forall(\epsilon,\delta)\quad\exists s\in H\qquad
+      q\le_{\rm lex} F_{\epsilon,\delta}(s).
+\]
+Call the subset of $\pp$ passing these four tests $\ii$. Equality of the quadruples recovers equality of primitive lengths. The sets $\pp$ and $\ii$ will be decomposed separately. Both use only open conditions, finite analytic comparisons and quantifiers at zeros in a fixed compact interval after $s=tL$.
+\audit{Comparison}{one\_comparison, portraits\_tame}
+\newpage
+\section{Local analytic equations}
+Let $E$ be a finite-dimensional real normed space. We shall use the following class $\tA(E)$ of sets. A basic set is
+\[
+       U\cap\{f=0\},\qquad U\subset E\text{ open},\quad
+                 f\text{ real analytic on }U .
+\]
+Allow countable unions of basic sets. No local finiteness is required. Finite intersections stay in $\tA$ by adding squares. Open sets are basic. Thus finite lexicographic comparisons of analytic functions are allowed. Analytic pullback on an open domain preserves the class.
+
+\tagline{Removing overlaps}First shrink the open domains to balls for an auxiliary Euclidean metric. Second countability allows a countable cover of the original set by these restrictions. For a basic piece in a ball, its complement is a disjoint union of three basic sets, namely the strict exterior, the sphere, and the part in the ball where the equation fails. The sphere is an analytic zero set by the squared norm formula.
+
+Enumerate the restricted pieces and remove from each the finitely many earlier ones. Distribute their complement partitions over intersections. This gives disjoint basic sets. The procedure preserves local information that descends to further basic restrictions. This detail matters in the dimension induction on page 6.
+
+\tagline{Eliminating a simple root}Suppose $B\in\tA(E\times\R)$ lies in $H=0$, where $H$ is analytic near $B$ and $H_t\ne0$ there. Then
+\[
+             \{x:\exists t,\ (x,t)\in B\}\in\tA(E).
+\]
+Indeed, near each point the analytic implicit function theorem gives a graph $t=g(x)$. Restrict to an open rectangle in which the graph describes all zeros, and pull back $B$ by $x\mapsto (x,g(x))$ there. A countable subcover suffices. Analyticity only needs to hold on the rectangles.
+
+This reduction is useful when the original equation has a multiple root. One can impose all the original conditions on $B$ and choose a derivative of the original equation for $H$.
+\audit{ZeroSets}{Cut.inter, subordinate}
+\newpage
+\section{Testing every zero, including multiple zeros}
+Let $F(x,t)$ be analytic on $E\times\R$. Suppose no fiber over $S\in\tA(E)$ is identically zero. Let $B\in\tA(E\times\R)$ and $K$ be a compact interval. Both of the following restrictions of $S$ belong to $\tA(E)$.
+\[
+\begin{aligned}
+ &\exists t\in K,\quad F(x,t)=0\ \text{and}\ (x,t)\in B,\\
+ &\forall t\in K,\quad F(x,t)=0\ \Longrightarrow\ (x,t)\in B .
+\end{aligned}
+\]
+
+\tagline{Existence}Each root has a finite order $r\ge1$. Impose
+\[
+   F=\partial_t F=\cdots=\partial_t^{r-1}F=0,\qquad
+                        \partial_t^r F\ne0
+\]
+at the root, together with the tests $t\in K$ and $(x,t)\in B$. Project using the simple equation $\partial_t^{r-1}F=0$ and take the union over $r$.
+
+\tagline{Universality}Use rational windows $I=(a,b)$. Accept $x$ for $I$ if one of the following holds.
+\begin{enumerate}
+\item $F(x,\cdot)$ has no zero on $[a,b]$.
+\item There is a root in $I$ satisfying $B$, of order $r\ge1$, with $\partial_t^r F(x,\cdot)$ nonzero everywhere on $[a,b]$.
+\end{enumerate}
+In the second case a second distinct root in $I$ would force a zero of $\partial_t^r F$ by repeated Rolle, using the $r$-fold vanishing at the first root. The compact nonvanishing conditions are open, so each window test belongs to $\tA(E)$ by the existence argument.
+
+For any accepted fiber of the universal test, every point of $K$ has such a window by continuity and finite order. Conversely a finite cover by accepted windows proves the universal test. Take the countable union over finite covers. This argument handles endpoint roots as well.
+
+Apply this with $F(p,t)=v(p,tL)$ to noncircles. Constant curvature is handled separately by the algebraic test. Pages 2--3 now give $\cc,\pp,\ii\in\tA(\R^5)$.
+\audit{Universal}{test\_all}
+\newpage
+\section{Dimension reduction at singular points}
+\tagline{Lemma}Every member of $\tA(E)$ is a disjoint countable union of images of analytic maps $g:V\to E$, where $V$ is open in $\R^d$ and some linear map $P:E\to\R^d$ satisfies $Pg(x)=x$. Here $d\le\dim E$, with strict inequality for nonempty pieces if the set has empty interior.
+
+\tagline{Proof}By page 4 start with one basic set $A=U\cap\{f=0\}$. Keep its interior with the identity chart. At any remaining point $x$, choose a vector $v$ from a fixed countable dense set with $[x,x+v]\subset U$ and $f(x+v)\ne0$. Such vectors fill a nonempty open set in a sufficiently small ball. The function $t\mapsto f(x+tv)$ has finite order at zero. For some $j\ge0$,
+\[
+             H(x)=0,\qquad D_v H(x)\ne0,\qquad H=D_v^j f .
+\]
+The conditions $f=H=0$, $D_v H\ne0$ cover the noninterior part and exclude the interior. Retain both equations even if $j>0$.
+
+Set $\lambda=dH_x$, choose $w$ with $\lambda(w)=1$ and define
+\[
+       \Phi(y)=y+\big(H(y)-\lambda(y)\big)w,\qquad
+       Q(y)=y-\lambda(y)w .
+\]
+Then $d\Phi_x=I$ and $\lambda\Phi=H$. On the local hypersurface $H=0$, $\Phi=Q$ is linear. Thus the analytic inverse of $\Phi$ parametrizes this hypersurface on an open subset of $\ker\lambda$ with readout $Q$.
+
+Take a countable cover by these restrictions and remove overlaps as on page 4. Each resulting basic subset still lies on the same local hypersurface. Pull its equations back by $\Phi^{-1}$ and induct in $\ker\lambda$, reducing dimension by one. The linear readouts compose. In dimension zero the noninterior part is empty. For a set with empty interior no full-dimensional piece can have occurred.\qedmark
+\audit{Induction}{Tame.thin}
+\newpage
+\section{Free coordinates on an open cube}
+The preceding lemma leaves an arbitrary open set $V$ in the input space. A further partition removes all restrictions on the coordinates except the unit interval. Take the half-open dyadic cells
+\[
+  2^{-n}\bigl(m+[0,1)^d\bigr),\qquad n\in\NN,\quad m\in\Z^d .
+\]
+At each point keep the cell at the first level $n\ge0$ that lies entirely in $V$. Such a level exists by openness. The retained cells are disjoint because any two intersecting cells at different levels are nested.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.77]
+\fill[wash] (0,0) rectangle (3,2.6);
+\draw[ink,ultra thick] (0,2.6)--(0,0)--(3,0);
+\draw[ink,dashed] (0,2.6)--(3,2.6)--(3,0);
+\fill[accent] (0,0) circle (3pt);
+\node[teal] at (1.5,1.35) {$d=2$};
+\node[ink] at (4.0,1.35) {$\longrightarrow$};
+\fill[wash] (5,0.25) rectangle (7.45,2.6);
+\draw[teal,dashed] (5,0.25) rectangle (7.45,2.6);
+\node[teal] at (6.23,1.4) {$(0,1)^2$};
+\draw[ink,very thick] (7.95,0.25)--(7.95,2.6);
+\draw[ink,very thick] (8.65,1.95)--(10.9,1.95);
+\foreach \a/\b in {7.95/0.25,7.95/2.6,8.65/1.95,10.9/1.95}{
+\draw[fill=white,ink] (\a,\b) circle (2.5pt);}
+\node[ink] at (9.75,2.4) {$(0,1)$};
+\fill[accent] (9.2,0.75) circle (3pt);
+\node[accent,anchor=west] at (9.42,0.75) {$d=0$};
+\end{tikzpicture}
+
+{\small One half-open square gives an open square, two open edges and one vertex.}
+\end{center}
+
+Within a cell separate coordinates fixed at the lower boundary from those strictly between the two boundaries. Each choice gives an entire open cube. Its affine inclusion $B$ has an affine left inverse $D$ on the ambient space. Dimension zero has exactly one input.
+
+The new parametrization $gB$ has readout $DP$, defined and analytic on all of $E$. Each input appears once, including points on cell walls. The two uses of disjointness are distinct. First eliminate overlaps among local analytic equations to respect the induction. Then eliminate overlaps among boxes in the already free coordinate spaces.
+
+Apply the lemma and this refinement to $\pp$ and $\ii$. Both have empty interior in $\R^5$ by page 2, so all their labels have dimension at most four. Each label is nonempty. These are the required two lists.
+\audit{Catalogue}{Atlas.catalogue}
+\newpage
+\section{The curves within a label}
+Write $p=g(x)$ for the data in one of the final charts, $x\in(0,1)^d$, and fix an integer $n\ge1$. Let $M_n$ multiply the length entry by $n$. The label, inputs and traversal number give the analytic map
+\[
+      (x,s)\longmapsto Z\big(M_ng(x),s\big),
+       \qquad (x,s)\in(0,1)^d\times\R .
+\]
+Every input yields a closed profile and its associated smooth expanding flow. The directed classification follows from the uniqueness of the primitive period, the uniqueness of the canonical data and disjointness of the charts. Conversely divide the length by $n$ and use the chart readout to recover $x$. For the image classification use the primitive representative from the second list, with $n=1$.
+
+\tagline{Signed turning}Consider the real integral
+\[
+         A(p)=\int_0^{L(p)} k(p,s)\ds .
+\]
+It is continuous on the whole data space by joint continuity of the integrand and continuity of the upper endpoint. The tangent of a closed unit-speed curve is a loop on the unit circle. Its lift to an angle has increment $A(p)$, so the values on closed data lie in $2\pi\Z$.
+
+It follows that $A(M_ng(x))$ is constant on the open cube. This integer after division by $2\pi$ is attached to the entire label and traversal number. For images it refers to the selected direction and handedness.
+
+\tagline{What is being classified}An arbitrary plane set is an admissible image exactly when it is similar to the image at one unique input of the second list. The earlier \lem{ArcConclusion}{inclusion theorem} even allows one to recognize self-similarity of a smooth closed immersion by containment in one such image up to similarity. It deals with the ambiguity of following a branch at a crossing.
+
+These statements concern representatives and images. Images at distinct coordinates of a fixed image label cannot become equivalent by reversing direction or changing the starting point.
+\audit{Turning}{constant\_winding, winding\_label}
+\newpage
+\section{Countable exceptions and representatives}
+\tagline{Regular deformations}Let $x$ belong to a chart of dimension $d>0$. Move each entry $a=x_j$ along the real analytic curve
+\[
+         b_a(t)=\frac{1}{1+((1-a)/a)e^t},\qquad t\in\R .
+\]
+It stays in $(0,1)$, passes through $a$ at time zero and has strictly negative derivative. Composing all entries with the chart produces a global injective analytic path in the normalized data. A coordinate of its analytic readout has nonzero derivative, so the path itself is regular.
+
+Apply this to $\ii$. Distinct parameters now yield genuinely inequivalent images, by the four-sign choice and uniqueness of the primitive period. The trajectory remains jointly analytic in arclength and deformation time. Signed turning stays constant. Only the countably many zero-dimensional labels can contribute exceptions. The converse need not hold for a given partition, since a cut can isolate a point on a larger family.
+
+\tagline{Countable representatives}Choose the midpoint of every image cube. From any other point move along the straight segment to the midpoint in input space. It stays in the cube and the chart takes it to an analytic deformation, injective also at the endpoints. Thus one countable set of actual images suffices up to deformation and similarity.
+
+\tagline{Limits of the result}A countable union of analytic cubes gives free inputs after the labels are chosen. The construction uses countable subcovers and analytic inverses. It gives neither an algorithm listing the labels nor a proof that any positive-dimensional label must occur. This is the distinction between parametrizing all classes and counting them.
+
+\tagline{Formal record}The files in \file{Theorem}{Families} use Lean 4.33.1 and the existing global profile correspondence. The declarations cover the dimension induction, the compact root tests and both classifications.
+
+\tagline{Question}T. Miura and G. Wheeler, \href{https://arxiv.org/html/2404.12619v3\#S1.SS2}{\emph{The free elastic flow for closed planar curves}, \S1.2}, \emph{J. Funct. Anal.} \textbf{289} (2025), 111030.
+\audit{Deformation}{deformation, rigid\_countable}
+
+\end{document}
