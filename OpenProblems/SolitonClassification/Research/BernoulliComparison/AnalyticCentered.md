@@ -1,5 +1,7 @@
 # Low bending at a centered inflection, by a comparison in turning angle
 
+> A [shorter proof with a full Lean formalization](../Endpoint/README.md) gives the single cover directly, using a boundary projection in place of a contraction argument.
+
 **Theorem.** Let $X$ be a smooth closed immersed planar pure dilation profile for free elastic flow. Suppose some inflection lies at the dilation center and
 $$
  U=L\int_0^L k^2\,ds\le36\pi .

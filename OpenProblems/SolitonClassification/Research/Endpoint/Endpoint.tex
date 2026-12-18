@@ -1,0 +1,365 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A boundary identity for similarity arcs of the free elastic flow}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Rigidity at a return to the dilation center}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Endpoint/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ec}{E_*}
+\newcommand{\fc}{F_*}
+\newcommand{\gc}{G_*}
+\newcommand{\vc}{V_*}
+\newcommand{\ML}{\mathcal M}
+\newcommand{\lem}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/#1.lean}{#2}}
+\linespread{1.22}
+\begin{document}
+
+{\small\bfseries\sffamily\color{accent}CLOSED SIMILARITY PROFILES\quad / \quad RETURNING ARCS}\par
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}A boundary identity for\\the Bernoulli lemniscate\par}
+\smallskip
+Let $\gamma$ be a regular closed plane curve of arclength period $L$, with tangent $\tau$, left normal $N$ and signed curvature $k$. We consider the pure dilation equation of free elastic flow, in coordinates about the dilation center,
+\[
+ k''+\tfrac12 k^3=-\lambda\,\gamma\cdot N,\qquad \lambda>0.
+\]
+A \emph{marked visit} is a point where $\gamma=0$ and $k=0$. Coverings are allowed.
+\begin{center}
+\begin{tikzpicture}[x=2.9cm,y=2.9cm]
+\draw[gray!50,thin] (-1.0,0)--(1.0,0);
+\draw[teal!50,thin,dashed] (-.43,.43)--(.43,-.43);
+\draw[teal!50,thin,dashed] (-.43,-.43)--(.43,.43);
+\draw[teal!60,line width=1.3pt,smooth,domain=180:360,samples=141,variable=\t] plot ({sin(\t)/(1+cos(\t)^2)},{-sin(\t)*cos(\t)/(1+cos(\t)^2)});
+\draw[accent,line width=1.9pt,smooth,domain=0:180,samples=141,variable=\t] plot ({sin(\t)/(1+cos(\t)^2)},{-sin(\t)*cos(\t)/(1+cos(\t)^2)});
+\fill[ink] (0,0) circle (2.3pt);
+\node[above,text=ink,font=\small,fill=white,inner sep=2pt] at (0,.30) {center};
+\node[right,text=accent,font=\small] at (1.06,0) {marked arc};
+\end{tikzpicture}
+\end{center}
+
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\smallskip\tagline{Return theorem}Suppose $l<r$ are marked visits. If $T=\int_l^r |k|\ds$ satisfies
+\[
+                 \frac{15}8\le (T/\pi)^2\le \frac{12}5,
+\]
+then $T=3\pi/2$ and the entire profile is a Bernoulli lemniscate, up to similarity and covering.\par\smallskip}}
+
+\tagline{Corollary}A single marked visit and $L\int_0^L k^2\ds\le36\pi$ suffice to identify the \emph{once-covered} lemniscate. The same conclusion holds if half the total absolute curvature lies in the displayed window.
+
+\sh{Why an endpoint test works.}
+The curvature and the two support coordinates obey two forced rotations. Their errors admit a skew pairing whose derivative controls the square of one residual. Separate projections from the two ends then bound the curvature error. The test that detects the angle is a translation of the support coordinates along a fixed direction. Its mean vanishes by closure and its endpoint jump has the wrong size unless $T=3\pi/2$.
+
+The argument uses arclength throughout. A pair of explicit comparison fields is given in Sections 6--7. The theorem concerns the centered pure dilation case of \href{https://arxiv.org/abs/2404.12619}{Miura and Wheeler's classification question}. Removing the marked visit or allowing rotation entails further work.
+\audit{Theorem}{centered\_once, centered\_gap}
+\newpage
+\section{Two rotations on the same arc}
+Replace $\gamma,s$ by $\lambda^{1/4}\gamma,\lambda^{1/4}s$ and, if needed, reflect. Write $v=k'$, $F=-\gamma\cdot N$, $G=\gamma\cdot\tau$. With $\theta(l)=0$ we have
+\[
+ k'=v,\quad v'=F-k^3/2,\quad F'=kG,\quad G'=1-kF,\quad\theta'=k .
+\]
+The endpoints have $k=F=G=0$. Set $T=w\pi$, $a=3-4w^2/3$. The window gives $-1/5\le a\le1/2$, $4/3\le w\le1.55$, $T<5$ and $|\sin T|\ge.9$, since $|T-3\pi/2|\le.44$.
+
+\sh{The sign is forced.}
+A zero initial slope gives the straight line by uniqueness. Up to the first later zero of $k$ choose $k>0$. If the turn there were at most $\pi$, then
+\[
+ F(s)=\int_l^s\sin(\theta(s)-\theta(y))\dd y>0
+\]
+in the interior. Thus $v\sin\theta-(k^2/2)\cos\theta$ increases strictly, its derivative being $F\sin\theta$. Its initial value is zero and its final value is nonpositive. Consequently each end costs more than $\pi$ to reach any other curvature zero. An interior zero would force $T>2\pi$.
+
+\sh{A comparison principle.}
+In Sections 2--5 it suffices that $k\ge0$ and $0<\theta<T$ in the interior. Put $t=\sqrt{\sin(\theta/w)}$. We will construct comparison fields $K,\ec,\vc,\fc,\gc$ continuous to the endpoints, with $\ec=K^2/2$, $\fc=K\rho$ and
+\[
+ \ec'=k\vc,\qquad \vc'=k(S-\ec),\qquad
+ \fc'=k\gc,\qquad \gc'=(k/K)(1+r_2)-k\fc.
+\]
+Here $K>0$ in the interior. At the endpoints $K=0$ and $\gc(l)=-\gc(r)=a b$ with $b>1/2$. For $r_1=S-\rho$ the required bounds are
+\[
+\begin{gathered}
+3t^2\le K^2\le(13/3)t^2,\qquad |\rho|\le1,\\
+ |r_2|\le.011|a|,\qquad |r_1-\rho r_2/2|\le.008|a|.
+\end{gathered}
+\]
+\audit{Window}{Return.nonzero, Return.sign}
+\newpage
+\section{A determinant with a sign}
+Set $f=k/K$ on the open arc and introduce the errors
+\[
+ \begin{array}{ll}
+ u=k^2/2-\ec, & \xi=v-\vc,\\
+ \nu=F-\fc, & \eta=G-\gc .
+ \end{array}
+ \qquad Q=F-k S,\qquad e=1-f(1+r_2).
+\]
+The derivative of $k^2/2$ is $kv$. Subtracting the two systems gives
+\[
+ \binom{u}{\xi}'=k\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+ \binom{u}{\xi}+\binom{0}{Q},\qquad
+ \binom{\nu}{\eta}'=k\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+ \binom{\nu}{\eta}+\binom{0}{e}.
+\]
+Rotating both columns at the same rate leaves their determinant unchanged. Thus the rotating terms cancel in
+\[
+              D_0=\nu\xi-u\eta,\qquad D_0'=Q\nu-u e .
+\]
+Both endpoint values of $D_0$ vanish. While the expression on the right has no immediate sign, its negative part can be estimated in terms of $a$.
+
+\sh{The useful square.}
+Substitute $\nu=Q+k r_1+(k-K)\rho$ and $2u=k^2-K^2$. Completing a square in $k-K$ gives the identity
+\[
+\begin{aligned}
+D_0'={}&\left(1-\frac{\rho^2}{2(1+f)}\right)Q^2
+       +k(r_1-\rho r_2/2)Q-\frac{k^2(1+f)r_2^2}{8}\\
+ &+\frac{\big((1+f)(k-K+k r_2/2)+\rho Q\big)^2}{2(1+f)} .
+\end{aligned}
+\]
+This is the reason for estimating the correlated residual $r_1-\rho r_2/2$.
+Given $M\ge0$ with $f\le1+M/2$, the first coefficient is at least $1/2$. Use $(Q/2+k(r_1-\rho r_2/2))^2\ge0$ and
+\[
+ .008^2+.011^2(2+M/2)/8\le 10^{-4}+10^{-5}M.
+\]
+Writing $B=\int_l^r k^2\ds$ gives
+\[
+ \boxed{\displaystyle \int_l^r Q^2\ds\le .0004(1+M/10)a^2 B.} \tag{1}
+\]
+Indeed, subtract a primitive of the continuous lower bound for $D_0'$ and use monotonicity on the closed interval. This requires no derivative of $D_0$ at either endpoint.
+\audit{Determinant}{skew\_square, Arc.determinant\_bound}
+\newpage
+\section{Control from the two endpoints}
+Choose the value
+\[
+               M=\frac65\int_l^r |Q|\ds .
+\]
+We verify $f\le1+M/2$ as required for (1). For a fixed angle $c$, set
+\[
+ Z_c=u\cos(\theta-c)-\xi\sin(\theta-c),\qquad
+ Z_c'=-Q\sin(\theta-c).
+\]
+In particular $Z_0(l)=0$, $Z_T(r)=0$. At each observation point $s$ we have
+\[
+ u(s)\sin T=Z_0(s)\sin(T-\theta(s))+Z_T(s)\sin\theta(s).
+\]
+
+\sh{A bound that survives division by $K^2$.}
+For $0\le y\le z\le T$,
+\[
+        |\sin y\,\sin(T-z)|\le w\sin(z/w).                 \tag{2}
+\]
+Indeed, $\sin y\le w\sin(y/w)$ on $[0,\pi]$, by differentiating the difference. If $z\le T/2$, use this estimate for $y$ and monotonicity of sine up to $\pi/2$. If $z\ge T/2$, use it for $T-z$ and the identity $\sin((T-z)/w)=\sin(z/w)$.
+
+Integrate $Z_0'$ from the left and $Z_T'$ from the right. On the left use (2) with $z=\theta(s)$ and $y$ the angle at the integration point. On the right use (2) with both angles reflected and the ordering reversed. The two contributions add to at most
+\[
+    |u(s)|\,|\sin T|\le w t^2\int_l^r |Q|\ds .
+\]
+As $w\le1.55$, $|\sin T|\ge.9$ and $K^2\ge3t^2$, it follows that
+\[
+        |u|\le MK^2/2,\qquad |f^2-1|\le M,\qquad f\le 1+M/2 .
+\]
+The last two bounds apply on the open arc. This argument divides only by the explicitly positive comparison curvature. It also works at any interior point where the actual curvature is zero and $0<\theta<T$.
+\audit{Green}{Arc.green, Arc.captured}
+\newpage
+\section{An estimate independent of the length}
+Write $\ell=r-l$ in the normalized units. Two identities eliminate unknown geometric quantities,
+\[
+ \int_l^r kF\ds=\ell,\qquad \int_l^r F^2\ds=B/2 .
+\]
+Use $G'=1-kF$ for the first. For the second, use
+\[
+              \left(\tfrac12 k^2G-vF\right)'=\tfrac12 k^2-F^2 .
+\]
+Cauchy--Schwarz gives $2\ell^2\le B^2$. Apply it also to $\sqrt k$ and $k\sqrt k$. The preceding section gives $k^2\le(1+M)(13/3)\sin(\theta/w)$, hence
+\[
+\begin{aligned}
+ B^2&\le T\int_l^r k^3\ds
+ \le \frac{13}3 T(1+M)\int_l^r k\sin(\theta/w)\ds\\
+ &=\frac{13}3 T(1+M)\,2w\le70(1+M).
+\end{aligned}
+\]
+In particular $\ell^2\le35(1+M)$ and $\ell B\le50(1+M)$.
+
+\sh{Closing the estimate.}
+By the definition of $M$, Cauchy--Schwarz and (1),
+\[
+ M^2\le(6/5)^2\ell\int_l^r Q^2\ds
+       \le .0288(1+M/10)(1+M)a^2 .
+\]
+If $M>.2|a|$, then $a^2<25M^2$, $a^2\le2.5M$ and $a^2\le.25$. Apply these to the three successive powers of $M$ on the right. The result is strictly less than $M^2$. Thus
+\[
+           M\le .2|a|\le .1,\qquad \ell\le6.25 .
+\]
+This also gives $.9\le f\le1.05$. Factoring $f^2-1$ shows that
+\[
+ |f-1|\le M/1.9\le.106|a|,\qquad
+ \boxed{\displaystyle |e|\le |f-1|+f|r_2|\le.12|a| .}        \tag{3}
+\]
+All constants are uniform in the arc and were obtained before using the mismatch at the two endpoints.
+\audit{Closure}{Arc.close, Arc.support\_error}
+\newpage
+\section{The missing endpoint condition}
+Let $\psi=\theta-T/2$, $\varphi=\cos\psi$ and $c=-\cos(T/2)$. The turn window implies $c\ge1/2$ and $-c\le\varphi\le1$. Taking the components in the fixed direction that bisects the turn gives
+\[
+    (G\varphi+F\sin\psi)'=\varphi,\qquad
+    (\eta\varphi+\nu\sin\psi)'= e\varphi .
+\]
+The first expression is a Cartesian coordinate of the actual position. Its values at both ends are zero, so $\int_l^r\varphi\ds=0$. The graph of $|x|$ is below the line joining its two endpoint values on $[-c,1]$. Therefore
+\[
+  (1+c)|\varphi|\le 2c+(1-c)\varphi,\qquad
+  (1+c)\int_l^r|\varphi|\ds\le 2c\ell .
+\]
+This zero-mean estimate is essential at the chosen precision.
+
+\sh{A jump detected without shooting.}
+Write $Y=\eta\varphi+\nu\sin\psi$. At $l,r$, respectively, $\nu=0$ and $\eta$ is $-ab,+ab$. Since $\varphi=-c$ at either end,
+\[
+                   Y(r)-Y(l)=-2cab .
+\]
+Combining this exact jump with (3) and the pointwise line bound yields
+\[
+       (1+c)\,2c|a|b\le .12|a|\,2c\ell .
+\]
+For $a\ne0$ this gives the contradiction
+\[
+          \frac34 < (1+c)b\le .12\ell\le\frac34 .
+\]
+Consequently $a=0$ and $w=3/2$. In fact $M=0$, $f=1$ and $Q=0$. By continuity the actual curvature and force agree with the Bernoulli comparison fields on the entire arc.
+
+\sh{What the principle uses.}
+Only the two error bounds, a lower bound for the endpoint coefficient $b$, and upper and lower bounds for the model curvature were used, together with $|\rho|\le1$. The next two sections supply these data by elementary algebra.
+\audit{Boundary}{Arc.gap, Arc.vanish, Arc.exact\_turn}
+\newpage
+\section{Constructing the comparison fields}
+The exact Bernoulli data have $K$ proportional to $t$ and $\fc$ proportional to $t^3$. A correction proportional to $a t^2$ in $\fc$ creates the endpoint jump. Higher powers of $t$ reduce the error in the differential equations without altering that jump.
+
+\sh{Definitions.}
+Put $x=\theta/w$, $t=\sqrt{\sin x}$ as before. Use the following rational constants and affine functions of $a$,
+\[
+\begin{array}{lll}
+ X=w^2-1=(5-3a)/4, & d=X/w^2, & B_0=5/3-a,\\
+ p=.23,& q=.093+.03a, & c_0=.747+.2a,\\
+ j=.93-.003a,& n=.07, & H=B_0+ac_0 .
+\end{array}
+\]
+Write $D=\sqrt{2H}$, $R=\sqrt{D/d}$, and set
+\[
+\begin{gathered}
+ W=(p-qt)t^3,\quad U=XW/H,\quad y=\sqrt{1+aU},\\
+ L_0=jt-nXt^4,\qquad P=B_0 t^2+aL_0,\\
+ K=Rty,\quad \ec=K^2/2,\quad \fc=\frac{tP}{dR},\quad
+ \rho=\frac{P}{Dy}.
+\end{gathered}
+\]
+Define $\vc=\partial_\theta\ec$ and $\gc=\partial_\theta\fc$ by differentiating the model itself. The formulas extend continuously to both ends,
+\[
+\begin{aligned}
+ \vc &=\frac{\cos x}{2w}\left[R^2+\frac{aw^2}{D}(5pt^3-6qt^4)\right],\\
+ \gc &=\frac{\cos x}{2wdR}(3B_0t+2aj-5anXt^3).
+\end{aligned}
+\]
+Thus $b=j/(wdR)$. Direct differentiation on $0<x<\pi$ gives the equations in Section 1 with $S=(Ht^2+a b_1)/D$ and $r_2=y(1+ag)-1$, where
+\[
+\begin{aligned}
+ b_1&=pt\left(\tfrac{15}4+(X-\tfrac{21}4)t^4\right)
+       -qt^2\left(6+(X-8)t^4\right),\\
+ g&=jt^3-t^4-n\left(\tfrac{15}4t^2+(X-\tfrac{21}4)t^6\right).
+\end{aligned}
+\]
+Use $t'=k\cos x/(2wt)$, $\cos^2 x=1-t^4$ and $3B_0=4X$.
+\audit{Jets}{Band.derV, Band.derG}
+\newpage
+\section{A rational check of the two errors}
+{\small
+On $-1/5\le a\le1/2$, $0\le t\le1$, we have $1.58\le H\le1.73$, $1.77\le D\le1.865$ and $7/15\le d\le7/12$. Hence $R\le2$ and $b>1/2$. Since $0\le W\le p-q$,
+\[
+ 0\le U\le1/8,\quad |a|U^2\le.004,\quad .98\le y\le1.04 .
+\]
+For $a\le0$ use $H\ge5/3$. For $a\ge0$ use $U\le.087X$ and split at $a=1/3$. Also $.82t\le L_0\le t$ gives $|P|\le1.72$ by $t^2\le t$. Hence $|\rho|\le1$. The bounds for $K^2/t^2=Dy^2/d$ use $.975\le y^2\le1.0625$. For the lower bound, use $D\ge1.82$ if $a\le0$, and $d\le5/9$, $y^2\ge1$ otherwise.
+
+\sh{Remove the square root.}
+Set $A=c_0t^2+b_1-L_0$ and
+\[
+  \delta=\frac{U}{y(1+y)}-\frac U2=
+    -\frac{a U^2(2+y)}{2y(1+y)^2},\qquad |\delta|\le .002 .
+\]
+The two polynomials $G_0=Hg+XW/2$ and $A_0=HA+P(XW/2-Hg)/2$ satisfy
+\[
+ r_2=ay(G_0/H+\delta),\qquad
+ r_1-\rho r_2/2=\frac aD(A_0/H+P\delta/2).
+\]
+The following upper bounds on absolute Bernstein coefficients suffice.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Polynomial & Degrees in $(a,t)$ & $0\le t\le1/2$ & $1/2\le t\le1$\\
+\midrule
+$G_0$ & $(3,6)$ & $.0117$ & $.0135$\\
+$A_0$ & $(5,10)$ & $.0129$ & $.0151$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a direct reproduction, insert $a=(7u-2)/10$ and $t=(v+i)/2$ for $i=0,1$. If the monomial coefficients are $c_{kl}$ and the degrees are $(m,n_0)$, the coefficient at $(h,j_0)$ is
+\[
+ \sum_{k=0}^{h}\sum_{l=0}^{j_0}c_{kl}
+ \frac{\binom{h}{k}\binom{j_0}{l}}{\binom{m}{k}\binom{n_0}{l}}.
+\]
+The weights of the Bernstein basis are nonnegative and sum to one. Even the looser bounds $.0135,.016$ used in Lean give $|G_0/H|\le.00855$, $|A_0/H|\le.0102$, which prove the required residual bounds. All decimals are exact rationals.
+}
+\audit{Bernstein}{Box.polyG\_bound, Box.polyA\_bound}
+\newpage
+\section{From a marked visit to the whole curve}
+\sh{Recognition.}
+At $a=0$ the formulas give $k=K$, $F=5k^3/18$ and
+\[
+ k''=-2k^3/9,\qquad k'(l)^2=6/5
+\]
+in normalized units. Indeed $v=\vc$ follows from $u=0$ and $u'=k\xi$ on the positive arc. The endpoint follows by continuity. In physical units the initial slope squared is $6\lambda/5$. The standard Bernoulli parametrization
+\[
+ \beta(u)=\frac{\sin u\,(1-i\cos u)}{1+\cos^2u},\qquad
+ \sigma(u)=\int_0^u \frac{\dd v}{\sqrt{1+\cos^2 v}}
+\]
+has curvature $3\sin u/\sqrt{1+\cos^2u}$ and initial slope $3$ in arclength. With $d>0$ chosen by $\lambda d^4=15/2$, it matches the initial data after an isometry. Uniqueness gives the global identification. In the formal proof, \lem{ExactTurnPhysical}{exact-turn rigidity} and \lem{BernoulliArcMatch}{oscillator matching} give the same conclusion, with the period an integer multiple of $d\sigma(2\pi)$.
+
+\sh{One visit.}
+By uniqueness, $k,F,G$ are odd about a marked visit $l$, and $v$ is even. Periodicity gives another marked visit at $r=l+L/2$. Each half has half the total absolute curvature and half the bending integral. Under the energy bound, the \lem{TurnBandGeometry}{centered turn estimate} gives
+\[
+             (\pi/T)^2\le .53,\qquad (T/\pi)^2\le12/5 .
+\]
+For clarity, its input is the sharp action inequality with $z=T/2$,
+\[
+ 16\left(\int_0^z\sqrt{\cos x-\cos z}\dd x\right)^2
+     \le L\left(\int_0^L k^2\ds\right)(-\cos z).
+\]
+It follows by Cauchy--Schwarz using the zero-mean projection. The numerical implication is proved in \lem{TurnBandScalar}{the scalar turn lemma}. Thus either hypothesis of the corollary gives the window.
+
+If $0<p<L$ were a curvature period, reflection would give $k(l+p/2)=-k(l-p/2)=-k(l+p/2)$, contradicting Section 1. Hence $L=d\sigma(2\pi)$ and the total absolute curvature is $3\pi$.
+\audit{Profiles}{Law.bernoulli\_of\_window, Law.period\_minimum}
+
+\end{document}

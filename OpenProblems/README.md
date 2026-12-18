@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**从过中心的拐点认出双扭线。** 对纯伸缩闭曲线，若归一化弯曲能不超过 $36\pi$，只要在伸缩中心有一次曲率为零，就必为单覆盖伯努利双扭线。两个这样的点之间还有一个独立于能量上限的绝对转角判别。证明用两对误差的行列式和闭合条件，省去半弧压缩迭代。[中文说明](SolitonClassification/Research/Endpoint/README.zh.md) · [九页证明](SolitonClassification/Research/Endpoint/Endpoint.tex) · [主定理](SolitonClassification/SolitonClassification/Endpoint/Theorem.lean)
+
 **应力越大，相对旋转越慢。** 非圆解在膨胀率为一时，旋转率绝对值至多为常数乘最大应力的负三分之一次方。若应力始终不低于最大值的某个固定正比例，指数可改为负一次。证明用两个精确导数和一个有界角度，省去小应力区间的分割。[中文说明](SolitonClassification/Research/Decay/README.zh.md) · [八页证明](SolitonClassification/Research/Decay/Decay.tex) · [主定理](SolitonClassification/SolitonClassification/Decay/Theorem.lean)
 
 **最远距离、最大应力和最大曲率。** 固定膨胀率后，相似中心到曲线的最远距离与最大曲率绝对值互相控制。证明用两个区间上的导数估计，允许自交与多重覆盖。[中文说明](SolitonClassification/Research/Radius/README.zh.md) · [七页证明](SolitonClassification/Research/Radius/Radius.tex) · [主定理](SolitonClassification/SolitonClassification/Radius/Theorem.lean)

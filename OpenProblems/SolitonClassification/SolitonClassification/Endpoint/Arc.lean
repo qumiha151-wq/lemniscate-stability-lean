@@ -1,0 +1,139 @@
+import SolitonClassification.Endpoint.Jets
+
+/-! # Differences along a physical arc -/
+
+noncomputable section
+open Set MeasureTheory Filter
+open scoped ContDiff Topology
+open Real
+set_option maxHeartbeats 7000000
+set_option backward.isDefEq.respectTransparency false
+
+namespace ClosedSimilarity.Endpoint
+
+/-- A one-sided arc from the dilation center back to it in the units
+where the dilation coefficient is one. No strict curvature inequality
+and no reflection symmetry are assumed. -/
+structure Arc (a ω₀ l r : ℝ) where
+  k : ℝ → ℝ
+  v : ℝ → ℝ
+  w : ℝ → ℝ
+  z : ℝ → ℝ
+  θ : ℝ → ℝ
+  band : Band a ω₀
+  lr : l < r
+  dk : ∀ s, HasDerivAt k (v s) s
+  dv : ∀ s, HasDerivAt v (w s-k s^3/2) s
+  dw : ∀ s, HasDerivAt w (k s*z s) s
+  dz : ∀ s, HasDerivAt z (1-k s*w s) s
+  dθ : ∀ s, HasDerivAt θ (k s) s
+  kl : k l = 0
+  kr : k r = 0
+  wl : w l = 0
+  wr : w r = 0
+  zl : z l = 0
+  zr : z r = 0
+  left : θ l = 0
+  right : θ r = ω₀*π
+  kn : ∀ s ∈ Ioo l r, 0 ≤ k s
+  θi : ∀ s ∈ Ioo l r, θ s ∈ Ioo 0 (ω₀*π)
+
+namespace Arc
+variable {a ω₀ l r : ℝ} (C : Arc a ω₀ l r)
+
+def x (s : ℝ) := C.θ s/ω₀
+def t (s : ℝ) := hgt (C.x s)
+def f (s : ℝ) := C.k s/K a (C.t s)
+def u (s : ℝ) := C.k s^2/2-E a ω₀ (C.t s)
+def ξ (s : ℝ) := C.v s-V a ω₀ (C.t s) (cos (C.x s))
+def ν (s : ℝ) := C.w s-F a (C.t s)
+def η (s : ℝ) := C.z s-G a ω₀ (C.t s) (cos (C.x s))
+def Q (s : ℝ) := C.w s-C.k s*source a (C.t s)
+def error (s : ℝ) := 1-C.f s*(1+r₂ a (C.t s))
+def det (s : ℝ) := C.ν s*C.ξ s-C.u s*C.η s
+
+end Arc
+
+end ClosedSimilarity.Endpoint
+
+namespace ClosedSimilarity.Endpoint
+
+namespace Arc
+variable {a ω₀ l r s : ℝ} (C : Arc a ω₀ l r)
+
+theorem ck : Continuous C.k := continuous_iff_continuousAt.mpr fun s => (C.dk s).continuousAt
+theorem cv : Continuous C.v := continuous_iff_continuousAt.mpr fun s => (C.dv s).continuousAt
+theorem cw : Continuous C.w := continuous_iff_continuousAt.mpr fun s => (C.dw s).continuousAt
+theorem cz : Continuous C.z := continuous_iff_continuousAt.mpr fun s => (C.dz s).continuousAt
+theorem cθ : Continuous C.θ := continuous_iff_continuousAt.mpr fun s => (C.dθ s).continuousAt
+theorem dx (s : ℝ) : HasDerivAt C.x (C.k s/ω₀) s := (C.dθ s).div_const ω₀
+theorem cx : Continuous C.x := C.cθ.div_const ω₀
+theorem ct : Continuous C.t := by unfold t hgt;have hx := C.cx;fun_prop
+theorem xl : C.x l = 0 := by simp [x,C.left]
+theorem xr : C.x r = π := by rw [x,C.right,mul_div_cancel_left₀ _ C.band.pos.ne']
+theorem xi (hs : s ∈ Ioo l r) : C.x s ∈ Ioo (0:ℝ) π := by
+  unfold x
+  refine ⟨div_pos (C.θi s hs).1 C.band.pos,(div_lt_iff₀ C.band.pos).mpr ?_⟩
+  rw [mul_comm]
+  exact (C.θi s hs).2
+theorem rect (hs : s ∈ Ioo l r) : Box a (C.t s) := C.band.atHgt (Ioo_subset_Icc_self (C.xi hs))
+theorem Kp (hs : s ∈ Ioo l r) : 0 < K a (C.t s) :=
+  C.band.Kp (C.rect hs) (hgt_pos (C.xi hs))
+theorem knn (hs : s ∈ Icc l r) : 0 ≤ C.k s := by
+  rcases hs.1.eq_or_lt with e|il
+  · rw [←e,C.kl]
+  rcases hs.2.eq_or_lt with e|ir
+  · rw [e,C.kr]
+  exact C.kn s ⟨il,ir⟩
+
+end Arc
+
+end ClosedSimilarity.Endpoint
+
+namespace ClosedSimilarity.Endpoint
+
+namespace Arc
+variable {a ω₀ l r s : ℝ} (C : Arc a ω₀ l r)
+
+theorem du (hs : s ∈ Ioo l r) :
+    HasDerivAt C.u (C.k s*C.ξ s) s := by
+  apply ((((C.dk s).pow 2).div_const 2).sub
+    (C.band.derE (C.xi hs) (C.dx s))).congr_deriv
+  unfold ξ t
+  ring
+
+theorem dξ (hs : s ∈ Ioo l r) :
+    HasDerivAt C.ξ (C.Q s-C.k s*C.u s) s := by
+  apply ((C.dv s).sub (C.band.derV (C.xi hs) (C.dx s))).congr_deriv
+  unfold Q u t
+  ring
+
+theorem dν (hs : s ∈ Ioo l r) :
+    HasDerivAt C.ν (C.k s*C.η s) s := by
+  apply ((C.dw s).sub (C.band.derF (C.xi hs) (C.dx s))).congr_deriv
+  unfold η t
+  ring
+
+theorem dη (hs : s ∈ Ioo l r) :
+    HasDerivAt C.η (C.error s-C.k s*C.ν s) s := by
+  apply ((C.dz s).sub (C.band.derG (C.xi hs) (C.dx s))).congr_deriv
+  unfold error f ν t
+  ring
+
+/-- The skew pairing cancels both rotations. -/
+theorem ddet (hs : s ∈ Ioo l r) :
+    HasDerivAt C.det (C.Q s*C.ν s-C.u s*C.error s) s := by
+  apply (((C.dν hs).mul (C.dξ hs)).sub ((C.du hs).mul (C.dη hs))).congr_deriv
+  ring
+
+end Arc
+
+end ClosedSimilarity.Endpoint
+
+#print axioms ClosedSimilarity.Endpoint.Arc.xi
+#print axioms ClosedSimilarity.Endpoint.Arc.Kp
+#print axioms ClosedSimilarity.Endpoint.Arc.du
+#print axioms ClosedSimilarity.Endpoint.Arc.dξ
+#print axioms ClosedSimilarity.Endpoint.Arc.dν
+#print axioms ClosedSimilarity.Endpoint.Arc.dη
+#print axioms ClosedSimilarity.Endpoint.Arc.ddet

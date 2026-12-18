@@ -1,5 +1,7 @@
 # A turn interval suffices for a centered returning arc
 
+> For closed profiles the [endpoint test](../Endpoint/README.md) proves this conclusion in Lean on a slightly wider turn window. It also deduces the curvature sign from the absolute turn.
+
 Consider a pure planar expander with dilation coefficient one, starting at the origin at a simple curvature zero and returning there at another simple curvature zero. Assume $k\ge0$ on the arc, permitting interior contacts with zero. Let $T$ denote its total turn. If
 $$
                   5/12\le z=(\pi/T)^2\le 53/100 ,

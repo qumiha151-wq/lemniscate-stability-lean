@@ -10,6 +10,8 @@ The theorem allows an arbitrary infinitesimal similarity at the outset. There is
 
 [Single-file English manuscript](LeastNoncircle.tex) · [Lean checks for the half-shift estimates](HalfShiftScalar.md)
 
+> The [centered pure dilation step](../Endpoint/README.md) now has a Lean proof, including the multiplicity-one conclusion. The argument below explains the additional reductions for general profiles.
+
 **Verification status.** This is a written analytic proof, with the detailed estimates linked in their order of use. It does not invoke a computer-assisted shooting theorem. Parts have been checked in Lean. The full classification is not yet a Lean theorem. This does not classify the higher-energy profiles.
 
 ## 1. The only remaining turning number is zero

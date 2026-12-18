@@ -1,0 +1,112 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={双扭线的端点判别},pdfsubject={从曲率零点到单覆盖的解析证明}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 自相似解分类}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}双扭线的端点判别}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Endpoint/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\fontsize{13.3pt}{16.4pt}\selectfont
+
+\head{01 \quad 回到同一点的代价}{从一个过中心的拐点，认出整条双扭线}
+设一条光滑闭曲线在自由弹性流下只作伸缩，以伸缩中心为原点，按弧长 $s$ 参数化。曲率为 $k$，左法向量为 $N$，伸缩率为 $\lambda>0$。方程为
+\[
+        k''+\tfrac12 k^3=-\lambda\,\gamma\cdot N .
+\]
+\begin{center}
+\begin{tikzpicture}[x=4.3cm,y=4.3cm]
+\draw[gray!50,thin] (-1.0,0)--(1.0,0);
+\draw[teal!50,thin,dashed] (-.43,.43)--(.43,-.43);
+\draw[teal!50,thin,dashed] (-.43,-.43)--(.43,.43);
+\draw[teal!60,line width=1.3pt,smooth,domain=180:360,samples=141,variable=\t] plot ({sin(\t)/(1+cos(\t)^2)},{-sin(\t)*cos(\t)/(1+cos(\t)^2)});
+\draw[accent,line width=1.9pt,smooth,domain=0:180,samples=141,variable=\t] plot ({sin(\t)/(1+cos(\t)^2)},{-sin(\t)*cos(\t)/(1+cos(\t)^2)});
+\fill[ink] (0,0) circle (2.3pt);
+\node[above,text=ink,font=\small,fill=white,inner sep=2pt] at (0,.30) {伸缩中心};
+\node[right,text=accent,font=\small] at (1.06,0) {一叶};
+\node[left,text=teal,font=\small] at (-1.06,0) {另一叶};
+\end{tikzpicture}
+\end{center}
+\note{弧段判别。}若曲线两次经过原点，两次的曲率都为零，把这段弧上 $|k|$ 的积分记为 $T$。只要
+\[
+                     \frac{15}{8}\le (T/\pi)^2\le\frac{12}{5},
+\]
+就必有 $T=3\pi/2$，整条曲线是伯努利双扭线，允许重复绕行。这一结论没有额外的长度或能量上限。
+
+\note{单覆盖判别。}若已知曲线的周期 $L$ 满足 $L\int_0^L k^2\ds\le36\pi$，只需找到一次过中心、曲率为零的点，就能断定曲线恰好绕行一次，整圈的绝对转角是 $3\pi$。
+
+图中画的是结论中的曲线。论证不预设两叶对称。纯伸缩和经过中心的条件仍然重要，含旋转或不经过中心的情形需要其他论证。
+\refnote{Theorem}{单覆盖定理和能量排除结论}
+\newpage
+\head{02 \quad 消去旋转项}{为什么要同时比较两对量}
+把伸缩率化为一。沿曲线取切向量 $\tau$，写 $F=-\gamma\cdot N$、$G=\gamma\cdot\tau$，用 $\theta$ 表示从起点积累的切向转角。任一端到下一个曲率零点都要转过超过 $\pi$ 的角度，因此给定的转角范围排除了内部零点。选好方向后，$\theta$ 从零增到 $T$。
+
+考虑两对量
+\[
+               (k^2/2,k'),\qquad (F,G).
+\]
+每一对都有一个随切线一起旋转的部分，而且两对的转速完全相同。选取一组依赖总转角的比较函数，让它在 $T=3\pi/2$ 时恰好等于伯努利解。两对实际值减去比较值，分别记为 $(u,\xi)$ 和 $(\nu,\eta)$。直接求导得
+\[
+ u'=k\xi,\quad \xi'=Q-ku,\qquad
+ \nu'=k\eta,\quad \eta'=e-k\nu .
+\]
+这里 $Q,e$ 是剩下的两项，精确公式见英文稿第 2 节。
+
+\note{核心恒等式。}同时旋转两个向量，不会改变它们围成的有向面积。因此取行列式后，四个含有转速的项全部抵消，
+\[
+             (\nu\xi-u\eta)'=Q\nu-u e .
+\]
+行列式两端都是零。把右端配方，有一部分是非负平方，余下的两项误差还可以互相抵消。这样就能估计 $\int Q^2\ds$。
+
+另一半信息来自端点。从左端和右端分别投影第一对误差，再相加。利用两端的 $u$ 都为零，所得上界在接近任一端时都带有因子 $\sin(\theta\pi/T)$。这个因子恰好抵消比较曲率平方的衰减。全过程不必除以实际曲率。
+\vfill{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{Determinant}{行列式与配方}\quad · \quad\urllean{Green}{两端估计}}\par
+\newpage
+\head{03 \quad 利用闭合条件}{一个端点差值把总转角锁定}
+写 $a=3-4(T/\pi)^2/3$。前面的配方和两端估计，再加上
+\[
+     \int kF\ds=\ell,\qquad \int F^2\ds=\tfrac12\int k^2\ds ,
+\]
+给出归一化弧长 $\ell\le 6.25$ 和 $|e|\le0.12|a|$。这两个积分等式可以对 $G$ 和 $k^2G/2-k'F$ 求导，再利用端点处的支撑坐标都为零来证明。
+
+令 $\psi=\theta-T/2$，$\varphi=\cos\psi$，$c=-\cos(T/2)\ge1/2$。把位移投影到总转角的平分方向上，有
+\[
+             \int\varphi\ds=0,\qquad -c\le\varphi\le1 .
+\]
+在 $[-c,1]$ 上，用连接绝对值函数两个端点的直线作上界。积分后，含 $\varphi$ 的项为零，故
+\[
+                 (1+c)\int|\varphi|\ds\le2c\ell .
+\]
+
+\note{关键的矛盾。}把支撑坐标的误差也投影到同一方向，得到 $Y=\eta\cos\psi+\nu\sin\psi$，满足 $Y'=e\varphi$。比较函数的端点是显式的，算得 $|Y(r)-Y(l)|=2c|a|b$，其中 $b>1/2$。若 $a\ne0$，积分并约去公共因子就得到
+\[
+                 \frac34 <(1+c)b\le0.12\ell\le\frac34 .
+\]
+所以 $a=0$。这时两对误差都消失，实际曲率满足 $k''=-2k^3/9$。初值唯一性把一段弧上的等式延拓到整条曲线。
+
+英文稿第 6、7 节列出比较函数。剩余的代数估计只用两个低次多项式，在中点分一次区间，用有理数恒等式检验。没有逐条积分候选轨道。
+\refnote{Boundary}{端点差与转角判别}
+\end{document}
