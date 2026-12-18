@@ -1,5 +1,7 @@
 # Radius, small pitch and the high-stress limit
 
+> The bounds in (1), including the stronger bound at positive relative stress, now have a [direct proof in Lean](../Decay/README.md). The geometric description of limit trajectories further below is separate.
+
 Use the notation of [the universal pitch bound](UniversalPitch.md). Normalize $a^2+b^2=1$, $a>0$, $D=aI+bJ$. Let
 $$
          A^2=\max |S|,\qquad R=\max |X|,\qquad

@@ -1,0 +1,94 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={应力越大，能转得多快？},pdfsubject={相对旋转率的定量衰减}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 自相似曲线的旋转}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}应力越大，能转得多快？}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Decay/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\head{01 \quad 结论}{一边膨胀一边旋转，有什么限制？}
+设一条闭曲线在自由弹性流下保持形状，可以在变大的同时转动。把旋转率的绝对值除以膨胀率 $a$，得到相对旋转率 $\beta$。这个比值不受改变长度单位的影响。
+
+圆有个特殊之处。绕圆心旋转只会改变每个标记点的位置，圆的形状和所在位置完全不变。因此下文讨论的都是非圆解，允许自交，也允许重复覆盖。
+
+\note{先固定膨胀率}以相似中心为原点，量出最远距离 $\rho$。曲率记为 $k$，沿弧长的导数记为 $k'$。把二者合成局部应力 $\sigma$，再取最大值 $H$，
+\[
+              \sigma=\sqrt{k^4/4+(k')^2},\qquad H=\max\sigma.
+\]
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\smallskip\hspace{6pt}\note{新结论}所有非圆解都满足同一组估计
+\[
+          \beta^6 H^2\le K a,\qquad \beta^6 a\rho^4\le C.
+\]
+\hspace{6pt}常数 $K,C$ 与曲线、总长度和自交次数无关。\smallskip}}
+
+所以，固定膨胀率后，如果一列解的最远距离或最大应力趋于无穷，旋转相对于膨胀就必须趋于零。反过来，只要要求旋转率不低于某个正比例，就能同时限制曲线延伸的范围、曲率和曲率的变化率。
+
+\note{还有一个更强的情形}如果沿整条曲线的应力都不低于最大值的固定比例，旋转上界随 $H$ 增大按 $1/H$ 衰减。一般情形下，得到的是 $1/H^{1/3}$。
+\refnote{Theorem}{闭曲线上的估计和极限}
+\newpage
+\head{02 \quad 怎样去掉快速振荡}{先找出振荡是哪两个量的导数}
+把最大应力调为一，反射后可取旋转率 $b>0$。令 $v=k'$，$u=k^2/2$，再令 $w=\sqrt{a+b}$。对位置的两个投影做线性组合得到 $F,G$，使曲率方程写成 $v'=wF-ku$。
+
+直接看曲率，它可能在很短的弧上来回变化许多次。但把曲率和两个投影合起来，
+\[
+                   A=uG-vF,\qquad E=uF+vG,
+\]
+求导时变化最快的项就互相抵消。下一步要消去角向变化里的振荡。这里用到了两个并排写出的恒等式，
+\[
+        (kv)'=S-3u^2+wkF,\qquad (k^3/6)'=uv,
+        \qquad S=u^2+v^2.
+\]
+角向和径向的振荡恰好都可以用右边的 $S-3u^2$ 和 $uv$ 表示。于是把左边两个量乘上相应系数，再从原来的量里减掉，就能消去主要振荡。只需估计这些系数本身的变化速度。
+
+\note{真正难的地方}令 $h=S^{1/4}$，$Y=\sqrt{F^2+G^2+h^2}$。修正后的角向量 $W$ 在慢时间下满足
+\[
+         h\dot W\le -10^4gY^2+1500wY^3/h^3,
+\]
+其中 $g$ 由旋转和膨胀的比例确定。右端第一项有利，第二项在应力很小时可能变得特别大。粗略地给第二项取上界，就会失去想要的衰减次数。
+\refnote{Primitives}{两个精确的代数恒等式}
+\newpage
+\head{03 \quad 一个有界的角度}{小应力区间不必逐个追踪}
+在应力相对于位置投影很小的地方，修正后的径向投影 $J$ 有一个好性质，它会严格下降。取一个小阈值 $\tau$，考察角度
+\[
+              \psi=\arctan\!\left(\frac{J}{\tau^2Y}\right).
+\]
+反正切的数值总是有界，却能在穿过零点时反映出很快的变化。把它和前一页的 $W$ 组合，
+\[
+              \Phi=W+\tau\big(\max(Y-100h,0)\big)^2\psi .
+\]
+当 $Y$ 与 $h$ 大致相当时，原来的误差已能控制。当 $Y$ 远大于 $h$ 时，角度下降恰好补上需要的负项。中间的开关取平方，保证接合处仍然可微。
+
+\note{周期性在哪里用到}假设相对旋转率太大。按比例选好 $\tau$ 后，能证明 $\Phi$ 在整个 $h\ge\tau$ 的区域严格下降。由于曲线闭合，这个区域上的最大值和最小值只能在 $h=\tau$ 处取得。那里的数值很小，两者相差有限。
+
+再看最大应力点附近的一小段，$\Phi$ 在这一段被迫下降的量已经超过允许的总差值。矛盾就给出了第一页的旋转估计。整个论证无需知道有多少个小应力区间，也不用数值积分。
+
+\note{分类还缺哪一步}非圆解若保持一定旋转，就只能在有界区域里运动。怎样区分其中所有真正不同的周期轨道，以及没有旋转时会出现哪些形状，仍需进一步分析。
+\refnote{Weight}{修正量及其严格下降}
+\end{document}

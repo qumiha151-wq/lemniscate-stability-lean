@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**应力越大，相对旋转越慢。** 非圆解在膨胀率为一时，旋转率绝对值至多为常数乘最大应力的负三分之一次方。若应力始终不低于最大值的某个固定正比例，指数可改为负一次。证明用两个精确导数和一个有界角度，省去小应力区间的分割。[中文说明](SolitonClassification/Research/Decay/README.zh.md) · [八页证明](SolitonClassification/Research/Decay/Decay.tex) · [主定理](SolitonClassification/SolitonClassification/Decay/Theorem.lean)
+
 **最远距离、最大应力和最大曲率。** 固定膨胀率后，相似中心到曲线的最远距离与最大曲率绝对值互相控制。证明用两个区间上的导数估计，允许自交与多重覆盖。[中文说明](SolitonClassification/Research/Radius/README.zh.md) · [七页证明](SolitonClassification/Research/Radius/Radius.tex) · [主定理](SolitonClassification/SolitonClassification/Radius/Theorem.lean)
 
 **全局旋转率估计。** 除圆及其多重覆盖外，每条闭合自相似解的角速度绝对值至多为膨胀率的 $10^{128}$ 倍。这个常数很粗，但与长度、曲率、转数和自交次数都无关。证明使用周期导数恒等式和最大值原理。[中文说明](SolitonClassification/Research/Pitch/README.zh.md) · [六页证明](SolitonClassification/Research/Pitch/Pitch.tex) · [主定理](SolitonClassification/SolitonClassification/Pitch/Theorem.lean)

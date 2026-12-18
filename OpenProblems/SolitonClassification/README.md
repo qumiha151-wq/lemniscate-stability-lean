@@ -5,6 +5,7 @@
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
 | 如何给所有自相似解建立一一对应的参数分类 | [全局实解析返回方程](Research/Analytic/README.zh.md) | [总定理](SolitonClassification/ArcConclusion.lean) |
+| 应力或最远距离趋于无穷时还能保持旋转吗 | [相对旋转率衰减](Research/Decay/README.zh.md) | [定量估计与极限](SolitonClassification/Decay/Theorem.lean) |
 | 最远距离和最大曲率如何相互控制 | [三个最大值的比较](Research/Radius/README.zh.md) | [三个最大值](SolitonClassification/Radius/Theorem.lean) |
 | 旋转率与膨胀率之比能任意大吗 | [全局比值上界](Research/Pitch/README.zh.md) | [平面闭曲线定理](SolitonClassification/Pitch/Theorem.lean) |
 | 只看图形能否认出双扭线 | [位置的单向距离](Research/ImageRigidity/README.zh.md) | [图形孤立性](SolitonClassification/ImageRigidity/Theorem.lean) |

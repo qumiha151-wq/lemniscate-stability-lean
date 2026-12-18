@@ -1,0 +1,280 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={High stress forces small relative rotation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}High stress and relative rotation}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Decay/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\linespread{1.13}
+\newcommand{\slow}[1]{\dot{#1}}
+\newcommand{\aV}{q_{\mathrm a}}
+\newcommand{\aU}{r_{\mathrm a}}
+\newcommand{\rV}{q_{\mathrm r}}
+\newcommand{\rU}{r_{\mathrm r}}
+\newcommand{\unit}{\mathcal B}
+\begin{document}
+
+{\small\bfseries\sffamily\color{accent}CLOSED SIMILARITY PROFILES\quad / \quad HIGH STRESS}\par
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}High stress forces small\\relative rotation\par}
+\medskip
+Let $X$ be a closed immersed plane curve parametrized by arclength about its similarity center. Write $T=X'$, $N=JT$, $T'=kN$. Consider the free elastic similarity equation
+\[
+ k''+k^3/2=-a X\cdot N-b X\cdot T,\qquad a>0.
+\]
+We exclude circles, on which every centered rotation is tangential. Let $\beta=|b|/a$ be the pitch and put
+\[
+ H=\max \sigma,\qquad \sigma(s)=\sqrt{k(s)^4/4+k'(s)^2},\qquad \rho=\max |X|.
+\]
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\smallskip\hspace{6pt}\tagline{Theorem}There are explicit absolute constants $K,C,J_0>0$ with
+\[
+ \beta^6 H^2\le K a,\qquad \beta^6 a\rho^4\le C.
+\]
+\hspace{6pt}If $\min\sigma\ge\delta^2 H$ with $\delta>0$, then $\beta^2\delta^6 H^2\le J_0 a$.\smallskip}}
+
+At unit dilation, a fixed positive lower bound on pitch confines position, curvature and its derivative to one bounded set, even with unbounded period. The theorem also applies to periodic support data without requiring rational total turning. It does not determine all primitive periods.
+
+\tagline{Idea}The angular momentum has an oscillating part and a term of fixed sign. Two polynomial primitives remove the oscillating part. The resulting error becomes singular near zero stress. A bounded arctangent of a corrected radial projection supplies exactly the additional derivative needed there. A maximum principle then replaces the decomposition into many intervals.
+
+\tagline{Setting}See the classification question in \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{Miura and Wheeler, \S1.2}. The formal result allows an additional constant translation in the generator.
+\audit{Theorem}{pitch\_decay, escape}
+\newpage
+\section{Keep the two time scales separate}
+Rescale to $H=1$. To see the homogeneity, multiplying $k(s)$ by $c$ and evaluating it at $cs$ sends $(H,a,b)$ to $(c^2H,c^4a,c^4b)$. Take $c=H^{-1/2}$. Denote the resulting coefficients again by $a,b$. The case $b=0$ is immediate. Reflection changes the sign of $b$, so assume $b>0$ and set
+\[
+ w=\sqrt{a+b},\qquad \alpha=a/w^2,\quad \theta=b/w^2,\quad \alpha+\theta=1.
+\]
+A prime denotes arclength differentiation, a dot denotes $w^{-1}$ times that derivative. Use $v=k'$, $u=k^2/2$ and force coordinates
+\[
+ wF=-a X\cdot N-b X\cdot T,\qquad wG=a X\cdot T-b X\cdot N.
+\]
+They satisfy
+\[
+ k'=v,\quad v'=wF-ku,\quad F'=kG-\theta w,\quad G'=\alpha w-kF .
+\]
+Introduce two scales $h,Y$, defined even at zeros,
+\[
+ S=u^2+v^2=h^4,\quad R=F^2+G^2,\quad Y=\sqrt{R+h^2}.
+\]
+The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Radius/Contact.lean}{preceding radius estimate} gives $R\le\unit=1000/d^3$, with $d$ defined there. Increase of the constant is harmless, and $0\le h\le1$, $h\le Y\le\unit$. We only differentiate $h,Y$ where $h>0$. There
+\[
+ \dot h=\frac{vF}{2h^3},\quad \dot Y=\frac{\alpha G-\theta F+h\dot h}{Y},
+ \qquad h|\dot h|\le Y,\quad |\dot Y|\le 2.
+\]
+The key projections contain no fast derivative,
+\begin{align*}
+ A&=uG-vF,&\dot A&=\alpha u-F^2+\theta v,\\
+ E&=uF+vG,&\dot E&=-\theta u+FG+\alpha v.
+\end{align*}
+In particular $A^2+E^2=SR$. Throughout we use $|k|\le 2h$, $|u|,|v|\le h^2$, $|A|,|E|\le2h^2Y$ and $|\dot A|,|\dot E|\le3Y^2$.
+\audit{Track}{Track.dA, Track.dE, Track.hs\_le}
+\newpage
+\section{Two fast modes suffice}
+Use the exact primitives $V=kv$ and $U=k^3/6$,
+\[
+ V'=S-3u^2+wkF,\qquad U'=uv .
+\]
+For quadratics $q,r$ in $A,E$ define
+\[
+ P[q,r]=\frac{qV+rU}{h^8},\qquad
+ T[q,r]=\frac{q(S-3u^2)+r\,uv}{h^8}.
+\]
+For two choices of coefficients these capture precisely the oscillatory parts of the projections,
+\begin{align*}
+ \rV&=(E^2-A^2)/3,& \rU&=2AE,\\
+ \aV&=-\alpha AE/2+\theta(E^2/3-A^2/6),&
+ \aU&=\alpha(E^2/2-A^2)+3\theta AE/2 .
+\end{align*}
+Write subscripts $\mathrm r,\mathrm a$ for the corresponding pairs. Direct multiplication gives
+\begin{align*}
+ T_{\mathrm r}&=-F^2+\frac{2A^2+E^2}{3S},\\
+ T_{\mathrm a}&=\alpha FG-\theta F^2+\frac{\theta R}{3}
+                 -(\theta A+\alpha E)\frac{\dot h}{h}.
+\end{align*}
+These equalities can be checked after multiplying by $S^2$ and using $SF=uE-vA$, $SG=uA+vE$.
+
+\tagline{Cost of differentiating the coefficients}For either pair
+\[
+ P'=T+wP_*,\quad
+ P_*=\frac{\dot q V+\dot r U+q kF}{h^8}-8P\frac{\dot h}{h}.
+\]
+All quadratic coefficients are bounded by two in absolute value. Hence $|q|,|r|\le24h^4Y^2$ and $|\dot q|,|\dot r|\le72h^2Y^3$. Using $|V|,|U|\le2h^3$ gives
+\[
+              |P|\le96Y^2/h,\qquad |P_*|\le1200Y^3/h^3 .\tag{1}
+\]
+In particular, neither a phase variable nor a return time is needed in these identities.
+\audit{Primitives}{Track.radial\_identity, Track.angular\_identity, Track.Ps\_le}
+\newpage
+\section{An angular derivative with a strict sign}
+Define $D=A-\theta wk$ and $D_1=E-\alpha wk$. The combination $L=\theta D+\alpha D_1$ cancels the term in $u$,
+\[
+    \dot L=\alpha FG-\theta F^2 .
+\]
+The angular identity on the previous page now gives
+\begin{align*}
+ h\frac{\dd}{\dd(ws)}\frac{L-wP_{\mathrm a}}{h}
+    &=-\theta R/3+wE_1,\\
+ E_1&=\big((\theta^2+\alpha^2)k+P_{\mathrm a}\big)\dot h/h-P_{\mathrm a*}.
+\end{align*}
+By (1), $|E_1|\le1300Y^3/h^3$. There is no strict sign in the leading term when $R=0$. We supply it with a second current
+\[
+     Q=\frac{D+w\alpha V/(3h^2)}{h}.
+\]
+In fact
+\begin{align*}
+ h\dot Q&=\alpha u-F^2+\frac{\alpha(S-3u^2)}{3h^2}
+                -\frac{A\dot h}{h}+wE_2,\\
+ E_2&=\frac{\alpha kF}{3h^2}+\frac{\theta k\dot h}{h}
+                   -\frac{\alpha V\dot h}{h^3}.
+\end{align*}
+Using $u^2\le uh^2$, $|A\dot h/h|\le R/2$ and $|E_2|\le5Y^3/h^3$ gives $h\dot Q\ge \alpha h^2/3-2R-5wY^3/h^3$. The middle estimate follows from $|A|\le h^2\sqrt R$ and $|vF|\le h^2\sqrt R$.
+
+Put $g=\theta\alpha/10^7$ and $W=(L-wP_{\mathrm a})/h-(\theta/100)Q$. Combining the two inequalities,
+\[
+ \boxed{\quad h\dot W\le -10^4 gY^2+1500 wY^3/h^3 .\quad}\tag{2}
+\]
+At a fixed positive lower stress this alone will suffice. To retain the exponent at small stress, we now exploit the direction of the radial motion.
+\audit{Angular}{Track.dangular, Track.Qs\_ge, Track.Ws\_bound}
+\newpage
+\section{A bounded angle replaces interval counting}
+Fix $\tau>0$ satisfying
+\[
+       \tau\le g,\qquad 10^{12}w\unit\le\tau^3 .\tag{3}
+\]
+All estimates in this and the next section are on $h\ge\tau$. Here $10^6 wY\le h^3$ and $10^6 w\le h^2$. Define the corrected radial projection $J=A-wP_{\mathrm r}$. Equation (1) and the radial identity imply
+\[
+ |J|\le3h^2Y,\qquad
+ \dot J=\alpha u+\theta v-\frac{2A^2+E^2}{3S}-wP_{\mathrm r*}
+ \le3h^2-Y^2/4 .
+\]
+Indeed the fraction is at least $R/3$ and $w|P_{\mathrm r*}|\le1200Y^2/10^6$.
+
+\tagline{Angle}Define $\psi=\arctan(J/(\tau^2Y))$. Its value is bounded by two, while its derivative records rapid radial motion,
+\[
+      \dot\psi=\tau^2\frac{Y\dot J-J\dot Y}{\tau^4Y^2+J^2}.
+\]
+When $Y\ge100h$, the numerator inside the fraction is at most $-Y^3/8$. This follows from $|\dot Y|\le2$, since $9h^2Y-Y^3/4\le-Y^3/8$. The denominator is positive and at most $10h^4Y^2$. We obtain
+\[
+                 h^4\dot\psi\le -\tau^2Y/80 .\tag{4}
+\]
+
+\tagline{Why this power of the threshold?}In the region $Y\gg h$, the error in (2), after division by $h$, grows like $wY^3/h^4$. The derivative in (4) has the same power of $h$ in the denominator. Multiplication by a weight of size $\tau Y^2$ supplies a term of order $\tau^3Y^3/h^4$ with the opposite sign. The correction itself remains small all the way to $h=\tau$.
+\audit{Radial}{Track.Zone.Js\_le, Track.Zone.drop}
+\newpage
+\section{Pointwise absorption through the transition}
+Use the continuously differentiable cutoff and the adjusted current
+\[
+      q=(Y-100h)_+^2,\qquad \Phi=W+\tau q\psi .
+\]
+The cutoff vanishes for $Y\le100h$ and is at least $Y^2/4$ for $Y\ge200h$. From $h|\dot h|\le Y$ and $|\dot Y|\le 2$ it follows that
+\[
+      h|\dot q|\le204Y^2,\qquad h|\dot q\psi|\le500Y^2.
+\]
+We claim
+\[
+ \tau hq\dot\psi+1500wY^3/h^3\le\tau Y^2.\tag{5}
+\]
+There are just two pointwise cases.
+
+\tagline{When $Y\le200h$}The angular term is nonpositive, since either $q=0$ or (4) applies. Also
+\[
+ 1500wY^3/h^3\le 300000(w/h^2)Y^2\le \tau Y^2
+\]
+by (3).
+
+\tagline{When $Y\ge200h$}Multiply the left hand side of (5) by $h^3$. By (4) and the lower bound for $q$, the result is at most
+\[
+          (-\tau^3/320+1500w)Y^3\le0 .
+\]
+Combining (2) and (5) now gives
+\[
+ h\dot\Phi\le -10^4gY^2+501\tau Y^2\le-g h^2,
+ \qquad\Phi'\le-wgh<0 .\tag{6}
+\]
+The estimate includes the cutoff boundary $Y=100h$. No assumptions have been made about the number of crossings of any of these levels. Notice that $\Phi$ need only be differentiated where $h>0$.
+\audit{Weight}{Track.Scale.balance, Track.Scale.decrease}
+\newpage
+\section{The price of one stress maximum}
+Assume (3). We first control the oscillation of $\Phi$ on the full periodic set $\{h\ge\tau\}$. From (1) and $10^6wY\le h^3$,
+\[
+ |wP_{\mathrm a}|\le h^2Y,\quad
+ |D|,|D_1|\le3h^2Y,\quad |Q|\le4hY,\quad |W|\le8hY .
+\]
+For example, $w|k|\le2wh\le h^2Y$ and $w|V|/(3h^2)\le2wh/3$. At $h=\tau$ these bounds give
+\[
+              |\Phi|\le8\tau Y+2\tau Y^2\le10\tau\unit^2 .
+\]
+Both extrema of $\Phi$ on the superlevel set are attained, by compactness modulo the period. An extremum with $h>\tau$ would contradict (6). Thus the same bound holds everywhere on that set, including when the level set has many components.
+
+\tagline{One interval}Let $S(s_0)=1$. We have $|S'|=2w|vF|\le2w\unit$. Hence $S\ge1/2$ and $h\ge1/2>\tau$ throughout
+\[
+        [s_0,s_0+1/(4w\unit)] .
+\]
+By (6) the decrease of $\Phi$ on this interval is at least $g/(8\unit)$. Comparison with the bound at the endpoints yields
+\[
+                  g\le160\tau\unit^3.
+\]
+Take $\tau=g/(1000\unit^3)$. The first part of (3) holds, and therefore its second part must fail. We have proved
+\[
+  (\theta\alpha)^3\le C_3 w,\qquad
+ C_3=\big(10^7\cdot1000\unit^3\big)^3\,10^{12}\unit .
+\]
+This is the exponent that would be lost by simply imposing smallness of the error in (2) throughout the entire superlevel set.
+\audit{Period}{edge, Track.Scale.envelope, Track.Scale.loss}
+\newpage
+\section{Restoring the physical scales}
+\tagline{When the stress stays positive}If $h\ge\delta>0$ everywhere, use a maximum of $W$ directly in (2). Since $Y>0$ there,
+\[
+      \theta\alpha\,\delta^3\le C_1 w,\qquad C_1=10^7\cdot1500\unit .
+\]
+In terms of the original stress this hypothesis is precisely $\min\sigma\ge\delta^2H$.
+
+\tagline{Unscale}Return to the original $H,a,b$. Write $N_0=1+10^{128}$. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Pitch/Theorem.lean}{global pitch bound} and the choice of normalization give
+\[
+ \theta\alpha=\frac{\beta}{(1+\beta)^2},\quad
+ \beta\le N_0^2\theta\alpha,\qquad w^2=\frac{a+|b|}{H^2}\le\frac{N_0a}{H^2}.
+\]
+Squaring the two normalized inequalities gives the asserted stress estimates with $K=N_0^{13} C_3^2$ and $J_0=N_0^5 C_1^2$. By the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Radius/Theorem.lean}{three-maxima estimate}, $H\ge c_0 a\rho^2$, so $C=K/c_0^2$ works for the radius.
+
+\tagline{Escape}For any two points $s,t$ on any such curve we have
+\[
+ \beta^6\left(\frac{\sigma(s)^2}{a}+a|X(t)|^4\right)\le K+C.
+\]
+Thus for any family along which the expression in parentheses tends to infinity, the pitch tends to zero. The proof needs neither convergence of the shapes nor a common period. It places no restriction on families of arbitrarily large period staying inside bounded sets.
+
+\tagline{Verification}The algebraic identities, estimates, extremum argument and limit are separate Lean results. The proof uses no numerical approximation of a profile. The constants make all quantifiers explicit and have not been optimized.
+\audit{Gap}{Track.gap, Track.interior, orbit}
+
+\end{document}

@@ -2,6 +2,8 @@
 
 > The [explicit elementary bound](../Pitch/README.md) now supplies a complete Lean proof of the universal ratio bound below. The further high-stress statements remain separate.
 
+> The boundedness and pitch decay assertions also follow from a [quantitative proof in Lean](../Decay/README.md) which avoids taking subsequences.
+
 **Theorem.** There is a finite absolute constant $B$ such that every smooth closed noncircular free-elastic similarity profile with dilation $a>0$ and angular coefficient $b$ satisfies
 $$
                          |b|/a\le B .
