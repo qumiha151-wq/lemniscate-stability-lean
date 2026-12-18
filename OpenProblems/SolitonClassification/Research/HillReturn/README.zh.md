@@ -2,6 +2,8 @@
 
 [三页导读源稿](Guide.zh.tex) · [十二页完整证明](HillReturn.tex) · [主定理](../../SolitonClassification/HillReturn/Theorem.lean) · [核验记录](verification.json) · [复算步骤](README.md)
 
+只要求位置靠近的独立结论见[图形孤立性定理](../ImageRigidity/README.zh.md)。
+
 本页研究 [Miura 与 Wheeler 第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2) 的自相似分类问题。设相似中心为原点，膨胀率归一化为 $15/8$。令 $T$ 为单位切向，$N$ 为左法向，$k$ 为有向曲率，$u=\sqrt2 k/3$，$v=u_s$。要求整条曲线在弧长参数下都满足
 
 $$

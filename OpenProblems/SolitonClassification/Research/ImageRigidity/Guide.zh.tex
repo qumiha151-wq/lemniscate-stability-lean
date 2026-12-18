@@ -1,0 +1,117 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={只看位置，如何认出双扭线},pdfsubject={双扭线的单向距离判据}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 图形的孤立性}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}只看位置，如何认出双扭线}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/ImageRigidity/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\newcommand{\eightpath}{plot[domain=0:360,samples=220,smooth] ({sqrt(2)*cos(\x)/(1+sin(\x)^2)},{sqrt(2)*cos(\x)*sin(\x)/(1+sin(\x)^2)})}
+\head{一\quad 结果}{只看图形，能否认出双扭线}
+
+考虑自由弹性流中只做相似变换的闭曲线。把相似中心放到原点，统一调整大小，使膨胀率为 $15/8$。标准伯努利双扭线的方程是
+\[
+          (x^2+y^2)^2=2(x^2-y^2).
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=3.7cm,y=3.7cm,line cap=round,line join=round]
+\draw[wash,line width=15pt] \eightpath;
+\draw[ink!30,thin,->] (-1.65,0)--(1.68,0) node[right] {$x$};
+\draw[ink!30,thin,->] (0,-.64)--(0,.67) node[above] {$y$};
+\draw[teal,very thick] \eightpath;
+\fill[accent] (0,0) circle(1.8pt);
+\fill[accent] (1.414214,0) circle(1.8pt) node[below right=6pt] {\small $\sqrt2$};
+\end{tikzpicture}\par
+{\small\color{ink}浅绿色表示允许靠近的区域，宽度仅作示意。}
+\end{center}
+
+\note{定理。}存在一个固定宽度 $\varepsilon>0$。若允许把整条曲线转过同一个角度后，曲线上的每个点都距离标准双扭线小于 $\varepsilon$，那么这条曲线只可能是双扭线，或者沿着它重复走若干遍。曲线随时间只会放大，旋转率必为零。
+
+这里每个点都可以自行选择双扭线上的比较点，顺序随意。在交叉处不必事先说明走的是哪一支。甚至不用假设双扭线的两个环都被走到。曲线可以任意长，曲率和旋转率也无需预先估计。
+
+\note{为什么需要证明。}仅凭图形靠近，一般曲线完全可以在窄带中快速转弯。让这种现象消失的约束来自自相似解的方程。
+\refnote{Theorem}{位置距离、四次方程和双扭线三者等价}
+
+\newpage
+\head{二\quad 估计}{为什么不能在窄带内任意转弯}
+
+用弧长 $s$ 作为参数。设 $X$ 为位置，$T,N$ 为单位切向和左法向，$k$ 为有向曲率，$b$ 为旋转率与膨胀率之比。记 $P=X\cdot N$，$Q=X\cdot T$。方程为
+\[
+             k''+k^3/2=-\tfrac{15}{8}(P+bQ).
+\]
+把位置在两个方向上的分量组合起来，得到
+\[
+ \begin{aligned}
+ J&=(P-bQ)k'+(Q+bP)k^2/2+bk,\\
+ J'&=k^2/2+\tfrac{15}{8}(b^2Q^2-P^2).
+ \end{aligned}
+\]
+这个恒等式的关键是混合项完全抵消了。同时，$2Q$ 正好是位置到原点的距离平方的导数。
+
+\note{第一次取最大值。}在半径为 $2$ 的圆盘内，从 $J$ 的最大点出发，向前走 $1/32$ 长的弧。积分后，$J$ 的变化量非正。因此切向量的两个分量各自最多变化 $1/4$。至少一个坐标必须移动 $1/128$。若 $|b|$ 很大，这一小段弧又必须几乎贴在一个同心圆上。
+
+双扭线与任意一个同心圆都只有有限个交点。一条几乎不改变半径的连续弧，若还要紧贴双扭线，就不可能移动这么远。借助两个坐标的平方可以把这个矛盾写成明确的不等式，得到 $|b|$ 的上界。
+
+\note{第二次取最大值。}令 $S=(k')^2+k^4/4$，则 $S'$ 中的三次项也抵消了。把 $S$、$J$ 和 $kk'$ 适当相加，再取一次最大值。对位于任意半径 $R\ge1$ 圆盘内的闭合自相似解，都有
+\[
+          |k'|\le1000R^2(1+|b|)^2,\qquad
+          k^2\le2000R^2(1+|b|)^2 .
+\]
+这些常数只用于证明有统一上界。
+\refnote{Stress}{不依赖长度与转数的曲率估计}
+
+\newpage
+\head{三\quad 关键两步}{跨过自交点，排除缓慢转动的形状}
+
+\note{第一步，恢复曲率数据。}考虑把窄带逐渐缩小时，位置、切向、曲率、曲率导数和旋转率组成的数据能接近哪些值。上一页的估计使这些数据及其变化速度都有统一上界。
+
+在所有可能的极限值上，双扭线的四次方程成立。若一个量在这些极限值上处处为零，它沿方程的连续导数也必为零。否则，在一小段固定长度内它会单向改变一个确定的量，与它处处接近零矛盾。
+
+记 $\rho=|X|^2$。由四次方程和它的前两次求导，可以推出
+\[
+                   P^2=\rho^3/4,\qquad k\rho+3P=0 .
+\]
+在原点不能除以 $\rho$。对第二式继续求导两次，得到
+\[
+    k'\rho-kQ=0,\qquad k''\rho+k'Q-k(1+kP)=0.
+\]
+在原点 $\rho=P=Q=0$，最后一个等式直接给出 $k=0$。这样就能在整个图形上恢复双扭线的内在数据，应用先前证明的局部分类定理。
+
+\note{第二步，控制闭合所需的段数。}局部分类说明，每走一对弧段，位置相当于绕原点转过同一个角度 $\alpha$。即使 $\alpha$ 很小，也可能要走很多对才闭合。
+
+取曲线上使 $E=x^2+2y^2$ 最大的点。这个点满足 $x^2>y^2$。向前、向后各走一对弧段，两次得到的 $E$ 都不能更大。把两个变化量相加，恰好得到
+\[
+                0\ \ge\ 2\sin^2\alpha\,(x^2-y^2).
+\]
+于是 $\sin\alpha=0$，最多两对就闭合。由此前有长度上界时的孤立性，结论成立。
+
+定理证明了容许宽度的存在，尚未计算它的具体数值。离开这个邻域后的全局分类仍是另一个问题。
+\refnote{Period}{椭圆最大值与闭合周期}
+\end{document}

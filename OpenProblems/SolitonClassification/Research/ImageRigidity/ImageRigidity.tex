@@ -1,0 +1,236 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The Bernoulli image is isolated}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Isolation from position alone}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/ImageRigidity/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\linespread{1.17}
+\begin{document}
+{\color{accent}\sffamily\bfseries CLOSED SELF-SIMILAR SOLUTIONS}\par
+{\sffamily\bfseries\color{ink}\fontsize{26}{30}\selectfont
+The Bernoulli image is isolated\par}
+\medskip
+Center the similarities of a freely evolving elastic curve at the origin. Rescale space to set the dilation rate to $a=15/8$. With $X=(x,y)$ parametrized by arclength, tangent $T$, left normal $N$, $T'=kN$, and $b$ the ratio of rotation rate to dilation rate, the equation is
+\[
+       k''+\tfrac12k^3=-a(P+bQ),\quad P=X\cdot N,\quad Q=X\cdot T .
+\]
+Take the standard lemniscate $\Lambda$ in the orientation with horizontal long axis. It lies on the quartic
+\[
+             H(x,y)=(x^2+y^2)^2-2(x^2-y^2)=0 .
+\]
+
+\tagline{Theorem.} There exist $\varepsilon,\delta>0$ such that, for every closed solution, the following three conditions are equivalent.
+\begin{enumerate}
+\item After a fixed rotation every point of the solution is within Euclidean distance $\varepsilon$ of some point of $\Lambda$.
+\item After a fixed rotation $|H(X(s))|\le\delta$ everywhere.
+\item The solution is a rotated Bernoulli lemniscate up to shift of arclength and repetition.
+\end{enumerate}
+Any of these conditions implies $b=0$. The choice of tolerance is independent of length, angular velocity, curvature and number of covers.
+
+The distance is one-sided. Comparison points may be chosen independently and in any order. There is no lower bound on how much of the reference image has to be approached. Even the double point needs no prescribed branch correspondence.
+
+\tagline{Setting.} This is a local result for the classification question of \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{Miura and Wheeler, §1.2}. The argument uses the previously established \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HillReturn/README.md}{classification near the support orbit}. We prove the estimates that make it applicable and then eliminate large covering denominators by a quadratic maximum.
+\audit{Theorem}{image\_rigidity}
+\newpage
+\section{One current controls two kinds of motion}
+Put $v=k'$ and $\rho=|X|^2=P^2+Q^2$. The elementary support identities are $P'=-kQ$, $Q'=1+kP$ and $\rho'=2Q$. Pairing the two moment identities with the dilation and the opposite rotation gives
+\[
+\begin{aligned}
+ J&=(P-bQ)v+(Q+bP)k^2/2+bk,\\
+ \boxed{\quad J'=\tfrac12k^2+a(b^2 Q^2-P^2).\quad}
+\end{aligned} \tag{1}
+\]
+Indeed the $v$ terms in the derivative cancel, as do the cubic terms. The mixed product of $P$ and $Q$ drops out because $(P-bQ)(P+bQ)=P^2-b^2Q^2$.
+
+\tagline{A short arc in any closed solution.} Assume $\rho\le4$. Take $s$ maximizing $J$ and set $I=[s,s+1/32]$. From (1) and the unit tangent bound one gets
+\[
+     |T_i'|\le |k|\le J'+8,\qquad
+     |b|\,|\rho'|\le 1+b^2Q^2\le J'+9 .
+\]
+Integrate from $s$ to each $t\in I$. The difference $J(t)-J(s)$ is nonpositive. Consequently
+\[
+   |T_i(t)-T_i(s)|\le 1/4,\qquad
+   |b|\,|\rho(t)-\rho(s)|\le1 .
+\]
+One component of $T(s)$ has magnitude at least $1/2$. It keeps its sign and magnitude at least $1/4$ throughout $I$. The corresponding coordinate changes by at least $1/128$ between the endpoints.
+
+This argument applies to every closed normalized profile in the disk. In particular, a large rotation rate forces a definite displacement on a nearly concentric circular arc. We need only the coordinate displacement and the radial estimate. All integrations here can equivalently be made by applying the mean value theorem to $f-J$ and $-f-J$.
+\audit{Current}{current\_deriv, arc}
+\newpage
+\section{From a thin quartic to bounded rotation}
+For this step only, use the explicit tolerance $d=10^{-6}$. Suppose $|H|\le d$. The identity $|x^2-y^2|\le \rho$ implies $\rho^2\le2\rho+d$, so the preceding disk estimate applies. Assume $|b|\ge10^6$. On the short arc from (1) we have
+\[
+                          |\rho(t)-\rho(s)|\le d .
+\]
+The two coordinate squares are themselves functions of the radial square and the error,
+\[
+           4x^2=2\rho+\rho^2-H,\qquad
+           4y^2=2\rho-\rho^2+H .
+\]
+Since $\rho\le4$, each of these squares changes by at most $3d$ from its initial value on the arc.
+
+\tagline{Signs and the double point.} A bound on squares at the two endpoints alone would allow a sign change. Take $f$ equal to either coordinate, $A=f(s)$ and $B=f(s+1/32)$. The intermediate value theorem supplies a point where $f=(A+B)/2$. Thus
+\[
+ \begin{aligned}
+ (A-B)^2
+  &=2(B^2-A^2)-4\big(((A+B)/2)^2-A^2\big)\\
+  &\le18d < (1/128)^2 .
+ \end{aligned}
+\]
+Both coordinates therefore violate the required displacement. We conclude that $|b|<10^6$.
+
+The only role of this coarse constant is compactness. No numerical threshold for isolation is inferred from it. The same reasoning bounds rotation for images approaching a compact subset of the open disk of radius $2$ with finite intersection with each concentric circle. Indeed a sequence of the short unit-speed arcs would have a uniformly convergent subsequence, with constant limiting radius and distinct endpoints. A connected arc in a finite set cannot have distinct endpoints. This last extension is an observation beyond the quartic calculation.
+\audit{Current}{bounded\_rotation}
+\newpage
+\section{A stress estimate independent of the period}
+Assume more generally that $|X|\le R$ with $R\ge1$, and put $K=R(1+|b|)$, $F=-a(P+bQ)$. Then $|F|\le2K$. Let
+\[
+       S=k^4/4+v^2,\qquad M^2=1+\max S,\quad M>0 .
+\]
+The cubic term cancels in $S'=2vF$. In particular $|v|\le M$, $k^2\le2M$, $|k|\le2M$, and $|J|\le4KM$. These estimates express all errors in terms of the unknown peak $M$.
+
+\tagline{A second maximum.} The current sees $k^2$ in (1), whereas $(kv)'$ sees $v^2$. Use them together in
+\[
+                W=100K S+4M J+kv .
+\]
+The last two terms have combined absolute value at most $18 K M^2$. More importantly,
+\[
+ \begin{aligned}
+ W' &=200K vF+4M J'+v^2-k^4/2+kF\\
+    &\ge S-412 K^2 M .
+ \end{aligned}
+\]
+Indeed $4M J'\ge2M k^2-8K^2M$, with $2M k^2\ge k^4$. The loading terms cost at most $400K^2M+4KM$.
+
+At a maximum point $t$ of $W$ the derivative vanishes, so $S(t)\le412 K^2 M$. Comparison of $W(t)$ with the value at a maximizer of $S$ gives
+\[
+             64M^2\le100(1+S(t)).
+\]
+As $K,M\ge1$, this yields $M\le1000K^2$. We have proved the pointwise estimates
+\[
+                \boxed{\quad |k'|\le1000K^2,\qquad k^2\le2000K^2.\quad}
+\]
+They hold for arbitrary closed solutions. They do not depend on the period, the number of inflections or the turning number.
+\audit{Stress}{uniform\_level, jet\_bounds}
+\newpage
+\section{Differentiating constraints on a limit set}
+For each tolerance $0<d\le10^{-6}$ consider all arclength paths of states
+\[
+                 z=(x,y,T_1,T_2,k,v,b)
+\]
+arising from closed solutions with $|H|\le d$. All such paths stay in a fixed compact ball by the preceding estimates. Their speeds are bounded by a common $C>0$ since the state equations are polynomial.
+
+Let $\Omega$ be the intersection, over all $d>0$ sufficiently small, of the closures of these sets of states. No convergence of parametrized curves is required.
+
+\tagline{Transfer.} Any open set containing $\Omega$ contains every state of every path for sufficiently small $d$. Otherwise there would be a sequence of states outside it with tolerances going to zero. A convergent subsequence would land both in $\Omega$ and in the closed complement. In particular, any continuous observation vanishing on $\Omega$ is uniformly small on all sufficiently confined paths.
+
+\tagline{Differentiation.} Suppose $f,g$ are continuous observations such that along every path $(f(z))'=g(z)$. Then
+\[
+                  f|_\Omega=0 \quad\Longrightarrow\quad g|_\Omega=0 .
+\]
+Indeed if $|g|>\gamma>0$ on a ball of radius $r$ about a limit point, a path meeting the ball of radius $r/2$ stays in the larger ball for the following time $\ell=r/(2C)$, up to the open endpoint. The mean value theorem gives a change of magnitude at least $\gamma\ell$ in $f$. By transfer, both endpoint values have magnitude less than $\gamma\ell/2$ once $d$ is small enough. Paths must meet the smaller ball for arbitrarily small $d$, a contradiction.
+
+This argument works for nested families of paths of bounded speed in any fixed compact subset of a normed space. It lets us differentiate constraints obtained by algebra on the limiting set, even when they are not identities off that set.
+\audit{Limit}{Family.transfer, Family.derivative}
+\newpage
+\section{The quartic determines the support data}
+Write $T=(A,B)$ and introduce
+\[
+    Y=x^2-y^2,\qquad U=xA-yB,\qquad W=-xB-yA,\qquad V=A^2-B^2 .
+\]
+From $H=0$ on $\Omega$, differentiating twice as above gives
+\[
+    Y=\rho^2/2,\quad U=\rho Q,\quad
+    2Q^2+\rho(1+kP)-V-kW=0 .
+\]
+Use the elementary frame identities
+\[
+ U^2+W^2=\rho,\quad QU+PW=Y,\quad \rho V=2QU-Y .
+\]
+Then $P(\rho P-W)=\rho^2/2$ and $(\rho P-W)^2=\rho$, whence $P^2=\rho^3/4$. For $\rho>0$ we have $V=2Q^2-\rho/2$. Multiply the last differentiated identity by $P$ to obtain $k\rho+3P=0$. At $\rho=0$ both identities hold directly.
+
+\tagline{At the crossing.} Differentiating $k\rho+3P=0$ on $\Omega$ gives
+\[
+       v\rho-kQ=0,\qquad v'\rho+vQ-k(1+kP)=0 .
+\]
+At $\rho=0$ this forces $k=0$. Therefore $4k^2=9\rho$ holds everywhere on $\Omega$, by squaring the previous identity away from zero. Differentiating gives $4kv=9Q$ and then $4v^2+4kv'=9(1+kP)$. Thus $36v^2+4k^4=81$ at the crossing, and the same equality follows off it by squaring $4kv=9Q$ and using $P^2+Q^2=\rho$.
+
+Put $u=\sqrt2 k/3$, $\dot u=\sqrt2 v/3$. We have recovered the three Bernoulli constraints
+\[
+  P/\sqrt2+u^3=0,\quad Q/2-u\dot u=0,\quad
+  \dot u^2+u^4/2-1/2=0.
+\]
+Transfer makes all three errors uniformly small on every solution with sufficiently small quartic error.
+\audit{Contact}{Jet.on\_orbit, recover\_support}
+\newpage
+\section{A quadratic maximum bounds the period}
+The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/HillReturn/Theorem.lean}{support classification} now applies. It gives $b=0$ and a decomposition into reflected pairs, with support period $\tau$ and tangent turn $\alpha$ per pair. It also gives isolation of Bernoulli under any fixed upper bound on a closing period, on shrinking the support neighborhood. We must supply such a bound without restricting the initial period.
+
+For the reference oscillator $q''=-q^3$, $q(0)=1$, $q'(0)=0$, let $P_0$ be the time to $-1$. The normalized oscillator phase has speed greater than $1/2$ in a sufficiently small support neighborhood. A pair traverses $2P_0$, so $\tau\le4P_0$. The position satisfies
+\[
+                   X(s\pm\tau)=\mathcal R_{\pm\alpha}X(s)
+\]
+with $\mathcal R$ denoting a rotation.
+
+\tagline{One point suffices.} Maximize $E=x^2+2y^2$ over the curve. At the maximizing point $z=(x,y)$ we have $x^2>y^2$. To see this, the support estimate gives $k^2\le9$. At a maximum of $Q$, $kP=-1$, so $\max\rho\ge1/9$. As $\rho\le E\le2\rho$, we get $\rho(z)\ge1/18$. Now $|H|\le10^{-6}$ proves the claim.
+
+At this point, both neighbors have no larger $E$. Adding their differences gives the identity
+\[
+ 0\ge E(\mathcal R_\alpha z)+E(\mathcal R_{-\alpha}z)-2E(z)
+       =2\sin^2\alpha\,(x^2-y^2).
+\]
+Hence $2\alpha\in2\pi\mathbb Z$. A closing period is $2\tau\le8P_0$. The support isolation theorem with this cap proves the quartic assertion. The prescribed period could have been arbitrarily large.
+\audit{Period}{ellipse\_angle, quartic\_isolation}
+\newpage
+\section{An image condition with no matching rule}
+Let $q$ be the reference oscillator on page 7. If $\phi$ is the tangent angle with $\phi(0)=0$, then $\phi'=3q/\sqrt2$. Set $\theta=2\phi/3$. The two identities
+\[
+             \cos\theta=q^2,\qquad \sin\theta=-\sqrt2\,q'
+\]
+follow by differentiating. Both pairs satisfy the same rotation system with angular speed $\sqrt2 q$ and identical initial data. Their squared difference is constant.
+
+On this reference orbit $P=-\sqrt2 q^3$, $Q=2qq'$. Reconstructing $X=QT+PN$ and rotating through $\pi/2$ gives the standard parametrization
+\[
+            X_0(s)=\sqrt2\,q(s)\,(\cos(\theta(s)/2),\sin(\theta(s)/2)).
+\]
+Thus $H(X_0(s))=0$. A Bernoulli profile satisfies condition 1 of page 1 with zero pointwise distance after one rotation, allowing the reference parameter to vary freely.
+
+\tagline{Passage to a fixed tolerance.} Every zero of $H$ lies in the disk of radius $2$. Uniform continuity of $H$ on the closed disk of radius $3$ supplies $\varepsilon\in(0,1]$ for the $\delta$ from page 7. Any point within $\varepsilon$ of a reference point therefore has $|H|\le\delta$. Rotating the entire solution preserves its equation and closure. This proves the remaining implications.
+
+\tagline{Scope and verification.} Both tolerances are existential. The result allows arbitrary repetition and self-intersection within its hypotheses. It does not classify images away from the reference image. The Lean proof includes the seven new modules and uses nine modules of the support proof. The general compact-set observation on page 3 is illustrative. The formal displacement estimate there uses the disk of radius $2$.
+\audit{Theorem}{standard\_locus, image\_rigidity}
+
+\end{document}

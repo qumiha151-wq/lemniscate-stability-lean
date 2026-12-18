@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**只看位置就能认出双扭线。** 归一化闭合自相似解在一次整体旋转后，只要每个点都足够靠近标准双扭线，就只能是双扭线或它的多重覆盖。无需选取参数对应，无需长度或曲率上界。证明在一个二次函数的最大点同时检查正反两个方向的转角。[中文说明](SolitonClassification/Research/ImageRigidity/README.zh.md) · [八页证明](SolitonClassification/Research/ImageRigidity/ImageRigidity.tex) · [等价定理](SolitonClassification/SolitonClassification/ImageRigidity/Theorem.lean)
+
 **双扭线附近的分类。** 在统一的支撑数据邻域内，所有完整自相似解的旋转率为零。一对弧段的切线转角 $\alpha$ 决定形状，$\alpha/(2\pi)$ 的既约分母决定最少闭合对数。无理数对应不闭合的解。一个正积分同时给出旋转障碍和转角的变化，无需对返回矩阵做区间积分。[中文说明](SolitonClassification/Research/HillReturn/README.zh.md) · [证明](SolitonClassification/Research/HillReturn/HillReturn.tex) · [主定理](SolitonClassification/SolitonClassification/HillReturn/Theorem.lean)
 
 **判断是否趋圆的六个等价条件。** 若从某时刻起，每个时刻都满足 $\min k\ge-7r/8$ 或 $\max k\le 7r/8$ 中至少一个条件，其中 $r$ 是当时的曲率均方根，则曲线按自然尺度缩小后趋向以固定原点为圆心的单位圆。若不趋圆，同时越过两个阈值的时刻在 $d\tau=r^4dt$ 下有正的占比下界。零转数时下界为 $59/8251$。还有只看能量的判据和精确耗散极限。[中文导读](LengthGrowth/Research/Threshold/README.zh.md) · [英文证明](LengthGrowth/Research/Threshold/Roundness.tex) · [Lean 总定理](LengthGrowth/LengthGrowth/Threshold/Theorem.lean)
