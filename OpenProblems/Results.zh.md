@@ -7,7 +7,7 @@
 | 转数为零时的双扭线是否局部稳定 | 原项目证明有限重覆盖的局部稳定性，另有谱隙渐近式 | [原证明](../Lemniscate/LemniscateStability.lean) · [谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) |
 | 如何分类所有闭合自相似解 | 有全局的唯一参数对应。任一有界能量范围只涉及有限个解析参数块。高能解的具体清单尚未给出 | [返回条件](SolitonClassification/SolitonClassification/ArcCriterion.lean) · [双向对应](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [解析分类](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) |
 | 所有解是否满足四次根长度上界 | 否。有光滑全时解满足 $L(t)/(t^{1/4}\log t)\to c>0$ | [长度反例](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean) |
-| 弧长质心能否逃向无穷远 | 能。有光滑解的质心横坐标为 $c(1+4t)^{1/4}$，其中 $0.5048248661035<c<0.5048248661036$ | [质心反例](CentroidEscape/CentroidEscape/ShortSolution.lean) |
+| 弧长质心能否逃向无穷远 | 能。有光滑解的质心横坐标为 $c(1+4t)^{1/4}$，两点法证明 $c>1/60$，另一项构造给出 $0.5048248661035<c<0.5048248661036$ | [两点法](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) · [高精度界](CentroidEscape/CentroidEscape/ShortSolution.lean) |
 | 自由流能否整条越过直线 | 能。一个光滑闭浸入及其邻域内的光滑初值均可迁移 | [自由迁移](Migration/KernelReplay/Free.lean) · [高度界](Migration/KernelReplay/Chain.lean) |
 | 正长度惩罚的闭曲线能否迁移 | 能。先取同一个形状，给定任意正系数后作适当缩放 | [正惩罚迁移](PenalizedMigration/KernelReplay/Penalized.lean) |
 
@@ -21,10 +21,22 @@
 
 ## 计算与核验范围
 
-长度、质心、自由迁移和正惩罚迁移分别有存在性定理。它们不必由同一条曲线实现。质心短证保留了 72 段多项式计算。两种迁移各有独立的定理文件，共用同一条 454 段参考轨道。正惩罚版本使用连续依赖和缩放。新的[变系数平方估计](Migration/Research/AdaptiveRate/README.zh.md)把两项局部判据所需的四次方因子降至原来的 86% 以下。已核验的完整迁移证明保留原网格。重复构建迁移证明时还需恢复[固定输入分片](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/b71107ff268b22559f03efbcb6beccc03d5a1253/OpenProblems/Migration/Inputs)。
+长度、质心、自由迁移和正惩罚迁移分别有存在性定理。它们不必由同一条曲线实现。
+
+**长度增长。** [单区间估计](LengthGrowth/Research/Barrier/README.zh.md)利用切向量和坐标系的旋转抵消，把原来 64 段剖面计算合成一段。仍要核验 13 个多项式残差。剖面在远处逐渐绕向圆，除去整体放大以后，弧长对新时间近似线性增长。新时间与原时间的对数成正比，这正是长度多出对数因子的原因。
+
+**质心逃逸。** [两点法](CentroidEscape/Research/Intrinsic/README.zh.md)只用单位速度曲线的投影满足 $|x(s)-x(t)|\le |s-t|$。只要 $x(0),x(h)\ge m$，在 $[0,h]$ 上用两条直线中较高的一条作下界，在 $[h,L]$ 上只用后一条，得到
+
+$$
+\frac{1}{L}\int_0^L x(s)\,ds \ge m-\frac{h^2}{4L}-\frac{(L-h)^2}{2L}.
+$$
+
+这一步省去了对整段质心积分的数值跟踪。为证明合适的半段曲线存在，仍需在单个区间上核验多项式。独立的高精度证明使用 72 段，两条证明不预设所构造的解相同。
+
+**迁移。** 两种迁移各有独立的定理文件，共用同一条 454 段参考轨道。正惩罚版本使用连续依赖和缩放。新的[变系数平方估计](Migration/Research/AdaptiveRate/README.zh.md)把两项局部判据所需的四次方因子降至原来的 86% 以下。已核验的完整迁移证明保留原网格。重复构建迁移证明时还需恢复[固定输入分片](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/b71107ff268b22559f03efbcb6beccc03d5a1253/OpenProblems/Migration/Inputs)。
 
 - [双扭线原稿与形式化的对应](../Lemniscate.lean) · [谱隙核验](LemniscateSpectrum/verification.json)
-- [长度增长核验](LengthGrowth/Research/RotatingFront/SmoothFlowExampleVerification.json) · [质心短证核验说明](CentroidEscape/Research/Chords/README.zh.md)
+- [长度增长核验](LengthGrowth/Research/Barrier/verification.json) · [质心两点法核验](CentroidEscape/Research/Intrinsic/verification.json) · [质心高精度核验说明](CentroidEscape/Research/Chords/README.zh.md)
 - [迁移核验](Migration/KernelReplay/verification.json) · [自由流复算](Migration/KernelReplay/README.zh.md) · [正惩罚复算](PenalizedMigration/KernelReplay/README.zh.md)
 - [解析分类核验](SolitonClassification/Research/Moduli/verification.json) · [第三能级核验](SolitonClassification/Research/Third/verification.json)
 

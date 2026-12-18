@@ -26,7 +26,7 @@
 \newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
 \newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
 \newcommand{\ds}{\,\mathrm ds}
-\newcommand{\entry}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7f2cf456b4cc7f30f00b2e12d51ca8c6900cfa2d/#1}{\textcolor{teal}{\sffamily #2}}}
+\newcommand{\entry}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bf89957bfb1ecb47e1bd17636ab97ea1ca7898a9/#1}{\mbox{\textcolor{teal}{\sffamily #2}}}}
 \newcommand{\itemlink}[2]{\entry{OpenProblems/#1}{#2}}
 \newcommand{\sol}[2]{\itemlink{SolitonClassification/SolitonClassification/#1.lean}{#2}}
  
@@ -49,9 +49,9 @@
 \[
            \frac{L(t)}{t^{1/4}\log t}\longrightarrow c>0 .
 \]
-因此 $L(t)/t^{1/4}$ 趋于正无穷。\itemlink{LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean}{长度反例}
+因此 $L(t)/t^{1/4}$ 趋于正无穷。\itemlink{LengthGrowth/Research/Barrier/README.zh.md}{单区间剖面}\quad\itemlink{LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean}{长度反例}
 
-\note{弧长质心能否逃逸}能。一条光滑全时解的弧长质心横坐标为 $c(1+4t)^{1/4}$，其中 $0.5048248661035<c<0.5048248661036$。短证使用 72 段多项式。\itemlink{CentroidEscape/CentroidEscape/ShortSolution.lean}{质心反例}
+\note{弧长质心能否逃逸}能。一条光滑全时解的质心横坐标为 $c(1+4t)^{1/4}$。只需曲线上两点的位置就能证得 $c>1/60$。另一条独立证明给出 $0.5048248661035<c<0.5048248661036$。\itemlink{CentroidEscape/CentroidEscape/Intrinsic/Solution.lean}{两点法}\quad\itemlink{CentroidEscape/CentroidEscape/ShortSolution.lean}{高精度界}
 
 \note{自由流能否整体迁移}能。所构造曲线起初处处高于或等于 $1/100$，在某个正时刻处处低于 $-1/1000$。邻近的光滑初值也会迁移。
 \itemlink{Migration/KernelReplay/Free.lean}{纯法向解}\quad
@@ -59,8 +59,10 @@
 
 \note{带正长度惩罚能否整体迁移}能。同一个初始形状，对任意给定的正惩罚系数，适当缩小后就能迁移。两种迁移各有独立的定理入口，共用 454 段参考轨道。\itemlink{PenalizedMigration/KernelReplay/Penalized.lean}{正惩罚迁移}
 
+\note{计算用在哪里}长度和质心两点法都可在一个完整区间上核验多项式误差。两种迁移仍需要分段证明。变系数配平方改进了误差界，尚未据此缩减段数。
+
 \vfill{\small \entry{OpenProblems/README.md}{GitHub 项目目录}\quad
-\itemlink{Migration/KernelReplay/verification.json}{迁移核验记录}}
+\itemlink{Migration/KernelReplay/verification.json}{迁移核验记录}\quad\itemlink{Migration/Research/AdaptiveRate/README.zh.md}{变系数估计}}
 \newpage
 \head{02\quad 怎样读分类定理}{哪些结论覆盖全部能量}
 
@@ -71,7 +73,13 @@
 
 \note{三种分类各自去重}第一种保留方向与遍历次数。第二种只取最短正周期。第三种进一步把反向和镜像视为同一图像。对每种分类，都有一张全局参数表，任何有界能量范围只涉及有限个标签。标签内各坐标可在 $(0,1)$ 中独立取值。固定能量时，除有限个例外，每个图像类都能沿等能的解析族变化，且不会重遇相似的图像。
 
-\note{已知的能量次序}保留重复遍历，记 $U=L\int k^2\ds$。前两级分别由单覆盖圆和单覆盖伯努利双扭线达到。第三个能级也确实存在。
+\note{为什么能用能量限制长度}设 $U=L\int k^2\ds$，$w$ 是归一化后的法向速度。把曲率方程沿整条闭曲线积分，边界项因周期性消失，得到
+\[
+ U-\sqrt{2}\,L^2=L\int_0^L \left(w+\frac{k}{\sqrt{2}}\right)^2\ds .
+\]
+右边非负，而且只在圆上为零。因此能量有上界，归一化长度也就有上界。
+
+\note{已知的能量次序}保留重复遍历。前两级分别由单覆盖圆和单覆盖伯努利双扭线达到。第三个能级也确实存在。
 \[
                  4\pi^2<36\pi<U_3\le16\pi^2 .
 \]
