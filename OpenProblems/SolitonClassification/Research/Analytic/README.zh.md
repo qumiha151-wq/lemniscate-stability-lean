@@ -105,6 +105,6 @@ lake build SolitonClassification.ArcAudit
 lake build SolitonClassification.AxiomAudit
 ```
 
-英文稿第 2 节的镜像序列与第 9 节的有限分支已有[不依赖外部胞腔分解定理的 Lean 证明](../Extensions/README.zh.md)。还可以允许有限多个观测模板，并可把连通分支加强为道路连通分支也只有有限个。[交点上界](../Contact/README.zh.md)由单独的解析估计给出。有限分支允许分支内有连续多种形状。
+英文稿第 2 节的镜像序列与第 9 节的有限分支已有[不依赖外部胞腔分解定理的 Lean 证明](../Extensions/README.zh.md)。还可以允许有限多个观测模板，并可把连通分支加强为道路连通分支也只有有限个。[交点上界](../Contact/README.zh.md)由单独的解析估计给出。有限分支允许分支内有连续多种形状。第 9 节的[圆与双扭线编号](../Examples/README.zh.md)已从物理曲线直接核验，包括四种方向和全部正覆盖次数。
 
 [Miura 与 Wheeler 原论文](https://doi.org/10.1016/j.jfa.2025.111030)发表于 2025 年。[Andrews 与 Wheeler 的预印本](https://arxiv.org/abs/2601.21227)构造了无穷多种纯膨胀解。这里的参数域也允许旋转。

@@ -83,8 +83,8 @@ a flow with similar images only along a sequence of positive times tending
 to zero. The parameter domain is implicit. The result neither enumerates
 its roots nor decides exact analytic equality by finite arithmetic. We
 make no uniqueness claim for arbitrary evolutions from a given initial
-curve. The final section separates formal results from consequences using
-o-minimal geometry.
+curve. Section 9 also gives an o-minimal argument for finiteness. The formal
+proofs use analytic preparation and direct intersection bounds.
 
 \newpage
 \section{From images to the infinitesimal equation}
@@ -488,7 +488,7 @@ The crossing at the origin poses no ambiguity in (10).
 \subsection{Finitely many connected pieces on a length band}
 The next consequence invokes the o-minimality of the structure of
 restricted analytic functions \(\R_{\rm an}\) and cell decomposition.
-It is separate from the Lean verification.
+The Lean proof establishes these conclusions by a different argument.
 
 Fix \(M>0\). All retained tuples with \(0<L\le M\) lie in a bounded box
 by Section 5. On its closure times \([0,M]\), the solution map is the restriction
@@ -549,12 +549,12 @@ avoids the algebraic certificate construction in the direct proof of the
 classification. With genuine real input, isolating roots and comparing
 their exact values are separate computational questions.
 
-\tagline{Verification boundary.} The Lean results include the analytic
-return theorem, the explicit count (8), the three correspondences and
-containment rigidity. The time-sequence theorem in Lean uses direct
-similarities. The extension by passing to a subsequence in Section 2 and
-the examples and o-minimal consequences in Section 9 are given here as
-mathematical arguments. No numerical integration is used.
+\tagline{Additional checks.} In \lean{Extensions}, \lean{Mirrors} allows reflected
+snapshots and even finitely many templates. \lean{Projection} proves finite
+analytic partitions and finiteness of connected and path components in
+the five- and four-coordinate domains. \lean{Examples} checks both model
+curves in physical coordinates. \lean{Contact.Theorem} gives uniform
+bounds for intersections and ordered pairs by a direct argument.
 
 \subsection{References}
 T. Miura and G. Wheeler,

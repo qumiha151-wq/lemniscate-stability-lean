@@ -25,7 +25,7 @@
 
 | 研究方向 | 已有结果 | 仍需区分的范围 |
 | --- | --- | --- |
-| 自相似分类 | [全局解析参数表](SolitonClassification/Research/Moduli/README.zh.md)与[交点数上界](SolitonClassification/Research/Contact/README.zh.md) | [带镜像的时间序列、有限分支与四维投影](SolitonClassification/Research/Extensions/README.zh.md)已核验。解析稿第 9 节的具体参数算例另列。 |
+| 自相似分类 | [全局解析参数表](SolitonClassification/Research/Moduli/README.zh.md)与[交点数上界](SolitonClassification/Research/Contact/README.zh.md) | [带镜像的时间序列、有限分支与四维投影](SolitonClassification/Research/Extensions/README.zh.md)与[圆和双扭线的精确编号](SolitonClassification/Research/Examples/README.zh.md)均已核验。高能形状的显式枚举尚未完成。 |
 | 初始曲线简单的整体迁移 | [三阶位移](Migration/Migration/Drift/Theorem.lean) · [折返点估计](Migration/Migration/Density/Theorem.lean) · [位移界](Migration/Migration/Stress/Displacement.lean) | [自由流研究稿](Migration/Research/Simple/README.zh.md)与[正惩罚推广](PenalizedMigration/Research/Simple/README.zh.md)要求初始曲线无自交、相对间隔任意大。完整的非线性构造仍待核验。 |
 | 高应力解与无穷族 | [相位符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [解析分类](SolitonClassification/SolitonClassification/ArcConclusion.lean) | [高应力下的具体形状](AnalyticApproach.zh.md)与[无穷多条质心逃逸曲线](CentroidEscape/Research/Analytic/RadialCentroid.md)另有渐近论证。一般分类与单例存在性不能替代这些证明。 |
 
