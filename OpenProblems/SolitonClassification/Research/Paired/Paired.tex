@@ -1,0 +1,404 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Rigidity of closed elastic similarities with two turning arcs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Two turning arcs of a closed elastic similarity}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Paired/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ec}{E_*}
+\newcommand{\fc}{F_*}
+\newcommand{\gc}{G_*}
+\newcommand{\vc}{V_*}
+\newcommand{\ML}{\mathcal M}
+\newcommand{\lem}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/#1.lean}{#2}}
+\linespread{1.15}
+\newcommand{\ep}[2]{\lem{Endpoint/#1}{#2}}
+\newcommand{\qedmark}{\hfill\textcolor{teal}{$\square$}}
+\begin{document}
+
+{\color{teal}\sffamily\bfseries CLOSED SELF-SIMILAR SOLUTIONS\par}
+{\fontsize{24}{29}\selectfont\color{ink}\sffamily\bfseries
+Rigidity of closed elastic similarities\\with two turning arcs\par}
+\medskip
+A closed similarity can translate, dilate and rotate. We determine its center and angular coefficient from two weak sign conditions on curvature. A comparison on the two arcs uses their common turning angle and allows different arclengths.
+
+\tagline{Theorem}Let $X$ be a smooth closed plane immersion, with arclength $s$ of period $L$, tangent $\tau$, left normal $N$ and curvature $k$. Suppose
+\[
+ F:=k''+\tfrac12 k^3=-(V+\alpha X+bJX)\cdot N,\qquad
+ \int_0^L k\ds=0,\qquad L\int_0^L k^2\ds\le36\pi,
+\]
+where $J$ rotates by $\pi/2$. If $l<r<l+L$ and
+\[
+ k\ge0\quad(l<s<r),\qquad k\le0\quad(r<s<l+L),
+\]
+then $\alpha>0$, $b=0$ and $X$ traces the Bernoulli lemniscate exactly once. Its center is $-V/\alpha=X(l)=X(r)$. Moreover
+\[
+ r-l=L/2,\qquad \int_l^r k\ds=3\pi/2,\qquad \int_0^L|k|\ds=3\pi .
+\]
+The signs are strict inside each arc.
+\begin{center}
+\begin{tikzpicture}[scale=3.35]
+\draw[teal,line width=1.7pt,smooth,domain=0:180,samples=121,variable=\u] plot ({sin(\u)/(1+cos(\u)^2)},{-sin(\u)*cos(\u)/(1+cos(\u)^2)});
+\draw[accent,line width=1.7pt,smooth,domain=180:360,samples=121,variable=\u] plot ({sin(\u)/(1+cos(\u)^2)},{-sin(\u)*cos(\u)/(1+cos(\u)^2)});
+\fill[ink] (0,0) circle (1.3pt);
+\draw[ink!55,line width=.45pt] (0,.035)--(0,.38);
+\node[above,ink] at (0,.385) {\small $X(l)=X(r)$};
+\node[left,accent] at (-1.05,0) {$k<0$};
+\node[right,teal] at (1.05,0) {$k>0$};
+\end{tikzpicture}
+\end{center}
+\sh{Scope.}The weak signs hold, for example, when there are exactly two sign changes. No reflection symmetry or prescribed center crossing enters the hypotheses. The result leaves higher bending and further reversals of turning open.
+\audit{Theorem}{paired}
+\newpage
+\section{A common angle for the two arcs}
+The case $\alpha=b=0$ is excluded by the closed translator identity. Translate the unique zero of $V+\alpha X+bJX$ to the origin. For $P=X\cdot N$, $Q_0=X\cdot\tau$, one has
+\[
+ P'=-kQ_0,\qquad Q_0'=1+kP,\qquad F=-\alpha P-bQ_0 .
+\]
+The stress $k^2\tau/2+k'N$ has derivative $FN$. Testing against the generator and integrating by parts gives $\int F^2=\alpha\int k^2/2$. Zero force would make the stress constant, impossible since its integral against $\tau$ is positive. Thus $\alpha>0$.
+
+Let $\theta(s)=\int_l^s k$ and $T=\theta(r)$. A flat interval would force $b=0$ and then $P=k=k'=0$ there. Uniqueness would continue a line, contradicting periodicity. Thus the angle rises strictly from $0$ to $T$ and falls strictly back to $0$. In particular $k(l)=k(r)=0$.
+
+\tagline{Change of variable}For any continuous $h$, integration of $h(\theta)|k|$ on the two arcs and Cauchy--Schwarz give
+\[
+ \left(2\int_0^T h(y)\dd y\right)^2
+ \le \int_l^{l+L} h(\theta)^2\ds\int_l^{l+L} k^2\ds .
+\]
+With $h=1$ we obtain $T<2\pi$. Put $u=T/2$. Closure gives $\int \cos(\theta-u)=0$, so $u>\pi/2$. Take $h(y)=\sqrt{\cos(y-u)-\cos u}$. Then
+\[
+ 16\left(\int_0^u\sqrt{\cos y-\cos u}\dd y\right)^2\le36\pi(-\cos u).
+\]
+The \lem{TurnBandScalar}{scalar angle estimate} gives $4.32<T<4.85$. By its frequency bound and the \ep{Window}{sine estimate}, $w=T/\pi$ satisfies
+\[
+ 15/8\le w^2\le12/5,\qquad w\le1.55,\qquad |\sin T|\ge.9 .
+\]
+All decimal constants in this note denote exact rationals.
+\audit{Band}{Circuit.action\_bound, Circuit.turn\_limits}
+\newpage
+\section{The same comparison on both arcs}
+Dilate by $\alpha^{1/4}$, use the new arclength and write $\beta=b/\alpha$. In these units $F=-P-\beta Q_0$ and $G=Q_0-\beta P$. Reverse the second parameter, changing the signs of $k,F,G$ there. Thus on each arc $\theta$ runs from $0$ to $T$ and
+\[
+ \theta'=k\ge0,\quad k'=v,\quad v'=F-k^3/2,\quad
+ F'=kG-\beta,\quad G'=1-kF .
+\]
+At paired ends $v$ agrees and $F,G$ cancel. Below, unlabelled integrals sum the two arclength integrals. Put $\ell=\int1$, $B=\int k^2$. Integrating $G'$ and
+\[
+ (Fv-k^2G/2+\beta k)'=F^2-k^2/2
+\]
+gives $\int kF=\ell$, $\int F^2=B/2$. Hence $2\ell^2\le B^2$. As $\ell B\le36\pi$, we have $\ell\le9$.
+
+\tagline{A comparison family}Set $x=\theta/w$, $z=\sin x$, $t=\sqrt z$. The parameter measuring departure from the Bernoulli turn is $a=3-4w^2/3\in[-.2,.5]$. Use
+\[
+\begin{gathered}
+ X_0=w^2-1,\quad d=X_0/w^2,\quad B_0=5/3-a,\\
+ H=B_0+a(.747+.2a),\quad D=\sqrt{2H},\quad R=\sqrt{D/d},\\
+ p=.23,\quad q=.093+.03a,\quad j=.93-.003a,\quad n=.07,\\
+ y=\sqrt{1+a X_0(p-qt)t^3/H},\qquad P_* = B_0t^2+a(jt-nX_0t^4).
+\end{gathered}
+\]
+Take $K=Rty$, $\ec=K^2/2$, $\fc=tP_* /(dR)$. Angular derivatives define the other two fields, $\vc=\partial_\theta\ec$ and $\gc=\partial_\theta\fc$. In particular
+\[
+ \vc=(c+K\delta)\cos x,\quad c=R^2/(2w),\quad
+ \delta=\frac{aw(5p-6qt)z}{2DRy}.
+\]
+At either end $K=\fc=0$ and $\gc=\pm a\lambda$, with plus at the start and $\lambda=j/(wdR)>1/2$. See the \ep{Model}{comparison formulas} for the continuous extensions.
+\audit{Coefficients}{rho\_shape, adj\_bounds}
+\newpage
+\section{Two error pairs and an endpoint bound}
+In the interior put $\rho=\fc/K$, $S=\partial_\theta\vc+\ec$, $r_1=S-\rho$ and $r_2=K(\partial_\theta\gc+\fc)-1$. We use the \ep{Residuals}{residual estimates} (also derived on the last page) and \ep{Model}{size bounds} for this family,
+\[
+ |r_2|\le.011|a|,\quad |r_*|:=|r_1-\rho r_2/2|\le.008|a|,
+ \quad |\rho|\le1,\quad 3t^2\le K^2\le(13/3)t^2 .
+\]
+The combined residual $r_*$ denotes $r_1-\rho r_2/2$. Define
+\[
+ \begin{aligned}
+ u&=k^2/2-\ec,&\xi&=v-\vc,& Q&=F-kS,\\
+ \nu&=F-\fc,&\eta&=G-\gc,& e&=1-f(1+r_2),\qquad f=k/K .
+ \end{aligned}
+\]
+The two systems have the same homogeneous part,
+\[
+ u'=k\xi,\quad\xi'=Q-ku,\qquad\nu'=k\eta-\beta,\quad\eta'=e-k\nu .
+\]
+
+\tagline{Control at a curvature zero}On arc $i$ put $M_i=(6/5)\int_i|Q|$ and let $M=M_1+M_2$. For a constant $b_0$ write
+\[
+ Z_{b_0}=u\cos(\theta-b_0)-\xi\sin(\theta-b_0),\quad
+ Z_{b_0}'=-Q\sin(\theta-b_0).
+\]
+At the left end $Z_0=0$, and at the right $Z_T=0$. Split
+$u\sin T=Z_0\sin(T-\theta)+Z_T\sin\theta$.
+For $0\le y\le\theta$ the product $|\sin y\sin(T-\theta)|$ is at most $w\sin(\theta/w)$ by the \ep{Green}{sine comparison}. Reflect for $\theta\le y\le T$. Integration from the two ends gives $|u\sin T|\le wz\int_i|Q|$. Thus
+\[
+ |f^2-1|\le M_i,\qquad f\le1+M_i/2,\qquad
+ M^2 B\le164\int Q^2 .
+\]
+The last bound follows from $(6/5)^2\ell B<164$. The important factor is $z$, which cancels the zero of $K^2$. Up to this point we have used no estimate on $\beta$.
+\audit{Green}{Leaf.green, Leaf.captured}
+\newpage
+\section{A second projection for rotation}
+The determinant $D_0=\nu\xi-u\eta$ cancels both terms containing the common skew matrix. However $D_0'=Q\nu-ue-\beta\xi$. A direct estimate of the last term loses control near the ends.
+
+\tagline{Choice of projection}The leading part of $\vc$ is $c\cos x$. Adding $\beta k$ to $D_0$ changes $-\beta\xi$ to $\beta\vc$. To remove its leading part, take
+\[
+ m=c/w,\qquad A=dc,\qquad Z=mzF+c\cos x\,G.
+\]
+The terms in $G$ from differentiating $F$ and $\cos x$ cancel. The remaining derivative is
+\[
+ Z'=-A k\cos x\,F-\beta m z+c\cos x .
+\]
+In particular subtracting $\beta Z$ produces a positive term $\beta^2mz$.
+
+\tagline{An exact derivative}Set $h=k-K+kr_2/2$ and let the continuous function of $z$ given by $\delta(1+r_2/2)+A\fc$ be $p_0(z)$. Write
+\[
+ \mathcal D=D_0+\beta k-\beta Z-\beta w\int_0^z p_0(y)\dd y.
+\]
+The last primitive vanishes at both ends. Since $w z'=k\cos x$, we find
+\[
+ \mathcal D'=Q\nu-ue+\beta\cos x(Ak\nu-\delta h)+\beta^2 m z .
+\]
+For example the terms in $\delta$ combine to $\beta\cos x\,\delta(K-k-kr_2/2)$. At paired ends $u=0$, $\xi$ agrees, and $\nu$ and $Z$ cancel. Hence $\int\mathcal D'=0$ in the sense of total endpoint differences.
+
+Now $Q+kr_*=\nu-\rho h$. Expanding only the scalar product gives
+\[
+ Q\nu-ue=\underbrace{\nu^2-\rho\nu h+(1+f)h^2/2}_{\mathcal P}
+             -kr_*\nu-(1+f)k^2r_2^2/8 .
+\]
+This is a positive quadratic form with explicit error terms. The rotational term is linear in exactly the same two variables.
+\audit{Gauge}{Leaf.dgauge, Leaf.rough}
+\newpage
+\section{The two quadratic estimates}
+For $\sigma>0$ the inverse matrix of $\mathcal P$ gives
+\[
+ \sigma\mathcal P+\beta\cos x(Ak\nu-\delta h)
+       \ \ge\ -\frac{\beta^2}{4\sigma}\,\mathcal N,
+ \quad
+ \mathcal N=\frac{(1-z^2)((1+f)A^2 k^2-2Ak\delta\rho+2\delta^2)}
+ {1+f-\rho^2/2}.
+\]
+The denominator is at least $1/2$. Completing squares also gives
+\[
+ \mathcal P\ge\kappa\max\{\nu^2,(Q+kr_*)^2\},\qquad
+ \kappa=1-\frac{\rho^2}{2(1+f)} .
+\]
+We need just two upper bounds on $\mathcal N$,
+\[
+\begin{array}{ll}
+ N_1=(1.03-.36z^2)A^2 k^2+.041z, & f\ge0,\\
+ N_2=1.56(1-z^2)A^2 k^2+.041z, & f\ge.7 .
+\end{array}
+\]
+
+\sh{Verification.}From the explicit coefficients and $1.77\le D\le1.87$, $.98\le y\le1.04$, we have
+\[
+ \rho^2\le.25z+.75z^2,\quad |\delta|\le.15z,\quad
+ \delta\rho\ge-.06z^2 .
+\]
+In fact for $a\le0$, $-.12t\le\rho\le z$ and $-.06z\le\delta\le0$. For $a\ge0$, $0\le\rho\le.68z+.29t$ and $\delta\ge0$. See \file{Coefficients}{rho\_shape, adj\_bounds}. Thus $-2Ak\delta\rho\le(.1A^2k^2+.036)z^2$.
+
+Put $d_0=1-.125z-.375z^2$. For $0\le z\le1$,
+\[
+ (1+.1z^2)(1-z^2)\le(1.03-.36z^2)d_0,\quad
+ z(1-z^2)\le d_0/2 .
+\]
+The first difference has nonnegative cubic and quartic coefficients and starts with $.03-.12875z+.15375z^2>0$. The second equals
+\[
+  (z-.66)^2(z+1.1325)+.006683-.0032z\ge0 .
+\] The first bound follows since $1+f-\rho^2/2\ge(1+f)d_0$. For the second use $(1+f)(1+.1z^2)\le1.56(1+f-\rho^2/2)$ on the coefficient of $A^2k^2$.
+\audit{Rotation}{absorb\_rotation, first\_bound, second\_bound}
+\newpage
+\section{Bounding the rotational term by integration}
+Write $\Lambda=\int z>0$, $\psi=\theta-T/2$ and $\varphi=\cos\psi$. The position coordinate
+\[
+ X_1=\frac{(G-\beta F)\cos\psi+(F+\beta G)\sin\psi}{1+\beta^2}
+\]
+satisfies $X_1'=\varphi$ and cancels at paired ends. Hence $\int\varphi=0$.
+
+\tagline{Angular bound}We claim $z\le.24w^2+.6\varphi$. Put $p_1=w^2$, $v_1=(x-\pi/2)^2\le5/2$. Use the fourth-order upper and sixth-order lower Taylor bounds on the two cosines. Since $p_1 v_1\le6$, the right side minus the left is at least
+\[
+ .24p_1-.4-(.3p_1-.5)v_1+(.02p_1^2-1/24)v_1^2 .
+\]
+Its discriminant is nonpositive for $p_1\ge15/8$ by \file{Angle}{discriminant}. The cosine bounds follow by integrating $1-u^2/2\le\cos u$ successively. Thus $\Lambda\le.24w^2\ell$.
+
+\tagline{Force test}The derivative of $vz-k^2\cos x/(2w)$ is $(F-dk^3/2)z$. Substitution on both arcs gives $\int kz=4w$. Jensen for the measure $z\ds/\Lambda$ and Cauchy--Schwarz give
+\[
+ (4w)^3\le\Lambda^2\int k^3z,\quad
+ \frac{d^2}{4}\left(\int k^3z\right)^2
+   =\left(\int Fz\right)^2\le B\Lambda/2.
+\]
+Consequently $(dB/\Lambda)^2\le(B\Lambda)^3/(2048w^6)
+\le(.24\cdot36\pi)^3/2048<3.14^2$. Also $\int k^2 z^2\ge16w^2/\ell\ge B/4$.
+Since $A^2=m(D/2)d$ and $m=D/(2X_0)\ge.63$,
+\[
+ \int N_1\le.94A^2B+.041\Lambda\le3m\Lambda .
+\]
+Taking $\sigma=3/4$ therefore controls the entire angular term. Each integrated inequality here can be applied to a continuous lower bound for $\mathcal D'$ on the open arc, by monotonicity of the difference of primitives.
+\audit{Projection}{Joined.total\_mean, Joined.pay\_rough}
+\newpage
+\section{One improvement changes the estimate}
+We have $\kappa\ge.5$. Use $.115\mathcal P$ to absorb $kr_*\nu$ and $.135\mathcal P$ for $Q$, giving
+\[
+ .25\mathcal P-kr_*\nu\ge .06Q^2-4.89(kr_*)^2 .
+\]
+Indeed with $b_1=kr_*$, the two bounds follow from
+\[
+ .0575\nu^2-b_1\nu\ge-4.35 b_1^2,\qquad
+ .0675(Q+b_1)^2\ge.06Q^2-.54 b_1^2.
+\]
+Use the determinant inequality, $\int N_1\le3m\Lambda$, $f\le1+M/2$ and the two residual bounds to obtain
+\[
+ .06\int Q^2\le(.000344+.000008 M)a^2 B.
+\]
+As $M^2B\le164\int Q^2$, this implies $M\le|a|$. Otherwise use $a^2<M^2$ and $a^2\le M/2$ in the two terms. In particular $.7\le f\le1.25$.
+
+\tagline{The second test}Now $k\le 1.30Rt$. The derivative of $2wt^3\cos x/5$ is $kt(1-z^2-.4)$. It follows that
+\[
+ \int k^2(1-z^2)\le1.30R\int kt(1-z^2)
+      =.4(1.30R)\int kt\le.4(1.30R)^2\Lambda.
+\]
+Since $A^2R^2=mH$ with $H\le1.73$, we have $\int N_2\le2m\Lambda$. This time $\sigma=1/2$ suffices, and $\kappa\ge.7$. Use $.21\mathcal P$ on the mixed term and $.29\mathcal P$ on $Q$. For $b_1=kr_*$, use
+\[
+ .147\nu^2-b_1\nu\ge-1.702b_1^2,\quad
+ .203(Q+b_1)^2\ge.156Q^2-.675b_1^2.
+\]
+It follows that
+\[
+ .50\mathcal P-kr_*\nu\ge.156Q^2-2.38(kr_*)^2,\qquad
+ .156\int Q^2\le.000188a^2 B .
+\]
+Thus $M\le.45|a|$. On each arc $.87\le f\le1.12$ and
+\[
+ |e|\le|1-f|+f|r_2|\le.54 M_i+.013|a|.
+\]
+Here $|1-f|=|1-f^2|/(1+f)$.
+\audit{Refinement}{Leaf.gain\_bound, Joined.fine}
+\newpage
+\section{Closure excludes any departure in turn}
+Put $c_0=-\cos(T/2)\ge1/2$. Subtract the model from the position coordinate,
+\[
+ Y=X_1-\gc\cos\psi-\fc\sin\psi,\qquad
+ Y'=e\varphi .
+\]
+At the two ends $\fc=0$ and $\gc=\pm a\lambda$. The physical coordinates cancel in pairs. Thus the sum of the two endpoint differences of $Y$ is $-4c_0a\lambda$.
+
+The affine majorant $g=2c_0+(1-c_0)\varphi$ satisfies
+\[
+ g\ge (1+c_0)|\varphi|,\qquad
+ W:=\int g=2c_0\ell ,
+\]
+since $-c_0\le\varphi\le1$ and $\int\varphi=0$. Write $W_i=\int_i g$.
+
+\tagline{Why neither arc can dominate}Both integrals $\int_i f g$ have the same value. Indeed replace $K$ by $\max(K,\epsilon)$ for $\epsilon>0$. For either arc the change of variable gives
+\[
+ \int_i\frac{k g}{\max(K,\epsilon)}\ds
+  =\int_0^T\frac{2c_0+(1-c_0)\cos(y-T/2)}
+   {\max(K(\sqrt{\sin(y/w)}),\epsilon)}\dd y .
+\]
+The left integrand is dominated by $1.12g$ in the interior, so dominated convergence applies. Consequently $.87 W_i\le1.12 W_j$ for either choice of $i,j$, and each $W_i\le.6W$.
+
+Applying the majorant to $Y'$ and adding yields
+\[
+ \begin{aligned}
+ (1+c_0)4c_0|a|\lambda
+ &\le\sum_{i=1}^2(.54M_i+.013|a|)W_i\\
+ &\le(.54\cdot.6M+.013|a|)W\le.159|a|\,2c_0\ell .
+ \end{aligned}
+\]
+If $a\ne0$, we obtain $2(1+c_0)\lambda\le.159\ell\le1.431$. But $c_0\ge1/2$ and $\lambda>1/2$. Hence $a=0$.
+\audit{Weights}{Joined.common\_eq, Joined.vanish}
+\newpage
+\section{Recovering the motion and the curve}
+We have $w=3/2$, $M=0$, $f=1$ and $k=K>0$ on both open arcs. The first error vanishes identically. The remaining errors can be eliminated by differentiation on the interior alone,
+\[
+ u=0\ \Longrightarrow\ k\xi=0\ \Longrightarrow\ \xi=0
+ \ \Longrightarrow\ Q=0 .
+\]
+Since $r_1=r_2=0$ at $a=0$ and $k=K$, also $\nu=0$. Therefore $k\eta-\beta=\nu'=0$. Taking an endpoint limit gives $\beta=0$. Now $\eta=0$ inside, and continuity carries both equalities to the ends.
+
+\tagline{The center emerges}At $a=0$ the model has $\fc=\gc=0$ at the ends. Thus $F=G=0$ there. The map from the two supports to $(F,G)$ has determinant $-(1+\beta^2)$, so the physical points agree with the center. The half-period reflection now forces $r=l+L/2$, since neither arc has an interior curvature zero.
+
+The \ep{Theorem}{centered rigidity theorem} identifies the curve and rules out repeated covering. In the original units there are $s_0\in\R$, $d_*>0$ and a complex $U$ of modulus one such that, with $O=-V/\alpha$,
+\[
+ X(s_0+d_*\,s_B(y))=O+d_*U B_*(y),\qquad
+ L=d_*s_B(2\pi),\qquad \alpha d_*^4=15/2 .
+\]
+Here $B_*$ and $s_B$ denote the fixed Bernoulli parametrization and its arclength in the \ep{Theorem}{formal definition of a single traversal}, with $\R^2$ identified with $\mathbb C$.\qedmark
+
+\sh{Context.}The classification question is posed by Miura and Wheeler in \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{Section 1.2 of their paper on free elastic flow}. This result treats zero net turn with two weak sign arcs up to the Bernoulli bending. At this energy, any exception must reverse the turning direction on at least one arc for every splitting of the period.
+
+\sh{Verification.}The linked Lean proofs use exact inequalities and no trajectory enumeration. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/Paired/verification.json}{verification record} lists the imported comparison estimates, the project sources and the kernel audit.
+\audit{Theorem}{paired\_centered, paired\_gap, reverse\_turn}
+\newpage
+\section*{Appendix\quad Two polynomial residuals}
+For reproducibility we give the short algebraic check behind Section 3. In the notation of Section 2 set $c_1=.747+.2a$, $W=(p-qt)t^3$, $L_0=jt-nX_0t^4$ and $U_0=X_0W/H$. Differentiating the comparison fields gives
+\[
+ \begin{aligned}
+ b_1 &= pt\big(15/4+(X_0-21/4)t^4\big)
+        -qt^2\big(6+(X_0-8)t^4\big),\\
+ g_1 &= jt^3-t^4-n\big(15t^2/4+(X_0-21/4)t^6\big),\\
+ S&=(Ht^2+ab_1)/D,\qquad r_2=y(1+ag_1)-1 .
+ \end{aligned}
+\]
+Let $A_1=c_1t^2+b_1-L_0$, $G_1=Hg_1+X_0W/2$ and
+$A_2=HA_1+P_*(X_0W/2-Hg_1)/2$. Rationalize $y-1$ using
+\[
+ E_1=\frac{U_0}{y(1+y)}-\frac{U_0}2
+     =-\frac{aU_0^2(2+y)}{2y(1+y)^2}.
+\]
+Then
+\[
+  r_2=ay(G_1/H+E_1),\qquad r_*=\frac aD(A_2/H+P_* E_1/2).
+\]
+The \ep{Envelope}{elementary bounds} on the rectangle give $H\ge1.58$, $1.77\le D\le1.87$, $.98\le y\le1.04$, $|P_*|\le1.72$ and $|E_1|\le.002$. To finish, the table gives upper bounds for the absolute Bernstein coefficients.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Polynomial & Bidegree & $t\in[0,1/2]$ & $t\in[1/2,1]$\\
+\midrule
+$G_1$ & $(3,6)$ & $.0117$ & $.0135$\\
+$A_2$ & $(5,10)$ & $.0129$ & $.0151$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitute $a=(7u-2)/10$, $t=(v+i)/2$ for $i=0,1$. If the monomial coefficients are $c_{kl}$ and the bidegree is $(m,n_0)$, the coefficient at $(h,j_0)$ is
+\[
+ \sum_{k\le h,\,l\le j_0}c_{kl}
+ \frac{\binom hk\binom{j_0}l}{\binom mk\binom{n_0}l}.
+\]
+The basis is nonnegative and sums to one. The table therefore implies the bounds on $r_2,r_*$ by substitution. The exact expansions and the remaining square-root estimate are in \ep{Bernstein}{Bernstein} and \ep{Residuals}{Residuals}.
+\audit{Cost}{first\_cost, second\_cost}
+
+\end{document}
