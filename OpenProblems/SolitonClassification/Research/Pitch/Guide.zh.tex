@@ -1,0 +1,113 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={非圆解的旋转有统一上界},pdfsubject={全局自相似解的旋转估计}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 旋转率与膨胀率}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}非圆解的旋转有统一上界}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Pitch/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\head{一\quad 全局结论}{非圆曲线放大时，能转得任意快吗}
+
+考虑自由弹性流中只做相似运动的平面闭曲线。设 $a$ 是膨胀率，$b$ 是随时间旋转的角速度。放大整条曲线时，两个系数会乘上同一个因子，比例 $|b|/a$ 保持不变。因此可以在不同曲线之间比较这个比例。
+
+\note{结论。}所有这样的闭曲线都有 $a>0$。除圆及其多重覆盖外，一律有
+\[
+                         \boxed{\quad |b|/a\le10^{128}.\quad}
+\]
+这个常数很粗。重要的是它是一个统一的数，与曲线长度、曲率、转数、自交次数都无关。曲线无需接近双扭线或圆。对于以圆心为中心的圆，改变角速度只是在改动参数，因此必须将它单列。
+
+\note{从运动问题到四个实数。}把相似中心放在原点，沿曲线以弧长 $s$ 前进。记 $X$ 为位置，$T$ 为单位切向，$N$ 为左法向。把相似运动的速度分解为两个量
+\[
+ F=-aX\cdot N-bX\cdot T,\qquad G=aX\cdot T-bX\cdot N .
+\]
+用 $k$ 表示有向曲率，$v=k'$。这四个实数的变化满足
+\[
+       k'=v,\quad v'=F-k^3/2,\quad F'=kG-b,\quad G'=a-kF .
+\]
+闭曲线沿弧长走一圈，这些量都会回到原值。下两页只用这个事实和方程本身。因此，结论也适用于这四个量已经重复、但每次重复时图形的朝向不同，因而未必在平面闭合的解。
+
+\note{研究范围。}这个上界缩小了全部自相似解的参数范围。哪些旋转率能出现，以及每个旋转率对应多少种形状，还需要进一步分类。
+\refnote{Theorem}{从周期方程到实际闭曲线的全局上界}
+
+\newpage
+\head{二\quad 选择观测量}{找到一个可以开始估计的点}
+
+令 $u=k^2/2$，$S=u^2+v^2$。通过改变尺度使 $\max S=1$。于是 $0\le u\le1$，$|v|\le1$，$|k|\le2$。但此时仍然不知道曲线可能离原点多远，因此 $F$ 和 $G$ 也没有直接的上界。
+
+\note{一个有符号的导数。}考察
+\[
+ M=v(kG-b)-\tfrac12(F-k^3/2)^2
+           -\tfrac14 k^2v^2-ak^2/2+k^6/12 .
+\]
+逐项求导后，几乎所有项都消失了，只剩
+\[
+                         M'=(G-kv/2)\,v^2 .
+\]
+如果 $G-kv/2$ 从不等于零，就只能始终同号。这样 $M$ 就单调，同时它又是周期函数，只能为常数。于是 $v$ 处处为零，曲线为圆。
+
+因此，对任意非圆解，至少有一点满足 $G=kv/2$，在那里 $|G|\le1$。从这点向前走一段单位长度的弧，对方程使用中值定理，得到 $|b|\le2a+64$。还要消去这个依赖于尺度的常数项。
+
+\note{第二组观测量。}设
+\[
+              D=uG-vF-bk,\qquad C=uF+vG-ak .
+\]
+它们的导数分别是
+\[
+               D'=au-F^2,\qquad C'=-bu+FG .
+\]
+第一式含有恒为非正的项 $-F^2$。它不但能控制 $D$ 本身，还能用来吸收第二式中符号不确定的乘积 $FG$。这正是两式合用的原因。
+\refnote{Moments}{有符号导数与两个观测量}
+
+\newpage
+\head{三\quad 矛盾}{旋转过快时，两个端点无法相容}
+
+假设 $|b|>10^{128}a$，令 $w=\sqrt{|b|}$。由上一页的粗估计可知 $w\le10$。下面按照英文稿的证明顺序列出四步。
+
+\note{第一步，控制整条曲线上的 $D$。}有两个精确恒等式
+\[
+ \begin{aligned}
+    (kF)' &=2D+bk+3vF,\\
+    (k^3F+2bv)' &=2k^2D+(5k^2v+2b)F .
+ \end{aligned}
+\]
+在 $D$ 最大点之前，$D$ 不可能上升得很快，因为 $D'\le a$。若这个最大值太大，把上面两式加权相加，右侧的 $D$ 和 $k^2D$ 就会压过 $bk$。剩下含 $F$ 的项由 $D'$ 中的平方控制。比较前后两个端点便得到矛盾。再将弧长反向并作镜像，就同时得到 $|D|\le10^{-16}w$。
+
+\note{第二步，应力保持在较大水平。}因为 $S'=2vF$，可以再借用一次 $D'$ 控制它。从 $S=1$ 的点向前走 $10^6/w$ 长的弧，整段都有 $S\ge1/2$。
+
+\note{第三步，找到两个受控的点。}对 $U=w^2kv-1000D$ 求导，结合中值定理，可以在这段弧的开头和结尾附近各找到一个点。二者的弧长间隔至少是 $998000/w$，同时在这两点都有 $|C|\le500w$。
+
+\note{第四步，比较变化量。}必要时反向并作镜像，使 $b>0$。构造
+\[
+                       V=C+10^{17}D-U/3.
+\]
+在两个端点都满足 $|V|\le520w$，中间却处处有 $V'\le-w^2/16$。这样两点最多只能相隔 $16640/w$，与第三步矛盾。
+
+所有大常数都是为了让不等式留出余量。证明无需数值积分或计算返回矩阵。
+\refnote{Angular}{高应力区间与端点矛盾}
+\end{document}

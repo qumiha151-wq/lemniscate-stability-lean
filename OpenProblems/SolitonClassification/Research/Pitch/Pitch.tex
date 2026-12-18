@@ -1,0 +1,218 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A universal bound on rotation relative to dilation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Rotation versus dilation on closed profiles}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Pitch/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\linespread{1.17}
+\begin{document}
+{\color{accent}\sffamily\bfseries A GLOBAL RESTRICTION ON SIMILARITY}\par
+{\sffamily\bfseries\color{ink}\fontsize{26}{30}\selectfont
+How fast can a noncircular\\elastic profile rotate?\par}
+\medskip
+Consider a closed immersed solution of the planar free elastic similarity equation with dilation coefficient $a$, angular coefficient $b$ and any translation. After centering the similarities, the equation in arclength is
+\[
+    k''+k^3/2=-aX\cdot N-bX\cdot T .
+\]
+Here $T$ is the unit tangent, $N$ its positive quarter turn and $T'=kN$.
+
+\tagline{Theorem.} The dilation coefficient is positive. Either the profile is a round circle, possibly multiply covered, or
+\[
+                         \boxed{\quad |b|\le10^{128} a .\quad}
+\]
+The bound applies also to a nonconstant periodic support solution, even if reconstruction in the plane has irrational angular return. No assumption on length, bending, winding, curvature signs or number of self-intersections is made.
+
+The constant is deliberately coarse. The conclusion is that the ratio has a finite, explicit, universal bound. On a centered circle the term involving $b$ vanishes identically, so its exclusion is necessary.
+
+\tagline{Main idea.} Normalize the peak elastic stress. A periodic derivative identity first locates a point with controlled tangential load. Two polynomial primitives then bound the dilation current. Small current keeps stress high for a long interval and supplies two points with small angular current. The angular drift between those points would be too large.
+
+This gives an elementary approach to a global part of the \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{classification problem of Miura and Wheeler}. All estimates after the geometric reduction use polynomial identities, maxima and the mean value theorem. The proof uses no long-time averaging of a fast oscillator, interval integrations or numerically computed roots. It does not enumerate the profiles at permitted ratios.
+\audit{Theorem}{universal\_pitch, support\_pitch}
+\newpage
+\section{Normalization and a section of the orbit}
+Let $P=X\cdot N$, $Q=X\cdot T$. Write $F=-aP-bQ$, $G=aQ-bP$ and $v=k'$. The following four-dimensional equations govern the support.
+\[
+ k'=v,\quad v'=F-k^3/2,\quad F'=kG-b,\quad G'=a-kF .
+\]
+As in the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Threshold/Curves.lean}{closed curve reduction}, every closed similarity profile has $a>0$ and gives periodic support data. Constant curvature gives the circle alternative. We assume $v$ is nonzero somewhere.
+
+Put $u=k^2/2$ and $S=u^2+v^2$. For $c>0$ the substitution
+\[
+        (k,v,F,G)(s)\mapsto (c k,c^2 v,c^3 F,c^3 G)(cs)
+\]
+changes $(a,b)$ to $c^4(a,b)$ and $S(s)$ to $c^4 S(cs)$. Normalize $\max S=1$. Then $0\le u\le1$, $|v|\le1$ and $|k|\le2$.
+
+\tagline{A section found by differentiation.} The key identity is
+\[
+\begin{aligned}
+ M &= v(kG-b)-\tfrac12(F-k^3/2)^2-\tfrac14 k^2v^2
+                  -a k^2/2+k^6/12,\\
+ M'&=(G-kv/2)v^2 .
+\end{aligned} \tag{1}
+\]
+If the coefficient of $v^2$ never vanished, it would have one strict sign. The periodic function $M$ would be monotone, hence constant, forcing $v=0$ identically. Thus $G=kv/2$ at some point, giving $|G|\le1$ there.
+
+On the following unit interval $|G|\le a+8$ since $(G+kv)'=a+S-3u^2$. In both the first and the last quarters of this interval the mean value theorem gives a point with $|v'|\le8$, hence $|F|\le12$. Between these points there is a point with $|F'|\le48$. Consequently
+\[
+                              |b|\le2a+64 .
+\]
+\audit{Moments}{Orbit.section\_point, Orbit.Normalized.absolute\_rotation}
+\newpage
+\section{Two primitives for the dilation current}
+Suppose for a contradiction that $|b|>10^{128}a$. Set $w=\sqrt{|b|}$ and $\epsilon=10^{-16}$. The previous estimate gives
+\[
+         0<w\le10,\qquad 0\le a\le10^{-128}w^2 .
+\]
+Introduce the currents
+\[
+ D=uG-vF-bk,\quad C=uF+vG-ak .
+\]
+They obey
+\[
+          D'=a u-F^2,\qquad C'=-bu+FG,\qquad S'=2vF. \tag{2}
+\]
+We prove $|D|\le\epsilon w$. The term $-bk$ in $D$ makes a direct estimate of $kF$ inconvenient. A second primitive removes it.
+\[
+ \begin{aligned}
+ (kF)' &=2D+bk+3vF,\\
+ (k^3 F+2bv)' &=2k^2 D+(5k^2v+2b)F .
+ \end{aligned} \tag{3}
+\]
+Take $K=10^{36}$ and let $H$ be the first primitive plus $K$ times the second. When $D\ge\epsilon w/2$, the part of $H'$ independent of the explicit factor $F$ satisfies
+\[
+ 2(1+K k^2)D+bk
+ \ge w\big(\epsilon(1+Kk^2)-10|k|\big)\ge\epsilon w/2 .
+\]
+The coefficient of $F$ is bounded by $10^{39}$. The elementary inequality
+$10^{39}w|F|\le\epsilon w^2/8+10^{100}F^2$ now gives
+\[
+                 (wH-10^{100}D)'\ge\epsilon w^2/4 . \tag{4}
+\]
+In this estimate $10^{100}au\le10^{-28}w^2$. The coefficients serve only to make all the inequalities rational. They could be reduced.
+\audit{Maximum}{Orbit.crest\_rate}
+\newpage
+\section{Using a maximum in the correct direction}
+Let $x$ be a maximum of $D$ and suppose $D(x)>\epsilon w$. Set $T_0=10^{60}$. From $D'\le a$ we obtain
+\[
+          D(s)\ge D(x)-2a T_0\ge\epsilon w/2
+          \qquad (x-2T_0\le s\le x).
+\]
+The interval is taken \emph{before} the maximum. The same inequality on $D'$ allows a rapid decrease after it.
+
+At $x$ we have $F(x)^2=au(x)\le a$. Also $D(x-T_0)\ge D(x)-aT_0$ while $D(x-2T_0)\le D(x)$. The mean value theorem between these two earlier points gives a $y\in(x-2T_0,x-T_0)$ where $D'(y)\ge-a$, hence $F(y)^2\le2a$.
+
+At either endpoint $x,y$ we have $|F|\le w$, so the definition in (3) gives $|H|\le10^{38}w$. By (4),
+\[
+ \epsilon w^2 T_0/4
+ \le w\big(H(x)-H(y)\big)-10^{100}\big(D(x)-D(y)\big)
+ \le 2\cdot10^{38}w^2 .
+\]
+This is impossible. To bound $-D$ from above use the transformation
+\[
+ (k,v,F,G)(s)\mapsto(k,-v,F,-G)(-s),\quad b\mapsto-b .
+\]
+It preserves the equations and the stress normalization and sends $D(s)$ to $-D(-s)$. We have proved
+\[
+                             |D|\le10^{-16} w . \tag{5}
+\]
+
+\tagline{Persistence of stress.} Equations (2) imply
+\[
+          (wS-10^{10}D)'\ge-10^{-9}w^2
+\]
+by completing the square in $F$. Starting at a point $s_0$ with $S(s_0)=1$, apply (5) at both endpoints. On the interval
+\[
+             I=[s_0,s_0+10^6/w]\quad\text{we have}\quad S\ge1/2 .
+\]
+\audit{Maximum}{Orbit.small\_current}
+\newpage
+\section{Locating two controlled points}
+Set $U=w^2kv-1000D$. On $I$ we have
+\[
+ \begin{aligned}
+ |U|&\le21w,\\
+ U'&=w^2(S-3u^2+kF)-1000(au-F^2)\\
+   &\ge w^2/4-3w^2u+F^2 .
+ \end{aligned} \tag{6}
+\]
+Indeed $u^2\le u$, $kF\ge-1/8-8F^2$, $w^2\le100$ and $1000a\le10^{-125}w^2$.
+
+Every subinterval of $I$ of length $1000/w$ contains a point with $U'\le w^2/10$ by the first bound. By the second, this gives $u\ge1/20$ and $|F|\le2w$. At the same point
+\[
+             |uG|\le |D|+|vF|+|bk|\le23w.
+\]
+It follows that $|G|\le460w$ and $|C|\le500w$ there. Choose one such point $x$ in the first $1000/w$ of $I$ and one $y$ in the last $1000/w$. In particular $w(y-x)\ge998000$.
+
+\tagline{The interval between them.} Let $R=F^2+G^2$ and $B=\max_{[x,y]}\sqrt R$. Then $R'=2(aG-bF)$, so $|R'|\le4w^2B$ there. From $R(x)\le(500w)^2$ it follows that
+\[
+              B^2\le(500w)^2+4\cdot10^6 wB,\qquad B\le10^7w .
+\]
+We only use this bound on the chosen interval. In particular there was no need to assume an upper bound on the radius anywhere on the profile.
+
+The purpose of (6) is twofold. It gives the controlled points, and its lower bound will retain the effect of the $u$ term in the angular current even at zeros of the curvature.
+\audit{Angular}{Orbit.point, Orbit.inner\_bound}
+\newpage
+\section{Contradiction by angular drift}
+Use reversal on page 4 if necessary, so that $b=w^2$. All previous choices may be made for this orientation. Consider
+\[
+                    V=C+10^{17}D-U/3 .
+\]
+At the two points $x,y$ we have $|V|\le520w$ by (5), (6) and $|C|\le500w$. Everywhere between them
+\[
+ FG\le10^{17}F^2+w^2/1000,
+\]
+since $|G|\le10^7 w$. Hence
+\[
+\begin{aligned}
+ V' &=-w^2u+FG+10^{17}(au-F^2)-U'/3\\
+ &\le w^2/1000+10^{17}a-w^2/12-F^2/3\\
+ &\le -w^2/16 .
+\end{aligned}
+\]
+The positive multiple of $D$ absorbs the mixed load. The term $-U/3$ cancels the remaining dependence on $u$. Comparing values at the two ends now gives
+\[
+               w(y-x)\le16\cdot1040 < 20000 ,
+\]
+contradicting the separation on page 5.
+
+Thus $|b|\le10^{128}a$ in the peak-stress normalization. Since both coefficients changed by the same positive factor, the result holds at every scale.
+
+\tagline{Verification.} Five new Lean modules contain the differential identities, the estimates and the return to actual plane curves. The theorem on periodic supports uses the equations for $k,v,F,G$ alone. The geometric conclusion uses earlier results to remove translation, obtain positivity of dilation, identify the constant-curvature case, and obtain a curvature zero in the other case. The exclusion argument itself only requires nonconstant curvature, periodicity and nonnegative dilation.
+
+The argument bounds rotation relative to dilation. It leaves open which values within the allowed range occur and how to enumerate all profiles at each value.
+\audit{Angular}{Orbit.decreases, Orbit.impossible}
+
+\end{document}

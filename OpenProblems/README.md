@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**全局旋转率估计。** 除圆及其多重覆盖外，每条闭合自相似解的角速度绝对值至多为膨胀率的 $10^{128}$ 倍。这个常数很粗，但与长度、曲率、转数和自交次数都无关。证明使用周期导数恒等式和最大值原理。[中文说明](SolitonClassification/Research/Pitch/README.zh.md) · [六页证明](SolitonClassification/Research/Pitch/Pitch.tex) · [主定理](SolitonClassification/SolitonClassification/Pitch/Theorem.lean)
+
 **只看位置就能认出双扭线。** 归一化闭合自相似解在一次整体旋转后，只要每个点都足够靠近标准双扭线，就只能是双扭线或它的多重覆盖。无需选取参数对应，无需长度或曲率上界。证明在一个二次函数的最大点同时检查正反两个方向的转角。[中文说明](SolitonClassification/Research/ImageRigidity/README.zh.md) · [八页证明](SolitonClassification/Research/ImageRigidity/ImageRigidity.tex) · [等价定理](SolitonClassification/SolitonClassification/ImageRigidity/Theorem.lean)
 
 **双扭线附近的分类。** 在统一的支撑数据邻域内，所有完整自相似解的旋转率为零。一对弧段的切线转角 $\alpha$ 决定形状，$\alpha/(2\pi)$ 的既约分母决定最少闭合对数。无理数对应不闭合的解。一个正积分同时给出旋转障碍和转角的变化，无需对返回矩阵做区间积分。[中文说明](SolitonClassification/Research/HillReturn/README.zh.md) · [证明](SolitonClassification/Research/HillReturn/HillReturn.tex) · [主定理](SolitonClassification/SolitonClassification/HillReturn/Theorem.lean)
