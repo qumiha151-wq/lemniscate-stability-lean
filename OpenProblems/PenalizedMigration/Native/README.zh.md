@@ -1,5 +1,7 @@
 # 正长度惩罚下的闭曲线迁移
 
+**另有一份只用标准公理的完整证明。** 见[新的 Lean 入口与复算说明](../KernelReplay/README.zh.md)。下文记录原先采用原生判定的版本。
+
 **一个邻域内全部形状共用缩放阈值。** 对任意有界惩罚范围，邻域内所有曲线的充分小正比例缩放都能整体迁移。邻域可以在选定惩罚范围之前固定。[正惩罚邻域定理](PenalizedOpenVerified.lean) · [证明及复算](../Research/OpenMigration/README.zh.md)
 
 [最终定理](PenalizedVerified.lean) · [解析传递证明](../Research/ParameterTransfer.zh.md) · [解的精确定义](../PenalizedMigration/ChargeProof.lean) · [公理审计](../Research/ParameterVerification.json)

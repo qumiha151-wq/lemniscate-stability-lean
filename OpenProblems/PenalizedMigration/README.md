@@ -1,5 +1,7 @@
 # Whole-curve migration for every positive length penalty
 
+[Full proof using standard Lean axioms](KernelReplay/Penalized.lean) · [Reproduction](KernelReplay/README.zh.md). The finite verification is shared with the free reference orbit. Earlier files under Native document the original evaluation method.
+
 [Open set of initial shapes](Native/PenalizedOpenVerified.lean) · [Geometric criterion and proof](Research/OpenMigration/MigrationOpen.tex) · [Verification instructions](Research/OpenMigration/README.zh.md)
 
 A single neighbourhood in the $C^4$ topology on smooth periodic maps works for every bounded range of length penalties. For each such range, one scale cutoff works for every shape in the neighbourhood. The separate [free-flow statement](../Migration/Native/FreeOpenVerified.lean) uses the original scale. Both results use the same free trajectory as the theorem below.
