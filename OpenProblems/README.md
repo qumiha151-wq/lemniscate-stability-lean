@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**判断是否趋圆的六个等价条件。** 若从某时刻起，每个时刻都满足 $\min k\ge-7r/8$ 或 $\max k\le 7r/8$ 中至少一个条件，其中 $r$ 是当时的曲率均方根，则曲线按自然尺度缩小后趋向以固定原点为圆心的单位圆。若不趋圆，同时越过两个阈值的时刻在 $d\tau=r^4dt$ 下有正的占比下界。零转数时下界为 $59/8251$。还有只看能量的判据和精确耗散极限。[中文导读](LengthGrowth/Research/Threshold/README.zh.md) · [英文证明](LengthGrowth/Research/Threshold/Roundness.tex) · [Lean 总定理](LengthGrowth/LengthGrowth/Threshold/Theorem.lean)
+
 **非圆自相似解必须同时大幅向两侧弯曲。** 令 $R$ 为曲率均方根。若整条曲线满足 $k\ge-7R/8$ 或 $k\le7R/8$，则只能是圆的某次覆盖。非圆解的曲率振幅严格大于 $7(1+59/32768)R/4$。两个平方和一个自由尺度给出证明，允许任意旋转、自交与转数。这个判据没有枚举全部非圆解。[中文导读](SolitonClassification/Research/Threshold/README.zh.md) · [四页证明](SolitonClassification/Research/Threshold/Excursions.tex) · [Lean 定理](SolitonClassification/SolitonClassification/Threshold/Curves.lean)
 
 **一个角度给出弹性力的单侧下界。** 设总转角 $K\ne0$。长度为 $L$ 的闭曲线满足 $\int |F|\,ds\ge |K|^3/(2L^2)$，$\int F^2\,ds\ge K^6/(4L^5)$。多重覆盖的圆恰好取等。比较曲率导数和一个角度的绝对值，还得到带余项的单侧估计和比较两个时刻长度的公式。105 个模块已通过 Lean 内核重放。[中文导读](LengthGrowth/Research/Turning/README.zh.md) · [五页证明](LengthGrowth/Research/Turning/Turning.tex) · [曲线与流](LengthGrowth/LengthGrowth/Turning/Evolution.lean)

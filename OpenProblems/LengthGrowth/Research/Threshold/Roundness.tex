@@ -1,0 +1,574 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Circular asymptotics and curvature excursions in the free elastic flow}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace LONG TIME}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Circular asymptotics and curvature excursions}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/Threshold/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\linespread{1.26}
+\newcommand{\prior}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/#1.lean}{#2}}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Circular asymptotics and curvature\\excursions in the free elastic flow\par}
+\vspace{7pt}
+{\large\color{teal}A criterion that allows inflections and arbitrary winding\par}
+
+Let $X(t,u)$ be an all-time smooth closed planar immersion moving by
+$X_t=-FN$ in material coordinates. With arclength $s$, tangent $T$,
+left normal $N=JT$ and $T_s=kN$, set
+\[
+ F=k_{ss}+k^3/2,\quad E=\tfrac12\int k^2\ds,\quad
+ D=\int F^2\ds,\quad K=\int k\ds=2\pi n .
+\]
+The length is $L$. All integrals count multiplicity.
+Write $U=2EL$, $r=\sqrt{U}/L$, $m=K/L$, $\delta=U-K^2$ and
+\[
+              B_n=K^2+8\pi+12\sqrt{1+16n^2}.
+\]
+
+\tagline{Theorem 1}The following six conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item $U\to K^2$.
+\item $n\ne0$ and $U\le B_n$ at some time, including possibly $t=0$.
+\item $n\ne0$ and $\limsup_{t\to\infty}32tE^4<B_n^2$.
+\item $32tE^4\to K^4$.
+\item At each sufficiently late time, at least one of the inequalities
+\[
+                    \min k\ge-7r/8,\qquad \max k\le 7r/8
+\]
+holds. The choice can change with time.
+\item The curvature eventually has a strict, fixed sign everywhere.
+\end{enumerate}
+Under any of these conditions, $K\ne0$ and
+\[
+  \frac{L^4}t\to2K^4,\quad L^5D\to K^6/4,\qquad
+  \sup_u\left|\frac{|X(t,u)|^4}t-2\right|\to0.
+\]
+The origin is fixed. We also prove uniform convergence of $Lk$ to $K$
+and of $L^2k_s$ to zero, and a vanishing squared velocity error.
+
+\audit{Theorem}{Dynamics.criteria\quad Dynamics.circular}
+\newpage
+\section{What happens on the other branch}
+A time $t>0$ is called a two-sided excursion time if there are two
+points on the same slice with
+\[
+               k(p)<-7r/8,\qquad k(q)>7r/8 .
+\]
+Denote the open set of these times by $\mathcal A$. The natural
+dimensionless time and its restriction to $\mathcal A$ are
+\[
+  \tau(t)=\int_0^t r^4\dd u,\qquad
+  W(t)=\int_{(0,t]\cap\mathcal A} r^4\dd u .
+\]
+Put $\eta=59/32768$ and
+$b_n=(\eta/2)(1-K^2/B_n)>0$.
+
+\tagline{Theorem 2}For every flow $\tau(t)\to\infty$. If the conditions
+of Theorem 1 fail, then
+\[
+ (1/8+b_n)W(t)\ \ge\ b_n\tau(t)+\log\frac{U(t)}{U(0)}.             \tag{1}
+\]
+Consequently
+\[
+ \liminf_{t\to\infty}\frac{W(t)}{\tau(t)}
+          \ \ge\ \frac{b_n}{1/8+b_n}>0 .
+\]
+At zero winding this conclusion is unconditional and the fraction is
+$59/8251$. At nonzero winding the same alternative requires
+\[
+ U(t)>B_n\quad\text{for every }t,\qquad
+ \limsup_{t\to\infty}32tE^4\ge B_n^2.
+\]
+The density here is measured in $\tau$. The result does not prescribe
+the fraction of ordinary time or assert that each individual slice
+has both excursions.
+
+\tagline{Context}The question of a different length growth rate in
+\href{https://arxiv.org/abs/2404.12619}{Miura and Wheeler, \S1.2}
+is addressed by a
+\prior{Barrier/Theorem}{separate construction} in this project.
+The present result instead explains how departures from circular
+asymptotics force repeated curvature excursions. The proof uses
+two scale comparisons, a signed one-dimensional inequality, and a
+differentiation principle.
+\audit{Excursions}{Dynamics.accounting\quad Dynamics.density\quad Dynamics.zero\_share}
+\newpage
+\section{The one-sided inequality}
+The key estimate is independent of the flow. Let $x$ be a periodic
+$C^2$ function, $v=x_s$, $y=2v_s+x^3$ and $a>0$. If $x\ge-7a/8$,
+then
+\[
+ \int (y^2-a^2xy-a^4x^2+a^6)\ds
+                   \ \ge\ \eta a^4\int(x-a)^2\ds .                \tag{2}
+\]
+To see this, first take $z=x+7a/8>0$. Set $w=v^2/z$ and
+\[
+\begin{aligned}
+ p&=(x-a)(7x^2/2+37ax/8+15a^2/8),\\
+ Q&=-5x^2/8+19ax/32+9a^2/8,\\
+ H&=(p-4x^3+2a^2x)v-2v^3/(3z).
+\end{aligned}
+\]
+Add $H_s$ to the integrand on the left. The result is
+\[
+\begin{aligned}
+ &\left(2v_s+\tfrac p4-\tfrac w2\right)^2
+   +\tfrac5{12}\left(w+\tfrac65(x-a)Q\right)^2\\
+ &\quad+(x-a)^2\!\left[\eta a^4+az\!
+ \left(\tfrac{61a^2}{4096}+\tfrac{az}{2560}
+                +\tfrac{27}{64}(z-3a/4)^2\right)\right].
+\end{aligned}
+\]
+The cubic derivative correction supplies a positive multiple of $w^2$.
+Integrate around the period. In the borderline case let a larger
+scale decrease to $a$ after integrating.
+
+\tagline{Application}In the flow $E'=-D$ and $L'=\int kF\ds$.
+At a time outside $\mathcal A$ take $a=r$ and $x=k$ or $x=-k$.
+Then $y=\pm2F$ with matching sign. Multiplication by $L$ makes the
+left side of (2) exactly $-2U'$. Since
+$L\int(k-m)^2\ds=\delta$, the right side is at least $\eta r^4\delta$.
+Thus
+\[
+                  U'\le -\tfrac{\eta}{2}r^4\delta .                 \tag{3}
+\]
+In particular a nonminimal slice with $U'\ge0$ must already have
+both excursions. Only the two signs at that single time matter.
+\audit{Balance}{Dynamics.decrease\quad Dynamics.strict}
+\newpage
+\section{Two differential comparisons}
+The turning $K$ is constant. Cauchy--Schwarz gives $U\ge K^2$.
+Applying periodic Wirtinger to $T$ gives $U\ge4\pi^2$. Define
+\[
+ S=L^4 U^4,\qquad P=L^4/U^4=(2E)^{-4}.
+\]
+These two quantities satisfy
+\[
+ S'\le2U^6,\qquad P'=\frac{8L^5D}{U^5}\ge
+       \max\!\left\{\frac{8\pi^2}{U^3},\frac{2K^6}{U^5}\right\}.     \tag{4}
+\]
+Indeed $S'=8L^5U^3(r^2L'-D)$. Expanding the nonnegative integral
+of $(F-r^2k/2)^2$ proves the first inequality. The stress
+$k_sN+\tfrac12k^2T$ has derivative $FN$, so integration against
+$X-\bar X$ gives $-E$, with $\bar X$ the arclength mean. Thus
+$E^2\le DL^3/(4\pi^2)$ by Wirtinger.
+
+\tagline{The winding bound}Here is a short proof of $D\ge K^6/(4L^5)$.
+Orient the curve with $m>0$, the zero case being immediate.
+Put $v=k_s$, $A=k^2+m^2$, $H=A^2+4v^2$, $b=3m^2/2$ and
+$\phi=b\arctan(2v/A)$. Keep the one of $v,\phi$ smaller in absolute
+value, retaining its sign. This is a periodic Lipschitz function.
+For $v\ne0$,
+\[
+             2bA/H\le\phi/v\le2b/A .
+\]
+These bounds follow by integrating the derivative of arctangent.
+On the linear branch $A\le2b$ and
+$v_s=F-bk+m^3-(k-m)^2(k+2m)/2\le F_+-bk+m^3$.
+On the other branch $2bA\le H$ and
+\[
+ \phi_s=(2bA/H)F-bk+bm^2 kA/H\le F_+-bk+m^3 .
+\]
+For $k>0$ use $2mk\le A$. On the zero set of $v$, its derivative
+vanishes almost everywhere, and $F_+-bk+m^3\ge0$ there.
+Integrating gives $\int F_+\ds\ge Lm^3/2$ and the required bound.
+The \prior{Turning/Estimate}{signed-turn proof} also gives a remainder.
+\audit{Length}{Dynamics.lower\_turn\quad Dynamics.limit\_of\_product}
+\newpage
+\section{Pinching, the length law and the time budget}
+Since $r^4S=U^6$, (4) gives $(\log S)'\le 2r^4$. On any interval
+without two-sided excursions, (3) shows that both $U$ and
+$\delta S^{\eta/4}$ are nonincreasing. This does not require a consistent
+choice of sign in (2). On an entire tail it makes $U$ bounded.
+Then (4) forces at least linear growth of $P$, and
+$S=U^8P\ge (4\pi^2)^8 P\to\infty$. It follows that $\delta\to0$.
+
+\tagline{The length law}Suppose only $U\to K^2$. Necessarily $K\ne0$.
+From the bounds on $S'$ and $P'$,
+\[
+      \limsup S/t\le2K^{12},\qquad \liminf P/t\ge2/K^4 .
+\]
+For instance compare $S'$ with any constant larger than its eventual
+upper bound and integrate from a fixed late time. Now
+$L^4=S/U^4=PU^4$, giving $L^4/t\to2K^4$. In particular
+$P/t\to2/K^4$ and $32tE^4=2t/P\to K^4$.
+
+\tagline{Intrinsic time always diverges}For every flow,
+$S(t)\le S(0)e^{2\tau(t)}$. If $U\ge B>0$ on $(0,t)$, then
+\[
+ (e^{2\tau})'=2U^6 e^{2\tau}/S\ge 2B^6/S(0),
+ \qquad e^{2\tau(t)}\ge1+2B^6 t/S(0).                              \tag{5}
+\]
+Take $B=4\pi^2$. This comparison is an equality on the once-covered
+circle.
+
+\tagline{A bound valid at every time}Cauchy--Schwarz gives
+$|L'|^2\le2ED$. Completing the square in $\sqrt D$ gives
+\[
+ UU'=2U(EL'-LD)\le 2E^4,\qquad
+                    (\log U)'\le r^4/8 .                            \tag{6}
+\]
+Equations (3) and (6) give opposite bounds at different times.
+The energy threshold on the next page will make the negative bound
+uniform on the noncircular branch.
+\audit{Excursions}{Dynamics.clock\_bound\quad Dynamics.charge\_upper}
+\newpage
+\section{Transferring a sharp energy coefficient}
+The following estimate holds on finite intervals. It uses just the
+energy identity and $|L'|^2\le 2ED$. Suppose $B>0$, $0<s\le t$ and
+\[
+                     32u E(u)^4\le B^2 \quad(s\le u\le t).
+\]
+Then
+\[
+                     U(t)\le B+2E(t)L(s).                            \tag{7}
+\]
+Indeed set $Y(u)=(2u/B^2)^{1/4}$, so that $2EY\le1$.
+Young's inequality gives
+\[
+ L'\le \frac{BD}{4E^2}+\frac{2E^3}B,\qquad
+ \left(L-\frac B{4E}\right)'\le\frac{1}{4BY^3}
+          =\frac B2\,Y'.
+\]
+Integrate and multiply by $2E(t)$ to get (7). Hence if the upper limit
+of $32tE^4$ is at most $B^2$, the upper limit of $U$ is at most $B$.
+Apply (7) first with any larger constant. Equality in the limiting
+coefficient occurs on circles. In particular every flow satisfies
+$\limsup 32tE^4\ge(4\pi^2)^2$.
+
+\tagline{One earlier input}We use the
+\prior{ActualFlow/NashPhysicalGap}{periodic moment inequality} proved
+in this project. For $n\ne0$ and $0<\delta\le B_n-K^2$ it gives
+\[
+                  L^4(LD-EL')\ge K^4\delta/1000 .
+\]
+It follows that the sublevel $U\le B_n$ is forward invariant. On it,
+$U\le3K^2$, so $U'\le-r^4\delta/4500$, also at $\delta=0$ by
+minimality at positive times. By (5), $\delta\to0$. The formal
+proof invokes \prior{ActualFlow/NashSharp}{the integrated estimate}
+on a flow restarted at the chosen slice.
+
+Thus condition 3 forces 2, and 2 forces 1. We have proved
+$1\Rightarrow4$, and 4 forces $K\ne0$ by the universal lower bound,
+hence 3. This establishes the equivalences involving energy.
+\audit{Energy}{Dynamics.scale\_transfer\quad Dynamics.light\_iff}
+\newpage
+\section{Taking a derivative of the energy asymptote}
+We need a pointwise limit for $D=-E'$. Differentiating an asymptotic
+formula directly would be unjustified. We first record a real-variable
+principle.
+
+\tagline{Lemma}Let $p>0$ be differentiable with $p'\ge0$ on $(0,\infty)$
+and $p(t)/t\to A>0$. Suppose $h$ is strictly increasing on
+$[0,\infty)$ and continuous at $A$. If
+\[
+                     h(p')-C\log p
+\]
+is nonincreasing for some $C\ge0$, then $p'(t)\to A$.
+
+\tagline{Proof}Fix $d>1$. Put
+$q=(p(dt)-p(t))/(dt-t)$ and $c=C\log(p(dt)/p(t))$.
+The mean value theorem and monotonicity give
+\[
+        h(q)-c\le h(p'(t)),\qquad h(p'(dt))\le h(q)+c .
+\]
+As $t\to\infty$, $q\to A$ and $c\to C\log d$. Let $d\downarrow1$.
+The two bounds force $h(p')\to h(A)$. Strict increase gives the
+claim by testing values on either side of $A$.\hfill$\square$
+
+\tagline{The monotone expression}The
+\prior{ActualFlow/ActualForceDissipation}{force variation estimate}
+proved directly from the flow equation gives
+\[
+ D'\le \left[2500000(ED)^{2/3}+32E^{1/4}D^{3/4}\right]D
+       \le 2500032(E^5+D)D/E .
+\]
+For the last step divide by $E^4$ in the brackets and use
+$x^\alpha\le1+x$ for $x=D/E^5$ and $0\le\alpha\le1$.
+Since $P'=D/(4E^5)$,
+\[
+ \big[\log(1+4P')\big]'=
+ \frac{ED'+5D^2}{E(E^5+D)}
+ \le 2500037\,D/E\le625010\,(\log P)' .
+\]
+The size of this constant has no effect on the limit. Applying the
+lemma to $P/t\to2/K^4$ yields $P'\to2/K^4$. Thus $L^5D=P'U^5/8$
+tends to $K^6/4$ at all times, with no subsequence extraction.
+\audit{Density}{Density.differentiation\quad Dynamics.dissipation\_limit}
+\newpage
+\section{Recovering curvature and normal velocity}
+Assume $U\to K^2$. We use the
+\prior{StressCoercivity}{stress bound}
+$\sup |k|^6\le 16777216 ED$ from the project. The preceding limits
+therefore give a fixed $M$ with $|Lk|\le M$ and $|K|\le M$ on a tail.
+Define the scaled error
+\[
+ \mathcal D=L^5\int\left[k_{ss}^2+(F-m^3/2)^2\right]\ds .
+\]
+We claim that
+\[
+ \mathcal D\le3(L^5D-K^6/4)+9M^4\delta .                             \tag{8}
+\]
+Both terms on the right tend to zero.
+
+\tagline{Proof}Write $v=k_{ss}$, $g=(k^3-m^3)/2$. As $F-m^3/2=v+g$,
+\[
+              v^2+(v+g)^2\le 3(v+g)^2+2g^2.
+\]
+The difference is $(v+2g)^2$. Expand $3(F-m^3/2)^2$ and use
+\[
+  k^3-m^3=3m^2(k-m)+(k-m)^2(k+2m).
+\]
+The integrals of $v$ and $k-m$ vanish. The remaining errors
+$2g^2$ and $-\tfrac32m^3(k-m)^2(k+2m)$ are each bounded above
+by $\tfrac92(M/L)^4(k-m)^2$. Integration proves (8).
+
+\tagline{An elementary oscillation bound}A periodic differentiable
+function with continuous derivative has oscillation at most half
+its total variation. A maximum and a minimum can be joined in
+both directions. Applying this to $k_s$ and then to $k$ yields
+\[
+ 2\|L^2 k_s\|_\infty\le\sqrt{\mathcal D},\qquad
+ 4\|Lk-K\|_\infty\le\sqrt{\mathcal D}.
+\]
+Here $\int k_s\ds=0$ and Cauchy--Schwarz bounds $\int|k_{ss}|\ds$.
+In particular the strict sign of $K$ eventually holds everywhere.
+This proves $1\Rightarrow6$, and $6\Rightarrow5$ is immediate.
+Section 4 proved $5\Rightarrow1$.
+\audit{Curvature}{Shape.scaled\_recover\quad Dynamics.uniform\_limit}
+\newpage
+\section{Geometry of a single slice}
+Identify the plane with $\mathbb C$. On any arclength slice define
+\[
+ T_*(s)=e^{\ii ms}T(0),\qquad
+ X_*(s)=X(0)+T(0)\frac{e^{\ii ms}-1}{\ii m}\qquad (K\ne0).
+\]
+The second curve traverses a circle $|n|$ times. Both the marked point
+and its tangent agree initially. The following estimates are independent
+of the dynamics,
+\[
+ \sup_{0\le s\le L}|T(s)-T_*(s)|\le\tfrac12\sqrt\delta,\qquad
+ \sup_{0\le s\le L}|X(s)-X_*(s)|\le\tfrac L4\sqrt\delta.              \tag{9}
+\]
+To prove them, consider $G(s)=e^{-\ii ms}T(s)$. It closes since
+$mL=K=2\pi n$, and $|G_s|=|k-m|$. Either of the arcs joining
+$G(0)$ to $G(s)$ bounds the chord, so that twice the chord is
+bounded by the full length. This proves the first estimate using
+$\int|k-m|\ds\le\sqrt\delta$. Apply the same observation to
+$X-X_*$ to prove the second.
+
+\tagline{Higher derivatives}Use normalized arclength $x=s/L$ and
+position $Y(x)=X(Lx)/L$. Then
+\[
+ Y_x=T,\qquad Y_{xx}=LkN,\qquad
+ Y_{xxx}=L^2 k_s N-(Lk)^2T .
+\]
+Equations (8) and (9) give convergence through order three to the
+comparison circles. A rotation aligning $T(0)$ fixes the phase.
+This statement about derivatives follows directly from the displayed
+uniform estimates. It does not address convergence in all higher norms.
+
+\tagline{Removing the translation}There is an even simpler quantity
+for this question,
+\[
+              Z=KX+LN,\qquad Z_s=(K-Lk)T .
+\]
+The vector $Z/K$ is the center predicted by the circle fitted at
+the chosen point. Its variation along a slice is at most
+$L\sqrt\delta/|K|$. To locate it in the ambient plane it suffices
+to control one suitable average.
+\audit{Comparison}{Shape.tangent\_est\quad Shape.position\_est}
+\newpage
+\section{Why a fixed origin works}
+Use the first moment of signed curvature, $M_1(t)=\int X k\ds$.
+For any spatially constant $a$, the evolution equation gives
+\[
+                    M_1'=-2\int k(F-a)N\ds .                       \tag{10}
+\]
+Indeed, write $g=|X_u|$ in material coordinates. Under the normal
+velocity $-FN$, put $\beta=-F_s$. Then $(kg)_t=\beta_u$.
+The product rule gives
+\[
+ (Xkg)_t=\partial_u\{X\beta+(F-2a)T\}-2k(F-a)Ng.
+\]
+The boundary term vanishes over a period. This computation works
+componentwise for every fixed real linear functional.
+
+\tagline{The drift}Set $a=m^3/2$. Cauchy--Schwarz and (8) now yield
+$L^3|M_1'|\le2\sqrt{U\mathcal D}\to0$.
+Since $L^4/t\to2K^4>0$, we have $M_1'=o(t^{-3/4})$, whence
+$M_1=o(t^{1/4})=o(L)$ by integration on a tail. No convergence
+of the unscaled vector $M_1$ is needed.
+
+\tagline{A signed average}Periodicity gives $\int kN\ds=0$.
+For every $s$,
+\[
+\begin{aligned}
+  K(M_1-Z(s))&=\int (Z(v)-Z(s))k(v)\dd v,\\
+  |K|\,|M_1-Z(s)|&\le L\sqrt\delta\int |k|\ds
+                         \le L\sqrt{\delta U}.
+\end{aligned}
+\]
+It follows that $\sup_s |KX+LN|/L\to0$. This is uniform also in
+material labels. Taking norms gives $|K|\,|X|/L\to1$ uniformly,
+so $|X|^4/t\to2$. A fixed translation of the origin changes $Z$
+by a bounded vector and preserves this conclusion.
+
+Under the natural dilation by $(2t)^{-1/4}$ the limiting image is
+the unit circle. The proof allows center drift of smaller order
+than $t^{1/4}$.
+\audit{Center}{Center.mark\_bound\quad Center.fixed\_limit\quad Center.fourth\_power}
+\newpage
+\section{Counting time on the complementary branch}
+Suppose $U$ does not tend to $K^2$. If $K\ne0$ then the one-slice
+criterion gives $U>B_n$ everywhere. If $K=0$ then $\delta=U$.
+In either case
+\[
+                \frac{\delta}{U}\ge 1-\frac{K^2}{B_n}.
+\]
+Outside $\mathcal A$, (3) therefore gives
+$(\log U)'\le -b_n r^4$. Inside $\mathcal A$ use (6). The two
+statements combine to give
+\[
+       (\log U)' + b_n r^4
+         \ \le\ (1/8+b_n)\,\mathbf 1_{\mathcal A}\,r^4.
+\]
+The two strict witnesses defining $\mathcal A$ persist for nearby
+times by continuity in material coordinates. Thus $\mathcal A$
+is open and its indicator is measurable. Integration proves (1).
+The endpoint $t=0$ only needs continuity and integrability of the
+displayed rates.
+
+Because $U\ge4\pi^2$ and $\tau\to\infty$, division by $\tau$ gives
+the stated lower density, and $W\to\infty$. For $K=0$ one has
+$b_0=59/65536$ and
+\[
+                      \frac{b_0}{1/8+b_0}=\frac{59}{8251}.
+\]
+When $K\ne0$, failure of condition 3 further gives the claimed
+lower bound on the upper energy coefficient. This proves Theorem 2.
+\hfill$\square$
+
+\tagline{Formal scope}The statements in
+\file{Theorem}{Dynamics.criteria} and \file{Theorem}{Dynamics.other}
+use eventual inequalities for the upper and lower limits.
+The sublevel and energy criteria, errors in curvature and force,
+position relative to the fixed origin, and actual weighted time
+integrals are all checked in Lean. The project includes its
+\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/Threshold/verification.json}{dependency and replay record}.
+The argument concerns all-time smooth solutions. It does not give
+a classification of limit shapes on the second branch.
+\audit{Excursions}{Dynamics.proportion\quad Dynamics.excursions\_diverge}
+\newpage
+\section*{Appendix A\quad A curvature bound by one square}
+Here is a paper derivation of the auxiliary bounds behind Section 6.
+It uses the periodic correction from the project's
+\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/Migration/Research/Stress/Stress.tex}{stress note}. The shorter estimate below suffices.
+Put $M=\max|k|$ and $j=k_s$. We claim that
+\[
+                  M^3\le6EM/L+4\sqrt{ED}.
+\]
+For $c>0$ take $a=2c(c+1/L)$ and
+\[
+       H=j^2+k^4/4+ak^2,\qquad R=(1+Lc)kj .
+\]
+Since $H_s=2j(F+ak)$, comparison along both paths around the
+parameter circle gives
+$H(x)-H(y)\le\int|j(F+ak)|\ds$. Average in $y$ and subtract
+the integral of $R_s$. This gives
+\[
+ LH(x)\le \int\!\left[H+L\{cj^2+(F+ak)^2/(4c)\}-R_s\right]\ds .
+\]
+Both the $j^2$ and $kF$ terms cancel. Use $k^4\le M^2 k^2$
+and take $|k(x)|=M$ to get
+\[
+ L(M^4/4+aM^2)\le LD/(4c)+[(3/2+Lc)M^2+(3+Lc)a]E .
+\]
+If $LM^2\ge(3+Lc)E$, the $a$ terms may be dropped. Otherwise
+$LM^2<(6+4Lc)E$ already. Either way,
+\[
+                4LEM^2c^2-M(LM^3-6EM)c+LD\ge0 .
+\]
+If $LM^3>6EM$, this also holds for $c\le0$ and the discriminant
+is nonpositive. This proves the claim.
+
+By (4), $4\pi^2 E^2\le L^3D$, so $6E/L\le2(ED)^{1/3}$.
+With $z=M/(ED)^{1/6}$ we get $z^3\le2z+4$, hence $z\le2$.
+This proves $M^6\le64ED$. The flow project uses the weaker
+\prior{StressCoercivity}{formal estimate} $M^6\le16777216 ED$,
+which is also enough. The argument in the stress note gives $24ED$
+with one more inequality.
+\audit{Curvature}{Dynamics.bounded\_peak}
+\newpage
+\section*{Appendix B\quad The dissipation estimate}
+Let $j=k_s$, $l=k_{ss}$, $p=F_s$, $q=F_{ss}$, $M=\max|k|$
+and $S_1=\max|j|$. The metric derivative is
+$\partial_t(\mathrm ds)=kF\mathrm ds$, hence
+$[\partial_t,\partial_s]=-kF\partial_s$ and $k_t=-q-k^2F$.
+These identities give $E'=-D$ after two integrations by parts.
+Differentiating $F$ gives
+\[
+       F_t=(\partial_s^2+3k^2/2)k_t-\partial_s(kFj)-kFl .
+\]
+After integration by parts $D'$ is the integral of
+\[
+       A=(2q+3k^2F)(-q-k^2F)+2pkFj-2kF^2l+kF^3.
+\]
+Set $B=(12M^2-5k^2)Fp-kF^2j$. Expanding and using $F=l+k^3/2$
+gives the following identity with nonnegative right side,
+\[
+\begin{aligned}
+ &(36M^4+8S_1^2)F^2-A-q^2+B_s\\
+ &=(q+6M^2F)^2+7(kp-jF)^2+12(M^2-k^2)p^2\\
+ &\hspace{18mm}+8(S_1^2-j^2)F^2+\tfrac52 k^4F^2 .
+\end{aligned}
+\]
+Consequently $D'+\int q^2\ds\le(36M^4+8S_1^2)D$.
+
+To estimate $S_1$, compare $j^2+k^4/4$ with its value at a maximum
+of $|k|$. Its derivative is $2jF$, so the two paths around a period
+give
+\[
+ S_1^2\le M^4/4+\sqrt{D\int j^2\ds},\qquad
+ \int j^2\ds\le M^2E+\sqrt{2ED}.
+\]
+Even the weaker bound $M^6\le2^{24} ED$ gives $M^4\le2^{16}(ED)^{2/3}$
+and $S_1^2\le16416(ED)^{2/3}+4 E^{1/4}D^{3/4}$.
+These prove the estimate used in Section 6. The spatial identity
+and the time variation are checked in
+\prior{ActualFlow/ForceRateSpatial}{ForceRateSpatial} and
+\prior{ActualFlow/ForceDissipationVariation}{ForceDissipationVariation}.
+\audit{Density}{Dynamics.force\_scaled\quad Dynamics.antitone}
+\end{document}

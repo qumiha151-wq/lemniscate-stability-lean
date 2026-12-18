@@ -1,0 +1,136 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={自由弹性流在什么条件下趋圆},pdfsubject={等价判据、固定原点与反复变向}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 长期形状}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}自由弹性流在什么条件下趋圆}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/Threshold/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\head{01\quad 怎样判断}{一条闭曲线会不会越来越圆}
+把一条光滑闭曲线沿自由弹性流演化，允许它自交，也允许它绕很多圈。曲线会越变越大。我们关心的是，按长度缩小后，它的形状会发生什么变化？
+
+以 $L$ 表示长度，$s$ 表示弧长，$k$ 表示有正负号的曲率。完整走一圈，看切线方向转了几圈，得到转数 $n$。令
+\[
+ K=\int k\ds=2\pi n,\qquad E=\tfrac12\int k^2\ds,\qquad U=2EL.
+\]
+把曲线放大时，$L$ 增大，$E$ 减小，两者乘积不变。关键量是
+\[
+            \delta=U-K^2=L\int(k-K/L)^2\ds .
+\]
+它衡量曲率偏离平均值的程度。圆的 $\delta$ 恰好为零。
+
+\note{六种判断方法}令 $B_n=K^2+8\pi+12\sqrt{1+16n^2}$。对全时间光滑的闭曲线自由弹性流，以下六件事等价。
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item $\delta$ 趋于零。
+\item $n\ne0$，并且至少有一个时刻 $U\le B_n$。
+\item $n\ne0$，且 $32tE(t)^4$ 的上极限严格小于 $B_n^2$。
+\item $32tE(t)^4$ 收敛到 $K^4$。
+\item 从某时刻起，每一刻都有 $\min k\ge-7r/8$ 或 $\max k\le7r/8$。这里 $r=\sqrt U/L$ 是曲率均方根。满足条件的一侧允许改变。
+\item 从某时刻起，曲率在整条曲线上始终严格为正，或始终严格为负。
+\end{enumerate}
+例如一次正向或反向绕行时，$B_n$ 约为 $114.09$。只要某时刻测得 $U=110$，就能确定此后会趋圆。测得 $U=120$ 时，仅凭这一次测量还不能下结论。
+\refnote{Theorem}{六种判据和趋圆结论}
+
+\newpage
+\head{02\quad 数学结构}{从同一个偏差量读出曲线形状}
+在某一点上，把一条圆和原曲线的切向量对齐。让这个圆与曲线具有相同的总长度和转数。若 $n\ne0$，它的半径为 $L/|K|$。从起点起分别走过同样的弧长，记两条曲线的切向量为 $T,T_*$，位置为 $X,X_*$。
+\[
+      |T-T_*|\le\frac{\sqrt\delta}{2},\qquad
+      \frac{|X-X_*|}{L}\le\frac{\sqrt\delta}{4}.
+\]
+这两个不等式在单独一个时刻就成立。
+
+\note{为什么有两个二分之一}把 $T$ 按比较圆的角速度反向旋转一遍。它就画出一条闭合的路径，速度是 $|k-K/L|$，总路程不超过 $\sqrt\delta$。从起点走到任一点的直线距离，顺着走和倒着走都要付出。因此距离至多是总路程的一半。这给出第一个估计。两条曲线的位置差也是一条闭合路径，速度就是切向量之差。再用一次同样的道理，就得到第二个估计。
+
+\note{流怎样推动偏差下降}一侧的弯曲没有越过阈值时，两个平方和一个正余项给出
+\[
+             \delta'\le-\frac{59}{65536}\,r^4\delta .
+\]
+这与自相似解的判据共用同一个代数恒等式。把 $r^4$ 积起来，得到自然时间 $\tau(t)=\int_0^t r^4\,\mathrm du$。证明还说明，随着普通时间趋于无穷，$\tau$ 也一定趋于无穷。因而只要最终每一刻都有一侧满足阈值条件，$\delta$ 就会趋于零。
+
+\note{从能量判断}若整个区间 $[s,t]$ 上 $32uE(u)^4\le B^2$，其中 $s>0$、$B>0$，则
+\[
+                   U(t)\le B+2E(t)L(s) .
+\]
+这一步只用能量下降的速度和长度变化率。结合已有的单时刻估计，就得到第一页关于能量上极限的判据。
+\refnote{Energy}{能量系数与单时刻判据}
+
+\newpage
+\head{03\quad 极限是什么}{原点可以事先固定}
+记 $N$ 为左法向量，令 $F=k_{ss}+k^3/2$。曲线按 $-FN$ 运动，能量下降速度为 $D=\int F^2\ds$。一旦满足第一页任一条件，就有
+\[
+       \frac{L^4}{t}\longrightarrow2K^4,\qquad
+       L^5D\longrightarrow K^6/4 .
+\]
+第二个极限对每个充分晚的时刻都给出控制。它需要一个额外证明，因为一般不能把第一个极限直接求导。
+
+\note{一条独立的实函数定理}设正函数 $p$ 可微且 $p'\ge0$。若 $p(t)/t\to A>0$，且存在严格递增、在 $A$ 处连续的函数 $h$ 和常数 $C\ge0$，使
+\[
+                  h(p')-C\log p\quad\text{单调不增},
+\]
+则 $p'(t)\to A$。只要在 $t$ 和 $dt$ 之间用中值定理，再令 $d$ 从大于 1 的一侧趋近 1，就能证明它。这里取 $p=(2E)^{-4}$ 和 $h(x)=\log(1+4x)$。
+
+\note{曲率也变得均匀}把力的误差展开，常数项与圆的值抵消，一次项由平均曲率的定义消失。于是 $Lk$ 一致趋于 $K$，$L^2k_s$ 一致趋于零。配合位置和切向量的估计，按长度归一化、对齐起点的切向后，能控制到三阶导数。
+
+\note{圆心在哪里}考察带符号的曲率一阶矩 $M=\int Xk\ds$。它的导数满足
+\[
+             M'=-2\int k(F-a)N\ds
+\]
+且 $a$ 可任取。代入比较圆的力，得到 $M/L\to0$。再用 $(KX+LN)_s=(K-Lk)T$，就能推出所有点都有 $\|X\|^4/t\to2$，而且误差一致。不用每一刻重选原点。这仍允许圆心以比 $t^{1/4}$ 更慢的速度漂移。
+\refnote{Center}{曲线在固定原点下的位置极限}
+
+\newpage
+\head{04\quad 另一种情形}{两侧的大幅弯曲要占多少时间}
+若第一页的条件都不成立，曲线会反复出现这样的时刻，同一条曲线上有一点曲率低于 $-7r/8$，另有一点高于 $7r/8$。用 $\mathcal A$ 记下这些时刻，令
+\[
+        W(t)=\int_{(0,t]\cap\mathcal A} r^4\,\mathrm du .
+\]
+它记录的是这些时刻占用的自然时间。设
+\[
+       b_n=\frac{59}{65536}\left(1-\frac{K^2}{B_n}\right).
+\]
+我们得到对全部时间都成立的不等式
+\[
+          (1/8+b_n)W(t)\ \ge\
+               b_n\tau(t)+\log\frac{U(t)}{U(0)}.
+\]
+
+\note{为什么必须反复出现}在 $\mathcal A$ 之外，$\log U$ 随自然时间至少以速率 $b_n$ 下降。在 $\mathcal A$ 之内，它至多以速率 $1/8$ 上升。但任意闭曲线的 $U$ 都不能低于 $4\pi^2$，所以它无法一直下降。上式就给出了必须留给 $\mathcal A$ 的那部分时间。
+
+\note{转数为零时}这时根本不可能趋于多重圆，因而一定适用这个估计。代入 $K=0$ 得到
+\[
+       \liminf_{t\to\infty}\frac{W(t)}{\tau(t)}
+             \ \ge\ \frac{59}{8251}\ \approx\ 0.715\% .
+\]
+这个下界衡量自然时间，不能直接解释成普通时间的百分比。它也没有断言每个时刻都出现上述现象。
+
+\note{仍需区分的问题}这个定理给出了趋圆的等价条件，也限制了其他流的行为。它没有把所有非圆情形的极限形状逐一分类。原论文关于长度增长率的存在性问题，在仓库里另有构造与独立的 Lean 核验。
+\refnote{Excursions}{自然时间、实际时刻集合与占比下界}
+\end{document}

@@ -1,5 +1,7 @@
 # 自由弹性流的长度增长
 
+**判断是否趋圆的六个等价条件。** 若从某时刻起，每个时刻都满足 $\min k\ge-7r/8$ 或 $\max k\le 7r/8$ 中至少一个条件，其中 $r$ 是当时的曲率均方根，则曲线按自然尺度缩小后趋向以固定原点为圆心的单位圆。若不趋圆，同时越过两个阈值的时刻在 $d\tau=r^4dt$ 下有正的占比下界。零转数时下界为 $59/8251$。还有只看能量的判据和精确耗散极限。[中文导读](Research/Threshold/README.zh.md) · [英文证明](Research/Threshold/Roundness.tex) · [Lean 总定理](LengthGrowth/Threshold/Theorem.lean)
+
 **一个角度给出弹性力的单侧下界。** 设总转角 $K\ne0$。长度为 $L$ 的闭曲线满足 $\int |F|\,ds\ge |K|^3/(2L^2)$，$\int F^2\,ds\ge K^6/(4L^5)$。多重覆盖的圆恰好取等。比较曲率导数和一个角度的绝对值，还得到带余项的单侧估计和比较两个时刻长度的公式。105 个模块已通过 Lean 内核重放。[中文导读](Research/Turning/README.zh.md) · [五页证明](Research/Turning/Turning.tex) · [曲线与流](LengthGrowth/Turning/Evolution.lean)
 
 **长度多出的对数因子来自反复绕圈。** 按 $t^{1/4}$ 的量级缩小这个例子，直径趋于常数，水平宽度持续振荡，质心始终在原点。按弧长取平均时，位置分布却以 $1/\log t$ 的准确量级趋向单位圆上的均匀分布。切线坐标中的一次抵消给出一阶修正，一个三角形面积证明该修正确实可以随相位变化。[中文导读](Research/Winding/README.zh.md) · [英文证明](Research/Winding/Winding.tex) · [Lean 主定理](LengthGrowth/Winding/Theorem.lean) · [完整核验](LengthGrowth/Winding/AxiomAudit.lean)
