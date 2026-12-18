@@ -1,0 +1,424 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Curvature zeros and low-energy elastic similarities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Turning and dissipation of closed elastic curves}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Turning/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ec}{E_*}
+\newcommand{\fc}{F_*}
+\newcommand{\gc}{G_*}
+\newcommand{\vc}{V_*}
+\newcommand{\ML}{\mathcal M}
+\newcommand{\lem}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/#1.lean}{#2}}
+\linespread{1.15}
+\newcommand{\ep}[2]{\lem{Endpoint/#1}{#2}}
+\newcommand{\qedmark}{\hfill\textcolor{teal}{$\square$}}
+\newcommand{\nr}[1]{\lVert #1\rVert_2}
+\newcommand{\raw}[1]{\lVert #1\rVert_{L^2}}
+\newcommand{\dt}{\,\mathrm dt}
+\begin{document}
+
+{\color{teal}\sffamily\bfseries FREE ELASTIC FLOW\quad / \quad ZERO TURN\par}
+{\fontsize{24}{29}\selectfont\color{ink}\sffamily\bfseries
+Curvature zeros and low-energy\\elastic similarities\par}
+\medskip
+
+Let $X$ be a smooth immersed closed plane curve with arclength period $L$. Use the left unit normal $N=JT$ to its unit tangent $T$. Write
+\[
+ B=\int_0^L k^2\ds,\qquad U=LB,\qquad F=k_{ss}+\tfrac12 k^3 .
+\]
+The energy range in this note is $U\le 36\pi$. We count parameter values, so different visits to one point count separately.
+
+\tagline{Rigidity}Suppose that the signed turn vanishes and that, for some constant vector $V$ and scalars $\alpha,b$,
+\[
+                 F=-(V+\alpha X+bJX)\cdot N .
+\]
+Then $\alpha>0$, $b=0$, and $X$ traverses the Bernoulli lemniscate exactly once. Its two inflections lie at $-V/\alpha$. They are separated by $L/2$, with signed turns $3\pi/2$ and $-3\pi/2$ on the two arcs.
+\begin{center}
+\begin{tikzpicture}[scale=3.35]
+\draw[teal,line width=1.7pt,smooth,domain=0:180,samples=121,variable=\u] plot ({sin(\u)/(1+cos(\u)^2)},{-sin(\u)*cos(\u)/(1+cos(\u)^2)});
+\draw[accent,line width=1.7pt,smooth,domain=180:360,samples=121,variable=\u] plot ({sin(\u)/(1+cos(\u)^2)},{-sin(\u)*cos(\u)/(1+cos(\u)^2)});
+\fill[ink] (0,0) circle (1.3pt);
+\draw[ink!55,line width=.45pt] (0,.035)--(0,.38);
+\node[above,ink] at (0,.385) {\small $X(l)=X(r)$};
+\node[left,accent] at (-1.05,0) {$k<0$};
+\node[right,teal] at (1.05,0) {$k>0$};
+\end{tikzpicture}
+\end{center}
+\sh{Main idea.}The sign pattern follows from an estimate that applies to a single curve without a similarity hypothesis. Closure forces a good mean-square approximation. A local test of the curvature equation then determines the direction of every crossing. These two steps replace a search for symmetries.
+\audit{Theorem}{zero\_turn\_geometry and zero\_turn}
+\newpage
+\section{A geometric test for two inflections}
+For any closed immersion define the dimensionless quantity
+\[
+ \mathcal D=L^4\left(2L\int_0^L F^2\ds-B\int_0^L kF\ds\right).
+\]
+In free flow the length and bending identities give $\mathcal D=-L^4\,dU/dt$.
+
+\tagline{Two-crossing theorem}If $\int k\ds=0$, $U\le36\pi$ and $\mathcal D\le390$, the curvature has precisely two zeros modulo $L$. At those zeros
+\[
+                    (L/2\pi)^2|k_s|>.01.
+\]
+Between them its signs are strictly opposite. In particular the criterion applies even at times of small positive dissipation.
+
+\sh{Why similarities qualify.}Put $Z=V+\alpha X+bJX$ and $G=Z\cdot T$. The two scalar components obey
+\[
+    G_s=\alpha-kF,\qquad F_s=-b+kG .
+\]
+The cancellation that matters is local. Direct differentiation gives
+\[
+ \frac{d}{ds}\left(Fk_s-\tfrac12 k^2G+bk\right)
+       = F^2-\tfrac\alpha2 k^2 .
+\]
+Both primitives are periodic, hence $\int kF=\alpha L$ and $\int F^2=\alpha B/2$. It follows that $\mathcal D=0$, for any angular coefficient or translation.
+
+\sh{End of the rigidity argument.}Given the two-crossing theorem, choose the first zero so that curvature is positive until the second. The hypotheses of the \lem{Paired/Theorem}{two-arc rigidity theorem} are now met. That theorem gives the center, rotation, turning angles and a full one-period parametrization. It is a previously verified dependency of this proof.
+
+We prove the stronger two-crossing statement in the remaining sections. The number $390$ is a convenient lower bound for the dissipation in the exceptional case. No optimality is asserted.
+\audit{Balance}{Physical.identity}
+\newpage
+
+\section{Closure fixes the first harmonic}
+Scale length to $2\pi$, with arclength denoted by $t$. In these units set
+\[
+ \av f=\frac1{2\pi}\int_0^{2\pi} f(t)\dt,\qquad
+ \nr f^2=\av{f^2},\qquad E=\av{k^2}=\frac U{4\pi^2}\le\frac9\pi .
+\]
+The unaveraged norm will be written $\raw f$. The zero-turn condition gives a periodic real angle $\theta$, with $\theta'=k$. Rotate the axes so that $\av\theta=0$. Closure still gives $\av{\cos\theta}=\av{\sin\theta}=0$.
+
+Varying the origin of $t$ rotates the pair of first Fourier coefficients. Choose it so that the first harmonic is $z\cos t$ with $z\le0$. Write $Q=\nr{\theta-z\cos t}$. By closure, $1-\theta^2/2\le\cos\theta$ and the spectral gap after the first harmonic,
+\[
+  2\le z^2/2+Q^2,\qquad z^2/2+4Q^2\le E\le 2.86489 .
+\]
+Hence $-2.4\le z\le-1.85$ and $Q\le.54$.
+
+\tagline{Comparison}Use the angle
+\[
+ \psi=-2.36974\cos t+.09408\cos3t-.00608\cos5t+.00048\cos7t.
+\]
+Set $K=\psi'$, $\eta=\theta-\psi$, $H=\nr\eta$, $P=\nr{\eta'}$ and $x=z+2.36974$. The tail of $\psi$ above frequency one has norm at most $.067$, so
+\[
+             H^2\le x^2/2+(.54+.067)^2\le .56.
+\]
+The four coefficients serve a single purpose. The angle is close to solving the constrained bending equation $\psi''+\lambda\sin\psi=0$ and nearly closes. That makes the energy difference nearly quadratic in $\eta$. We will prove $P<.19$ using only closure and the energy cap on the given curve.
+\audit{Locking}{Fixed.quantitative}
+\newpage
+\section{The near-stationary comparison}
+Use $\lambda=2.184$ and the bounds proved in Section 5,
+\[
+  |\av{\cos\psi}|\le .0001,\qquad
+  |\psi''+\lambda\sin\psi|\le .0055,\qquad
+  \av{K^2}=2.8481312674 .
+\]
+Split $\eta=w+d$, where $w=x\cos t+a\cos2t+b\sin2t$, with $d$ orthogonal to frequencies zero through two. Put $Y=\nr w$ and $D=\nr d$. Parseval gives
+\[
+ H^2=Y^2+D^2,\qquad P^2\ge 4H^2-1.5x^2+5D^2. \tag{1}
+\]
+Expanding $\av{\cos(\psi+\eta)}=0$ with a quadratic remainder yields
+$|\av{\eta\sin\psi}|\le .0001+H^2/2$. Therefore
+\[
+ |\av{\eta\psi''}|\le .0002184+1.092H^2+.0055H .
+\]
+The higher harmonics of $\psi''$ have norm at most $.61$ and frequencies $3,5,7$. Projecting onto the fundamental gives
+\[
+ 1.18487|x|\le .61D+.0002184+1.092H^2+.0055H .
+ \tag{2}
+\]
+Integration by parts now gives the second key estimate
+\[
+ \begin{aligned}
+ P^2&= E-\av{K^2}+2\av{\eta\psi''}\\
+    &\le .0172+2.184H^2+.011H .
+ \end{aligned}\tag{3}
+\]
+Since $H\le.75$, (2) implies $|x|\le.52D+.93H^2+.004$. Completing the square gives $1.5x^2\le5D^2+1.5(H^2+.005)^2$. In (1) and (3), use $.011H\le .055H^2+.00055$. The resulting quadratic in $H^2$ excludes $[.011,.56]$ by its endpoint values. Thus
+\[
+                  H\le .105,\quad H^2\le .011,\quad P\le .206.
+\]
+\audit{Budget}{Errors.small and Errors.close}
+\newpage
+\section{Why the quadratic weight helps}
+The linear Taylor remainder is too costly if we take its absolute value everywhere. We instead retain the factor $\cos\psi$ multiplying $\eta^2$. For the mean-zero error, periodic integration by parts gives
+\[
+ \eta(s)=\av{(t-\pi)\eta'(s+t)},\qquad
+ \|\eta\|_\infty\le(\pi/\sqrt3)P<.4 .
+\]
+Expand the closure equation one order further. The cubic remainder is at most $.4\eta^2/6$. With $W=\av{\cos\psi\,\eta^2}$ this improves (3) to
+\[
+             P^2\le .0172+2.184W+.728\cdot .4H^2+.011H .
+ \tag{4}
+\]
+
+\sh{Frequency shift.}We have $\cos\psi\le .21-.8\cos2t$ by Section 5. Multiplying the first two harmonics by $2\cos2t$ yields
+\[
+  2\cos(2t)w=x\cos t+a+x\cos3t+a\cos4t+b\sin4t .
+\]
+Thus $\av{\cos(2t)w^2}=x^2/4\ge0$. The last three summands have norm $Y$ and only those couple to $d$. Consequently
+\[
+              W\le .21H^2+.8DY+.8D^2 .
+\]
+Returning to (2) with $H\le.105$ gives $|x|\le .52D+.93H^2+.0007$. Squaring and using $H^4\le .011 H^2$ yields
+\[
+ 1.5x^2\le D^2+.05H^2+.0001,\qquad
+ P^2+.0001\ge 3.95H^2+4D^2 .
+\]
+The square $(.69Y-.58D)^2$ now suffices to bound $W$ by $.175(P^2+.0001)$. Substitution in (4) gives
+\[
+       \boxed{\ \nr{k-K}<.19,\qquad \raw{k-K}\le.477\ } .
+\]
+Only the first two frequencies were separated. All higher modes entered through a single norm.
+\audit{Modulation}{Axial.potential}
+\newpage
+
+\section{Verifying the comparison angle}
+We give a short check with integer coefficients. For $C,S$ take cosine polynomials whose nonzero coefficients in units of $10^{-8}$ are given below. Frequencies increase by two across each row.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+ &\multicolumn{5}{c}{Coefficients in ascending order}\\
+\midrule
+$C_{0,2,\ldots,8}$ & $-60$ & $-79814490$ & $16988271$ & $-2742851$ & $396500$\\
+$C_{10,\ldots,16}$ & $-51272$ & $5956$ & $-647$ & $67$ & \\
+$S_{1,3,\ldots,9}$ & $-108535646$ & $38777858$ & $-6966613$ & $1048231$ & $-145643$\\
+$S_{11,13,15}$ & $17644$ & $-1977$ & $209$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+The identity $2\sin jt\cos mt=\sin((j-m)t)+\sin((j+m)t)$ gives two finite sine series. Summing absolute coefficients yields
+\[
+  |C'+KS|\le 2\cdot10^{-6},\qquad |S'-KC|\le4\cdot10^{-6}.
+\]
+For any real $a$ the derivative of the scalar
+\[
+       C\cos(\psi-a)+S\sin(\psi-a)
+\]
+is bounded in absolute value by $6\cdot10^{-6}$. At $\pi/2$ the value is $.99999994\cos a$. By periodicity the distance to such a base point is at most $\pi$. At a fixed $t$ choose $a=\psi(t)$ or $\psi(t)-\pi/2$. This proves
+\[
+              |C-\cos\psi|,\ |S-\sin\psi|\le .00002 .
+\]
+Finally, direct summation gives $C+.8\cos2t\le .209$ and $|\psi''+2.184S|\le .0053$. Together with the constant coefficient of $C$ these are all the pointwise and closure estimates used above. The squared norm of $K$ is half the sum of its four squared coefficients.
+
+This verification uses no numerical integration. The \file{Coefficients}{convolutions} and the \file{Tracking}{frame bounds} use the listed finite decimals as rational numbers.
+\audit{Tracking}{explicit\_reference}
+\newpage
+\section{A test on a short arc}
+From now on all $L^2$ norms use the ordinary integral. Let $0<h\le\pi$, and for a kernel $w$ on $[0,h]$ write
+\[
+ [w,f]_\pm=\int_0^h w(x)\big(f(s+x)\pm f(s-x)\big)\dx .
+\]
+The two half arcs have disjoint interiors. Hence
+\[
+             |[w,f]_\pm|\le
+             \left(2\int_0^h w(x)^2\dx\right)^{1/2}\raw f .
+ \tag{5}
+\]
+We want to estimate a value or a derivative at $s$. Choose a polynomial with $w(h)=w'(h)=0$. Two integrations by parts on each half remove the outer boundary terms. With
+\[
+          q_h(x)=(h-x)^2,\qquad w_h(x)=(h-x)^2(2h+x)
+\]
+this gives
+\[
+ \begin{aligned}
+ 4h f(s)     &=[2,f]_+-[q_h,f'']_+,\\
+ 4h^3 f'(s)  &=[6x,f]_--[w_h,f'']_- .
+ \end{aligned} \tag{6}
+\]
+The first identity averages away the odd terms. The second uses the first moment to single out the derivative. The required kernel integrals are
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$w$ & $2$ & $6x$ & $q_h$ & $w_h$\\
+\midrule
+$2\int_0^h w^2$ & $8h$ & $24h^3$ & $2h^5/5$ & $66h^7/35$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In addition $w_h\ge0$ and $\int_0^h w_h=3h^4/4$. The latter facts let us estimate the nonlinear term on just one side. This will be essential at a zero, where an absolute value estimate loses the sign information.
+
+\begin{center}
+\begin{tikzpicture}[x=2.15cm,y=1.3cm]
+\draw[ink!60] (-1.1,0)--(1.1,0);
+\draw[ink!45] (0,0)--(0,1.22);
+\fill[teal!12] plot[domain=-1:1,samples=101] (\x,{(1-abs(\x))^2}) -- cycle;
+\draw[teal,line width=1pt] plot[domain=-1:1,samples=101] (\x,{(1-abs(\x))^2});
+\node[teal] at (.65,.83) {\small $q_1$};
+\foreach \x/\a in {-1/-1,0/0,1/1} \node[below,ink] at (\x,0) {\footnotesize $\a$};
+\begin{scope}[shift={(3.3,.5)}]
+\draw[ink!60] (-1.1,0)--(1.1,0);
+\draw[ink!45] (0,-.83)--(0,.83);
+\draw[accent,line width=1pt] plot[domain=-1:0,samples=51] (\x,{-(2+3*\x-\x^3)/3});
+\draw[teal,line width=1pt] plot[domain=0:1,samples=51] (\x,{(2-3*\x+\x^3)/3});
+\node[teal] at (.72,.55) {\small $w_1/3$};
+\node[accent] at (-.72,-.62) {\small $-w_1(-x)/3$};
+\end{scope}
+\end{tikzpicture}
+\par{\small\color{ink}The even and odd weights on a unit window.}
+\end{center}
+We first apply both identities to $f=k-K$ on short windows, then apply the second one to $k$ itself on a longer window.
+\audit{Kernels}{Jet.even\_window and Jet.odd\_window}
+\newpage
+
+\section{Uniform bounds from a global force estimate}
+For a periodic curvature $k$ of period $2\pi$ let
+\[
+  R(k)=k''+\tfrac12 k^3-.72k .
+\]
+Assume for the moment that $\raw{R(k)}\le3.06$. We show in Section 10 that the hypothesis on $\mathcal D$ implies this bound. For the reference wave, direct summation of the four sine coefficients gives $|K|\le2.686$. Expand its cube by product-to-sum identities. Orthogonality gives
+\[
+       \av{R(K)^2}\le1.413,\qquad \raw{R(K)}\le3 .
+\]
+The full finite expansion is recorded in \file{Wave}{residualSeries}.
+
+Set $r=k-K$, $e=\raw r\le.477$, $A=\|r\|_\infty$ and $B_2=\raw{r''}$. Subtract the two residuals and factor the cubic difference. Since $|1.5K^2-.72|\le10.11$, we get
+\[
+ B_2\le6.06+.477\big(10.11+4.03A+.5A^2\big).
+ \tag{7}
+\]
+To exclude a large branch of this quadratic estimate, integrate by parts to get $\raw{r'}^2\le eB_2$. Apply the mean-zero identity of Section 4 to $r^2-\av{r^2}$ using $|t-\pi|\le\pi$. Thus
+\[
+ A^2\le e^2/(2\pi)+e\raw{r'}\le .61+.048B_2.
+\]
+Here $e\raw{r'}\le2.5e^2+.1\raw{r'}^2$. Combining with (7) gives $A\le1.3$.
+
+Use (5) and (6) with $h=.23$ and $h=.625$ respectively. We obtain
+\[
+ .92A\le1.357e+.0161B_2,\qquad
+ .9765625\|r'\|_\infty\le2.421e+.266B_2.
+\]
+The first bound with (7) gives $A\le1$, hence $B_2\le13.05$. Substituting once more yields $A\le.94$ and $\|r'\|_\infty\le4.75$.
+\audit{Kernels}{Near.point and Near.velocity}
+\newpage
+\section{Which way can a zero cross?}
+The reference has a particularly simple form. With $y=\sin t$,
+\[
+ K(t)=1.6515y+.70912y^3+.11008y^5+.21504y^7 .
+\]
+The coefficients are positive. Thus $K\ge.95$ on $[.55,\pi-.55]$ by $\sin(.55)\ge.55-.55^3/6$. Since $K(t+\pi)=-K(t)$, any zero of $k$ lies within $.55$ of $0$ or $\pi$ modulo $2\pi$.
+
+Take $k(s)=0$, $|s|\le.55$. We claim
+\[
+               k(s+x),\quad -k(s-x)\ \ge-1.38
+               \qquad (0\le x\le1.1).
+\]
+For $x\le.34$ the interval lies in $[-.89,.89]$, where the formula above gives $K'\ge.9$. Hence $k'\ge-3.85$. For $x\ge.34$ both $s+x$ and $x-s$ are in $[-.21,1.65]$, on which $K\ge-.37$. Use oddness of $K$ and $|r|\le.94$.
+
+For $u\ge-1.38$ we have $.72u-u^3/2\le.34$, as follows by subtracting $(u-.693)^2(u+1.386)/2$ from $.34-.72u+u^3/2$. The remainder is nonnegative on that half-line. Since $w_h\ge0$, at $h=1.1$ we have
+\[
+ \begin{aligned}
+ [w_h,k'']_- &\le [w_h,R(k)]_-+.68\int_0^h w_h(x)\dx\\
+ &\le 1.918\cdot3.06+.68\cdot 3h^4/4\le6.62 .
+ \end{aligned}
+\]
+We prove $[6x,K]_-\ge9.385$ on the next page. By (5) the error is at most $5.653\cdot.477<2.7$. Thus $[6x,k]_-\ge6.68$ and (6) forces
+\[
+                       4h^3k'(s)\ge .06,\qquad k'(s)>.01 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.87cm,y=.39cm]
+\def\wv#1{1.6515*sin(deg(#1))+.70912*(sin(deg(#1)))^3+.11008*(sin(deg(#1)))^5+.21504*(sin(deg(#1)))^7}
+\fill[accent!9] (-.55,-3.9) rectangle (.55,3.9);
+\fill[accent!9] ({pi-.55},-3.9) rectangle ({pi+.55},3.9);
+\fill[teal!14] plot[domain=-1.570796:4.712389,samples=144] (\x,{\wv{\x}+.94}) --
+              plot[domain=4.712389:-1.570796,samples=144] (\x,{\wv{\x}-.94}) -- cycle;
+\draw[ink!65,-stealth] (-1.68,0)--(4.89,0) node[right,ink] {\small $t$};
+\draw[teal,line width=1.1pt] plot[domain=-1.570796:4.712389,samples=144] (\x,{\wv{\x}});
+\draw[accent,thick,-stealth] (0,-1.45)--(0,1.45);
+\draw[accent,thick,-stealth] (pi,1.45)--(pi,-1.45);
+\node[below,ink] at (0,-1.45) {\small $0$};
+\node[above,ink] at (pi,1.45) {\small $\pi$};
+\node[teal] at (1.57,1.02) {\small $K$};
+\end{tikzpicture}
+\par{\small\color{ink}The band $K\pm .94$ and the two windows where zeros can occur.}
+\end{center}
+\audit{Transverse}{Near.cross}
+\newpage
+
+\section{A lower bound for the first moment}
+Put $g(x)=\sin x-x\cos x$. The $j$th sine harmonic with amplitude $a_j$ contributes exactly
+\[
+           \frac{12a_j}{j^2}g(jh)\cos(js)
+\]
+to $[6x,K]_-$, by one integration by parts. Here $h=1.1$ and the amplitudes for $j=1,3,5,7$ are $2.36974,-.28224,.0304,-.00336$.
+
+As $g'=x\sin x$, the inequality $\sin x\ge x-x^3/6$ for $x\ge0$ yields
+\[
+ g(1.1)\ge 1.1^3/3-1.1^5/30,\qquad 12a_1g(1.1)\ge11.08 .
+\]
+Write $3.3=\pi+\delta$, $0\le\delta\le.16$. Then
+$g(3.3)=-\sin\delta+3.3\cos\delta$ and the elementary linear and quadratic bounds give $1\le u=-12a_3g(3.3)/9\le1.25$.
+
+If $|s|\le.55$ then $c=\cos s\in[.848,1]$. Use $c(1+c)\ge1.56$ to bound
+\[
+   \cos3s=c-4c(1+c)(1-c)\le7.24c-6.24 .
+\]
+The first two contributions together are at least
+\[
+       (11.08-7.24u)c+6.24u\ge9.49 .
+\]
+The other two cost at most $.105$ by $|g(x)|\le1+x$ for $x\ge0$. This proves the asserted lower bound of $9.385$.
+
+\sh{Counting the crossings.}In the first window every zero has positive derivative. Two such zeros would force an intervening first return from positive values, with nonpositive derivative. Opposite endpoint signs therefore give exactly one zero. The same argument applies to $-k(t+\pi)$ with the same reference $K$, so the other window has exactly one falling zero. This uses the half-period property of $K$ alone.
+\audit{Crossings}{robust}
+\newpage
+\section{Recovering the force bound}
+Return to the initial arclength coordinate $s$. Write $\rho=L/(2\pi)$ and use subscripts to distinguish the original quantities. The normalized functions are
+\[
+   k(t)=\rho\, k_{\rm phys}(\rho t),\qquad
+   F(t)=\rho^3 F_{\rm phys}(\rho t),\qquad \int_0^{2\pi} k^2\dt\le18.
+\]
+Write $A_0=\int_0^{2\pi} F^2\dt$, $M_0=\int_0^{2\pi} kF\dt$. Direct scaling shows
+\[
+     \mathcal D=2(2\pi)^5\left(A_0-\tfrac E2M_0\right).
+\]
+Thus $\mathcal D\le390$ gives $A_0-EM_0/2\le.02$. From Section 2, $2\le E\le 2.865$. If $M_0\ge0$ then $A_0-1.44M_0\le.02$. For $M_0<0$ use $A_0\ge0$ and $E/2\ge1$ to get
+\[
+             A_0-1.44M_0\le1.44(A_0-EM_0/2)\le.0288 .
+\]
+Consequently
+\[
+       \raw{R(k)}^2\le.0288+.72^2\cdot18 < 3.06^2,
+\]
+as required in Section 7. The crossing slopes in Section 8 transform by $k'(t)=\rho^2 (k_{\rm phys})_s(\rho t)$. This completes the proof.\hfill\qedmark
+
+\sh{Flow interpretation.}At any time to which $L'=\int kF$ and $B'=-2\int F^2$ apply, a zero-turn curve in this energy range without the stated two transverse crossings satisfies
+\[
+                       U'<-390/L^4 .
+\]
+The formal flow corollary takes these two rate identities as hypotheses at the given time. The geometric and similarity theorems do not require existence of a flow. Classification above the energy cap is a separate question.
+\audit{Flow}{Physical.inflections and Physical.flow\_time}
+
+\end{document}

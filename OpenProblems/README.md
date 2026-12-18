@@ -4,6 +4,8 @@
 
 **两类整体迁移都已有只用标准公理的完整 Lean 证明。** 454 段的整数等式和边界条件全部通过检查。新版本消除了旧证明的 908 个原生判定依赖，仍保留有限区间计算。[自由流](Migration/KernelReplay/README.zh.md) · [正长度惩罚](PenalizedMigration/KernelReplay/README.zh.md) · [核对记录](Migration/KernelReplay/verification.json)
 
+**零总转角的低能量分类。** 平面闭曲线若净转角为零且 $U\le36\pi$，自相似运动就只能是单覆盖伯努利双扭线。无需对称性和曲率符号假设。在同一能量与转角范围内，若一般闭曲线还有额外曲率零点，则自由弹性流沿该曲线满足 $U'<-390/L^4$。[中文导读](SolitonClassification/Research/Turning/README.zh.md) · [英文证明](SolitonClassification/Research/Turning/Turning.tex) · [Lean 分类定理](SolitonClassification/SolitonClassification/Turning/Theorem.lean)
+
 **从两段转向识别双扭线。** 自相似闭曲线若总转角为零、$U\le36\pi$，只要能把一周分成曲率非负和非正两段，就必为单覆盖伯努利双扭线。允许平移和旋转，两个分点的位置、转角与等长性均由方程推出。[中文导读](SolitonClassification/Research/Paired/README.zh.md) · [英文证明](SolitonClassification/Research/Paired/Paired.tex) · [Lean 定理](SolitonClassification/SolitonClassification/Paired/Theorem.lean)
 
 **从过中心的拐点认出双扭线。** 对纯伸缩闭曲线，若归一化弯曲能不超过 $36\pi$，只要在伸缩中心有一次曲率为零，就必为单覆盖伯努利双扭线。两个这样的点之间还有一个独立于能量上限的绝对转角判别。证明用两对误差的行列式和闭合条件，省去半弧压缩迭代。[中文说明](SolitonClassification/Research/Endpoint/README.zh.md) · [九页证明](SolitonClassification/Research/Endpoint/Endpoint.tex) · [主定理](SolitonClassification/SolitonClassification/Endpoint/Theorem.lean)

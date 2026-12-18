@@ -5,6 +5,7 @@
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
 | 如何给所有自相似解建立一一对应的参数分类 | [全局实解析返回方程](Research/Analytic/README.zh.md) | [总定理](SolitonClassification/ArcConclusion.lean) |
+| 零总转角、归一化弯曲能至多为 $36\pi$ 时有哪些解 | [两个拐点与刚性](Research/Turning/README.zh.md) | [不需要曲率符号假设的分类](SolitonClassification/Turning/Theorem.lean) |
 | 两段转向能否识别双扭线，允许平移和旋转 | [两段曲率判据](Research/Paired/README.zh.md) | [刚性与能量间隙](SolitonClassification/Paired/Theorem.lean) |
 | 一次过中心的拐点能否识别整条双扭线 | [端点判别](Research/Endpoint/README.zh.md) | [单覆盖定理](SolitonClassification/Endpoint/Theorem.lean) |
 | 应力或最远距离趋于无穷时还能保持旋转吗 | [相对旋转率衰减](Research/Decay/README.zh.md) | [定量估计与极限](SolitonClassification/Decay/Theorem.lean) |

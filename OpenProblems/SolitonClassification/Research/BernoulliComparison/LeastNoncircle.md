@@ -14,6 +14,8 @@ The theorem allows an arbitrary infinitesimal similarity at the outset. There is
 
 > For zero signed turn and two weak curvature sign intervals the [paired-arc proof](../Paired/README.md) now gives the full conclusion in Lean, allowing rotation and arbitrary translation. It avoids the half-shift argument in that case.
 
+> The [turning and dissipation theorem](../Turning/README.md) now proves the entire zero-turn case in Lean. Its proof controls the direction of every curvature crossing and bypasses the two symmetry reductions in Section 3.
+
 **Verification status.** This is a written analytic proof, with the detailed estimates linked in their order of use. It does not invoke a computer-assisted shooting theorem. Parts have been checked in Lean. The full classification is not yet a Lean theorem. This does not classify the higher-energy profiles.
 
 ## 1. The only remaining turning number is zero
