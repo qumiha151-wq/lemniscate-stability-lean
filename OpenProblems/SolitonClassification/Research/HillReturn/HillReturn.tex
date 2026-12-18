@@ -1,0 +1,347 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A single positive integral controls rotation and turning}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Local classification at the Bernoulli orbit}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/HillReturn/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\linespread{1.13}
+\begin{document}
+
+{\color{accent}\sffamily\bfseries CLOSED AND COMPLETE PROFILES}\par
+{\sffamily\bfseries\color{ink}\fontsize{26}{30}\selectfont
+One integral controls rotation\\and turning at the lemniscate\par}
+\medskip
+Consider a plane curve expanding by similarities under free elastic flow. Center the similarities, normalize the dilation by a fixed rescaling and retain the angular velocity as an unknown. The signed curvature $k$, its derivative $k_s$ and the normal and tangential components of position form its \emph{support trajectory}. This description forgets only an overall rotation.
+
+\tagline{Local classification.} There is an open neighborhood of the Bernoulli support orbit with the following property. Every complete trajectory staying in this neighborhood has zero angular velocity. It repeats the same pair of reflected half oscillations, and its total tangent turn $\alpha$ per pair determines the trajectory up to a shift. Conversely there is exactly one local branch through Bernoulli, parametrized by every sufficiently small real $\alpha$. Its plane curves close precisely for $\alpha/(2\pi)\in\mathbb Q$. A reduced denominator $n$ requires exactly $n$ pairs.
+
+The neighborhood is independent of length and of the number of covers. The statement includes complete trajectories which need not be periodic in the plane. It concerns the whole trajectory in support space. Nearness of an unparametrized image alone is a different condition.
+
+\tagline{Reason for the rigidity.} Three algebraic errors vanish on Bernoulli. Their linear evolution is the symmetric square of a scalar second-order equation. Two squares give a strict transverse gap. The mixed product supplies one positive integral that measures both the obstruction to rotating and the change of tangent turn. Comparing successive pieces with their reflections then gives a bound independent of the number of pieces.
+
+\tagline{Scope.} This resolves the local classification at the Bernoulli orbit in the problem of \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{Miura and Wheeler, §1.2}. A profile leaving this neighborhood may have a different geometry. No interval integration or numerical bounds on a return matrix enter the proof.
+\audit{Theorem}{local\_classification}
+\newpage
+\section{Three algebraic errors}
+Use arclength $s$, unit tangent $T$, normal $N=JT$ for positive quarter-turn $J$, and $T_s=kN$. Write $X$ for position relative to the similarity center. The normal equation is
+\[
+ k_{ss}+\tfrac12 k^3+\tfrac{15}{8}(X\cdot N+bX\cdot T)=0.
+\]
+Any positive dilation can be normalized to $15/8$, since dilation rates change by the inverse fourth power of the spatial scale. Here $b$ is the ratio of angular and dilation rates. Define
+\[
+ u=\tfrac{\sqrt2}3 k,\quad v=u_s,\quad p=\tfrac1{\sqrt2}X\cdot N,\quad
+ t=\tfrac12X\cdot T,\quad a=\tfrac{5\sqrt2}{4}b .
+\]
+The support equations and the three errors are
+\[
+ \begin{aligned}
+ u_s&=v,& v_s&=-u^3-\tfrac54 e-a t,\\
+ p_s&=-3ut,& t_s&=\tfrac12(1+3up),\\[2pt]
+ e&=p+u^3,& d&=t-uv,\qquad h=v^2+\tfrac12 u^4-\tfrac12.
+ \end{aligned}
+\]
+All three errors vanish exactly on the Bernoulli orbit. Indeed $u_{ss}=-u^3$ there at $a=0$, and the energy oval is connected. Conversely the tangent angle is recovered by integrating $3u/\sqrt2$, then $X=2tT+\sqrt2\,pN$. The last two support equations give $X_s=T$.
+
+\tagline{Exact evolution.} Set $w=\tfrac54e+a t$. Differentiating the errors gives
+\[
+ \boxed{\quad e_s=-3u d,\qquad d_s=-h+u(\tfrac32 e+w),\qquad
+ h_s=-2v w.\quad} \tag{1}
+\]
+These formulas use no division by $u$ or $v$. In particular they remain regular at every inflection and at both curvature extrema of the reference orbit.
+
+\tagline{The neighborhood.} Work with $\max(\abs e,\abs d,\abs h)<\eta$. For small $\eta$ the closure of this neighborhood is compact by the energy formula for $h$. As $\eta$ tends to zero it shrinks to the reference orbit.
+\audit{Arclength}{Physical.law.de, dd, dh}
+\newpage
+\section{Controlling the unknown pitch}
+Put $t_{ss}=3(vp-3u^2t)/2$. The combination
+\[
+  B=vt-\tfrac12(u-u^5)-\tfrac{a}{8}t\,t_s
+\]
+has derivative
+\[
+ \begin{aligned}
+ B_s&=R_0-a J,\\
+ R_0&=\tfrac14uv e-u^3d-\tfrac54e d,\qquad
+ J=t^2+\tfrac18\big(t_s^2+t\,t_{ss}\big).
+ \end{aligned} \tag{2}
+\]
+Indeed in $(vt)_s$ the principal term $v(1-5u^4)/2$ is a total derivative, leaving $R_0-a t^2$. The last correction in $B$ keeps the coefficient of $a$ positive through the zeros of $t$.
+
+\tagline{Pointwise sign.} On the reference orbit $p=-u^3$ and $t=uv$ give $t_{ss}=-6u^2t$. As $u^2\le1$,
+\[
+          J=(1-\tfrac34u^2)t^2+\tfrac18 t_s^2>0.
+\]
+In fact a zero of $t$ has $t_s=1/2$ if $u=0$ and $t_s=-1$ if $v=0$. By compactness, $J\ge c>0$ on a fixed sufficiently small neighborhood. On a thinner neighborhood defined by errors less than $\eta$ we also have $|R_0|\le C\eta$, since $u,v$ are bounded.
+
+If $|a|>C\eta/c$, then $B_s$ has constant sign and magnitude bounded below by a positive constant. But $B$ stays bounded along the trajectory, for each fixed $a$. This is impossible on an infinite arclength interval. Hence
+\[
+                      \abs a\le C\eta/c.
+\]
+The conclusion uses neither periodicity nor any assumed bound on $a$. It still allows a nonzero pitch on the scale of the errors. To rule this out we next estimate only those errors that break reflection symmetry.
+\audit{Arclength}{Physical.small\_pitch}
+\newpage
+\section{Putting every segment on the same interval}
+Let $q''=-q^3$, $q(0)=1$, $q'(0)=0$, and write $p_0=q'$. Here and below a prime denotes differentiation in oscillator phase $x$. Let $P$ be the first time $q=-1$ and $H=P/2$. Then $2p_0^2+q^4=1$, $q(P-x)=-q(x)$ and $p_0(P-x)=p_0(x)$. One construction is $q(x)=\cos\phi(x)$, with $\phi'=\sqrt{(1+\cos^2\phi)/2}$ and $\phi(0)=0$.
+
+Write $\lambda=(1+2h)^{1/4}$, so $(u/\lambda,v/\lambda^2)$ lies on this same regular oval. A lifted phase exists on the entire arclength line. On its successive half oscillations use $\sigma=\pm1$ alternately and reset $x$ to zero, so
+\[
+ u=\sigma\lambda q(x),\qquad v=\sigma\lambda^2 p_0(x).
+\]
+Replace $e,a$ on each segment by their oriented values $\sigma e,\sigma a$, using the same letters. Put $l=\lambda-1$, $y=(l,e,d,a)$. In these coordinates
+\[
+ t=d+\lambda^3qp_0,\qquad w=\tfrac54e+a t,\qquad
+ x_s=\nu=\lambda+qw/\lambda^2 .
+\]
+Indeed $\lambda_s=-p_0w/\lambda$, and the two differentiated coordinate equations give the displayed speed, including the points with $q'=0$. By (2), $\nu$ is uniformly near one. The lift therefore traverses all half oscillations in both directions.
+
+\tagline{Fixed interval equations.} For $0\le x\le P$ the system is
+\[
+ l'=-\frac{p_0 w}{\lambda\nu},\quad e'=-\frac{3\lambda q d}{\nu},\quad
+ d'=\frac{-l(\lambda+1)(\lambda^2+1)/2+\lambda q(3e/2+w)}{\nu},
+ \quad a'=0.
+ \tag{3}
+\]
+Add $\theta'=\lambda q/\nu-q=-q^2 w/(\lambda^2\nu)$ with $\theta(0)=0$. Since $\int_0^P q=0$, the physical tangent turn on this segment is $\sigma (3/\sqrt2)\theta(P)$. The matching rule is $y_j(P)=\chi y_{j+1}(0)$, where $\chi(l,e,d,a)=(l,-e,d,-a)$.
+\audit{Arclength}{Physical.Clock.piece\_deriv}
+\newpage
+\section{A second-order equation behind the return}
+Retain the letters $l,e,d,a,\theta$ for first variations at $y=0$, and set $w_0=5e/4+a q p_0$. Linearization of (3) gives
+\[
+ l'=-p_0 w_0,\quad e'=-3q d,\quad d'=-2l+q(3e/2+w_0),
+ \quad a'=0,\quad \theta'=-q^2w_0 .
+\]
+Make the linear change of variables
+\[
+ G=q^2e-2p_0d-2ql,\quad R=2p_0 l-qp_0 e-q^3d,\quad W=-7e/4 .
+\]
+It is invertible throughout the oscillation because
+\[
+ -d=p_0G+qR,\qquad 2l-qe=-q^3G+2p_0R.
+\]
+Differentiating cancels all pitch terms in $G'$, leaving
+\[
+ G'=R,\qquad R'=W-aqp_0,\qquad W'=-\tfrac{21}{4}q(p_0G+qR).
+ \tag{4}
+\]
+For $a=0$ this is $G'''+4VG'+2V'G=0$, with $V=21q^2/16$. Products $z=FH$ of any two solutions of
+\[
+                         F''+VF=0 \tag{5}
+\]
+solve that third-order equation, as is seen by differentiating twice and then once more. With the constant pitch restored, (4) has the exact pairing
+\[
+ \boxed{\quad I_z=zW-z'R+(z''+4Vz)G,\qquad I_z'=a\,q p_0 z'.\quad} \tag{6}
+\]
+Thus only scalar second-order waves are needed to read all three coordinates of the transverse return. This reduction also explains the appearance of the same potential in the stability problem for covers of the lemniscate.
+
+\tagline{No loss to return time.} The section is the fixed oscillator phase. All the variables in (6) are variations at that phase. In particular the $\theta'$ equation already incorporates the change of arclength required to reach the section.
+\audit{Return}{Reduction.transport}
+\newpage
+\section{Hyperbolicity by comparison}
+Take $C,S$ in (5) with data $(1,0)$ and $(0,1)$ respectively. Then $CS'-C'S=1$. On $(0,H)$ the two positive functions $q$ and $-q'$ solve second-order equations with coefficients $q^2$ and $3q^2$, bracketing $V$.
+
+\tagline{The sine column.} While $S>0$ on $(0,H)$ we have
+\[
+             (-q'S'-q^3S)'=-\tfrac{27}{16}q' q^2 S>0.
+\]
+The expression starts at zero. At a first zero of $S$ in $(0,H]$ it would be nonpositive. Hence $S>0$ on $(0,H]$. Evaluating at $H$ gives $S'(H)>0$, so $S'>0$ on the entire quarter by concavity.
+
+\tagline{The cosine column.} If $C(H)\ge0$, then $(C/S)'=-1/S^2$ gives $C>0$ on $(0,H)$. Consequently $(Cq'-C'q)'=5q^3 C/16>0$ there. This contradicts its endpoint values, zero at $0$ and nonpositive at $H$. Hence $C(H)<0$.
+
+\tagline{Reflection.} If $T$ is the transfer to $H$ and $E=\operatorname{diag}(1,-1)$, the transfer to $P$ is $ET^{-1}ET$. Both diagonal entries equal
+\[
+                   \ell=2C(H)S'(H)-1<-1 .
+\]
+Thus there are solutions $F_\pm=C\pm m S$, $m\ne0$, whose data at $P$ are $r$ and $s$ times their initial data, respectively, with
+\[
+ rs=1,\qquad r^2>1>s^2,\qquad r^2+s^2>2.
+\]
+For example $r=\ell-\sqrt{\ell^2-1}$ and $m=(r-\ell)/S(P)$. The off-diagonal product is $\ell^2-1>0$.
+
+By (6), the three product tests for $F_+^2,F_-^2,F_+F_-$ are independent since the initial slopes are $m,-m$. Their full-period return multipliers, after two half oscillations, are $s^4,r^4,1$. This gives the spectral separation without evaluating a single entry of the return matrix numerically.
+\audit{Waves}{Profile.paired}
+\newpage
+\section{One strictly positive integral}
+Put $z=F_+F_-=C^2-m^2 S^2$. The boundary data and reflection symmetry in (5) give
+\[
+ F_+(P-x)=r F_-(x),\qquad F_-(P-x)=s F_+(x).
+\]
+Hence $z(P-x)=z(x)$ and $z'(H)=0$. On the open quarter consider
+\[
+             A=C/S,\qquad B=C'/S'.
+\]
+Both ratios are strictly decreasing, since
+\[
+              A'=-1/S^2,\qquad B'=-V/(S')^2.
+\]
+In particular $B(x)<0$ for $x>0$, and $A(H)<0$. Now
+\[
+ A(x)B(x)<A(H)B(x)<A(H)B(H)=m^2 .
+\]
+The last equality uses $z'(H)=0$. It follows that $z'=2SS'(AB-m^2)<0$ on $(0,H)$, where $q$ is positive and $p_0$ negative. Reflection gives
+\[
+                   \boxed{\quad \I=\int_0^P qp_0 z'\dx>0.\quad} \tag{7}
+\]
+
+\tagline{A general sign mechanism.} The ratio argument uses only $S,S'>0$, $C(H)<0$ and positivity of the potential in the open quarter. The initial comparison works for every continuous reflected potential strictly between $q^2$ and $3q^2$ on that quarter. The same proof gives a positive pairing with any odd weight about $H$ that is strictly negative on the first open quarter. The coefficient $21/16$ is needed for the geometric identity (4).
+
+\tagline{Pitch.} Integrating (6) for the mixed product gives $I_z(P)-I_z(0)=a\I$. A rotation thus has a strictly nonzero component in the neutral direction. The same integral gives the derivative of the angle map, as we show next.
+\audit{Waves}{Profile.Paired.drift\_pos}
+\newpage
+\section{Reciprocity for the tangent turn}
+At the initial endpoint write
+\[
+ E_0=-\tfrac74 e+(2m^2+\tfrac{21}{8})(e-2l),\qquad
+ C_0=-\tfrac74 e+(-2m^2+\tfrac{21}{8})(e-2l).
+\]
+Define $E_P,C_P$ by using data at $P$ and replacing $e-2l$ by $e+2l$. The three tests in (6) have endpoint values
+\[
+\begin{array}{c|cc}
+ &0&P\\ \hline
+ F_+^2&E_0+2m d(0)&r^2(E_P-2m d(P))\\
+ F_-^2&E_0-2m d(0)&s^2(E_P+2m d(P))\\
+ z&C_0&C_P
+\end{array}
+\]
+For homogeneous data with $a=d(0)=d(P)=0$, conservation gives $E_0=E_P=0$ since $r^2\ne s^2$. The two square tests vanish identically. The Wronskian of $F_+,F_-$ is $-2m$, and direct expansion gives
+\[
+ 4m^2 R=F_+ F_+' I_{F_-^2}+F_-F_-' I_{F_+^2}-z'I_z=-z'C_0 .
+\]
+As $\theta'=5q^2W/7$ and $R'=W$ in this case, the corrected angle satisfies
+\[
+ (\theta-\tfrac57 q^2R)'=-\tfrac{10}{7}qp_0 R.
+\]
+Here $R$ vanishes at both ends. Thus the exact reciprocity relation is
+\[
+              \boxed{\quad 4m^2 \theta(P)=\tfrac{10}{7} C_0\I.\quad} \tag{8}
+\]
+If $\theta(P)=0$ too, then $C_0=0$. Since $m\ne0$, the pair $C_0=E_0=0$ implies $l(0)=e(0)=0$. This proves invertibility of the four-dimensional linear map from initial data to $(d(0),a,d(P),\theta(P))$.
+
+The same argument proves uniqueness of the infinitesimal reflected deformation at a prescribed tangent turn. It does not assume existence of a precomputed family of nonlinear profiles.
+\audit{Return}{Reduction.reciprocity}
+\newpage
+\section{Nonlinear arcs and their differences}
+Let $\mathcal T$ send the initial state $y$ to the final state and accumulated angle of the linear system. We need a two-point estimate. For each $\varepsilon>0$, any two solutions $f,g$ of (3), augmented by the angle with zero initial value, whose states stay sufficiently small, satisfy
+\[
+ \|f(P)-g(P)-\mathcal T(y_f-y_g)\|
+                         \le\varepsilon\|y_f-y_g\| . \tag{9}
+\]
+Here $y_f,y_g$ denote initial states and the norms are maximum norms. The estimate works even when $\|y_f-y_g\|$ is far smaller than either state.
+
+\tagline{Proof of (9).} Write the augmented vector field as $L(x)Y+N(x,Y)$, where $Y=(y,\theta)$ and $L$ is the linearization. The field is smooth for $\lambda,\nu>0$ and independent of $\theta$. Since $N(x,0)=0$ and $D_YN(x,0)=0$, compactness of $[0,P]$ gives a Lipschitz bound $\delta$ for $N$ on a thin tube, with $\delta$ as small as desired. Put $K=\sup\|L(x)\|$. The difference is bounded by $e^{(K+1)P}\|y_f-y_g\|$ for $\delta\le1$. Subtract the linear response and apply Grönwall again with zero initial difference and forcing bounded by $\delta e^{(K+1)P}\|y_f-y_g\|$. This proves (9).
+
+\tagline{Existence on the whole segment.} For a local Lipschitz bound $K_1>0$ on a closed ball of radius $R$, the Picard integral map is a contraction in the norm $\sup_x e^{-2K_1 x}\|Y(x)\|$. Its contraction constant is at most $1/2$. The ball of weighted radius $R e^{-2K_1P}$ stays inside the original ball and maps into itself if the initial norm is at most half this weighted radius. This also gives arbitrarily small arcs for all sufficiently small data.
+
+By (9), the map to $(d(0),a,d(P),\theta(P))$ is strictly differentiable at zero with the invertible derivative from (8). The inverse function theorem gives one and only one small arc for each small quadruple. Analyticity also follows from analytic dependence for (3). It remains to prove that every confined complete solution has the first three entries zero.
+\audit{Shooting}{Shooting.coordinate}
+\newpage
+\section{Comparing a segment with its reflection}
+The exact equations send a solution $y(x)$ to $M y(P-x)$ with
+\[
+                 M(l,e,d,a)=(l,-e,-d,a).
+\]
+Use this operation on the preceding segment $j-1$ to compare with segment $j$. Write $d_j,a_j,c_j$ for $d,a,C_0$ at the start of $j$. The initial difference is exactly $(0,0,2d_j,2a_j)$, by the matching rule. In particular $a_{j+1}=-a_j$ and $\abs{a_j}=A$ is constant. Put $D=\sup_j\abs{d_j}$, which is finite. The initial difference is at most $2(D+A)$.
+
+For a linear response starting at $(0,0,d,a)$ the endpoint table gives
+\[
+ d(P)=-\tfrac12(r^2+s^2)d+\mu a,\qquad C_P=a\I ,
+\]
+where $\mu$ is a fixed number whose sign is immaterial. For the first identity it suffices to set $a=0$ in the two square tests and subtract. Linearity gives the formula for arbitrary $a$.
+
+On the actual terminal difference the odd coordinate is $d_{j+1}+d_{j-1}$ and the mixed functional is $c_{j-1}-c_{j+1}$. By (9), with $N=\|C_P\|$ denoting the norm of the terminal functional,
+\[
+\begin{aligned}
+ |d_{j+1}+d_{j-1}+(r^2+s^2)d_j-2\mu a_j|&\le2\varepsilon(D+A),\\
+ |c_{j-1}-c_{j+1}-2a_j\I|&\le2N\varepsilon(D+A).
+\end{aligned}\tag{10}
+\]
+Taking the supremum in the first estimate gives, with $g=r^2+s^2-2>0$,
+\[
+                 gD\le 2|\mu|A+2\varepsilon(D+A).
+\]
+For the second estimate use the bounded observable $b_j=a_j c_j$. We have
+\[
+             b_{j-1}+2A^2\I\le b_{j+1}+2NA\varepsilon(D+A).
+\]
+Both translates have the same supremum. Hence $\I A\le N\varepsilon(D+A)$, also when $A=0$. No supremum has to be attained.
+\audit{Return}{Chains.bounded\_rigidity}
+\newpage
+\section{Exhaustion and plane closure}
+Combining the two inequalities gives
+\[
+ g\I(D+A)\le \big(2\I+(g+2\abs\mu)N\big)\varepsilon(D+A).
+\]
+The constants are fixed and $g\I>0$. Choose $\varepsilon$ small and then the support neighborhood small enough for (9). We obtain $A=D=0$. Uniqueness in (3) shows that every segment agrees with the reflected preceding one. In particular two successive reflections return the original state. The argument does not require an upper bound on the number of segments, and works on the entire integer line.
+
+\tagline{Reconstruction.} Start the first segment with $\sigma=1$. Given sufficiently small $\theta(P)$, take the unique arc with $d(0)=a=d(P)=0$ from the inverse function theorem. Reflect and alternate the orientation. The matching equations hold at both ends. The resulting solution of the smooth original support system is smooth across the joints by uniqueness. Reflection is ordinary planar reflection after a rotation and arclength reversal, since $u,p$ are even at each joint and $v,t$ are odd. The two segments have equal length and equal physical turns, giving
+\[
+              \alpha=3\sqrt2\,\theta(P).
+\]
+Conversely every confined complete orbit has this description by (10). The initial joint with $u>0$ determines the arclength origin modulo one pair. The base parameter $\alpha=0$ gives Bernoulli by uniqueness.
+
+\tagline{Closure.} The return of the support data rotates the reconstructed tangent, normal and position by $\alpha$. Any arclength period of the plane curve returns the pair $(u,v)$, hence also the normalized oscillator phase modulo $2P$. Its length is an integer multiple of the two-segment length. Conversely $n$ pairs close the plane curve if $n\alpha\in2\pi\mathbb Z$. Thus a reduced fraction $\alpha/(2\pi)=m/n$ gives primitive period exactly $n$ pairs and turning number $m$.
+
+Since the pair length stays bounded below, for each fixed length cap only finitely many denominators occur. Shrinking the neighborhood further leaves only $\alpha=0$ under that cap. The unrestricted branch still contains infinitely many primitive closed members with unbounded denominators.
+\audit{Plane}{Curve.coprime\_period}
+\newpage
+\section{A length bound from a global angle}
+There is a direct quantitative form of the last assertion. Let $0<\eta\le1/4$ be small enough for the classification. Take a closed profile in the neighborhood of page 2 with any positive period $L$. Unless it is Bernoulli up to a rotation, shift and repetition,
+\[
+                    \boxed{\quad \eta L\ge\frac{8\pi}{15\sqrt2}.\quad}
+\]
+The constant here is explicit. The size of the initial neighborhood is existential.
+
+\tagline{A single chart.} In ordinary arclength, let $E_*=\sqrt{2v^2+u^4}$. Wherever $E_*>0$ define
+\[
+ {\cal B}=-\sqrt2\arctan\frac{\sqrt2\,v}{E_*+u^2}.
+\]
+The denominator is positive even at an inflection. Using $v_s=-u^3-w$, $E_*'=-2vw/E_*$ and
+$(E_*+u^2)^2+2v^2=2E_*(E_*+u^2)$ gives
+\[
+                  {\cal B}'=u+\frac{u^2 w}{E_*^2}.
+\]
+Consequently on any periodic support trajectory avoiding $u=v=0$ the integral of $u$ is exactly the negative integral of the correction. The identity itself allows arbitrary pitch and arbitrary error size.
+
+Here the classification gives $a=0$. Thus $|w|<5\eta/4$, while $E_*^2=1+2h$ gives $E_*\ge1/2$ and $u^2\le E_*$. Hence
+\[
+              \left|\int_0^L k\ds\right|
+                \le \frac3{\sqrt2}\,\frac52\,\eta L.
+\]
+If the curve differs from Bernoulli, then $\alpha\ne0$. Its total turn over $L$ is a positive integer multiple of $\alpha$ in $2\pi\mathbb Z$, so its magnitude is at least $2\pi$. This proves the bound.
+
+\tagline{Verification.} The ten Lean modules include existence and uniqueness in the small, the passage to arclength, closure, and the displayed bound. The proof uses strict differentiability at zero. The observation about analytic dependence on page 9 and the generalization to other potentials on page 7 are supplementary.
+\audit{Theorem}{Curve.capped, Curve.separation}
+
+\end{document}

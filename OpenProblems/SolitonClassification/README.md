@@ -5,6 +5,7 @@
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
 | 如何给所有自相似解建立一一对应的参数分类 | [全局实解析返回方程](Research/Analytic/README.zh.md) | [总定理](SolitonClassification/ArcConclusion.lean) |
+| 双扭线附近有哪些解，走几段才闭合 | [一个正积分与局部分类](Research/HillReturn/README.zh.md) | [完整局部定理](SolitonClassification/HillReturn/Theorem.lean) |
 | 哪些带拐点的候选也可以排除 | [单侧曲率判据](Research/Threshold/README.zh.md) | [几何定理](SolitonClassification/Threshold/Curves.lean) |
 | 怎样由有限个点确定整张图形 | [交点与采样](Research/Contact/README.zh.md) | [交点定理](SolitonClassification/Contact/Theorem.lean) |
 | 能量较低时有哪些形状 | [最低能量非圆解研究稿](Research/BernoulliComparison/LeastNoncircle.md) | 该研究稿尚未全部形式化 |

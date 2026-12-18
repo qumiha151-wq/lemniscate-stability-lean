@@ -1,0 +1,112 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={一个正积分决定旋转和转角},pdfsubject={自相似解的两个角度}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 双扭线附近的分类}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}一个正积分决定旋转和转角}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/HillReturn/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\head{一\quad 结果}{双扭线附近，两个角度要分开看}
+
+沿一条自相似曲线走一圈，与让这条曲线按弹性流演化，是两种不同的运动。曲线会不会一边放大一边旋转，取决于时间演化。沿着它走完一对弧段后，切线转过多少角度，则取决于形状。把这两个角度分开，才能看清双扭线附近有哪些解。
+
+\note{第一个角度必须为零。}把相似变换的中心移到原点，调整尺度，使膨胀率为 $15/8$。用弧长 $s$ 描述曲线，记位置为 $X$，单位切向和左法向为 $T,N$，有向曲率为 $k$。若旋转率和膨胀率之比为 $b$，则
+\[
+ k_{ss}+\tfrac12 k^3+\tfrac{15}{8}(X\cdot N+bX\cdot T)=0 .
+\]
+只要整条曲线满足下页的邻近条件，就有 $b=0$。允许曲线任意长，也允许它沿弧长向两端无限延伸。
+
+\note{第二个角度给出全部局部形状。}从一次正曲率极大值走到下一次，切线的总转角记作 $\alpha$。对每个足够小的 $\alpha$，恰有一条这样的曲线，整体旋转和弧长起点的选择不计。$\alpha=0$ 给出伯努利双扭线。两个半段互为反射，这个对称性也从方程推出。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.37}
+\begin{tabular}{ll}
+\toprule
+$\alpha/(2\pi)$ 的取值 & 在平面中会发生什么\\
+\midrule
+$0$ & 走完一对弧段就闭合\\
+既约分数 $m/n$，$n>0$ & 最少要走 $n$ 对才闭合，转数为 $m$\\
+无理数 & 反复走过相同形状的弧段，始终不闭合\\
+\bottomrule
+\end{tabular}
+\end{center}
+因此，允许长度增长时，会有无穷多个不同的闭合形状接近双扭线的内在数据。若事先给定长度上界，足够近时就只剩下双扭线及其多重覆盖。
+\refnote{Theorem}{局部分类主定理与长度估计}
+
+\newpage
+\head{二\quad 方法}{怎样用一个正积分代替逐段计算}
+
+把所有曲线放到同一把尺子上。令 $u=\sqrt2\, k/3$，$v=u_s$，定义
+\[
+ e=\frac{X\cdot N}{\sqrt2}+u^3,\quad
+ d=\frac{X\cdot T}{2}-uv,\quad
+ h=v^2+\frac12 u^4-\frac12 .
+\]
+三个误差在双扭线上处处为零。这里的邻近条件是它们在整条曲线上的绝对值都小于同一个足够小的数 $\eta$。它们与坐标轴的选取无关，也无需指定参数点怎样彼此对应。
+
+\note{先找出更简单的方程。}以 $q''=-q^3$ 的振荡作为时钟，从 $q=1$ 静止出发，第一次走到 $q=-1$ 的时间记为 $P$。换成这个时钟后，三个误差的一阶变化可以用一个二阶方程的解的乘积来描述。方程是
+\[
+                   F''+\frac{21}{16}q^2 F=0 .
+\]
+它的系数夹在 $q^2$ 和 $3q^2$ 之间。恰好 $q$ 和 $-q'$ 分别满足对应的两个比较方程。比较到 $P/2$ 即可证明，有一个方向每半段放大，另一个方向每半段缩小。
+
+\note{关键是第三个方向。}取对应的两个解 $F_+,F_-$，令它们的初始值都为 $1$。乘积 $z=F_+F_-$ 经过半段后恢复原值和导数。比较两个基本解及其导数的比值，可以证明 $z$ 在前四分之一周期严格递减，后四分之一周期由反射给出。因此
+\[
+                   \mathcal I=\int_0^P q q' z'\,\mathrm dx>0 .
+\]
+这个积分出现了两次。第一次，它说明持续旋转会使第三个方向的误差累积。第二次，它保证沿对称分支改变形状时，切线转角的一阶变化非零。两个问题由同一个符号解决。
+\refnote{Waves}{二阶方程、比较原理和正积分}
+
+\newpage
+\head{三\quad 证明的范围}{为什么走再多段，结论也不变}
+
+\note{从一阶变化回到原方程。}相邻两段接起来时，把前一段反射，再同后一段比较。两段在接点的差只剩下两个量，一个是反射对称性的偏差，另一个正比于旋转率。记前一个量在所有接点上的绝对值上确界为 $D$，后一个量的绝对值为 $A$。
+
+关键在于比较两条很近的解时，线性近似的误差可控制在\textbf{两条解的初始差}的任意小倍数。即使这两条解都偏离双扭线，这个估计也成立。把它用于反射后的两段，得到
+\[
+ \begin{aligned}
+  g D &\le C A+2\varepsilon(D+A),\\
+  \mathcal I A &\le C'\varepsilon(D+A).
+ \end{aligned}
+\]
+这里 $g>0$ 来自放大与缩小的两个方向，$\mathcal I>0$ 来自上一页。常数都与段数无关。缩小邻域使 $\varepsilon$ 足够小，就只能有 $A=D=0$。这同时证明了无旋转和反射对称。再用逆函数定理，就得到第一页的唯一分支。
+
+\note{闭合还要付出多少长度。}令 $E_*=\sqrt{2v^2+u^4}$。对已经证明无旋转的曲线，有一个处处单值的角度公式
+\[
+ \frac{\mathrm d}{\mathrm ds}
+ \left[-\sqrt2\arctan\frac{\sqrt2\,v}{E_*+u^2}\right]
+    =u+\frac{5u^2 e}{4E_*^2}.
+\]
+在闭合周期上积分，左边为零。只要曲线偏离双扭线，整圈切线转角的绝对值至少为 $2\pi$。因此在上述邻域内，任何闭合长度 $L$ 都满足
+\[
+                         \eta L\ \ge\ \frac{8\pi}{15\sqrt2}.
+\]
+邻域半径的存在已证明，具体可取多大仍未计算。这是局部分类，离开这个邻域的曲线还有待研究。
+\refnote{Return}{反射差的估计与角度互易公式}
+\end{document}
