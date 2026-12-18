@@ -1,0 +1,138 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The gap above the Bernoulli lemniscate}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}The gap above the Bernoulli lemniscate}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Third/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ec}{E_*}
+\newcommand{\fc}{F_*}
+\newcommand{\gc}{G_*}
+\newcommand{\vc}{V_*}
+\newcommand{\ML}{\mathcal M}
+\newcommand{\lem}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/#1.lean}{#2}}
+\linespread{1.15}
+\newcommand{\ep}[2]{\lem{Endpoint/#1}{#2}}
+\newcommand{\qedmark}{\hfill\textcolor{teal}{$\square$}}
+\newcommand{\nr}[1]{\lVert #1\rVert_2}
+\newcommand{\raw}[1]{\lVert #1\rVert_{L^2}}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\tA}{\mathcal T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pose}{\mathop{\rm pos}}
+\begin{document}
+
+{\sffamily\bfseries\color{teal}FREE ELASTIC FLOW\quad /\quad ENERGY SPECTRUM}\par
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}A third energy level for\\closed elastic similarities\par}
+
+Write $\Sigma$ for the set of values
+\[
+              U(X)=L\int_0^L k(s)^2\ds
+\]
+attained by closed immersed self-similar solutions of the planar free elastic flow. The parameter $s$ is arclength. We include arbitrary signed turning, rotation and traversal multiplicity. The \lem{Minimum/Theorem}{two-level theorem} gives $\Sigma\cap(-\infty,36\pi]=\{4\pi^2,36\pi\}$, with the two classes represented by the once-traversed circle and Bernoulli lemniscate.
+
+\tagline{Theorem}The third distinct level exists. More precisely,
+\[
+       U_3=\min\big(\Sigma\cap(36\pi,\infty)\big),\qquad
+       36\pi<U_3\le16\pi^2 .
+\]
+Every traversal below $16\pi^2$ is primitive. At $16\pi^2$ the only nonprimitive class is the twice-traversed circle, allowing either orientation. In particular, if $U_3<16\pi^2$, every minimizer at the third level is primitive.
+
+\tagline{Why an extra argument is needed}The \lem{Moduli/Classes}{compact interval theorem} permits an interval of energies starting at $36\pi$. Even the isolation of the geometric image does not by itself establish the gap. One must control the marking of the curve and the number of traversals at the limiting energy.
+
+We show that the energy is locally constant among closed returns near every return of energy $36\pi$. Compactness then gives the strict gap without any numerical estimate of its size. This leaves the value of $U_3$ and the possible primitive minimizers undetermined.
+\audit{Theorem}{gap\_above\_lemniscate\quad and\quad third\_alternative}
+\newpage
+\section{Recognizing a nearby image}
+We first use dilation coefficient one. Let $J$ denote the positive quarter turn and $T$ the unit tangent. The normalized velocity is $X+bJX+V$ and the equation is
+\[
+ k''=-k^3/2-(X+bJX+V)\cdot JT.
+\]
+At a stationary curvature point put $X(0)=0$, $T(0)=e_1$. A return is a tuple $p=(L,b,k(0),V_1,V_2)$ with $L>0$ for which $(X,T,k,k')$ returns at $L$. The trajectory depends analytically on $p$ and arclength. These facts and the correspondence with all closed self-similar solutions are established in the \lem{ArcAnswer}{return classification}.
+
+\tagline{One fixed scale}Write $r^4=15/8$, $r>0$. Set $D=(I+bJ)^{-1}V$ and define
+\[
+                  Y_p(t)=\frac{X_p(rt)+D}{r}.
+\]
+In this frame the translation coefficient is zero. The period is $L/r$ and the curvature is $r k_p(rt)$. The normal equation has coefficient $15/8$ on both displacement terms, with the relative rotation rate still $b$.
+
+\tagline{Quartic test}Fix any return $p$ of energy $36\pi$. The two-level theorem implies $b=0$ and gives a single traversal of the Bernoulli lemniscate. Its scale $d$ in the unit Bernoulli parametrization satisfies $d^4=15/2$, hence $(d/r)^2=2$. After a fixed rotation $Q$ the position $QY_p$ lies on
+\[
+                     G(x,y)=(x^2+y^2)^2-2(x^2-y^2)=0.
+\]
+By the \lem{ImageRigidity/Theorem}{image rigidity theorem} there is a universal $\eta>0$ such that $|G(QY_q)|\le\eta$ at all times on a closed profile forces $b_q=0$ and a Bernoulli image. Joint continuity gives this bound for $q$ near $p$ on $[0,L/r+1]$. Shrink the neighborhood so $L_q/r<L/r+1$. For returns the bound now holds everywhere by periodicity.
+\audit{Isolation}{exact\_quartic\quad and\quad rigid\_near}
+\newpage
+\section{Separating the traversal counts}
+All the nearby returns just recognized are Bernoulli profiles. The rigidity conclusion supplies a rotation and an arclength shift identifying their full position functions with that of the standard profile. Consequently $Y_p$ and $Y_q$ have exactly the same periods. Their signed curvatures agree up to a shift, as is seen by differentiating twice and taking the oriented determinant.
+
+\tagline{Isolated period}Put $T=L/r$. The scalar function
+\[
+                        t\longmapsto Y_p'(T)\cdot Y_p(t)
+\]
+has derivative one at $T$. Its value at $T$ cannot recur sufficiently near $T$ except at $T$ itself. Every period $S$ has $Y_p(S)=Y_p(0)=Y_p(T)$. Since $L_q/r$ is such a period near $T$, it equals $T$. Undoing the common scaling and integrating the shifted squared curvature over a period yields $U(q)=U(p)$. Neither phase nor orientation angle has to be chosen continuously in $q$.
+
+\tagline{A useful general conclusion}Suppose $c$ is an energy such that at every return over $c$ the energy is locally constant on returns. For every finite $B$ the set
+\[
+                       (\Sigma\cap(-\infty,B])\setminus\{c\}
+\]
+is compact. Indeed, take canonical data with $U\le B$ and $U\ne c$. Their closure is compact and consists of positive-period returns. Here we use the \lem{Moduli/Integral}{periodic square identity} $U\ge\sqrt2 L^2$ and the \lem{Preparation/Limits}{compact bounds on normalized data}. No point in that closure lies over $c$, by the assumed local constancy. The continuous energy image of the closure is therefore precisely the displayed set. A limit need not have the preferred marking since every return gives an actual closed profile.
+\audit{Spectrum}{remove\_level\quad and\quad above\_compact}
+\newpage
+\section{The next minimum}
+Apply the removal principle with $c=36\pi$ and $B=16\pi^2$. Intersect the resulting compact set with $[36\pi,\infty)$ to see that
+\[
+                     \Sigma\cap(36\pi,16\pi^2]
+\]
+is compact. It is nonempty. Give the unit circle period $4\pi$ instead of $2\pi$. Its curvature remains one and the normal equation is unchanged, so its energy is $16\pi^2$. The minimum on this compact set is the minimum among all energies strictly larger than $36\pi$.
+
+\tagline{Multiplicity}Every directed return in the canonical classification is a positive integer repetition of a primitive one. If the primitive energy is $U_0$ and the traversal count is $n$, the length and the curvature integral both scale by $n$. Thus
+\[
+                    U=n^2U_0\ge4n^2\pi^2 .
+\]
+For $n\ge2$ this gives $U\ge16\pi^2$. Equality requires $n=2$ and $U_0=4\pi^2$, which forces the primitive profile to be a circle. In particular the two known shapes remain the only possibilities throughout the enlarged range $U<U_3$.
+
+\tagline{What the gap measures}One universal positive number $\delta=U_3-36\pi$ works for all turning numbers and angular velocities. The proof selects it as an attained minimum. The number is independent of scale, position and the normalization used for the quartic test. No part of the argument rules out a new primitive energy between $36\pi$ and $16\pi^2$.
+
+\tagline{Formal statements}The \file{Spectrum}{first\_three} theorem describes the exact intersection through $U_3$ using the physical position equation. The \file{Theorem}{gap\_above\_lemniscate} theorem uses geometric self-similarity and intrinsic arclength energy.
+\audit{Theorem}{cover\_action\quad and\quad first\_repeat}
+\end{document}
