@@ -1,0 +1,298 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The first two bending levels of closed elastic similarities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}The first two bending levels of closed elastic similarities}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Minimum/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ec}{E_*}
+\newcommand{\fc}{F_*}
+\newcommand{\gc}{G_*}
+\newcommand{\vc}{V_*}
+\newcommand{\ML}{\mathcal M}
+\newcommand{\lem}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/#1.lean}{#2}}
+\linespread{1.15}
+\newcommand{\ep}[2]{\lem{Endpoint/#1}{#2}}
+\newcommand{\qedmark}{\hfill\textcolor{teal}{$\square$}}
+\newcommand{\nr}[1]{\lVert #1\rVert_2}
+\newcommand{\raw}[1]{\lVert #1\rVert_{L^2}}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\tA}{\mathcal T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+{\sffamily\bfseries\color{teal}CLOSED PLANE CURVES\quad /\quad SHARP MINIMUM}\par
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}The first two bending levels\\of closed elastic similarities\par}
+\vspace{3pt}
+Let $X$ be a closed plane immersion in arclength $s$ with period $L$.
+Write $T=X_s$, $N=JT$, $T_s=kN$, where $J$ rotates by $\pi/2$.
+The free elastic velocity is $-F N$, with $F=k_{ss}+k^3/2$. We consider all profiles satisfying
+\[
+  F=-\langle\alpha X+bJX+(u,v),N\rangle,\qquad
+  \unit=L\int_0^L k^2\ds.
+\]
+No a priori sign, symmetry or turning condition is imposed. Multiple traversal counts in $\unit$. The elastic energy convention $\frac12\int k^2\ds$ gives half our product after multiplication by length.
+
+\tagline{Theorem}The set of attainable values of $\unit$ in $(-\infty,36\pi]$ is exactly $\{4\pi^2,36\pi\}$. The first value occurs precisely on a circle covered once. The second occurs precisely on a once-traversed Bernoulli lemniscate. At this level $b=0$, $\alpha>0$ and the crossing lies at $-(u,v)/\alpha$.
+\begin{center}
+\begin{tikzpicture}[scale=1.08]
+\draw[teal,line width=1.3pt] (-2.8,0) circle (.89);
+\draw[accent,line width=1.3pt,domain=0:360,samples=241,smooth,variable=\t] plot ({2.35+2.04*sin(\t)/(1+cos(\t)^2)},{-2.04*sin(\t)*cos(\t)/(1+cos(\t)^2)});
+\node at (-2.8,-1.24) {$4\pi^2$};
+\node at (2.35,-1.24) {$36\pi$};
+\end{tikzpicture}
+\end{center}
+\tagline{Consequences}The minimum among all solutions with nonconstant curvature is $36\pi$. Every other noncircular profile has strictly larger product. This is a statement about solutions of the shape equation. General immersed curves need not satisfy that lower bound.
+
+\tagline{Scope}This addresses the classification question in
+\href{https://arxiv.org/html/2404.12619v3\#S1.SS2}{Miura and Wheeler, \S1.2}
+at the bottom of the spectrum. The proof does not enumerate the profiles above the second level.
+\audit{Theorem}{levels, first\_two\_levels, sharp}
+\newpage
+\section{Reduction to two turning classes}
+The integer $n=(2\pi)^{-1}\int k\ds$ satisfies $4\pi^2 n^2\le\unit$ by Cauchy--Schwarz. In particular, even the slightly larger bound $\unit\le4\pi^2+74$ leaves just $0$ and $\pm1$.
+
+\tagline{An identity for every generator}Set $V=\alpha X+bJX+(u,v)$ and $G=\langle V,T\rangle$. Since $V=GT-FN$,
+\[
+  G'=\alpha-kF,\qquad F'=kG-b.
+\]
+Differentiating the periodic scalar $Fk'-k^2 G/2+bk$ gives
+$F^2-\alpha k^2/2$. Integration of the two total derivatives yields
+\[
+  \int kF\ds=\alpha L,\qquad
+  2\int F^2\ds=\alpha\int k^2\ds .
+\]
+In particular $2L\int F^2\ds=(\int k^2\ds)(\int kF\ds)$. See the
+\lem{Turning/Balance}{stress balance}. Only the weak inequality with $\le$ will be needed in the one-turn argument.
+
+\tagline{Zero turn}We use the previously proved
+\lem{Turning/Theorem}{zero-turn theorem} in exactly the following form.
+If $\int k\ds=0$ and $\unit\le36\pi$, the similarity equation implies $b=0$, $\alpha>0$ and
+\[
+  X(s_0+d\,\ell(t))=X(s_0)+dR\beta(t),\qquad
+  L=d\,\ell(2\pi),\qquad \alpha d^4=15/2
+\]
+for some $s_0$, $d>0$ and $|R|=1$, with $X(s_0)=-(u,v)/\alpha$.
+Here plane vectors are complex numbers and
+\[
+ \beta(t)=\frac{\sin t}{1+i\cos t},\qquad
+ \ell(t)=\int_0^t\frac{\mathrm dx}{\sqrt{1+\cos^2 x}} .
+\]
+The imported theorem derives the two curvature crossings from closure and the force balance. The
+\lem{Paired/Theorem}{two-arc argument} then gives the representation. Both proofs are in the dependency graph. Sections 6 and 7 evaluate its energy independently.
+
+\tagline{One turn}Reflection changes the signs of $k$ and $F$ and preserves the inequality. It suffices to take $n=1$. The next three sections force $k$ to be constant.
+\audit{Winding}{alternative, sublevel, alternatives}
+\newpage
+\section{A test that removes the cubic moment}
+Use angular arclength $t=2\pi s/L$ and write $k$ for $(L/2\pi)k_{\rm phys}$ and $F$ for $k''+k^3/2$ in these units. Brackets denote the average over $[0,2\pi]$. Set
+\[
+ w=k-1,\qquad d=\av{w^2},\qquad Q=\av{(w')^2},\qquad I=\av{w^4}.
+\]
+Thus $\av{w}=0$ and $E=\av{k^2}=1+d$. Writing $m=4\pi^2$, we have $\unit=m E$. The cap gives $md\le74$ and hence $d\le2$.
+
+The one-sided balance is $2\av{F^2}\le E\av{kF}$. Completing the square gives $\av{(4F-Ek)^2}\le E^3$. We can now choose any test $g$ and use
+\[
+  \big(4\av{gF}-E\av{gk}\big)^2\le E^3\av{g^2}.
+\]
+\tagline{Why the test is $4-k$}The cubic coefficient in $(c-k)k^3$ expanded about $k=1$ is $c-4$. Taking $c=4$ leaves only the moments we can control. Indeed
+\[
+ (3-w)(1+w)^3/2=3/2+4w+3w^2-w^4/2.
+\]
+Integration by parts now gives
+\[
+ \av{gF}=Q-I/2+3d+3/2,\qquad
+ \av{gk}=3-d,\quad\av{g^2}=9+d.
+\]
+For $0\le d\le2$,
+\[
+ \sqrt{(1+d)^3(9+d)}\le 3+\tfrac{128}{25}d+d^2 .
+\]
+To check the inequality, subtract the radicand from the square of the right side. The result is $d(1700+1384d-1100d^2)/625$, nonnegative on the stated interval. Substitution yields
+\[
+ \boxed{\quad 2\big(Q+\tfrac{61}{50}d\big)\le I.\quad}
+\]
+The rest of the argument only uses the weaker coefficient $6/5$.
+\audit{Force}{dual\_ball, test\_value, joint}
+\newpage
+\section{Closure constrains the first harmonic}
+Write $T(t)=e^{i(t+f(t)+c)}$. Since the tangent turns once, $f$ is periodic with $f'=w$. Subtract its mean and shift the arclength origin so that $\av{f\sin t}=0$. Set
+\[
+ x=2\av{f\cos t},\quad X=\av{f^2}.
+\]
+The arbitrary constant rotation drops out of the closure condition. Taking the imaginary part gives $\av{\sin(t+f(t))}=0$. Since
+\[
+ |\sin(t+y)-\sin t-y\cos t|\le y^2/2,
+\]
+we obtain $|x|\le X$. The first harmonic has become quadratic in the size of the angle error.
+
+\tagline{One estimate used twice}Write $f=x\cos t+g$. Every frequency of $g$ has absolute value at least two. Consequently
+\[
+ d=x^2/2+\av{(g')^2}\ge4X-3x^2/2,\qquad x^2\le2d .
+\]
+Differentiate and shift the origin by a quarter period. The first cosine coefficient of the new function is $-x$ and its first sine coefficient still vanishes. The same estimate gives
+\[
+ Q\ge4d-3x^2/2.
+\]
+The Lean proof uses the real orthogonal projection and a
+\lem{Turning/Parseval}{periodic spectral gap}. This avoids the need to choose phases for infinitely many coefficients.
+
+If $d>0$, put $D=md$, $q=mQ/d$ and $r=x^2/(2d)\in[0,1]$. The three estimates imply
+\[
+ 32mr\le D(1+3r)^2,\qquad q\ge m(4-3r).
+\]
+With $D\le74$ and $m\ge197/5$, the convex quadratic
+$74(1+3r)^2-32(197/5)r$ is negative at both ends of $[1/10,1]$. Thus $r<1/10$ and $q>145$. The full spectral gap alone would give only $q\ge m$.
+\audit{Frequency}{curvature\_gap, closed\_gap}
+\newpage
+\section{A contradiction on the two signs}
+For this section use the unit interval, replacing $w(t)$ by $w(2\pi y)$.
+Thus $\int w^2=d$, $\int w^4=I$ and $\int w_y^2=qd$. Put
+$A=\int w_+^2$, $B=\int w_-^2$ and $M=\int w_+=\int w_-$. Here $w_\pm$ are the nonnegative parts. Cauchy on disjoint supports gives $M^2d\le AB$.
+
+\tagline{Two one-dimensional estimates}Cut at a zero. For $v$ equal to either part, put $V=\int v^2$, $H=\max v$, $G(y)=\int_0^y v^2$.
+Integrating by parts gives
+\[
+ \int v^4=-2\int(G-V/2)vv_y,\qquad \int(G-V/2)^2v^2=V^3/12.
+\]
+Hence $3(\int v^4)^2\le V^3\int v_y^2$. For a separate estimate integrate $|v_y|\sqrt{v(H-v)}$ on the two sides of a maximum. Cauchy yields
+\[
+ (HM-V)\int v_y^2\ge\left(2\int_0^H\sqrt{u(H-u)}\dd u\right)^2
+ =\pi^2H^4/16.
+\]
+Minimizing $s^4/(s-1)$ for $s=HM/V>1$ gives
+$M^4\int v_y^2\ge16\pi^2 V^3/27$. These arguments hold for the absolutely continuous cutoffs.
+
+\tagline{Eliminate the sign imbalance}Let $\eta=AB/d^2$, $z=I/d^2$.
+Summing the Nash inequalities and applying Cauchy to the fourth moments gives
+\[
+ q\eta^2\ge(16\pi^2/27)(1-3\eta),\qquad 3z^2\le q(1-3\eta).
+\]
+In particular $4\pi z\le3q\eta$ and $3z^2+4\pi z\le q$. Section 2 implies $Dz\ge2(q+6m/5)$, so $z\ge(q+47)/37$. But
+\[
+ 3\left(\frac{q+47}{37}\right)^2+\frac{314}{25}\frac{q+47}{37}-q
+\]
+is positive at $145$ and strictly increasing thereafter. This contradicts $q>145$. Therefore $d=0$. Continuity gives $k=1$ in angular units and the Frenet equations give a circle traversed once.\qedmark
+\audit{Nash}{split\_moments, nash, unit\_rigidity}
+\newpage
+\section{An elementary product identity}
+To locate the second level exactly it remains to evaluate a product of two elliptic integrals. We give the argument for a general sequence first.
+
+\tagline{Lemma}Suppose $I_n$ is nonnegative and nonincreasing for integers $n\ge0$ and
+\[
+ (n+3)I_{n+4}=(n+1)I_n.
+\]
+Then $I_0 I_2=2I_1 I_3$.
+
+\tagline{Proof}Let $P_n=(n+1)I_n I_{n+2}$. The recurrence and monotonicity give two separate relations,
+\[
+ P_{n+2}=P_n,\qquad
+ (n+1)P_{n+1}\le(n+2)P_n.
+\]
+Substitute $n+2j$ into the second one and use the first to obtain
+\[
+ (n+2j+1)(P_{n+1}-P_n)\le P_n
+\]
+for every integer $j\ge0$. This forces $P_{n+1}\le P_n$. A nonincreasing two-periodic sequence is constant. Taking $n=0,1$ proves the claim.\qedmark
+
+\tagline{How the recurrence arises}On an interval with endpoints at height zero, suppose $0\le h\le1$ satisfies the quartic oscillator equations
+\[
+ h_s=y,\qquad y_s=-2h^3,\qquad y^2=1-h^4 .
+\]
+Then
+\[
+ \frac{\mathrm d}{\mathrm ds}(h^{n+1}y)
+ =(n+1)h^n-(n+3)h^{n+4}.
+\]
+The moments $I_n=\int h^n\ds$ obey all the hypotheses. No limiting value of an individual elliptic integral is needed. Only the product matters, and the elementary odd moments determine it.
+
+On a Bernoulli lobe, $h$ will be one third of the signed curvature in a fixed scale. In particular the lemma identifies exactly the product that occurs in $\unit$.
+\audit{Wallis}{no\_growth, wallis}
+\newpage
+\section{The exact value on the Bernoulli curve}
+Use the parameter from Section 1. On $0\le t\le\pi$, set
+\[
+  \rho=\sqrt{1+\cos^2 t},\qquad
+  h=\frac{\sin t}{\rho},\qquad y=\frac{2\cos t}{1+\cos^2 t}.
+\]
+Then $\ell'=1/\rho$ and $0\le h\le1$, with $h=0$ at both ends. Direct differentiation gives
+\[
+ \rho h'=y,\qquad \rho y'=-2h^3,\qquad y^2=1-h^4.
+\]
+Thus $s=\ell(t)$ is the time variable of the oscillator of Section 5.
+Write $I_n=\int_0^\pi h^n\dt/\rho$. There are two short primitives,
+\[
+ \frac{h}{\rho}=\frac{\mathrm d}{\mathrm dt}\big(-\arctan(\cos t)\big),
+ \qquad \frac{h^3}{\rho}=-\frac12 y'(t).
+\]
+They give $I_1=\pi/2$ and $I_3=1$. Hence $I_0 I_2=\pi$.
+
+\tagline{Geometry of the parametrization}Write $\zeta=(1-i\cos t)/\rho$ so that $|\zeta|=1$ and $\beta=h\zeta$. In arclength, $T=i\zeta^3$, $T_s=3ihT$ and $k=3h$. The speed and $h^2$ both have period $\pi$ in $t$. The two lobes therefore contribute equally to length and bending,
+\[
+ L=2I_0,\qquad \int k^2\ds=18I_2,\qquad
+ \boxed{\ \unit=36 I_0I_2=36\pi.\ }
+\]
+The proof in Lean uses smooth functions of $t$ throughout, including at the maximum and the crossing. In particular no singular change of variables is used.
+
+\tagline{All copies}Differentiating the scaled position identity from Section 1 gives the tangent identity, then $d\,k_X(s_0+d\ell(t))=3h(t)$. The length picks up a factor $d$ and the bending integral a factor $d^{-1}$. Thus every curve in that representation has the exact value above.
+\audit{Moments}{moment\_product, exact\_product}
+\newpage
+\section{Attainment and verification}
+The parametrization has positive speed. Its inverse arclength clock is defined on the real line and obeys $\ell^{-1}(s+L)=\ell^{-1}(s)+2\pi$.
+The resulting unit speed curve is periodic together with its derivatives. Its normal support is
+\[
+ \langle\beta,N\rangle=-h\operatorname{Re}(\zeta^2)=-h^3,
+\]
+since $\operatorname{Re}(\zeta^2)=(1-\cos^2 t)/(1+\cos^2 t)$. Thus
+\[
+ F=3(-2h^3)+(3h)^3/2=(15/2)h^3.
+\]
+It is an actual solution of the shape equation with $\alpha=15/2$, $b=u=v=0$. Its curvature takes the values $0$ and $3$. On the unit circle $k=1$ and the shape equation holds with $\alpha=1/2$, $u=v=0$ and arbitrary $b$. These two explicit witnesses finish the proof of the theorem.\qedmark
+
+\tagline{Formal statements}In the namespace \texttt{ClosedSimilarity.Minimum}, the theorem \file{Theorem}{levels} computes the intersection of the set of energy values with $(-\infty,36\pi]$. The theorem \file{Theorem}{least} proves an attained minimum on the nonconstant-curvature class. The formula for the equality case is \file{Theorem}{minimum\_iff}. The
+\file{Witness}{Bernoulli witness} includes the closed unit-speed Frenet data and its shape equation.
+
+\tagline{Dependencies}The argument imports the
+\lem{Turning/Theorem}{zero-turn theorem}, the
+\lem{OneTurnThreshold}{scalar exclusion argument} and the periodic estimates also used in the
+\lem{NashPhysicalThreshold}{physical Nash bound}.
+The archived dependency graph includes their proofs. It uses Lean 4.33.1. A source audit and an independent kernel replay accompany the package. No numerical search for a closed trajectory enters this proof.
+
+\tagline{Reference}T. Miura and G. Wheeler,
+\href{https://doi.org/10.1016/j.jfa.2025.111030}{\emph{The free elastic flow for closed planar curves}},
+Journal of Functional Analysis \textbf{289} (2025), 111030.
+\audit{Equality}{once\_energy, minimum\_law}
+
+\end{document}

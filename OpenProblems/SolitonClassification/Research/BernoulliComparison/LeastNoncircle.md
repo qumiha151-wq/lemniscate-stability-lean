@@ -16,6 +16,8 @@ The theorem allows an arbitrary infinitesimal similarity at the outset. There is
 
 > The [turning and dissipation theorem](../Turning/README.md) now proves the entire zero-turn case in Lean. Its proof controls the direction of every curvature crossing and bypasses the two symmetry reductions in Section 3.
 
+> The [minimum theorem](../Minimum/README.md) now gives a full Lean proof of the sharp minimum, its equality characterization and both witnesses. It applies without a winding hypothesis and allows rotation.
+
 **Verification status.** This is a written analytic proof, with the detailed estimates linked in their order of use. It does not invoke a computer-assisted shooting theorem. Parts have been checked in Lean. The full classification is not yet a Lean theorem. This does not classify the higher-energy profiles.
 
 ## 1. The only remaining turning number is zero

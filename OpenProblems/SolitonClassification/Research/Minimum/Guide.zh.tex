@@ -1,0 +1,122 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={闭合自相似解的前两个能级},pdfsubject={一重圆与一次遍历的伯努利双扭线}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 摘要}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}闭合自相似解的前两个能级}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Minimum/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\head{01\qquad 结论}{前两个能级只对应两种图形}
+把一条闭曲线的长度记作 $L$，带符号曲率记作 $k$。我们研究
+\[
+ U=L\int_0^L k^2\ds .
+\]
+把图形放大一倍，长度变为两倍，曲率平方的积分减半，所以 $U$ 不变。沿原路多走一遍，长度和积分都会加倍，$U$ 变为四倍。因此这里要记录走了几圈。
+
+\note{定理}在自由弹性流的闭合自相似解中，所有不超过 $36\pi$ 的 $U$ 值恰好构成集合 $\{4\pi^2,36\pi\}$。方程开始时允许平移、旋转和缩放。曲率可以变号，曲线也可以自交。
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[teal,line width=1.4pt] (-2.8,0) circle (.9);
+\draw[accent,line width=1.4pt,domain=0:360,samples=281,smooth,variable=\t] plot ({2.35+2.04*sin(\t)/(1+cos(\t)^2)},{-2.04*sin(\t)*cos(\t)/(1+cos(\t)^2)});
+\node at (-2.8,-1.29) {一重圆\quad $4\pi^2$};
+\node at (2.35,-1.29) {伯努利双扭线\quad $36\pi$};
+\end{tikzpicture}
+\end{center}
+在第二个能级上，双扭线只走一遍，只作扩张，扩张中心恰在交点上。因此，若只看曲率不恒定的自相似解，$36\pi$ 就是能达到的最小值。
+
+\note{适用范围}此处 $U$ 采用曲率平方积分的约定。若把弹性能定义为 $\tfrac12\int k^2\ds$，相应的长度与能量之积需除以二。一般闭曲线没有这里的能级限制。
+这项结果解决了原文分类问题的低能量部分，高于 $36\pi$ 的解仍需继续分类。
+
+\note{一个例子}取半径为 $r$ 的圆。长度是 $2\pi r$，曲率平方为 $1/r^2$，相乘可得
+\[
+ U=(2\pi r)(2\pi r/r^2)=4\pi^2.
+\]
+若沿同一圆绕两圈，$U$ 就是 $16\pi^2>36\pi$。因此低能量范围只会出现圆的一重覆盖，尽管我们一开始允许任意覆盖次数。
+\refnote{Theorem}{能级集合、最小值和等号条件}
+\newpage
+\head{02\qquad 几何约束}{闭合条件为何能排除中间能级}
+沿曲线走一圈，切向量的总转角是 $2\pi n$，其中 $n$ 为整数。柯西不等式给出 $4\pi^2 n^2\le U$，所以我们只需研究 $n=0$ 和 $n=\pm1$。零转数情形已经由前一份证明归结为一次遍历的双扭线。反向不影响结论，以下取 $n=1$。
+
+\note{第一步，去掉一个未知量}把总长调整为 $2\pi$，曲率的平均值就等于 $1$。记 $w=k-1$，用尖括号表示对一圈取平均。令 $F=k''+k^3/2$。自相似方程给出
+\[
+ \big\langle(4F-\langle k^2\rangle k)^2\big\rangle
+ \le \langle k^2\rangle^3.
+\]
+用 $4-k$ 作测试函数。之所以选 $4$，是因为
+\[
+ (4-k)k^3=(3-w)(1+w)^3=3+8w+6w^2-w^4 .
+\]
+三次项恰好消失。这样就只需比较二次矩、四次矩和导数的平方积分。
+
+\note{第二步，利用曲线确实走回起点}把切向角写成 $t+f(t)$ 加一个常数。此时 $f'=w$。曲线闭合意味着切向量的平均值为零。旋转坐标并选好起点后，得到
+\[
+ \langle\sin(t+f(t))\rangle=0,\qquad
+ |2\langle f(t)\cos t\rangle|\le\langle f^2\rangle .
+\]
+右端是二次量，因此第一谐波受到了额外限制。求导把第一谐波转过四分之一圈，所以同一个谱估计可以再用一次。
+
+\note{第三步，比较正负两部分}把 $w$ 分成正负两部分，用它们相同的积分消去未知的分布比例。前两步的估计与所得不等式相矛盾，除非 $w$ 恒为零。英文证明第 4 节列出了常数和代数细节。
+
+\note{顺带得到的结论}即使曲线不作自相似运动，只要转数是 $\pm1$，且 $U\le4\pi^2+74$，自由弹性流也有一个严格的下降判据。若当前不是圆，那么此刻 $U$ 的时间导数必为负。这里使用了长度与弹性能各自的标准变分公式。
+\refnote{Nash}{一周转数下的刚性定理}
+\newpage
+\head{03\qquad 精确计算}{两个椭圆积分的乘积可以直接算出}
+把标准双扭线的正曲率一瓣单独取出。记 $h=k/3$，令 $s$ 是弧长。沿着这一瓣，$h$ 从零增加到一，再减到零，且
+\[
+ (h')^2=1-h^4,\qquad h''=-2h^3 .
+\]
+写 $I_n=\int h^n\ds$。因为 $0\le h\le1$，这些数随 $n$ 增大而递减。对 $h^{n+1}h'$ 求导再积分，端点项为零，得到
+\[
+ (n+3)I_{n+4}=(n+1)I_n .
+\]
+\note{关键在于只求乘积}令 $P_n=(n+1)I_n I_{n+2}$。递推式说明 $P_{n+2}=P_n$，所以暂时有奇数、偶数两种可能值。又因为 $I_n$ 递减，
+\[
+ (n+1)(P_{n+1}-P_n)\le P_n .
+\]
+用 $n+2j$ 代替 $n$，两边的 $P$ 都没变，左边的系数却能任意大。于是 $P_{n+1}\le P_n$。一个两步循环且不增的数列只能是常数。
+
+这两个初等积分也容易直接验证。令 $\rho=\sqrt{1+\cos^2t}$，在 $0\le t\le\pi$ 上取 $h=\sin t/\rho$、$\ds=\mathrm dt/\rho$。此时
+\[
+ h\ds=-\mathrm d\arctan(\cos t),\qquad
+ h^3\ds=-\mathrm d\big(\cos t/(1+\cos^2t)\big).
+\]
+代入端点，得到 $I_1=\pi/2$ 和 $I_3=1$。从而
+\[
+ I_0I_2=2I_1I_3=\pi,\qquad
+ U=(2I_0)(18I_2)=36\pi .
+\]
+这一计算不需要对椭圆积分作数值近似。形式化证明还构造了实际的双扭线并代回自相似方程，排除了下界无法达到的可能。
+\begin{center}
+\urllean{Wallis}{矩的比较}\qquad
+\urllean{Moments}{精确乘积}\qquad
+\urllean{Equality}{任意尺度}\qquad
+\urllean{Witness}{实际曲线}
+\end{center}
+\refnote{Theorem}{两条显式曲线与闭区间内的全部能级}
+\end{document}

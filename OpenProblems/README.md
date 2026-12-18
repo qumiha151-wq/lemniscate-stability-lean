@@ -4,6 +4,8 @@
 
 **两类整体迁移都已有只用标准公理的完整 Lean 证明。** 454 段的整数等式和边界条件全部通过检查。新版本消除了旧证明的 908 个原生判定依赖，仍保留有限区间计算。[自由流](Migration/KernelReplay/README.zh.md) · [正长度惩罚](PenalizedMigration/KernelReplay/README.zh.md) · [核对记录](Migration/KernelReplay/verification.json)
 
+**前两个能级的完整分类。** 对任意转数的闭合自由弹性自相似解，$U=L\int k^2\,ds$ 在 $36\pi$ 及以下只能取 $4\pi^2$ 和 $36\pi$。第一个值恰对应一重圆，第二个值恰对应一次遍历的伯努利双扭线。这也给出曲率不恒定的解的精确最小值。[中文导读](SolitonClassification/Research/Minimum/README.zh.md) · [英文证明](SolitonClassification/Research/Minimum/Minimum.tex) · [Lean 主定理与两条显式曲线](SolitonClassification/SolitonClassification/Minimum/Theorem.lean)
+
 **零总转角的低能量分类。** 平面闭曲线若净转角为零且 $U\le36\pi$，自相似运动就只能是单覆盖伯努利双扭线。无需对称性和曲率符号假设。在同一能量与转角范围内，若一般闭曲线还有额外曲率零点，则自由弹性流沿该曲线满足 $U'<-390/L^4$。[中文导读](SolitonClassification/Research/Turning/README.zh.md) · [英文证明](SolitonClassification/Research/Turning/Turning.tex) · [Lean 分类定理](SolitonClassification/SolitonClassification/Turning/Theorem.lean)
 
 **从两段转向识别双扭线。** 自相似闭曲线若总转角为零、$U\le36\pi$，只要能把一周分成曲率非负和非正两段，就必为单覆盖伯努利双扭线。允许平移和旋转，两个分点的位置、转角与等长性均由方程推出。[中文导读](SolitonClassification/Research/Paired/README.zh.md) · [英文证明](SolitonClassification/Research/Paired/Paired.tex) · [Lean 定理](SolitonClassification/SolitonClassification/Paired/Theorem.lean)
