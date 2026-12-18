@@ -1,0 +1,171 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Energy levels of closed elastic similarities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Energy levels of closed elastic similarities}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Moduli/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ec}{E_*}
+\newcommand{\fc}{F_*}
+\newcommand{\gc}{G_*}
+\newcommand{\vc}{V_*}
+\newcommand{\ML}{\mathcal M}
+\newcommand{\lem}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/#1.lean}{#2}}
+\linespread{1.15}
+\newcommand{\ep}[2]{\lem{Endpoint/#1}{#2}}
+\newcommand{\qedmark}{\hfill\textcolor{teal}{$\square$}}
+\newcommand{\nr}[1]{\lVert #1\rVert_2}
+\newcommand{\raw}[1]{\lVert #1\rVert_{L^2}}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\tA}{\mathcal T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pose}{\mathop{\rm pos}}
+\begin{document}
+
+{\sffamily\bfseries\color{teal}FREE ELASTIC FLOW\quad /\quad CLASSIFICATION}\par
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Energy levels of closed\\elastic similarities\par}
+
+Let $X$ be a closed immersed planar curve of length $L$, parametrized by arclength $s$, with signed curvature $k$. Which values of
+\[
+                        U(X)=L\int_0^L k^2\ds
+\]
+occur for self-similar solutions of the free elastic flow? How much freedom is left at one prescribed energy? We allow rotation, multiple traversals, self-intersections and arbitrary signed turning.
+
+\tagline{Spectrum}For each $B\in\R$, the set of attained values $U\le B$ is a finite union of compact intervals. Empty unions and singleton intervals are allowed. The endpoints are attained by closed solutions.
+
+\tagline{Level sets}At each fixed energy, canonical data form a finite disjoint union of analytic charts of dimension at most three. This holds separately for directed traversals, primitive directed curves, and images up to all similarities. In the last two cases use a primitive traversal to measure the energy. One can prescribe signed turning on the chosen representatives as well.
+
+\tagline{Deformation}At fixed energy only finitely many image classes can fail to lie on regular analytic arcs of pairwise inequivalent images at that same energy. A countable level is finite.
+
+\tagline{Scope}These results leave open whether a nondegenerate energy interval or a positive-dimensional family actually occurs. They do not give an explicit enumeration of the high-energy classes. For comparison, the \lem{Minimum/Theorem}{low-energy theorem} gives exactly $4\pi^2$ and $36\pi$ up to $36\pi$, from a once-traversed circle and Bernoulli lemniscate.
+\audit{Theorem}{energy\_classification}
+\newpage
+\section{A sharp identity for the period}
+
+Normalize the dilation coefficient to one and write $J$ for rotation by $\pi/2$. With tangent $T$, normal $N=JT$, rotation coefficient $b$ and constant vector $V$, set
+\[
+       A=X+bJX+V,\qquad u=A\cdot T,\qquad w=A\cdot N .
+\]
+The normal equation and the frame equations give
+\[
+       k''=-w-\tfrac12 k^3,\qquad u'=1+kw,\qquad w'=b-ku .
+\]
+The useful quantity is $H=k^2u/2+k'w-bk$. The terms with $k'$ cancel in its derivative, leaving $H'=k^2/2-w^2$. Thus
+\[
+ (H-\sqrt2\,u)'=k^2-\sqrt2-\big(w+k/\sqrt2\big)^2.
+\]
+Both $H$ and $u$ are periodic. Integrating over one traversal gives
+\[
+ \boxed{\displaystyle U-\sqrt2\,L^2
+          = L\int_0^L\!\big(w+k/\sqrt2\big)^2\ds .}
+\]
+In particular the scale-invariant energy bounds the normalized period even before one selects a canonical initial point.
+
+\tagline{Rigidity}Equality implies $w=-k/\sqrt2$ everywhere by continuity. Hence $H$ is constant and $H=-k^2u/2$ by the equation for $w'$. Every noncircular return has a zero of $k$ by the earlier inflection theorem. Thus $k^2u=0$ identically on such a return. At a positive maximum of $u^2$ we would have $k=0$, hence $u'=1$, contradicting stationarity of $u^2$. So $u$ vanishes identically, again contradicting $u'=1$ at the inflection. A normalized circle has $k^4=2$ and attains equality.
+
+The estimate uses the normalized length. The number $U$ itself is unchanged by positive rescaling and arclength shift, by a change of variable and the integral identity for a periodic function.
+\audit{Rigidity}{action\_eq\_iff\quad and\quad action\_strict}
+\newpage
+\section{Analyticity with a moving endpoint}
+
+We give the analytic tool separately. Let $E$ be a real normed space and $f:E\times\R\to\R$ real analytic. Then for fixed $a$ the function
+\[
+                (x,s)\longmapsto \int_a^s f(x,t)\,\mathrm dt
+\]
+is jointly real analytic. Only the germ of $f$ at $(x_0,a)$ is needed for the assertion near $(x_0,a)$.
+
+\tagline{Local calculation}Translate the center to zero. In the real Banach space $H=C([-2,2],\R)$ let $e=1$ and let $D$ multiply by the coordinate. Substitute $sD$ for the last variable of the Taylor series of $f$ and apply to $e$. More explicitly, expand each multilinear term slot by slot using $(x,0)$ and $(0,1)$, multiplying its value by $(sD)^j e$ when $j$ vertical slots occur.
+
+The \lem{Preparation/Weierstrass}{operator substitution estimate} bounds the new multilinear coefficient in degree $n$ by $2^n\|e\|$ times the original norm, before composing with $(x,s)\mapsto(x,sD)$. We get an analytic $H$-valued function $G$ near zero. Evaluation at $t$ is a left eigenfunctional of $sD$ of eigenvalue $st$, with value one on $e$. Hence $G(x,s)(t)=f(x,st)$ simultaneously on $[-2,2]$ for sufficiently small $(x,s)$. Taking the bounded linear functional of integration on $[0,1]$ gives
+\[
+              \int_0^s f(x,t)\,\mathrm dt=s\int_0^1G(x,s)(t)\,\mathrm dt .
+\]
+
+\tagline{Continuation}Fix $x_0$. Relate $a,b$ when the integral from $a$ to $b$ is analytic in $x$ at $x_0$. Additivity and reversal give an equivalence relation. Each class is open by the local result. Connectedness of $\R$ gives a single class. Split at the desired endpoint to handle the variable upper limit.
+\audit{Integral}{segment\quad and\quad analytic\_integral}
+\newpage
+\section{A local graph and a global obstruction}
+
+Choose a curvature extremum at $s=0$ and set $X(0)=0$, $T(0)=e_1$. Write $p=(L,x)$ with $x=(b,k(0),V_1,V_2)$. The six entries of $Z_x=(X,T,k,k')$ are jointly analytic in $(x,s)$ by the \lem{ArcReturn}{global trajectory theorem}. A return requires $L>0$ and
+\[
+                R(p)=|Z_x(L)-Z_x(0)|^2=0 .
+\]
+The orbit is fixed when we vary the proposed period $L$. Therefore
+\[
+ F(L,x)=L\int_0^L k_x(s)^2\ds,\qquad
+ F_L=\int_0^L k_x(s)^2\ds+Lk_x(L)^2 .
+\]
+The preceding sections imply analyticity of $F$ and strict positivity of $F_L$ at every return.
+
+\tagline{General principle}The argument works for any analytic $F$ vanishing at $L=0$, with $F,F_L>0$ at returns and a uniform upper bound on the periods of returns at each fixed $F=c$. In particular it works for $F=L$.
+
+Fix $c>0$ and call a return at $F=c$ full if the entire level closes in some neighborhood of it. The full returns project to an open set in $x$ by the analytic implicit function theorem. They also form a closed set in $(L,x)$. Indeed, at a limit of full returns the period is positive since $F(0,x)=0$. Continuity preserves $F=c$ and $R=0$. The level is an analytic graph over a small connected ball around the limiting $x$. On this graph the return residual vanishes near a nearby full point. The real analytic identity theorem gives vanishing on the entire ball.
+
+Since the periods are bounded, the projection is closed too. A nonempty projection would exhaust $\R^4$. At $x=0$ the trajectory is a straight line, which cannot return at positive length. Thus no return is full. This argument never requires a global solution of the implicit equation.
+\audit{Continuation}{fullLevel\_closed\quad and\quad no\_full\_level}
+\newpage
+\section{Why three coordinates suffice}
+
+We use the \lem{Preparation/Theorem}{finite partition theorem} for normalized data of bounded length. Select the lexicographically maximal $(k,u,w)$ at stationary curvature points on each noncircle. Use $b=0$ on circles. The directed list retains the chosen traversal. For the second list impose the least positive period. For images select a representative among reversal and reflection choices as in the \lem{Families/Theorem}{geometric correspondence}.
+
+The partition theorem uses local analytic tests on these three sets, treating circles and moving profiles separately. Finite combinations of additional analytic equations and inequalities preserve the tests. Hence imposing $F=c$ gives finitely many disjoint charts, since the level bounds the period. The signed turn is fixed by another analytic equation $\int_0^L k\ds=2\pi m$. Each chart consists of an analytic map from a full open unit cube of dimension $d\le4$ with a locally analytic readout on its image.
+
+\tagline{Eliminating dimension four}Suppose a chart has $d=4$ and parametrization $P$. Let $\pi$ forget the period. Near $P(y)$ write the implicit graph as $p=g(\pi p)$ on $F=c$. Compose $g$ with a local extension of the readout. This is a left inverse to $\pi P$ near $y$. In equal dimensions the derivative of $\pi P$ is invertible, so its image contains a neighborhood of $\pi P(y)$. Every nearby point of the level is now in the chart by uniqueness of the local graph. This would make $P(y)$ full. We have just ruled that out.
+
+\tagline{All bounds at once}For the unrestricted classification use a separate finite partition on each half-open range $n\le L<n+1$, $n\in\NN$. The integer part of $L$ recovers the range, so the combined labels are disjoint and countable. Only finitely many meet any fixed length or energy bound. Every choice of cube coordinates is valid and the trajectory depends jointly analytically on them and arclength.
+\audit{Levels}{Observable.drop\quad and\quad Admissible.level}
+\newpage
+\section{Attainment and deformations}
+
+\tagline{Compactness of the spectrum}Consider directed data with $U\le B$, including all traversals. Their normalized periods are bounded by the square identity. By the earlier \lem{Preparation/Limits}{bounds on the five entries}, their closure is compact, consists of positive-period returns, and has $U\le B$ by continuity. A limiting mark may lose the lexicographic selection rule. This is harmless. Every return reconstructs a self-similar closed curve. Its intrinsic $U$ is precisely the value computed from the return, independently of the mark. Conversely every such curve has a canonical representative. The energy image of the closure thus equals the set of attained values below the bound, inclusive.
+
+The finite partition with the analytic inequality $U\le B$ gives a finite union of connected images in $\R$. Taking the closure of each image leaves the union unchanged by compactness. Each closure is a compact interval with attained endpoints, possibly equal.
+
+\tagline{Regular arcs}At a point in a positive-dimensional chart, keep all but one cube coordinate fixed. For the varying coordinate with initial value $a$ use
+\[
+                  t\longmapsto\frac{1}{1+((1-a)/a)e^t},\qquad t\in\R .
+\]
+This map is injective and has nowhere vanishing derivative. The chart readout shows that the resulting analytic path in the normalized data also has nowhere vanishing derivative. Its signed turning is constant by continuity and integrality. In the image list distinct points give inequivalent images. The joint trajectory is analytic in time along the path and arclength.
+
+Only points in zero-dimensional charts can be exceptional, and there are finitely many on a level. A single positive-dimensional chart already contains an injective image of the real line. Hence a countable level is finite. The same argument works for sublevels with the path confined to the sublevel.
+\audit{Classes}{compact\_spectrum\quad and\quad table\_classification}
+\end{document}

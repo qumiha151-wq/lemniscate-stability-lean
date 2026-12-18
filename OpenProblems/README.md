@@ -4,6 +4,8 @@
 
 **两类整体迁移都已有只用标准公理的完整 Lean 证明。** 454 段的整数等式和边界条件全部通过检查。新版本消除了旧证明的 908 个原生判定依赖，仍保留有限区间计算。[自由流](Migration/KernelReplay/README.zh.md) · [正长度惩罚](PenalizedMigration/KernelReplay/README.zh.md) · [核对记录](Migration/KernelReplay/verification.json)
 
+**固定能量或归一化长度时至多三个自由参数。** 三种分类均有无重复的解析参数表，任一有界能量或长度范围只遇到有限个标签。固定能量后，除有限个例外，每个图像类都属于一条等能的正则解析族。保留遍历次数时，有界能量谱是有限个闭区间的并，允许单点。是否存在正维解族仍待确定。[中文导读](SolitonClassification/Research/Moduli/README.zh.md) · [英文证明](SolitonClassification/Research/Moduli/Moduli.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/Moduli/Theorem.lean)
+
 **任意有界长度范围内的有限分类。** 膨胀率归一为一以后，指定任意长度上界，保留重复绕行的有向解、有向原始解、去重后的平面图像三张表都可分成有限个互不重叠的解析参数块。每块有零至四个自由坐标。有限分块仍允许连续解族，具体高能解的枚举尚未完成。[中文导读](SolitonClassification/Research/Preparation/README.zh.md) · [英文证明](SolitonClassification/Research/Preparation/Preparation.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/Preparation/Theorem.lean)
 
 **闭合自相似解的解析族。** 所有能量下分别对有方向的闭曲线和平面图像证明了无重复的参数分类。每张表至多可数个标签，每个标签内有零至四个可独立取值的开区间坐标。有方向的曲线另指定遍历次数。相似意义下，至多可数个图像例外，其余都可沿无重复且保持转数的解析族变形。标签和实际维数尚未逐族列出。[中文说明](SolitonClassification/Research/Families/README.zh.md) · [英文证明](SolitonClassification/Research/Families/Families.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/Families/Theorem.lean)
