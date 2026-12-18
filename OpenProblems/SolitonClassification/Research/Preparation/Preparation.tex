@@ -1,0 +1,245 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Finite charts for closed elastic similarities}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Finite charts for closed elastic similarities}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Preparation/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ec}{E_*}
+\newcommand{\fc}{F_*}
+\newcommand{\gc}{G_*}
+\newcommand{\vc}{V_*}
+\newcommand{\ML}{\mathcal M}
+\newcommand{\lem}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/#1.lean}{#2}}
+\linespread{1.15}
+\newcommand{\ep}[2]{\lem{Endpoint/#1}{#2}}
+\newcommand{\qedmark}{\hfill\textcolor{teal}{$\square$}}
+\newcommand{\nr}[1]{\lVert #1\rVert_2}
+\newcommand{\raw}[1]{\lVert #1\rVert_{L^2}}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\tA}{\mathcal T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pose}{\mathop{\rm pos}}
+\begin{document}
+{\sffamily\bfseries\color{teal}FREE ELASTIC FLOW\quad /\quad CLASSIFICATION}\par
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Finite charts for closed\\elastic similarities\par}
+
+How many independent analytic families are needed to describe all closed self-similar solutions up to a given normalized length? The countable parametrization in the \lem{Families/Theorem}{earlier theorem} gives no finiteness on bounded sets. A countable sequence of isolated solutions might, for instance, approach a profile of finite length. The following result excludes that behaviour for isolated normalized data.
+
+\tagline{Theorem}Normalize the dilation rate to one. For each real $M$, each of the following three spaces of canonical data of length $L\le M$ is a finite disjoint union of analytic images of open unit cubes of dimensions $0,\ldots,4$.
+\begin{enumerate}
+\item Directed profiles modulo arclength shift and direct plane similarity, retaining the number of traversals.
+\item Primitive directed profiles with the same equivalence.
+\item Plane images modulo all similarities, represented by a single primitive profile, with $L$ measured on that profile.
+\end{enumerate}
+Each parametrization is injective. The inverse extends analytically near each point of its image. Every input works. A zero-dimensional cube gives a single point. For the precise bijections with geometric objects we use the earlier normalized classification.
+
+\tagline{Consequences}Only finitely many normalized points in a band can be isolated. Within each piece two distinct data can be joined by an injective analytic arc by parametrizing their straight segment in the cube. An infinite band therefore contains a continuum. A sequence of distinct isolated classes must escape every bounded length band.
+
+\tagline{Scope}The result gives no list of the labels or their dimensions. It permits all the cubes to be points. It places no restriction on winding, self-intersections, pitch or multiplicity.
+\audit{Theorem}{finite\_classification}
+\newpage
+\section{Closing a curve and taking limits}
+Let $J$ be the positive quarter turn. For $p=(L,b,K,U,W)$ put $A=X+bJX+(U,W)$. Write $N=JT$, $u=A\cdot T$ and $w=A\cdot N$. The normalized arclength system is
+\[
+ X'=T,\quad T'=kN,\quad k'=v,\quad v'=-w-k^3/2,
+\qquad (X,T,k,v)(0)=(0,e_1,K,0).
+\]
+The six entries of its solution $Z(p,s)$ are \lem{ArcReturn}{jointly analytic}. Set $R(p)=|Z(p,L)-Z(p,0)|^2$. The closure conditions are $L>0$ and $R(p)=0$.
+
+On a noncircle, require $(K,U,W)$ to be the lexicographic maximum of $(k,u,w)$ at the zeros of $v$ in $[0,L]$. On a circle require $b=0$. The circle test for closed data is
+\[
+ W=-K^3/2,\qquad b=KU,\qquad K^4=2.
+\]
+Call the resulting set $\cc$. The \lem{ArcAnswer}{directed correspondence} gives the first classification. It permits a repeated maximum because identical triples determine identical normalized data.
+
+\tagline{Compact control}The \lem{MomentScaleBound}{a priori bounds} for reduced data give
+\[
+ \|p\|_\infty\le {\rm jetCap}({\rm width}(M)),\qquad
+ 1\le {\rm width}(M)L .
+\]
+These constants depend only on $M$. Thus all limit points still satisfy the two closure conditions. We do not need the maximum convention to survive a limit.
+
+A noncircular closed solution has an inflection by the \lem{MomentSwing}{one-sign rigidity theorem}. Move it into a single period by periodicity. The condition that $k(p,tL)=0$ for some $0\le t\le1$ is closed by compactness. It excludes every circle. Thus even at a limit of noncircular data the critical function $t\mapsto v(p,tL)$ cannot be identically zero.
+\audit{Limits}{band\_estimate, moving\_limit}
+\newpage
+\section{The three sets of representatives}
+\tagline{Primitive period}Write $p[l]$ for the data obtained by replacing $L$ by $l$. For $p\in\cc$, positive return times are exactly the positive integer multiples of a least period $r$. Each such time still satisfies the selection rule. In particular the primitive data form
+\[
+ \pp=\{p\in\cc:R(p[tL])>0\ \text{for every } 1/3\le t\le 2/3\}.
+\]
+Indeed, if $L=nr$ and $n\ge2$, then $\lfloor n/2\rfloor/n$ lies in this closed interval and gives a return. Conversely, any such return disproves minimality. The extra condition is open in $p$ by compactness. For directed profiles the removed integer $n$ is free.
+
+\tagline{Images}Drop $L$ from $p$ and write $q=(b,K,U,W)$. The time set $H$ consists of all zeros of $v$ in $[0,L]$ on a noncircle and just zero on a circle. For each choice of plane handedness $\epsilon=\pm1$ and traversal direction $\delta=\pm1$ put
+\[
+ F_{\epsilon,\delta}(s)=(\epsilon b,\epsilon\delta k(s),\delta u(s),
+            \epsilon\delta w(s)).
+\]
+Take the lexicographic maximum over $H$ separately for each sign pair, then the lexicographic minimum of the four maxima. The
+\lem{ArcSigns}{image correspondence} and
+\lem{ArcConclusion}{rigidity for images} show that this last quadruple is complete for images even when two curves can cross themselves.
+
+\tagline{Four witnesses}Since the original signs already give $q$ as one maximum, membership of the minimal representative is precisely
+\[
+    \forall(\epsilon,\delta)\quad\exists s\in H\qquad
+      q\le_{\rm lex} F_{\epsilon,\delta}(s).
+\]
+Call the subset of $\pp$ passing these four tests $\ii$. Equality of the quadruples recovers equality of primitive lengths. 
+These tests use a compact interval and one analytic equation in its running variable. At a positive length $L$ the function $t\mapsto R(p[tL])$ cannot vanish identically. The initial position derivative is $T(0)=e_1$, so sufficiently short positive times cannot be returns.
+
+\tagline{What remains}All comparisons, including ties, are finite Boolean combinations of analytic equalities and inequalities. We will show that quantification along a nonflat analytic fibre preserves the kind of local test needed for finite decomposition. For circles we evaluate the sign tests at zero and omit the critical-point quantifier.
+\audit{Selectors}{probe\_nonflat, portraits\_moving}
+\newpage
+\section{Real preparation by matrix substitution}
+The analytic tool is the real Weierstrass preparation theorem. Here is the proof used in Lean. Suppose $f(x,t)$ is analytic near zero and $f(0,t)$ has order $m>0$. Replace $t$ by an operator $M$ and apply the resulting series to a vector $e$. In each multilinear term expand every slot into the horizontal part and the vertical unit vector, inserting one factor of $M$ for each vertical choice. The norm bound for order $j$ is $2^j\|e\|\|P_j\|$ for Taylor form $P_j$. Thus $F(x,M)$ is analytic for small arguments. If $\ell e=1$ and $\ell M=t\ell$, then $\ell F(x,M)=f(x,t)$ term by term.
+
+Use the basis $e=e_0,\ldots,e_{m-1}$. Let $C(u)$ send each vector to the next and the last to $u$. Then $C(u)^m e=u$. For small fixed $r>0$,
+\[
+ F(0,rC(u))=r^m G(rC(u))u,
+\]
+where $G(0)$ is the first nonzero vertical coefficient times the identity. The derivative in $u$ at zero is invertible. The analytic implicit function theorem gives $u(0)=0$ and $F(x,rC(u(x)))=0$.
+
+Write $\ell_z=(1,z,\ldots,z^{m-1})$ and set
+\[
+ A(x,z,d)=\ell_z F(x,rC(u(x)+de)),\qquad
+ P(x,z)=z^m-\ell_z u(x).
+\]
+At $d=P(x,z)$ the row is a left eigenvector with eigenvalue $rz$. Hence $f(x,rz)=A(x,z,P(x,z))$. Also $A(x,z,0)=0$, and $A_d(0,0,0)=r^m\ell_0 G(rC(0))e\ne0$ for small $r$.
+
+Divide $A$ by $d$ analytically. Indeed, substituting the matrix with rows $(d,0),(\rho,0)$ for $d$ with seed $(1,0)$, the rows $(1,0)$ and $(1,-d/\rho)$ read the values at $d$ and zero. Their difference supplies the factor $d$ for fixed small $\rho>0$. Undoing $t=rz$ gives a monic polynomial times an analytic unit.
+\audit{Weierstrass}{preparation}
+\newpage
+\section{Restricting a test to the roots}
+Translate the point under consideration to the origin. The prepared equation has the form
+\[
+  P(x,t)=t^m-\sum_{j<m}a_j(x)t^j,\qquad a_j(0)=0 .
+\]
+Suppose a second function $h(x,t)$ is analytic. It may vanish identically in the vertical direction at the origin. We need only its restriction to $P=0$.
+
+For a sufficiently small fixed $r>0$ take $u_j(x)=a_j(x)r^{j-m}$. Apply the matrix substitution of the preceding page to $h$, obtaining
+\[
+  V(x)=H(x,rC(u(x))),\qquad
+  Q(x,t)=\sum_{j<m} V_j(x)(t/r)^j .
+\]
+At a root, $\ell_{t/r}$ is a left eigenvector with eigenvalue $t$, so
+\[
+                       P(x,t)=0\quad\Longrightarrow\quad Q(x,t)=h(x,t).
+\]
+The substitution converges near zero since $u(0)=0$ and the scaled nilpotent matrix is small. The scale may depend on $h$. No condition on the multiplicity of the root enters this argument.
+
+\tagline{Local tests}Say a predicate $D$ is controlled near $o$ if a finite set of functions analytic near $o$ has the following property. For each $x$ sufficiently close to $o$ and any filter tending to $x$, if every test eventually has the same zero status as at $x$, then $D$ eventually has the same truth value as at $x$. In particular $D$ is locally constant on each common zero-status set. Strict signs are controlled because a nonzero sign persists by continuity.
+
+Control is closed under finite Boolean operations and analytic substitution. At a point of $P=0$ the preceding formula replaces each of the finitely many tests by a polynomial in the last variable, with analytic coefficients in the base. We next construct a finite list of tests on the base that works simultaneously for all the roots.
+\audit{Restriction}{represent\_on\_roots, root\_tests}
+\newpage
+\section{Following a multiple root}
+Let $P,Q$ be polynomial families of bounded degree, with coefficients analytic near a base point. After finitely many analytic zero tests in the base, every common root $t$ at $x$ with $P_x\ne0$ extends to an analytic function $g$ near $x$ with $g(x)=t$. Both equations hold along any filter preserving the tests. The extension need only solve the equations on that part of the base.
+
+\tagline{Induction}Induct on a degree bound for $P$. A nonzero constant has no roots. Test the leading coefficient at the chosen bound. If zero, delete the top term. Otherwise reduce $Q$ modulo $P$ by cancelling its top terms after multiplication by the leading coefficient of $P$. This gives an analytic polynomial family $B$ of smaller degree than $P$ and $B=0\iff Q=0$ on roots of $P$. Test all coefficients of $B$.
+\begin{enumerate}
+\item At a multiple root apply induction to $P'$ and $P^2+Q^2$. The first polynomial is nonzero. Over the reals the second retains both constraints.
+\item At a simple root with $B_x\ne0$, apply induction to $B,P$.
+\item If $B_x=0$ and the root is simple, use the ordinary implicit function theorem for $P$. The zero remainder persists.
+\end{enumerate}
+All branches are covered by taking the union of the finitely many lists of tests. The base dimension never increases.
+
+\tagline{No splitting}By another induction, at most one distinct root can lie in a small fixed interval about the chosen root on the prescribed part of the base. For a simple root the derivative stays nonzero. At a multiple root the pair $P',P$ has a persistent common root. Induction isolates this root of $P'$. A second root of $P$ would put another root of $P'$ strictly between them by Rolle's theorem. This argument also handles a degree drop by testing the leading coefficient first.
+\audit{Isolation}{isolate}
+\newpage
+\section{Eliminating one compact root quantifier}
+Let $K=[a,b]$, and let $f(x,t)$ be globally real analytic with $f(o,\cdot)$ not identically zero. Suppose $D$ is controlled near each $(o,t)$ with $t\in K$. Then
+\[
+              \exists t\in K\qquad f(x,t)=0\ \land\ D(x,t)
+\]
+is controlled near $o$. Include membership in $K$ in the predicate itself, to retain witnesses at either endpoint.
+
+Fix $t_0\in K$. Where $f(o,t_0)\ne0$, continuity excludes zeros in a neighbourhood. Otherwise the one-variable identity theorem gives finite order. Translate to zero and prepare $f$. Replace the local tests for $D$ and the endpoints by the polynomials on the prepared zero set from Section 4. Use the finite lists of Section 5 for the main equation alone and paired with each auxiliary polynomial.
+
+At a nearby point $(x,t)$ on the main zero set, the unique nearby root persists. For an auxiliary polynomial that vanishes at $(x,t)$, the common-root continuation must coincide with this root by isolation. A nonzero value remains nonzero by continuity. Consequently all tests have the same zero status along every nearby root tending to $(x,t)$ under the prescribed base tests. This proves two assertions.
+\begin{itemize}
+\item If $t$ is a witness at $x$, the continuation gives a witness along the filter.
+\item If $t$ fails to be a witness, a neighbourhood of $t$ contains no witness eventually along the filter.
+\end{itemize}
+A finite subcover of $K$ gives a single finite family of base tests. If there is no witness at $x$, a second compactness argument combines the exclusion neighbourhoods for all $t\in K$. In both arguments the sets used in the base may shrink by a finite intersection. This yields control at $o$, with no assumption that the number or order of the critical points is fixed.
+\audit{Projection}{decide\_hit}
+\newpage
+\section{A finite vertical partition}
+Suppose a finite family of nonzero polynomials in $t$ has analytic coefficients in $x$. Multiply all of them together, including the two fixed factors $t-a,t-b$. On a connected base chart where the finite tests for this product are constant, the distinct roots in $(a,b)$ move in order.
+
+Indeed, around each root the continuation is unique and analytic on the chart in the sense of local ambient extension. The endpoints remain fixed and isolated. The rest of $[a,b]$ contains no roots locally, by compactness. Thus the number of roots is locally constant and hence constant. The lowest root is a single function on the entire chart because the order is locally preserved. Delete it and repeat. For each section, the test for a factor to vanish is locally constant by the common-root argument.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[wash] (0,0) rectangle (10,2.65);
+\fill[teal!17] (0,.55) .. controls (3,1.5) and (7,.1) .. (10,.9)
+  -- (10,1.55) .. controls (7,1.2) and (3,2.45) .. (0,1.85) -- cycle;
+\draw[thick,ink] (0,0)--(10,0) (0,2.65)--(10,2.65);
+\draw[teal,very thick] (0,.55) .. controls (3,1.5) and (7,.1) .. (10,.9);
+\draw[teal,very thick] (0,1.85) .. controls (3,2.45) and (7,1.2) .. (10,1.55);
+\draw[accent,thick,latex-latex] (5,.76)--(5,1.77);
+\node[ink] at (2.35,1.36) {$0<u<1$};
+\node[right] at (10,.9) {$r(x)$};
+\node[right] at (10,1.55) {$s(x)$};
+\node[left] at (0,0) {$a$};
+\node[left] at (0,2.65) {$b$};
+\end{tikzpicture}
+\end{center}
+
+Keep each graph as one piece. Between consecutive heights $r(x)<s(x)$ use the additional independent input
+\[
+   t=r(x)+u(s(x)-r(x)),\qquad
+   u=\frac{t-r(x)}{s(x)-r(x)}\in(0,1).
+\]
+Analytic local readouts are preserved. Each piece is connected. On each open strip every factor is nonzero, so signs are constant. There is no duplication along the section boundaries. This proves the vertical step whenever we can partition the base according to the prescribed analytic tests.
+\audit{Cylinder}{stack, cylinder}
+\newpage
+\section{Gluing the charts without duplication}
+We prove by induction in dimension $n$ that a compact set in $\R^n$ with a locally controlled property admits a finite disjoint family of charts covering it and respecting the property. The union can extend past the compact set. More precisely, the induction allows any local assertion about a point and a filter that follows from preservation of finitely many zero tests. We impose it with the neighbourhood filter relative to the chart. This stronger form permits the vertical step. Dimension zero is immediate.
+
+At each centre choose a common direction transverse to every coordinate face and regular for every test with nonzero germ. Indeed take a small connected ball of analyticity. The complements of the zero sets of the nonzero germs are open and dense, as are the complements of the coordinate hyperplanes through the centre. Join the centre to a point of their finite intersection. Analytic continuation along that segment gives the desired direction.
+
+In oblique coordinates prepare each test along the chosen direction. Zero germs and units are constant in zero status. Choose a small open coordinate box inside the resulting neighbourhood, with projection in a compact base ball of analyticity. The box can still be cut by any finite list of other coordinate boxes. All their faces give linear polynomials with nonzero vertical coefficient. Add these to the list before partitioning the base. Induction and the vertical step now partition the original box minus any such earlier boxes. Take a finite subcover and assign each point to the first box containing it.
+
+For a bounded target take its compact closure. Controlled membership is constant on each connected chart, so retain exactly the included charts. Apply this separately to circular and noncircular data using the limit argument and the compact tests above. Finally $R$ is analytic and nonzero on straight-segment data, so its zero set has empty interior. A five-dimensional chart would have an invertible derivative by its local analytic left inverse, hence open image. This leaves at most four coordinates and proves the theorem.\qedmark
+\audit{Adapted}{adapted, bounded\_partition}
+
+\end{document}

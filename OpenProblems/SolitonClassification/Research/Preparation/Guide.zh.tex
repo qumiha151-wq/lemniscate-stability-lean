@@ -1,0 +1,95 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={闭合自相似解的有限分块},pdfsubject={长度有界时的三种分类}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 摘要}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}闭合自相似解的有限分块}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Preparation/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\head{01\quad 结果}{给定长度上界，只需要有限个参数块}
+
+在自由弹性流中，有些闭曲线在运动时只改变大小、位置或朝向。想把这些曲线分门别类，需要先说明什么算同一个解。这里把膨胀率归一到 $1$，用 $L$ 表示归一化以后的一次指定遍历长度。
+
+\note{定理}\,任意固定上界 $M$，在 $L\le M$ 内，下列三种分类各自都可以分成有限个互不重叠的参数块。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{分类对象}&\textbf{保留什么信息}\\
+\midrule
+有方向的闭曲线&保留方向和绕行次数，忽略起点与正向相似变换\\
+有方向的原始曲线&只取最短正周期，保留方向\\
+平面上的图像&允许反射，忽略方向与绕行次数，按最短周期计长\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+每块只需 $d$ 个独立实数，$0\le d\le4$，每个都可在 $(0,1)$ 内自由取值。每次取值都会给出一个解，同一张分类表中不会重复。$d=0$ 表示单个点。参数到归一化数据的映射是实解析的，在每一点附近还能解析地读回参数。
+
+\note{比此前的可数分块多了什么}\,单靠可数性，无法排除无穷多个孤立的解在有限长度内堆积。有限分块排除了这种情形。每个正维块内的任意两点可以用一条解析弧连接。如果一个长度范围内有无穷多个不同的解，其中必然有一整族连续变化的解。
+
+\note{还不知道什么}\,证明没有算出具体需要多少块，也没有确定是否出现正维块。有限个参数块可以包含无穷多个解。长度上界随意选定，分块也可以随上界变化。
+
+\refnote{Theorem}{finite\_classification\quad 三种分类的总定理}
+\newpage
+\head{02\quad 证明中的难点}{重根会不会分开，边界会不会漏解}
+
+描述闭曲线用五个数，分别是长度、旋转率、选定起点的曲率，以及相似运动速度在切向和法向的分量。要求绕行后位置、切向、曲率和曲率导数同时回到初值。选定起点还要比较一个周期内所有曲率极值，出现相同值时要继续比较另外两个分量。
+
+\note{先降到一元问题}\,把其余变量记为 $x$，最后一个变量记为 $t$。实解析预备定理把局部零点问题化成关于 $t$ 的首一多项式。重要的是，任何附加解析函数只要在主方程的根上比较，就能由另一个多项式精确表示。即使附加函数在某条竖线上恒为零，这一步也仍然成立。
+
+\note{用实数的顺序处理重根}\,为了延拓两个多项式 $P,Q$ 的公共根，遇到重根时，考虑
+\[
+           P'=0,\qquad P^2+Q^2=0 .
+\]
+第二个方程保留原来的两个条件，第一个方程降低了次数。处理简单根时用多项式消元或隐函数定理。按次数归纳，只需对底层参数做有限个解析零点检验。
+
+为什么重根不会在同一块里突然分裂？已经保留了一条同时满足 $P=P'=0$ 的根。如果附近另有一个根，罗尔定理就会在两根之间给出第二个导数根，违反对导数已经证明的局部唯一性。
+
+\note{端点也当作根}\,给多项式乘上 $(t-a)(t-b)$，两端就成为固定根。这样可以排除根从端点进入区间。再用紧致性把每一点附近的结论合起来，保证整段区间上的根没有遗漏。
+
+\refnote{Projection}{decide\_hit\quad 一个紧区间上的存在性判定}
+\newpage
+\head{03\quad 把局部结果拼起来}{每个参数块都能自由取值}
+
+在一个连通的底层参数块上，根的个数保持不变。按大小依次取出最小根，得到一组不会交叉的解析曲面。每一张曲面继承原来的参数。两张相邻曲面之间的区域只需要多加一个实数 $u$。若下界为 $r(x)$，上界为 $s(x)$，则
+\[
+ t=r(x)+u\bigl(s(x)-r(x)\bigr),\qquad
+ u=\frac{t-r(x)}{s(x)-r(x)}\in(0,1).
+\]
+曲面和开区域分别计入，边界上的等式会被保留。
+
+\note{怎样去掉重叠}\,在每个中心选取一条与所有坐标面横截的方向。这样，无论后来怎样截取坐标小盒子，沿这条方向看，盒子的边界都是一次方程。利用紧致性选出有限个小盒子，把每个点归给先覆盖到它的盒子。对后面的盒子，同时加入前面所有边界条件，再做分块。
+
+\note{为什么极限处的检验仍然有效}\,长度上界控制了五个数据，也给出了长度的正下界。非圆闭合解总有曲率为零的点。把这个点移到一个周期内，再取极限，曲率为零的性质仍保持。圆的曲率处处非零，因此非圆分支不能在有限长度内退化为圆。对圆单独处理即可。
+
+\note{为什么至多四个参数}\,若需要五个自由参数，局部解析逆映射就使其像包含开集。闭合残差是实解析的，在开集上恒为零会迫使它处处为零。长度为一的直线段不闭合，排除了这种可能。
+
+\refnote{Adapted}{bounded\_partition\quad 有界集合的有限分块}
+\end{document}
