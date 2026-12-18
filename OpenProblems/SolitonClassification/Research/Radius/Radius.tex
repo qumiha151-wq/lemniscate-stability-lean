@@ -1,0 +1,227 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Three maxima on a closed elastic similarity profile}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Stress, curvature and distance from the similarity center}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Radius/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\newcommand{\sh}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dx}{\dd x}
+\newcommand{\RR}{\mathcal R}
+\linespread{1.13}
+\begin{document}
+
+{\small\sffamily\bfseries\color{accent}CLOSED SIMILARITY PROFILES \enspace / \enspace GLOBAL ESTIMATES}\par
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Three maxima on a closed\\elastic similarity profile\par}
+\medskip
+Let $X$ be a smooth unit speed immersed closed plane curve measured from the similarity center. Write $T=X'$, $N=JT$, $T'=kN$, where $J$ is counterclockwise rotation through $\pi/2$. Assume
+\[
+  k''+\tfrac12 k^3=-a X\cdot N-b X\cdot T.
+\]
+A closed solution has $a>0$. Define three maxima over a period,
+\[
+  \rho=\max|X|,\qquad H=\max\sqrt{k^4/4+(k')^2},\qquad M=\max |k|.
+\]
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\smallskip\hspace{6pt}\tagline{Theorem}There are absolute positive constants $c,C,f$ such that
+\[
+       c\,a\rho^2\le H\le C\,a\rho^2,\qquad f H\le M^2\le 2H.
+\]
+\hspace{6pt}The three maximizing points may differ.\smallskip}}
+
+The estimates hold across all periods, turning numbers and multiple covers. In particular, with the dilation fixed, a bound on the outer radius controls both curvature and its derivative. A bound on curvature by itself gives the converse control of the radius and of the derivative.
+
+\tagline{The issue of scale}The direct inequalities $k^2\le2H$ and $|k'|\le H$ leave open two possibilities. The stress could be concentrated in $k'$ alone, or a distant arc could carry almost no stress. We rule out the second by a local argument at a farthest point, then use it to eliminate the first.
+
+\tagline{Scope}This is an a priori estimate for the classification question in Miura and Wheeler, \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{arXiv:2404.12619v3, \S1.2}. The previously proved pitch bound is used once in each direction of the geometric comparison. The estimates leave the set of long periodic orbits to be classified.
+\audit{Theorem}{three\_maxima}
+\newpage
+\section{The two currents}
+If the right side of the equation in the original coordinates $Y$ also contains $v_x T_y-v_y T_x$, take $X=Y-O$, where
+\[
+ O=\frac{(-a v_x-b v_y,\ b v_x-a v_y)}{a^2+b^2}.
+\]
+For clarity we now use $v=k'$ and write
+\[
+ u=k^2/2,\quad P=X\cdot N,\quad Q=X\cdot T,\quad
+ F=-aP-bQ,\quad G=aQ-bP.
+\]
+Hence $v'=F-ku$, $F'=kG-b$, $G'=a-kF$. Two squared norms and their derivatives are
+\[
+\begin{aligned}
+ S&=u^2+v^2,& S'&=2vF,\\
+ R&=F^2+G^2=(a^2+b^2)|X|^2,& R'&=2(aG-bF).
+\end{aligned}
+\]
+The quartic oscillator terms in $S'$ cancel. We will also cancel them in a mixed product. Define $D=uG-vF-bk$. Differentiation gives
+\begin{align*}
+ D'&=au-F^2,\\
+ (kF)'&=2D+bk+3vF,\\
+ (kv)'&=S-3u^2+kF.
+\end{align*}
+The first line gives one-sided control of $D$. The remaining two turn it into two-sided control of $D$ and then of the stress.
+
+\tagline{Target}For a nonconstant curvature put $\lambda=a+|b|$. We prove
+\[
+  d^3\max R\le 8\lambda H,\qquad aH\le780\max R.\tag{1}
+\]
+Under $(k,v,F,G)(s)\mapsto(\tau k,\tau^2v,\tau^3F,\tau^3G)(\tau s)$ the coefficients $(a,b)$ acquire a factor $\tau^4$, $H$ a factor $\tau^2$ and $R$ a factor $\tau^6$. The two sides of each estimate therefore scale alike. Both maxima are positive since $G'=a-kF$ and $G$ is periodic.
+\audit{Geometry}{geometric, support\_bounds}
+\newpage
+\section{A window at a farthest point}
+Normalize $\max R=1$, attained at $x$. There $aG=bF$, so the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Pitch/Theorem.lean}{universal pitch estimate} $|b|\le B_0a$ gives
+\[
+ |F(x)|\ge\theta=(1+B_0)^{-1},\qquad B_0=10^{128}.
+\]
+The constants below are deliberately loose. They keep each estimate independent of the orbit. Put
+\[
+ e=\theta^3/10^{12},\qquad K=1000/e,\qquad T_0=100K/e,\qquad d=e/(10^6 T_0).
+\]
+Assume towards a contradiction that $\lambda\max(1,H)\le d$.
+
+\tagline{Choose a local scale}Let $t$ maximize
+\[
+             4T_0\sqrt{S(s)}-|s-x|
+\]
+on the line. This is possible since $S$ is bounded. Set $h=\max(1,\sqrt{S(t)})$. Comparing with $x$ yields $|t-x|\le4T_0 h$. Comparing with $s$ and using the triangle inequality gives, for \emph{each} $z=x,t$,
+\[
+ |s-z|\le4T_0 h\quad\Longrightarrow\quad\sqrt{S(s)}\le2h.
+\]
+On either of these intervals
+\[
+  0\le u\le2h,\quad |v|,|k|\le2h,\quad |D|\le6h,\quad au\le2d.
+\]
+On the shorter intervals $|s-z|\le h$ we also have $R(s)\ge1/2$. Indeed $|R'|\le2\lambda$ and $|s-x|\le5T_0h$.
+
+\tagline{Why select a second point?}The size of the stress at $x$ need not control nearby values. The penalty gives a single scale for a neighborhood of $x$ and for a neighborhood of a point where the stress reaches that scale whenever $h>1$. The two neighborhoods are used for different estimates.
+\audit{Selection}{Small.cones}
+\newpage
+\section{A two-sided estimate from a one-sided derivative}
+We claim that, on both shorter intervals,
+\[
+             |D(s)|\le eh. \tag{2}
+\]
+Fix either center $z$. For $\sigma=\pm1$ consider the auxiliary current
+\[
+   U_\sigma=\sigma kF-KhD .
+\]
+Throughout the larger interval $|y-z|\le4T_0 h$ one has
+\[
+ |U_\sigma|\le8Kh^2,\qquad U_\sigma'\ge 2\sigma D-eh/2.
+\]
+Indeed $|bk|+3|vF|\le 2dh+6h|F|$, and $6|F|\le K F^2+9/K$ by completing a square. The positive term $KhF^2$ in $U_\sigma'$ absorbs this square, and $2d+9/K+2Kd\le e/2$.
+
+Use the interval $[s-T_0h,s]$ for $\sigma=1$ and $[s,s+T_0h]$ for $\sigma=-1$. The mean value theorem gives an interior $y$ with
+\[
+ 2\sigma D(y)\le eh/2+16Kh/T_0\le eh .
+\]
+In both cases $D'\le2d$ transfers this to $\sigma D(s)\le eh/2+2dT_0h\le eh$. This proves (2).
+
+\tagline{Consequences}By the definition of $D$,
+\[
+ |uG|\le h/100+2h|F|.
+\]
+Squaring and using $R\ge1/2$ on the shorter intervals gives
+\[
+ \tfrac12 u^2\le (uG)^2+u^2 F^2
+     \le h^2/5000+12h^2 F^2 .
+\]
+Thus $u^2\le h^2/100+24h^2 F^2$. This will absorb the negative term in $(kv)'$, even when $u$ and $v$ have very different sizes.
+\audit{Current}{Patch.current, Patch.square}
+\newpage
+\section{Why small stress cannot persist far away}
+\tagline{Large local stress}If $h\ge10^4$, then $S(t)=h^2$. On $[t,t+h/100]$ we have $S\ge h^2/2$ since $|S'|\le4h$. Consider
+\[
+ V=kv-100h^2D.
+\]
+By (2), $|V|\le4h^2+h^3/10^8$. But the last estimate of the preceding page gives
+\begin{align*}
+ V' &= S-3u^2+kF-100h^2(au-F^2)\\
+    &\ge h^2/2-3h^2/100-2h-200dh^2+28h^2 F^2
+     \ge h^2/4 .
+\end{align*}
+Thus $V$ increases by at least $h^3/400$, more than twice its bound. We have shown $h<10^4$.
+
+\tagline{Moderate local stress}Return to $x$. On $[x,x+\theta/10^5]$, $|F'|\le 2h+d\le30000$, so $|F|\ge\theta/2$ and
+\[
+ D'\le2d-\theta^2/4\le-\theta^2/8.
+\]
+This forces a drop of at least $\theta^3/(8\cdot10^5)$, whereas (2) allows a drop of at most $2eh<2\cdot10^4 e$. The contradiction proves
+\[
+              d<\lambda\max(1,H).
+\]
+\tagline{Recover homogeneity}At the respective maxima of $G$ and $F$ we have $a=kF$ and $b=kG$. Thus $\lambda^2\le8H$. When $H<1$, $d^3<\lambda^3\le8\lambda H$. When $H\ge1$, use $d^3\le d<\lambda H$. This proves the first half of (1) after rescaling.
+\audit{Contact}{Patch.growing, force\_upper}
+\newpage
+\section{The reverse estimate takes one interval}
+Here we normalize $H=1$ and set $r=\sqrt{\max R}>0$. The same two extrema give $a,|b|\le2r$. For $r\ge1/8$ this gives $a\le16r^2$.
+
+Suppose $r\le1/8$ and $S(s_0)=1$. Since $|S'|\le2r$, on the interval of length $1/(4r)$ to the right of $s_0$ we have $S\ge1/2$. Add a small multiple of $kv$ to the current $D$,
+\[
+        W=D+\tfrac a3kv.
+\]
+We have $|W|\le8r$, since $|v|,u\le1$ and $|k|\le2$. Also $u-u^2\ge0$ and $|kF|\le1/4$. Consequently
+\[
+  W'=a(u-u^2)+\tfrac a3(S+kF)-F^2\ge a/12-r^2 .
+\]
+Hence $(a/12-r^2)/(4r)\le16r$, giving $a\le780r^2$. This proves the second half of (1) by rescaling.
+
+\tagline{Back to the curve}Using $\max R=(a^2+b^2)\rho^2$ in (1), with $a(a+|b|)\le2(a^2+b^2)$ and $|b|\le B_0 a$, gives
+\[
+     \frac{d^3}{16}a\rho^2\le H\le780(1+B_0^2)a\rho^2 .
+\]
+A constant curvature profile is a circle, possibly traced repeatedly. Its curvature $k_0$ satisfies $k_0^4=2a$, and its radius is $1/|k_0|$ about the same center. In this case $H=a\rho^2$ exactly, for arbitrary $b$. This separate calculation is necessary since the pitch bound does not hold for circles.
+\audit{Reverse}{Bounded.lower, comparable}
+\newpage
+\section{Detecting stress by curvature alone}
+Return to $H=1$. At a maximum of $D-2G$ we have
+\[
+     a(2-u)=2kF-F^2=k^2-(F-k)^2\le2.
+\]
+Since $u\le1$, this proves $a\le2$. Equality is attained by the unit-stress circle. In unscaled form this gives the sharp bound $a\le2H^2$.
+
+For nonconstant curvature the normalized rotation estimate from the pitch argument gives $|b|\le 2a+64\le68$. By (1),
+\[
+ R\le B=1000/d^3,\qquad |v'|\le |F|+|k|^3/2\le 2B .
+\]
+Set $\ell=1/(8B)$, $f=(\ell/8)^2$. Choose $s$ with $S(s)=1$. If $k(s)^2\ge1$, we are done. Otherwise $|v(s)|\ge1/2$, and on $[s,s+\ell]$ we have $|v|\ge1/4$. The mean value theorem gives
+\[
+ |k(s+\ell)-k(s)|\ge\ell/4.
+\]
+At least one endpoint therefore has $|k|\ge\ell/8$. After rescaling this proves $fH\le M^2$. The inequality $M^2\le2H$ is immediate and a circle has $M^2=2H$.
+
+\tagline{What the estimates give}At fixed dilation, curvature blow-up, stress blow-up and escape of the outer radius are equivalent along any sequence of profiles. No bound on the period was imposed. A bound on the period also does not follow for parametrized curves, since taking a cover changes none of the three maxima.
+
+\tagline{Verification}The accompanying Lean development states the joint comparison for a unit speed curve with translation allowed. The proof uses differentiation, periodic extrema, mean value estimates and polynomial inequalities. No discretization or numerical orbit is needed.
+\audit{Theorem}{normalized\_dilation, excursion, support\_curvature}
+
+\end{document}

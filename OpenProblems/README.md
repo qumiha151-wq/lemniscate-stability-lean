@@ -2,6 +2,8 @@
 
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+**最远距离、最大应力和最大曲率。** 固定膨胀率后，相似中心到曲线的最远距离与最大曲率绝对值互相控制。证明用两个区间上的导数估计，允许自交与多重覆盖。[中文说明](SolitonClassification/Research/Radius/README.zh.md) · [七页证明](SolitonClassification/Research/Radius/Radius.tex) · [主定理](SolitonClassification/SolitonClassification/Radius/Theorem.lean)
+
 **全局旋转率估计。** 除圆及其多重覆盖外，每条闭合自相似解的角速度绝对值至多为膨胀率的 $10^{128}$ 倍。这个常数很粗，但与长度、曲率、转数和自交次数都无关。证明使用周期导数恒等式和最大值原理。[中文说明](SolitonClassification/Research/Pitch/README.zh.md) · [六页证明](SolitonClassification/Research/Pitch/Pitch.tex) · [主定理](SolitonClassification/SolitonClassification/Pitch/Theorem.lean)
 
 **只看位置就能认出双扭线。** 归一化闭合自相似解在一次整体旋转后，只要每个点都足够靠近标准双扭线，就只能是双扭线或它的多重覆盖。无需选取参数对应，无需长度或曲率上界。证明在一个二次函数的最大点同时检查正反两个方向的转角。[中文说明](SolitonClassification/Research/ImageRigidity/README.zh.md) · [八页证明](SolitonClassification/Research/ImageRigidity/ImageRigidity.tex) · [等价定理](SolitonClassification/SolitonClassification/ImageRigidity/Theorem.lean)

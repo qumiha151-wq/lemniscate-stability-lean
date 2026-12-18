@@ -1,0 +1,93 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={闭合自相似曲线的三个最大值},pdfsubject={中心距离、最大应力和最大曲率的等价估计}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 整体几何估计}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}闭合自相似曲线的三个最大值}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Radius/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\head{01 \quad 从图形问起}{曲线伸得越远，就一定弯得越厉害吗？}
+对任意平面曲线，放大一倍就能让它伸得更远，同时处处弯得更缓。对自由弹性流的闭合自相似解，要先固定膨胀率 $a$，再问这个问题。这时答案是肯定的，可以精确到与曲线无关的倍数。
+
+\note{量三样东西}从相似中心量到最远点的距离记作 $\rho$。曲率绝对值的最大值记作 $M$。再把曲率 $k$ 和它沿弧长的变化率 $k'$ 放在一起，得到最大应力
+\[
+ H=\max_s\sqrt{k(s)^4/4+k'(s)^2}.
+\]
+这三个最大值可以在三个不同的地方取得。
+
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\smallskip\hspace{6pt}\note{新结论}存在与曲线无关的正常数 $c,C,f$，使得
+\[
+  c\,a\rho^2\le H\le C\,a\rho^2,\qquad fH\le M^2\le 2H.
+\]
+\hspace{6pt}允许自交、旋转、平移以及沿同一条曲线反复走多圈。\smallskip}}
+
+固定 $a$ 后，若有一列解的最远距离趋于无穷，最大曲率也必须趋于无穷，反向也成立。即使只知道最大曲率有界，也能控制曲率的变化率。
+
+\note{圆给出等号}半径为 $\rho$ 的圆满足 $a=1/(2\rho^4)$，因而 $H=a\rho^2=M^2/2$。这里的中心由相似运动决定，一般不等于弧长重心。三者的比较常数目前很粗，结论的价值在于它对所有形状同时成立。
+\refnote{Theorem}{平面曲线上的三个最大值}
+\newpage
+\head{02 \quad 证明的核心}{在最远点附近找一把合适的尺子}
+把相似中心移到原点，记位置为 $X$，单位法向和切向为 $N,T$，旋转率为 $b$。构造两个互相垂直的投影组合
+\[
+ F=-aX\cdot N-bX\cdot T,\qquad G=aX\cdot T-bX\cdot N.
+\]
+它们的平方和 $R=(a^2+b^2)|X|^2$ 直接量出距离。再令 $u=k^2/2,\ v=k'$，将局部应力的平方写成 $S=u^2+v^2$。
+
+\note{难处}最远处的应力可能远低于全曲线的最大应力。只盯着一个点，既不知道如何选取左右区间，也不知道区间里曲率会振荡多少次。
+
+先缩放到 $\max R=1$。从最远点 $x$ 出发，找使
+\[
+                 4T_0\sqrt{S(s)}-|s-x|
+\]
+最大的点 $t$，其中 $T_0$ 是固定的大常数。高应力会把选点向外拉，距离项限制它走得太远。取 $h=\max(1,\sqrt{S(t)})$。只需比较这个式子在不同点的值，就能同时保证 $x$ 和 $t$ 附近长度为 $h$ 的区间上，应力至多是 $2h$。
+
+\note{同一个量控制两端}设 $D=uG-vF-bk$，直接求导得到
+\[
+                 D'=au-F^2,\qquad (kF)'=2D+bk+3vF .
+\]
+前式限制 $D$ 增长的速度，后式帮助从两侧夹住它。这个组合把快速振荡的高次项完全抵消了。
+\refnote{Current}{两个方向的导数估计}
+\newpage
+\head{03 \quad 两个方向}{把局部信息变成整体限制}
+假设最远距离相对于最大应力大得过头。缩放后，在两个区间上，上一页的 $D$ 都会被压在一个极窄的范围内。
+
+\note{若局部应力很大}在 $t$ 附近，$S'=2vF$ 限制了应力下降的速度。利用
+\[
+                 (kv)'=S-3u^2+kF,
+\]
+可以证明 $kv-100h^2D$ 会在短距离内增长到超过自身的上界。
+
+\note{若局部应力适中}回到最远点 $x$，由 $R'(x)=0$ 和此前的旋转率上界可知，$|F(x)|$ 有统一正下界。短距离内 $F$ 来不及减小，$D'=au-F^2$ 就迫使 $D$ 跌出允许范围。两种可能都被排除。
+
+\note{反方向更短}改用最大应力为一的尺度。若处处离中心太近，$S$ 在最大值附近会维持较长时间的高值。此时只需在一个区间上考察 $D+akv/3$ 的增长，就能得到矛盾。最后，$k''$ 有了统一上界，$k'$ 如果很大，$k$ 本身就必须发生足够大的变化。
+
+\note{离分类还差什么}这给出了形状大小的统一估计。重复走同一条曲线会增加周期，却不会改变这三个量。要列出全部形状，还需区分真正的新轨道和重复覆盖。英文证明给出了每个常数和每一步估计，正式定理也已用 Lean 核验。
+\refnote{Reverse}{反向估计与缩放还原}
+\end{document}
