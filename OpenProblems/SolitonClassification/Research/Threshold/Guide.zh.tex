@@ -1,0 +1,99 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={非圆的自相似曲线必须弯到多深},pdfsubject={单侧判据和带余项的振幅下界}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 自相似解}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}非圆的自相似曲线必须弯到多深}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\urllean}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Threshold/#1.lean}{#2}}
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\head{01\quad 结论}{非圆的自相似曲线必须弯到多深}
+一条闭曲线在演化中只发生平移、转动和等比例放大，就称它作自相似演化。圆和伯努利双扭线都是例子。Miura 和 Wheeler 问，怎样给所有这样的闭曲线分类？
+
+这里给出一个可以直接排除候选曲线的条件。任选一个方向沿曲线走一圈，用 $k$ 记录有正负号的弯曲程度。左右转弯的符号相反。以弧长 $s$ 为参数，记
+\[
+     R=\sqrt{\frac{1}{L}\int k^2\ds},\qquad
+     m=\frac{1}{L}\int k\ds.
+\]
+$R$ 是曲率均方根。把曲线整体放大两倍，$k$ 和 $R$ 同时减半，比例 $k/R$ 保持不变。
+
+\note{结论}如果曲线按自由弹性流作自相似演化，又不是圆，那么一圈之内，曲率必定同时越过图中的两个界限。
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=1cm,font=\small\sffamily]
+\fill[wash] (-.875,-.14) rectangle (.875,.14);
+\draw[teal,very thick] (-.875,0)--(.875,0);
+\draw[accent,very thick,->] (-.91,0)--(-1.72,0);
+\draw[accent,very thick,->] (.91,0)--(1.72,0);
+\foreach \x/\lab in {-.875/{-7/8},0/{0},.875/{7/8}}{
+\draw[ink] (\x,-.11)--(\x,.11);
+\node[below,text=ink] at (\x,-.11) {$\lab$};}
+\node[above,text=accent] at (-1.32,.10) {必须进入};
+\node[above,text=accent] at (1.32,.10) {必须进入};
+\node[above,text=ink] at (0,.10) {归一化曲率 $k/R$};
+\end{tikzpicture}
+\end{center}
+
+例如，若把长度单位调到 $R=1$，测得曲率最小值为 $-0.83$，那么这条曲线虽然有可能向两侧转弯，却不可能是自相似解。它既没有进入左边红区，又不可能是曲率恒定的圆。
+
+\note{更精确的版本}令 $\eta=59/32768$。完整结论给出
+\[
+  \min k<-\tfrac78\bigl(R+\eta(R-m)\bigr),\qquad
+  \max k>\tfrac78\bigl(R+\eta(R+m)\bigr).
+\]
+因此曲率的最大值与最小值之差严格大于 $\tfrac74(1+\eta)R$。结论允许任意转数、自交、多次覆盖和旋转。
+\refnote{Curves}{真实闭曲线上的二择一定理}
+
+\newpage
+\head{02\quad 为什么成立}{把一个负项变成两个平方}
+令 $F=k_{ss}+k^3/2$。曲线沿法向的速度是 $-F$。自相似运动有两个重要的积分等式。若 $a$ 是瞬时放大率，则
+\[
+   \int kF\ds=aL,\qquad \int F^2\ds=\tfrac12 aLR^2 .
+\]
+两式相减就消去了放大率。旋转和平移也没有出现在这里。由此得到本题需要解释的抵消
+\[
+               \int (4F^2-2R^2 kF)\ds=0 .
+\]
+
+\note{先多放进一个参数}用任意正数 $r$ 替代 $R$，再加上 $r^6-r^4 k^2$。这个附加项在 $r=R$ 时积分为零。若整条曲线上 $k\ge-7r/8$，我们证明了
+\[
+  \int (4F^2-2r^2 kF-r^4k^2+r^6)\ds
+       \ \ge\ \eta r^4\int (k-r)^2\ds .
+\]
+取 $r=R$，左边恰为零，右边只在 $k$ 恒等于 $R$ 时为零。于是曲线是圆。把行进方向掉过来，就得到另一侧的结论。
+
+\note{关键的修正}直接展开左边，分部积分后会出现系数为 $2r^2-12k^2$ 的 $(k_s)^2$ 项，符号不好控制。写 $z=k+7r/8$。当 $z>0$ 时，加入
+\[
+               -\frac{\mathrm d}{\mathrm ds}
+                       \left(\frac{2(k_s)^3}{3z}\right).
+\]
+它在一圈上的积分为零，展开时却产生了一个正的四次项。再加一个三次多项式乘 $k_s$ 的导数，便能配出两个平方和一个带明确下界的余项。遇到 $z=0$，先把 $r$ 略微调大，积分后再取极限。
+
+\note{证明范围}英文稿列出了系数的来由和全部恒等式。选系数时做过数值探索，证明只用解析推导和有理数运算。这个判据还不能逐族列出所有非圆解，也没有证明 $7/8$ 是最佳常数。
+\refnote{Integral}{平方恒等式和周期积分不等式}
+\end{document}

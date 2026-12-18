@@ -1,0 +1,216 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,titlesec,fontspec,tikz,fancyhdr}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Two curvature excursions on a closed elastic expander}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ELASTIC FLOW\enspace / \enspace SIMILARITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note\enspace ·\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}A one-sided inequality for the signed curvature}
+\fancyfoot[R]{\textcolor{ink}{\sffamily\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{2pt}{11pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\dd s}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Threshold/#1.lean}{\small\ttfamily #2}}
+\newcommand{\audit}[2]{\vfill{\footnotesize\color{teal}\sffamily LEAN\enspace / \enspace\file{#1}{#2}}\par}
+\linespread{1.17}
+\begin{document}
+
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Two curvature excursions on a\\closed elastic expander\par}
+\vspace{5pt}
+{\large\color{teal}A necessary condition independent of winding and rotation\par}
+\vspace{6pt}
+
+Let $X$ be a smooth closed planar immersion of length $L$, with arclength
+$s$, unit tangent $T$, left normal $N=JT$, and signed curvature $k$.
+Write
+\[
+ F=k_{ss}+\tfrac12 k^3,\qquad
+ R^2=L^{-1}\!\int k^2\ds,\qquad m=L^{-1}\!\int k\ds.
+\]
+Here $R>0$ is the root mean square curvature. All integrals run over a
+full period, with multiplicity. Suppose that the normal velocity of the
+free elastic flow agrees with that of a similarity,
+\[
+                 -F=\langle aX+bJX+c,N\rangle .                 \tag{1}
+\]
+No conditions on the signs of $a,b,k$ or on the vector $c$ are imposed.
+
+\tagline{Theorem}One has $a>0$. Either $X$ traces a round circle, possibly
+several times, or, with $\eta=59/32768$, both strict bounds hold,
+\[
+\begin{aligned}
+ \min k&<-\tfrac78\bigl(R+\eta(R-m)\bigr),\\
+ \max k&>\phantom{-}\tfrac78\bigl(R+\eta(R+m)\bigr).
+\end{aligned}                                                       \tag{2}
+\]
+In particular the oscillation is strictly larger than
+$\tfrac74(1+\eta)R$. Even a one-sided bound $k\ge-7R/8$ forces a circle.
+
+\begin{center}
+\begin{tikzpicture}[x=4.05cm,y=1cm,font=\footnotesize\sffamily]
+\fill[wash] (-.875,-.11) rectangle (.875,.11);
+\draw[teal,very thick] (-.875,0)--(.875,0);
+\draw[accent,very thick,->] (-.9,0)--(-1.66,0);
+\draw[accent,very thick,->] (.9,0)--(1.66,0);
+\foreach \x/\lab in {-.875/{-7/8},0/{0},.875/{7/8}}{
+\draw[ink] (\x,-.09)--(\x,.09);
+\node[below,text=ink] at (\x,-.10) {$\lab$};}
+\node[above,text=accent] at (-1.27,.06) {required};
+\node[above,text=accent] at (1.27,.06) {required};
+\node[above,text=ink] at (0,.09) {signed curvature $k/R$};
+\end{tikzpicture}
+\end{center}
+The two red ranges must both be visited by a noncircle. The smaller
+corrections in (2) depend on the signed mean and are omitted in the figure.
+
+\tagline{Scope}This gives an exclusion test for the classification problem
+of \href{https://arxiv.org/abs/2404.12619}{Miura and Wheeler, \S1.2}.
+It does not enumerate the orbits that pass the test.
+\audit{Curves}{closed\_curve}
+\newpage
+\section{A scalar inequality with a free scale}
+Take any periodic $C^2$ function $x$, write $v=x_s$ and
+$y=2v_s+x^3$. Let $r>0$. If $x\ge -7r/8$, then
+\[
+ \int\!\left(y^2-r^2xy-r^4x^2+r^6\right)\ds
+             \ \ge\ \eta r^4\int (x-r)^2\ds .                      \tag{3}
+\]
+The same estimate applies to $-x$. No closure condition on its primitive
+or on an associated curve is needed.
+
+\tagline{Proof}First suppose $z=x+7r/8>0$ everywhere. Set $w=v^2/z$ and
+\[
+\begin{aligned}
+ p&=(x-r)(7x^2/2+37rx/8+15r^2/8),\\
+ Q&=-5x^2/8+19rx/32+9r^2/8,\\
+ H&=(p-4x^3+2r^2x)v-\tfrac23\,v^3/z,\\
+ A&=\eta r^4+rz\!\left(\tfrac{61r^2}{4096}
+                +\tfrac{rz}{2560}+\tfrac{27}{64}(z-3r/4)^2\right).
+\end{aligned}
+\]
+Direct completion of two squares gives the pointwise identity
+\[
+\begin{aligned}
+ &y^2-r^2xy-r^4x^2+r^6 + H_s\\
+ &\qquad=\left(2v_s+\tfrac p4-\tfrac w2\right)^2
+        +\tfrac5{12}\left(w+\tfrac65(x-r)Q\right)^2
+        +(x-r)^2 A .
+\end{aligned}                                                       \tag{4}
+\]
+The first two terms are nonnegative, $A\ge\eta r^4$, and $H$ has equal
+endpoint values. Integration proves (3).
+
+For a weak bound $x\ge -7r/8$, apply (3) at every $r'>r$ and let
+$r'\downarrow r$. Both integrated expressions are polynomials in the
+scale. This passage avoids evaluating the quotient $v^2/z$ at a zero
+of $z$.
+
+\tagline{Parameter choice}Under a smooth positive speed
+$\mathrm ds=g(u)\,\mathrm du$, use $x_u=vg$ and
+$v_u=(y-x^3)g/2$. The full identity is multiplied by $g$ and
+$H_sg=H_u$. This is the version formalized in Lean.
+\audit{Integral}{square\_identity\quad Jet.inequality}
+\newpage
+\section{How to find the two squares}
+The correction in (4) comes from the term linear in the second derivative.
+Writing $\mathcal B=y^2-r^2xy-r^4x^2+r^6$, integration by parts starts
+from the identity
+\[
+ \mathcal B-\bigl((4x^3-2r^2x)v\bigr)_s
+    =4v_s^2+(2r^2-12x^2)v^2+(x^2-r^2)^2(x^2+r^2).
+\]
+The difficulty is the negative coefficient of $v^2$ when $|x|$ is large.
+
+\tagline{The role of the lower bound}If $z=x+\alpha r>0$, differentiating
+$-2v^3/(3z)$ produces $-2wv_s+2w^2/3$, where $w=v^2/z$.
+Add the derivative of $p(x)v$ as well. Completing the first square
+in $v_s$ leaves
+\[
+ \tfrac5{12}w^2+\big[(p'+2r^2-12x^2)z+p/4\big]w
+          +(x^2-r^2)^2(x^2+r^2)-p^2/16.                           \tag{5}
+\]
+Here $p'$ is the ordinary derivative with respect to $x$.
+
+\tagline{The constant solution}Choose $p(r)=0$ and $p'(r)=10r^2$.
+The coefficient in brackets then has a factor $x-r$. After the second
+square is completed, the remainder has a factor $(x-r)^2$.
+If $p$ is cubic with leading coefficient $a_3$, the leading coefficient
+of the remaining quartic is
+\[
+       1-a_3^2/16-\tfrac35(13a_3/4-12)^2.
+\]
+It vanishes at $a_3=7/2$. This reduces the choice to one more coefficient
+and the location of the lower barrier.
+
+\tagline{A rational choice}For $\alpha=7/8$ the polynomial $p$ on the
+previous page gives $(x-r)Q$ in brackets. Subtracting
+$\tfrac35(x-r)^2 Q^2$ from the last two terms of (5) gives
+$(x-r)^2 A$. Writing $A$ in powers of the height $z$ displays its
+positive lower bound. The coefficients can thus be checked by hand.
+Their choice was guided by an algebraic search. No numerical test enters
+the proof, and we do not claim that $7/8$ is optimal.
+\audit{Integral}{correction\_deriv\quad one\_sided}
+\newpage
+\section{The two moments of a similarity}
+Put $V=aX+bJX+c$ and introduce the elastic stress
+$S=k_s N+\tfrac12 k^2 T$. The identities $S_s=FN$ and $V_s=aT+bN$
+give, by (1) and periodicity,
+\[
+\begin{aligned}
+ \int kF\ds &=-\int\langle T_s,V\rangle\ds=aL,\\
+ \int F^2\ds &=-\int\langle S_s,V\rangle\ds
+               =\int(\tfrac a2 k^2+bk_s)\ds=\tfrac a2 LR^2.
+\end{aligned}
+\]
+Thus $a\ge0$. Equality would give $F\equiv0$, whereas integrating
+$\langle S_s,X\rangle$ gives $-LR^2/2<0$. A closed immersion cannot
+have zero curvature everywhere.
+
+\tagline{The first test}For $x=k$ the left side of (3) is exactly
+\[
+       L(r^2-R^2)(r^4-2a).                                        \tag{6}
+\]
+At $r=R$ it vanishes. Consequently $k\ge-7R/8$ forces $k=R$
+everywhere. Applying the same argument to $-k$ treats the other side.
+A constant curvature $q\ne0$ has $q^4=2a$ and integration of
+$T_s=qJT$ gives $X(s)=O+Z e^{iqs}$ in complex coordinates.
+
+\tagline{Moving the test scale}Suppose $k$ is nonconstant. Then
+$|m|<R$. Set $r=R+\eta(R-m)>R$. If $k\ge-7r/8$, (3) and (6) imply
+\[
+\begin{aligned}
+ \eta Lr^4(R^2-2rm+r^2)
+   &\le L(r^2-R^2)(r^4-2a)\\
+   &< 2Lr^5(r-R)=2\eta Lr^5(R-m).
+\end{aligned}
+\]
+Cancellation would give $(r-R)^2<0$. Hence $k$ crosses the lower
+threshold in (2). Replacing $k,m$ by $-k,-m$ proves the upper bound.
+Subtract the bounds to obtain the oscillation estimate.\hfill$\square$
+
+The same two scalar moments suffice in place of the geometric law
+for the conclusion about a nonconstant periodic curvature. This explains
+why neither angular speed nor symmetry appears in (2).
+\audit{Orbits}{loss\_id\quad forbidden\quad excursions\quad large\_span}
+\end{document}
