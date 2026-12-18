@@ -26,6 +26,7 @@
 | 主题 | 资料 |
 | --- | --- |
 | 规范参数与解析返回条件 | [中文导读](SolitonClassification/Research/Analytic/README.zh.md) · [英文证明](SolitonClassification/Research/Analytic/Analytic.tex) · [有向解](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图形分类](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [核验记录](SolitonClassification/Research/Analytic/verification.json) |
+| 镜像观测与有限分支 | [中文说明](SolitonClassification/Research/Extensions/README.zh.md) · [时间序列](SolitonClassification/SolitonClassification/Extensions/Mirrors.lean) · [四维投影](SolitonClassification/SolitonClassification/Extensions/Projection.lean) |
 | 有理多项式判据 | [中文导读](SolitonClassification/Research/Parameters/README.zh.md) · [英文证明](SolitonClassification/Research/Parameters/Parameters.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/MomentAnswer.lean) · [核验记录](SolitonClassification/Research/Parameters/verification.json) |
 | 解析族与去重 | [中文说明](SolitonClassification/Research/Families/README.zh.md) · [英文证明](SolitonClassification/Research/Families/Families.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/Families/Theorem.lean) |
 | 有界长度下的有限分块 | [中文导读](SolitonClassification/Research/Preparation/README.zh.md) · [英文证明](SolitonClassification/Research/Preparation/Preparation.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/Preparation/Theorem.lean) |

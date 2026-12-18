@@ -105,6 +105,6 @@ lake build SolitonClassification.ArcAudit
 lake build SolitonClassification.AxiomAudit
 ```
 
-英文稿第 9 节另用[受限解析函数的 o-极小性与胞腔分解](https://webusers.imj-prg.fr/~antoine.chambert-loir/enseignement/2025-26/omin/omin.pdf)推出，在每个归一化长度有上界的范围，参数域只有有限多个连通分支，两张不同图形的交点数也有统一上界。**这部分是书面推论，未纳入 Lean 核验，连通分支有限也不意味着形状只有有限多个。** 第 9 节的算例和第 2 节对时间序列中镜像的扩展也按书面推导给出。静态图形允许镜像的结论已通过 Lean。
+英文稿第 2 节的镜像序列与第 9 节的有限分支已有[不依赖外部胞腔分解定理的 Lean 证明](../Extensions/README.zh.md)。还可以允许有限多个观测模板，并可把连通分支加强为道路连通分支也只有有限个。[交点上界](../Contact/README.zh.md)由单独的解析估计给出。有限分支允许分支内有连续多种形状。
 
 [Miura 与 Wheeler 原论文](https://doi.org/10.1016/j.jfa.2025.111030)发表于 2025 年。[Andrews 与 Wheeler 的预印本](https://arxiv.org/abs/2601.21227)构造了无穷多种纯膨胀解。这里的参数域也允许旋转。
