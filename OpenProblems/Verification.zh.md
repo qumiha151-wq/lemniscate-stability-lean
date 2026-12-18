@@ -1,0 +1,32 @@
+# Lean 核验范围
+
+[返回六个问题](README.md) · [专题与论文稿](Topics.zh.md)
+
+下表列出可以直接检查的结论。研究稿有时讨论更强的命题，核验范围以链接中的定理陈述为准。表中存在性定理允许各自选取不同的初始曲线。
+
+## 主要定理和复算记录
+
+| 主题 | 从哪里查看定理 | 复核材料 |
+| --- | --- | --- |
+| 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
+| 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 长度增长 | [旋转剖面](LengthGrowth/LengthGrowth/Barrier/Theorem.lean) · [光滑闭曲线解](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean) | [单区间估计](LengthGrowth/Research/Barrier/README.zh.md) · [核验记录](LengthGrowth/Research/Barrier/verification.json) |
+| 质心逃逸 | [两点估计](CentroidEscape/CentroidEscape/Intrinsic/TwoPoints.lean) · [实际解](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) | [两点法核验](CentroidEscape/Research/Intrinsic/verification.json) · [高精度证明](CentroidEscape/Research/Chords/README.zh.md) |
+| 自由流迁移 | [逐段拼接](Migration/KernelReplay/Chain.lean) · [纯法向解和初值邻域](Migration/KernelReplay/Free.lean) | [复算步骤](Migration/KernelReplay/README.zh.md) · [核验记录](Migration/KernelReplay/verification.json) |
+| 正惩罚迁移 | [任意正系数、统一缩放和初值邻域](PenalizedMigration/KernelReplay/Penalized.lean) | [独立复算入口](PenalizedMigration/KernelReplay/README.zh.md) · [共用轨道的记录](Migration/KernelReplay/verification.json) |
+
+## 计算用在哪里
+
+- 长度反例在一个区间上检查 13 个多项式残差。后续的全时间演化由解析估计控制。
+- 质心的两点法在单个区间上核验闭合所需的多项式。独立的高精度构造采用 72 段，给出更窄的系数范围。
+- 两种迁移的最终结果共用 454 段参考轨道。按[完整复算步骤](Migration/KernelReplay/README.zh.md)恢复固定输入并逐段核验。一般引理编译成功，只能说明这些引理成立。具体轨道还需要单独核验。[变系数配平方](Migration/Research/AdaptiveRate/README.zh.md)改进了误差上界，现有实例仍使用原网格。
+
+## 研究稿中的加强结论
+
+| 研究方向 | 已有结果 | 仍需区分的范围 |
+| --- | --- | --- |
+| 自相似分类 | [全局解析参数表](SolitonClassification/Research/Moduli/README.zh.md)与[交点数上界](SolitonClassification/Research/Contact/README.zh.md) | [解析稿](SolitonClassification/Research/Analytic/Analytic.tex)第 2 节涉及带镜像的时间序列，第 9 节还讨论具体参数和连通分支。 |
+| 初始曲线简单的整体迁移 | [三阶位移](Migration/Migration/Drift/Theorem.lean) · [折返点估计](Migration/Migration/Density/Theorem.lean) · [位移界](Migration/Migration/Stress/Displacement.lean) | [自由流研究稿](Migration/Research/Simple/README.zh.md)与[正惩罚推广](PenalizedMigration/Research/Simple/README.zh.md)要求初始曲线无自交、相对间隔任意大。完整的非线性构造仍待核验。 |
+| 高应力解与无穷族 | [相位符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [解析分类](SolitonClassification/SolitonClassification/ArcConclusion.lean) | [高应力下的具体形状](AnalyticApproach.zh.md)与[无穷多条质心逃逸曲线](CentroidEscape/Research/Analytic/RadialCentroid.md)另有渐近论证。一般分类与单例存在性不能替代这些证明。 |
+
+具体的高能形状清单、第三能级的数值和正维解族是否存在仍是研究问题。
