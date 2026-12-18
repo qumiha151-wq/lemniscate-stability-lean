@@ -1,5 +1,9 @@
 # Miura–Wheeler 论文中的公开问题
 
+**[按原论文逐项查看六个问题的结论、证明和范围](Results.zh.md)** · [两页中文总览源码](Results.zh.tex)
+
+[迁移估计的解析简化](Migration/Research/AdaptiveRate/README.zh.md)通过变系数配平方，使矩阵和角度两项局部判据可同时采用 $26K/27$。原有 454 段证书仍是完整迁移证明的一部分。
+
 表中 $U=L\int k^2\,ds$，其中 $L$ 是曲线长度，$k$ 是曲率。各问题各有独立证明入口。[原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
 **两类整体迁移都已有只用标准公理的完整 Lean 证明。** 454 段的整数等式和边界条件全部通过检查。新版本消除了旧证明的 908 个原生判定依赖，仍保留有限区间计算。[自由流](Migration/KernelReplay/README.zh.md) · [正长度惩罚](PenalizedMigration/KernelReplay/README.zh.md) · [核对记录](Migration/KernelReplay/verification.json)
@@ -82,7 +86,7 @@
 | 闭曲线长度是否都满足四次根上界？ | **不都满足。** [零转数存在性定理](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean)已在 Lean 中证明实际周长除以 $t^{1/4}\log t$ 趋向严格正的常数。此前的任意指定转数与拐点计数属于更强的研究稿结论。若转数 $n\ne0$ 且任一时刻 $U-(2\pi n)^2\le8\pi+12\sqrt{1+16n^2}$，则 $L^4/t\to2(2\pi n)^4$，已通过 Lean。若某个时刻 $U\le4\pi^2+74$，书面证明给出两种极限形状及相应的精确增长系数。对任意光滑闭浸入，解析证明给出某个普适 $\varepsilon>0$ 使 $L(t)=O(t^{1/2-\varepsilon})$，且弯曲能量以幂次衰减。部分步骤已通过 Lean。 | [由有限表得到整条旋转轮廓](LengthGrowth/Research/RotatingFront/Matching.md) · [任意转数的构造](LengthGrowth/Research/RotatingFront/AllTurning.md) · [旋转轮廓](LengthGrowth/Research/RotatingFront/RotatingFront.md) · [零转数的闭合演化](LengthGrowth/Research/RotatingFront/LogarithmicClosedFlow.md) · [两个端点的增长定理](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean) · [精确长度系数的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashSharp.lean) · [高频极限中的实际长度](LengthGrowth/Research/LongChords/LengthRecovery.md) · [极限方程的椭圆定理](LengthGrowth/Research/LongChords/PhaseEllipses.md) · [弦长判据](LengthGrowth/Research/LongChords/ChordLoss.md) · [所有非零转数的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashDeficitTurn.lean) · [周期函数不等式](LengthGrowth/Research/NashDeficit/NashDeficit.md) · [两种极限形状](LengthGrowth/Research/BernoulliBall/BernoulliBall.md) · [半径加权能量的等价判据](LengthGrowth/Research/ArclengthAveraging/CriticalRadius.md) · [一般初值的幂次估计](LengthGrowth/Research/ArclengthAveraging/PowerBound.md) · [四次根上界的等价条件](LengthGrowth/Research/ArclengthAveraging/CriticalScaleDissipation.md) |
 
 <details>
-<summary>展开每个项目的定理、适用条件和逐项核验记录</summary>
+<summary>展开各项目早期核验记录，当前结论见页首汇总</summary>
 
 > 这里保留各阶段的证明和核验范围。早期记录中提到的缺口可能已由后续工作补足。最新结论和各问题的最终入口见上方表格。
 

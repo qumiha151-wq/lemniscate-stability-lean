@@ -1,0 +1,35 @@
+# 从原论文的六个问题读起
+
+[Miura 与 Wheeler 原文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)讨论平面闭浸入曲线。下表把已有的双扭线稳定性也列入，并把自由流与正长度惩罚的迁移问题分开。点击每一行的定理可以直接查看结论中的量词和条件。
+
+| 问题 | 结论 | 形式化入口 |
+| --- | --- | --- |
+| 转数为零时的双扭线是否局部稳定 | 原项目证明有限重覆盖的局部稳定性，另有谱隙渐近式 | [原证明](../Lemniscate/LemniscateStability.lean) · [谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) |
+| 如何分类所有闭合自相似解 | 有全局的唯一参数对应。任一有界能量范围只涉及有限个解析参数块。高能解的具体清单尚未给出 | [返回条件](SolitonClassification/SolitonClassification/ArcCriterion.lean) · [双向对应](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [解析分类](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) |
+| 所有解是否满足四次根长度上界 | 否。有光滑全时解满足 $L(t)/(t^{1/4}\log t)\to c>0$ | [长度反例](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean) |
+| 弧长质心能否逃向无穷远 | 能。有光滑解的质心横坐标为 $c(1+4t)^{1/4}$，其中 $0.5048248661035<c<0.5048248661036$ | [质心反例](CentroidEscape/CentroidEscape/ShortSolution.lean) |
+| 自由流能否整条越过直线 | 能。一个光滑闭浸入及其邻域内的光滑初值均可迁移 | [自由迁移](Migration/KernelReplay/Free.lean) · [高度界](Migration/KernelReplay/Chain.lean) |
+| 正长度惩罚的闭曲线能否迁移 | 能。先取同一个形状，给定任意正系数后作适当缩放 | [正惩罚迁移](PenalizedMigration/KernelReplay/Penalized.lean) |
+
+## 分类的确切含义
+
+固定膨胀率为一。由旋转率、起点曲率和速度的两个分量确定整条弧长轨迹，再选择一段正长度。将位置、切向、曲率和曲率导数的各项首尾差平方相加，要求和为零。对圆规定旋转率为零，对非圆在一个周期内的有限多个候选起点之间取规范最大值。这给出[唯一的有向遍历编号](SolitonClassification/Research/Analytic/README.zh.md)。另两种分类分别去掉重复遍历，以及进一步把反向和镜像视作同一图像。
+
+每个解析参数块内的实坐标都可在开单位区间中独立取值。任一坐标组合都产生一个解，且能读回坐标。每块至多有四个自由参数，固定归一化长度或 $U=L\int k^2\,ds$ 后至多三个。[参数表的存在性](SolitonClassification/Research/Moduli/README.zh.md)使用了选择原理。它没有算出所有标签、维数和高能区域的形状，也没有判定正维解族是否实际存在。
+
+[前两个能级](SolitonClassification/SolitonClassification/Minimum/Theorem.lean)是 $4\pi^2$ 和 $36\pi$，分别由单覆盖圆和伯努利双扭线给出。[第三能级](SolitonClassification/Research/Third/README.zh.md)满足 $36\pi<U_3\le16\pi^2$。已证明有曲线达到它，实际数值尚未确定。
+
+## 计算与核验范围
+
+长度、质心、自由迁移和正惩罚迁移分别有存在性定理。它们不必由同一条曲线实现。质心短证保留了 72 段多项式计算。两种迁移各有独立的定理文件，共用同一条 454 段参考轨道。正惩罚版本使用连续依赖和缩放。新的[变系数平方估计](Migration/Research/AdaptiveRate/README.zh.md)把两项局部判据所需的四次方因子降至原来的 86% 以下。已核验的完整迁移证明保留原网格。重复构建迁移证明时还需恢复[固定输入分片](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/b71107ff268b22559f03efbcb6beccc03d5a1253/OpenProblems/Migration/Inputs)。
+
+- [双扭线原稿与形式化的对应](../Lemniscate.lean) · [谱隙核验](LemniscateSpectrum/verification.json)
+- [长度增长核验](LengthGrowth/Research/RotatingFront/SmoothFlowExampleVerification.json) · [质心短证核验说明](CentroidEscape/Research/Chords/README.zh.md)
+- [迁移核验](Migration/KernelReplay/verification.json) · [自由流复算](Migration/KernelReplay/README.zh.md) · [正惩罚复算](PenalizedMigration/KernelReplay/README.zh.md)
+- [解析分类核验](SolitonClassification/Research/Moduli/verification.json) · [第三能级核验](SolitonClassification/Research/Third/verification.json)
+
+## 文献范围
+
+Kemmochi 与 Miura 的[第一篇论文](https://doi.org/10.1016/j.matpur.2024.02.003)和 Miura 的[后续论文](https://doi.org/10.1093/imrn/rnaf148)研究带边界的开放曲线。Andrews 和 Wheeler 的[预印本](https://arxiv.org/abs/2601.21227)构造了无穷多个几何上不同的自相似膨胀解。Novaga 的[预印本](https://arxiv.org/abs/2611.07242)在初始能量 $U\le4\pi^2+8/3$ 下排除自由流整条越线。这里的闭曲线迁移例子不满足该小能量条件。
+
+本页汇总仓库中可查看的定理和核验记录。Lean 检查形式命题及其证明，仍需独立审阅形式化定义与原文的对应关系。

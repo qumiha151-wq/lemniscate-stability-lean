@@ -1,0 +1,86 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=25pt,headsep=11pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,tikz,fancyhdr}
+\XeTeXgenerateactualtext=1
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ink}{HTML}{183840}
+\definecolor{teal}{HTML}{006955}
+\definecolor{accent}{HTML}{A13619}
+\definecolor{wash}{HTML}{E5F2ED}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,pdftitle={自由弹性流的六个问题},pdfsubject={从原论文到形式化定理}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}自由弹性流\quad / \quad 摘要}
+\fancyhead[R]{\small\sffamily\color{ink}研究稿导读\quad 2026 年 12 月}
+\fancyfoot[L]{\small\sffamily\color{ink}自由弹性流的六个问题}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\entry}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/7f2cf456b4cc7f30f00b2e12d51ca8c6900cfa2d/#1}{\textcolor{teal}{\sffamily #2}}}
+\newcommand{\itemlink}[2]{\entry{OpenProblems/#1}{#2}}
+\newcommand{\sol}[2]{\itemlink{SolitonClassification/SolitonClassification/#1.lean}{#2}}
+ 
+\newcommand{\refnote}[2]{\vfill\noindent{\small\sffamily\color{teal}Lean 核验\quad/\quad\urllean{#1}{#2}}\par}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+
+\head{01\quad 原论文与证明入口}{自由弹性流的六个问题}
+
+本页对应 \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{Miura 与 Wheeler 论文第 1.2 节}。对象是光滑闭浸入平面曲线，允许自交。点击绿色文字可打开相应的证明文件。各问题的例子可以不同。
+
+\note{双扭线稳定性}原稿处理转数为零时，靠近伯努利双扭线有限重覆盖的局部稳定性。新谱结果给出最慢线性衰减率随覆盖次数 $M$ 增加的首项，谱隙满足 $M^2g_M\to\pi^2D>0$。
+\entry{Lemniscate/LemniscateStability.lean}{原有证明}\quad
+\itemlink{LemniscateSpectrum/LemniscateSpectrum/Theorem.lean}{谱隙定理}
+
+\note{闭合自相似解分类}已有覆盖全部能量的唯一参数对应。固定能量后，各类数据只需有限个参数块，每块至多三个自由参数。具体高能形状的清单尚未确定。详见下页。\sol{Moduli/Theorem}{解析分类}
+
+\note{长度能否超过四次根量级}能。存在一条光滑全时解，使得
+\[
+           \frac{L(t)}{t^{1/4}\log t}\longrightarrow c>0 .
+\]
+因此 $L(t)/t^{1/4}$ 趋于正无穷。\itemlink{LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean}{长度反例}
+
+\note{弧长质心能否逃逸}能。一条光滑全时解的弧长质心横坐标为 $c(1+4t)^{1/4}$，其中 $0.5048248661035<c<0.5048248661036$。短证使用 72 段多项式。\itemlink{CentroidEscape/CentroidEscape/ShortSolution.lean}{质心反例}
+
+\note{自由流能否整体迁移}能。所构造曲线起初处处高于或等于 $1/100$，在某个正时刻处处低于 $-1/1000$。邻近的光滑初值也会迁移。
+\itemlink{Migration/KernelReplay/Free.lean}{纯法向解}\quad
+\itemlink{Migration/KernelReplay/Chain.lean}{高度界}
+
+\note{带正长度惩罚能否整体迁移}能。同一个初始形状，对任意给定的正惩罚系数，适当缩小后就能迁移。两种迁移各有独立的定理入口，共用 454 段参考轨道。\itemlink{PenalizedMigration/KernelReplay/Penalized.lean}{正惩罚迁移}
+
+\vfill{\small \entry{OpenProblems/README.md}{GitHub 项目目录}\quad
+\itemlink{Migration/KernelReplay/verification.json}{迁移核验记录}}
+\newpage
+\head{02\quad 怎样读分类定理}{哪些结论覆盖全部能量}
+
+\note{用五个数记录一条曲线}将膨胀率归一为一，选定一个曲率驻点，起点移到原点，切向转成水平方向。给出旋转率、起点曲率和速度的两个分量，就能确定整条弧长轨迹。最后给出试走长度。
+
+首尾的位置、切向、曲率和曲率导数必须全部相同。检查各项差的平方和是否为零，再从有限个候选起点中选出规范代表。圆另行处理。这个条件同时保证每个合法编号都给出一条解，且每条解只有一个编号。
+\sol{ArcCriterion}{参数条件}\quad\sol{ArcAnswer}{有向遍历}\quad\sol{ArcConclusion}{平面图像}
+
+\note{三种分类各自去重}第一种保留方向与遍历次数。第二种只取最短正周期。第三种进一步把反向和镜像视为同一图像。对每种分类，都有一张全局参数表，任何有界能量范围只涉及有限个标签。标签内各坐标可在 $(0,1)$ 中独立取值。固定能量时，除有限个例外，每个图像类都能沿等能的解析族变化，且不会重遇相似的图像。
+
+\note{已知的能量次序}保留重复遍历，记 $U=L\int k^2\ds$。前两级分别由单覆盖圆和单覆盖伯努利双扭线达到。第三个能级也确实存在。
+\[
+                 4\pi^2<36\pi<U_3\le16\pi^2 .
+\]
+右端的上界来自二重覆盖圆。若第三能级低于该上界，达到它的曲线都只有一次遍历。
+\sol{Minimum/Theorem}{前两个能级}\quad\sol{Third/Theorem}{严格能隙}
+
+\note{仍待研究}解析参数表的存在性证明使用选择原理。没有逐一算出高能区的标签和形状，也没有确定是否有正维解族，或给出 $U_3$ 的具体值。Lean 核对形式命题和证明，定义与原问题的对应关系仍可独立审阅。
+
+\vfill{\small \itemlink{SolitonClassification/Research/Moduli/verification.json}{分类核验记录}\quad
+\itemlink{SolitonClassification/Research/Third/verification.json}{能隙核验记录}\quad
+\entry{Lemniscate.lean}{原稿对应说明}}
+\end{document}
