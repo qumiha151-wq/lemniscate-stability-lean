@@ -1,0 +1,72 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 379,
+  "compiled": [
+    {
+      "module": "OneTurnFlow.CircleFrame",
+      "source_sha256": "c9773f86bc2e6e0ef2eb3235ea60138ff78bee94888895a7d6689f4adc86eac6",
+      "direct_project_imports": {
+        "OneTurnFlow.Slice": "a458d7135469bff0c0be6bda0654ab5fef64542b50e0101dc617e7efe5773d64",
+        "LengthGrowth.Smoothing.FrenetLimit": "967f29492b56b6f9a3055492e6c3f80d395fc48e55fa15680b17b26a478c6083"
+      },
+      "log": "'OneTurnFlow.rotation_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.rotation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0b0b991697d4b2da959fbee912120ad3f64f6eb711c293c4a844e49973ac56c3",
+      "seconds": 14.09
+    },
+    {
+      "module": "OneTurnFlow.SmoothRound",
+      "source_sha256": "e4d1bde8604689c8adf09e156b0949f97700030cb0f36a6f032850707c14756b",
+      "direct_project_imports": {
+        "OneTurnFlow.CircleFrame": "0b0b991697d4b2da959fbee912120ad3f64f6eb711c293c4a844e49973ac56c3"
+      },
+      "log": "'OneTurnFlow.low_energy_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.nash_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.smooth_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "bfa8f1bea75f0cb1eb1aaeb7e4f83b3a683e3c92d02b4fc8ee617cf9aa370139",
+      "seconds": 13.62
+    },
+    {
+      "module": "OneTurnFlow.FixedCircle",
+      "source_sha256": "ffe01c068596c96550dec907866043451b5eb23f2665aa427d7611473215a530",
+      "direct_project_imports": {
+        "OneTurnFlow.SmoothRound": "bfa8f1bea75f0cb1eb1aaeb7e4f83b3a683e3c92d02b4fc8ee617cf9aa370139"
+      },
+      "log": "'OneTurnFlow.fixed_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "586ad8a410a16fea73d4942727417996f65a7bd7e1c28e3ba9572bdb3625eda6",
+      "seconds": 13.56
+    },
+    {
+      "module": "OneTurnFlow.RoundTheorem",
+      "source_sha256": "1fca483b1a30356758b44bd34e50212352d6c4fad903ef4e3e9ab659b720b5ef",
+      "direct_project_imports": {
+        "OneTurnFlow.FixedCircle": "586ad8a410a16fea73d4942727417996f65a7bd7e1c28e3ba9572bdb3625eda6"
+      },
+      "log": "'OneTurnFlow.round_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.round_from_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a2da3161aa45adf9c834c0cef1208b7f802b045425d54e6f3dd0cc538eb4aa9f",
+      "seconds": 13.16
+    },
+    {
+      "module": "OneTurnFlow.RoundAudit",
+      "source_sha256": "4bcd4d532292ec7bf9ec63db157a5b04c5deeac63eba80f7e4b4ede33b40684d",
+      "direct_project_imports": {
+        "OneTurnFlow.RoundTheorem": "a2da3161aa45adf9c834c0cef1208b7f802b045425d54e6f3dd0cc538eb4aa9f"
+      },
+      "log": "Checked 205 declarations including 174 theorems in OneTurnFlow.",
+      "olean_sha256": "c2db909f57ce05a540141f0ffe9167f9d466b31e5fc020be49e135a7ea16be50",
+      "seconds": 13.84
+    },
+    {
+      "module": "OneTurnFlow",
+      "source_sha256": "d066a38306103c8f0c8d3559dc8924d2ff145d2428bd86302be015818ada4b78",
+      "direct_project_imports": {
+        "OneTurnFlow.LengthAudit": "1684d4d106907287f5344565f54302a888925a55125b24132431a987aade34c8",
+        "OneTurnFlow.ShapeAudit": "a000396edb2691234625d23e1c1f371e15ffa633901befbe971b17d12e416bd6",
+        "OneTurnFlow.RoundAudit": "c2db909f57ce05a540141f0ffe9167f9d466b31e5fc020be49e135a7ea16be50"
+      },
+      "log": "",
+      "olean_sha256": "d6d0b08e86ff4a991e88050d16eab8045a01830441308deee7f46e4ae1c9e283",
+      "seconds": 12.8
+    }
+  ],
+  "exit_code": 0
+}

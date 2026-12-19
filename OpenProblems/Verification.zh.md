@@ -27,7 +27,7 @@
 | --- | --- | --- |
 | 自相似分类 | [全局解析参数表](SolitonClassification/Research/Moduli/README.zh.md)与[交点数上界](SolitonClassification/Research/Contact/README.zh.md) | [带镜像的时间序列、有限分支与四维投影](SolitonClassification/Research/Extensions/README.zh.md)与[圆和双扭线的精确编号](SolitonClassification/Research/Examples/README.zh.md)均已核验。此外，能量不超过 $16\pi^2$ 时的[非零转数分类](SolitonClassification/Research/OneTurn/README.zh.md)也已核验。 |
 | 高阶正则性 | [任意阶能量界与光滑收敛判据](LengthGrowth/Research/Smoothing/README.zh.md) | 对任意转数成立。判定极限形状仍需具体的低阶收敛证明。 |
-| 非零转数的低能流 | [长度极限与收敛速率](LengthGrowth/OneTurn/OneTurnFlow/Asymptotic.lean) · [圆形收敛](LengthGrowth/OneTurn/OneTurnFlow/Shape.lean) · [独立核验](LengthGrowth/OneTurn/README.zh.md) | 从任一满足 $U\le16\pi^2$ 的时刻起成立。零转数下的收敛需要另行论证。 |
+| 非零转数的低能流 | [长度极限与收敛速率](LengthGrowth/OneTurn/OneTurnFlow/Asymptotic.lean) · [光滑圆形极限](LengthGrowth/OneTurn/OneTurnFlow/RoundTheorem.lean) · [独立核验](LengthGrowth/OneTurn/README.zh.md) | 从任一满足 $U\le16\pi^2$ 的时刻起成立。零转数下的收敛需要另行论证。 |
 | 初始曲线简单的整体迁移 | [三阶位移](Migration/Migration/Drift/Theorem.lean) · [折返点估计](Migration/Migration/Density/Theorem.lean) · [位移界](Migration/Migration/Stress/Displacement.lean) | [自由流研究稿](Migration/Research/Simple/README.zh.md)与[正惩罚推广](PenalizedMigration/Research/Simple/README.zh.md)要求初始曲线无自交、相对间隔任意大。完整的非线性构造仍待核验。 |
 | 高应力解与无穷族 | [相位符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [解析分类](SolitonClassification/SolitonClassification/ArcConclusion.lean) | [高应力下的具体形状](AnalyticApproach.zh.md)与[无穷多条质心逃逸曲线](CentroidEscape/Research/Analytic/RadialCentroid.md)另有渐近论证。一般分类与单例存在性不能替代这些证明。 |
 

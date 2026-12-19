@@ -63,7 +63,7 @@
 
 - [三种形状、自交点数与退化极限](SolitonClassification/Research/HighStress/ThreeShapes.tex)
 - [闭合膨胀曲线的椭圆极限](SolitonClassification/Research/HighStress/EllipticLimits.tex)
-- [两种极限形状与精确长度增长](LengthGrowth/Research/NashDeficit/TwoShapes.tex)
+- [两种极限形状与精确长度增长](LengthGrowth/Research/NashDeficit/TwoShapes.tex) · [核验进度](LengthGrowth/Research/NashDeficit/README.zh.md)
 - [最低能量非圆自相似解的唯一性](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md)
 - [单次穿越](SolitonClassification/Research/HighStress/SinglePass.md)
 - [无最低应力假设的锐界](SolitonClassification/Research/HighStress/DiameterChains.md)
@@ -123,7 +123,7 @@
 - [零转数的闭合演化](LengthGrowth/Research/RotatingFront/LogarithmicClosedFlow.md)
 - [两个端点的增长定理](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)
 - [从能量界到光滑收敛](LengthGrowth/Research/Smoothing/README.zh.md) · [任意阶估计](LengthGrowth/LengthGrowth/Smoothing/BarrierControl.lean)
-- [二重圆能级以内的非零转数流](LengthGrowth/OneTurn/README.zh.md) · [精确系数](LengthGrowth/OneTurn/OneTurnFlow/Asymptotic.lean) · [圆形收敛](LengthGrowth/OneTurn/OneTurnFlow/Shape.lean)
+- [二重圆能级以内的非零转数流](LengthGrowth/OneTurn/README.zh.md) · [精确系数](LengthGrowth/OneTurn/OneTurnFlow/Asymptotic.lean) · [固定圆的光滑极限](LengthGrowth/OneTurn/OneTurnFlow/RoundTheorem.lean)
 - [精确长度系数的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashSharp.lean)
 - [高频极限中的实际长度](LengthGrowth/Research/LongChords/LengthRecovery.md)
 - [极限方程的椭圆定理](LengthGrowth/Research/LongChords/PhaseEllipses.md)

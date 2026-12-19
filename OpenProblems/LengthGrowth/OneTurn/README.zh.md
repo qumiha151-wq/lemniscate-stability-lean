@@ -1,6 +1,6 @@
-# 非零转数的长度极限与圆形收敛
+# 非零转数的精确长度与光滑圆形极限
 
-[长度定理](OneTurnFlow/Asymptotic.lean) · [形状定理](OneTurnFlow/Shape.lean) · [任意重数](OneTurnFlow/Slice.lean) · [自相似分类中的切片估计](../../SolitonClassification/Research/OneTurn/README.zh.md) · [返回长度专题](../../Topics.zh.md#长度增长)
+[主定理](OneTurnFlow/RoundTheorem.lean) · [固定圆参数](OneTurnFlow/FixedCircle.lean) · [长度与衰减](OneTurnFlow/Asymptotic.lean) · [光滑收敛判据](../Research/Smoothing/README.zh.md) · [自相似分类中的切片估计](../../SolitonClassification/Research/OneTurn/README.zh.md) · [返回长度专题](../../Topics.zh.md#长度增长)
 
 设 $X$ 为光滑的全时闭曲线自由弹性流，法向速度为 $-(k_{ss}+k^3/2)$。令
 
@@ -17,18 +17,35 @@ $$
 
 两种遍历方向都允许。一次绕行的长度系数为 $2^{1/4}2\pi$，两次绕行的系数为 $2^{1/4}4\pi$。转数为零时不能使用这个结论。
 
-## 曲线怎样趋于圆
+## 固定极限圆
 
-写 $S=\int k\,ds$，$a=|S|$。从固定的材料点出发，按弧长取参。令 $x=s_{\rm arc}/L\in[0,1]$，把平面视为复平面。比较
+把平面视为复平面。记 $S=\int k\,ds$，$a=|S|$，从固定的材料点出发按弧长取参，写 $Y_t(x)=X_t(Lx)/L$，$x\in\mathbb R$。记起点处的单位切向为 $T_t(0)$，取弧长参数的平移量
+
+$$
+\delta_t=-\frac{\arg T_t(0)}{S}.
+$$
+
+[主定理](OneTurnFlow/RoundTheorem.lean)给出每一个整数 $j\ge0$ 的一致收敛
+
+$$
+\sup_{x\in\mathbb R}
+\left|\partial_x^j\left(Y_t(x+\delta_t)+\frac{i}{S}e^{iSx}\right)\right|\to0.
+$$
+
+极限圆的圆心是原点，半径为 $1/a$，起点切向固定为 $1$。只需改变参数起点，无需对平面作平移或旋转。[固定参数的证明](OneTurnFlow/FixedCircle.lean)也核对了周期延拓和总转角的整数性。
+
+## 比较圆与任意重数
+
+保留原来的起点时，先在整个单位区间上比较
 
 $$
 Y_t(x)=\frac{X_t(Lx)}{L},\qquad
 R_t(x)=-\frac{i}{S}T_t(0)e^{iSx}.
 $$
 
-这里 $T_t(0)$ 是起点处的单位切向。$R_t$ 是以原点为圆心、半径 $1/a$ 的圆，起点相位由 $T_t(0)$ 决定。无需平移曲线。
+$R_t$ 是以原点为圆心、半径 $1/a$ 的圆，起点相位由 $T_t(0)$ 决定。无需平移曲线。
 
-[形状定理](OneTurnFlow/Shape.lean)证明 $Y_t-R_t$ 和它的一阶导数在整个区间上一致趋于零，二阶导数在 $L^2$ 中趋于零。弧长质心 $C$ 同时满足 $|C|/L\to0$。结论容许圆的起点相位随时间改变。
+[形状定理](OneTurnFlow/Shape.lean)证明 $Y_t-R_t$ 和它的一阶导数在整个区间上一致趋于零，二阶导数在 $L^2$ 中趋于零。弧长质心 $C$ 同时满足 $|C|/L\to0$。再用[高阶判据](../LengthGrowth/Smoothing/FrenetLimit.lean)和[曲率误差恒等式](OneTurnFlow/CircleFrame.lean)得到[任意阶收敛](OneTurnFlow/SmoothRound.lean)。
 
 这一部分有更一般的入口。记 $V=U-S^2$，只要 $V(t)\to0$ 即可。对任意非零转数 $n=S/(2\pi)$，只要某一时刻满足
 
@@ -36,7 +53,7 @@ $$
 V\le 8\pi+12\sqrt{1+16n^2},
 $$
 
-[任意重数定理](OneTurnFlow/Slice.lean)就给出同一种收敛。一次绕行可用上面的 $16\pi^2$ 能级放宽限制。
+[任意重数的能量衰减](OneTurnFlow/Slice.lean)就给出同样的光滑极限和长度系数。一次绕行可用上面的 $16\pi^2$ 能级放宽限制。
 
 ## 衰减有多快
 
@@ -72,4 +89,4 @@ $$
 
 - [长度核验](verification.json)包含首批 6 个模块，含当时的聚合入口。
 - [形状核验](shape-verification.json)覆盖 12 个新增模块和更新后的聚合入口。全部无警告编译，含依赖共 354 个模块。既有依赖按源码、编译对象与直接依赖的 SHA-256 核对后复用。
-- [公理检查](OneTurnFlow/ShapeAudit.lean)覆盖当前命名空间中的 171 个声明，包括 148 个定理。只允许 propext、Classical.choice 和 Quot.sound。
+- [光滑极限核验](round-verification.json)覆盖 5 个新增模块和当前聚合入口，均无警告。含依赖共 379 个模块。[公理检查](OneTurnFlow/RoundAudit.lean)覆盖当前命名空间中的 205 个声明，包括 174 个定理，只允许 propext、Classical.choice 和 Quot.sound。
