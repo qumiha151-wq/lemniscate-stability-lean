@@ -31,6 +31,6 @@
 | 两种极限形状 | [统一定理](LengthGrowth/Bernoulli/BernoulliFlow/TwoShapes.lean) · [证明与核验](LengthGrowth/Bernoulli/Orientation.zh.md) | 只需某一时刻 $U\le4\pi^2+74$。零转数下光滑收敛到固定双扭线，非零转数下光滑收敛到固定圆。两者都有精确长度系数。 |
 | 惯性矩与长度 | [等价判据](LengthGrowth/Bernoulli/BernoulliFlow/MomentGrowth.lean) · [双扭线比较公式与核验](LengthGrowth/Bernoulli/README.zh.md) | 适用于任意转数。由局部比较不等式推出的是充分条件，尚未据此确定整个吸引域。 |
 | 初始曲线简单的整体迁移 | [三阶位移](Migration/Migration/Drift/Theorem.lean) · [折返点估计](Migration/Migration/Density/Theorem.lean) · [位移界](Migration/Migration/Stress/Displacement.lean) | [自由流研究稿](Migration/Research/Simple/README.zh.md)与[正惩罚推广](PenalizedMigration/Research/Simple/README.zh.md)要求初始曲线无自交、相对间隔任意大。完整的非线性构造仍待核验。 |
-| 高应力解与无穷族 | [椭圆或直径](SolitonClassification/Research/Limits/README.zh.md) · [相位符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) | 已核验极限应力非零处的轨迹。具体闭合族的存在、轴比选择、[高应力下的分类](AnalyticApproach.zh.md)和[无穷多条质心逃逸曲线](CentroidEscape/Research/Analytic/RadialCentroid.md)仍需分别证明。 |
+| 高应力解与无穷族 | [椭圆或直径](SolitonClassification/Research/Limits/README.zh.md) · [相位符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) | 已核验极限应力非零处的轨迹及[闭合长度下界与取等条件](SolitonClassification/Research/Period/README.zh.md)。具体闭合族的存在、轴比选择、[高应力下的分类](AnalyticApproach.zh.md)和[无穷多条质心逃逸曲线](CentroidEscape/Research/Analytic/RadialCentroid.md)仍需分别证明。 |
 
 具体的高能形状清单、第三能级的数值和正维解族是否存在仍是研究问题。

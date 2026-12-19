@@ -1,6 +1,6 @@
 # 高应力下的椭圆与直径
 
-[Lean 结论](../../SolitonClassification/Limits/LimitShapes.lean) · [原研究稿第 2 节](../HighStress/EllipticLimits.tex) · [核验记录](verification.json) · [返回专题](../../../Topics.zh.md#自相似解的分类)
+[Lean 结论](../../SolitonClassification/Limits/LimitShapes.lean) · [闭合长度与取等条件](../Period/README.zh.md) · [原研究稿第 2 节](../HighStress/EllipticLimits.tex) · [核验记录](verification.json) · [返回专题](../../../Topics.zh.md#自相似解的分类)
 
 取任意一列非圆的闭合自相似浸入曲线。把相似中心放在原点，以弧长 $s$ 参数化。记单位切向和左法向为 $T,N$，有向曲率为 $k$。设膨胀率为 $a$、旋转率为 $b$，允许 $a^2+b^2=1$ 或 $a=1$。定义
 

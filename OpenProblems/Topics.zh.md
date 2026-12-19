@@ -55,7 +55,7 @@
 | 全局旋转率 | [中文说明](SolitonClassification/Research/Pitch/README.zh.md) · [六页证明](SolitonClassification/Research/Pitch/Pitch.tex) · [主定理](SolitonClassification/SolitonClassification/Pitch/Theorem.lean) |
 | 大应力下的旋转率衰减 | [中文说明](SolitonClassification/Research/Decay/README.zh.md) · [八页证明](SolitonClassification/Research/Decay/Decay.tex) · [主定理](SolitonClassification/SolitonClassification/Decay/Theorem.lean) |
 | 曲率、应力与最远距离 | [中文说明](SolitonClassification/Research/Radius/README.zh.md) · [七页证明](SolitonClassification/Research/Radius/Radius.tex) · [主定理](SolitonClassification/SolitonClassification/Radius/Theorem.lean) |
-| 高应力下的极限形状 | [中文说明](SolitonClassification/Research/Limits/README.zh.md) · [椭圆与直径定理](SolitonClassification/SolitonClassification/Limits/LimitShapes.lean) · [核验记录](SolitonClassification/Research/Limits/verification.json) |
+| 高应力下的极限形状 | [中文说明](SolitonClassification/Research/Limits/README.zh.md) · [椭圆与直径定理](SolitonClassification/SolitonClassification/Limits/LimitShapes.lean) · [长度下界与取等条件](SolitonClassification/Research/Period/README.zh.md) · [核验记录](SolitonClassification/Research/Limits/verification.json) |
 | 镜面对称性研究稿 | [研究稿](SolitonClassification/Research/HighStress/MultiplePass.md) · [中文说明](AnalyticApproach.zh.md) |
 | 旋转膨胀解研究稿 | [构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md) · [长度接近最短的范围](SolitonClassification/Research/HighStress/NearMinimumClassification.md) · [从负无穷远到正无穷远的 Lean 符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [旋转与最短长度合并稿](SolitonClassification/Research/HighStress/RotatingExpanders.tex) · [高应力三种形状合并稿](SolitonClassification/Research/HighStress/HighStressClassification.tex) |
 
