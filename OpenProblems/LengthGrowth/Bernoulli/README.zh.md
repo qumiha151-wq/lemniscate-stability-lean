@@ -1,6 +1,6 @@
 # 用惯性矩检验长度增长
 
-[低能量入口](Entry.zh.md) · [邻域内的耗散](Contraction.zh.md) · [主要判据](BernoulliFlow/MomentCriterion.lean) · [演化公式](BernoulliFlow/MomentLaw.lean) · [核验记录](verification.json) · [返回长度专题](../../Topics.zh.md#长度增长)
+[低能量入口](Entry.zh.md) · [邻域内的耗散](Contraction.zh.md) · [实际流的收缩](Evolution.zh.md) · [主要判据](BernoulliFlow/MomentCriterion.lean) · [演化公式](BernoulliFlow/MomentLaw.lean) · [核验记录](verification.json) · [返回长度专题](../../Topics.zh.md#长度增长)
 
 设一条闭浸入曲线沿自由弹性流作纯法向运动。每个时刻从位置中减去弧长质心，记所得向量为 $X$，弧长为 $s$，长度为 $L$，单位切向和法向为 $T,N$，有向曲率为 $k$。考虑
 

@@ -37,7 +37,7 @@ end Tube
 /-- The auxiliary function is constructed in the proof. Both curvature and its first
 two derivatives stay in the original arclength coordinate. -/
 theorem static_estimate {θ k v f : ℝ → ℝ} (a : ClosedAngle θ k) (j : Jet k v f)
-    {s : ℝ} (m : loss k s=gap k) (b : gap k ≤ 0.325^2) :
+    {s : ℝ} (m : loss k s=gap k) (b : gap k ≤ 0.32504^2) :
     ∃ w : ℝ → ℝ, Function.Periodic w tau ∧ av w=0 ∧
     (∀ t, HasDerivAt w (k t*(v t-D (t-s))) t) ∧
     0.029*gap k ≤ av (fun t =>

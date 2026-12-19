@@ -17,7 +17,7 @@
 
 - [谱定理](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean)
 - [原有 Lean 证明](../Lemniscate.lean)
-- [低能量与双扭线的曲率距离](LengthGrowth/Bernoulli/Entry.zh.md) · [曲率距离与耗散](LengthGrowth/Bernoulli/Contraction.zh.md)
+- [零转数与双扭线](LengthGrowth/Bernoulli/Evolution.zh.md) · [低能量入口](LengthGrowth/Bernoulli/Entry.zh.md) · [静态耗散](LengthGrowth/Bernoulli/Contraction.zh.md)
 - [一次覆盖的吸引域](LengthGrowth/Research/BernoulliBall/BernoulliBall.md)
 
 </details>

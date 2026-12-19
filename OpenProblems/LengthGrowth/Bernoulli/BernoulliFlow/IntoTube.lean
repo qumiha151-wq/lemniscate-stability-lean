@@ -41,7 +41,7 @@ theorem optimal (a : ClosedAngle θ k) (m : loss k s=gap k) :
     rw [av_shift p,c.x]
 
 def into (a : ClosedAngle θ k) (j : Jet k v f)
-    (m : loss k s=gap k) (b : gap k ≤ 0.325^2) : Tube where
+    (m : loss k s=gap k) (b : gap k ≤ 0.32504^2) : Tube where
   e := angleErr θ s
   h := curvErr k s
   y := fun t => v (t+s)-D t
@@ -56,11 +56,11 @@ def into (a : ClosedAngle θ k) (j : Jet k v f)
   zm := offset_m (optimal a m).hc
 
 theorem into_k (a : ClosedAngle θ k) (j : Jet k v f)
-    (m : loss k s=gap k) (b : gap k ≤ 0.325^2) (t : ℝ) :
+    (m : loss k s=gap k) (b : gap k ≤ 0.32504^2) (t : ℝ) :
     (into a j m b).k t=k (t+s) := by unfold Tube.k;dsimp only [into,curvErr];ring
 
 theorem into_F (a : ClosedAngle θ k) (j : Jet k v f)
-    (m : loss k s=gap k) (b : gap k ≤ 0.325^2) (t : ℝ) :
+    (m : loss k s=gap k) (b : gap k ≤ 0.32504^2) (t : ℝ) :
     (into a j m b).F t=f (t+s)+k (t+s)^3/2 := by
   rw [Tube.F,into_k];dsimp only [into];ring
 end Contraction

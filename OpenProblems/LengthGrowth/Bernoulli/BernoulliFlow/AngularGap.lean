@@ -19,7 +19,7 @@ open Entry
 theorem angular_step {x b d H R : ℝ}
     (m : 4*H^2-1.5*(x^2+b^2)+5*d^2 ≤ R^2)
     (s : |b| ≤ 0.59*d+0.001*R) (p : 1.18487*|x| ≤ 0.61*d+0.104*H+1.092*H^2)
-    (nh : 0≤H) (nr : 0≤R) (h : H ≤ R) (r : R ≤ 0.325) :
+    (nh : 0≤H) (nr : 0≤R) (h : H ≤ R) (r : R ≤ 0.32504) :
     H ≤ 0.51*R := by
   have u : 1.5*b^2 ≤ 1.05*d^2+0.000003*R^2 := by
     have i := pow_le_pow_left₀ (abs_nonneg _) s 2
@@ -40,11 +40,11 @@ theorem angular_step {x b d H R : ℝ}
   have i := v 0.293 (by linarith only [j,r])
   linarith only [m,u,i,sq_nonneg d,sq_nonneg R]
 
-theorem Deviation.improved {e h : ℝ → ℝ} (a : Deviation e h) (b : rms h ≤ 0.325) :
+theorem Deviation.improved {e h : ℝ → ℝ} (a : Deviation e h) (b : rms h ≤ 0.32504) :
     rms e ≤ 0.51*rms h :=
   angular_step a.mass a.amplitude a.projected (rn _) (rn _) a.gap b
 
-theorem Deviation.mean_estimate {e h : ℝ → ℝ} (a : Deviation e h) (b : rms h ≤ 0.325) :
+theorem Deviation.mean_estimate {e h : ℝ → ℝ} (a : Deviation e h) (b : rms h ≤ 0.32504) :
     |av (fun t => h t*K t)| ≤ 0.278*rms h := by
   have k := a.improved b
   linarith only [a.curve_mean,k,pow_le_pow_left₀ (rn _) k 2,

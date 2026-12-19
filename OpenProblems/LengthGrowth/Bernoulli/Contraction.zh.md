@@ -1,6 +1,6 @@
 # 双扭线附近的曲率耗散
 
-[主定理](BernoulliFlow/StaticEstimate.lean) · [低能量给出的入口](Entry.zh.md) · [核验记录](contraction-verification.json)
+[主定理](BernoulliFlow/StaticEstimate.lean) · [低能量给出的入口](Entry.zh.md) · [实际流的收缩](Evolution.zh.md) · [核验记录](contraction-verification.json)
 
 ## 能得到什么
 
@@ -10,7 +10,7 @@ $$
 D=\min_a\langle(k(x)-K(x-a))^2\rangle .
 $$
 
-对**任意**取得最小值的 $a$，写 $h(x)=k(x)-K(x-a)$。若 $D\le 0.325^2$，则存在均值为零的周期函数 $w$ 满足
+对**任意**取得最小值的 $a$，写 $h(x)=k(x)-K(x-a)$。若 $D\le 0.32504^2$，则存在均值为零的周期函数 $w$ 满足
 
 $$
 w'=kh',\qquad
@@ -19,7 +19,7 @@ $$
 
 Lean 定理名为 `BernoulliFlow.Contraction.static_estimate`。无需小的逐点曲率界、导数上界或对称性。仅要求存在周期切角，满足闭合条件 $\langle\cos\theta\rangle=\langle\sin\theta\rangle=0$，且 $\theta'=k$。[入口定理](BernoulliFlow/StaticEstimate.lean)给出 $4\pi^2\langle k^2\rangle\le 4\pi^2+74$ 时 $D<0.299^2$。
 
-这是单个时刻的估计。要推出流的收敛，还需沿时间验证距离的变化公式和极限过程。这里的常数足以提供严格耗散，无需使用早期稿件里更大的衰减常数。
+将半径从 $0.325$ 扩大到 $0.32504$，可以在初值落于原闭球边界时使用连续性。这里的常数足以提供严格耗散，无需使用早期稿件里更大的衰减常数。
 
 ## 证明中的三个步骤
 
@@ -36,4 +36,4 @@ $$
 
 ## 核验
 
-在本目录用 Lean 4.33.1 运行 `lake build BernoulliFlow`。本次独立编译了 34 个证明模块、[公理检查](BernoulliFlow/ContractionAudit.lean)和项目入口，均无警告。依赖图含 424 个模块，复用项核对了源码、编译对象和直接依赖的 SHA-256。新增命名空间含 698 个声明，其中有 454 个定理。公理限于 `propext`、`Classical.choice` 和 `Quot.sound`。
+在本目录用 Lean 4.33.1 运行 `lake build BernoulliFlow`。本次独立编译了 34 个证明模块、[公理检查](BernoulliFlow/ContractionAudit.lean)和项目入口，均无警告。合并后的依赖图含 478 个模块，复用项核对了源码、编译对象和直接依赖的 SHA-256。新增命名空间含 698 个声明，其中有 454 个定理。公理限于 `propext`、`Classical.choice` 和 `Quot.sound`。

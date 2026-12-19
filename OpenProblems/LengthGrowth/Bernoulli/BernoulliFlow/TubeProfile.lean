@@ -24,7 +24,7 @@ structure Tube where
   g : ℝ → ℝ
   z : ℝ → ℝ
   dev : Deviation e h
-  cap : rms h ≤ 0.325
+  cap : rms h ≤ 0.32504
   jet : Jet h y g
   zp : Function.Periodic z tau
   zd : ∀ x, HasDerivAt z (D x*h x) x
