@@ -46,7 +46,7 @@ theorem Price.bound (s : Price k w d) (ck : Continuous k)
     mul_le_mul_of_nonneg_left s.cost hn]
 
 theorem Units.heavy (h : Units k A t u z Y Q) (f : Control k l d) (p : Lifted θ k 1)
-    (j : Jet k v A) (b : ball k A) (cap : t ≤ 2) (dl : 0 < d)
+    (j : Jet k v A) (b : near k A) (cap : t ≤ 2) (dl : 0 < d)
     (hu : 1 < U) (hc : 0 ≤ c) (hn : 0 ≤ H) (top : U*H ≤ 1.09*c)
     (hit : H*(1-(1+d)^2/4) < d) :
     fixedCost d H U c*u^2+massCost U c*u*z ≤ 1+(U^2-1)*Y := by

@@ -81,10 +81,10 @@ theorem Units.cubic_bound (h : Units k A t u z Y Q) (j : Jet k v A)
     congrArg (fun a : ℝ => (2*r^2+1)*t^3*a) h.inv]
 
 theorem Units.force (h : Units k A t u z Y Q) (j : Jet k v A)
-    (m : av k=1) (f : Control k l d) (b : ball k A)
+    (m : av k=1) (f : Control k l d) (b : near k A)
     (hl : 0 ≤ L) (ha : 0 < α) (r : ℝ) (hs : 0 < s) :
     4*r*(1-Y)-2*r^2*(u+z)-u-9*d^2/α*Y+L*Y+(L*R d-α)*Q ≤
-      (1+2*L*z+L^2*Y+s^2)/(2*s) := by
+      (1+2*L*z+L^2*Y+1.002*s^2)/(2*s) := by
   have a := h.cubic_bound j m f r ha
   have y := f.mixed j b m h.ht h.norm hl hs
   rw [h.mass,h.bend,h.deriv] at y

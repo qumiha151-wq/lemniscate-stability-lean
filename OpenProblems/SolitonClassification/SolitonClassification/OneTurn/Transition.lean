@@ -77,18 +77,18 @@ theorem Control.transition (f : Control k l d) (j : Jet k v A)
     (J_inside i e cq (error_p j.pk pw U c) (error_nn k w U c))
     (f.compare j i e p) (p.deriv_nn j) (av_nn (error_nn k w U c))))
 
-def priceFloor (d H U c : ℝ) := (2*c*1.09*H-U*H^2)^2*R d/158
+def priceFloor (d H U c : ℝ) := (2*c*1.09*H-U*H^2)^2*R d/159
 
-theorem transition_algebra {B Q N : ℝ} (rn : 0 ≤ R d) (bn : 0 ≤ B) (hq : R d*Q ≤ 4)
-    (k : (N/tau)^2 ≤ B*Q) : N^2*R d/158 ≤ B := by
+theorem transition_algebra {B Q N : ℝ} (rn : 0 ≤ R d) (bn : 0 ≤ B) (hq : R d*Q ≤ 4.008)
+    (k : (N/tau)^2 ≤ B*Q) : N^2*R d/159 ≤ B := by
   rw [div_pow,div_le_iff₀ (sq_pos_of_pos tp)] at k
   have i := mul_le_mul_of_nonneg_right k rn
-  have y : 4*tau^2 ≤ 158 := by nlinarith only [pow_le_pow_left₀ tp.le tu 2]
+  have y : 4.008*tau^2 ≤ 159 := by nlinarith only [pow_le_pow_left₀ tp.le tu 2]
   have p := mul_le_mul_of_nonneg_left hq (show 0 ≤ B*tau^2 by positivity)
   linarith only [i,p,mul_le_mul_of_nonneg_right y bn]
 
 theorem Control.floor (f : Control k l d) (u : Lifted θ k 1) (j : Jet k v A)
-    (p : rms k ≤ 2) (dl : 0 < d) (q : R d*av (slopeMass k A) ≤ 4)
+    (p : rms k ≤ 2) (dl : 0 < d) (q : R d*av (slopeMass k A) ≤ 4.008)
     (hc : 0 ≤ c) (hn : 0 ≤ H) (top : U*H ≤ 1.09*c)
     (hit : H*(1-(1+d)^2/4) < d) :
     ∃ w,Price k w d ∧ priceFloor d H U c ≤ av (errorSq k w U c) := by

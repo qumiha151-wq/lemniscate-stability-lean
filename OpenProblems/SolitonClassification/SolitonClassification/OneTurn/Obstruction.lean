@@ -16,7 +16,7 @@ open Minimum
 variable {d D t u z Y Q L α r s x H U c : ℝ} {k v A θ : ℝ → ℝ}
 
 def bonus (D L α : ℝ) := (4/27)*(L*R D-α)
-def offset (D r s : ℝ) := D^2*(4*r-(1+s^2)/(2*s))
+def offset (D r s : ℝ) := D^2*(4*r-(1+1.002*s^2)/(2*s))
 def uCost (D r : ℝ) := D^2*(1+2*r^2)
 def yGain (D L α r s x : ℝ) :=
   D^2*(L-9*D^2/α-4*r-L^2/(2*s))+3*bonus D L α*x^2
@@ -26,7 +26,7 @@ theorem affine_algebra (dn : 0 ≤ d) (q : 0 ≤ Q) (y : 0 ≤ Y)
     (h : d ≤ D) (hl : 0 ≤ L) (ha : 0 < α)
     (r₁ : 0 ≤ bonus D L α)
     (f : 4*r*(1-Y)-2*r^2*(u+z)-u-9*d^2/α*Y+L*Y+(L*R d-α)*Q ≤
-      (1+2*L*z+L^2*Y+s^2)/(2*s))
+      (1+2*L*z+L^2*Y+1.002*s^2)/(2*s))
     (a : 4*(3*x^2*Y-2*x^3*z) ≤ 27*d^2*Q) :
     offset D r s-uCost D r*u+yGain D L α r s x*Y-zCost D L α r s x*z ≤ 0 := by
   have e := pow_le_pow_left₀ dn h 2
@@ -35,7 +35,7 @@ theorem affine_algebra (dn : 0 ≤ d) (q : 0 ≤ Q) (y : 0 ≤ Y)
   have h3 := mul_le_mul_of_nonneg_right e (show 0 ≤ 27*Q by positivity)
   have r₂ : 0 ≤ L*R D-α := by unfold bonus at r₁;linarith only [r₁]
   have i : 4*r*(1-Y)-2*r^2*(u+z)-u-9*D^2/α*Y+L*Y+(L*R D-α)*Q ≤
-      (1+2*L*z+L^2*Y+s^2)/(2*s) := by
+      (1+2*L*z+L^2*Y+1.002*s^2)/(2*s) := by
     unfold R at f ⊢
     simp only [div_eq_mul_inv] at f h1 ⊢
     linarith only [f,h1,h2]
@@ -65,7 +65,7 @@ structure Obstruction (d u z Y : ℝ) : Prop where
       (fixedCost d H U c+massCost U c*d)/4-1 ≤ (U^2-1)*Y
 
 theorem Units.obstruction {l : ℝ} (h : Units k A t u z Y Q) (p : Lifted θ k 1)
-    (j : Jet k v A) (b : ball k A) (f : Control k l d)
+    (j : Jet k v A) (b : near k A) (f : Control k l d)
     (cap : t ≤ 2) (upp : u ≤ 0.592) : Obstruction d u z Y := by
   have low : 1/2 ≤ u := by
     apply le_of_mul_le_mul_right _ h.ht

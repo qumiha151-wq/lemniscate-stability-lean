@@ -15,11 +15,11 @@ namespace ClosedSimilarity.OneTurn
 
 open Minimum
 
-/-- No curvature jet with one turn in the full proposed gap can have
-nonpositive dissipation, even without a pointwise similarity law. -/
-theorem exclude_band {θ k v A : ℝ → ℝ} (p : Lifted θ k 1) (j : Jet k v A)
+/-- No curvature jet with one turn in the full proposed gap can meet
+the relaxed force bound. No pointwise similarity law is assumed. -/
+theorem exclude_near {θ k v A : ℝ → ℝ} (p : Lifted θ k 1) (j : Jet k v A)
     (lo : 36*π ≤ tau^2*rms k^2) (hi : tau^2*rms k^2 ≤ 16*π^2) :
-    ¬ ball k A := by
+    ¬ near k A := by
   have eq : tau^2=4*π^2 := by unfold tau;ring
   have a : 18 ≤ tau*rms k^2 := by
     apply le_of_mul_le_mul_left _ tp
@@ -39,13 +39,23 @@ theorem exclude_band {θ k v A : ℝ → ℝ} (p : Lifted θ k 1) (j : Jet k v A
   obtain ⟨l,d,f⟩ := control j.ck (mean_one p j.ck)
   exact fun w => impossible (h.obstruction p j w f ub up)
 
+theorem exclude_band {θ k v A : ℝ → ℝ} (p : Lifted θ k 1) (j : Jet k v A)
+    (lo : 36*π ≤ tau^2*rms k^2) (hi : tau^2*rms k^2 ≤ 16*π^2) :
+    ¬ ball k A :=
+  fun w => exclude_near p j lo hi (near_of_ball w)
+
+theorem exclude_near_signed {θ k v A : ℝ → ℝ} {n : ℝ} (hn : n=1 ∨ n= -1)
+    (p : Lifted θ k n) (j : Jet k v A) (lo : 36*π ≤ tau^2*rms k^2)
+    (hi : tau^2*rms k^2 ≤ 16*π^2) : ¬ near k A := by
+  rcases hn with rfl|rfl
+  · exact exclude_near p j lo hi
+  exact fun w => exclude_near (Minimum.reverse p) j.flip (by rwa [flip_rms]) (by rwa [flip_rms])
+    (near_flip w)
+
 theorem exclude_signed {θ k v A : ℝ → ℝ} {n : ℝ} (hn : n=1 ∨ n= -1)
     (p : Lifted θ k n) (j : Jet k v A) (lo : 36*π ≤ tau^2*rms k^2)
-    (hi : tau^2*rms k^2 ≤ 16*π^2) : ¬ ball k A := by
-  rcases hn with rfl|rfl
-  · exact exclude_band p j lo hi
-  exact fun w => exclude_band (Minimum.reverse p) j.flip (by rwa [flip_rms]) (by rwa [flip_rms])
-    (flip_ball w)
+    (hi : tau^2*rms k^2 ≤ 16*π^2) : ¬ ball k A :=
+  fun w => exclude_near_signed hn p j lo hi (near_of_ball w)
 
 open Physical
 
@@ -139,7 +149,9 @@ theorem rigid (C : ClosedUnitFrenetCurve) (cap : C.period*bending C ≤ 16*π^2)
 
 end ClosedSimilarity.OneTurn
 
+#print axioms ClosedSimilarity.OneTurn.exclude_near
 #print axioms ClosedSimilarity.OneTurn.exclude_band
+#print axioms ClosedSimilarity.OneTurn.exclude_near_signed
 #print axioms ClosedSimilarity.OneTurn.exclude_signed
 #print axioms ClosedSimilarity.OneTurn.one_turn_round
 #print axioms ClosedSimilarity.OneTurn.maximal_winding

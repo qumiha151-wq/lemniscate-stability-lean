@@ -19,6 +19,14 @@ $$
 
 这个不等式适用于一般闭曲线。自相似解的[平衡恒等式](../../SolitonClassification/Turning/Balance.lean)迫使两边相等，因此曲率只能是常数。
 
+在 $36\pi\le U\le16\pi^2$ 且转数为 $\pm1$ 时，还能给出[统一耗散下界](../../SolitonClassification/OneTurn/Uniform.lean)。令
+
+$
+\mathcal D=L^4\left(2L\int F^2\,ds-\int k^2\,ds\int kF\,ds\right).
+$
+
+则 $\mathcal D>U^3/4000$。如果只知道耗散为正，仍可能出现能量下降得太慢、长期停留在这个区间的情况。统一下界正是研究一般曲线演化所需要的额外信息。
+
 ## 证明的三个关键步骤
 
 1. **检验反向曲率。** 把总转数调成 $1$，取 $v=\max(-k,0)$。在每个反向弧段上先把 Nash 不等式写成局部积分的线性不等式，再借助原函数的最大值拼接。零点聚集时也成立。[拼接](../../SolitonClassification/OneTurn/Excursion.lean) · [积分换元](../../SolitonClassification/OneTurn/Peak.lean) · [全周期估计](../../SolitonClassification/OneTurn/LobeBounds.lean)
@@ -29,4 +37,4 @@ $$
 
 在 [SolitonClassification 项目](../../)中使用固定的 Lean 4.33.1 和 mathlib 版本，运行 `lake build SolitonClassification.OneTurn.TurnAudit`。主结论可直接查看 [Rigidity](../../SolitonClassification/OneTurn/Rigidity.lean) 与 [DoubleCircle](../../SolitonClassification/OneTurn/DoubleCircle.lean) 中的 `rigid`、`strict_loss`、`nonzero_turn` 和 `third_level_reduction`。
 
-本次对新增的 16 个模块逐一编译，均无警告。总依赖图含 554 个模块。已有依赖按源文件、编译对象和直接依赖的 SHA-256 复用。[公理检查](../../SolitonClassification/OneTurn/TurnAudit.lean)覆盖新命名空间的 372 个声明，其中 278 个是定理。允许的公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。
+新版 17 个模块均已编译通过，无警告。总依赖图含 555 个模块。已有依赖按源文件、编译对象和直接依赖的 SHA-256 复用。[公理检查](../../SolitonClassification/OneTurn/TurnAudit.lean)覆盖新命名空间的 385 个声明，其中 290 个是定理。允许的公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。

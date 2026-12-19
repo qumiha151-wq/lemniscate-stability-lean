@@ -19,15 +19,50 @@ variable {d l t L s : ℝ} {k v A w : ℝ → ℝ}
 def test (k A w : ℝ → ℝ) :=
   4*av (fun r => w r*force k A r)-rms k^2*av (fun r => w r*k r)
 
-theorem young (j : Jet k v A) (b : ball k A) (cw : Continuous w)
+/-- Allow a fixed 0.2 percent slack in the squared force norm. This
+converts the strict sign into a uniform bound on the whole energy band. -/
+def near (k A : ℝ → ℝ) :=
+  8000*(rms (force k A)^2-rms k^2/2*av (fun t => k t*force k A t)) ≤ (rms k^2)^3
+
+theorem near_of_ball (h : ball k A) : near k A := by
+  unfold ball at h
+  unfold near
+  linarith only [h,pow_nonneg (sq_nonneg (rms k)) 3]
+
+theorem near_flip (h : near k A) : near (fun r => -k r) (fun r => -A r) := by
+  have q : force (fun r => -k r) (fun r => -A r)=fun r => -force k A r := by
+    funext t;unfold force;ring
+  simpa only [near,q,flip_rms,neg_mul_neg] using h
+
+theorem relaxed_dual (j : Jet k v A) (h : near k A) (cw : Continuous w) :
+    test k A w ^ 2 ≤ 1.002*(rms k^2)^3*rms w^2 := by
+  let E := rms k^2
+  let G (t : ℝ) := 4*force k A t-E*k t
+  have ck := j.ck
+  have cf := force_c ck j.ca
+  have cg : Continuous G := by unfold G;fun_prop
+  have m : rms G^2 ≤ 1.002*E^3 := by
+    have e (t : ℝ) : G t^2=16*force k A t^2-8*E*(k t*force k A t)+E^2*k t^2 := by
+      unfold G;ring
+    rw [rsq,av_eq e,av_add (by fun_prop) (by fun_prop),av_sub (by fun_prop) (by fun_prop),
+        av_sm,av_sm,av_sm,←rsq,←rsq]
+    unfold E;unfold near at h
+    linarith only [h]
+  have y := av_cs cg cw
+  rw [←rsq,←rsq] at y
+  have e (t : ℝ) : G t*w t=4*(w t*force k A t)-E*(w t*k t) := by unfold G;ring
+  rw [av_eq e,av_sub (by fun_prop) (by fun_prop),av_sm,av_sm] at y
+  exact y.trans (mul_le_mul_of_nonneg_right m (sq_nonneg _))
+
+theorem young (j : Jet k v A) (b : near k A) (cw : Continuous w)
     (ht : 0 < rms k) (s : ℝ) :
-    2*s*test k A w ≤ s^2*rms k^4+rms k^2*av (fun r => w r^2) := by
-  have z := dual_ball j.ck j.ca cw b
+    2*s*test k A w ≤ 1.002*s^2*rms k^4+rms k^2*av (fun r => w r^2) := by
+  have z := relaxed_dual j b cw
   rw [rsq w] at z
   apply le_of_mul_le_mul_left _ (pow_pos ht 4)
-  unfold test
+  unfold test at z ⊢
   have u := sq_nonneg (4*av (fun r => w r*force k A r)
-    -rms k^2*av (fun r => w r*k r)-s*rms k^4)
+    -rms k^2*av (fun r => w r*k r)-1.002*s*rms k^4)
   linarith only [z,u]
 
 theorem Control.dip_test (f : Control k l d) (j : Jet k v A) :
@@ -47,9 +82,9 @@ theorem Control.dip_test (f : Control k l d) (j : Jet k v A) :
   rw [test,av_eq i,av_sub (slopeMass_c j) (by fun_prop),av_sm,av_eq u,av_neg,R]
   linarith only [f.fourth j]
 
-theorem Control.q_bound (f : Control k l d) (j : Jet k v A) (b : ball k A)
+theorem Control.q_bound (f : Control k l d) (j : Jet k v A) (b : near k A)
     (ht : 0 < rms k) (cap : rms k ≤ 2) :
-    R d*av (slopeMass k A) ≤ 4 := by
+    R d*av (slopeMass k A) ≤ 4.008 := by
   have u := young j b (dip_c j.ck) ht (1/2)
   linarith only [f.dip_test j,u,pow_le_pow_left₀ ht.le cap 4]
 
@@ -71,12 +106,12 @@ theorem linear_test (j : Jet k v A) (m : av k=1) (t L : ℝ) :
   rw [test,test,p _ cf,p _ ck,m,mean]
   ring
 
-theorem Control.mixed (f : Control k l d) (j : Jet k v A) (b : ball k A)
+theorem Control.mixed (f : Control k l d) (j : Jet k v A) (b : near k A)
     (m : av k=1) (ht : 0 < t) (e : rms k=t)
     (hl : 0 ≤ L) (hs : 0 < s) :
     2*s*(t*(2*av (fun r => k r^3)-t^2)+
       L*(R d*av (slopeMass k A)+t^2*av (fun r => dip k r^2))) ≤
-      s^2*t^4+t^2*(t^2+2*t*L*av (dip k)+L^2*av (fun r => dip k r^2)) := by
+      1.002*s^2*t^4+t^2*(t^2+2*t*L*av (dip k)+L^2*av (fun r => dip k r^2)) := by
   have cd := dip_c j.ck
   have w : Continuous (fun r => t+L*dip k r) := by fun_prop
   have y := young j b w (e.symm ▸ ht) s
@@ -129,6 +164,9 @@ theorem Control.negative_cubic {α : ℝ} (f : Control k l d) (j : Jet k v A)
 
 end ClosedSimilarity.OneTurn
 
+#print axioms ClosedSimilarity.OneTurn.near_of_ball
+#print axioms ClosedSimilarity.OneTurn.near_flip
+#print axioms ClosedSimilarity.OneTurn.relaxed_dual
 #print axioms ClosedSimilarity.OneTurn.young
 #print axioms ClosedSimilarity.OneTurn.Control.q_bound
 #print axioms ClosedSimilarity.OneTurn.Control.mixed

@@ -1,4 +1,5 @@
 import SolitonClassification.OneTurn.DoubleCircle
+import SolitonClassification.OneTurn.Uniform
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command in

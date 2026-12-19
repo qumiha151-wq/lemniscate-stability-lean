@@ -12,7 +12,13 @@ $$
 
 In particular the only nonzero-turn similarities in this closed sublevel are the once and twice covered circles. Indeed, for a similarity with arbitrary rotation, translation and dilation rate $a$, the [balance identities](../../SolitonClassification/Turning/Balance.lean) give $\int kF=a\ell$ and $\int F^2=(a/2)\int k^2$.
 
-By Cauchy–Schwarz the turning number has absolute value at most two. Equality already forces constant curvature and two traversals. Reflect to reduce the other case to turning number one. The [earlier one-turn estimate](../../SolitonClassification/Minimum/Physical.lean) proves strictness through $4\pi^2+74>36\pi$. It remains to exclude failure of the strict inequality in $36\pi\le U\le16\pi^2$.
+By Cauchy–Schwarz the turning number has absolute value at most two. Equality already forces constant curvature and two traversals. Reflect to reduce the other case to turning number one. The [earlier one-turn estimate](../../SolitonClassification/Minimum/Physical.lean) proves strictness through $4\pi^2+74>36\pi$. On the remaining band $36\pi\le U\le16\pi^2$ we will prove a [uniform strengthening](../../SolitonClassification/OneTurn/Uniform.lean) for either sign of one turn. Define
+
+$
+\mathcal D=\ell^4\left(2\ell\int F^2-\int k^2\int kF\right).
+$
+
+Then $\mathcal D>U^3/4000$. In particular $\mathcal D/2>(2\pi)^4(U-4\pi^2)/1000$ since $8P^2(U-P)\le U^3$ for $P=4\pi^2$ and $U\ge2P$. This follows by factoring the difference as $(U-2P)(U^2+2PU-4P^2)$.
 
 ## 1. Keep the sign opposite to the total turn
 
@@ -23,10 +29,10 @@ t^2=\langle k^2\rangle,\quad u=1/t,\quad
 G=4F-t^2k,\qquad t>0 .
 $$
 
-The energy range gives $1/2\le u\le0.592$. Failure of the strict inequality gives $\langle G^2\rangle\le t^6$ by expansion. Hence for every continuous test $w$ and real $s$,
+The energy range gives $1/2\le u\le0.592$. Suppose $4000\mathcal D\le U^3$. Since $U=(2\pi)^2t^2$ and $\mathcal D=2(2\pi)^6(\langle F^2\rangle-t^2\langle kF\rangle/2)$, expansion gives $\langle G^2\rangle\le1.002\,t^6$. Hence for every continuous test $w$ and real $s$,
 
 $$
-2s\langle Gw\rangle\le s^2t^4+t^2\langle w^2\rangle . \tag{1}
+2s\langle Gw\rangle\le 1.002s^2t^4+t^2\langle w^2\rangle . \tag{1}
 $$
 
 Set $v=(-k)_+$, $h=k_+$, and define
@@ -93,7 +99,7 @@ Also $w\ge1.09$ on the chosen arc. The conclusions about $d$ and $R$ hold trivia
 
 ## 4. Force and the cost of changing sign
 
-Equation (3) gives $\langle Gv\rangle\ge Rq+t^2y$. Test (1) first with $v$ and $s=1/2$, then with $t+Lv$ and arbitrary $s>0$. The first test gives $Rq\le t^4/4\le4$. For the second use
+Equation (3) gives $\langle Gv\rangle\ge Rq+t^2y$. Test (1) first with $v$ and $s=1/2$, then with $t+Lv$ and arbitrary $s>0$. The first test gives $Rq\le1.002t^4/4\le4.008$. For the second use
 
 $$
 \langle h^3\rangle\ge 2rt(t^2-y)-r^2t^2(1+D),\quad
@@ -104,7 +110,7 @@ The first follows by integrating $h(h-rt)^2$. The second follows by Cauchy–Sch
 
 $$
 4r(1-Y)-2r^2(u+z)-u+(L-9d^2/\alpha)Y+(LR-\alpha)Q
-\le\frac{1+2Lz+L^2Y+s^2}{2s}. \tag{4}
+\le\frac{1+2Lz+L^2Y+1.002s^2}{2s}. \tag{4}
 $$
 
 Use $P$ for the coefficient called *U* in the Lean test parameters. For the small-mass regime, integrate $(t-ch-Pv)^2\ge0$ to get
@@ -113,10 +119,10 @@ $$
 (P^2-c^2)Y\ge 2cu+2(P+c)z-1-c^2. \tag{5}
 $$
 
-For larger masses, let $H>0$ satisfy $H(1-(1+d)^2/4)<d$. The chosen arc reaches height $H$ because its relative length is at most $1-(1+D)^2/4$, by Cauchy–Schwarz on $h$ off the arc. Suppose $P>1$ and $PH\le1.09c$. Apply (2) with $\psi(x)=(1.09c-Px)_+$ up to a peak. On the arc, $\psi(v)\le |h+Pv-cw|$. Using $Rq\le4$ and $16\pi^2<158$ gives
+For larger masses, let $H>0$ satisfy $H(1-(1+d)^2/4)<d$. The chosen arc reaches height $H$ because its relative length is at most $1-(1+D)^2/4$, by Cauchy–Schwarz on $h$ off the arc. Suppose $P>1$ and $PH\le1.09c$. Apply (2) with $\psi(x)=(1.09c-Px)_+$ up to a peak. On the arc, $\psi(v)\le |h+Pv-cw|$. Using $Rq\le4.008$ and $4.008(2\pi)^2<159$ gives
 
 $$
-\langle(h+Pv-cw)^2\rangle\ge S=\frac{(2c\cdot1.09H-PH^2)^2 R}{158}.
+\langle(h+Pv-cw)^2\rangle\ge S=\frac{(2c\cdot1.09H-PH^2)^2 R}{159}.
 $$
 
 Expanding the square and using Section 3 gives $1+(P^2-1)Y\ge au^2+buz$ with
