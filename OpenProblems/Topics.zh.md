@@ -122,6 +122,7 @@
 - [旋转轮廓](LengthGrowth/Research/RotatingFront/RotatingFront.md)
 - [零转数的闭合演化](LengthGrowth/Research/RotatingFront/LogarithmicClosedFlow.md)
 - [两个端点的增长定理](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)
+- [从能量界到光滑收敛](LengthGrowth/Research/Smoothing/README.zh.md) · [任意阶估计](LengthGrowth/LengthGrowth/Smoothing/BarrierControl.lean)
 - [二重圆能级以内的非零转数流](LengthGrowth/OneTurn/README.zh.md) · [精确系数](LengthGrowth/OneTurn/OneTurnFlow/Asymptotic.lean) · [圆形收敛](LengthGrowth/OneTurn/OneTurnFlow/Shape.lean)
 - [精确长度系数的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashSharp.lean)
 - [高频极限中的实际长度](LengthGrowth/Research/LongChords/LengthRecovery.md)

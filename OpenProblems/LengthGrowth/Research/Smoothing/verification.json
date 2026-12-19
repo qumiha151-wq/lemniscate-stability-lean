@@ -1,0 +1,210 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 183,
+  "compiled": [
+    {
+      "module": "LengthGrowth.Smoothing.ArclengthJets",
+      "source_sha256": "cf997bc7b956f2ec27da1a7ef29f07adb114d7c09a3c1c9ab9d0f92c4b46eeef",
+      "direct_project_imports": {
+        "LengthGrowth.ActualFlow.ForceMaterialEquation": "66efd4c67829941a250479bf2917ee4aecd53f54d58f71f5c153776f1e4ae999",
+        "LengthGrowth.ActualFlow.NashSharp": "782a8d7d0e868fe239e360c9d8f0067c4f6e9fab730baa1c23bac0d71f21ef75"
+      },
+      "log": "'LengthGrowth.Smoothing.K_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.A_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6928670c513c0afb217db1ea3f4a3e90d5754fc2457d5321743b64502a38fe83",
+      "seconds": 14.36
+    },
+    {
+      "module": "LengthGrowth.Smoothing.MeanControl",
+      "source_sha256": "3a96b256b9794463c9018c6fc3fb7d6b1539908382e03bfc172c20a85ca0ac63",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.ArclengthJets": "6928670c513c0afb217db1ea3f4a3e90d5754fc2457d5321743b64502a38fe83"
+      },
+      "log": "'LengthGrowth.Smoothing.log_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.sq_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5774baffbaa816fc2ba6ff6645ae4a41ed5c6bc9a87f87d97219cc78de5c4113",
+      "seconds": 14.25
+    },
+    {
+      "module": "LengthGrowth.Smoothing.Interpolation",
+      "source_sha256": "3502b3d840367e0b564e9a84f0a3ddcf6601e884233250d70d46f6a577bfd8a5",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.MeanControl": "5774baffbaa816fc2ba6ff6645ae4a41ed5c6bc9a87f87d97219cc78de5c4113"
+      },
+      "log": "'LengthGrowth.Smoothing.make_scale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "bf4b78aee48ec31141c1b294e8aea14f90a62461485941cb55db0cb8aa1bb962",
+      "seconds": 13.92
+    },
+    {
+      "module": "LengthGrowth.Smoothing.Pointwise",
+      "source_sha256": "96e33b91c168acd7c502ace19ad8f74c89cc8aa01df965609d1a6f158f5dbdc1",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.Interpolation": "bf4b78aee48ec31141c1b294e8aea14f90a62461485941cb55db0cb8aa1bb962"
+      },
+      "log": "'LengthGrowth.Smoothing.Scale.point' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d056a276ce147e93fd43d31a8b13220e44b8ff6151279a3e6342583769627d3d",
+      "seconds": 13.88
+    },
+    {
+      "module": "LengthGrowth.Smoothing.Forms",
+      "source_sha256": "db254277db6f4a0a1dfc6ec51f57efc2a0afeeb255f975b4dece4b883ffdc0d3",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.Pointwise": "d056a276ce147e93fd43d31a8b13220e44b8ff6151279a3e6342583769627d3d"
+      },
+      "log": "'LengthGrowth.Smoothing.Form.differentiate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fdf970ac69a12d1da049c5af6ddd91ea8c9a8627ef7f841f6b5bee09d0ed48c7",
+      "seconds": 13.39
+    },
+    {
+      "module": "LengthGrowth.Smoothing.FormBounds",
+      "source_sha256": "f41374b5c497fdfbf0be52390b879c6d295d65b146e0c250a004f382e40faaaf",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.Forms": "fdf970ac69a12d1da049c5af6ddd91ea8c9a8627ef7f841f6b5bee09d0ed48c7"
+      },
+      "log": "'LengthGrowth.Smoothing.Form.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c3b4fa39529668e7bba513e109132634ef5dd14864d5bd49e4060680781255a8",
+      "seconds": 13.75
+    },
+    {
+      "module": "LengthGrowth.Smoothing.Remainder",
+      "source_sha256": "298fff3ff0c11d4afa4c4045788732f6745686a466f7e04525d916fa6f5178ec",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.FormBounds": "c3b4fa39529668e7bba513e109132634ef5dd14864d5bd49e4060680781255a8"
+      },
+      "log": "'LengthGrowth.Smoothing.remainder_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.rate_base' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b419405a852f4302c4fa8c765f95696d2a196c95fd95713ea3f4850a8e4ea851",
+      "seconds": 13.42
+    },
+    {
+      "module": "LengthGrowth.Smoothing.JetEvolution",
+      "source_sha256": "f65d61bfb5414d15958d3297ba9e43ce4e15b6613efe991cdd902ed3ea4ca9ac",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.Remainder": "b419405a852f4302c4fa8c765f95696d2a196c95fd95713ea3f4850a8e4ea851"
+      },
+      "log": "'LengthGrowth.Smoothing.jet_time' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.mass_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f4426ca8e1ea8735c00e30773879ed8512d57437285983ac09ba943ec85bfe2e",
+      "seconds": 13.55
+    },
+    {
+      "module": "LengthGrowth.Smoothing.UnitRates",
+      "source_sha256": "a16d1e72a74af266045892675fc7871c2b17d67d9ff0eacae62420439fec403a",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.JetEvolution": "f4426ca8e1ea8735c00e30773879ed8512d57437285983ac09ba943ec85bfe2e"
+      },
+      "log": "'LengthGrowth.Smoothing.rate_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.W_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "276321eb434a0fae74bf53641af73f12bbaa2e775b919d804fa6c4896ed59168",
+      "seconds": 13.91
+    },
+    {
+      "module": "LengthGrowth.Smoothing.EnergyBalance",
+      "source_sha256": "d3506a5402e214f944afea833c896b9c1fa65362468710b0bded8c079d54faf1",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.UnitRates": "276321eb434a0fae74bf53641af73f12bbaa2e775b919d804fa6c4896ed59168"
+      },
+      "log": "'LengthGrowth.Smoothing.balance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3dee846469c0ebd3574a64456b1aa49293c63ffa36e532a6ed0120c53843252a",
+      "seconds": 14.19
+    },
+    {
+      "module": "LengthGrowth.Smoothing.WorkControl",
+      "source_sha256": "e9a64fa80bcf4eb43949599b57b83aee66113b4f11e004bd877ac2d89dbc5f9b",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.EnergyBalance": "3dee846469c0ebd3574a64456b1aa49293c63ffa36e532a6ed0120c53843252a"
+      },
+      "log": "'LengthGrowth.Smoothing.Scale.work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.Scale.metric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.Scale.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d1ab8deb3f45e9da73e6eb2992fdca47d37177db58c52ff462de06b121fe2c04",
+      "seconds": 13.66
+    },
+    {
+      "module": "LengthGrowth.Smoothing.Absorption",
+      "source_sha256": "48246723445439db3116f0b71479d0bab1dce7e78bfbdb699fc2f061e11c2720",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.WorkControl": "d1ab8deb3f45e9da73e6eb2992fdca47d37177db58c52ff462de06b121fe2c04"
+      },
+      "log": "'LengthGrowth.Smoothing.absorption' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "828834e64a8f42394b7149e9fef118d85bf1ecdb06cb3e84aa0b2f70e60b0fb9",
+      "seconds": 13.81
+    },
+    {
+      "module": "LengthGrowth.Smoothing.CurveRates",
+      "source_sha256": "4edacfe5bf6790fb66d5a710ad80185b403f40196baf3416f0957ddc92b2f368",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.Absorption": "828834e64a8f42394b7149e9fef118d85bf1ecdb06cb3e84aa0b2f70e60b0fb9"
+      },
+      "log": "'LengthGrowth.Smoothing.Q_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e4b4b0825f653f077ffef58c8c6e73c513738aa639d289ccf1a8aed5d89ad1a2",
+      "seconds": 13.67
+    },
+    {
+      "module": "LengthGrowth.Smoothing.BarrierControl",
+      "source_sha256": "ac3e66a100a7f6d46abe4ff3178c024741d1bd1fec56ea20f997c8683c1352d6",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.CurveRates": "e4b4b0825f653f077ffef58c8c6e73c513738aa639d289ccf1a8aed5d89ad1a2"
+      },
+      "log": "'LengthGrowth.Smoothing.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "04c41eb9fc1e013c3a313611579c4c57c88d7d432729ac526da1ea675eb67f59",
+      "seconds": 13.16
+    },
+    {
+      "module": "LengthGrowth.Smoothing.JetFamily",
+      "source_sha256": "dca15a1edaeaa2ef8c83c55d64b6ba0295a392127fd5affa6658a4d019f2e86b",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.BarrierControl": "04c41eb9fc1e013c3a313611579c4c57c88d7d432729ac526da1ea675eb67f59"
+      },
+      "log": "'LengthGrowth.Smoothing.Family.diff_controlled' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.Family.curve_controlled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b42dce1844b2c2559b2c38bb65c484f5051fd1c0fa8b7fc48a35b54a642b94dd",
+      "seconds": 15.3
+    },
+    {
+      "module": "LengthGrowth.Smoothing.Upgrade",
+      "source_sha256": "d4b1b775cf1add30ce0dcca4e2fc4309797931c582817a8edac10f9e2b0a2019",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.JetFamily": "b42dce1844b2c2559b2c38bb65c484f5051fd1c0fa8b7fc48a35b54a642b94dd"
+      },
+      "log": "'LengthGrowth.Smoothing.smooth_compare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8e537791c7deef88575292c2f1d8407abece571ccfc7474c0f4e155d2200f1d9",
+      "seconds": 13.86
+    },
+    {
+      "module": "LengthGrowth.Smoothing.UniformPairs",
+      "source_sha256": "d285aaa13a7da4648f8c180224b7386da78c2e3ad628d0f63664c2c45bc29d05",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.Upgrade": "8e537791c7deef88575292c2f1d8407abece571ccfc7474c0f4e155d2200f1d9"
+      },
+      "log": "'LengthGrowth.Smoothing.Match.mul' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3e7ed823af3c8fe9fb04f2e4011c02656239e8f1f9231da9a59b272ade5dd9b3",
+      "seconds": 14.05
+    },
+    {
+      "module": "LengthGrowth.Smoothing.FrenetForms",
+      "source_sha256": "e87513f9817a9e87f0b4a53e7bbc02ddda51c3c3e15b31f4c33d2104ff6e3e62",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.UniformPairs": "3e7ed823af3c8fe9fb04f2e4011c02656239e8f1f9231da9a59b272ade5dd9b3"
+      },
+      "log": "'LengthGrowth.Smoothing.Pair.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5b723a15ee9d1e262400af132a7a6534e127f537416c44d888c251bd249b3b84",
+      "seconds": 14.56
+    },
+    {
+      "module": "LengthGrowth.Smoothing.FrenetLimit",
+      "source_sha256": "f1a591c3540bdc871811d563fe4023f645da6b99c40d12b99e66cb892e27568c",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.FrenetForms": "5b723a15ee9d1e262400af132a7a6534e127f537416c44d888c251bd249b3b84"
+      },
+      "log": "'LengthGrowth.Smoothing.smooth_curve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Smoothing.tangent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "967f29492b56b6f9a3055492e6c3f80d395fc48e55fa15680b17b26a478c6083",
+      "seconds": 13.41
+    },
+    {
+      "module": "LengthGrowth.Smoothing.SmoothingAudit",
+      "source_sha256": "cb9a0c54cfb3e7a7797ff77d071ec8384fb6a4a13ccbebd1d6100011fd682f63",
+      "direct_project_imports": {
+        "LengthGrowth.Smoothing.FrenetLimit": "967f29492b56b6f9a3055492e6c3f80d395fc48e55fa15680b17b26a478c6083"
+      },
+      "log": "Checked 298 declarations including 183 theorems in LengthGrowth.Smoothing.",
+      "olean_sha256": "82a0cc72209545746cb3ae6f2aa4d018937e5ef1f216931206408ecf71659b02",
+      "seconds": 15.41
+    }
+  ],
+  "exit_code": 0
+}
