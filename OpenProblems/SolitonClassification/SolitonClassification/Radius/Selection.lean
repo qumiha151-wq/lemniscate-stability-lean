@@ -159,12 +159,13 @@ namespace ClosedSimilarity.Radius
 
 variable {a b H x h t s u : ℝ} {p : Parameters} {z : Orbit a b}
 
+/-- All estimates on a patch only require control of the load on that patch. -/
 structure Patch (z : Orbit a b) (p : Parameters) (h t : ℝ) : Prop where
   one : 1 ≤ h
   positive : 0 ≤ a
   small_a : a*h ≤ p.d
   small_b : |b| ≤ p.d
-  bounded : ∀ s, z.R s ≤ 1
+  bounded : ∀ s, |s-t| ≤ 4*p.T*h → z.R s ≤ 1
   local_bound : ∀ s, |s-t| ≤ 4*p.T*h → size z s ≤ 2*h
   away : ∀ s, |s-t| ≤ h → 1/2 ≤ z.R s
 
@@ -184,7 +185,7 @@ theorem Small.cones (g : Small z p H x) :
   have d : |t-x| ≤ 4*p.T*H := s.trans (mul_le_mul_of_nonneg_left (g.cap t) v.le)
   have f : H ≤ p.T*H := le_mul_of_one_le_left (by linarith) p.long
   have q : 0 ≤ 4*p.T*H := mul_nonneg v.le (by linarith)
-  refine ⟨h,t,rfl,⟨e,g.a_nn,m,g.b_d,g.load,?_,?_⟩,⟨e,g.a_nn,m,g.b_d,g.load,?_,?_⟩⟩
+  refine ⟨h,t,rfl,⟨e,g.a_nn,m,g.b_d,fun s _ => g.load s,?_,?_⟩,⟨e,g.a_nn,m,g.b_d,fun s _ => g.load s,?_,?_⟩⟩
   · intro y u
     apply le_of_mul_le_mul_left _ v
     linarith [j y,abs_nonneg (t-x)]
@@ -213,7 +214,7 @@ structure Spot (z : Orbit a b) (p : Parameters) (h t : ℝ) : Prop where
   stress : size z t ≤ 2*h
 
 theorem Patch.spot (g : Patch z p h t) (u : |s-t| ≤ 4*p.T*h) : Spot z p h s :=
-  ⟨g.one,g.positive,g.small_a,g.small_b,g.bounded s,g.local_bound s u⟩
+  ⟨g.one,g.positive,g.small_a,g.small_b,g.bounded s u,g.local_bound s u⟩
 
 namespace Spot
 variable (g : Spot z p h t)
