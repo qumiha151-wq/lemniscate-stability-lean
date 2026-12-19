@@ -1,6 +1,6 @@
 # 直径穿越怎样拼接
 
-[极限分类](../../SolitonClassification/Limits/DiameterChain.lean) · [相邻段公式](../../SolitonClassification/Limits/Alternation.lean) · [计数上界](../../SolitonClassification/Limits/Counting.lean) · [核验记录](verification.json) · [原研究稿第 2 节](../HighStress/DiameterChains.md)
+[极限分类](../../SolitonClassification/Limits/DiameterChain.lean) · [相邻段公式](../../SolitonClassification/Limits/Alternation.lean) · [计数上界](../../SolitonClassification/Limits/Counting.lean) · [周期求和公式](../Duration/README.zh.md) · [核验记录](verification.json) · [原研究稿第 2 节](../HighStress/DiameterChains.md)
 
 采用[椭圆与直径定理](../Limits/README.zh.md)的记号。给定高应力极限 $Y,W$，若 $Y(0)\ne0$，运动始终在椭圆上。以下考虑 $Y(0)=0$ 的情形，记
 
