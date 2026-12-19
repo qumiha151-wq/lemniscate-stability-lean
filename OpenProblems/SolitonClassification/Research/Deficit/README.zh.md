@@ -1,4 +1,6 @@
-# 接近最短周期时的能量上界
+# 直径型极限的长度差与能量上界
+
+[所有闭合周期的统一上界](../Ellipse/README.zh.md)已经去掉了下文的短周期限制。这里保留直径型分支的定量估计和证明。
 
 [实际曲线的定理](../../SolitonClassification/Limits/CubicLaw.lean) · [长度差不等式](../../SolitonClassification/Limits/ReturnArc.lean) · [能量与相位](../../SolitonClassification/Limits/MassExcess.lean) · [核验记录](verification.json)
 
