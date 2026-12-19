@@ -34,6 +34,7 @@
 | 高应力极限 | [椭圆或直径](SolitonClassification/Research/Limits/README.zh.md) · [径向运动](SolitonClassification/Research/Radial/README.zh.md) | 已核验[直径拼接](SolitonClassification/Research/Chain/README.zh.md)、[时长、相位与能量求和](SolitonClassification/Research/Duration/README.zh.md)和[周期奇偶性与变差](SolitonClassification/Research/Cyclic/README.zh.md)。 |
 | 周期长度、能量与拐点数 | [弧段误差](SolitonClassification/Research/ArcEstimates/README.zh.md) · [周期公式](SolitonClassification/Research/Inflections/README.zh.md) · [精确计数与二阶误差](SolitonClassification/Research/PhasePeriod/README.zh.md) | 已核验[长度](SolitonClassification/Research/Period/README.zh.md)、[能量及乘积](SolitonClassification/Research/Bending/README.zh.md)的下界与取等条件，以及[能量三次方上界](SolitonClassification/Research/Ellipse/README.zh.md)和[拐点数二次方上界](SolitonClassification/Research/Inflections/README.zh.md)。 |
 | 高应力下的嵌入性 | [局部间距和三个无自交判据](SolitonClassification/Research/Loops/README.zh.md) | 已核验一圈非退化椭圆极限推出原曲线最终无自交。给定统一的正应力下界，已核验[转数为正负一时的嵌入性和有界转数下的五项公式](SolitonClassification/Research/TurningLaw/README.zh.md)。[支撑周期的推广](SolitonClassification/Research/SupportLaw/README.zh.md)包括非圆极限的半圈条件。 |
+| 短周期与相位方程 | [周期的双向对应与平均化](SolitonClassification/Research/PhaseField/README.zh.md) | 已核验来自实际轮廓的三变量方程、显式周期原函数和可微余项。 |
 | 高应力下的具体解族 | [相位符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) | 具体闭合族的存在、轴比选择、[高应力下的分类](AnalyticApproach.zh.md)和[无穷多条质心逃逸曲线](CentroidEscape/Research/Analytic/RadialCentroid.md)仍需分别证明。 |
 
 具体的高能形状清单、第三能级的数值和正维解族是否存在仍是研究问题。
