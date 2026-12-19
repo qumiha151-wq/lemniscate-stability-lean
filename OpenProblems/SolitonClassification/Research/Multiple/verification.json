@@ -1,0 +1,221 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 409,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Limits.CompactData",
+      "source_sha256": "3b162b960afab7fc75033da913eac97bac7c739528b64b09b40099b22d9813e0",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.AveragedPhase": "a548f934f8df47761f46b265384acb69dc88e91e38f42175a3d516fdacbf74d5"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.data_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "20f8c7107f557bb1e5e4fb733fd19f173315a7653ed42f5dc448645452bf31b4",
+      "seconds": 14.0
+    },
+    {
+      "module": "SolitonClassification.Limits.NearOrbit",
+      "source_sha256": "5de071408f73f163de23d906659eacf434209e532da0c95007e395489211deb6",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.CompactData": "20f8c7107f557bb1e5e4fb733fd19f173315a7653ed42f5dc448645452bf31b4"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.Near.sample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Phased.eps_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1b17a5d3f0251be3f21a3dc030440251d1a183c48b5632b8206dd5522daace5f",
+      "seconds": 13.77
+    },
+    {
+      "module": "SolitonClassification.Limits.UniformInputs",
+      "source_sha256": "d0cad50b77aea1472e22c254b4d79b6925fc7a09c3e95a29ba7262a39c5ae204",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.NearOrbit": "1b17a5d3f0251be3f21a3dc030440251d1a183c48b5632b8206dd5522daace5f"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.data_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5b55fafc8127dbd6b4d5717e3595bf390fbb434a8bfed0e6706cc6589d8942f8",
+      "seconds": 14.39
+    },
+    {
+      "module": "SolitonClassification.Limits.ScaledLimit",
+      "source_sha256": "7840e405f65aaf038cdaab9159efe36722428f63e2f0ed54b4680f86155d7eaa",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.UniformInputs": "5b55fafc8127dbd6b4d5717e3595bf390fbb434a8bfed0e6706cc6589d8942f8"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.scaled_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ca09c92bfe7d7c9e57a1a757b6652003b7de3a9504fc0464312b01ea5c6a55c8",
+      "seconds": 14.69
+    },
+    {
+      "module": "SolitonClassification.Limits.NormalizedPair",
+      "source_sha256": "3e7dac2c0aa50e9c1061fa350d6d83a4d223a336ba6d3c27855df31050389cf9",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.ScaledLimit": "ca09c92bfe7d7c9e57a1a757b6652003b7de3a9504fc0464312b01ea5c6a55c8"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.Pair.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c5be5f7617fab0d37516c76aa34c69379222626af652fbb9ffaa1a75b0dc5f32",
+      "seconds": 14.5
+    },
+    {
+      "module": "SolitonClassification.Limits.ScaledRemainder",
+      "source_sha256": "f31ca0d6231673feafa512a302009e43a7c14dced9b9d0393b135155bdbb1ba3",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.NormalizedPair": "c5be5f7617fab0d37516c76aa34c69379222626af652fbb9ffaa1a75b0dc5f32"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.Pair.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3ad83b7ab00a216f698af6c877c3c024774f27e43924bbec7d2f2388216f196e",
+      "seconds": 14.86
+    },
+    {
+      "module": "SolitonClassification.Limits.GapCompactness",
+      "source_sha256": "07d9fb9faa7c7c2ec4201b98722cca9b42a74e2245589e563ed0e9c96eeab17f",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.ScaledRemainder": "3ad83b7ab00a216f698af6c877c3c024774f27e43924bbec7d2f2388216f196e",
+        "SolitonClassification.Limits.CompactFamily": "4c7be9c4dd26e7d035f6d1b12b71a7ac0b64acf4064f0a8d2111a890344638fa"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.Pair.compact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1f2dea0dae70f222125553f8efd3be91d24dba4c5e3602cf85a3fd19e2c94f7c",
+      "seconds": 14.08
+    },
+    {
+      "module": "SolitonClassification.Limits.VectorLimit",
+      "source_sha256": "ac0c9ebc62d9ca54396c04aacaf393a8edffdb9b75cb6b681e1e77a7f3ada327",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.DerivativeLimit": "51de989089c24a8a6e0f7b5e7b88409607c0eb369f1712251bd7de500082f41a"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.vector_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d5ee8efb5cc75a1246a10f012435b425733c40d9dcf835b6c2efcb6726433e5d",
+      "seconds": 14.03
+    },
+    {
+      "module": "SolitonClassification.Limits.CorrectedGap",
+      "source_sha256": "50525421bce8a326e88d251c48e9bcbf4b41e701711538fe6876cf2a03050371",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.GapCompactness": "1f2dea0dae70f222125553f8efd3be91d24dba4c5e3602cf85a3fd19e2c94f7c",
+        "SolitonClassification.Limits.VectorLimit": "d5ee8efb5cc75a1246a10f012435b425733c40d9dcf835b6c2efcb6726433e5d"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.Pair.difference_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4cd9dcc17d49ee41fc456f5ccaedff6f60b12dc9febc8d898ae2bb65295110a2",
+      "seconds": 13.83
+    },
+    {
+      "module": "SolitonClassification.Limits.GapEquation",
+      "source_sha256": "09bc00c7bb4414e59c9bb3c78ab9ed9fe54dd93b982a97c9c35fd1741c696cb8",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.CorrectedGap": "4cd9dcc17d49ee41fc456f5ccaedff6f60b12dc9febc8d898ae2bb65295110a2"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.Pair.limit_equation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "26ac1800c1dcbfe95a1b96dc911c32b835eb012396e056b5d5777fa96f267823",
+      "seconds": 14.11
+    },
+    {
+      "module": "SolitonClassification.Limits.CyclicSpread",
+      "source_sha256": "92ea7e4fe2f94547fa5039824d013f2121d741e00c5d8da05c39ba53e2a9d4ed",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.GapEquation": "26ac1800c1dcbfe95a1b96dc911c32b835eb012396e056b5d5777fa96f267823"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.cyclic_separation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "251362b399925ec56edc4682933ac64254b2e0cdf89ac02d3b6fb272cf540787",
+      "seconds": 14.22
+    },
+    {
+      "module": "SolitonClassification.Limits.NormalizePeak",
+      "source_sha256": "2be88838582d36048aa07d1850acd26041a7ce4caf0ba649c9b8f9b1839e1579",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.CyclicSpread": "251362b399925ec56edc4682933ac64254b2e0cdf89ac02d3b6fb272cf540787"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.normalize_peak' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c8578c6473cdf6e87c876c754d23338b5996ebccf6dc94ac72beb13e28c1ab6b",
+      "seconds": 13.75
+    },
+    {
+      "module": "SolitonClassification.Limits.SuccessorGap",
+      "source_sha256": "754fd6f57694640577366a44cd08ede6372ae4f499c5541466b05e03fc8760fa",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.NormalizePeak": "c8578c6473cdf6e87c876c754d23338b5996ebccf6dc94ac72beb13e28c1ab6b"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.Multiple.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6a83d0e55492f404aa894b075389ace1b7f5651be8b3d5558a4cffb98faca2a8",
+      "seconds": 13.89
+    },
+    {
+      "module": "SolitonClassification.Limits.MovingSpread",
+      "source_sha256": "be769cf6b94efd17c8076f6123a48415ae8e5064195f5ea0e708efd4545cde6b",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.SuccessorGap": "6a83d0e55492f404aa894b075389ace1b7f5651be8b3d5558a4cffb98faca2a8"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.separation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8a9d9efd10640507d691855afef478e98e2f7db82dd7416f5570b03d0fe13188",
+      "seconds": 14.53
+    },
+    {
+      "module": "SolitonClassification.Limits.FixedInputs",
+      "source_sha256": "0c92d7017327969d2c3f1363065eb0ac4720a959af9d527f3fdd94849b7f0397",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.MovingSpread": "8a9d9efd10640507d691855afef478e98e2f7db82dd7416f5570b03d0fe13188"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.Trajectory.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "eab7c4d632c9ea70a62b7dd09eefb8460adf1d66185916fc116498b6ea580a28",
+      "seconds": 14.7
+    },
+    {
+      "module": "SolitonClassification.Limits.LinearPeriod",
+      "source_sha256": "74a73d107696a45765788089750f53340c14050d99477ac247f560e1fbc570bc",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.FixedInputs": "eab7c4d632c9ea70a62b7dd09eefb8460adf1d66185916fc116498b6ea580a28"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.multiple_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e0c57edf6232a8313f7d4b4abe3a103511efdecebb6269944b1910c7417ea0d4",
+      "seconds": 14.31
+    },
+    {
+      "module": "SolitonClassification.Limits.CircleJacobian",
+      "source_sha256": "c091db8ec3705f8e30a337ad0d841a5bd952c0a383bc9a7235f29dd6b39fb649",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.LinearPeriod": "e0c57edf6232a8313f7d4b4abe3a103511efdecebb6269944b1910c7417ea0d4"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.circle_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c9d35843e9fc793f3358d4fb9ae49e1a5bc3fa28e748ad65bdab97e3e200350d",
+      "seconds": 17.55
+    },
+    {
+      "module": "SolitonClassification.Limits.HarmonicPeriod",
+      "source_sha256": "765a88069894995539c8c29f7fa5d94e5bc56941cb1c36225986f5ddac5d52e6",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.CircleJacobian": "c9d35843e9fc793f3358d4fb9ae49e1a5bc3fa28e748ad65bdab97e3e200350d"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.harmonic_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "67d6f2062cd803013996ee889622cce04fd616822855be06d1add4b29a8a6a26",
+      "seconds": 14.42
+    },
+    {
+      "module": "SolitonClassification.Limits.VariationFrequency",
+      "source_sha256": "f42b56c9586f9948c53c17d098d98d7532df7f78109e961f12dc7ee483436960",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.HarmonicPeriod": "67d6f2062cd803013996ee889622cce04fd616822855be06d1add4b29a8a6a26"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.LinearPeriod.oscillator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Phased.LinearPeriod.active' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "85e13f967c5967716867fab49fc636338c1996bcba593927a588fc0645184609",
+      "seconds": 14.88
+    },
+    {
+      "module": "SolitonClassification.Limits.MultiplePeriod",
+      "source_sha256": "a6ec387540fcc6a3981141edf51e2194a2ff4fa8cfd85e32bf90c3ccedb4944e",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.VariationFrequency": "85e13f967c5967716867fab49fc636338c1996bcba593927a588fc0645184609"
+      },
+      "log": "'ClosedSimilarity.Limits.Phased.multiple_period' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Phased.short_is_single' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0b70e29c0c7fa5dec6bc8b7e43eb1ad2417e76ed1dad9cf8a94ec87717a63e1b",
+      "seconds": 14.69
+    },
+    {
+      "module": "SolitonClassification.Limits.MultipleAudit",
+      "source_sha256": "245460f15400f1be7af9e76e3e8ece0075251a686baa9023ea8dadcb11a8934a",
+      "direct_project_imports": {
+        "SolitonClassification.Limits.MultiplePeriod": "0b70e29c0c7fa5dec6bc8b7e43eb1ad2417e76ed1dad9cf8a94ec87717a63e1b"
+      },
+      "log": "Checked 1580 declarations including 1225 theorems in ClosedSimilarity.Limits.",
+      "olean_sha256": "28ee0ee83a76d410ea99e6d567df0a01c7f62e08a3ad48bbad3b7266e5b2b5ad",
+      "seconds": 14.39
+    }
+  ],
+  "exit_code": 0
+}
