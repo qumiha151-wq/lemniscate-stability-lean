@@ -124,6 +124,7 @@
 - [两个端点的增长定理](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)
 - [从能量界到光滑收敛](LengthGrowth/Research/Smoothing/README.zh.md) · [任意阶估计](LengthGrowth/LengthGrowth/Smoothing/BarrierControl.lean)
 - [二重圆能级以内的非零转数流](LengthGrowth/OneTurn/README.zh.md) · [精确系数](LengthGrowth/OneTurn/OneTurnFlow/Asymptotic.lean) · [固定圆的光滑极限](LengthGrowth/OneTurn/OneTurnFlow/RoundTheorem.lean)
+- [惯性矩与四次根上界的等价性](LengthGrowth/Bernoulli/README.zh.md) · [双扭线比较判据](LengthGrowth/Bernoulli/BernoulliFlow/MomentCriterion.lean)
 - [精确长度系数的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashSharp.lean)
 - [高频极限中的实际长度](LengthGrowth/Research/LongChords/LengthRecovery.md)
 - [极限方程的椭圆定理](LengthGrowth/Research/LongChords/PhaseEllipses.md)

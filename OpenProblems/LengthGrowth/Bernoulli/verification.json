@@ -1,0 +1,181 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 367,
+  "compiled": [
+    {
+      "module": "BernoulliFlow.Inertia",
+      "source_sha256": "ecc70b8d7369fd7efd3ba528f0b87a7b0a561ae54c450732b88888f43b19e8fe",
+      "direct_project_imports": {
+        "OneTurnFlow.MaterialCenter": "f8324165d2fe60f2caf9835165ed80c98cadffc43aebf42481918deb84197860"
+      },
+      "log": "'BernoulliFlow.force_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "19d7df46d4809c970f26fc2cbf7851c972a4a533e3cfd4037661d5ecd879d1b4",
+      "seconds": 14.44
+    },
+    {
+      "module": "BernoulliFlow.Scales",
+      "source_sha256": "08bd2d808bcb44d0b4e0aaaac084e74ca31d1be213af45006f48bf734f6666db",
+      "direct_project_imports": {
+        "BernoulliFlow.Inertia": "19d7df46d4809c970f26fc2cbf7851c972a4a533e3cfd4037661d5ecd879d1b4"
+      },
+      "log": "'BernoulliFlow.moment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.inertia_work' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3c5b75f9ee0777b21e6f38da39404c2b1e363bc79d84cdd602c2fcca2951f68d",
+      "seconds": 14.27
+    },
+    {
+      "module": "BernoulliFlow.FixedMoment",
+      "source_sha256": "b40b581ae6f5e7deb3f549b6d4e65da2e50f8592f652bb538f3301d493b2576d",
+      "direct_project_imports": {
+        "BernoulliFlow.Scales": "3c5b75f9ee0777b21e6f38da39404c2b1e363bc79d84cdd602c2fcca2951f68d"
+      },
+      "log": "'BernoulliFlow.fixed_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.response_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.parallel_axis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c6599e51d93d159eabee82d4f6ed61ecdec30ed0208e3b554e187cf6f0d72ba6",
+      "seconds": 14.61
+    },
+    {
+      "module": "BernoulliFlow.MovingMoment",
+      "source_sha256": "2bddf9a2e9f87392cbd0114fe3e537767f6fb74afaf364b94d9b096a1ed52931",
+      "direct_project_imports": {
+        "BernoulliFlow.FixedMoment": "c6599e51d93d159eabee82d4f6ed61ecdec30ed0208e3b554e187cf6f0d72ba6",
+        "OneTurnFlow.Recenter": "8578baf366640ba0ecc82b0649d0c5e296d3e4b6913022933c5bc9f94bae3a75"
+      },
+      "log": "'BernoulliFlow.response_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2353b0a99406cfb5dfc91f04878c77412eb19f52a49706fda85d51d6c858adaa",
+      "seconds": 13.88
+    },
+    {
+      "module": "BernoulliFlow.MomentGradient",
+      "source_sha256": "190d294fe09491c4d4bd8b07f360ff036e52e5b8ca87f1e5f93923be2a7c092d",
+      "direct_project_imports": {
+        "BernoulliFlow.MovingMoment": "2353b0a99406cfb5dfc91f04878c77412eb19f52a49706fda85d51d6c858adaa"
+      },
+      "log": "'BernoulliFlow.dilations' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.loss_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5f30759f5bd1c967120f7e0bc01719c5acaedd6b2450e49fb4da6ca696eff9c3",
+      "seconds": 14.59
+    },
+    {
+      "module": "BernoulliFlow.MomentLaw",
+      "source_sha256": "00f722fbf8922237e0880166674ea4d17634ae8e1eb876f198d9791c02b6f832",
+      "direct_project_imports": {
+        "BernoulliFlow.MomentGradient": "5f30759f5bd1c967120f7e0bc01719c5acaedd6b2450e49fb4da6ca696eff9c3"
+      },
+      "log": "'BernoulliFlow.entropy_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.descent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "31b73d7e0abf1fc69f630a0ef275850f1edd0080b0cef6430e730e4c3a474b87",
+      "seconds": 14.48
+    },
+    {
+      "module": "BernoulliFlow.VirtualWork",
+      "source_sha256": "4fbf4767badb99852e9b85399b7d2543ded50f6de3aabf35265f0a2a0c68ea52",
+      "direct_project_imports": {
+        "BernoulliFlow.MomentLaw": "31b73d7e0abf1fc69f630a0ef275850f1edd0080b0cef6430e730e4c3a474b87"
+      },
+      "log": "'BernoulliFlow.primitive_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "7b3e89ed689c13d95c30714e18175e891ae43ec2eeb379af5475c9da9e3c8f35",
+      "seconds": 14.3
+    },
+    {
+      "module": "BernoulliFlow.Difference",
+      "source_sha256": "4ac86e6fa6674caae06e9a10912f13b062f34a3f28fc522f324fb4c7c3fa25b0",
+      "direct_project_imports": {
+        "BernoulliFlow.VirtualWork": "7b3e89ed689c13d95c30714e18175e891ae43ec2eeb379af5475c9da9e3c8f35"
+      },
+      "log": "'BernoulliFlow.shifted_work' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.compare_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0b5f0ae634cf1b1cec2d5f2362036674d94ce5460ba49fe2a3aabd673f8232b9",
+      "seconds": 13.86
+    },
+    {
+      "module": "BernoulliFlow.LocalCost",
+      "source_sha256": "f0ef8e8ae6d0b2c0e2e4352a19640164ca79ac6f455713f7f34bfa49d2947e1b",
+      "direct_project_imports": {
+        "BernoulliFlow.Difference": "0b5f0ae634cf1b1cec2d5f2362036674d94ce5460ba49fe2a3aabd673f8232b9"
+      },
+      "log": "'BernoulliFlow.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2d62f41b1d464090c3f4aa4235fc8bf771ef2d60882d3d22293a44b4c2c64d92",
+      "seconds": 14.16
+    },
+    {
+      "module": "BernoulliFlow.Calibration",
+      "source_sha256": "1c356b0478306427404a642b6a98dae3eba3b16f466e10bb2fe73937ac1af431",
+      "direct_project_imports": {
+        "BernoulliFlow.LocalCost": "2d62f41b1d464090c3f4aa4235fc8bf771ef2d60882d3d22293a44b4c2c64d92"
+      },
+      "log": "'BernoulliFlow.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.cost_B' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.gap_B' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dea748ea8cdd8e92b6075fb6d092f00bb464a4714ee70e5aec684e0c7c229af2",
+      "seconds": 14.53
+    },
+    {
+      "module": "BernoulliFlow.Lemniscate",
+      "source_sha256": "aee3660bf82585bc519f6ebf11be5b6bf111c69c2ab41f2e2d6d0df667e5e537",
+      "direct_project_imports": {
+        "BernoulliFlow.Calibration": "dea748ea8cdd8e92b6075fb6d092f00bb464a4714ee70e5aec684e0c7c229af2",
+        "SolitonClassification.Minimum.Witness": "fe8f2ec85cd0659149873a85f096614ded009324759bd872c1b6a06630883117"
+      },
+      "log": "'BernoulliFlow.Model.X_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.Model.X_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.Model.X_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "daa113663af31b48ed1d4ef731158a497483793a3771b33db75b9e3d4f684721",
+      "seconds": 14.36
+    },
+    {
+      "module": "BernoulliFlow.Copies",
+      "source_sha256": "fd32efdec854f626a427c961e6ecd2e86cc65698ed49a9d016020132c84e3cfa",
+      "direct_project_imports": {
+        "BernoulliFlow.Lemniscate": "daa113663af31b48ed1d4ef731158a497483793a3771b33db75b9e3d4f684721"
+      },
+      "log": "'BernoulliFlow.Copy.path_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.Copy.path_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d207fefeb9e145e573856f58f605ecbe7b7b217d563202511373d5572d2275a9",
+      "seconds": 14.45
+    },
+    {
+      "module": "BernoulliFlow.ReferenceLaw",
+      "source_sha256": "0526f7b9dc0208285a82ff9acd0b2d20160888b3a6ebf737a8fdeeededcc900a",
+      "direct_project_imports": {
+        "BernoulliFlow.Copies": "d207fefeb9e145e573856f58f605ecbe7b7b217d563202511373d5572d2275a9"
+      },
+      "log": "'BernoulliFlow.Copy.exact_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.Copy.radial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.Copy.critical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0eb79338b232bc4d2bc3fc876c09f2e9bddbc8cb70ac407ed2db241339c672e9",
+      "seconds": 14.69
+    },
+    {
+      "module": "BernoulliFlow.MomentGrowth",
+      "source_sha256": "a0e93df94dcfedb668509946645aefb4cc5ecb24aea83e974a34107c88e01149",
+      "direct_project_imports": {
+        "BernoulliFlow.ReferenceLaw": "0eb79338b232bc4d2bc3fc876c09f2e9bddbc8cb70ac407ed2db241339c672e9"
+      },
+      "log": "'BernoulliFlow.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.eventual_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fdbb1b0a08e1ec2e050c3cf0673dcc363a6353fa4d0f3e075d25a4fdecbce74e",
+      "seconds": 13.86
+    },
+    {
+      "module": "BernoulliFlow.MomentCriterion",
+      "source_sha256": "b9c0518a23e3e022bb627d16a60f04a1b5b47ee2da2e14f299b90436964c92f9",
+      "direct_project_imports": {
+        "BernoulliFlow.MomentGrowth": "fdbb1b0a08e1ec2e050c3cf0673dcc363a6353fa4d0f3e075d25a4fdecbce74e"
+      },
+      "log": "'BernoulliFlow.trial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.reference_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.growth_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BernoulliFlow.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "df2dae163389cc1ffa7ae5667a857afcd07b177966f01847c2f81b2ea61c9abd",
+      "seconds": 13.33
+    },
+    {
+      "module": "BernoulliFlow.MomentAudit",
+      "source_sha256": "91d99fe12b8680c7e1b1fb00d5fe9025c33e69ec6b2980a9a2060cedc15bc272",
+      "direct_project_imports": {
+        "BernoulliFlow.MomentCriterion": "df2dae163389cc1ffa7ae5667a857afcd07b177966f01847c2f81b2ea61c9abd"
+      },
+      "log": "Checked 269 declarations including 216 theorems in BernoulliFlow.",
+      "olean_sha256": "b1e3b11e2358e2c379cde83cee86d7e42ca566a098a437f5457c8104b39c569f",
+      "seconds": 13.94
+    },
+    {
+      "module": "BernoulliFlow",
+      "source_sha256": "fba3bc108d753db3e3290c2b2460424b74de876f4a27343116b9068dca425009",
+      "direct_project_imports": {
+        "BernoulliFlow.MomentAudit": "b1e3b11e2358e2c379cde83cee86d7e42ca566a098a437f5457c8104b39c569f"
+      },
+      "log": "",
+      "olean_sha256": "464d4662ed38c63411a0ecbce92a461b07c041023c8da421a43f5a45f532a401",
+      "seconds": 12.78
+    }
+  ],
+  "exit_code": 0
+}
