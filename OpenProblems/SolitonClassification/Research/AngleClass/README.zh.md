@@ -19,6 +19,8 @@
 
 [覆盖次数](../../SolitonClassification/Limits/CoverRotation.lean)由位置函数的最短周期决定。计数在任意半开周期区间内成立。若 $m=\pm1$ 且 $j$ 充分大，原始闭合解[没有自交](../RealCycle/README.zh.md)。
 
+已知拐点数与转数，还可用[有界误差公式](../ShortLaw/README.zh.md)估计实际最大应力。
+
 ## 为什么两个解析分支已经穷尽这一类解
 
 1. 把原曲线的正峰处应力选为新的截面尺度。[缩放后的解析解](../../SolitonClassification/Limits/ScaleTrajectory.lean)与原曲线有相同的快频率、伸缩系数和同一相位的应力。
