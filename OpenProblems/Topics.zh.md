@@ -17,6 +17,7 @@
 
 - [谱定理](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean)
 - [原有 Lean 证明](../Lemniscate.lean)
+- [低能量与双扭线的曲率距离](LengthGrowth/Bernoulli/Entry.zh.md) · [从实际曲线到 0.299 邻域](LengthGrowth/Bernoulli/BernoulliFlow/EntryFlow.lean)
 - [一次覆盖的吸引域](LengthGrowth/Research/BernoulliBall/BernoulliBall.md)
 
 </details>
