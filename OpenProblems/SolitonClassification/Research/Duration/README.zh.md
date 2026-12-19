@@ -1,6 +1,6 @@
 # 穿越时间、相位积分与弯曲能量
 
-[实际曲线的极限](../../SolitonClassification/Limits/PeriodicMoments.lean) · [区间求和公式](../../SolitonClassification/Limits/MomentSeries.lean) · [直径拼接](../Chain/README.zh.md) · [核验记录](verification.json)
+[实际曲线的极限](../../SolitonClassification/Limits/PeriodicMoments.lean) · [区间求和公式](../../SolitonClassification/Limits/MomentSeries.lean) · [直径拼接](../Chain/README.zh.md) · [长度差与能量上界](../Deficit/README.zh.md) · [核验记录](verification.json)
 
 在直径型极限里，从应力为零的时刻 $s$ 到另一个应力为零的时刻 $t\ge s$，以穿越中点 $c\in(s,t]$ 逐次计数。取 $r_c=\sqrt{|W(c)|}$，记 $M_j=\sum_c r_c^j$。设
 
