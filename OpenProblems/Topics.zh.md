@@ -17,7 +17,6 @@
 
 - [谱定理](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean)
 - [原有 Lean 证明](../Lemniscate.lean)
-- [零转数与双扭线](LengthGrowth/Bernoulli/Evolution.zh.md) · [低能量入口](LengthGrowth/Bernoulli/Entry.zh.md) · [静态耗散](LengthGrowth/Bernoulli/Contraction.zh.md)
 - [一次覆盖的吸引域](LengthGrowth/Research/BernoulliBall/BernoulliBall.md)
 
 </details>
@@ -60,11 +59,10 @@
 | 旋转膨胀解研究稿 | [构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md) · [长度接近最短的范围](SolitonClassification/Research/HighStress/NearMinimumClassification.md) · [从负无穷远到正无穷远的 Lean 符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [旋转与最短长度合并稿](SolitonClassification/Research/HighStress/RotatingExpanders.tex) · [高应力三种形状合并稿](SolitonClassification/Research/HighStress/HighStressClassification.tex) |
 
 <details>
-<summary>补充资料与早期证明（39 项）</summary>
+<summary>补充资料与早期证明（38 项）</summary>
 
 - [三种形状、自交点数与退化极限](SolitonClassification/Research/HighStress/ThreeShapes.tex)
 - [闭合膨胀曲线的椭圆极限](SolitonClassification/Research/HighStress/EllipticLimits.tex)
-- [两种极限形状与精确长度增长](LengthGrowth/Research/NashDeficit/TwoShapes.tex) · [核验进度](LengthGrowth/Research/NashDeficit/README.zh.md)
 - [最低能量非圆自相似解的唯一性](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md)
 - [单次穿越](SolitonClassification/Research/HighStress/SinglePass.md)
 - [无最低应力假设的锐界](SolitonClassification/Research/HighStress/DiameterChains.md)
@@ -112,6 +110,7 @@
 | 单区间剖面 | [中文导读](LengthGrowth/Research/Barrier/README.zh.md) · [英文证明](LengthGrowth/Research/Barrier/Barrier.tex) · [剖面定理](LengthGrowth/LengthGrowth/Barrier/Theorem.lean) · [完整核验](LengthGrowth/LengthGrowth/Barrier/FlowAudit.lean) |
 | 对数因子的几何来源 | [中文导读](LengthGrowth/Research/Winding/README.zh.md) · [英文证明](LengthGrowth/Research/Winding/Winding.tex) · [Lean 主定理](LengthGrowth/LengthGrowth/Winding/Theorem.lean) · [完整核验](LengthGrowth/LengthGrowth/Winding/AxiomAudit.lean) |
 | 能量衰减与长度上界 | [中文导读](LengthGrowth/Research/Scale/README.zh.md) · [英文证明](LengthGrowth/Research/Scale/Scale.tex) · [Lean 结论](LengthGrowth/LengthGrowth/Scale/Intrinsic.lean) |
+| 两种极限形状与精确长度增长 | [中文导读](LengthGrowth/Bernoulli/Orientation.zh.md) · [统一定理](LengthGrowth/Bernoulli/BernoulliFlow/TwoShapes.lean) · [低能量入口](LengthGrowth/Bernoulli/Entry.zh.md) · [静态耗散](LengthGrowth/Bernoulli/Contraction.zh.md) · [实际流的收缩](LengthGrowth/Bernoulli/Evolution.zh.md) · [原研究稿与核验范围](LengthGrowth/Research/NashDeficit/README.zh.md) |
 | 趋圆判据 | [中文导读](LengthGrowth/Research/Threshold/README.zh.md) · [英文证明](LengthGrowth/Research/Threshold/Roundness.tex) · [Lean 总定理](LengthGrowth/LengthGrowth/Threshold/Theorem.lean) |
 | 弹性力下界 | [中文导读](LengthGrowth/Research/Turning/README.zh.md) · [五页证明](LengthGrowth/Research/Turning/Turning.tex) · [曲线与流](LengthGrowth/LengthGrowth/Turning/Evolution.lean) |
 

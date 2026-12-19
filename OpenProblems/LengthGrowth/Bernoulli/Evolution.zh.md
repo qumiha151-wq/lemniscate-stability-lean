@@ -24,7 +24,7 @@ $$
 \le C_m\exp(-b_m\tau(t)).
 $$
 
-[形式化陈述](BernoulliFlow/JetDecay.lean)使用每时刻选定的一个最佳相位，证明中只用到它取得最小值。这是曲率到平移轨道的收敛。切线方向和曲线中心另行处理。
+[形式化陈述](BernoulliFlow/JetDecay.lean)使用每时刻选定的一个最佳相位，证明中只用到它取得最小值。这是曲率到平移轨道的收敛。接下来可[确定固定方向和位置，得到整条曲线的光滑收敛](Orientation.zh.md)。
 
 [能量极限](BernoulliFlow/BendingLimit.lean)和[长度首项系数](BernoulliFlow/LengthLimit.lean)都是确定的。若 $L_B$ 为单位径向尺度下伯努利双扭线的长度，则
 
