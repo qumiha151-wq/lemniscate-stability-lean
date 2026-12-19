@@ -1,0 +1,71 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 342,
+  "compiled": [
+    {
+      "module": "OneTurnFlow.Coordinates",
+      "source_sha256": "0ae0aa831838bada6b77873af0f9bbf946dcfe497c4842d60773fff0b3342450",
+      "direct_project_imports": {
+        "SolitonClassification.Minimum.Winding": "fdc2546756340c9c04daa7ccd69be577d8406f54189c49fb1dfb383b1fea1002",
+        "LengthGrowth.ActualFlow.NashSharp": "782a8d7d0e868fe239e360c9d8f0067c4f6e9fab730baa1c23bac0d71f21ef75"
+      },
+      "log": "'OneTurnFlow.curvature_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.force_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.bending_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.product_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.turn_level' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "65e869d02f09b568980d3270442b7179fc721dd7b3bf9e207ab2e74d259fc45a",
+      "seconds": 14.64
+    },
+    {
+      "module": "OneTurnFlow.PhysicalGap",
+      "source_sha256": "016293be9067337d0b6c77be7c59cb528fd5283c61de9b09a9e667f6529f0c85",
+      "direct_project_imports": {
+        "OneTurnFlow.Coordinates": "65e869d02f09b568980d3270442b7179fc721dd7b3bf9e207ab2e74d259fc45a",
+        "SolitonClassification.OneTurn.Uniform": "b9b765750449985e937f7c03e2e0e95e9518ded3e95e4175c4d333bfc2cb1f76"
+      },
+      "log": "'OneTurnFlow.slice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dfc7a65c0a143f0f24f43bf49085ce2090480d28873ba257ce6249450743dcc7",
+      "seconds": 13.91
+    },
+    {
+      "module": "OneTurnFlow.PowerLaw",
+      "source_sha256": "dfad268113e518fd4b01019d3f93cc20c823bdde91da435a1a3f4e3abb7ae785",
+      "direct_project_imports": {
+        "OneTurnFlow.PhysicalGap": "dfc7a65c0a143f0f24f43bf49085ce2090480d28873ba257ce6249450743dcc7"
+      },
+      "log": "'OneTurnFlow.power_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.linear_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.oscillation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "300001aaf6a600b61be2eb63f74698be1ef23d56bedccf9429dc710ac8495551",
+      "seconds": 15.81
+    },
+    {
+      "module": "OneTurnFlow.Asymptotic",
+      "source_sha256": "0b4430661431f00072bc52f37efcf973fc0a8403a6e6e866f912af6cc7e4886e",
+      "direct_project_imports": {
+        "OneTurnFlow.PowerLaw": "300001aaf6a600b61be2eb63f74698be1ef23d56bedccf9429dc710ac8495551"
+      },
+      "log": "'OneTurnFlow.winding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "64a1a90ea16ec13c263253a0cbdb927d307635e77257632c40f58105ae3710f4",
+      "seconds": 15.08
+    },
+    {
+      "module": "OneTurnFlow.LengthAudit",
+      "source_sha256": "14ce3e5b9d9110154300a504ca2e152963b537819eff8ebbb21094dc30376612",
+      "direct_project_imports": {
+        "OneTurnFlow.Asymptotic": "64a1a90ea16ec13c263253a0cbdb927d307635e77257632c40f58105ae3710f4"
+      },
+      "log": "Checked 44 declarations including 42 theorems in OneTurnFlow.",
+      "olean_sha256": "1684d4d106907287f5344565f54302a888925a55125b24132431a987aade34c8",
+      "seconds": 14.14
+    },
+    {
+      "module": "OneTurnFlow",
+      "source_sha256": "8f165353fe84212853c770d10e535e26d70664c7d6381585761fd6212ace7b97",
+      "direct_project_imports": {
+        "OneTurnFlow.LengthAudit": "1684d4d106907287f5344565f54302a888925a55125b24132431a987aade34c8"
+      },
+      "log": "",
+      "olean_sha256": "9b30532c02b41923934342045c975fd04f44c14eea6c5bc3b78e099d8a6db99b",
+      "seconds": 13.05
+    }
+  ],
+  "exit_code": 0
+}
