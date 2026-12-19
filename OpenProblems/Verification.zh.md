@@ -33,6 +33,7 @@
 | 初始曲线简单的整体迁移 | [三阶位移](Migration/Migration/Drift/Theorem.lean) · [折返点估计](Migration/Migration/Density/Theorem.lean) · [位移界](Migration/Migration/Stress/Displacement.lean) | [自由流研究稿](Migration/Research/Simple/README.zh.md)与[正惩罚推广](PenalizedMigration/Research/Simple/README.zh.md)要求初始曲线无自交、相对间隔任意大。完整的非线性构造仍待核验。 |
 | 高应力极限 | [椭圆或直径](SolitonClassification/Research/Limits/README.zh.md) · [径向运动](SolitonClassification/Research/Radial/README.zh.md) | 已核验[直径拼接](SolitonClassification/Research/Chain/README.zh.md)、[时长、相位与能量求和](SolitonClassification/Research/Duration/README.zh.md)和[周期奇偶性与变差](SolitonClassification/Research/Cyclic/README.zh.md)。 |
 | 周期长度、能量与拐点数 | [弧段误差](SolitonClassification/Research/ArcEstimates/README.zh.md) · [周期公式](SolitonClassification/Research/Inflections/README.zh.md) | 已核验[长度](SolitonClassification/Research/Period/README.zh.md)、[能量及乘积](SolitonClassification/Research/Bending/README.zh.md)的下界与取等条件，以及[能量三次方上界](SolitonClassification/Research/Ellipse/README.zh.md)和[拐点数二次方上界](SolitonClassification/Research/Inflections/README.zh.md)。 |
+| 高应力下的嵌入性 | [局部间距和三个无自交判据](SolitonClassification/Research/Loops/README.zh.md) | 已核验一圈非退化椭圆极限推出原曲线最终无自交。长度、拐点数和能量判据需要统一的正应力下界。 |
 | 高应力下的具体解族 | [相位符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) | 具体闭合族的存在、轴比选择、[高应力下的分类](AnalyticApproach.zh.md)和[无穷多条质心逃逸曲线](CentroidEscape/Research/Analytic/RadialCentroid.md)仍需分别证明。 |
 
 具体的高能形状清单、第三能级的数值和正维解族是否存在仍是研究问题。
