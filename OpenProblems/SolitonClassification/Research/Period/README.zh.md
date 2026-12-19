@@ -1,6 +1,6 @@
 # 高应力闭曲线有多长
 
-[下界定理](../../SolitonClassification/Limits/MinimumPeriod.lean) · [整列收敛](../../SolitonClassification/Limits/ShortestProfiles.lean) · [椭圆与直径](../Limits/README.zh.md) · [原稿](../HighStress/DiameterChains.md) · [核验记录](verification.json)
+[下界定理](../../SolitonClassification/Limits/MinimumPeriod.lean) · [整列收敛](../../SolitonClassification/Limits/ShortestProfiles.lean) · [椭圆与直径](../Limits/README.zh.md) · [能量与乘积](../Bending/README.zh.md) · [原稿](../HighStress/DiameterChains.md) · [核验记录](verification.json)
 
 沿用[高应力极限的记号](../Limits/README.zh.md)。$L$ 是一个闭合周期的长度，$A^2$ 是最大应力。取 $\gamma=4\pi/\ell^2$、$\omega=\sqrt{\gamma/3}$、$D=3\omega$，其中 $\ell$ 为标准双扭线的长度。对任意一列 $A\to\infty$ 的闭合自相似浸入曲线，
 
