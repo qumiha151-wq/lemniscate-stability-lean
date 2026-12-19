@@ -1,6 +1,6 @@
 # 应力消失时的径向运动
 
-[总定理](../../SolitonClassification/Limits/RadialLimit.lean) · [直线公式](../../SolitonClassification/Limits/RadialSegment.lean) · [连接时间](../../SolitonClassification/Limits/RadialBridge.lean) · [核验记录](verification.json)
+[总定理](../../SolitonClassification/Limits/RadialLimit.lean) · [直线公式](../../SolitonClassification/Limits/RadialSegment.lean) · [连接时间](../../SolitonClassification/Limits/RadialBridge.lean) · [多段拼接](../Chain/README.zh.md) · [核验记录](verification.json)
 
 沿用[高应力极限](../Limits/README.zh.md)的缩放和记号，$Y$ 表示极限位置，$W$ 表示极限应力。设 $I$ 是开区间，且在 $I$ 上恒有 $W=0$ 和 $Y\ne0$。存在单位向量 $v$ 和不属于 $I$ 的实数 $b$，使得
 
