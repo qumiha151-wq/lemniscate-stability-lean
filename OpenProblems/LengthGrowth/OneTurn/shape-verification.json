@@ -1,0 +1,140 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 354,
+  "compiled": [
+    {
+      "module": "OneTurnFlow.Circularity",
+      "source_sha256": "558e4fec2d1bf61667b913ae39338b3f4d081c57cf510e43c0c7b414b65a3201",
+      "direct_project_imports": {
+        "OneTurnFlow.Asymptotic": "64a1a90ea16ec13c263253a0cbdb927d307635e77257632c40f58105ae3710f4"
+      },
+      "log": "'OneTurnFlow.center_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.err_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.err_L1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5e09e6f0368eee810f230fda0333f4ca440bc163de7786d4efc63cbc452adf33",
+      "seconds": 14.61
+    },
+    {
+      "module": "OneTurnFlow.Flux",
+      "source_sha256": "b0fd90c290a3deb6a00c1e3553a7b9d15a1decf73333110dbfc6c42de405e834",
+      "direct_project_imports": {
+        "OneTurnFlow.Circularity": "5e09e6f0368eee810f230fda0333f4ca440bc163de7786d4efc63cbc452adf33"
+      },
+      "log": "'OneTurnFlow.multiplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.drift_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.force_normal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.flux_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "114ec3089c22ebba9686d02f7de60539235d0f18bbb7819eea1c665e1a253992",
+      "seconds": 15.25
+    },
+    {
+      "module": "OneTurnFlow.MaterialCenter",
+      "source_sha256": "265e2db9a2330ad77f61173bc7fe8d8d88338883df0e371bb8ed66e63f078710",
+      "direct_project_imports": {
+        "OneTurnFlow.Flux": "114ec3089c22ebba9686d02f7de60539235d0f18bbb7819eea1c665e1a253992"
+      },
+      "log": "'OneTurnFlow.mean_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f8324165d2fe60f2caf9835165ed80c98cadffc43aebf42481918deb84197860",
+      "seconds": 14.52
+    },
+    {
+      "module": "OneTurnFlow.SpeedBound",
+      "source_sha256": "34c3e81e01a41dcfa3273768beccc145e4410997a34f39d989dfca69007ae316",
+      "direct_project_imports": {
+        "OneTurnFlow.MaterialCenter": "f8324165d2fe60f2caf9835165ed80c98cadffc43aebf42481918deb84197860"
+      },
+      "log": "'OneTurnFlow.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d5e0b602e5944d6e222898db7adff5dcc3346ae79595455074fe20ffaf02018f",
+      "seconds": 14.23
+    },
+    {
+      "module": "OneTurnFlow.Sublinear",
+      "source_sha256": "9099feddd931fb4ff6955d7667ee32eba95997102bd3703da9073c5c30d9bced",
+      "direct_project_imports": {
+        "OneTurnFlow.SpeedBound": "d5e0b602e5944d6e222898db7adff5dcc3346ae79595455074fe20ffaf02018f"
+      },
+      "log": "'OneTurnFlow.sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4dbe81c55e621a10e9dc103c0c4537257a7088e76ea976a55dea75d35d44b232",
+      "seconds": 14.45
+    },
+    {
+      "module": "OneTurnFlow.Recenter",
+      "source_sha256": "6b0de36b49e92a99e21e2e60dec704a296c2126220b2292bd5b4300a9e40fe04",
+      "direct_project_imports": {
+        "OneTurnFlow.Sublinear": "4dbe81c55e621a10e9dc103c0c4537257a7088e76ea976a55dea75d35d44b232"
+      },
+      "log": "'OneTurnFlow.centroid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8578baf366640ba0ecc82b0649d0c5e296d3e4b6913022933c5bc9f94bae3a75",
+      "seconds": 13.69
+    },
+    {
+      "module": "OneTurnFlow.Phase",
+      "source_sha256": "53a40d004594b7d72b5cb68c93afed496aafa3804d7041a27fde4fb4b3959948",
+      "direct_project_imports": {
+        "OneTurnFlow.Recenter": "8578baf366640ba0ecc82b0649d0c5e296d3e4b6913022933c5bc9f94bae3a75"
+      },
+      "log": "'OneTurnFlow.circle_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.scaled_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ec7faf765a5f41dbd5b831a8a50a768ed983aeb6ea94a5a8e74a00631e61f944",
+      "seconds": 13.81
+    },
+    {
+      "module": "OneTurnFlow.Frame",
+      "source_sha256": "9bbea4a5bf69c27dec7c12fa02528b6bf12b34cc9e1107597b9173942fd185f8",
+      "direct_project_imports": {
+        "OneTurnFlow.Phase": "ec7faf765a5f41dbd5b831a8a50a768ed983aeb6ea94a5a8e74a00631e61f944"
+      },
+      "log": "'OneTurnFlow.position_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.tangent_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b0ef93d2882545b00591c159752cba046796f5f27679aae22fa07287bc3645df",
+      "seconds": 14.36
+    },
+    {
+      "module": "OneTurnFlow.BendingError",
+      "source_sha256": "c3024474cfdc09a4794d4e00186ffbcf8da15523a41ed7cb92038f466f0987b6",
+      "direct_project_imports": {
+        "OneTurnFlow.Frame": "b0ef93d2882545b00591c159752cba046796f5f27679aae22fa07287bc3645df"
+      },
+      "log": "'OneTurnFlow.bendingError_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0b9f8420d18624d0331c10dcffef772c3decf9d41f1ec959795e1212d9c905d1",
+      "seconds": 14.31
+    },
+    {
+      "module": "OneTurnFlow.Shape",
+      "source_sha256": "457ec8985f1265a767ebcb3ddaac2148a9b63f178391b003a8848c473bd499d0",
+      "direct_project_imports": {
+        "OneTurnFlow.BendingError": "0b9f8420d18624d0331c10dcffef772c3decf9d41f1ec959795e1212d9c905d1"
+      },
+      "log": "'OneTurnFlow.low_energy_shape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneTurnFlow.round_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ec70d35aed68caad42782eb7583bbc4db1dd2f9e3aa9094907ec70357ffeaff2",
+      "seconds": 13.98
+    },
+    {
+      "module": "OneTurnFlow.Slice",
+      "source_sha256": "fd421da4ca70c01fa6e29428ba5b547a101c5b8b5f183823d970c6d3be7c3072",
+      "direct_project_imports": {
+        "OneTurnFlow.Shape": "ec70d35aed68caad42782eb7583bbc4db1dd2f9e3aa9094907ec70357ffeaff2"
+      },
+      "log": "'OneTurnFlow.nash_shape' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a458d7135469bff0c0be6bda0654ab5fef64542b50e0101dc617e7efe5773d64",
+      "seconds": 13.78
+    },
+    {
+      "module": "OneTurnFlow.ShapeAudit",
+      "source_sha256": "d6e843db3e570bb63d2441c1ee088d728b4f301ce8d9ef5a6ff87e353839454b",
+      "direct_project_imports": {
+        "OneTurnFlow.Slice": "a458d7135469bff0c0be6bda0654ab5fef64542b50e0101dc617e7efe5773d64"
+      },
+      "log": "Checked 171 declarations including 148 theorems in OneTurnFlow.",
+      "olean_sha256": "a000396edb2691234625d23e1c1f371e15ffa633901befbe971b17d12e416bd6",
+      "seconds": 14.2
+    },
+    {
+      "module": "OneTurnFlow",
+      "source_sha256": "3420432a576a505974f9d3e5ebf393c778a5b8f30cd0aee736db9a834e3eb4d5",
+      "direct_project_imports": {
+        "OneTurnFlow.LengthAudit": "1684d4d106907287f5344565f54302a888925a55125b24132431a987aade34c8",
+        "OneTurnFlow.ShapeAudit": "a000396edb2691234625d23e1c1f371e15ffa633901befbe971b17d12e416bd6"
+      },
+      "log": "",
+      "olean_sha256": "fe6556be448b534867e6af277dd9bb15826b0c36681696bc5fb04b4e133eafea",
+      "seconds": 13.69
+    }
+  ],
+  "exit_code": 0
+}
