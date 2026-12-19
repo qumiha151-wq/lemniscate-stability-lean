@@ -1,6 +1,6 @@
 # 高应力下的椭圆与直径
 
-[Lean 结论](../../SolitonClassification/Limits/LimitShapes.lean) · [闭合长度与取等条件](../Period/README.zh.md) · [原研究稿第 2 节](../HighStress/EllipticLimits.tex) · [核验记录](verification.json) · [返回专题](../../../Topics.zh.md#自相似解的分类)
+[Lean 结论](../../SolitonClassification/Limits/LimitShapes.lean) · [闭合长度与取等条件](../Period/README.zh.md) · [原研究稿第 2 节](../HighStress/EllipticLimits.tex) · [核验记录](verification.json) · [返回专题](../../../Topics.zh.md#旋转与高应力)
 
 取任意一列非圆的闭合自相似浸入曲线。把相似中心放在原点，以弧长 $s$ 参数化。记单位切向和左法向为 $T,N$，有向曲率为 $k$。设膨胀率为 $a$、旋转率为 $b$，允许 $a^2+b^2=1$ 或 $a=1$。定义
 
@@ -28,7 +28,7 @@ Y(t)=\gamma t W(0),\qquad W(t)=(1-\omega^2t^2)W(0),
 \qquad -1/\omega\le t\le1/\omega .
 $$
 
-这些结论不需要给出转数、对称性或最小应力。它们没有指定 $W$ 恒为零的区间怎样运动，也没有证明每种轴比都能出现。非圆椭圆的轴比选择和相应实际闭曲线的构造是另外的问题。
+这些结论不需要给出转数、对称性或最小应力。在 $W=0$ 且 $Y\ne0$ 的开区间上，[径向运动定理](../Radial/README.zh.md)给出速率为 1 的直线段和切线的一致收敛。非圆椭圆的轴比选择和相应实际闭曲线的构造是另外的问题。
 
 ## 为什么平均速度能精确算出
 
