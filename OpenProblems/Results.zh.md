@@ -17,7 +17,7 @@
 
 每个解析参数块内的实坐标都可在开单位区间中独立取值。任一坐标组合都产生一个解，且能读回坐标。每块至多有四个自由参数，固定归一化长度或 $U=L\int k^2\,ds$ 后至多三个。[参数表的存在性](SolitonClassification/Research/Moduli/README.zh.md)使用了选择原理。它没有算出所有标签、维数和高能区域的形状，也没有判定正维解族是否实际存在。
 
-[前两个能级](SolitonClassification/SolitonClassification/Minimum/Theorem.lean)是 $4\pi^2$ 和 $36\pi$，分别由单覆盖圆和伯努利双扭线给出。[第三能级](SolitonClassification/Research/Third/README.zh.md)满足 $36\pi<U_3\le16\pi^2$。已证明有曲线达到它，实际数值尚未确定。
+[前两个能级](SolitonClassification/SolitonClassification/Minimum/Theorem.lean)是 $4\pi^2$ 和 $36\pi$，分别由单覆盖圆和伯努利双扭线给出。[第三能级](SolitonClassification/Research/Third/README.zh.md)满足 $36\pi<U_3\le16\pi^2$。已经证明它能达到。若低于二重圆的 $16\pi^2$，达到它的曲线必为[零转数且只遍历一次](SolitonClassification/Research/OneTurn/README.zh.md)。实际数值尚未确定。
 
 ## 计算与核验范围
 

@@ -40,6 +40,7 @@
 | --- | --- |
 | 单覆盖圆与双扭线 | [中文导读](SolitonClassification/Research/Minimum/README.zh.md) · [英文证明](SolitonClassification/Research/Minimum/Minimum.tex) · [Lean 主定理与两条显式曲线](SolitonClassification/SolitonClassification/Minimum/Theorem.lean) |
 | 第三能级的存在性 | [中文导读](SolitonClassification/Research/Third/README.zh.md) · [英文证明](SolitonClassification/Research/Third/Third.tex) · [Lean 总定理](SolitonClassification/SolitonClassification/Third/Theorem.lean) |
+| 非零转数直到二重圆 | [中文导读](SolitonClassification/Research/OneTurn/README.zh.md) · [英文证明](SolitonClassification/Research/OneTurn/Proof.md) · [耗散与第三能级](SolitonClassification/SolitonClassification/OneTurn/DoubleCircle.lean) |
 | 转数为零的低能解 | [中文导读](SolitonClassification/Research/Turning/README.zh.md) · [英文证明](SolitonClassification/Research/Turning/Turning.tex) · [Lean 分类定理](SolitonClassification/SolitonClassification/Turning/Theorem.lean) |
 | 两段转向判据 | [中文导读](SolitonClassification/Research/Paired/README.zh.md) · [英文证明](SolitonClassification/Research/Paired/Paired.tex) · [Lean 定理](SolitonClassification/SolitonClassification/Paired/Theorem.lean) |
 | 经过中心的拐点 | [中文说明](SolitonClassification/Research/Endpoint/README.zh.md) · [九页证明](SolitonClassification/Research/Endpoint/Endpoint.tex) · [主定理](SolitonClassification/SolitonClassification/Endpoint/Theorem.lean) |
