@@ -1,2 +1,3 @@
 import BernoulliFlow.MomentAudit
 import BernoulliFlow.EntryAudit
+import BernoulliFlow.ContractionAudit
