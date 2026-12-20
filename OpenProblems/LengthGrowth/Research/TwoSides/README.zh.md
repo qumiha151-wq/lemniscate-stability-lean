@@ -19,6 +19,10 @@ $$
 
 这解决了[一般转数文稿第六节](../RotatingFront/AllTurning.md)的零点稳定性步骤。应用到具体转数还需构造满足上述估计的双端演化。
 
+## 接续证明
+
+[反射后的六个简单零点](../DoubleCount/README.zh.md)处理两端分别截断、弧坐标变换和材料重标记。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.Inflections.TwoSidesAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 249 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/Inflections/TwoSidesAudit.lean)覆盖本次导入的 `LengthGrowth` 中 3613 个声明，其中 2678 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
