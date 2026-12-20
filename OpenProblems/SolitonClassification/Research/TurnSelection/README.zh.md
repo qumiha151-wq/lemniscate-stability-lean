@@ -1,6 +1,6 @@
 # 精确端点角和两支解
 
-在[第一个反射条件](../FirstShooting/README.zh.md)确定的弧段上，记 $\alpha_j(t)=2\psi_{\rm end}$。这一步解决[文稿](../HighStress/EllipticLimits.tex)第 5 节的第二个端点方程，并推出第 6 节的局部转角展开。
+在[第一个反射条件](../FirstShooting/README.zh.md)确定的弧段上，记 $\alpha_j(t)=2\psi_{\rm end}$。这一步解决[文稿](../HighStress/EllipticLimits.tex)第 5 节的第二个端点方程，并推出第 6 节的局部转角展开。紧区间上的统一性见[共同解族与各阶导数](../CompactBranch/README.zh.md)。
 
 | 结论 | Lean 入口 |
 | --- | --- |

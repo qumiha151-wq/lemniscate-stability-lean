@@ -17,6 +17,7 @@
 | 高应力下最小应力比能否识别双拐点支撑周期 | [严格阈值与轴比选择](Research/AxisChoice/README.zh.md) | [闭曲线判据](SolitonClassification/Limits/ClosedAxes.lean) |
 | 高频振荡时能否同时控制参数导数 | [光滑平均](Research/SmoothAveraging/README.zh.md) | [存在](SolitonClassification/Reflection/SmoothAveraging.lean) · [一致收敛](SolitonClassification/Reflection/CompactFamilies.lean) |
 | 每个充分大的 $j$ 是否都有转数一、恰有 $4j$ 个简单拐点的嵌入纯膨胀子 | [最小周期与嵌入性](Research/FirstReturn/README.zh.md) | [存在定理](SolitonClassification/Reflection/SelectedEmbedding.lean) |
+| 不同轴比处的反射解如何衔接 | [统一选根与各阶导数](Research/CompactBranch/README.zh.md) | [紧区间主定理](SolitonClassification/Reflection/CompactInterval.lean) |
 | 如何精确达到下一个反射截面 | [第一个端点方程](Research/FirstShooting/README.zh.md) | [位置和积分的极限](SolitonClassification/Reflection/GraphConvergence.lean) |
 | 转数和拐点数能否决定形状 | [图像不等价与有限交集](Research/DistinctImages/README.zh.md) | [同计数双支](SolitonClassification/Reflection/DistinctTwins.lean) |
 | 走完整个周期后看到什么 | [椭圆周线与闭圆环](Research/WholeImages/README.zh.md) | [两族曲线的 Hausdorff 极限](SolitonClassification/Reflection/ImageLimits.lean) |
