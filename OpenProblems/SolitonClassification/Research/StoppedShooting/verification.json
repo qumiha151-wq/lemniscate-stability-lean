@@ -1,0 +1,99 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 24,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Ray.ClosedFaceDistance",
+      "source_sha256": "52462fcdb8e948d13340eab610039c2eda0d6ed23f253fe9294c4b430d64ab94",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.OrderedMiranda": "d58c48274c246fd2e1b9874b6689906ef999ed879a632722e8c7dfba55479803"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Face.both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Face.distance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "00fbf5a5c831fa7e9054f8a84c342fb233d87976f5b95284f2a619dab9cc6883",
+      "seconds": 12.27
+    },
+    {
+      "module": "SolitonClassification.Ray.ConditionalFaces",
+      "source_sha256": "c07d5f221c58d5523c3ebf8fe3b9a4e9bdf947b63218875611c676019c37c59a",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ClosedFaceDistance": "00fbf5a5c831fa7e9054f8a84c342fb233d87976f5b95284f2a619dab9cc6883"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.closed_miranda' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.two_stage' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e3ec902b858419d7a916bbde56482b37615899f9abc44d192aa14199c43e063d",
+      "seconds": 12.55
+    },
+    {
+      "module": "SolitonClassification.Ray.SliceMiranda",
+      "source_sha256": "0fbd860cefea061f7480388f72756eacfc9679db4ebbe6b369a0f9dd9ab75655",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ConditionalFaces": "e3ec902b858419d7a916bbde56482b37615899f9abc44d192aa14199c43e063d"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.slice_miranda' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fe999c771166adca5b81fe72c8df3019366f48e21efb4e83a8c39978a7816924",
+      "seconds": 12.55
+    },
+    {
+      "module": "SolitonClassification.Ray.FirstContact",
+      "source_sha256": "db53a092f8f127e4fbee3736aff22c7d9503ecdf007e18188d8375044f840f24",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.SliceMiranda": "fe999c771166adca5b81fe72c8df3019366f48e21efb4e83a8c39978a7816924"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Window.hit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dc405208835ebbd516d5e20aa0a5ba54d2f751a2e32878343e38048efba1e596",
+      "seconds": 12.58
+    },
+    {
+      "module": "SolitonClassification.Ray.ContactGraph",
+      "source_sha256": "289d8816c11efec05a18130cc16d8da6bfb33cf0365f7ed91fe80a75d6b6a8f3",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.FirstContact": "dc405208835ebbd516d5e20aa0a5ba54d2f751a2e32878343e38048efba1e596"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Window.hit_compact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "308c9564cd2193ea09f4cc1fa3c34ead5ee9f0f460d7f293beae7ee66904ed41",
+      "seconds": 12.84
+    },
+    {
+      "module": "SolitonClassification.Ray.StrictExit",
+      "source_sha256": "86f02acf78941f2d191fbb9acb6481f3bc6b2da8422264b799bcc8db0ba3084b",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ContactGraph": "308c9564cd2193ea09f4cc1fa3c34ead5ee9f0f460d7f293beae7ee66904ed41"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Window.Outward.unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "9152949eda39845407d74a8cca7378ead092067c3adcdf3e79c05ed1d9153684",
+      "seconds": 12.7
+    },
+    {
+      "module": "SolitonClassification.Ray.StoppingSets",
+      "source_sha256": "8bc6f96d9208926fdd910f2983596ae071c34c584f7a987dc98b03e84f2d7d55",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.StrictExit": "9152949eda39845407d74a8cca7378ead092067c3adcdf3e79c05ed1d9153684"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Window.Regular.side_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Window.Regular.target_closed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8df166878222216b93beac39dbb92de1f0485d223036ede1dfed6f7560d4b7bb",
+      "seconds": 12.58
+    },
+    {
+      "module": "SolitonClassification.Ray.StoppedMiranda",
+      "source_sha256": "161ee6098d7a0986f30d28623972037186372d03799881a7bb22c32affa79365",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.StoppingSets": "8df166878222216b93beac39dbb92de1f0485d223036ede1dfed6f7560d4b7bb"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Window.shooting' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c0f8b212aa8a7c4b6e12f264a224630e5dfa9143386f4812e3a0ed584a13defc",
+      "seconds": 12.28
+    },
+    {
+      "module": "SolitonClassification.Ray.StoppedShootingAudit",
+      "source_sha256": "4c206d278018d6b2556465168016917c4f4a3aeb47e23928ee9f499ced4effaa",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.StoppedMiranda": "c0f8b212aa8a7c4b6e12f264a224630e5dfa9143386f4812e3a0ed584a13defc"
+      },
+      "log": "Checked 170 declarations including 121 theorems in ClosedSimilarity.Limits.Ray.",
+      "olean_sha256": "0c317c3543618689f869840ad5fe5b353e1f1a3a0452a902371d185a8ae70290",
+      "seconds": 12.84
+    }
+  ],
+  "exit_code": 0
+}
