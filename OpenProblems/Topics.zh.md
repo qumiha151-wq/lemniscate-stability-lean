@@ -62,6 +62,7 @@
 | 从拐点数到转角 | [任意支撑周期的二阶转角](SolitonClassification/Research/RotationLaw/README.zh.md) · [有界转角公式与最小应力的反推](SolitonClassification/Research/BoundedAngle/README.zh.md) |
 | 高频反射构造 | [光滑平均与参数导数](SolitonClassification/Research/SmoothAveraging/README.zh.md) · [从极限单根求精确根](SolitonClassification/Research/SmoothShooting/README.zh.md) · [第一个反射条件](SolitonClassification/Research/FirstShooting/README.zh.md) · [精确端点角与两支解](SolitonClassification/Research/TurnSelection/README.zh.md) |
 | 整个轴比区间上的反射解 | [统一解族与各阶导数](SolitonClassification/Research/CompactBranch/README.zh.md) · [实际转角的精确根数](SolitonClassification/Research/FiniteAngles/README.zh.md) |
+| 镜面对称的形状计数 | [三个原始图像与短周期类唯一性](SolitonClassification/Research/ThreeLower/README.zh.md) |
 | 从曲率识别图像 | [系数与镜面判据](SolitonClassification/Research/IntrinsicGenerator/README.zh.md) · [图像对称与旋转群](SolitonClassification/Research/RotationGroup/README.zh.md) |
 | 镜面对称与标记 | [四种标记的精确端点](SolitonClassification/Research/MirrorAxes/README.zh.md) · [最短闭合与拐点](SolitonClassification/Research/SignedClosures/README.zh.md) · [实际应力与曲率](SolitonClassification/Research/MarkedStress/README.zh.md) · [最短支撑周期](SolitonClassification/Research/SupportMarks/README.zh.md) · [两条非相似曲线](SolitonClassification/Research/SeparateMarks/README.zh.md) |
 | 从弧段到曲线 | [全局反射与有理转角](SolitonClassification/Research/GlobalReflection/README.zh.md) · [闭合纯膨胀子与精确计数](SolitonClassification/Research/PhysicalReturns/README.zh.md) · [最小周期、嵌入性和同计数双支](SolitonClassification/Research/FirstReturn/README.zh.md) · [相似变换下的有限交集](SolitonClassification/Research/DistinctImages/README.zh.md) |
