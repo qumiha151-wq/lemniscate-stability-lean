@@ -18,7 +18,7 @@ $$
 3. 对每个 $j$ 选一个距 $t$ 不超过可行距离下确界加 $1/(j+1)$ 的参数。[这样选出的整列收敛](../../SolitonClassification/Reflection/FullIndexSelection.lean)，无需对临界点另取子列。
 4. [接回实际反射解](../../SolitonClassification/Reflection/FreeShooting.lean)，验证[峰值、应力比和最小周期](../../SolitonClassification/Reflection/MeasuredLaps.lean)，最后用 $|2m_j-q_j|=1$ 得到[第二个极限](../../SolitonClassification/Reflection/CountedShift.lean)。
 
-本页的轴比参数由极限应力比定义。位置曲线的收敛另行证明。
+本页的轴比参数由极限应力比定义。位置曲线在[逐渐扩大的相位区间内一致收敛到椭圆](../EllipseImage/README.zh.md)。
 
 ## 复核
 

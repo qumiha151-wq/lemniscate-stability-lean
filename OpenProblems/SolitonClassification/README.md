@@ -19,6 +19,7 @@
 | 每个充分大的 $j$ 是否都有转数一、恰有 $4j$ 个简单拐点的嵌入纯膨胀子 | [最小周期与嵌入性](Research/FirstReturn/README.zh.md) | [存在定理](SolitonClassification/Reflection/SelectedEmbedding.lean) |
 | 如何精确达到下一个反射截面 | [第一个端点方程](Research/FirstShooting/README.zh.md) | [位置和积分的极限](SolitonClassification/Reflection/GraphConvergence.lean) |
 | 转数和拐点数能否决定形状 | [图像不等价与有限交集](Research/DistinctImages/README.zh.md) | [同计数双支](SolitonClassification/Reflection/DistinctTwins.lean) |
+| 在多长的区间上接近椭圆 | [位置的显式极限](Research/EllipseImage/README.zh.md) | [随振荡数增长的区间](SolitonClassification/Reflection/Subquadratic.lean) |
 | 有界转角的下界能否达到 | [达到最低值和任意内点应力比](Research/AllRatios/README.zh.md) | [全序列构造](SolitonClassification/Reflection/SharpDeparture.lean) |
 | 如何从转角和拐点数反推最小应力比 | [估计与等号条件](Research/BoundedAngle/README.zh.md) | [有界转角定理](SolitonClassification/Limits/BoundedAngleLaw.lean) |
 | 应力始终不低于峰值的固定正比例时，旋转率能有多大 | [与周期长度无关的指数衰减](Research/PitchLimit/README.zh.md) | [周期支撑](SolitonClassification/Limits/FreeScalePitch.lean) · [平面闭曲线](SolitonClassification/Limits/GeometricExponential.lean) |
