@@ -21,6 +21,8 @@ $$
 - 对[任意内点应力比的构造](../AllRatios/README.zh.md)，只要 $n_j/j^2\to0$，在 $|s|\le1+2n_j$ 上仍有[一致收敛](../../SolitonClassification/Reflection/Subquadratic.lean)。
 - 对[每次支撑返回精确转过半圈的嵌入族](../FirstReturn/README.zh.md)，[`half_fit`](../../SolitonClassification/Reflection/ExactWindow.lean) 证明在整条实轴上一致收敛。
 
+整条曲线在平面中的点集可能有不同极限，见[完整周期的两个极限](../WholeImages/README.zh.md)。
+
 ## 误差为什么可控
 
 [坐标恒等式](../../SolitonClassification/Reflection/EllipseImage.lean)把应力随动坐标写回平面。[实际峰值归一化](../../SolitonClassification/Reflection/TrueScale.lean)和[紧参数族](../../SolitonClassification/Reflection/QuarterWindow.lean)给出四分之一段上的一致收敛。一次反射得到 $[-1,1]$。记实际支撑转角为 $\alpha_j$，误差为 $e_j(s)=|Y_j(s)-E_a(s)|$。一次支撑返回后两点分别旋转 $\alpha_j$ 和 $\pi$，于是
