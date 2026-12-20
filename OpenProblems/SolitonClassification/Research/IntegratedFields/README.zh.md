@@ -16,6 +16,10 @@ $$\frac{|J(t)-J(\delta^2x)|}{\delta}\le\frac{C'}{1+x},\qquad 0\le\delta^2x\le t\
 
 先固定 $x$ 再令 $D$ 增长，最后让 $x$ 增长即可消去这段误差。
 
+## 接续证明
+
+[横向位置公式](../TransversePath/README.zh.md)将两条估计应用于原曲线。
+
 ## 复核
 
 在 [SolitonClassification](../../) 运行 `lake build SolitonClassification.Transverse.IntegratedFieldsAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1353 个模块，未变动的依赖按哈希复用。[公理检查](../../SolitonClassification/Transverse/IntegratedFieldsAudit.lean)覆盖本次导入的 `ClosedSimilarity.Limits.Ray` 中 1537 个声明，其中 1102 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
