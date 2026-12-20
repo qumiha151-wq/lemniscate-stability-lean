@@ -96,7 +96,7 @@
 
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
-| 沿同一直径往返的构造 | [步骤与证明进度](Research/DiameterLimit/README.zh.md) | [长弧存在定理](SolitonClassification/Ray/LongArc.lean) · [多参数射击](SolitonClassification/Ray/RadialShooting.lean) · [换向定理](Research/Transition/README.zh.md) · [原始闭合解](Research/ClosedRays/README.zh.md) |
+| 沿同一直径往返的构造 | [转数为一时达到最小渐近拐点比](Research/DiameterTheorem/README.zh.md) · [构造步骤](Research/DiameterLimit/README.zh.md) | [闭合解序列](SolitonClassification/Ray/SharpSequence.lean) · [最小值定理](SolitonClassification/Ray/InflectionMinimum.lean) |
 | 走完整个周期后看到什么 | [椭圆周线与闭圆环](Research/WholeImages/README.zh.md) | [两族曲线的 Hausdorff 极限](SolitonClassification/Reflection/ImageLimits.lean) |
 | 弧长换参后是否仍收敛 | [位置收敛与导数间隙](Research/ArcEllipse/README.zh.md) | [两种闭合解的完整结论](SolitonClassification/Reflection/PhysicalEllipse.lean) |
 | 在多长的区间上接近椭圆 | [位置的显式极限](Research/EllipseImage/README.zh.md) | [随振荡数增长的区间](SolitonClassification/Reflection/Subquadratic.lean) |
