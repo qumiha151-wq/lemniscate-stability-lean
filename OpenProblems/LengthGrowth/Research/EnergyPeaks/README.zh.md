@@ -24,6 +24,10 @@ $$
 3. [剖面峰值](../../LengthGrowth/Inflections/BendPeak.lean)由初始斜率和力的上界推出。若前一个弧长单位上始终有 $|U|\le7/5$，则 $U''\le39/20$，两次积分即得 $U(1)<-7/5$。再用尾部衰减，可将全局最大值定位在 $[0,112]$ 内。
 4. [最大值的取到](../../LengthGrowth/Inflections/PeakQuarter.lean)用到材料重标记覆盖整个周期。一旦四分之一弧的归一化长度超过 $112$，在剖面峰值点与实际峰值点各比较一次，就得到[双向误差界与极限](../../LengthGrowth/Inflections/PeakAsymptotic.lean)。
 
+## 接续证明
+
+[同一条曲线上的弧长分布](../AllTests/README.zh.md)补齐第七节在转数为零时的有界性和连续检验函数极限。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.Inflections.EnergyPeaksAudit`。本组 13 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 783 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/Inflections/EnergyPeaksAudit.lean)覆盖本次导入的 `LengthGrowth` 中 8404 个声明，其中 6330 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

@@ -2,6 +2,8 @@
 
 [中文图解源稿](Guide.zh.tex) · [英文证明](Winding.tex) · [Lean 主定理](../../LengthGrowth/Winding/Theorem.lean) · [核验记录](verification.json)
 
+[加强定理](../AllTests/README.zh.md)另给出任意连续检验函数的极限，并将它与每个时刻的拐点个数、能量和曲率极限合并。
+
 这里研究的是[长度增长问题中的同一条例子](../Barrier/README.zh.md)。这条光滑闭曲线的转数是零，按纯法向的自由弹性流运动。它始终经过原点，弧长质心也始终在原点。
 
 把曲线除以膨胀尺度 $\rho=(e^2+2+2t)^{1/4}$，记缩小后的长度为 $4\ell$，其中 $\ell=(\omega/2)\log(e^2+2+2t)+b_0+o(1)$。多出来的长度主要用在反复绕圈上。
