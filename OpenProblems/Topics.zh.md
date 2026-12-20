@@ -53,7 +53,7 @@
 | 主题 | 资料 |
 | --- | --- |
 | 全局旋转率 | [中文说明](SolitonClassification/Research/Pitch/README.zh.md) · [六页证明](SolitonClassification/Research/Pitch/Pitch.tex) · [主定理](SolitonClassification/SolitonClassification/Pitch/Theorem.lean) |
-| 大应力下的旋转率衰减 | [中文说明](SolitonClassification/Research/Decay/README.zh.md) · [八页证明](SolitonClassification/Research/Decay/Decay.tex) · [主定理](SolitonClassification/SolitonClassification/Decay/Theorem.lean) · [相位平均与任意阶矩](SolitonClassification/Research/MomentBound/README.zh.md) |
+| 大应力下的旋转率衰减 | [中文说明](SolitonClassification/Research/Decay/README.zh.md) · [八页证明](SolitonClassification/Research/Decay/Decay.tex) · [主定理](SolitonClassification/SolitonClassification/Decay/Theorem.lean) · [正应力下界与指数衰减](SolitonClassification/Research/PitchLimit/README.zh.md) · [相位平均与任意阶矩](SolitonClassification/Research/MomentBound/README.zh.md) |
 | 曲率、应力与最远距离 | [中文说明](SolitonClassification/Research/Radius/README.zh.md) · [七页证明](SolitonClassification/Research/Radius/Radius.tex) · [主定理](SolitonClassification/SolitonClassification/Radius/Theorem.lean) · [局部应力估计](SolitonClassification/Research/LocalStress/README.zh.md) |
 | 高应力下的极限形状 | [中文说明](SolitonClassification/Research/Limits/README.zh.md) · [径向运动](SolitonClassification/Research/Radial/README.zh.md) · [穿越与拼接](SolitonClassification/Research/Chain/README.zh.md) · [周期求和](SolitonClassification/Research/Duration/README.zh.md) · [奇偶性与变差](SolitonClassification/Research/Cyclic/README.zh.md) |
 | 高应力曲线的嵌入性 | [局部间距和三个判据](SolitonClassification/Research/Loops/README.zh.md) · [转数与嵌入性](SolitonClassification/Research/TurningLaw/README.zh.md) · [支撑周期与半圈条件](SolitonClassification/Research/SupportLaw/README.zh.md) |

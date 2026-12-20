@@ -121,7 +121,7 @@ $$
 这就是平面简谐振子。其轨迹可以是椭圆，也可以退化为线段。确定轴比还要再算两阶校正，并证明真实曲线在选定的两个反射点之间恰好转过直角。这里用解析积分与隐函数定理完成闭合。
 
 - [旋转率与膨胀率之比有普适上界](SolitonClassification/Research/HighStress/UniversalPitch.md)，所有非圆闭合解均适用。
-- [应力很大时](SolitonClassification/Research/HighStress/SmallPitchLimits.md)，该比值趋于零。若最小应力至少是最大值的某个固定正比例，还得到[指数估计](SolitonClassification/Research/HighStress/ExponentialPitch.md)。
+- [应力很大时](SolitonClassification/Research/HighStress/SmallPitchLimits.md)，该比值趋于零。若最小应力至少是最大值的某个固定正比例，还得到[指数估计](SolitonClassification/Research/PitchLimit/README.zh.md)。Lean 证明对任意周期支撑成立，使用应力对数的周期积分处理共振项。
 - [短周期分类与拐点数下界](SolitonClassification/Research/HighStress/ShortPeriodClassification.md)区分了圆极限的短周期分支和更长的周期。一般分类还需处理应力接近零和周期不受控等情形。
 
 **验证范围。** Lean 已验证[矩递推与应力换元](SolitonClassification/SolitonClassification/StressMoments.lean)、[平均方程的旋转排除](SolitonClassification/SolitonClassification/StressAngular.lean)、[轴比唯一性](SolitonClassification/SolitonClassification/AxisRatio.lean)和[两个根的代数](SolitonClassification/SolitonClassification/AngleSplit.lean)。二阶平均的系数另有[有理数复算](SolitonClassification/Research/HighStress/verify_selected_eccentricity.py)。从实际曲线到极限方程以及新曲线的存在性仍属书面证明，尚未经同行评审。

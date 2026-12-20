@@ -2,7 +2,7 @@
 
 [平均后的精确系数](../../SolitonClassification/Limits/EulerTransport.lean) · [一次求导的统一界](../../SolitonClassification/Limits/TransportBound.lean) · [周期原函数](../../SolitonClassification/Limits/UniformPrimitive.lean) · [核验记录](verification.json)
 
-这里构造[椭圆极限文稿](../HighStress/EllipticLimits.tex)第三节所需的估计。把求导转到测试函数上，可以同时处理所有阶数。以下结论只涉及测试函数的代数与相位平均，应用到闭合轨道还需要周期积分和迭代。
+这里构造[椭圆极限文稿](../HighStress/EllipticLimits.tex)第三节所需的估计。把求导转到测试函数上，可以同时处理所有阶数。[周期积分与有限次迭代](../PitchLimit/README.zh.md)将这里的估计用于实际轨道，给出与周期长度无关的指数衰减。
 
 ## 选取两个以相同比例变化的量
 
