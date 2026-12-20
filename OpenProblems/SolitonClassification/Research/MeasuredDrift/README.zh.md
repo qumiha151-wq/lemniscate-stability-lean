@@ -21,7 +21,7 @@ $$
 - 写 $U'=\sigma v_U$。归一化导数中的实乘子 $\kappa=\nu^4/(wv_U)$ 满足[统一界](../../SolitonClassification/Gap/BoundedMultiplier.lean) $|\kappa|h^3\le C$。因此三次校正后[剩余误差趋于零](../../SolitonClassification/Gap/AngularTail.lean)。
 - [`Spot.localForce`](../../SolitonClassification/Gap/AngularForceLimit.lean) 给出消去相位后的角导数极限。再应用[四次矩恒等式](../../SolitonClassification/Gap/ObservedFlux.lean)，就得到开头的式子。
 
-这里的投影使用随点变化的 $\mathcal E(t)$。得到角度偏差还需要控制一周内 $\mathcal E(t)-\mathcal E(0)$ 的影响。
+这里的投影使用随点变化的 $\mathcal E(t)$。[整周期比较](../StressGapLaw/README.zh.md)控制了 $\mathcal E(t)-\mathcal E(0)$ 并给出转角偏差。
 
 ## 复核
 

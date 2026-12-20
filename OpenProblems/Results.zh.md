@@ -5,7 +5,7 @@
 | 问题 | 结论 | 形式化入口 |
 | --- | --- | --- |
 | 转数为零时的双扭线是否局部稳定 | 原项目证明有限重覆盖的局部稳定性，另有谱隙渐近式 | [原证明](../Lemniscate/LemniscateStability.lean) · [谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) |
-| 如何分类所有闭合自相似解 | 有全局的唯一参数对应。任一有界能量范围只涉及有限个解析参数块。固定绕数与互素的大拐点半数时，指定高应力条件下[镜面对称形状恰有三类](SolitonClassification/Research/ThreeShapes/README.zh.md)。在固定正相对应力下界和固定绝对转数 $N\ge1$ 下，应力充分大时最短周期内的 $2M$ 个拐点给出[恰好 $M(N-1)$ 个横截双点](SolitonClassification/Research/CollisionCount/README.zh.md)，无需对称性。一般高能解的清单仍不完整 | [返回条件](SolitonClassification/SolitonClassification/ArcCriterion.lean) · [双向对应](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [解析分类](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) |
+| 如何分类所有闭合自相似解 | 有全局的唯一参数对应。任一有界能量范围只涉及有限个解析参数块。固定绕数与互素的大拐点半数时，指定高应力条件下[镜面对称形状恰有三类](SolitonClassification/Research/ThreeShapes/README.zh.md)。在固定正相对应力下界和固定绝对转数 $N\ge1$ 下，应力充分大时最短周期内的 $2M$ 个拐点给出[恰好 $M(N-1)$ 个横截双点](SolitonClassification/Research/CollisionCount/README.zh.md)，无需对称性。转角有界的闭解满足[应力间隙](SolitonClassification/Research/StressGapLaw/README.zh.md)。一般高能解的清单仍不完整 | [返回条件](SolitonClassification/SolitonClassification/ArcCriterion.lean) · [双向对应](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [解析分类](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) |
 | 所有解是否满足四次根长度上界 | 否。有光滑全时解满足 $L(t)/(t^{1/4}\log t)\to c>0$ | [长度反例](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean) |
 | 弧长质心能否逃向无穷远 | 能。有光滑解的质心横坐标为 $c(1+4t)^{1/4}$，两点法证明 $c>1/60$，另一项构造给出 $0.5048248661035<c<0.5048248661036$ | [两点法](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) · [高精度界](CentroidEscape/CentroidEscape/ShortSolution.lean) |
 | 自由流能否整条越过直线 | 能。一个光滑闭浸入及其邻域内的光滑初值均可迁移 | [自由迁移](Migration/KernelReplay/Free.lean) · [高度界](Migration/KernelReplay/Chain.lean) |

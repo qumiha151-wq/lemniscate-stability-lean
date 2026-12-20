@@ -1,5 +1,7 @@
 # A stress gap for bounded-turn closed profiles
 
+[Lean proof of (1)](../StressGapLaw/README.zh.md) · [Closed curves at arbitrary scale](../../SolitonClassification/Gap/ClosedStressGap.lean). The formal proof uses a periodic correction on the limiting circle and works at every stress level.
+
 For a periodic free-elastic similarity support put the similarity center at zero and choose scale so that the dilation $a>0$ and rotation $b$ satisfy $a^2+b^2=1$. Write
 $$
  S=(k^2/2)T+k_s N,\qquad A^2=\max |S|,\qquad
