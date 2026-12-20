@@ -35,7 +35,7 @@ $$
 
 **核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。[早期的 Lean 定理](LengthGrowth/Research/RotatingFront/Matching.md)把整条旋转轮廓的存在性归结为一张有限表。每个小段只需用一次带权积分估计，权函数 $P(t)=1+4t^2$ 满足 $\int_0^t P(r)\,dr\le P(t)/2$。同一论证可以处理全部小段。无穷远处用两个实二维平面求解线性方程，再用收缩映射处理非线性项。给定表和符号条件，Lean 还能证明轮廓恰有三个简单零点，正半轴唯一的零点在 $(2.5,2.625)$ 内。
 
-原来这张表的完整验证依靠独立的整数程序和书面论证。下面的短证明已经在 Lean 中完成轮廓的构造。把轮廓变成闭合光滑流所需的具体函数空间估计还没有全部接入 Lean。
+原来这张表的完整验证依靠独立的整数程序和书面论证。下面的短证明已经在 Lean 中完成轮廓的构造。[转数为零的闭合光滑流](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean)已在 Lean 中无条件构造。[三个简单零点的证明](LengthGrowth/Research/ProfileZeros/README.zh.md)只增加一对权重。指定任意转数的双端构造仍只核验了部分步骤。
 
 **更短的轮廓证明。** [两参数射击法](LengthGrowth/Research/RotatingFront/ShortShooting.md)只需追踪到弧长 48。两列变分分别记录改变初始斜率、角速度后终点怎样移动。终点的两个偏差给出一个收缩映射，压缩因子小于 $1/5$。找到不动点后，就能接上趋向圆形的无穷长尾部。[独立有理数程序](LengthGrowth/Research/RotatingFront/short_shoot.py)只用 64 段，无需计算长程矩阵乘积或逆矩阵。
 
@@ -434,7 +434,7 @@ $$
 
 这里的 $c_*$ 正是前面决定最短长度修正的横向偏移。把振荡段的横向高度和弧长权重分别归一化，两个极限都正比于余弦，它们的乘积积分给出 $\pi/2$。回程对质心的贡献保持有界，不会抵消增长的主项。于是可以选定一个质心偏离原点的初始形状。此后随时间膨胀，质心按同一倍数 $(1+4t)^{1/4}$ 远离原点。
 
-[新的 Lean 推导](CentroidEscape/CentroidEscape/AnalyticEscape.lean)从两项一致收敛、回程一阶矩的界和积分分解出发，给出质心主项及逃逸结论。初始曲线族的构造和几何估计仍是书面证明。两个项目的代码互不导入。
+[质心的独立子工程](CentroidEscape/Research/Radial/README.zh.md)从初始形状的构造一直证明到无穷多条光滑解的质心逃逸。它在固定坐标下直接积分两段一致极限，以半圆面积求出上述系数。[早期推导](CentroidEscape/CentroidEscape/AnalyticEscape.lean)保留了另一条条件式证明。
 
 质心可以趋于无穷远，并不能直接推出整条曲线会跨过一条直线。
 

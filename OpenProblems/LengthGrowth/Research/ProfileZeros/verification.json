@@ -1,0 +1,110 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 243,
+  "compiled": [
+    {
+      "module": "LengthGrowth.Inflections.Separator",
+      "source_sha256": "ba5248e6d450f9080d59798a36bf9c9c3d0df50835d308197678b71d819c1500",
+      "direct_project_imports": {
+        "LengthGrowth.Barrier.Profile": "8eda140920f69f071c4159c51f12619a345310b311857c2fe5366bda6dce8284"
+      },
+      "log": "'LengthGrowth.Inflections.separation_check' depends on axioms: [propext]",
+      "olean_sha256": "50646359298bc2a71c65e0954ecfe2261bae6a797985ca5ce131033eeccdf41b",
+      "seconds": 15.91
+    },
+    {
+      "module": "LengthGrowth.Inflections.SeparationBound",
+      "source_sha256": "48997c9e48b4915c47ea9dad8515b8901842df9dcc62a429ff00325f471f615d",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.Separator": "50646359298bc2a71c65e0954ecfe2261bae6a797985ca5ce131033eeccdf41b"
+      },
+      "log": "'LengthGrowth.Inflections.weight_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "17a918ada43553892ec379264f5bc7a4f165cd8b647a34b57b4a77d7824ddd6d",
+      "seconds": 14.28
+    },
+    {
+      "module": "LengthGrowth.Inflections.WeightOrder",
+      "source_sha256": "c32c200f4b765943a8bbc290d4a1bc575d816ea8c7f47912e1052935e2d0766c",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.SeparationBound": "17a918ada43553892ec379264f5bc7a4f165cd8b647a34b57b4a77d7824ddd6d"
+      },
+      "log": "'LengthGrowth.Inflections.clock_covers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.alpha_order' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e0edc38c02055d67dc10499910353ca0ef5e63c4278d8208779c4b0275eb6542",
+      "seconds": 13.72
+    },
+    {
+      "module": "LengthGrowth.Inflections.ExactSeparation",
+      "source_sha256": "ab6b588edf44a4923a7ab53983735a32b67777b3eea372e7d6bdaadb5e6b2aab",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.WeightOrder": "e0edc38c02055d67dc10499910353ca0ef5e63c4278d8208779c4b0275eb6542"
+      },
+      "log": "'LengthGrowth.Inflections.tube_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.true_weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.separated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "51e64d511802d882267142bd2961375bf4bab0b019e6471cc261fe02cccbbc72",
+      "seconds": 14.05
+    },
+    {
+      "module": "LengthGrowth.Inflections.ProfileSeparation",
+      "source_sha256": "ad8a723554c65c861d5580364fbc501c1fab92675c55d957c253d3739c9c0d48",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.ExactSeparation": "51e64d511802d882267142bd2961375bf4bab0b019e6471cc261fe02cccbbc72"
+      },
+      "log": "'LengthGrowth.Inflections.clear_profile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e923e49af5e624257c2350380d3b3427c182d78d41819ddf3ce5ebf50301c9d2",
+      "seconds": 14.08
+    },
+    {
+      "module": "LengthGrowth.Inflections.UpwardCrossing",
+      "source_sha256": "16363802d8f32f42816d6d778c7ef7e79bcc27084edf4099a36a09f005585313",
+      "direct_project_imports": {
+        "LengthGrowth.Barrier.Profile": "8eda140920f69f071c4159c51f12619a345310b311857c2fe5366bda6dce8284"
+      },
+      "log": "'LengthGrowth.Inflections.above_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.below_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.no_two_up' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "04c7b66c8ad0e43a321b4cca4c43fa3c873b5991f0d0bcc4a56d7442cc88b1a6",
+      "seconds": 12.97
+    },
+    {
+      "module": "LengthGrowth.Inflections.SingleCrossing",
+      "source_sha256": "de53029cbaae6ebfc3fc7aa3a63dd2f67637bb4cbb192007339f033facd364dd",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.ProfileSeparation": "e923e49af5e624257c2350380d3b3427c182d78d41819ddf3ce5ebf50301c9d2",
+        "LengthGrowth.Inflections.UpwardCrossing": "04c7b66c8ad0e43a321b4cca4c43fa3c873b5991f0d0bcc4a56d7442cc88b1a6"
+      },
+      "log": "'LengthGrowth.Inflections.OrderedZeros.single' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d1472bc7946ef808ea06b1d61448b6bd192436f51235d6f085cd3c75228f59ff",
+      "seconds": 13.5
+    },
+    {
+      "module": "LengthGrowth.Inflections.StableQuarter",
+      "source_sha256": "b943a42d4915f0163a579e2c93efd77db2662b063fa2e33638a341faaf5a7532",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.SingleCrossing": "d1472bc7946ef808ea06b1d61448b6bd192436f51235d6f085cd3c75228f59ff"
+      },
+      "log": "'LengthGrowth.Inflections.Clear.stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.Clear.half_line' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d5a3ded60f53138a19087829874b554ce402d35003f5fe0aa3bc743fff883293",
+      "seconds": 13.66
+    },
+    {
+      "module": "LengthGrowth.Inflections.ThreeCrossings",
+      "source_sha256": "2652308a577ae32abbf32f984f28ece9029d7432a9f76207c7e78794939b6646",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.StableQuarter": "d5a3ded60f53138a19087829874b554ce402d35003f5fe0aa3bc743fff883293"
+      },
+      "log": "'LengthGrowth.Inflections.three_simple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a5cc8b4cc8ac3cbf4383657ce0e732ab7087d443649924bcbd53430d4fd203f6",
+      "seconds": 13.31
+    },
+    {
+      "module": "LengthGrowth.Inflections.ProfileZerosAudit",
+      "source_sha256": "3c57432eb1b83f2218441c37fb965fae5fd5e1e5918f32d4e342c77382f6601c",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.ThreeCrossings": "a5cc8b4cc8ac3cbf4383657ce0e732ab7087d443649924bcbd53430d4fd203f6"
+      },
+      "log": "Checked 49 declarations including 32 theorems in LengthGrowth.Inflections.",
+      "olean_sha256": "98d9092b6f6ee10706008eac0b106b0efcaa46ef1e695b61d5bc9b0f13f0ed54",
+      "seconds": 13.51
+    }
+  ],
+  "exit_code": 0
+}

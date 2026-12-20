@@ -7,7 +7,7 @@ $$
 $$
 The symmetric construction has turning number zero. [Part III](AllTurning.md) provides a trajectory for every prescribed integer turning number with the same coefficient. The [combined manuscript](LogarithmicGrowth.tex) includes all three parts. The flow may be started sufficiently late to have six simple inflections at every time. This is a proposed answer to the length question in [Miura and Wheeler, Section 1.2](https://arxiv.org/abs/2404.12619). It also attains the order in the earlier [finite sign-change estimate](../FiniteSignChanges/FiniteSignChanges.md). The proof is a research manuscript with a finite computer-assisted part and partial Lean verification.
 
-**Formal status.** The [rotating solution on the line](RotatingImmersion.md) is now unconditional in Lean. The prescribed-turning closed examples remain results of the research manuscript with partial formal verification.
+**Formal status.** Lean proves the [smooth closed flow with turning number zero](../../LengthGrowth/ActualFlow/SmoothOutcome.lean) and the [three simple zeros of a stationary rotating profile](../ProfileZeros/README.zh.md). The [single-interval construction](../Barrier/README.zh.md) supersedes the older finite checks for existence. The construction for every prescribed turning number in Part III still has partial verification.
 
 ## What to read and reproduce
 
@@ -39,7 +39,7 @@ The end result of the last module is **conditional**. In Part II, $a'$ belongs t
 
 The [64-segment construction](BalancedFront.md) is independent of the older 896-step table. The Lean kernel has now checked the residual bounds, signs, all joins and both endpoints of the short construction. The [spatial existence theorem](../../LengthGrowth/ActualFlow/ShortBalanced.lean) requires no hypotheses. The [geometric theorem](../../LengthGrowth/ActualFlow/ShortImmersion.lean) also constructs a smooth rotating immersion of the real line with its actual normal velocity, material point motion, three simple inflections and integral balances. See the [geometric proof map](RotatingImmersion.md) and [latest audit](RotatingImmersionVerification.json).
 
-The rotating immersion has no positive period. Implementation of the inverse estimates on the moving Sobolev spaces, regularity of the moving-interval solution and assembly into a smooth closed immersion are **not yet proved end to end in Lean**. The project makes no unconditional Lean claim that the counterexample exists.
+The rotating immersion has no positive period. The [closed-flow audit](../../LengthGrowth/Barrier/FlowAudit.lean) now covers the inverse estimates, regularity and reconstruction of the symmetric counterexample. The earlier module summaries below describe individual steps.
 
 ## Prescribed turning number
 
