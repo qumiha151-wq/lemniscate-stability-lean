@@ -19,6 +19,10 @@ $$
 
 式 (5) 控制未经修正的初始数据。精确达到零误差和在演化中保持几何闭合是不同的证明步骤。
 
+## 接续证明
+
+[精确修正](../ExactClosure/README.zh.md)在右侧单独消去两个非线性闭合误差。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.CommonAxisAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 781 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/CommonAxisAudit.lean)覆盖本次导入的 `LengthGrowth` 中 8479 个声明，其中 6352 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
