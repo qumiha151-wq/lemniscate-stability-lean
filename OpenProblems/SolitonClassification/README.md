@@ -17,6 +17,7 @@
 | 高应力下最小应力比能否识别双拐点支撑周期 | [严格阈值与轴比选择](Research/AxisChoice/README.zh.md) | [闭曲线判据](SolitonClassification/Limits/ClosedAxes.lean) |
 | 高频振荡时能否同时控制参数导数 | [光滑平均](Research/SmoothAveraging/README.zh.md) | [存在](SolitonClassification/Reflection/SmoothAveraging.lean) · [一致收敛](SolitonClassification/Reflection/CompactFamilies.lean) |
 | 每个充分大的 $j$ 是否都有转数一、恰有 $4j$ 个简单拐点的嵌入纯膨胀子 | [最小周期与嵌入性](Research/FirstReturn/README.zh.md) | [存在定理](SolitonClassification/Reflection/SelectedEmbedding.lean) |
+| 怎样排除更短的支撑周期 | [周期和标记](Research/SupportMarks/README.zh.md) | [最小周期与两个标记](SolitonClassification/Mirror/MarkedGenerators.lean) |
 | 四种标记闭合后会不会多重覆盖 | [最短闭合与拐点](Research/SignedClosures/README.zh.md) · [标记处的应力](Research/MarkedStress/README.zh.md) | [全部互素计数](SolitonClassification/Mirror/FourClosures.lean) |
 | 两种方向和两类轴端如何选根 | [四种镜面标记](Research/MirrorAxes/README.zh.md) | [存在和局部唯一性](SolitonClassification/Mirror/MarkedSelection.lean) |
 | 反射族中同一转角对应几个参数 | [精确根数和唯一极小点](Research/FiniteAngles/README.zh.md) | [有限振荡次数的计数公式](SolitonClassification/Reflection/PhysicalMultiplicity.lean) |
