@@ -5,6 +5,7 @@
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
 | 三种形状的图像怎样趋近极限 | [整圈极限](Research/WholeOutline/README.zh.md) | [一致收敛与分类](SolitonClassification/Cycles/GeometricLimits.lean) |
+| 零转角时的最小应力 | [三次方上界](Research/ZeroTurnBound/README.zh.md) | [一般周期支撑](SolitonClassification/Gap/InvariantMinimum.lean) · [原曲线](SolitonClassification/Gap/ZeroTurnStress.lean) |
 | 校正后的法向分量会不会变号 | [周期最大值法](Research/SignedRatioLaw/README.zh.md) | [全周期定向](SolitonClassification/Gap/NoSignChange.lean) |
 | 应力退化时的漂移 | [圆周恒等式](Research/CircleReduction/README.zh.md) | [归一化极限](SolitonClassification/Gap/FluxLimit.lean) · [校正微分方程](Research/DrivenFlow/README.zh.md) · [误差表](Research/UniformErrors/README.zh.md) |
 | 高应力下的拐点计数与旋转群是否依赖镜面对称 | [最短周期与互素性](Research/PrimitivePeriods/README.zh.md) | [无对称假设的周期定理](SolitonClassification/Cycles/PrimitivePeriods.lean) · [统一计数](SolitonClassification/Cycles/ShapeNumber.lean) |
