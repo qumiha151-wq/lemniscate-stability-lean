@@ -23,6 +23,10 @@ $$
 
 这给出了[一般转数文稿](../RotatingFront/AllTurning.md)所需的初始几何条件。沿整个时间区间求解带有初值限制的双端演化仍需额外证明。
 
+## 接续证明
+
+[任意转数的光滑闭曲线](../InitialLoops/README.zh.md)把初值积分为平面坐标，并由坐标导数复核几何曲率与实际长度。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.ExactClosureAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 789 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/ExactClosureAudit.lean)覆盖本次导入的 `LengthGrowth` 中 8542 个声明，其中 6399 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

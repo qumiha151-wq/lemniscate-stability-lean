@@ -47,6 +47,7 @@ The [additional audit](AllTurningVerification.json) covers three modules.
 
 * [Signed geometry and estimate (5)](../CommonAxis/README.zh.md) cover the two initial scalar constraints, including the orientation of the negative endpoint.
 * [Exact nonlinear initial closure](../ExactClosure/README.zh.md) realizes the two constraints with smooth right-supported functions. This uses exact triangular columns and a scalar nonlinear solve.
+* [Closed initial immersions](../InitialLoops/README.zh.md) have length four times the scale and six simple inflections for every admissible integer turn. The signed curvature is computed from the two coordinate functions.
 * [RotatingTwoModes](../../LengthGrowth/ActualFlow/RotatingTwoModes.lean) constructs the two-mode right inverse with a quantitative determinant bound.
 * [TurningJoin](../../LengthGrowth/ActualFlow/TurningJoin.lean) verifies the common physical reflection axis, reversed tangent and integer turn from the endpoint equations and initial constraints.
 * [TwoEndGrowth](../../LengthGrowth/ActualFlow/TwoEndGrowth.lean) takes the exponentially weighted squared errors in the two endpoint speeds and proves the exact asymptotic coefficient, including a time shift, for the length of the two reflected copies. The assumptions on the speeds are provided by the analytic construction in Part III.
