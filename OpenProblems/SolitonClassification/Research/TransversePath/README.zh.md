@@ -19,6 +19,10 @@ w_0(t)=(2t-\gamma t^2)/3.$$
 
 该极限包含折返点 $u=0$。[`Series.offset_limit`](../../SolitonClassification/Transverse/ThresholdMatching.lean) 给出了确定 $a$ 的充分条件。固定内层时间取极限后再取大时间极限，两次取极限的误差由 $C/(1+x)$ 控制。
 
+## 接续证明
+
+[折返点的局部极限](../InnerLaunches/README.zh.md)将反射点读数与极限轨道的横向量联系起来。
+
 ## 复核
 
 在 [SolitonClassification](../../) 运行 `lake build SolitonClassification.Transverse.TransversePathAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1362 个模块，未变动的依赖按哈希复用。[公理检查](../../SolitonClassification/Transverse/TransversePathAudit.lean)覆盖本次导入的 `ClosedSimilarity.Limits.Ray` 中 1592 个声明，其中 1151 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
