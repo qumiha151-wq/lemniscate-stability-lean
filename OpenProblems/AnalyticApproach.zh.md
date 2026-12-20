@@ -124,7 +124,7 @@ $$
 - [应力很大时](SolitonClassification/Research/HighStress/SmallPitchLimits.md)，该比值趋于零。若最小应力至少是最大值的某个固定正比例，还得到[指数估计](SolitonClassification/Research/PitchLimit/README.zh.md)。Lean 证明对任意周期支撑成立，使用应力对数的周期积分处理共振项。
 - [短周期分类与拐点数下界](SolitonClassification/Research/HighStress/ShortPeriodClassification.md)区分了圆极限的短周期分支和更长的周期。一般分类还需处理应力接近零和周期不受控等情形。
 
-**验证范围。** Lean 已验证[矩递推与应力换元](SolitonClassification/SolitonClassification/StressMoments.lean)、[平均方程的旋转排除](SolitonClassification/SolitonClassification/StressAngular.lean)、[轴比唯一性](SolitonClassification/SolitonClassification/AxisRatio.lean)和[两个根的代数](SolitonClassification/SolitonClassification/AngleSplit.lean)。二阶平均的系数另有[有理数复算](SolitonClassification/Research/HighStress/verify_selected_eccentricity.py)。从实际曲线到极限方程以及新曲线的存在性仍属书面证明，尚未经同行评审。
+**验证范围。** Lean 已验证[实际曲线的椭圆或直径极限](SolitonClassification/Research/Limits/README.zh.md)、[振子的严格矩界、轴比方程和三次漂移的角度积分](SolitonClassification/Research/Oscillator/README.zh.md)。二阶平均的系数另有[有理数复算](SolitonClassification/Research/HighStress/verify_selected_eccentricity.py)。选定轴比的真实闭合族仍需验证。
 
 ## 固定转数与拐点数，还有多少种形状？
 
