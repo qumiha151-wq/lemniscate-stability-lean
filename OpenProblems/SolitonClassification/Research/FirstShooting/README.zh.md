@@ -20,7 +20,7 @@
 - [时间换算](../../SolitonClassification/Reflection/EllipseClock.lean)给出显式平均轨道的参数。其导数是 $(\cos^2\xi+t^2\sin^2\xi)/\omega$，严格为正。用[反函数](../../SolitonClassification/Reflection/EllipseParameter.lean)验证[全部五个微分方程](../../SolitonClassification/Reflection/AveragedIntegral.lean)。
 - 在[四分之一周期](../../SolitonClassification/Reflection/QuarterEndpoint.lean)，端点 $x$ 对 $H$ 的偏导为 $-2A(t)\omega/t^3<0$。[光滑平均](../SmoothAveraging/README.zh.md)与[统一求根](../SmoothShooting/README.zh.md)给出[精确的反射弧族](../../SolitonClassification/Reflection/ReflectionPieces.lean)。
 
-这里先满足位置条件。要得到闭合曲线，还需核对 $J$ 的端点恒等式、精确角度及反射后的周期。
+[第二个端点条件](../TurnSelection/README.zh.md)进一步求出精确端点角，并证明同一转角的两支弧段存在。
 
 ## 复核
 
