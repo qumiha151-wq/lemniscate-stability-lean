@@ -35,7 +35,7 @@ $$
 
 [相除](../../SolitonClassification/Limits/CircularQuotient.lean)后，未知的 $V$ 消去。任意子列都能再取到相同的极限，因此[整列收敛](../../SolitonClassification/Limits/CircularLaw.lean)。最后利用 $\sin x=x\,\mathrm{sinc}(x)$ 恢复[实数转角](../../SolitonClassification/Limits/AngularScale.lean)和[完整的复数极限](../../SolitonClassification/Limits/ComplexRotation.lean)。即使某些项恰好有 $\alpha=\alpha_0$，恒等式仍成立。
 
-这里的极限以最大应力为尺度。直接以拐点数和观测到的最小应力写出估计，还需要换算周期和消去子列选择。
+这里的极限以最大应力为尺度。[拐点数归一化的公式及反推](../BoundedAngle/README.zh.md)进一步消去了收敛子列的假设。
 
 ## 复核
 

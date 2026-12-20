@@ -37,7 +37,7 @@
 | 旋转率的指数衰减 | [正应力下界](SolitonClassification/Research/PitchLimit/README.zh.md) · [任意阶矩](SolitonClassification/Research/MomentBound/README.zh.md) | 已核验周期支撑及闭曲线的尺度不变估计。常数仅依赖最小与最大应力之比的正下界，不限制周期长度。 |
 | 支撑周期与相位方程 | [周期对应与平均化](SolitonClassification/Research/PhaseField/README.zh.md) · [多次振荡](SolitonClassification/Research/Multiple/README.zh.md) | [双拐点刚性](SolitonClassification/Research/SingleCycle/README.zh.md)保证所有旋转系数非零的解都满足[五项下界](SolitonClassification/Research/SupportFloor/README.zh.md)，允许最小应力为零。 |
 | 双拐点支撑周期 | [完整有向分类](SolitonClassification/Research/AngleClass/README.zh.md) · [实际闭曲线](SolitonClassification/Research/RealCycle/README.zh.md) | 已核验两个解析分支、按实转角的唯一性、覆盖次数、转数为正负一时的嵌入性和[应力的有界误差公式](SolitonClassification/Research/ShortLaw/README.zh.md)。 |
-| 支撑周期的转角 | [二阶转角的实数与复数极限](SolitonClassification/Research/RotationLaw/README.zh.md) | 允许混合旋转，包含圆形端点。已知缩放周期和轨道收敛到非退化椭圆时成立，排除双拐点支撑族。 |
+| 支撑周期的转角 | [二阶转角的实数与复数极限](SolitonClassification/Research/RotationLaw/README.zh.md) | [有界转角公式和三个反推结论](SolitonClassification/Research/BoundedAngle/README.zh.md)允许混合旋转与圆形端点。假定应力比有固定正下界，周期或转角有界，排除双拐点支撑族。 |
 | 高应力下的具体解族 | [相位符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) | 已核验[最小应力判据与轴比选择](SolitonClassification/Research/AxisChoice/README.zh.md)、[圆形处的相邻振荡判据](SolitonClassification/Research/Response/README.zh.md)、[实际曲线的非圆极限轴比](SolitonClassification/Research/Eccentric/README.zh.md)、[旋转误差和极限积分](SolitonClassification/Research/MixedFlux/README.zh.md)、[二阶校正与六个漂移系数](SolitonClassification/Research/SecondDrift/README.zh.md)、[轴比方程和角度函数](SolitonClassification/Research/Oscillator/README.zh.md)。双拐点族以外的具体闭合族、[高应力下的分类](AnalyticApproach.zh.md)和[无穷多条质心逃逸曲线](CentroidEscape/Research/Analytic/RadialCentroid.md)仍需分别证明。 |
 
 具体的高能形状清单、第三能级的数值和正维解族是否存在仍是研究问题。
