@@ -118,4 +118,4 @@ Conversely a sequence of marked elliptic-limit solutions has one of the stated i
 
 Passing to the opposite mark flips $H,L$ exactly when $n$ is odd, and flips the sign exactly when $m$ is odd. At least one flip occurs by coprimality. This pairs the four markings without fixed points, leaving two inequivalent elliptic shapes. Adding the unique short-family shape proves the theorem.
 
-The geometric arguments in Sections 2–4 are written proofs. The linked Lean files verify the general period and perturbation estimates, including the application of differentiability to the period identities. The averaging limit, lifting of symmetries and endpoint existence argument are not yet connected to them in Lean.
+The [primitive period theorem](../PrimitivePeriods/README.zh.md) and the [count of mirror-symmetric similarity classes](../ThreeShapes/README.zh.md) have Lean proofs under the fixed positive relative-stress floor. The proof works directly with the reduced state and recovers the support period from one return. The stress-gap extension and the claims in the later sections require separate arguments.

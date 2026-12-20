@@ -4,6 +4,7 @@
 
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
+| 高应力下的拐点计数与旋转群是否依赖镜面对称 | [最短周期与互素性](Research/PrimitivePeriods/README.zh.md) | [无对称假设的周期定理](SolitonClassification/Cycles/PrimitivePeriods.lean) · [统一计数](SolitonClassification/Cycles/ShapeNumber.lean) |
 | 固定绕数与互素的大拐点半数，指定高应力范围内有多少种镜面对称形状 | [恰好三种](Research/ThreeShapes/README.zh.md) | [相似类计数](SolitonClassification/Mirror/ThreeShapes.lean) · [三个代表与穷尽性](SolitonClassification/Mirror/MirrorClassification.lean) |
 | 双扭线之上是否有严格能隙 | [第三能级确实存在](Research/Third/README.zh.md) | [能隙与遍历次数](SolitonClassification/Third/Theorem.lean) |
 | 指定能量后还剩多少个自由参数 | [三个参数的上界](Research/Moduli/README.zh.md) | [能量谱与分类](SolitonClassification/Moduli/Theorem.lean) |
@@ -18,7 +19,6 @@
 | 高应力下最小应力比能否识别双拐点支撑周期 | [严格阈值与轴比选择](Research/AxisChoice/README.zh.md) | [闭曲线判据](SolitonClassification/Limits/ClosedAxes.lean) |
 | 高频振荡时能否同时控制参数导数 | [光滑平均](Research/SmoothAveraging/README.zh.md) | [存在](SolitonClassification/Reflection/SmoothAveraging.lean) · [一致收敛](SolitonClassification/Reflection/CompactFamilies.lean) |
 | 每个充分大的 $j$ 是否都有转数一、恰有 $4j$ 个简单拐点的嵌入纯膨胀子 | [最小周期与嵌入性](Research/FirstReturn/README.zh.md) | [存在定理](SolitonClassification/Reflection/SelectedEmbedding.lean) |
-| 没有镜面对称时怎样研究周期 | [约化方程](Research/ReducedReturn/README.zh.md) · [单点返回](Research/WaveReturn/README.zh.md) · [公因子与支撑周期](Research/AllDivisors/README.zh.md) | [精确返回](SolitonClassification/Cycles/AllDivisors.lean) |
 | 两个长周期图像能否穷尽镜面对称解中的长周期类 | [标记配对](Research/LongExhaustion/README.zh.md) | [穷尽性](SolitonClassification/Mirror/LongExhaustion.lean) |
 | 任取的镜面点会趋近哪里 | [两种主轴极限](Research/ParameterLimits/README.zh.md) | [联合子列收敛](SolitonClassification/Mirror/ParameterLimits.lean) |
 | 如何选取统一射击区间 | [半个几何周期](Research/GeometricHalf/README.zh.md) · [实测曲线到射击方程](Research/PhysicalFlight/README.zh.md) | [恢复定理](SolitonClassification/Mirror/PhysicalFlight.lean) |
