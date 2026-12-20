@@ -23,7 +23,7 @@
 | 两个长周期图像能否穷尽镜面对称解中的长周期类 | [标记配对](Research/LongExhaustion/README.zh.md) | [穷尽性](SolitonClassification/Mirror/LongExhaustion.lean) |
 | 任取的镜面点会趋近哪里 | [两种主轴极限](Research/ParameterLimits/README.zh.md) | [联合子列收敛](SolitonClassification/Mirror/ParameterLimits.lean) |
 | 如何选取统一射击区间 | [半个几何周期](Research/GeometricHalf/README.zh.md) · [实测曲线到射击方程](Research/PhysicalFlight/README.zh.md) | [恢复定理](SolitonClassification/Mirror/PhysicalFlight.lean) |
-| 比较不同圈的相对位移 | [分数波位移](Research/FractionalStep/README.zh.md) · [中点公式](Research/HalfWave/README.zh.md) | [一阶公式](SolitonClassification/Cycles/FractionalEndpoint.lean) · [二阶公式](SolitonClassification/Cycles/HalfAcceleration.lean) |
+| 比较不同圈的相对位移 | [分数波位移](Research/FractionalStep/README.zh.md) · [中点公式](Research/HalfWave/README.zh.md) | [一阶公式](SolitonClassification/Cycles/FractionalEndpoint.lean) · [二阶公式](SolitonClassification/Cycles/HalfAcceleration.lean) · [局部抵消](Research/TwoLaunches/README.zh.md) |
 | 自交会不会产生额外的图像对称 | [图像对称与旋转群](Research/RotationGroup/README.zh.md) | [旋转群阶数](SolitonClassification/Mirror/RotationOrder.lean) |
 | 如何从曲率判断镜面对称 | [相似系数与镜面判据](Research/IntrinsicGenerator/README.zh.md) | [法线条件的充要性](SolitonClassification/Mirror/NormalCriterion.lean) |
 | 两类标记是否可能给出同一图像 | [非相似性](Research/SeparateMarks/README.zh.md) | [两个不同形状](SolitonClassification/Mirror/TwoMarkedShapes.lean) |
