@@ -285,6 +285,8 @@ The translation preserves (1). This proves the theorem.
 
 ## Appendix. Exactly six simple inflections
 
+The [Lean theorem](../../LengthGrowth/Inflections/SixInflections.lean) now proves this assertion. Its [proof](../SixFlow/README.zh.md) uses one monotone derivative weight in place of the individual step tests below.
+
 The same flow has exactly six simple curvature zeros on each sufficiently late closed slice. Thus a uniform finite bound on the number of inflections is compatible with the logarithmic factor in (1).
 
 Here are details of the additional integer tests in [check_front.py](check_front.py), with the notation of [RotatingFront.md](RotatingFront.md). Before step $j$, indexed from $0$ through $895$, the nominal node satisfies

@@ -18,6 +18,10 @@ $$\frac{W_1(s/\ell)}{\ell}-k'(s)=\frac L\ell u_x(Ls/\ell),\qquad 0\le s\le48.$$
 
 [右侧一致趋于零](../../LengthGrowth/Inflections/EventualSlope.lean)。结合整段上的曲率一致估计，即可使用[扰动计数定理](../../LengthGrowth/Inflections/StableQuarter.lean)，无需在漫长的圆形尾部逐点估计导数。
 
+## 接续证明
+
+[实际闭曲线流](../SixFlow/README.zh.md)在每个时刻恰有六个简单拐点。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.Inflections.QuarterZerosAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 664 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/Inflections/QuarterZerosAudit.lean)覆盖本次导入的 `LengthGrowth.Inflections` 中 60 个声明，其中 43 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

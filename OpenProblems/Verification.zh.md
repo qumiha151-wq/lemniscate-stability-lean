@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 每时刻六个简单拐点 | [增长与计数](LengthGrowth/LengthGrowth/Inflections/SixInflections.lean) · [证明](LengthGrowth/Research/SixFlow/README.zh.md) | [核验记录](LengthGrowth/Research/SixFlow/verification.json) |
 | 长度增长 | [旋转剖面](LengthGrowth/LengthGrowth/Barrier/Theorem.lean) · [光滑闭曲线解](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean) | [单区间估计](LengthGrowth/Research/Barrier/README.zh.md) · [核验记录](LengthGrowth/Research/Barrier/verification.json) |
 | 质心逃逸的无穷族 | [系数与实际流](CentroidEscape/Research/Radial/RadialCentroid/CentroidTheorem.lean) · [解析证明](CentroidEscape/Research/Radial/README.zh.md) | [独立工程核验](CentroidEscape/Research/Radial/verification.json) |
 | 质心逃逸的具体例子 | [两点估计](CentroidEscape/CentroidEscape/Intrinsic/TwoPoints.lean) · [实际解](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) | [两点法核验](CentroidEscape/Research/Intrinsic/verification.json) · [高精度证明](CentroidEscape/Research/Chords/README.zh.md) |

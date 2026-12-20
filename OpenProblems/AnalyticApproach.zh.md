@@ -35,7 +35,7 @@ $$
 
 **核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。[早期的 Lean 定理](LengthGrowth/Research/RotatingFront/Matching.md)把整条旋转轮廓的存在性归结为一张有限表。每个小段只需用一次带权积分估计，权函数 $P(t)=1+4t^2$ 满足 $\int_0^t P(r)\,dr\le P(t)/2$。同一论证可以处理全部小段。无穷远处用两个实二维平面求解线性方程，再用收缩映射处理非线性项。给定表和符号条件，Lean 还能证明轮廓恰有三个简单零点，正半轴唯一的零点在 $(2.5,2.625)$ 内。
 
-原来这张表的完整验证依靠独立的整数程序和书面论证。下面的短证明已经在 Lean 中完成轮廓的构造。[转数为零的闭合光滑流](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean)已在 Lean 中无条件构造。[三个简单零点的证明](LengthGrowth/Research/ProfileZeros/README.zh.md)只增加一对权重。指定任意转数的双端构造仍只核验了部分步骤。
+原来这张表的完整验证依靠独立的整数程序和书面论证。下面的短证明已经在 Lean 中完成轮廓的构造。[转数为零的闭合光滑流](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean)已在 Lean 中无条件构造。[三个简单零点的证明](LengthGrowth/Research/ProfileZeros/README.zh.md)只增加一对权重。[实际流的六个简单拐点](LengthGrowth/Research/SixFlow/README.zh.md)已随长度增长定理一起证明。指定任意转数的双端构造仍只核验了部分步骤。
 
 **更短的轮廓证明。** [两参数射击法](LengthGrowth/Research/RotatingFront/ShortShooting.md)只需追踪到弧长 48。两列变分分别记录改变初始斜率、角速度后终点怎样移动。终点的两个偏差给出一个收缩映射，压缩因子小于 $1/5$。找到不动点后，就能接上趋向圆形的无穷长尾部。[独立有理数程序](LengthGrowth/Research/RotatingFront/short_shoot.py)只用 64 段，无需计算长程矩阵乘积或逆矩阵。
 
