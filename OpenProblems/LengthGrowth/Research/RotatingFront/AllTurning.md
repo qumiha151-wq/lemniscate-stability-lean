@@ -252,6 +252,6 @@ By Part I, the profile approaches a circle on each end. Its angle differs from $
 
 ## Verification
 
-The [zero-turn case](../SixFlow/README.zh.md), including the count of six simple inflections on every time slice, has an [unconditional Lean proof](../../LengthGrowth/Inflections/SixInflections.lean). The general two-end construction still requires the remaining analytic steps.
+The [zero-turn case](../SixFlow/README.zh.md), including the count of six simple inflections on every time slice, has an [unconditional Lean proof](../../LengthGrowth/Inflections/SixInflections.lean). For this case, [all three limits in Section 7](../EnergyPeaks/README.zh.md) hold on the very same six-inflection solution. The general two-end construction still requires the remaining analytic steps.
 
 The [combined manuscript](LogarithmicGrowth.tex) presents all three parts. Formal results in [RotatingTwoModes](../../LengthGrowth/ActualFlow/RotatingTwoModes.lean), [TurningJoin](../../LengthGrowth/ActualFlow/TurningJoin.lean) and [TwoEndGrowth](../../LengthGrowth/ActualFlow/TwoEndGrowth.lean) cover the two-mode inverse, the endpoint geometry and the two moving lengths respectively. [Audit record](AllTurningVerification.json). See also the [main verification guide](Verification.md) for the analytic hypotheses that are still needed.

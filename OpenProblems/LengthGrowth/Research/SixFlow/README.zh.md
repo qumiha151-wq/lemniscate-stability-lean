@@ -24,6 +24,10 @@ $$\lim_{t\to\infty}\frac{L(t)}{t^{1/4}\log t}
 
 [平移时间原点](../../LengthGrowth/Inflections/Translation.lean)后，新初值已在计数稳定的区间内。平移后的精确长度公式只改变尺度中常数项，不改变前面的正极限。
 
+## 接续证明
+
+[弯曲能量与最大曲率](../EnergyPeaks/README.zh.md)给出同一条流的三个极限及两条渐近式的常数项。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.Inflections.SixFlowAudit`。本组 7 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 763 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/Inflections/SixFlowAudit.lean)覆盖本次导入的 `LengthGrowth` 中 8269 个声明，其中 6227 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

@@ -14,7 +14,7 @@ $$
 $$
 这里 $L$ 是由平面坐标的空间导数计算的周长，按完整参数周期计，允许自交。
 
-[六个拐点](Research/SixFlow/README.zh.md) · [加强定理](LengthGrowth/Inflections/SixInflections.lean) · [原定理](LengthGrowth/ActualFlow/SmoothOutcome.lean) · [单区间证明](Research/Barrier/README.zh.md) · [公理审计](Research/Barrier/verification.json) · [其他公开问题](../README.md)
+[六个拐点](Research/SixFlow/README.zh.md) · [能量与最大曲率](Research/EnergyPeaks/README.zh.md) · [加强定理](LengthGrowth/Inflections/SixInflections.lean) · [原定理](LengthGrowth/ActualFlow/SmoothOutcome.lean) · [单区间证明](Research/Barrier/README.zh.md) · [公理审计](Research/Barrier/verification.json) · [其他公开问题](../README.md)
 
 ## 所有解的上界
 
@@ -45,6 +45,7 @@ $$
 本目录与其他公开问题的 Lean 工程相互独立。使用项目的 Lean 4.33.1 和清单固定的依赖，在此目录运行
 
 ```sh
+lake build LengthGrowth.Inflections.EnergyPeaksAudit
 lake build LengthGrowth.Inflections.SixFlowAudit
 lake build LengthGrowth.Barrier.FlowAudit
 ```
