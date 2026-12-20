@@ -1,0 +1,79 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 1771,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Gap.ClosestHalf",
+      "source_sha256": "511f72b6f169215beb6f52c2c710b28abd3f945a6346730b60f9350140a72b9d",
+      "direct_project_imports": {
+        "SolitonClassification.Gap.ClosedStressGap": "f6de322344bb04bbccd9ad410ac57b01cfa708cea16bf3b1ade9c1102575bc72"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Gap.read_offset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Selected.Gap.read_sine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "be3eaaf2bad7ce5a42e8a888ee49a82bf3dbaf93321a646c94a7f6a5a7560ec0",
+      "seconds": 15.97
+    },
+    {
+      "module": "SolitonClassification.Gap.PrincipalOffset",
+      "source_sha256": "d128ee1c315f70486c4d2c73bda6a98601df265e0b9be83f6d95fe78cde63eaf",
+      "direct_project_imports": {
+        "SolitonClassification.Gap.ClosestHalf": "be3eaaf2bad7ce5a42e8a888ee49a82bf3dbaf93321a646c94a7f6a5a7560ec0"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Gap.FineTurn.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Selected.Gap.FineTurn.residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3f10a69d25007e86b5686deab6a072e16fcdb77175a15ef05131b5152ce3049f",
+      "seconds": 15.3
+    },
+    {
+      "module": "SolitonClassification.Gap.SignedRelative",
+      "source_sha256": "98e8accf74d0006c5fe1e799f81bb67039bcf09c758c8e5def7265471dd7050b",
+      "direct_project_imports": {
+        "SolitonClassification.Gap.PrincipalOffset": "3f10a69d25007e86b5686deab6a072e16fcdb77175a15ef05131b5152ce3049f"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Gap.FineTurn.signed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Selected.Gap.coefficient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "653b674879b11ae402abaf64dd713a67b9de3759c618138441de5f2019793dac",
+      "seconds": 15.75
+    },
+    {
+      "module": "SolitonClassification.Gap.NearestTurn",
+      "source_sha256": "32780060e6075518a81254a5df88ced2c44c91a8eeb8089e7591e20f03c2d450",
+      "direct_project_imports": {
+        "SolitonClassification.Gap.SignedRelative": "653b674879b11ae402abaf64dd713a67b9de3759c618138441de5f2019793dac"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Gap.FineTurn.positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Selected.Gap.FineTurn.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d7fac00af68b343531e0c1dee410db9675711a34bc5c8700b3930d47b3691d1f",
+      "seconds": 15.56
+    },
+    {
+      "module": "SolitonClassification.Gap.AngleGapLaw",
+      "source_sha256": "68655ad942500cd779ec142783dbc7bf7c37e7aa122c5a6d60c48f26dba8dd6a",
+      "direct_project_imports": {
+        "SolitonClassification.Gap.NearestTurn": "d7fac00af68b343531e0c1dee410db9675711a34bc5c8700b3930d47b3691d1f"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Gap.Intermediate.angle_law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3f5d5363aa35e721d469576db855d967007c739087755cd2e49d81c755182f89",
+      "seconds": 14.61
+    },
+    {
+      "module": "SolitonClassification.Gap.UniformHalfTurn",
+      "source_sha256": "4f08247e652ccc81cf063b37fcc458e67037c67b912e2a8e4781ac6528e482ab",
+      "direct_project_imports": {
+        "SolitonClassification.Gap.AngleGapLaw": "3f5d5363aa35e721d469576db855d967007c739087755cd2e49d81c755182f89"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Gap.uniform_angle_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Selected.Gap.strict_overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e318581cf1a4e565a738db2d1ce601739db2fb6ac6603c81182e2724b7da8657",
+      "seconds": 15.19
+    },
+    {
+      "module": "SolitonClassification.Gap.AngleGapAudit",
+      "source_sha256": "a4a83dfa8f730c4ec8693d0a12d39d70e32805bbfe19dc4080f03ad6a225f929",
+      "direct_project_imports": {
+        "SolitonClassification.Gap.UniformHalfTurn": "e318581cf1a4e565a738db2d1ce601739db2fb6ac6603c81182e2724b7da8657"
+      },
+      "log": "Checked 1286 declarations including 1006 theorems in ClosedSimilarity.Limits.Selected.Gap.",
+      "olean_sha256": "86960b43a3ad4e085f02378a39ca2edc9664ab997df1fdc3a40fa0cc0e59e151",
+      "seconds": 15.3
+    }
+  ],
+  "exit_code": 0
+}

@@ -20,6 +20,8 @@ $$
 
 [`closed_stress_gap`](../../SolitonClassification/Gap/ClosedStressGap.lean) 直接使用弧长参数曲线。[切向量闭合](../../SolitonClassification/Gap/ClosedQuantization.lean)给出整圈条件。只重复支撑数据时，见[`invariant_gap`](../../SolitonClassification/Gap/InvariantGap.lean)。转角为零时可[无条件取第二项](../ZeroTurnBound/README.zh.md)。
 
+[最近半周的精确偏差](../AngleGap/README.zh.md)给出转角的实数渐近式和偏差方向。
+
 ## 证明的关键
 
 反设 $m\to0$ 而 $H^2m^3\to\infty$。令 $\lambda=\varepsilon^2/m^2$。对任意有界转角序列，[`Intermediate.drift_law`](../../SolitonClassification/Gap/ReturnQuotient.lean) 给出
