@@ -21,6 +21,10 @@ $$\frac{J(\delta^2x)}{\delta}=
 
 [`Series.matching_limit`](../../SolitonClassification/Transverse/ImpactLimit.lean)证明，若极限轨道的横向极限为 $C_{\rm f}$，则实际曲线的反射点读数收敛到 $C_{\rm f}/\sqrt 2$。右侧系数来自 $r=\sqrt{2|W|}$ 的归一化。
 
+## 接续证明
+
+[唯一进入轨道](../IncomingCone/README.zh.md)验证了正分支条件和极限的负号。
+
 ## 复核
 
 在 [SolitonClassification](../../) 运行 `lake build SolitonClassification.Transverse.InnerLaunchesAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1393 个模块，未变动的依赖按哈希复用。[公理检查](../../SolitonClassification/Transverse/InnerLaunchesAudit.lean)覆盖本次导入的 `ClosedSimilarity.Limits.Ray` 中 1701 个声明，其中 1242 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
