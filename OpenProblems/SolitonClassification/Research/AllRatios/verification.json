@@ -1,0 +1,129 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 1185,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Reflection.OddTurnGrid",
+      "source_sha256": "467d8467749fa1eec575145943efd688602adfa9473ae92cd52e0a2caf043b01",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.DistinctTwins": "9fb2b46a234f0043bc44273e273ac872a4a5c2a5b840b6ae8cc5286c22ffff13"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.odd_grid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "f6c29ad68a2ed6744a0a1bfdbfd99dc70f2cfcb59084604f11021595f19d692e",
+      "seconds": 15.45
+    },
+    {
+      "module": "SolitonClassification.Reflection.InteriorGrid",
+      "source_sha256": "e6865f4a6fc11e84d82599a8236d84e6316e55348d86ae0ae05dffd86aca5ce8",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.OddTurnGrid": "f6c29ad68a2ed6744a0a1bfdbfd99dc70f2cfcb59084604f11021595f19d692e"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.dense_grid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "475ea11f8aed72eec09f7364362b929a9b14f5c9a78f04b8547546fd453466ed",
+      "seconds": 14.48
+    },
+    {
+      "module": "SolitonClassification.Reflection.LocalVariation",
+      "source_sha256": "875d730c4e9849096ae98d8a745338c7e1031362b3ea4276a79461e947888cd7",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.InteriorGrid": "475ea11f8aed72eec09f7364362b929a9b14f5c9a78f04b8547546fd453466ed"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.varies' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.rotated' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "f1bbe2a8f10410994156805c8cbdc1af7c4f806d223f0197cfc653160d05f8b6",
+      "seconds": 15.14
+    },
+    {
+      "module": "SolitonClassification.Reflection.NearbyClosure",
+      "source_sha256": "f1c9b886aeda72ef36eac839e79849c4189037f42e2a17b4edb65871c7498b8c",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.LocalVariation": "f1bbe2a8f10410994156805c8cbdc1af7c4f806d223f0197cfc653160d05f8b6"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.nearby' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "ded992dafc091f81313a9a5e9f73dd9119c23089d1f5be6033a8c6a521b4d3fe",
+      "seconds": 14.12
+    },
+    {
+      "module": "SolitonClassification.Reflection.FullIndexSelection",
+      "source_sha256": "b37cd5ab8a017080170fb64fc740afb877b31059ce0dfd9853e08218be66e47d",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.NearbyClosure": "ded992dafc091f81313a9a5e9f73dd9119c23089d1f5be6033a8c6a521b4d3fe"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.full_index' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "160bfc2ae75d64cb390e4c0a357ed3200e426b757727f86bd640f43e91b84723",
+      "seconds": 14.75
+    },
+    {
+      "module": "SolitonClassification.Reflection.FreeShooting",
+      "source_sha256": "b33ad51d82f09925c359b022d156bb4a430249c448c3236e0cc49922662504f2",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.FullIndexSelection": "160bfc2ae75d64cb390e4c0a357ed3200e426b757727f86bd640f43e91b84723"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.shoot' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "fd54460ed7c8555f9a34f795eda052a97579035f80d19738e3434b76a19bd8c9",
+      "seconds": 14.17
+    },
+    {
+      "module": "SolitonClassification.Reflection.ClosingSequences",
+      "source_sha256": "53b406b6f4fd92b7d7bf262d2f610f1c8c60b2fce37e778ad2df349e94be9bae",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.FreeShooting": "fd54460ed7c8555f9a34f795eda052a97579035f80d19738e3434b76a19bd8c9"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.selected_laps' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "363ab9c29884c897785239ef204e8a0bcb27b4c38362ece947bf71b2caebd3fa",
+      "seconds": 13.98
+    },
+    {
+      "module": "SolitonClassification.Reflection.InteriorRatios",
+      "source_sha256": "739b005b40d63567acebcd7538966f844423e994cf815de4e24baef4de6f4fad",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.ClosingSequences": "363ab9c29884c897785239ef204e8a0bcb27b4c38362ece947bf71b2caebd3fa"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.all_ratios' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "f9730e2bb6b8d7ad0f86b2f8a92805117e81d05ab408c30de44a23dba858f046",
+      "seconds": 14.09
+    },
+    {
+      "module": "SolitonClassification.Reflection.MeasuredLaps",
+      "source_sha256": "278829f6f8ee0179e50973229fb730e0f60c72f018db4ed92bbbe44bb1c61003",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.InteriorRatios": "f9730e2bb6b8d7ad0f86b2f8a92805117e81d05ab408c30de44a23dba858f046"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.Laps.rational' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.Laps.peak' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.Laps.stress' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.Laps.first_nonshort' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "af7ed0eb909274085a0b885462f55a15d08904e983e476d185df9cf1f97990b4",
+      "seconds": 14.5
+    },
+    {
+      "module": "SolitonClassification.Reflection.CountedShift",
+      "source_sha256": "f1e46dc6bea53f1356b7ddfbc47a4d6084ed13a64d06ce1473be1cc464917e91",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.MeasuredLaps": "af7ed0eb909274085a0b885462f55a15d08904e983e476d185df9cf1f97990b4"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.spacing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "fd44f7c7ad7ee43d62fba3a7ff2941f54ba08895dfbe9863e0399d47badc6868",
+      "seconds": 15.06
+    },
+    {
+      "module": "SolitonClassification.Reflection.SharpDeparture",
+      "source_sha256": "e643f547d13fdd5f9dfb14627e05fa8b446b614eff8f71dc874080b9b907d8e8",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.CountedShift": "fd44f7c7ad7ee43d62fba3a7ff2941f54ba08895dfbe9863e0399d47badc6868"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.prescribed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.sharp' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "5fb4fdd0c7bbface83749aa479c0056948f7ed802847ff0442bef8d94dd5b2a1",
+      "seconds": 14.8
+    },
+    {
+      "module": "SolitonClassification.Reflection.AllRatiosAudit",
+      "source_sha256": "252595a24965a7f83401fdba1ccb7a0404bd5edf2b38065578d76fb9f1f123be",
+      "direct_project_imports": {
+        "SolitonClassification.Reflection.SharpDeparture": "5fb4fdd0c7bbface83749aa479c0056948f7ed802847ff0442bef8d94dd5b2a1"
+      },
+      "log": "Checked 58 declarations including 42 theorems in ClosedSimilarity.Limits.Selected.Family.Reflection.Axes.",
+      "olean_sha256": "005d600b5acd5b928ea85df314e70ee0fb4b10831ec47af60d2031d6bdc6a841",
+      "seconds": 14.98
+    }
+  ],
+  "exit_code": 0
+}

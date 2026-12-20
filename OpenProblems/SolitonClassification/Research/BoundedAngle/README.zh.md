@@ -41,7 +41,7 @@ $$
 
 其中 $g(x)=(1-x^2)/(4x^2)$，$B_1$ 是振子多项式 $Q$ 的斜率，$K=3\pi/(32\gamma)$。证明只需[有理函数的差分分解](../../SolitonClassification/Limits/AxisDistance.lean)和[二次多项式的因式分解](../../SolitonClassification/Limits/LevelDistance.lean)，两个根合并时仍然有效。
 
-这组定理说明给定闭合曲线序列时会观测到什么。构造达到最低值的序列、构造同一转角的两支不同解，还需验证反射闭合论证。
+这组定理说明给定闭合曲线序列时会观测到什么。反射闭合给出了[达到最低值的序列](../AllRatios/README.zh.md)和[同一转角的两支不同解](../DistinctImages/README.zh.md)。
 
 ## 复核
 
