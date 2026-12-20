@@ -1,0 +1,70 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 407,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Ray.DirectionGap",
+      "source_sha256": "ad92baab8688c19e752f760b8998af28203daa0699b7aeba77f7d1f174121374",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ReturnLimit": "9fd53d9d3e40ba1b53d3d81a009f0d291c6e3510b05443741cb29c8eab41adbf",
+        "SolitonClassification.Limits.LiftConvergence": "d13ab19f1c1ad6ecf36cc47fdfa8b0d1f23aca2a9302a9e6640e6ff42347c4cb"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.direction_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2e35768afaf9ef55f65823dd7395df7895d242874dc88ffdd61a15e49236bb15",
+      "seconds": 14.94
+    },
+    {
+      "module": "SolitonClassification.Ray.RealHeading",
+      "source_sha256": "17ef7e2130240a20ed8f4a6d657adf9d40c1ae23d690c176ef810eee21277cf2",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.DirectionGap": "2e35768afaf9ef55f65823dd7395df7895d242874dc88ffdd61a15e49236bb15"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Run.spin_heading' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Run.turn_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5ccf0cb361d6549758eb0f7674f16470648ff5f5bc4f5f95bc444b080af8e9bb",
+      "seconds": 13.44
+    },
+    {
+      "module": "SolitonClassification.Ray.InitialLift",
+      "source_sha256": "20bd23155a198ae33694926dba27af8f816f0dfb0dec65a9d340fda89710c090",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.RealHeading": "5ccf0cb361d6549758eb0f7674f16470648ff5f5bc4f5f95bc444b080af8e9bb"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Run.initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Run.start_v' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d9eec49396138df70e5c51b44a26e56997b143aec364916065ecc596d3464e1c",
+      "seconds": 14.24
+    },
+    {
+      "module": "SolitonClassification.Ray.NoExtraTurn",
+      "source_sha256": "fbcd7ce40730e1dbfc6249861e242ab135cc1ad5396fe7817cf27e323050a68a",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.InitialLift": "d9eec49396138df70e5c51b44a26e56997b143aec364916065ecc596d3464e1c"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Run.branch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Run.eventually_safe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "17ccc92a9af117131d2155880b8baa49874c24937ddc730560bc1e263a6125e0",
+      "seconds": 13.44
+    },
+    {
+      "module": "SolitonClassification.Ray.LiftedReturn",
+      "source_sha256": "20d38baafc71c577861cb806a8977f98ffc758dd6d701c9f3684ffe1ecf3d3d1",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.NoExtraTurn": "17ccc92a9af117131d2155880b8baa49874c24937ddc730560bc1e263a6125e0"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Run.heading_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Run.uniform_angle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fec06a7b346e949c5f53d02e96a1d6e19dff9db92d187b34af013ca112e7c9df",
+      "seconds": 13.47
+    },
+    {
+      "module": "SolitonClassification.Ray.ReturnHeadingAudit",
+      "source_sha256": "3fd0e8b42879d677ed735cef54f077528e58e87aa5ca83bbae064e78ebef73b3",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.LiftedReturn": "fec06a7b346e949c5f53d02e96a1d6e19dff9db92d187b34af013ca112e7c9df"
+      },
+      "log": "Checked 854 declarations including 591 theorems in ClosedSimilarity.Limits.Ray.",
+      "olean_sha256": "41ee14d73e3b5f152fd4cc27ded3fb23eb36613d4803bd9143db99d26f2df5be",
+      "seconds": 13.84
+    }
+  ],
+  "exit_code": 0
+}
