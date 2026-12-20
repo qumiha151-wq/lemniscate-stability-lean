@@ -14,7 +14,7 @@ E_a(s)=D\bigl(\sin\xi,-a\cos\xi\bigr),\qquad
 =\frac{\pi(1+a^2)}{4\omega_0}s.
 $$
 
-这里 $D=3\omega_0=\sqrt{3\gamma}$。右侧所定义的相位时钟严格递增，故 $\xi$ 唯一。该式直接识别了半轴 $D$ 和 $Da$。参数 $s$ 与弧长通常不成正比。
+这里 $D=3\omega_0=\sqrt{3\gamma}$。右侧所定义的相位时钟严格递增，故 $\xi$ 唯一。该式直接识别了半轴 $D$ 和 $Da$。参数 $s$ 与弧长通常不成正比。按[实际缩放弧长换参](../ArcEllipse/README.zh.md)后仍在有界区间上一致收敛。
 
 ## 可以看多长的区间
 

@@ -106,6 +106,8 @@ $$
 
 **可以趋于一条短长轴比约为 0.38035 的椭圆。** 对每个充分大的正整数 $j$，有一条转数为 1、无自交、有 $4j$ 个简单拐点的纯膨胀曲线。缩放整族曲线并令 $j$ 趋于无穷，位置趋于这条非圆椭圆。沿时间观察其中任何一条曲线，它保持自己的形状。这里没有断言椭圆本身是自相似解。
 
+按[实际缩放弧长](SolitonClassification/Research/ArcEllipse/README.zh.md)观察，每个有界区间上的位置一致收敛。极限曲线速度为 $\gamma<1$，原曲线速度为一，导数之间的距离至少是 $1-\gamma$。
+
 观察[整个闭合周期的图像](SolitonClassification/Research/WholeImages/README.zh.md)时，精确半转族趋于椭圆周线。若每段支撑转角的既约分母趋于无穷，整条曲线的图像趋于闭圆环。这两种极限可以有相同的应力比。
 
 若允许转数增大，最小应力与峰值之比可以趋于 $(0,1)$ 中的任意值。Lean 已验证[整列构造和转角下界的可达性](SolitonClassification/Research/AllRatios/README.zh.md)，包括角度函数的临界点。

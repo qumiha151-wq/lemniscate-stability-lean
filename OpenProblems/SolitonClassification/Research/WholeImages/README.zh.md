@@ -7,7 +7,7 @@
 | [`together`](../../SolitonClassification/Reflection/ImageLimits.lean) 每个支撑周期精确转过 $\pi$，首次闭合需要两段 | 半轴为 $D$ 和 $Dt_*$ 的椭圆周线。每条充分晚的曲线都嵌入，转数为一，有 $4j$ 个简单拐点 |
 | [`growing_denominators`](../../SolitonClassification/Reflection/ImageLimits.lean) 支撑转角为既约分数 $2\pi m_j/q_j$，分母 $q_j\to\infty$ | 闭圆环 $\{z:Da\le |z|\le D\}$。每个 $0<a<1$ 都可实现，包括 $a=t_*$ |
 
-两个构造在有界相位区间内都[一致趋于椭圆参数曲线](../EllipseImage/README.zh.md)。即使极限应力比同为 $t_*^2$，整周期点集的两个极限仍有[严格正的 Hausdorff 距离](../../SolitonClassification/Reflection/DifferentLimits.lean)。圆环描述点集的极限，单条曲线仍是一维闭合浸入。
+两个构造在有界相位区间内都[一致趋于椭圆参数曲线](../EllipseImage/README.zh.md)。按[实际缩放弧长](../ArcEllipse/README.zh.md)观察也有相同的局部极限。即使极限应力比同为 $t_*^2$，整周期点集的两个极限仍有[严格正的 Hausdorff 距离](../../SolitonClassification/Reflection/DifferentLimits.lean)。圆环描述点集的极限，单条曲线仍是一维闭合浸入。
 
 ## 定量证明
 
