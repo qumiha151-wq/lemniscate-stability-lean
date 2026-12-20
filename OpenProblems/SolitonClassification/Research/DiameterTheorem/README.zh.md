@@ -17,6 +17,10 @@ $$\frac{L}{A}\to 2\sqrt{3\gamma}(1+1/\gamma),\qquad
 
 这一证明对应 [ThreeShapes 第四节](../HighStress/ThreeShapes.tex)。Lean 直接采用支撑方程的增长估计与统一弧段计数，省去了原稿的冻结过渡计算。
 
+## 次阶位置
+
+[回程的微分恒等式](../CorrectedFields/README.zh.md)给出分析横向位置所需的二次量。
+
 ## 复核
 
 在 [SolitonClassification](../../) 运行 `lake build SolitonClassification.Ray.DiameterTheoremAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1335 个模块，未变动的依赖按哈希复用。[公理检查](../../SolitonClassification/Ray/DiameterTheoremAudit.lean)覆盖本次导入的 `ClosedSimilarity.Limits.Ray` 中 1317 个声明，其中 940 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

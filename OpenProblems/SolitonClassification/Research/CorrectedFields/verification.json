@@ -1,0 +1,99 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 1343,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Transverse.MovingSupport",
+      "source_sha256": "101202033a5300af72a90277da0814fe39f4524b24118fd3cb4a2c96f12866f8",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.InflectionMinimum": "4927ad9f2039fd53ae43dce5f136ff77c6a0d3b26f9a322f21d59e9edba377ac"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Trip.frameY' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Trip.load_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8cc3edab95eb3b3bd2208d8b1e2c2bcc62b2bc24e2e392fe1215df166e437bb7",
+      "seconds": 15.12
+    },
+    {
+      "module": "SolitonClassification.Transverse.StressVector",
+      "source_sha256": "790d3fccb5772fc6d842703ab3b00839a9ebdf23c77a07b349623f1d20bc5c95",
+      "direct_project_imports": {
+        "SolitonClassification.Transverse.MovingSupport": "8cc3edab95eb3b3bd2208d8b1e2c2bcc62b2bc24e2e392fe1215df166e437bb7"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Trip.root_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Trip.axis_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "af4622289046621f1dd9828e780a41353cc3d74f829e1a9a3ac9319477f65815",
+      "seconds": 14.69
+    },
+    {
+      "module": "SolitonClassification.Transverse.TangentPrimitive",
+      "source_sha256": "1b2763accb2ae53f2f0b50ed57e70f0f8e7ef503df7597836668ee8f8c1b0473",
+      "direct_project_imports": {
+        "SolitonClassification.Transverse.StressVector": "af4622289046621f1dd9828e780a41353cc3d74f829e1a9a3ac9319477f65815"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Trip.path_prim_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "202f0e66591040f3002843517eaaa5de16a9cf5cde2b41fd36a61266bfd7688e",
+      "seconds": 14.72
+    },
+    {
+      "module": "SolitonClassification.Transverse.ForcePrimitive",
+      "source_sha256": "ef0109fc30dcbc1f6a4a48c61642dbc727b028be4b81b316ef5c3f8870e799e4",
+      "direct_project_imports": {
+        "SolitonClassification.Transverse.TangentPrimitive": "202f0e66591040f3002843517eaaa5de16a9cf5cde2b41fd36a61266bfd7688e"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Trip.force_prim_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c3d537c8e2dca87b538dcb1f0207cdfea4ed4dafdf00edab58334ff7ea902817",
+      "seconds": 14.78
+    },
+    {
+      "module": "SolitonClassification.Transverse.EllipseTensor",
+      "source_sha256": "5091cabd5db98efe146254323b4e5e6701c1811d89a9e3ce218a21e9023c17bf",
+      "direct_project_imports": {
+        "SolitonClassification.Transverse.ForcePrimitive": "c3d537c8e2dca87b538dcb1f0207cdfea4ed4dafdf00edab58334ff7ea902817"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Trip.tensor_prim_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e0b36784c081d22dcab9d384aafbbda23427bd4ffa9d536df544fab86d792843",
+      "seconds": 14.83
+    },
+    {
+      "module": "SolitonClassification.Transverse.AreaDerivative",
+      "source_sha256": "9924ce159014ff5787389236253aca9700ee33888bcb8e9cbf606c9a190d9578",
+      "direct_project_imports": {
+        "SolitonClassification.Transverse.EllipseTensor": "e0b36784c081d22dcab9d384aafbbda23427bd4ffa9d536df544fab86d792843"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Trip.cross_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "609990ccc434950f4eff51cc44a7b740e3e15e9f465b5fbde3a00d5979bde5f6",
+      "seconds": 15.03
+    },
+    {
+      "module": "SolitonClassification.Transverse.AreaPrimitive",
+      "source_sha256": "bd966a5728578cba4b633fd33b4a6b6919e2d9045ba119b2442c01b1e03b630d",
+      "direct_project_imports": {
+        "SolitonClassification.Transverse.AreaDerivative": "609990ccc434950f4eff51cc44a7b740e3e15e9f465b5fbde3a00d5979bde5f6"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Trip.im_prim_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "be910abf1974ffbc2968043cd297fcd9d2372712e19b0c80f0d4cbbcb1f751a8",
+      "seconds": 14.95
+    },
+    {
+      "module": "SolitonClassification.Transverse.CorrectedPair",
+      "source_sha256": "22d80d03e289de7055669573bdbc16e2b4da4e72adc2b77f95807bab46c95530",
+      "direct_project_imports": {
+        "SolitonClassification.Transverse.AreaPrimitive": "be910abf1974ffbc2968043cd297fcd9d2372712e19b0c80f0d4cbbcb1f751a8"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Trip.tensorC_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Trip.crossC_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e04c97dca1d38733a89cb9ecd889c8e7563560e8d17b6cf20afa539e9899575b",
+      "seconds": 14.81
+    },
+    {
+      "module": "SolitonClassification.Transverse.CorrectedFieldsAudit",
+      "source_sha256": "0340204be77993afc39103174a2396f2a40b9373ea64aa85eabce72c8cd18836",
+      "direct_project_imports": {
+        "SolitonClassification.Transverse.CorrectedPair": "e04c97dca1d38733a89cb9ecd889c8e7563560e8d17b6cf20afa539e9899575b"
+      },
+      "log": "Checked 1434 declarations including 1031 theorems in ClosedSimilarity.Limits.Ray.",
+      "olean_sha256": "130889ecde11f48d0a627b5ddbe2bbf8a09e05aa68c1768e93e71b4568499fa5",
+      "seconds": 14.7
+    }
+  ],
+  "exit_code": 0
+}
