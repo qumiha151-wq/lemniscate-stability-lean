@@ -59,7 +59,7 @@
 | 高应力曲线的嵌入性 | [局部间距和三个判据](SolitonClassification/Research/Loops/README.zh.md) · [转数与嵌入性](SolitonClassification/Research/TurningLaw/README.zh.md) · [支撑周期与半圈条件](SolitonClassification/Research/SupportLaw/README.zh.md) |
 | 短周期与相位方程 | [三变量方程与平均化](SolitonClassification/Research/PhaseField/README.zh.md) · [圆形极限的周期限制](SolitonClassification/Research/Multiple/README.zh.md) · [任意支撑周期的五项下界](SolitonClassification/Research/SupportFloor/README.zh.md) |
 | 椭圆的轴比和角度 | [振子矩和轴比方程](SolitonClassification/Research/Oscillator/README.zh.md) · [二阶漂移与周期积分](SolitonClassification/Research/SecondDrift/README.zh.md) · [旋转误差与极限积分](SolitonClassification/Research/MixedFlux/README.zh.md) |
-| 应力退化时的间隙 | [极限圆周上的四次矩](SolitonClassification/Research/CircleReduction/README.zh.md) · [中间尺度的校正方程](SolitonClassification/Research/DrivenFlow/README.zh.md) |
+| 应力退化时的间隙 | [极限圆周上的四次矩](SolitonClassification/Research/CircleReduction/README.zh.md) · [中间尺度的校正方程](SolitonClassification/Research/DrivenFlow/README.zh.md) · [最小应力附近的误差](SolitonClassification/Research/UniformErrors/README.zh.md) |
 | 从拐点数到转角 | [任意支撑周期的二阶转角](SolitonClassification/Research/RotationLaw/README.zh.md) · [有界转角公式与最小应力的反推](SolitonClassification/Research/BoundedAngle/README.zh.md) |
 | 高频反射构造 | [光滑平均与参数导数](SolitonClassification/Research/SmoothAveraging/README.zh.md) · [从极限单根求精确根](SolitonClassification/Research/SmoothShooting/README.zh.md) · [第一个反射条件](SolitonClassification/Research/FirstShooting/README.zh.md) · [精确端点角与两支解](SolitonClassification/Research/TurnSelection/README.zh.md) |
 | 整个轴比区间上的反射解 | [统一解族与各阶导数](SolitonClassification/Research/CompactBranch/README.zh.md) · [实际转角的精确根数](SolitonClassification/Research/FiniteAngles/README.zh.md) |
