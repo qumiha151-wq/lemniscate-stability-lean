@@ -16,6 +16,10 @@ $$E=a^2+b^2+c^2,\qquad H=2(a+b+c)^2-5E.$$
 
 [实值角度](../../SolitonClassification/Transverse/FrozenAngle.lean)从初始反正弦值开始积分，满足正余弦关系且向过去趋于零。[`LaunchData.incoming`](../../SolitonClassification/Transverse/PositiveDeparture.lean)由此验证了[解析符号定理](../../SolitonClassification/IncomingSign.lean)要求的全部条件，得到 $C_{\rm f}\le-1/100$。
 
+## 接续证明
+
+[横向常数与位置](../SignedTransverse/README.zh.md)给出与截面选择无关的一致极限。
+
 ## 复核
 
 在 [SolitonClassification](../../) 运行 `lake build SolitonClassification.Transverse.IncomingConeAudit`。本组 13 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1405 个模块，未变动的依赖按哈希复用。[公理检查](../../SolitonClassification/Transverse/IncomingConeAudit.lean)覆盖本次导入的 `ClosedSimilarity.Limits.Ray` 中 1793 个声明，其中 1323 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
