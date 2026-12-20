@@ -17,7 +17,7 @@ $$
 
 [带增量的反射延拓](../../SolitonClassification/Reflection/ReflectionLift.lean)只使用两个端点的值。$x$ 作奇反射，$y,w$ 作偶反射，$\psi$ 作带周期增量的奇反射。[振子及向量场的对称性](../../SolitonClassification/Reflection/ReversalSigns.lean)使左右导数在接缝处相等。用[单侧导数拼接](../../SolitonClassification/Reflection/OneSidedJoin.lean)和[平移](../../SolitonClassification/Reflection/PeriodicJoin.lean)，得到每一点的[精确相位方程](../../SolitonClassification/Reflection/ReflectedEquation.lean)。时间换算的分母处处严格为正。
 
-这一步得到一个支撑返回。曲线恢复、最小周期及拐点计数还需在弧长参数下检验。
+[恢复闭合曲线](../PhysicalReturns/README.zh.md)进一步给出纯膨胀子方程、转数和拐点数。
 
 ## 复核
 

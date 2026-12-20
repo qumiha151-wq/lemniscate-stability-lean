@@ -16,6 +16,7 @@
 | 应力或最远距离趋于无穷时还能保持旋转吗 | [相对旋转率衰减](Research/Decay/README.zh.md) | [定量估计与极限](SolitonClassification/Decay/Theorem.lean) |
 | 高应力下最小应力比能否识别双拐点支撑周期 | [严格阈值与轴比选择](Research/AxisChoice/README.zh.md) | [闭曲线判据](SolitonClassification/Limits/ClosedAxes.lean) |
 | 高频振荡时能否同时控制参数导数 | [光滑平均](Research/SmoothAveraging/README.zh.md) | [存在](SolitonClassification/Reflection/SmoothAveraging.lean) · [一致收敛](SolitonClassification/Reflection/CompactFamilies.lean) |
+| 每个充分大的 $j$ 是否都有转数一、恰有 $4j$ 个简单拐点的闭合纯膨胀子 | [恢复曲线](Research/PhysicalReturns/README.zh.md) | [存在定理](SolitonClassification/Reflection/FourPerCount.lean) |
 | 如何精确达到下一个反射截面 | [第一个端点方程](Research/FirstShooting/README.zh.md) | [位置和积分的极限](SolitonClassification/Reflection/GraphConvergence.lean) |
 | 如何从转角和拐点数反推最小应力比 | [估计与等号条件](Research/BoundedAngle/README.zh.md) | [有界转角定理](SolitonClassification/Limits/BoundedAngleLaw.lean) |
 | 应力始终不低于峰值的固定正比例时，旋转率能有多大 | [与周期长度无关的指数衰减](Research/PitchLimit/README.zh.md) | [周期支撑](SolitonClassification/Limits/FreeScalePitch.lean) · [平面闭曲线](SolitonClassification/Limits/GeometricExponential.lean) |
