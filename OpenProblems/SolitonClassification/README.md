@@ -96,8 +96,7 @@
 
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
-| 径向段的角度符号 | [修正能量](Research/RadialSign/README.zh.md) | [导数恒等式](SolitonClassification/Ray/AngleFlux.lean) · [两侧符号](SolitonClassification/Ray/SupportMargin.lean) |
-| 长径向段构造中的多参数射击 | [长方体介值定理](Research/CubicalMiranda/README.zh.md) | [任意维数](SolitonClassification/Ray/BoxMiranda.lean) · [分步检查边界](SolitonClassification/Ray/OrderedMiranda.lean) · [首次触边](Research/StoppedShooting/README.zh.md) |
+| 沿同一直径往返的构造 | [步骤与证明进度](Research/DiameterLimit/README.zh.md) | [首次触边射击](SolitonClassification/Ray/StoppedMiranda.lean) · [角度恒等式](SolitonClassification/Ray/AngleFlux.lean) · [初始参数盒](Research/RayLaunch/README.zh.md) |
 | 走完整个周期后看到什么 | [椭圆周线与闭圆环](Research/WholeImages/README.zh.md) | [两族曲线的 Hausdorff 极限](SolitonClassification/Reflection/ImageLimits.lean) |
 | 弧长换参后是否仍收敛 | [位置收敛与导数间隙](Research/ArcEllipse/README.zh.md) | [两种闭合解的完整结论](SolitonClassification/Reflection/PhysicalEllipse.lean) |
 | 在多长的区间上接近椭圆 | [位置的显式极限](Research/EllipseImage/README.zh.md) | [随振荡数增长的区间](SolitonClassification/Reflection/Subquadratic.lean) |
