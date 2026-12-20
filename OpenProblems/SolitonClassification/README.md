@@ -5,6 +5,7 @@
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
 | 三种形状的图像怎样趋近极限 | [整圈极限](Research/WholeOutline/README.zh.md) | [一致收敛与分类](SolitonClassification/Cycles/GeometricLimits.lean) |
+| 实际复能量的归一化漂移 | [余项与尺度](Research/MeasuredDrift/README.zh.md) | [实乘子](SolitonClassification/Gap/BoundedMultiplier.lean) · [投影后的导数](SolitonClassification/Gap/MeasuredDefect.lean) |
 | 校正复能量的完整公式 | [三次校正与周期返回](Research/ThirdHarmonicLaw/README.zh.md) | [任意次数的规则](SolitonClassification/Gap/SlowTransport.lean) · [统一定理](SolitonClassification/Gap/UniformRemainder.lean) |
 | 旋转项怎样影响二阶能量 | [精确消项](Research/RotatingForce/README.zh.md) | [导数公式](SolitonClassification/Gap/DrivenEnergy.lean) · [旋转误差](SolitonClassification/Gap/PitchRemainder.lean) |
 | 低应力区的极限方程 | [角参数下的极限圆](Research/AngularDriftLaw/README.zh.md) | [整周期一致估计](SolitonClassification/Gap/UniformDrift.lean) · [漂移余项](SolitonClassification/Gap/ObservedFlux.lean) |

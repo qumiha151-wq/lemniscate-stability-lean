@@ -24,7 +24,7 @@ $$
 
 ## 与二阶项的联系
 
-[主项模长](../../SolitonClassification/Gap/PrincipalValue.lean)满足 $|3\gamma R^2+(P+iT)^2|=k^2$。[`Spot.residual`](../../SolitonClassification/Gap/ObservedFlux.lean) 把[圆上的代数公式](../CircleReduction/README.zh.md)用于实际的角导数。它要求输入的复数列趋于上述主项。把实际校正能量接入这一公式，仍需验证余项和导数估计。
+[主项模长](../../SolitonClassification/Gap/PrincipalValue.lean)满足 $|3\gamma R^2+(P+iT)^2|=k^2$。[`Spot.residual`](../../SolitonClassification/Gap/ObservedFlux.lean) 把[圆上的代数公式](../CircleReduction/README.zh.md)用于实际的角导数。它要求输入的复数列趋于上述主项。实际校正能量满足该条件，见[归一化漂移](../MeasuredDrift/README.zh.md)。
 
 ## 复核
 
