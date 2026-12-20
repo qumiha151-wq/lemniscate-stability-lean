@@ -19,6 +19,10 @@ $$\left(hQ-\frac{U}{r}\right)'=\frac{E}{r^3},\qquad
 
 这里 $U,V,E,F$ 由上面的两个原函数和支撑坐标显式给出。积分估计还要控制这些分子和应力下界。
 
+## 接续证明
+
+[积分估计](../IntegratedFields/README.zh.md)控制分子并把两条公式积分到折返点。
+
 ## 复核
 
 在 [SolitonClassification](../../) 运行 `lake build SolitonClassification.Transverse.CorrectedFieldsAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1343 个模块，未变动的依赖按哈希复用。[公理检查](../../SolitonClassification/Transverse/CorrectedFieldsAudit.lean)覆盖本次导入的 `ClosedSimilarity.Limits.Ray` 中 1434 个声明，其中 1031 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
