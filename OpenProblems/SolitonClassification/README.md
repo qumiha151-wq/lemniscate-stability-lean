@@ -17,6 +17,7 @@
 | 高应力下最小应力比能否识别双拐点支撑周期 | [严格阈值与轴比选择](Research/AxisChoice/README.zh.md) | [闭曲线判据](SolitonClassification/Limits/ClosedAxes.lean) |
 | 高频振荡时能否同时控制参数导数 | [光滑平均](Research/SmoothAveraging/README.zh.md) | [存在](SolitonClassification/Reflection/SmoothAveraging.lean) · [一致收敛](SolitonClassification/Reflection/CompactFamilies.lean) |
 | 每个充分大的 $j$ 是否都有转数一、恰有 $4j$ 个简单拐点的嵌入纯膨胀子 | [最小周期与嵌入性](Research/FirstReturn/README.zh.md) | [存在定理](SolitonClassification/Reflection/SelectedEmbedding.lean) |
+| 如何选取统一射击区间 | [半个几何周期](Research/GeometricHalf/README.zh.md) | [精确转角](SolitonClassification/Mirror/HalfLift.lean) |
 | 给定绕数和拐点数，至少有几个镜面对称图像 | [三种原始闭曲线](Research/ThreeLower/README.zh.md) | [统一存在定理](SolitonClassification/Mirror/ThreePrimitive.lean) |
 | 自交会不会产生额外的图像对称 | [图像对称与旋转群](Research/RotationGroup/README.zh.md) | [旋转群阶数](SolitonClassification/Mirror/RotationOrder.lean) |
 | 如何从曲率判断镜面对称 | [相似系数与镜面判据](Research/IntrinsicGenerator/README.zh.md) | [法线条件的充要性](SolitonClassification/Mirror/NormalCriterion.lean) |
