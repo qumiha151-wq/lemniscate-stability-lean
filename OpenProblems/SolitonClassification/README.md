@@ -18,7 +18,7 @@
 | 高应力下最小应力比能否识别双拐点支撑周期 | [严格阈值与轴比选择](Research/AxisChoice/README.zh.md) | [闭曲线判据](SolitonClassification/Limits/ClosedAxes.lean) |
 | 高频振荡时能否同时控制参数导数 | [光滑平均](Research/SmoothAveraging/README.zh.md) | [存在](SolitonClassification/Reflection/SmoothAveraging.lean) · [一致收敛](SolitonClassification/Reflection/CompactFamilies.lean) |
 | 每个充分大的 $j$ 是否都有转数一、恰有 $4j$ 个简单拐点的嵌入纯膨胀子 | [最小周期与嵌入性](Research/FirstReturn/README.zh.md) | [存在定理](SolitonClassification/Reflection/SelectedEmbedding.lean) |
-| 没有镜面对称时怎样研究周期 | [约化方程](Research/ReducedReturn/README.zh.md) | [有限周期判据](SolitonClassification/Cycles/CycleCollapse.lean) |
+| 没有镜面对称时怎样研究周期 | [约化方程](Research/ReducedReturn/README.zh.md) · [单点返回](Research/WaveReturn/README.zh.md) | [有限周期判据](SolitonClassification/Cycles/CycleCollapse.lean) |
 | 两个长周期图像能否穷尽镜面对称解中的长周期类 | [标记配对](Research/LongExhaustion/README.zh.md) | [穷尽性](SolitonClassification/Mirror/LongExhaustion.lean) |
 | 任取的镜面点会趋近哪里 | [两种主轴极限](Research/ParameterLimits/README.zh.md) | [联合子列收敛](SolitonClassification/Mirror/ParameterLimits.lean) |
 | 如何选取统一射击区间 | [半个几何周期](Research/GeometricHalf/README.zh.md) · [实测曲线到射击方程](Research/PhysicalFlight/README.zh.md) | [恢复定理](SolitonClassification/Mirror/PhysicalFlight.lean) |
