@@ -11,13 +11,15 @@
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
 | 长度增长 | [旋转剖面](LengthGrowth/LengthGrowth/Barrier/Theorem.lean) · [光滑闭曲线解](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean) | [单区间估计](LengthGrowth/Research/Barrier/README.zh.md) · [核验记录](LengthGrowth/Research/Barrier/verification.json) |
-| 质心逃逸 | [两点估计](CentroidEscape/CentroidEscape/Intrinsic/TwoPoints.lean) · [实际解](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) | [两点法核验](CentroidEscape/Research/Intrinsic/verification.json) · [高精度证明](CentroidEscape/Research/Chords/README.zh.md) |
+| 质心逃逸的无穷族 | [系数与实际流](CentroidEscape/Research/Radial/RadialCentroid/CentroidTheorem.lean) · [解析证明](CentroidEscape/Research/Radial/README.zh.md) | [独立工程核验](CentroidEscape/Research/Radial/verification.json) |
+| 质心逃逸的具体例子 | [两点估计](CentroidEscape/CentroidEscape/Intrinsic/TwoPoints.lean) · [实际解](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) | [两点法核验](CentroidEscape/Research/Intrinsic/verification.json) · [高精度证明](CentroidEscape/Research/Chords/README.zh.md) |
 | 自由流迁移 | [逐段拼接](Migration/KernelReplay/Chain.lean) · [纯法向解和初值邻域](Migration/KernelReplay/Free.lean) | [复算步骤](Migration/KernelReplay/README.zh.md) · [核验记录](Migration/KernelReplay/verification.json) |
 | 正惩罚迁移 | [任意正系数、统一缩放和初值邻域](PenalizedMigration/KernelReplay/Penalized.lean) | [独立复算入口](PenalizedMigration/KernelReplay/README.zh.md) · [共用轨道的记录](Migration/KernelReplay/verification.json) |
 
 ## 计算用在哪里
 
 - 长度反例在一个区间上检查 13 个多项式残差。后续的全时间演化由解析估计控制。
+- 质心逃逸的解析证明单独放在 `CentroidEscape/Research/Radial`。该工程引用分类工程的直径极限和质心工程的光滑流，两个原工程仍可独立核验。
 - 质心的两点法在单个区间上核验闭合所需的多项式。独立的高精度构造采用 72 段，给出更窄的系数范围。
 - 两种迁移的最终结果共用 454 段参考轨道。按[完整复算步骤](Migration/KernelReplay/README.zh.md)恢复固定输入并逐段核验。一般引理编译成功，只能说明这些引理成立。具体轨道还需要单独核验。[变系数配平方](Migration/Research/AdaptiveRate/README.zh.md)改进了误差上界，现有实例仍使用原网格。
 

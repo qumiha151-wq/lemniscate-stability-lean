@@ -24,6 +24,10 @@ $$
 
 [`Series.vanishing_skew`](../../SolitonClassification/Transverse/StressRay.lean)对任意取点序列给出 $|S+|S||/R^6\to0$，其中把非负实数视为复数。在应力模取最大值的任意点，[`Series.peak_direction`](../../SolitonClassification/Transverse/PeakDirection.lean)进一步给出 $S/\max |S|\to -1$。即使峰值点不唯一，这个极限也相同。
 
+## 质心应用
+
+[单独的质心工程](../../../CentroidEscape/Research/Radial/README.zh.md)对两段极限积分，得到初始质心的渐近系数以及实际流的逃逸定理。
+
 ## 复核
 
 在 [SolitonClassification](../../) 运行 `lake build SolitonClassification.Transverse.SignedTransverseAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1412 个模块，未变动的依赖按哈希复用。[公理检查](../../SolitonClassification/Transverse/SignedTransverseAudit.lean)覆盖本次导入的 `ClosedSimilarity.Limits.Ray` 中 1822 个声明，其中 1350 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

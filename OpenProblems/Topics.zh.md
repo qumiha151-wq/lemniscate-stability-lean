@@ -183,6 +183,7 @@
 
 | 主题 | 资料 |
 | --- | --- |
+| 无穷多条转数一的解 | [解析证明](CentroidEscape/Research/Radial/README.zh.md) · [质心系数与光滑流](CentroidEscape/Research/Radial/RadialCentroid/CentroidTheorem.lean) |
 | 从两个位置到质心下界 | [中文导读](CentroidEscape/Research/Intrinsic/README.zh.md) · [十页英文证明](CentroidEscape/Research/Intrinsic/Intrinsic.tex) · [Lean 定理](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) · [原高精度证明](CentroidEscape/Research/Chords/README.zh.md) |
 
 <details>
