@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 94,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Ray.ShortProbe",
+      "source_sha256": "80ef545b8d5da42ceecd7f87a6e1f1b94302f16ec51ac54b5a91da5e0f7cf72a",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.OutgoingLimit": "a45b87a84826445e1be1460e1ff03e769558e6954376004f5387ca8c4f8e69b7"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.upper_probe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "04bcab422ef2871761ed179fb79d173948fa002421a41a37cf2b26b2283980eb",
+      "seconds": 13.39
+    },
+    {
+      "module": "SolitonClassification.Ray.SmallPrimitive",
+      "source_sha256": "7a8e70a0230f3b4ebbae757ebd1993fd1e75628118b96e07ff4e197f851745d9",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ShortProbe": "04bcab422ef2871761ed179fb79d173948fa002421a41a37cf2b26b2283980eb"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.probe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.square_capture' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6de25efaece9024f92831bb61f339c875ffb1a4b77e37aa4fe0fddb5038cab8a",
+      "seconds": 13.47
+    },
+    {
+      "module": "SolitonClassification.Ray.NormalObservation",
+      "source_sha256": "93776c455734066d2c4b785173c67f4dac0029db0e2c746b676ea3cfe3954a0d",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.SmallPrimitive": "6de25efaece9024f92831bb61f339c875ffb1a4b77e37aa4fe0fddb5038cab8a"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.observation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5d6a7fdfe9deb1958f0bbe6a246e59e51e14f927a2eba00d65508d494044b3ad",
+      "seconds": 13.86
+    },
+    {
+      "module": "SolitonClassification.Ray.ProjectedStress",
+      "source_sha256": "6c204db0e8d7d944fd611e496dc745084ef7465673a0063f0241e5d40aeed79f",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.NormalObservation": "5d6a7fdfe9deb1958f0bbe6a246e59e51e14f927a2eba00d65508d494044b3ad"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Shot.negative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Shot.ddrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Shot.components' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1f8ac1a062606ec18b9d9572e1c38ca105ba9d3d03f9d58a856c5ddda22b5bbf",
+      "seconds": 14.27
+    },
+    {
+      "module": "SolitonClassification.Ray.SupportBand",
+      "source_sha256": "10568517d5345d75d43b9c202ed2505c5eed6a678c9b49384c049fa4bfdfe004",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ProjectedStress": "1f8ac1a062606ec18b9d9572e1c38ca105ba9d3d03f9d58a856c5ddda22b5bbf"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Shot.stress_lip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Band.loss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a8a645993c57c3514204d70c42efbb20c81bb65bfbb991a6f7f0812ad106f145",
+      "seconds": 13.3
+    },
+    {
+      "module": "SolitonClassification.Ray.StressStep",
+      "source_sha256": "4ab0cbad3a5650deb25fe0cee3506b862ed2076c0b7f275096a578f345337082",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.SupportBand": "a8a645993c57c3514204d70c42efbb20c81bb65bfbb991a6f7f0812ad106f145"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Step.stress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Step.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "05dbe00a6226ef668174c3e38508d280c4afb0c48edd1cf2dfc635f8da963193",
+      "seconds": 13.39
+    },
+    {
+      "module": "SolitonClassification.Ray.SampleRates",
+      "source_sha256": "7a8509fe21a20281410497ca0178c5187e328123f3c087c1ad480a1b07eadd8a",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.StressStep": "05dbe00a6226ef668174c3e38508d280c4afb0c48edd1cf2dfc635f8da963193"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Step.rates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Step.potential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1f7645bf376298ece221f3df3a7d30255e9b1abc572a431531a06acbffff4404",
+      "seconds": 13.73
+    },
+    {
+      "module": "SolitonClassification.Ray.ScaledObservation",
+      "source_sha256": "f044654a17a891fde00cafb44625fb054211443a5ba3e01a545218535babaf71",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.SampleRates": "1f7645bf376298ece221f3df3a7d30255e9b1abc572a431531a06acbffff4404"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Step.swing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f48af57d67d83423f875d1919859d85a1eaa39c117dd8df04f0d3b2ef84c65b7",
+      "seconds": 13.47
+    },
+    {
+      "module": "SolitonClassification.Ray.NetGrowth",
+      "source_sha256": "7574e1fef39a62ab7b41e26f305086e991c521b74a4230f0caec8e7d9288b175",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ScaledObservation": "f48af57d67d83423f875d1919859d85a1eaa39c117dd8df04f0d3b2ef84c65b7"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.gain_exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "9456ecdf3188d62045b1664e7d3c4944e177367b3dabe159aa27c94a88bd762f",
+      "seconds": 13.03
+    },
+    {
+      "module": "SolitonClassification.Ray.LocalGainAudit",
+      "source_sha256": "65f287fe0d192f2ae18f5904bac817636cfefa76bc324b3674bb35fe7cae3bf1",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.NetGrowth": "9456ecdf3188d62045b1664e7d3c4944e177367b3dabe159aa27c94a88bd762f"
+      },
+      "log": "Checked 644 declarations including 440 theorems in ClosedSimilarity.Limits.Ray.",
+      "olean_sha256": "4c16ebfa5a2a4bda4c44cbdba6084fa4287612df8e35a1e50b19ba924dd78aac",
+      "seconds": 12.97
+    }
+  ],
+  "exit_code": 0
+}
