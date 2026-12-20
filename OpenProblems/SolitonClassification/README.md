@@ -4,6 +4,7 @@
 
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
+| 三种形状的图像怎样趋近极限 | [整圈极限](Research/WholeOutline/README.zh.md) | [一致收敛与分类](SolitonClassification/Cycles/GeometricLimits.lean) |
 | 高应力下的拐点计数与旋转群是否依赖镜面对称 | [最短周期与互素性](Research/PrimitivePeriods/README.zh.md) | [无对称假设的周期定理](SolitonClassification/Cycles/PrimitivePeriods.lean) · [统一计数](SolitonClassification/Cycles/ShapeNumber.lean) |
 | 固定绕数与互素的大拐点半数，指定高应力范围内有多少种镜面对称形状 | [恰好三种](Research/ThreeShapes/README.zh.md) | [相似类计数](SolitonClassification/Mirror/ThreeShapes.lean) · [三个代表与穷尽性](SolitonClassification/Mirror/MirrorClassification.lean) |
 | 双扭线之上是否有严格能隙 | [第三能级确实存在](Research/Third/README.zh.md) | [能隙与遍历次数](SolitonClassification/Third/Theorem.lean) |
