@@ -1,0 +1,103 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 664,
+  "compiled": [
+    {
+      "module": "LengthGrowth.Inflections.FixedMoving",
+      "source_sha256": "865d1ef4641b0df4067886a6891d44ad0dedf163a4433f088a3f782950228a72",
+      "direct_project_imports": {
+        "LengthGrowth.ActualFlow.GateMain": "e4afe76c7a4a2541e8e2563831064eece1784a013d4692836f9211e2875d902e"
+      },
+      "log": "'LengthGrowth.Inflections.moving_at' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e300c944701157a8744ff7d4bb18826b92e4527f2fdda410f8415ccb76d48c30",
+      "seconds": 14.64
+    },
+    {
+      "module": "LengthGrowth.Inflections.FixedSeed",
+      "source_sha256": "ceed1611516e93d8afd52531752867ca9a39a56ed52af047883de865a4aa2bb6",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.FixedMoving": "e300c944701157a8744ff7d4bb18826b92e4527f2fdda410f8415ccb76d48c30",
+        "LengthGrowth.ActualFlow.SeedMain": "8c269424c408470ffea82021a9c2756d0368a957b6eb2130632aefb4044daea9"
+      },
+      "log": "'LengthGrowth.Inflections.correction_at' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f4ef7fa60ed629ba3967d16bf45181cec6b8c7e20bdd29c5b6120037d7e9972a",
+      "seconds": 15.09
+    },
+    {
+      "module": "LengthGrowth.Inflections.FixedSolution",
+      "source_sha256": "548588685535a21a459d95ad2fc37eee9f6b0ea307df6730f821ef6b9d922560",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.FixedSeed": "f4ef7fa60ed629ba3967d16bf45181cec6b8c7e20bdd29c5b6120037d7e9972a",
+        "LengthGrowth.ActualFlow.BellOutcome": "e735e6ef80286d0fdac86389eb12a3dff2b86c081f25183781020a3b20354fcc"
+      },
+      "log": "'LengthGrowth.Inflections.solved_at' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "89150598b2416db7ac4ccfc76f93d7435b0385ea10c7ef4aca755b0bcbbfd00d",
+      "seconds": 14.36
+    },
+    {
+      "module": "LengthGrowth.Inflections.SlopeEstimate",
+      "source_sha256": "5dd0c75be8f3756a9c34b8da07eceb0941494cf44191d064c00d0342fa30f82b",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.FixedSolution": "89150598b2416db7ac4ccfc76f93d7435b0385ea10c7ef4aca755b0bcbbfd00d"
+      },
+      "log": "'LengthGrowth.Inflections.slope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.derivative_decay' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "368a873c16ef45548ffdc316f74a00cdcf39d6ab8838e0da5021f1452e859d8e",
+      "seconds": 15.08
+    },
+    {
+      "module": "LengthGrowth.Inflections.CoreDerivative",
+      "source_sha256": "050cfbe5d8527efb0efa5211ff7fad9a9b185615d04360de60dc41526897698d",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.SlopeEstimate": "368a873c16ef45548ffdc316f74a00cdcf39d6ab8838e0da5021f1452e859d8e",
+        "LengthGrowth.Winding.Evolution": "b464a804fdaeaeb0e861b975480fd17c47724538c1b96aa394b0e32f88de21a7"
+      },
+      "log": "'LengthGrowth.Inflections.cutoff_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.physical_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "cf4ea31e8759dad355543e6470b60cab27338104f6e64c7676cc40eacb52621b",
+      "seconds": 15.48
+    },
+    {
+      "module": "LengthGrowth.Inflections.EventualSlope",
+      "source_sha256": "bba63ee6e96fd4b0f972a409b7b9532fcf7fbaf1238b2bbcb89e9ae68592ba37",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.CoreDerivative": "cf4ea31e8759dad355543e6470b60cab27338104f6e64c7676cc40eacb52621b"
+      },
+      "log": "'LengthGrowth.Inflections.slope_small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "860df5656c47347f8fef4d15afe50cec13496cbb3f8c5fccb4d5c5fc335af69e",
+      "seconds": 14.39
+    },
+    {
+      "module": "LengthGrowth.Inflections.UnitZeros",
+      "source_sha256": "805a2dee74a8a3eea7ae44dbde133253a4cb5f96188f7363d0f8e66ec8b73f13",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.EventualSlope": "860df5656c47347f8fef4d15afe50cec13496cbb3f8c5fccb4d5c5fc335af69e",
+        "LengthGrowth.Inflections.StableQuarter": "d5a3ded60f53138a19087829874b554ce402d35003f5fe0aa3bc743fff883293"
+      },
+      "log": "'LengthGrowth.Inflections.Single.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.fixed_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "18fe029ebdde30b2f905e11a989b4ad5973217984d299278e86a0a151f2a06dc",
+      "seconds": 14.27
+    },
+    {
+      "module": "LengthGrowth.Inflections.EvolvingZeros",
+      "source_sha256": "803a76cf4e6afe4038621d54c8361a8743635a2b240a0bf89c1645cf68ef4979",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.UnitZeros": "18fe029ebdde30b2f905e11a989b4ad5973217984d299278e86a0a151f2a06dc"
+      },
+      "log": "'LengthGrowth.Inflections.value_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.Inflections.evolving' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6f32546ce96c355ecb7986652f4fca937abd52b08fc9b113b1b7ec28ad7395e1",
+      "seconds": 14.89
+    },
+    {
+      "module": "LengthGrowth.Inflections.QuarterZerosAudit",
+      "source_sha256": "f8b328d0be8b2d872cdb6b2d08155326fe50566e6869fbaabb02519f85d1b9bc",
+      "direct_project_imports": {
+        "LengthGrowth.Inflections.EvolvingZeros": "6f32546ce96c355ecb7986652f4fca937abd52b08fc9b113b1b7ec28ad7395e1"
+      },
+      "log": "Checked 60 declarations including 43 theorems in LengthGrowth.Inflections.",
+      "olean_sha256": "4e750755d1bd43bc31488f0ad25f335a995437c7373928d4403358e74a9c2941",
+      "seconds": 14.42
+    }
+  ],
+  "exit_code": 0
+}

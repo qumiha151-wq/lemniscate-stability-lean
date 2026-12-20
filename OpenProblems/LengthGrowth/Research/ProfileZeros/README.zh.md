@@ -22,6 +22,10 @@ Lean 对原近似剖面的整数系数作[一个平方和检查](../../LengthGro
 
 [`Clear.stable`](../../LengthGrowth/Inflections/StableQuarter.lean)还允许扰动。设 $L\ge48$，可微函数 $f$ 在原点为零，$|f-k|\le1/100$ 在 $[0,L]$ 上成立，$|f'-k'|\le1/100$ 只需在 $[0,48]$ 上成立。则 $f$ 在正半段仍恰有一个零点，且两个零点都是简单的。
 
+## 接续证明
+
+[四分之一弧上的演化](../QuarterZeros/README.zh.md)把刚才的扰动界应用于实际非线性解。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.Inflections.ProfileZerosAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 243 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/Inflections/ProfileZerosAudit.lean)覆盖本次导入的 `LengthGrowth.Inflections` 中 49 个声明，其中 32 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
