@@ -1,0 +1,179 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 1512,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Sheets.AlongAxis",
+      "source_sha256": "f9fc378c22713bef3f4dad3a2d2d46a1b902d61c628c3c4bd0afa5bb2b060067",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.CoefficientSign": "36d98dd9d52cd5c954fd49beca5dbe411f1f6d81c89b1af1b19e3ee7ed7fa21e"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.along_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Selected.Family.Sheets.draw_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4e43678dfa1beb4e7582fddbf82cee450de50f8f451ac4d720099db0f4b4af70",
+      "seconds": 15.08
+    },
+    {
+      "module": "SolitonClassification.Sheets.LongitudinalSpeed",
+      "source_sha256": "3845c23d1d5c8d2a48762939de549371f8be7af22fcd854bab4c5ea0c58d1e27",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.AlongAxis": "4e43678dfa1beb4e7582fddbf82cee450de50f8f451ac4d720099db0f4b4af70"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.axis_instant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dba8764a16451c60dd0244dea28e029c772686f0d938535aa0154f0d51fed66e",
+      "seconds": 15.59
+    },
+    {
+      "module": "SolitonClassification.Sheets.ScalarVelocity",
+      "source_sha256": "379beb1484e9f065db385d0232be2dfacc86d182dd133b76c8cd30f94f89e64d",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.LongitudinalSpeed": "dba8764a16451c60dd0244dea28e029c772686f0d938535aa0154f0d51fed66e"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.speed_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "cc1d828ae2a81c954f53962347e7c2f5a4d5e4b0941282bf770ec7e449fac0c0",
+      "seconds": 14.84
+    },
+    {
+      "module": "SolitonClassification.Sheets.SpeedDerivative",
+      "source_sha256": "81149b864a1a5b46676c4708a9ecc58d2621db491f8c424c31ffd6296fd3de5e",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.ScalarVelocity": "cc1d828ae2a81c954f53962347e7c2f5a4d5e4b0941282bf770ec7e449fac0c0"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.speed_diff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0bdb48cab1edcaf6c2a2b46115b9a5eeef85ee285d82590c685bb826df9eafc7",
+      "seconds": 15.14
+    },
+    {
+      "module": "SolitonClassification.Sheets.ReadingLimits",
+      "source_sha256": "096c779d252e313892d83a95221ef8bbc05df57fd229933ee11213c707e1d932",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.SpeedDerivative": "0bdb48cab1edcaf6c2a2b46115b9a5eeef85ee285d82590c685bb826df9eafc7"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.stretch_c' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "75d0bb07b6f5f7200ef1c61f46c117945b5391cb782815369e86672d2cb4cc83",
+      "seconds": 14.42
+    },
+    {
+      "module": "SolitonClassification.Sheets.MovingReading",
+      "source_sha256": "0262c2e8dcebfd2589fa4e3ace5d3277167fc929387ba3bf9eb731e854b2050d",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.ReadingLimits": "75d0bb07b6f5f7200ef1c61f46c117945b5391cb782815369e86672d2cb4cc83"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.pulse_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3ac92705bbd9d7aa7a0795a79a1e1ab1357a515a6a0cc2d48479e637dfe405f8",
+      "seconds": 14.25
+    },
+    {
+      "module": "SolitonClassification.Sheets.SpeedResponse",
+      "source_sha256": "d4db7c3d5e326afb841aa01d6f979d6c09d5d9132920c2c653947783e5c6134b",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.MovingReading": "3ac92705bbd9d7aa7a0795a79a1e1ab1357a515a6a0cc2d48479e637dfe405f8"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.speed_difference' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "d51de859b929cb4cc987806ec06f231db829d61b1774e2cc3044076da7ed06be",
+      "seconds": 14.27
+    },
+    {
+      "module": "SolitonClassification.Sheets.WindowSeries",
+      "source_sha256": "123152e6f094e3c2261ba2cce8cac5f9de6467e24125eae21d4058a7823e5d42",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.SpeedResponse": "d51de859b929cb4cc987806ec06f231db829d61b1774e2cc3044076da7ed06be"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.ProbeSeries.small' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "df9b96da87ebaa450f1ea521b80e9a2b215fedd3ba65c9849f0c66f5edf02ce1",
+      "seconds": 14.5
+    },
+    {
+      "module": "SolitonClassification.Sheets.SmoothProbe",
+      "source_sha256": "69dbe63e469c28420480c1b105a24941be3d335deecf40e3ebeb923d0dccaba6",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.WindowSeries": "df9b96da87ebaa450f1ea521b80e9a2b215fedd3ba65c9849f0c66f5edf02ce1"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.probe_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4444c242b132c941fb984ffdd916a0617590f89e9d148bb3fae8eb36cc14583e",
+      "seconds": 15.08
+    },
+    {
+      "module": "SolitonClassification.Sheets.ProbeExistence",
+      "source_sha256": "a50ad65e126035e2a4fdb461522dbc532c2a7dfaef886d863c0acad3fa9879d8",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.SmoothProbe": "4444c242b132c941fb984ffdd916a0617590f89e9d148bb3fae8eb36cc14583e"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.probe_exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "def15f113e6d8aff1dcecd6fb2fa72ee823e723679edab62c0c9cffb6bbad556",
+      "seconds": 14.47
+    },
+    {
+      "module": "SolitonClassification.Sheets.ProbeSpeed",
+      "source_sha256": "809b4b2c09e6a8f8767514f041d22025a1d8520749f557cb543942dc144ac541",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.ProbeExistence": "def15f113e6d8aff1dcecd6fb2fa72ee823e723679edab62c0c9cffb6bbad556"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.probe_speed_limit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "7ef2413665c98e9494d38260201ea95bc4ddb7de95a3276c5ce93d0f99a3b42e",
+      "seconds": 14.64
+    },
+    {
+      "module": "SolitonClassification.Sheets.ProbeEndpoint",
+      "source_sha256": "201f121051a141f57e5afd3de7631e7bd1a3ffc6ce0b371fefa4bc750d751279",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.ProbeSpeed": "7ef2413665c98e9494d38260201ea95bc4ddb7de95a3276c5ce93d0f99a3b42e"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.projection_limit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "7066db4d12bbeeaee44e55e64537caa9eab6e1a194bda69745d65d1bc3ae3258",
+      "seconds": 14.64
+    },
+    {
+      "module": "SolitonClassification.Sheets.AnalyticOpening",
+      "source_sha256": "8751004f0d5cc65036e5845fd1047aca367364f5657c5c543eca29080872f90c",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.ProbeEndpoint": "7066db4d12bbeeaee44e55e64537caa9eab6e1a194bda69745d65d1bc3ae3258"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.Windows.projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "d7da67f0d07788153d765667751d1564186988ea699ea92a2bb490b01e0dd4c4",
+      "seconds": 14.98
+    },
+    {
+      "module": "SolitonClassification.Sheets.ProjectedGap",
+      "source_sha256": "cb8460954c84a0f3c6bc40cce8a28d0792303527e6de421a671461ea6eb59b13",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.AnalyticOpening": "d7da67f0d07788153d765667751d1564186988ea699ea92a2bb490b01e0dd4c4"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.Windows.opening' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "cac155cef4b3131c46dd416c7c4b3d740deb4e5f547ce94db59e8600588e454f",
+      "seconds": 15.12
+    },
+    {
+      "module": "SolitonClassification.Sheets.ActualOpening",
+      "source_sha256": "0b8fb82014b48d5ad607afb9fd9af39d63d5185f15317e5c1a82be7a1bb2f8fd",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.ProjectedGap": "cac155cef4b3131c46dd416c7c4b3d740deb4e5f547ce94db59e8600588e454f"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.Series.Passage.actual_opening' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ClosedSimilarity.Limits.Selected.Family.Sheets.Opening.separates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "9dfb41926bf725e82452fa4aab68981b6ad6fc60966ca4d0602df778bac015c2",
+      "seconds": 14.59
+    },
+    {
+      "module": "SolitonClassification.Sheets.SeparationTheorem",
+      "source_sha256": "a8bcfe777060d7bd4e3bc406c025f441b07e063f0cf03ddbd3636a346e1959f8",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.ActualOpening": "9dfb41926bf725e82452fa4aab68981b6ad6fc60966ca4d0602df778bac015c2"
+      },
+      "log": "'ClosedSimilarity.Limits.Selected.Family.Sheets.Series.signed_separation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "3a6e6b80ee0320f7fa06203e6e2e38f7a29927eca8eba735847bf488c2be64d2",
+      "seconds": 14.33
+    },
+    {
+      "module": "SolitonClassification.Sheets.SignedSeparationAudit",
+      "source_sha256": "943fffa90c89d743072ca369a611a4042bc95016e6dab0ebdaa8f22a24e9f223",
+      "direct_project_imports": {
+        "SolitonClassification.Sheets.SeparationTheorem": "3a6e6b80ee0320f7fa06203e6e2e38f7a29927eca8eba735847bf488c2be64d2"
+      },
+      "log": "Checked 441 declarations including 306 theorems in ClosedSimilarity.Limits.Selected.Family.Sheets.",
+      "olean_sha256": "9c8dafc20fd56917bcbf7d916c393defc8e00ae8f9012c381362c77560d85595",
+      "seconds": 15.11
+    }
+  ],
+  "exit_code": 0
+}
