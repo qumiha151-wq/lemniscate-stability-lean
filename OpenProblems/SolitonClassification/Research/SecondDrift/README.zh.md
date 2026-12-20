@@ -50,7 +50,7 @@ $$
 
 在旋转系数 $b$ 非零的情形，[额外项](../../SolitonClassification/Limits/OrderCancellation.lean)由两个分量 $(a-1)u+bU'$ 和 $-(a-1)U'+bu$ 线性给出。这个推导适用于具有全局正速度相位坐标的周期支撑。给定正的相对应力下界，峰值应力充分大时[该坐标存在](../../SolitonClassification/Limits/CircuitChart.lean)。
 
-若一个支撑周期的切向总转角属于 $\pi\mathbb Z$，则 $\mathcal C$ [精确回到初值](../../SolitonClassification/Limits/SquareReturn.lean)。纯膨胀情形下，$e^{2i\psi}\mathcal S/w^{3/2}$ 在该周期上的积分等于零。带旋转时，其积分等于归一化后额外项积分的相反数。这里还没有将有限周期上的实际轨道替换为极限椭圆，也没有据此断言一族新的闭合曲线存在。
+若一个支撑周期的切向总转角属于 $\pi\mathbb Z$，则 $\mathcal C$ [精确回到初值](../../SolitonClassification/Limits/SquareReturn.lean)。纯膨胀情形下，$e^{2i\psi}\mathcal S/w^{3/2}$ 在该周期上的积分等于零。带旋转时，其积分等于归一化后额外项积分的相反数。[单位周期的指数误差和慢变量收敛时的极限积分](../MixedFlux/README.zh.md)已另行核验。新的闭合族仍需构造。
 
 ## 复核
 
