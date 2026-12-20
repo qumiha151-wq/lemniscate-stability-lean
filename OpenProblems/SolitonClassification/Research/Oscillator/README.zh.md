@@ -2,7 +2,7 @@
 
 [矩的严格界](../../SolitonClassification/Limits/WeightedSquare.lean) · [唯一零点和两个交点](../../SolitonClassification/Limits/ExactLevels.lean) · [四分之一圈积分](../../SolitonClassification/Limits/QuarterDrift.lean) · [核验记录](verification.json)
 
-[椭圆极限文稿](../HighStress/EllipticLimits.tex)第五至六节给出一个选取轴比的函数。本组把此前[依赖矩条件的代数定理](../../SolitonClassification/AngleSplit.lean)应用到实际四次振子，并从给定的三次漂移多项式算出轴比方程。三次多项式本身的推导和真实轨道的逼近是两个独立步骤。
+[椭圆极限文稿](../HighStress/EllipticLimits.tex)第五至六节给出一个选取轴比的函数。本组把此前[依赖矩条件的代数定理](../../SolitonClassification/AngleSplit.lean)应用到实际四次振子，并从给定的三次漂移多项式算出轴比方程。[三次多项式的推导](../SecondDrift/README.zh.md)也已核验。把实际轨道换为极限椭圆是另一个步骤。
 
 ## 一个平方给出严格不等式
 
