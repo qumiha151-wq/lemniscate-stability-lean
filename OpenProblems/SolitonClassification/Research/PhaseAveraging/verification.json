@@ -1,0 +1,69 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 420,
+  "compiled": [
+    {
+      "module": "SolitonClassification.Ray.ClockRemainder",
+      "source_sha256": "1c3890824e58b33c324d83e9048263217bac140dc205b139e6d2ff332310d72b",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.PhaseParameters": "ba45b473e36c8e1e3034460ba8588f6ea7660509d87363d68feea262fe4718fb"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Run.clock_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "207207f2c86cc46c24a4b8c714d2f83efdd21dff641e098695f4489e44214eee",
+      "seconds": 14.25
+    },
+    {
+      "module": "SolitonClassification.Ray.PhaseMass",
+      "source_sha256": "cff129857b5359a1d21d6f8ce9750206bacaf14d7af873dd0a2a1edbedfc5e7c",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ClockRemainder": "207207f2c86cc46c24a4b8c714d2f83efdd21dff641e098695f4489e44214eee"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.mass_strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4499c39f1b938af0344de03311079afbc27d8f65ebfb4b01132cb25e644dc735",
+      "seconds": 13.84
+    },
+    {
+      "module": "SolitonClassification.Ray.ClockLimit",
+      "source_sha256": "9b4afde96cc81a03ff3e7e430c67a4f968a5e1142a774acf30be0236cdad8ee1",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.PhaseMass": "4499c39f1b938af0344de03311079afbc27d8f65ebfb4b01132cb25e644dc735"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Run.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Run.clock_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8253b91463c5a41e0ca6b76396e63c5429e219bc9e914a80b94ee34eefc25ab3",
+      "seconds": 13.86
+    },
+    {
+      "module": "SolitonClassification.Ray.NormalizedPhase",
+      "source_sha256": "addf13406cac32787a40792c2f4109bcd1476c173f8f7f6a245c60adf2a3bde1",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.ClockLimit": "8253b91463c5a41e0ca6b76396e63c5429e219bc9e914a80b94ee34eefc25ab3"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Run.seed_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Run.integral_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fac897f8950fcb35a58d6b6f65aae39ddc9c9f13f3771472db7d4b83e3cb21c2",
+      "seconds": 13.5
+    },
+    {
+      "module": "SolitonClassification.Ray.PhaseLimit",
+      "source_sha256": "a9aee124b65d884ff106be777d3c9fad16973997858c1ad4afeabaa46a9b415e",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.NormalizedPhase": "fac897f8950fcb35a58d6b6f65aae39ddc9c9f13f3771472db7d4b83e3cb21c2"
+      },
+      "log": "'ClosedSimilarity.Limits.Ray.Run.phase_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClosedSimilarity.Limits.Ray.Run.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "042d0c4a6ec86d9a419819f603e3e9ba2f072e679a9233afb44bbac2f9ec2261",
+      "seconds": 14.0
+    },
+    {
+      "module": "SolitonClassification.Ray.PhaseAveragingAudit",
+      "source_sha256": "5545be2bcd0a52fe9d3791b96c9adee6f62b95f01c16e22e57ba63e2b12e1f50",
+      "direct_project_imports": {
+        "SolitonClassification.Ray.PhaseLimit": "042d0c4a6ec86d9a419819f603e3e9ba2f072e679a9233afb44bbac2f9ec2261"
+      },
+      "log": "Checked 925 declarations including 650 theorems in ClosedSimilarity.Limits.Ray.",
+      "olean_sha256": "1cb76c5f92c70cb48b5164c13f706f18ec25fddb9e3974660450088f5e6053fe",
+      "seconds": 13.8
+    }
+  ],
+  "exit_code": 0
+}
