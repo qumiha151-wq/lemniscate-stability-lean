@@ -17,7 +17,7 @@ $$
 | 整条闭曲线，取缩放长度或绝对总转角有界 | [`closed_localization`](../../SolitonClassification/Limits/ClosedLocalization.lean) 自动验证转角条件 |
 | 已取收敛子列，极限为椭圆 | [`drift_selection`](../../SolitonClassification/Limits/AxisDichotomy.lean) 给出轴比精确等于 $1$ 或 $t_*$ |
 
-这些结论允许旋转与膨胀并存。整条曲线的结论不要求给定起点，也不要求曲线是单覆盖。本组仍保留圆形极限的可能性。
+这些结论允许旋转与膨胀并存。整条曲线的结论不要求给定起点，也不要求曲线是单覆盖。[圆形极限的判别](../AxisChoice/README.zh.md)进一步证明第一项只可能来自双拐点支撑族，这里取足够小的误差。
 
 ## 从实际曲线到三次多项式
 

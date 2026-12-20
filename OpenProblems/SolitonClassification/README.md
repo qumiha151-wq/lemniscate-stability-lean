@@ -14,6 +14,7 @@
 | 两段转向能否识别双扭线，允许平移和旋转 | [两段曲率判据](Research/Paired/README.zh.md) | [刚性与能量间隙](SolitonClassification/Paired/Theorem.lean) |
 | 一次过中心的拐点能否识别整条双扭线 | [端点判别](Research/Endpoint/README.zh.md) | [单覆盖定理](SolitonClassification/Endpoint/Theorem.lean) |
 | 应力或最远距离趋于无穷时还能保持旋转吗 | [相对旋转率衰减](Research/Decay/README.zh.md) | [定量估计与极限](SolitonClassification/Decay/Theorem.lean) |
+| 高应力下最小应力比能否识别双拐点支撑周期 | [严格阈值与轴比选择](Research/AxisChoice/README.zh.md) | [闭曲线判据](SolitonClassification/Limits/ClosedAxes.lean) |
 | 应力始终不低于峰值的固定正比例时，旋转率能有多大 | [与周期长度无关的指数衰减](Research/PitchLimit/README.zh.md) | [周期支撑](SolitonClassification/Limits/FreeScalePitch.lean) · [平面闭曲线](SolitonClassification/Limits/GeometricExponential.lean) |
 | 最远距离和最大曲率如何相互控制 | [三个最大值的比较](Research/Radius/README.zh.md) | [三个最大值](SolitonClassification/Radius/Theorem.lean) |
 | 旋转率与膨胀率之比能任意大吗 | [全局比值上界](Research/Pitch/README.zh.md) | [平面闭曲线定理](SolitonClassification/Pitch/Theorem.lean) |

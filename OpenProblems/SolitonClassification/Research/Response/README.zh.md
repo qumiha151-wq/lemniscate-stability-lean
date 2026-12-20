@@ -32,7 +32,7 @@ $$
 
 另一方面，[角度差的恢复](../../SolitonClassification/Limits/RecoveredAngles.lean)和[相位速度的变化](../../SolitonClassification/Limits/PhaseContrast.lean)使[局部平均化定理](../MixedFlux/README.zh.md)可用于相邻轨道的归一化差。两次零积分相减并放大后仍为零，与前述计算矛盾。整个论证只比较真实轨道的两个起点，无需构造全部附近初值的返回映射。
 
-本组证明的是判据。将两个零积分条件和全部换元落实到给定的闭曲线上是单独的一步。
+[实际曲线的两个起点和换元](../AxisChoice/README.zh.md)已经核验，由此可排除其余支撑族的圆形极限。
 
 ## 复核
 

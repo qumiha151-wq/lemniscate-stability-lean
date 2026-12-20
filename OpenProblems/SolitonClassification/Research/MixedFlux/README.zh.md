@@ -46,7 +46,7 @@ $$
 \int_0^T \frac{m}{w}e^{2i\psi}\mathcal S(x,y)\,d\tau=0.
 $$
 
-这里的结论以慢变量收敛为条件。[实际曲线的非圆极限轴比](../Eccentric/README.zh.md)已由此推出。排除圆形极限以及构造选定轴比的闭曲线还需单独论证。
+这里的结论以慢变量收敛为条件。[实际曲线的非圆极限轴比](../Eccentric/README.zh.md)已由此推出。[圆形极限的判别](../AxisChoice/README.zh.md)也已完成。选定轴比的闭曲线构造还需单独论证。
 
 ## 复核
 
