@@ -1,0 +1,111 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 319,
+  "compiled": [
+    {
+      "module": "LengthGrowth.TwoEnds.EvenEstimate",
+      "source_sha256": "9abcc178d64d91213bced968dc8b9103dfc393bbbec9b4e0b974d09a29668ef4",
+      "direct_project_imports": {
+        "LengthGrowth.ActualFlow.EdgePair": "ab4f7616aa7d55fa517cc981a2fc005c94037b1351202042ffe6a58498c9dba3",
+        "LengthGrowth.ActualFlow.RowsLine": "e04867cd352590702b22bc84a72ab3dfb87d50d2186bda17386062e52d8259b0",
+        "LengthGrowth.ActualFlow.ShortDrift": "c39487abafe21f9e40e7ac0bea192ba692b64631edbd66f18042c8a900101905"
+      },
+      "log": "'LengthGrowth.TwoEnds.even_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.even_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "15dd358bb21acf661034efdcc2941fdeb35e6729f501410fa4fad7eab258e4db",
+      "seconds": 14.86
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.EvenDrift",
+      "source_sha256": "14d70e1c4c1ff2659f20b0ea5172d60dfb408f08b59d14a45ebb93bdb9c81e2f",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.EvenEstimate": "15dd358bb21acf661034efdcc2941fdeb35e6729f501410fa4fad7eab258e4db"
+      },
+      "log": "'LengthGrowth.TwoEnds.drift_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4d374a592004ed2ecf97b14e8f41f79b131663126273ea02e650684a5524cd6f",
+      "seconds": 16.7
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.EvenExterior",
+      "source_sha256": "7131c1950ee05ece430a3c780972e25707ea76eceb541f9136ef25494e213a73",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.EvenDrift": "4d374a592004ed2ecf97b14e8f41f79b131663126273ea02e650684a5524cd6f"
+      },
+      "log": "'LengthGrowth.TwoEnds.uniform_even' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.high_even' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5b4ad14e4014a4a038f5a390781947ff4808a51cbcae6f993435c8a393cc6f5a",
+      "seconds": 17.33
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.AnalyticInverse",
+      "source_sha256": "11f726edb6b189b1afbfbe954f8fce22e1bd2f503de624906067ca68ce7a01f5",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.EvenExterior": "5b4ad14e4014a4a038f5a390781947ff4808a51cbcae6f993435c8a393cc6f5a"
+      },
+      "log": "'LengthGrowth.TwoEnds.InvPair.eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.inverse_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fbfb671b21f6e4c976a13fbde196d004b0a30a167cba9f3b6e91eb9ef5fc363e",
+      "seconds": 15.26
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.FiniteReduction",
+      "source_sha256": "5fa64c676e85bd254b1ee8e8f5c29325b6c55070e836f8e88c9f4c82197768c4",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.AnalyticInverse": "fbfb671b21f6e4c976a13fbde196d004b0a30a167cba9f3b6e91eb9ef5fc363e"
+      },
+      "log": "'LengthGrowth.TwoEnds.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "30419061ba7403fdfe26d87b500e68b1410658c94e6fb08e7acef9d34e4cff77",
+      "seconds": 14.47
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.EvenDeterminant",
+      "source_sha256": "010218753e4b2d1c0da38ae410eebc5d8f893b9b56b2f0a4c8561e96c4342ec3",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.FiniteReduction": "30419061ba7403fdfe26d87b500e68b1410658c94e6fb08e7acef9d34e4cff77"
+      },
+      "log": "'LengthGrowth.TwoEnds.pencil_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.one_even_det' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "12bdc524a2705c00715fc3d89f012702e642b4a0fa4b43e8369caabd0a51683a",
+      "seconds": 17.11
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.EvenSpectrum",
+      "source_sha256": "839357b019becd900485fd890416d79f5bd22509ca473e80a1cf40ec8b75df78",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.EvenDeterminant": "12bdc524a2705c00715fc3d89f012702e642b4a0fa4b43e8369caabd0a51683a"
+      },
+      "log": "'LengthGrowth.TwoEnds.even_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1e099225bd8773fa6c882342ae1aa66e6232fd891b2e73e873f07c01a0bc6f72",
+      "seconds": 14.73
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.EvenLine",
+      "source_sha256": "1831b5b3080077c25bc0794a2e9cca3b918c395b337cd686fa238b3a214681e9",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.EvenSpectrum": "1e099225bd8773fa6c882342ae1aa66e6232fd891b2e73e873f07c01a0bc6f72"
+      },
+      "log": "'LengthGrowth.TwoEnds.even_line_of_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.EvenLine.solve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "66f3d8f93a45ae8a273d7e6076c17141239bb0c66c87169748d81ec861bb41b6",
+      "seconds": 15.83
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.CommonWeight",
+      "source_sha256": "1aabd49e18917fd321be98d5af053e7827e2bf98fd69533b289c803ebe2eccdc",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.EvenLine": "66f3d8f93a45ae8a273d7e6076c17141239bb0c66c87169748d81ec861bb41b6"
+      },
+      "log": "'LengthGrowth.TwoEnds.common_lines' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.common_solvers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5301480805aa7d8343b49fde67e3ff2f352242b4004770feecb94d2e1dfffe06",
+      "seconds": 14.7
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.EvenLinesAudit",
+      "source_sha256": "83116e96c47c87c4d1dbf49673170c847c14a20915c1c2ec34783ecbdc8b497d",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.CommonWeight": "5301480805aa7d8343b49fde67e3ff2f352242b4004770feecb94d2e1dfffe06"
+      },
+      "log": "Checked 42 declarations including 36 theorems in LengthGrowth.TwoEnds.",
+      "olean_sha256": "ddb0333fc4a2940c3757490c66d89278386fe8ef632523a9e8efe9559f51358f",
+      "seconds": 14.2
+    }
+  ],
+  "exit_code": 0
+}

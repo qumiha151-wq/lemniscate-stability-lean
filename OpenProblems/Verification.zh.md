@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 双端线性算子的共同权重 | [证明](LengthGrowth/Research/EvenLines/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/CommonWeight.lean) | [核验记录](LengthGrowth/Research/EvenLines/verification.json) |
 | 任意转数的六拐点初始曲线 | [坐标定理](LengthGrowth/LengthGrowth/TwoEnds/EveryClass.lean) · [证明](LengthGrowth/Research/InitialLoops/README.zh.md) | [核验记录](LengthGrowth/Research/InitialLoops/verification.json) |
 | 双端初始闭合 | [反射轴与误差](LengthGrowth/Research/CommonAxis/README.zh.md) · [精确修正](LengthGrowth/Research/ExactClosure/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/SmallClosure.lean) | [误差](LengthGrowth/Research/CommonAxis/verification.json) · [修正](LengthGrowth/Research/ExactClosure/verification.json) |
 | 双端扰动与反射后的零点 | [定理](LengthGrowth/LengthGrowth/Inflections/RobustThree.lean) · [证明](LengthGrowth/Research/TwoSides/README.zh.md) · [反射](LengthGrowth/Research/DoubleCount/README.zh.md) | [三点](LengthGrowth/Research/TwoSides/verification.json) · [六点](LengthGrowth/Research/DoubleCount/verification.json) |
