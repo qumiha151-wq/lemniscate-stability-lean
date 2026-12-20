@@ -27,7 +27,7 @@ $$
 
 端点振子取值可随奇偶性交替。提取一个相位长度的倒数后，[取值算子](../../SolitonClassification/Reflection/DampedReading.lean)连续，而 [ $R_j$ 的极限](../../SolitonClassification/Reflection/RealEndSeries.lean)为 $-3\gamma(1-t^2)$。因此[分母的极限严格为正](../../SolitonClassification/Reflection/AngularNormalization.lean)，可直接对参数求导。
 
-本页的角度是端点方向的两倍。反射成完整解、判定最小周期和证明全曲线的几何不等价，还需后续步骤。
+本页的角度是端点方向的两倍。[全局反射](../GlobalReflection/README.zh.md)给出整个实轴上的相位方程解，并取到两支共同的既约有理角。
 
 ## 复核
 

@@ -61,6 +61,7 @@
 | 椭圆的轴比和角度 | [振子矩和轴比方程](SolitonClassification/Research/Oscillator/README.zh.md) · [二阶漂移与周期积分](SolitonClassification/Research/SecondDrift/README.zh.md) · [旋转误差与极限积分](SolitonClassification/Research/MixedFlux/README.zh.md) |
 | 从拐点数到转角 | [任意支撑周期的二阶转角](SolitonClassification/Research/RotationLaw/README.zh.md) · [有界转角公式与最小应力的反推](SolitonClassification/Research/BoundedAngle/README.zh.md) |
 | 高频反射构造 | [光滑平均与参数导数](SolitonClassification/Research/SmoothAveraging/README.zh.md) · [从极限单根求精确根](SolitonClassification/Research/SmoothShooting/README.zh.md) · [第一个反射条件](SolitonClassification/Research/FirstShooting/README.zh.md) · [精确端点角与两支解](SolitonClassification/Research/TurnSelection/README.zh.md) |
+| 从弧段到曲线 | [全局反射与有理转角](SolitonClassification/Research/GlobalReflection/README.zh.md) |
 | 按应力区分闭合解 | [非圆极限的轴比](SolitonClassification/Research/Eccentric/README.zh.md) · [圆形附近的积分判据](SolitonClassification/Research/Response/README.zh.md) · [双拐点与选定轴比](SolitonClassification/Research/AxisChoice/README.zh.md) |
 | 双拐点支撑周期 | [完整有向分类](SolitonClassification/Research/AngleClass/README.zh.md) · [实解析分支](SolitonClassification/Research/CycleGraph/README.zh.md) · [有理转角与无自交曲线](SolitonClassification/Research/RealCycle/README.zh.md) · [由拐点数和转数估计应力](SolitonClassification/Research/ShortLaw/README.zh.md) |
 | 拐点数与弧段估计 | [周期极限与双侧界](SolitonClassification/Research/Inflections/README.zh.md) · [任意弧段的三项误差](SolitonClassification/Research/ArcEstimates/README.zh.md) · [完整支撑周期的精确计数](SolitonClassification/Research/PhasePeriod/README.zh.md) |
