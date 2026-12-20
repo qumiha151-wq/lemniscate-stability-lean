@@ -4,6 +4,7 @@
 
 | 读者关心的问题 | 研究说明 | Lean 入口 |
 | --- | --- | --- |
+| 固定绕数与互素的大拐点半数，指定高应力范围内有多少种镜面对称形状 | [恰好三种](Research/ThreeShapes/README.zh.md) | [相似类计数](SolitonClassification/Mirror/ThreeShapes.lean) · [三个代表与穷尽性](SolitonClassification/Mirror/MirrorClassification.lean) |
 | 双扭线之上是否有严格能隙 | [第三能级确实存在](Research/Third/README.zh.md) | [能隙与遍历次数](SolitonClassification/Third/Theorem.lean) |
 | 指定能量后还剩多少个自由参数 | [三个参数的上界](Research/Moduli/README.zh.md) | [能量谱与分类](SolitonClassification/Moduli/Theorem.lean) |
 | 给定长度上界，需要多少个解析参数块 | [有限分块定理](Research/Preparation/README.zh.md) | [三种有限分类](SolitonClassification/Preparation/Theorem.lean) |
@@ -20,7 +21,6 @@
 | 两个长周期图像能否穷尽镜面对称解中的长周期类 | [标记配对](Research/LongExhaustion/README.zh.md) | [穷尽性](SolitonClassification/Mirror/LongExhaustion.lean) |
 | 任取的镜面点会趋近哪里 | [两种主轴极限](Research/ParameterLimits/README.zh.md) | [联合子列收敛](SolitonClassification/Mirror/ParameterLimits.lean) |
 | 如何选取统一射击区间 | [半个几何周期](Research/GeometricHalf/README.zh.md) · [实测曲线到射击方程](Research/PhysicalFlight/README.zh.md) | [恢复定理](SolitonClassification/Mirror/PhysicalFlight.lean) |
-| 给定绕数和拐点数，至少有几个镜面对称图像 | [三种原始闭曲线](Research/ThreeLower/README.zh.md) | [统一存在定理](SolitonClassification/Mirror/ThreePrimitive.lean) |
 | 自交会不会产生额外的图像对称 | [图像对称与旋转群](Research/RotationGroup/README.zh.md) | [旋转群阶数](SolitonClassification/Mirror/RotationOrder.lean) |
 | 如何从曲率判断镜面对称 | [相似系数与镜面判据](Research/IntrinsicGenerator/README.zh.md) | [法线条件的充要性](SolitonClassification/Mirror/NormalCriterion.lean) |
 | 两类标记是否可能给出同一图像 | [非相似性](Research/SeparateMarks/README.zh.md) | [两个不同形状](SolitonClassification/Mirror/TwoMarkedShapes.lean) |
