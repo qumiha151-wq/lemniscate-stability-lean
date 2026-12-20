@@ -27,6 +27,7 @@
 | 半个几何周期两端相距多远 | [相反相位](Research/OppositeWaves/README.zh.md) · [半波平均量](Research/HalfAverages/README.zh.md) | [实际取样的二阶比较](SolitonClassification/Sheets/ArbitraryStart.lean) · [纵向分离系数](Research/SignedSeparation/README.zh.md) |
 | 自交计数 | [极限交点](Research/CellGeometry/README.zh.md) · [局部稳定性](Research/GraphCrossing/README.zh.md) | [逐半波分类](SolitonClassification/Sheets/CellSolutions.lean) · [普通相位差](Research/ArcConvergence/README.zh.md) · [相反相位](Research/OppositeCrossing/README.zh.md) · [原曲线交点](Research/EachReturn/README.zh.md) |
 | [横截双点恰有 $M(N-1)$ 个](Research/CollisionCount/README.zh.md) | [由拐点数直接计数](SolitonClassification/Counting/InflectionsToPoints.lean) | [存在性与最短周期](SolitonClassification/Counting/CrossingTheorem.lean) |
+| 交角的两个极限 | [相反相位的首项常数与普通相位的极限](Research/AngleLaw/README.zh.md) | [每个返回区间](SolitonClassification/Counting/VisitAngle.lean) |
 | 全局计数 | [相位偏移有界](Research/LongOffsets/README.zh.md) · [按圈分区](Research/StripLimits/README.zh.md) | [定位定理](SolitonClassification/Counting/FiniteOffsets.lean) · [所有半波](Research/UniformGrid/README.zh.md) |
 | 比较不同圈的相对位移 | [分数波位移](Research/FractionalStep/README.zh.md) · [中点公式](Research/HalfWave/README.zh.md) | [一阶公式](SolitonClassification/Cycles/FractionalEndpoint.lean) · [二阶公式](SolitonClassification/Cycles/HalfAcceleration.lean) · [局部抵消](Research/TwoLaunches/README.zh.md) |
 | 自交会不会产生额外的图像对称 | [图像对称与旋转群](Research/RotationGroup/README.zh.md) | [旋转群阶数](SolitonClassification/Mirror/RotationOrder.lean) |
