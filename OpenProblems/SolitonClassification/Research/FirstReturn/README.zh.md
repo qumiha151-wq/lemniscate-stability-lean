@@ -25,7 +25,7 @@ $$
 
 ## 应力和嵌入
 
-[最小应力比](../../SolitonClassification/Reflection/MeasuredStress.lean)同时控制了构造尺度和实际极值的差。由于 $t_*^2>0$，在大应力下可应用已经验证的[转数一嵌入定理](../../SolitonClassification/Limits/SmallTurning.lean)。两个应力比不同的解在平面相似变换下的判别另见后续证明。
+[最小应力比](../../SolitonClassification/Reflection/MeasuredStress.lean)同时控制了构造尺度和实际极值的差。由于 $t_*^2>0$，在大应力下可应用已经验证的[转数一嵌入定理](../../SolitonClassification/Limits/SmallTurning.lean)。两支解在任何相似变换后都[至多有有限个公共点](../DistinctImages/README.zh.md)。
 
 ## 复核
 

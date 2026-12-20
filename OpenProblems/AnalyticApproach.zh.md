@@ -106,7 +106,7 @@ $$
 
 **可以趋于一条短长轴比约为 0.38035 的椭圆。** 对每个充分大的正整数 $j$，有一条转数为 1、无自交、有 $4j$ 个简单拐点的纯膨胀曲线。缩放整族曲线并令 $j$ 趋于无穷，位置趋于这条非圆椭圆。沿时间观察其中任何一条曲线，它保持自己的形状。这里没有断言椭圆本身是自相似解。
 
-另外，转数与拐点数不能唯一决定形状。可以构造两条闭合膨胀曲线，它们的转数相同，简单拐点数也相同，但最小应力与最大应力之比不同，因而缩放、平移、旋转或反射都不能使它们重合。
+另外，转数与拐点数不能唯一决定形状。可以构造两条闭合膨胀曲线，它们的转数相同，简单拐点数也相同，但最小应力与最大应力之比不同，因而缩放、平移、旋转或反射都不能使它们重合。Lean 还证明了[任意相似变换后至多有有限个公共点](SolitonClassification/Research/DistinctImages/README.zh.md)。
 
 [七节完整英文文稿](SolitonClassification/Research/HighStress/EllipticLimits.tex) · [轴比的选择与构造](SolitonClassification/Research/HighStress/SelectedEccentricity.md) · [相同转角的两支解](SolitonClassification/Research/HighStress/AngleSplitting.md) · [有界转角的必要条件](SolitonClassification/Research/HighStress/BoundedRotationLaw.md)
 
