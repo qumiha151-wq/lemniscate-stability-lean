@@ -13,7 +13,7 @@
 
 [`get_launch`](../../SolitonClassification/Counting/StartSurvey.lean) 从峰值应力附近选取初始零点。[`all_turns`](../../SolitonClassification/Counting/TotalClock.lean) 用真实拐点数恢复总慢时间，完成从实际曲线到取样序列的对应。
 
-这里的单位仍然是参数对。还需要把参数对按实际几何位置计数。
+[几何交点计数](../CollisionCount/README.zh.md)把这些参数对还原到实际曲线，并排除三重点。
 
 ## 复核
 
