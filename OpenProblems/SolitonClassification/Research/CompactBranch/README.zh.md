@@ -12,6 +12,8 @@ $$
 
 一致成立。[同一结论](../../SolitonClassification/Reflection/SmoothBranchLimits.lean)还适用于射击高度和五分量弧段，弧段采用连续函数空间的一致范数。这里对轴比求导，未对振荡中的弧长参数求导。
 
+由二阶收敛还能证明[实际转角方程的精确根数](../FiniteAngles/README.zh.md)。
+
 ## 如何确定同一条解
 
 用 $H_0(t)=\pi(1+t^2)/(4\omega_0)$ 表示极限射击高度。令 $E_j(t,H)$ 为第一次反射条件的端点横坐标。[统一分离估计](../../SolitonClassification/Reflection/UniformSeparation.lean)给出一个 $\rho>0$，对全区间和所有充分大的 $j$ 同时成立。只要 $H_1,H_2$ 与 $H_0(t)$ 的距离均小于 $\rho$，就有
