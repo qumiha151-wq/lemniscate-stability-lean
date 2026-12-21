@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 任意转数的闭曲线与共同长度增长率 | [证明](LengthGrowth/Research/DrivenGrowth/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/DrivenGrowth.lean) | [核验记录](LengthGrowth/Research/DrivenGrowth/verification.json) |
 | 原始匹配在实际演化中的保持 | [证明](LengthGrowth/Research/EvolutionAxis/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/EvolutionAxis.lean) | [核验记录](LengthGrowth/Research/EvolutionAxis/verification.json) |
 | 左端定向的重构与反射轴守恒 | [证明](LengthGrowth/Research/MovingAxis/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/MovingAxis.lean) | [核验记录](LengthGrowth/Research/MovingAxis/verification.json) |
 | 正时间逐点曲率方程 | [证明](LengthGrowth/Research/NeumannClassical/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/NeumannClassical.lean) | [核验记录](LengthGrowth/Research/NeumannClassical/verification.json) |
