@@ -1,0 +1,91 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 724,
+  "compiled": [
+    {
+      "module": "PenalizedMigration.Carrier.ElapsedTime",
+      "source_sha256": "d7ad9141199cae6b18891daa275f425c97326c736d8c3813e91b528f25446b9c",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.WindingPhysical": "50137fffbbddee86b44c4aee98fddd0c35e3a6f53da0e1f4ef3a0d6516493d31"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.Family.elapsed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.Family.elapsed_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "756484940c98ad72086a463454d89ac51e9d0e8f956d04575a9ea8a23788a134",
+      "seconds": 15.62
+    },
+    {
+      "module": "PenalizedMigration.Carrier.InverseTiming",
+      "source_sha256": "88928cc7e2ac62529c6bd4e031c757b872c83e45ae785be11c61aa393c7eab69",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.ElapsedTime": "756484940c98ad72086a463454d89ac51e9d0e8f956d04575a9ea8a23788a134"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.Family.elapsed_joint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.Family.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2bc5990c529bbdaa65f3f0e6cb49c8fd72efa050003fbe0aa654ad63422b30dd",
+      "seconds": 13.95
+    },
+    {
+      "module": "PenalizedMigration.Carrier.CompactFibres",
+      "source_sha256": "a6323c72382e125d505688e7c4aed07eacc7af4cc9643c57e9a0940fae8194ed",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.InverseTiming": "2bc5990c529bbdaa65f3f0e6cb49c8fd72efa050003fbe0aa654ad63422b30dd"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.compact_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d2ae5570702ce4dd2d4620ae842f4564d10f3b8223fb926ec6dcf482f805575c",
+      "seconds": 14.26
+    },
+    {
+      "module": "PenalizedMigration.Carrier.MatchedPositions",
+      "source_sha256": "afec45be845aa3acade0b95f380d88e4603338142f9dc711f50ac1d49c5db62e",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.CompactFibres": "d2ae5570702ce4dd2d4620ae842f4564d10f3b8223fb926ec6dcf482f805575c",
+        "Migration.Carrier.FreeFromSlices": "26e115f15b01c7132c99d26766963861c6ee12b0eda7d78ebe2a94c5aa79d2e5"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.Family.matching' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b03a453456cd071214b6877fd93a275a4bba6ed26fff306079bd94e1e5a1f42e",
+      "seconds": 14.0
+    },
+    {
+      "module": "PenalizedMigration.Carrier.RelabelDistance",
+      "source_sha256": "9a8e4bee5facb85401a8a254d03260b1d7310d4fd4f103e2ed9b6433af08a230",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.MatchedPositions": "b03a453456cd071214b6877fd93a275a4bba6ed26fff306079bd94e1e5a1f42e"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.image_distance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1b2287079d2010b1677817226caa21c219f48690c2d694d17062aa49303947f9",
+      "seconds": 13.55
+    },
+    {
+      "module": "PenalizedMigration.Carrier.CommonDuration",
+      "source_sha256": "a4f116169628efd0f3d6b8dbe35285f649f0398e00c36d3416f156841b6ba0d4",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.RelabelDistance": "1b2287079d2010b1677817226caa21c219f48690c2d694d17062aa49303947f9"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.Family.common' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "79605df49871c7814b7c1a195114ab958a0a449f1e5c0233ebef6ae170b21cd8",
+      "seconds": 13.47
+    },
+    {
+      "module": "PenalizedMigration.Carrier.PhysicalContinuity",
+      "source_sha256": "a0e26a16bc8ad9659deb8039493cc3fc2246b663e2b65eeec952821715aacdd7",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.CommonDuration": "79605df49871c7814b7c1a195114ab958a0a449f1e5c0233ebef6ae170b21cd8",
+        "PenalizedMigration.Carrier.WeakMigration": "e605c5d2252039339ad1991d494ff9827f35138d1c07cb6c2753261faebc8681"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.Stable.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.Family.stable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3d6f48839f60801edb33f6ac148e1595364dd8b46b38932453f204b088698345",
+      "seconds": 13.48
+    },
+    {
+      "module": "PenalizedMigration.Carrier.CommonClockAudit",
+      "source_sha256": "6caebf26578fd638fd2ee94878ec3e5d7fdb9f90875bef2f91c840e39d18acc0",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.PhysicalContinuity": "3d6f48839f60801edb33f6ac148e1595364dd8b46b38932453f204b088698345"
+      },
+      "log": "Checked 221 declarations including 174 theorems in MigrationGeometry.Carrier.Winding.",
+      "olean_sha256": "bf0f1050a4fbc7f3417c322a2f69b78b7ffad969998d078344d1cfb730d6896a",
+      "seconds": 14.19
+    }
+  ],
+  "exit_code": 0
+}
