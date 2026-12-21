@@ -24,6 +24,10 @@ $$
 
 右端水平坐标满足 $X_t=-X/2$，故 $e^{t/2}X(t,1)=X(0,1)$。两端水平坐标同为零，反射轴可取固定直线 $X=0$。
 
+## 接续证明
+
+[初始匹配与固定轴](../EvolutionAxis/README.zh.md)证明上述两个初值由同一构造自动给出。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.MovingAxisAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1141 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/MovingAxisAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3766 个声明，其中 2617 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
