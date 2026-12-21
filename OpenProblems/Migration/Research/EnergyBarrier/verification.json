@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 80,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.PeriodicSlice",
+      "source_sha256": "3fa2798bea13acbc616127c95bdc9c94b6c815acd09e99c901a599c48fc8ee6e",
+      "direct_project_imports": {
+        "Migration.Carrier.EnergySide": "b01a9518f9b39fc6a964d3abbb724a00ced52baf17338f471aed6875b6e7fafa"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.len_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.pk' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.energy_nn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "30cbf00611a7e49653c4ab1638f5e86793ddd1bfc0638d264736307845a6a636",
+      "seconds": 13.23
+    },
+    {
+      "module": "Migration.Carrier.ArcIntegral",
+      "source_sha256": "176de014c9ce113a1f81f8536da85496c687a1ce196568c04c53003323126d82",
+      "direct_project_imports": {
+        "Migration.Carrier.PeriodicSlice": "30cbf00611a7e49653c4ab1638f5e86793ddd1bfc0638d264736307845a6a636"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.total_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "77edd17929f5ad19ac6fcc3f02965f5297085c3a731ccad42f159283f7719299",
+      "seconds": 13.23
+    },
+    {
+      "module": "Migration.Carrier.AngularRange",
+      "source_sha256": "e6af8112880e5f56a81d859e0f929869d3094b7344de20f4ec4827a1741c612c",
+      "direct_project_imports": {
+        "Migration.Carrier.ArcIntegral": "77edd17929f5ad19ac6fcc3f02965f5297085c3a731ccad42f159283f7719299"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.hasHi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.span_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.centered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "26db73183dd6c43b5385776f7abd813a89e90f21006007ebfbc8ed7b7dcd683d",
+      "seconds": 13.56
+    },
+    {
+      "module": "Migration.Carrier.AngularProjection",
+      "source_sha256": "248928ce7ed4b1020be5b9aa36f353ce8957a220516a4170b10aec84d1b05feb",
+      "direct_project_imports": {
+        "Migration.Carrier.AngularRange": "26db73183dd6c43b5385776f7abd813a89e90f21006007ebfbc8ed7b7dcd683d"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.length_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.sag' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "61033a7e917f51044dac31ad67bc706cd25e0329b9476b531d3695f9a01addbc",
+      "seconds": 13.72
+    },
+    {
+      "module": "Migration.Carrier.PeriodicVariation",
+      "source_sha256": "df36c25ebf4c6ed025faba6e2f301ab090115a30d84ac90fa45cfe41ec7b866f",
+      "direct_project_imports": {
+        "Migration.Carrier.AngularProjection": "61033a7e917f51044dac31ad67bc706cd25e0329b9476b531d3695f9a01addbc"
+      },
+      "log": "'MigrationGeometry.Carrier.both_traversals' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.span_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8685a298dc6fe16a2b8d8a7d1870f8ebb7c0d6b2d75be54511c2b096c9ef71c4",
+      "seconds": 14.51
+    },
+    {
+      "module": "Migration.Carrier.BarrierProfile",
+      "source_sha256": "3ba618197ebe4e64e1fb36860a164ac62d3a3dd4be28a489e2294f73694b52c3",
+      "direct_project_imports": {
+        "Migration.Carrier.PeriodicVariation": "8685a298dc6fe16a2b8d8a7d1870f8ebb7c0d6b2d75be54511c2b096c9ef71c4"
+      },
+      "log": "'MigrationGeometry.Carrier.barrier_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.barrier_strict' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fb183ed74e97d10b3d68a8373fd6cea505ea1b610e4803625eb81aa81957feff",
+      "seconds": 13.64
+    },
+    {
+      "module": "Migration.Carrier.StationaryBarrier",
+      "source_sha256": "7bb4a5bf4b9cf3c2d28319c7fbfd644a3fbe4fbe2fed76c74d60e1975020feda",
+      "direct_project_imports": {
+        "Migration.Carrier.BarrierProfile": "fb183ed74e97d10b3d68a8373fd6cea505ea1b610e4803625eb81aa81957feff"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.travel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.barrier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dfaead36b2748ccad36cb1cd852f9f247ff1917189917f008fc1d80cc54e1858",
+      "seconds": 13.52
+    },
+    {
+      "module": "Migration.Carrier.SharpBarrier",
+      "source_sha256": "cae71672a411ea4304bdf58cb4ef02ea1fb41fa36278a5d1ea02d6bcc2c8dcf0",
+      "direct_project_imports": {
+        "Migration.Carrier.StationaryBarrier": "dfaead36b2748ccad36cb1cd852f9f247ff1917189917f008fc1d80cc54e1858"
+      },
+      "log": "'MigrationGeometry.Carrier.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.ground_below' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "01ac28fa093ce9403ed4434969aa505dfb2c4a8f9c2edfd3f287982228e218ea",
+      "seconds": 13.42
+    },
+    {
+      "module": "Migration.Carrier.Trapping",
+      "source_sha256": "bcd3fae77f2b0aa6f48192fa80cbc165ad917162216e83833368d5345d07d2ea",
+      "direct_project_imports": {
+        "Migration.Carrier.SharpBarrier": "01ac28fa093ce9403ed4434969aa505dfb2c4a8f9c2edfd3f287982228e218ea"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.Path.trapped' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "535e72120710320b27dda67de0e48f18bdaf10db643f5ec5008d63779b45be30",
+      "seconds": 13.45
+    },
+    {
+      "module": "Migration.Carrier.EnergyBarrierAudit",
+      "source_sha256": "17a8248915eed131805daf29d1077ae0ffaa6ab005863705b10bcc86ce344450",
+      "direct_project_imports": {
+        "Migration.Carrier.Trapping": "535e72120710320b27dda67de0e48f18bdaf10db643f5ec5008d63779b45be30"
+      },
+      "log": "Checked 906 declarations including 697 theorems in MigrationGeometry.Carrier.",
+      "olean_sha256": "156984b54041e0f89d6ced5d7ab69e40a115b647cb461799678b50b471736e49",
+      "seconds": 13.49
+    }
+  ],
+  "exit_code": 0
+}

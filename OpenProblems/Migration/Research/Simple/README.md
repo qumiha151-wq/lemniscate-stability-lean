@@ -43,6 +43,8 @@ The [first derivative of angular width](../AngleSide/README.zh.md) equals the ju
 
 The [geometric bending Hessian](../GraphEnergy/README.zh.md) is the periodic Jacobi form. The oriented negative mode decreases both the energy and the angle width.
 
+The [stationary barrier](../EnergyBarrier/README.zh.md) holds for arbitrary positive speeds and is attained by the carrier. A subcritical path of fixed displacement stays uniformly below a half turn if its width is continuous and its energy stays below its initial bound.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

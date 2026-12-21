@@ -32,6 +32,10 @@ $$
 
 周期性消去边界项。这里验证了固定法向方向上的几何变化。要应用于非线性演化，还需控制偏离这个方向的余项。
 
+## 接续证明
+
+[角宽的能量屏障](../EnergyBarrier/README.zh.md)证明显式平稳波恰好取等，并给出统一的角宽和长度上界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.GraphEnergyAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 71 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/GraphEnergyAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 754 个声明，其中 597 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
