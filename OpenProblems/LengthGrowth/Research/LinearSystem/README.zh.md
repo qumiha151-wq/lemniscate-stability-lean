@@ -23,6 +23,10 @@ $$
 
 [`all_turns_system`](../../LengthGrowth/TwoEnds/EquationSevenLinear.lean) 对已验证的轮廓给出 $\eta,L,C$，同时适用于 $R\ge L$ 和 $|n\pi|\le R$。这里处理式 (7) 左边的线性系统。右边的非线性项还需纳入不动点论证。
 
+## 接续证明
+
+[非线性初始闭合](../NonlinearReadings/README.zh.md)求解式 (7) 第三个方程。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.LinearSystemAudit`。本组 7 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 978 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/LinearSystemAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2196 个声明，其中 1534 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
