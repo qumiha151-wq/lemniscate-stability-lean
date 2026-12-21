@@ -19,6 +19,10 @@
 
 [`from_slices`](../../PenalizedMigration/Carrier/PenalizedFromSlices.lean)把这个结果接到自由流的初始逼近、正时刻正则性和终止图像估计上。当前仍需构造实现任意大 $B$ 的自由流。允许初始自交的原问题已有[单独的无条件证明](../../KernelReplay/Penalized.lean)。
 
+## 接续证明
+
+[整段系数的转数和长度](../PenalizedDegree/README.zh.md)对所有系数统一选择初始曲线的方向和遍历次数。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.FreeToPenaltyAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 741 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/FreeToPenaltyAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Winding` 中 281 个声明，其中 225 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

@@ -21,5 +21,6 @@
 | [共同物理时间与双向距离](../CommonClock/README.zh.md) | 比较任意严格缩短的时间区间，假定零系数重建与基准路径相符。 |
 | [等速自由流的稳定性](../GaugeStability/README.zh.md) | 已去掉零系数重建假设，覆盖任意内部闭区间。 |
 | [恢复原参数并得到等价性](../FreeToPenalty/README.zh.md) | 给定一个严格自由流例子，得到整个有界系数区间的共同初值、时间和分隔线。 |
+| [整段系数的转数和长度](../PenalizedDegree/README.zh.md) | 对每个非零转数，允许指定充分小的初始总长度。 |
 
 **验证范围。** 小系数下的解与比较已由自由流推出。要得到初始嵌入且相对间隔任意大的结论，还需构造相应的自由流。此前转数为零的具体构造另有[独立 Lean 入口](../../Native/PenalizedOpenVerified.lean)和[验证范围说明](../OpenMigration/README.zh.md)。

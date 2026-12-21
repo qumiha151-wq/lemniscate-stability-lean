@@ -270,6 +270,7 @@
 | 平稳波与雅可比算子 | [构造](Migration/Research/StationaryWave/README.zh.md) · [谱隙](Migration/Research/BlochGap/README.zh.md) · [负特征函数](Migration/Research/GroundMode/README.zh.md) · [12 组证明和核验记录](Migration/Research/Simple/WaveChecks.zh.md) |
 | 角宽、能量和拉直 | [屏障](Migration/Research/EnergyBarrier/README.zh.md) · [耗散常数](Migration/Research/Straightening/README.zh.md) · [给定全时流的拉直](Migration/Research/GraphLinearization/README.zh.md) |
 | 第 13 节的无自交判据 | [统一弦长下界](Migration/Research/PhaseEmbedding/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/StableEmbedding.lean) |
+| 初始嵌入与指定转数 | [自由流与整段系数的等价性](PenalizedMigration/Research/FreeToPenalty/README.zh.md) · [切线转数](Migration/Research/Turning/README.zh.md) · [自由流指定长度](Migration/Research/SignedCover/README.zh.md) · [惩罚流的长度范围](PenalizedMigration/Research/PenalizedDegree/README.zh.md) |
 | 三阶位移与高度分配 | [中文导读](Migration/Research/Simple/README.zh.md) · [解析研究稿](Migration/Research/Simple/Simple.tex) · [Lean 定理](Migration/Migration/Drift/Theorem.lean) · [长度惩罚问题](PenalizedMigration/Research/Simple/README.zh.md) |
 | 折返点与对数损失 | [中文导读](Migration/Research/Density/README.zh.md) · [英文证明](Migration/Research/Density/Density.tex) · [Lean 主定理](Migration/Migration/Density/Theorem.lean) |
 | 薄椭圆的法向模式 | [中文导读](Migration/Research/Focus/README.zh.md) · [解析证明](Migration/Research/Focus/Focus.tex) · [平面模式分类](Migration/Migration/Focus/Theorem.lean) |
