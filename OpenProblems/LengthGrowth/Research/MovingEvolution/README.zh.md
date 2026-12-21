@@ -25,6 +25,10 @@ $$
 
 换回从左向右的有向坐标，曲率及斜率在中心连续。[`Solution.matched`](../../LengthGrowth/TwoEnds/InitialCurvature.lean) 将初始总转角和投影条件落实到这些连续代表。由此进入研究稿第 5 节的正时间光滑性问题。
 
+## 接续证明
+
+[两臂的四阶空间导数](../ArmSections/README.zh.md)给出高阶导数的绝对连续代表、外端条件和中心迹的符号。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.MovingEvolutionAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1069 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/MovingEvolutionAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3045 个声明，其中 2146 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
