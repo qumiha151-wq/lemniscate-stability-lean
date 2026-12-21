@@ -29,6 +29,10 @@ $$
 
 这是逐点恒等式。要得到一致的二阶误差界，还需构造实际的近似曲线并估计上式的余项。
 
+## 接续证明
+
+[显式向量修正与逐点二阶误差](../FirstCorrection/README.zh.md)用平稳波的第二个周期原函数消去一阶导数误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ForceIdentityAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 18 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ForceIdentityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 131 个声明，其中 119 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
