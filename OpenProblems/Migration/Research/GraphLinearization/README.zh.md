@@ -30,6 +30,10 @@ $$
 
 [法向图的几何数据](../../Migration/Carrier/GraphSlice.lean)逐项满足周期曲线定义，[坐标和能量](../../Migration/Carrier/GraphTrack.lean)可直接代入屏障条件。给定相同的参数化曲线，两套数据由速度与切向量的唯一性得到相同的曲率，两个连续切线角之差是常数。因此[能量和角宽都相同](../../Migration/Carrier/TraceInvariants.lean)。结论无需指定演化使用哪一个角度提升。
 
+## 接续证明
+
+[调制波的法向力恒等式](../ForceIdentity/README.zh.md)直接用速度的复对数导数分解移动波的法向误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.GraphLinearizationAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 107 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/GraphLinearizationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 1176 个声明，其中 906 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

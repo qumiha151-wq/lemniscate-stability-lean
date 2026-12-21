@@ -54,6 +54,8 @@ The [turning tangent theorem](../Turning/README.zh.md) gives rotation number 1 o
 
 The [signed traversal theorem](../SignedCover/README.zh.md) prescribes any nonzero winding and length, given an embedded free example at the correspondingly larger gap ratio.
 
+An [exact identity for the modulated force](../ForceIdentity/README.zh.md) isolates the slow phase velocity before taking any average.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
