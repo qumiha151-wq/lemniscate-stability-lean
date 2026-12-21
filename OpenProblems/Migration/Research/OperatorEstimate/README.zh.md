@@ -21,6 +21,10 @@ $$
 
 此处的范数是有限维线性映射的算子范数。下一步还需精确识别平移方向的低阶项，才能用于带傅里叶权重的长时间反演。
 
+## 接续证明
+
+[平移方向的低阶项和二次误差](../TranslationColumns/README.zh.md)精确分离平移方向中需要额外一个小因子的项。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.OperatorEstimateAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 100 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/OperatorEstimateAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 689 个声明，其中 524 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

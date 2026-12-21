@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 109,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.ColumnLaw",
+      "source_sha256": "c12d639e7bea071ae5ae996606eb78321dbeb4736178d41059ffdf2552c0efd0",
+      "direct_project_imports": {
+        "Migration.Carrier.OperatorEstimate": "fbc4baa30cdd50ae77e9df24694e0a4e0c451a89967a0304e88fb4af7241b5c2"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Scale.shift_fields' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Scale.asFields_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Scale.shifted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "7ea748e54701bcb29c81e29efe2b3f8865ff07bc9ba3d971a2d48afd7269ded6",
+      "seconds": 12.89
+    },
+    {
+      "module": "Migration.Carrier.ColumnBalance",
+      "source_sha256": "e0d76f7d59331b35d7e130254a241e6213ac3d5c8c305c6349a457418d64ada6",
+      "direct_project_imports": {
+        "Migration.Carrier.ColumnLaw": "7ea748e54701bcb29c81e29efe2b3f8865ff07bc9ba3d971a2d48afd7269ded6"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Scale.balance_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "678f2569cf7d6fdc23f088bd2379ce1e0382b4f1dea4b8e56e218930ea1f75cc",
+      "seconds": 12.94
+    },
+    {
+      "module": "Migration.Carrier.ColumnSmooth",
+      "source_sha256": "9ca710d36a7fd5b679d80734b038fa3510994db36e8678d44f0527c4f9aa494a",
+      "direct_project_imports": {
+        "Migration.Carrier.ColumnBalance": "678f2569cf7d6fdc23f088bd2379ce1e0382b4f1dea4b8e56e218930ea1f75cc"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Scale.Smooth.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Scale.Smooth.restZ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Scale.Smooth.jacZ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "29faec15c2c0314413515ae0920c2716579ab2fae62c37d2e579f7e519c1c3ba",
+      "seconds": 12.81
+    },
+    {
+      "module": "Migration.Carrier.ColumnDifferential",
+      "source_sha256": "caf19838ba92973ac67a4262039f77d1f31a64de7e0240a47c3ac8e8264e84e9",
+      "direct_project_imports": {
+        "Migration.Carrier.ColumnSmooth": "29faec15c2c0314413515ae0920c2716579ab2fae62c37d2e579f7e519c1c3ba"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Scale.restZ_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Scale.first_column' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Scale.jacZ_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6107e069cf10f430d1abbe611be70dcb1d9cc26b6ef1e37a233dba05f2510a84",
+      "seconds": 12.8
+    },
+    {
+      "module": "Migration.Carrier.ColumnEstimate",
+      "source_sha256": "2f68a17d1e5821ae33e546336740011e231b62f0fd23d725859c8947cf248e01",
+      "direct_project_imports": {
+        "Migration.Carrier.ColumnDifferential": "6107e069cf10f430d1abbe611be70dcb1d9cc26b6ef1e37a233dba05f2510a84"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Control.sensitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.column' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0b1eb158e12349c1e2d5b81ac644567c20ee57dd00d192dfcf67ee9d0659c14f",
+      "seconds": 12.86
+    },
+    {
+      "module": "Migration.Carrier.LowSymbol",
+      "source_sha256": "fd93ed8bfd9bc20b5a39ab5a2caee03630e8d4e13d821b2d53a3fc668fbc511f",
+      "direct_project_imports": {
+        "Migration.Carrier.ColumnEstimate": "0b1eb158e12349c1e2d5b81ac644567c20ee57dd00d192dfcf67ee9d0659c14f"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Horizontal.frozen_low' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Horizontal.lower_id' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Horizontal.leading' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a8b402203fee2a66ead88938dee99cf2640a1ab0bd756e67de7551796613299f",
+      "seconds": 12.94
+    },
+    {
+      "module": "Migration.Carrier.LowProjection",
+      "source_sha256": "877f0dad29bc40dee20d9e341054256943a001e4f5babb7c4e3e4f85fad42b21",
+      "direct_project_imports": {
+        "Migration.Carrier.LowSymbol": "a8b402203fee2a66ead88938dee99cf2640a1ab0bd756e67de7551796613299f"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Horizontal.slow_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Horizontal.symbol_slow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Horizontal.principal_projection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "3ae54e5441b8d568fd02c7c55889e965e86656a171b21370b2aa1183634a0650",
+      "seconds": 12.88
+    },
+    {
+      "module": "Migration.Carrier.TranslationColumns",
+      "source_sha256": "0bd82ee41fb9d7a83e507ab1063a80b847968b6f272e9e6cb38cf3321dc10449",
+      "direct_project_imports": {
+        "Migration.Carrier.LowProjection": "3ae54e5441b8d568fd02c7c55889e965e86656a171b21370b2aa1183634a0650"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Control.low_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.low_factors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "9688f064b760a7a1b769a871e507673b77f87ec8c1a80424234f44662ed19052",
+      "seconds": 13.33
+    },
+    {
+      "module": "Migration.Carrier.LowBound",
+      "source_sha256": "459a653f871eb2e79d2e6cb08fd09bd7fb34a62c18402dd20a39e5805da45602",
+      "direct_project_imports": {
+        "Migration.Carrier.TranslationColumns": "9688f064b760a7a1b769a871e507673b77f87ec8c1a80424234f44662ed19052"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.secondTime_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6f3bedde8647558248506fad453d58be47c1b6b9f6d11cd6d71e2109ff87a5c8",
+      "seconds": 12.84
+    },
+    {
+      "module": "Migration.Carrier.TranslationColumnsAudit",
+      "source_sha256": "78080a07be8ee0ec50ed3a63a2d12e1959075b0d29aac52822c96eb454eafdbf",
+      "direct_project_imports": {
+        "Migration.Carrier.LowBound": "6f3bedde8647558248506fad453d58be47c1b6b9f6d11cd6d71e2109ff87a5c8"
+      },
+      "log": "Checked 733 declarations including 558 theorems in MigrationGeometry.Carrier.Modulation.",
+      "olean_sha256": "2e42e90a293c1513b5fe85466fd5909cb976a4ea4a04c72a8ef5a6b9abe19d50",
+      "seconds": 13.2
+    }
+  ],
+  "exit_code": 0
+}

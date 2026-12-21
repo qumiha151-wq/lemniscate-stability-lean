@@ -35,6 +35,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 能否在整段时间控制误差？ | [光滑系数](../SmoothRemainder/README.zh.md) · [闭合、速度上下界和各阶空间误差](../LongApproximation/README.zh.md) |
 | 线性化的主项是什么？ | [平移投影与慢方程](../TranslationProjection/README.zh.md) · [冻结法向图与雅可比算子](../FrozenVariation/README.zh.md) |
 | 变系数与冻结值相差多少？ | [完整微分的算子范数估计](../OperatorEstimate/README.zh.md) |
+| 平移的一阶导数会放大误差吗？ | [平移方向的低阶项和二次误差](../TranslationColumns/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

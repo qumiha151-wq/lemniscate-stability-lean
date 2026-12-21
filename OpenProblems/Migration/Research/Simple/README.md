@@ -60,6 +60,8 @@ The [force identity](../ForceIdentity/README.zh.md) and [vector correction](../F
 
 The [translation projection](../TranslationProjection/README.zh.md) and [frozen normal variation](../FrozenVariation/README.zh.md) identify the two principal operators. The [coefficient estimate](../OperatorEstimate/README.zh.md) controls the difference of the full differentials.
 
+The [low derivative estimate](../TranslationColumns/README.zh.md) saves an extra power of the step size on the first spatial derivative.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
