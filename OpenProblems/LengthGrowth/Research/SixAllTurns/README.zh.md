@@ -29,6 +29,10 @@ $$
 
 [反射函数相等](../../LengthGrowth/TwoEnds/FoldedObservation.lean)把实际演化接到[零点计数](../../LengthGrowth/TwoEnds/MovingZeros.lean)。三个零点位于开弧内部，与反射出的三个零点互异。正的缩放因子和保向的圆周换参都保持零点个数与单性。最后[同一条轨道](../../LengthGrowth/TwoEnds/SixEvolution.lean)同时满足计数和[光滑增长定理](../MaterialGrowth/README.zh.md)的条件。
 
+## 接续证明
+
+[弯曲能量和最大曲率](../AllTurnEnergy/README.zh.md)给出同一条轨道的能量修正项与峰值极限。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.SixAllTurnsAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1180 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/SixAllTurnsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 4082 个声明，其中 2852 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

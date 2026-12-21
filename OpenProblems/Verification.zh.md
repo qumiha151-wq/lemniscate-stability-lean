@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 任意转数的弯曲能量和曲率峰值 | [证明](LengthGrowth/Research/AllTurnEnergy/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/AllTurnEnergy.lean) | [核验记录](LengthGrowth/Research/AllTurnEnergy/verification.json) |
 | 任意转数的六个简单拐点与增长率 | [证明](LengthGrowth/Research/SixAllTurns/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/SixAllTurns.lean) | [核验记录](LengthGrowth/Research/SixAllTurns/verification.json) |
 | 任意转数的光滑纯法向流与长度反例 | [证明](LengthGrowth/Research/MaterialGrowth/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/MaterialGrowth.lean) | [核验记录](LengthGrowth/Research/MaterialGrowth/verification.json) |
 | 任意转数的闭曲线与共同长度增长率 | [证明](LengthGrowth/Research/DrivenGrowth/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/DrivenGrowth.lean) | [核验记录](LengthGrowth/Research/DrivenGrowth/verification.json) |
