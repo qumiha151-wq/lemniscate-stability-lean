@@ -16,6 +16,10 @@ $$
 
 [逐个频率对时间积分](../../LengthGrowth/TwoEnds/NeumannSwap.lean)，交换有限区间的两次积分。由余弦系数唯一性，曲率增量在整个闭区间上等于右端的时间积分。最后用[微积分基本定理](../../LengthGrowth/TwoEnds/NeumannClassical.lean)对时间求导。此处无需对无穷级数逐项求时间导数，也没有假设初始时刻有四阶空间导数。
 
+## 接续证明
+
+[重构和反射轴](../MovingAxis/README.zh.md)由逐点方程推导左端定向的角度和位置方程。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.NeumannClassicalAudit`。本组 6 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1134 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/NeumannClassicalAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3699 个声明，其中 2566 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
