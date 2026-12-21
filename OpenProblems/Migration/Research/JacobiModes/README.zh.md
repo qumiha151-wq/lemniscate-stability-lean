@@ -28,6 +28,10 @@ $f=0$ 时前两个量是常数，积分立即给出上述分类。平移一个�
 
 对实部和虚部都解齐次方程的复值函数 $F$，若 $F(s+2\pi)=\mu F(s)$，二阶差分给出 $(\mu-1)^2 F(s)=0$。[`floquet`](../../Migration/Carrier/PeriodicKernel.lean) 因此排除零谱参数下所有 $\mu\ne1$ 的非零解。
 
+## 接续证明
+
+[周期逆算子与平均矩阵](../PeriodicInverse/README.zh.md)由两次积分构造正交解，并证明解的存在、唯一性与正则性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.JacobiModesAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 22 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/JacobiModesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 346 个声明，其中 274 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
