@@ -10,6 +10,12 @@ A single neighbourhood in the $C^4$ topology on smooth periodic maps works for e
 
 The proof for every positive penalty uses one verified free trajectory. Its 454 intervals contribute 908 native decisions. The perturbation and scaling argument below uses only standard axioms. The final theorem constructs a smooth purely normal motion on a closed time interval containing the crossing in its interior.
 
+## Embedded initial curves
+
+[Equivalence theorem](PenalizedMigration/Carrier/FreeEquivalence.lean) · [Proof and scope](Research/FreeToPenalty/README.zh.md)
+
+For each fixed nonnegative gap ratio, one strict example with an embedded start for the free flow is equivalent to a common crossing for a bounded interval of nonnegative penalties. This uses [stability for every winding number](PenalizedMigration/Carrier/FreePersistence.lean). The construction of embedded free examples for arbitrarily large ratios remains to be verified.
+
 ## Perturb one free orbit, then rescale
 
 [Proof in Chinese](Research/ParameterTransfer.zh.md) · [Precise motion law](PenalizedMigration/ChargeProof.lean) · [Uniform scale window](PenalizedMigration/ChargeFinal.lean) · [Axiom audit](Research/ParameterVerification.json)

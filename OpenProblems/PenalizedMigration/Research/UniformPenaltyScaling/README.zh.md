@@ -2,7 +2,7 @@
 
 [`Penalty.uniform_penalty`](../../PenalizedMigration/Carrier/UniformPenalty.lean)是一个条件定理。假设有初始无自交的光滑自由流，在 $T$ 时刻实现了严格间隔 $g_v(X,Y)>B L(X)$，其中 $Y$ 是自由流的终止曲线，$B\ge0$。还需如下的小系数比较结论。
 
-给定任意 $\varepsilon>0$，对所有充分小的 $\gamma\ge0$，都有从同一 $X$ 出发、存在到同一 $T$ 的光滑惩罚流，且其终止曲线的每一点距 $Y$ 上某点至多为 $\varepsilon$。[这个假设](../../PenalizedMigration/Carrier/PenaltyMargin.lean)允许单独选择每个系数的解，[重新参数化后的终止估计](../../PenalizedMigration/Carrier/TerminalComparison.lean)就足够。这里未证明这些小系数解的存在和比较估计。
+给定任意 $\varepsilon>0$，对所有充分小的 $\gamma\ge0$，都有从同一 $X$ 出发、存在到同一 $T$ 的光滑惩罚流，且其终止曲线的每一点距 $Y$ 上某点至多为 $\varepsilon$。[这个假设](../../PenalizedMigration/Carrier/PenaltyMargin.lean)允许单独选择每个系数的解，[重新参数化后的终止估计](../../PenalizedMigration/Carrier/TerminalComparison.lean)就足够。在自由流的内部闭区间上，[后续证明](../FreeToPenalty/README.zh.md)已给出小系数解与比较估计，并证明严格迁移可以先把两个观察时刻稍向内移。
 
 ## 方程与量词
 

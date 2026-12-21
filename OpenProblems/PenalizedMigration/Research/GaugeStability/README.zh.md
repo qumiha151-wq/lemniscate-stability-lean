@@ -15,6 +15,10 @@
 
 [`Gauge.crossing`](../../PenalizedMigration/Carrier/GaugeMigration.lean)以一条满足上述条件的自由流为输入。若它在 $a$ 时刻嵌入且两片之间的定向间隔严格大于 $B L(D(a))$，$B\ge0$，则任意 $\Gamma\ge0$ 都有一条共同的光滑嵌入初始曲线和一个共同观察时间，使每个 $\gamma\in[0,\Gamma]$ 的惩罚流都越过同一条水平线并保留严格间隔。这里允许相似变换，尚未给出任意 $B$ 所需的自由流例子。
 
+## 接续证明
+
+[自由流与整段惩罚系数的等价性](../FreeToPenalty/README.zh.md)保留原初始参数化，去掉等速和平均切向速度的限制。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.GaugeStabilityAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 732 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/GaugeStabilityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Winding` 中 245 个声明，其中 198 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

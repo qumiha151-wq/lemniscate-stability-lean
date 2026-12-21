@@ -23,6 +23,6 @@
 
 ## 怎样理解核验范围
 
-分类覆盖全部能量，尚未逐一列出高能形状。表中的迁移定理允许自交，要求初始曲线简单的加强版仍有待证明的步骤。各篇研究稿的核验进度与复算方法见[核验范围](Verification.zh.md)。
+分类覆盖全部能量，尚未逐一列出高能形状。表中的迁移定理允许自交，对于要求初始曲线简单的加强版，已证明[自由流与有界惩罚区间的等价性](PenalizedMigration/Research/FreeToPenalty/README.zh.md)，仍需构造相应的自由流。各篇研究稿的核验进度与复算方法见[核验范围](Verification.zh.md)。
 
 [原证明与双扭线文稿的对应](../Lemniscate.lean) · [两页总览的 LaTeX 源码](Results.zh.tex) · [历史记录](Topics.zh.md#历史记录)
