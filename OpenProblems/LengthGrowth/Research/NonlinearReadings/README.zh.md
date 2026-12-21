@@ -25,6 +25,10 @@ $$
 
 在半径 $r$ 的球上，充分大的 $R$ 使第一项小于 $r/2$，第二式的 Lipschitz 常数小于等于 $1/2$。两个给定输入可以是常量。[`LinearSolve.solve`](../../LengthGrowth/TwoEnds/ClosureLoop.lean) 也允许它们依赖 $x$，前提是各自满足相同的零点界和压缩界。将这一版本应用到完整演化，还需验证式 (7) 前两行的右端。
 
+## 接续证明
+
+[两端独立误差](../StaticInputs/README.zh.md)代入曲率与速度的实际输入，给出解的指数界。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.NonlinearReadingsAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 985 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/NonlinearReadingsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2253 个声明，其中 1574 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
