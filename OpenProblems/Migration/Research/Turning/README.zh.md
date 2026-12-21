@@ -24,6 +24,10 @@ $$
 
 选取横坐标最小的点 $y$，从 $y$ 发出的弦都在闭右半平面内，两个极限方向竖直且相反。[主辐角在这里连续](../../Migration/Carrier/SupportedSecant.lean)，所以 $d=A(y,P)-A(y,0)$ 只能为 $\pi$ 或 $-\pi$。[切线总转角](../../Migration/Carrier/SecantTurn.lean)就是 $2\pi$ 或 $-2\pi$。
 
+## 接续证明
+
+[任意非零转数与指定长度](../SignedCover/README.zh.md)证明转数守恒，核对反向和多重遍历下的法向速度方程。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TurningAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 163 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TurningAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Degree` 中 42 个声明，其中 33 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

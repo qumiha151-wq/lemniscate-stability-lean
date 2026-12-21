@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 172,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.TurnHomotopy",
+      "source_sha256": "61e061d0afbba3e0dfd4c7f8f2b16141ff22d2ed1d9f45c0e970a200852084bb",
+      "direct_project_imports": {
+        "Migration.Carrier.TurningTheorem": "f84a9046f78e21077573f759bd324515c61b2884479a3a9350ae4a0f4911a1d2"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0ffcae2895b8d8b2056f34b65b3fc930b32a8325e5c8b95a9986873fe598172c",
+      "seconds": 14.61
+    },
+    {
+      "module": "Migration.Carrier.SignedLap",
+      "source_sha256": "30e1b9f8823f3795661629e83a227af3e19093f9cff53ef14bef0c83ce89bb64",
+      "direct_project_imports": {
+        "Migration.Carrier.TurnHomotopy": "0ffcae2895b8d8b2056f34b65b3fc930b32a8325e5c8b95a9986873fe598172c"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.increment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.Turns.lap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6bad0d3fd14d73e5f9e4d785617577083388cd8dd2c47b901ab97418ff0abfd8",
+      "seconds": 14.33
+    },
+    {
+      "module": "Migration.Carrier.LapGeometry",
+      "source_sha256": "00599d296518cd5a9ad90d70207e1c9a92bb7e8e327c166be02036a54ddf33bb",
+      "direct_project_imports": {
+        "Migration.Carrier.SignedLap": "6bad0d3fd14d73e5f9e4d785617577083388cd8dd2c47b901ab97418ff0abfd8"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.lap_arc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.lap_normal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.cross_sign' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ada2e11f70ddc53b7c8e2786ef30ae9bdfb35212ab21127ee586562d6269569f",
+      "seconds": 13.83
+    },
+    {
+      "module": "Migration.Carrier.LapForce",
+      "source_sha256": "626f6667d29dadd2ce3191f6755cf2e822cb9cf69f6e04c49c260c95d0efa5d1",
+      "direct_project_imports": {
+        "Migration.Carrier.LapGeometry": "ada2e11f70ddc53b7c8e2786ef30ae9bdfb35212ab21127ee586562d6269569f"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.lap_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.lap_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.lap_force' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "62e831a35767f417e360ceb1cf86f94c06175dafcff26c76af1476659ceeeda4",
+      "seconds": 13.49
+    },
+    {
+      "module": "Migration.Carrier.LapEvolution",
+      "source_sha256": "397490263b93036abc22c077f266147d8bf43b140ad328c5781f0c3e9f2eeb47",
+      "direct_project_imports": {
+        "Migration.Carrier.LapForce": "62e831a35767f417e360ceb1cf86f94c06175dafcff26c76af1476659ceeeda4"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.signed_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.free_laps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "52e1ba42367de48c2fcd49ee3775ea53cfb3665463f72ac12a0238a2acaa29e9",
+      "seconds": 13.56
+    },
+    {
+      "module": "Migration.Carrier.LapLength",
+      "source_sha256": "3e9d4d52b09690108a9ac129eae7cc36a18a51e4ceb5595c1360c39ae54738e5",
+      "direct_project_imports": {
+        "Migration.Carrier.LapEvolution": "52e1ba42367de48c2fcd49ee3775ea53cfb3665463f72ac12a0238a2acaa29e9"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.lap_average' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.lap_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.lap_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b16eafd8e23a81b57cd0972686d7a357186bc95c5d784a0b5b0e655d374ba20c",
+      "seconds": 13.55
+    },
+    {
+      "module": "Migration.Carrier.LapEnergy",
+      "source_sha256": "6b30867d1fabd9d2b9416153e516337d7b0dd8ff15eb145ce10b8ec6a6f62049",
+      "direct_project_imports": {
+        "Migration.Carrier.LapLength": "b16eafd8e23a81b57cd0972686d7a357186bc95c5d784a0b5b0e655d374ba20c"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.lap_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "73ffa313642f8b848f27baaa761426b980c0c3a1c49f86552f6618e5f960e2a4",
+      "seconds": 14.06
+    },
+    {
+      "module": "Migration.Carrier.ChooseOrientation",
+      "source_sha256": "a7dd94268fce61ee86cfa23bb0ae9d6aff9cfc3d6b131ff4df91f818d3deed60",
+      "direct_project_imports": {
+        "Migration.Carrier.LapEnergy": "73ffa313642f8b848f27baaa761426b980c0c3a1c49f86552f6618e5f960e2a4"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.unit_lap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.choose_lap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "98e36d268bfb9f884e0cc4e5170c5b8dd53c696fa6156ecbbcf00a48a8137774",
+      "seconds": 13.7
+    },
+    {
+      "module": "Migration.Carrier.PrescribedTurn",
+      "source_sha256": "63b8102e3ac7b36eaf5c0938fb8730fd3e10ac1b53cc0e5f3c54c95e31cd9c22",
+      "direct_project_imports": {
+        "Migration.Carrier.ChooseOrientation": "98e36d268bfb9f884e0cc4e5170c5b8dd53c696fa6156ecbbcf00a48a8137774"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.all_targets' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "19737fa6732cb4e9755650918e8a90a4f43933d453da9a981d4c606fa73e1370",
+      "seconds": 13.56
+    },
+    {
+      "module": "Migration.Carrier.SignedCoverAudit",
+      "source_sha256": "6fb2b121c005dd50f2f6cb47055b24c0c510ed82cbf6287ba130a88e012ea92b",
+      "direct_project_imports": {
+        "Migration.Carrier.PrescribedTurn": "19737fa6732cb4e9755650918e8a90a4f43933d453da9a981d4c606fa73e1370"
+      },
+      "log": "Checked 93 declarations including 80 theorems in MigrationGeometry.Carrier.Degree.",
+      "olean_sha256": "87273886a89106fb2a85549a96331d1dfdd391ff973df4307809baf31b6f1f82",
+      "seconds": 14.5
+    }
+  ],
+  "exit_code": 0
+}

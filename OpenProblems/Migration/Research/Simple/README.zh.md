@@ -37,6 +37,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | [光滑重启与精确极限](../SmoothRestart/README.zh.md) | 正则曲线族在闭时间带上联合二次连续可微，正时间切片光滑。允许各频率独立选取重启时刻。 |
 | [自由流可指定初始长度](../FreeScaling/README.zh.md) | 给定一个有严格分隔线的自由流，按四次时间缩放保留方程和迁移倍数。 |
 | [简单闭曲线的切线转数](../Turning/README.zh.md) | 任意初始正则、无自交的闭曲线。只需一阶连续可微。 |
+| [任意非零转数与指定长度](../SignedCover/README.zh.md) | 转数为 $n$ 时，输入为间隔倍数达到 $B\lvert n\rvert$ 的嵌入自由流例子。 |
 
 ## 为什么会保留一半
 
