@@ -21,6 +21,10 @@ $$
 
 [连续切片](../../LengthGrowth/TwoEnds/WaveCurves.lean)在每个时刻都有定义，因而既能取初值，也能在 $t\ge0$ 上积分得到时空范数。这里的 $D,M,N$ 与联合系统相同。
 
+## 接续证明
+
+[时间导数与校正方程](../ControlLaw/README.zh.md)给出完整的右端校正映射。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.ControlFieldsAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 936 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/ControlFieldsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 1780 个声明，其中 1263 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
