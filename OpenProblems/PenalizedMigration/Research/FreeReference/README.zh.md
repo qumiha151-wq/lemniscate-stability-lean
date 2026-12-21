@@ -17,6 +17,10 @@ $$
 
 从实值角中减去 $nx$。[周期余项](../../PenalizedMigration/Carrier/AngularReference.lean)的[傅里叶系数](../../PenalizedMigration/Carrier/ReferenceModes.lean)逐项满足微分方程。[积分因子](../../PenalizedMigration/Carrier/ModalIntegral.lean)把它转成[频谱积分方程](../../PenalizedMigration/Carrier/ReferenceSpectrum.lean)，于是可以使用[参数扰动定理](../../PenalizedMigration/Carrier/FreeAngularInput.lean)。这一步给出角度和系数。平面位置的闭合以及不同系数共用物理时刻还需另证。
 
+## 接续证明
+
+[任意整数转数的平面重建](../PlaneClosure/README.zh.md)验证曲线闭合、消去切向速度和恢复物理时间。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.FreeReferenceAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 532 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/FreeReferenceAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Winding` 中 182 个声明，其中 137 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
