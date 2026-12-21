@@ -26,6 +26,10 @@ $$
 
 [一般的极值求导定理](../../Migration/Carrier/PeakDerivative.lean)允许多个最大点。若扰动为 $f(x)+t g(t,x)$，在每个零时刻的最大点有相同的 $g(0,x)$，且 $f$ 连续、$g$ 在整个零时刻截面连续，则最大值可导，导数就是这个共同值。证明在最大点附近控制 $g$，其他点利用严格的高度差，再用紧性统一邻域。它也适用于有同样一阶变化的更一般[角度扰动](../../Migration/Carrier/WidthDerivative.lean)。
 
+## 接续证明
+
+[弯曲能量的二阶变化](../GraphEnergy/README.zh.md)计算真实曲线的二阶能量变化，并在同一扰动上同时降低角宽和能量。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.AngleSideAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 62 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/AngleSideAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 654 个声明，其中 519 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

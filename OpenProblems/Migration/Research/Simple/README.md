@@ -41,6 +41,8 @@ The [negative periodic eigenfunction](../GroundMode/README.zh.md) is obtained by
 
 The [first derivative of angular width](../AngleSide/README.zh.md) equals the jump of the derivative of the normal displacement at the two inflections. This selects the side of smaller width on the actual immersed graph.
 
+The [geometric bending Hessian](../GraphEnergy/README.zh.md) is the periodic Jacobi form. The oriented negative mode decreases both the energy and the angle width.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
