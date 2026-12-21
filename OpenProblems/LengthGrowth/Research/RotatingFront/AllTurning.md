@@ -66,6 +66,8 @@ $$
  \|(A_L-A)u\|_{L^2(I)} &\le C e^{-\sigma L}\|u\|_{H^2(I)} .
 \end{aligned}                                                       \tag{3}
 $$
+The [signed residual estimate](../SignedEstimate/README.zh.md) proves the first line with an explicit rate $1/512$ and gives a comparison lemma for smooth functions of the local state.
+
 These follow from the same truncation estimates as (9) of the closed-flow proof applied to each side, with $L_\epsilon\ge L/2$. At the center the profiles and all the coefficients in the trace terms agree. On the outer region $\epsilon x\ge L_\epsilon/5$, $A_L=A_0+G[K](\epsilon L_\epsilon)\partial_x$. Fix the weight $0<\eta<\min(1/8,\sigma\omega/2)$ on an admissible resolvent line, decreasing $\sigma$ first if necessary to include the errors in Section 3 below.
 
 The uniform $C_\tau H^2$ trace estimate (10) and the right inverse (11) in the closed-flow proof hold on the new interval. To see this, use three charts, the whole-line chart at the center and the two end charts
