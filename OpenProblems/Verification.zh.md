@@ -68,6 +68,7 @@
 | 质心逃逸的无穷族 | [系数与实际流](CentroidEscape/Research/Radial/RadialCentroid/CentroidTheorem.lean) · [解析证明](CentroidEscape/Research/Radial/README.zh.md) | [独立工程核验](CentroidEscape/Research/Radial/verification.json) |
 | 质心逃逸的具体例子 | [两点估计](CentroidEscape/CentroidEscape/Intrinsic/TwoPoints.lean) · [实际解](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) | [两点法核验](CentroidEscape/Research/Intrinsic/verification.json) · [高精度证明](CentroidEscape/Research/Chords/README.zh.md) |
 | 自由流迁移 | [逐段拼接](Migration/KernelReplay/Chain.lean) · [纯法向解和初值邻域](Migration/KernelReplay/Free.lean) | [复算步骤](Migration/KernelReplay/README.zh.md) · [核验记录](Migration/KernelReplay/verification.json) |
+| 初始无自交的惩罚流 | [共同初值、时间和间隔](PenalizedMigration/Research/UniformPenaltyScaling/README.zh.md) · [条件定理](PenalizedMigration/PenalizedMigration/Carrier/UniformPenalty.lean) | [核验记录](PenalizedMigration/Research/UniformPenaltyScaling/verification.json) |
 | 正惩罚迁移 | [任意正系数、统一缩放和初值邻域](PenalizedMigration/KernelReplay/Penalized.lean) | [独立复算入口](PenalizedMigration/KernelReplay/README.zh.md) · [共用轨道的记录](Migration/KernelReplay/verification.json) |
 
 ## 计算用在哪里

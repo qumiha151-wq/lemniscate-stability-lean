@@ -36,6 +36,10 @@ $$
 
 这里没有推出满足全部输入的流的存在性。[长度惩罚问题](../../../PenalizedMigration/Research/Simple/README.zh.md)有独立的系数缩放条件。
 
+## 带惩罚项的方程
+
+[惩罚流项目](../../../PenalizedMigration/Research/UniformPenaltyScaling/README.zh.md)证明了系数的变换和可选初始长度的充分条件。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.FreeScalingAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 155 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/FreeScalingAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 1605 个声明，其中 1211 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
