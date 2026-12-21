@@ -30,6 +30,10 @@ $$
 
 若角宽能到达 $\pi$，介值定理就会给出与严格能量条件矛盾的时刻。余下结论来自[阈值函数的严格单调性](../../Migration/Carrier/BarrierProfile.lean)。这项命题控制给定演化的几何量，演化的构造另需证明。
 
+## 接续证明
+
+[全周期耗散下界与拉直](../Straightening/README.zh.md)用光滑符号近似直接处理整个周期，定量控制能量、长度和切向量。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.EnergyBarrierAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 80 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/EnergyBarrierAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 906 个声明，其中 697 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

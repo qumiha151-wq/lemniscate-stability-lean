@@ -23,6 +23,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | [负特征方向上的角宽](../AngleSide/README.zh.md) | 直接对整个周期的最大角差求导，得到正则且角宽小于 $\pi$ 的扰动曲线。 |
 | [弯曲能量的二阶变化](../GraphEnergy/README.zh.md) | 对实际弧长元求导，得到 $E''(0)=\int vJv$，并证明能量与角宽同时下降。 |
 | [角宽屏障与平稳波取等](../EnergyBarrier/README.zh.md) | 对任意正速度参数证明屏障不等式，并控制低于阈值的演化。 |
+| [耗散下界与拉直](../Straightening/README.zh.md) | 一个全周期乘子给出耗散常数，并在耗散律下推出指数衰减与切向量一致收敛。 |
 
 ## 为什么会保留一半
 
