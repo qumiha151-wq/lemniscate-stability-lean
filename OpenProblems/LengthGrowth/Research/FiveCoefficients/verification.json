@@ -1,0 +1,89 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 1043,
+  "compiled": [
+    {
+      "module": "LengthGrowth.TwoEnds.SpatialDerivatives",
+      "source_sha256": "cde4c9e3e225258f10281770abe87c30898fd6d568358561d85dce1b81f074d1",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.LengthSystem": "a26d7b23921e0a2be16a47081be802cee482d6b10f2efcdefc9a1e2efb4e07e7"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Differential.first_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Differential.second_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Differential.third_rule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "38441ba4a03d054d5fc0d1ae0ad8988038d3c7ed55be6a9b0d6363ec2b710a77",
+      "seconds": 29.8
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.ChartDerivative",
+      "source_sha256": "0b59ab083614b72ebba2592c6bedbb00dd4fae097ce69d5d9d81a21f1b0103ec",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.SpatialDerivatives": "38441ba4a03d054d5fc0d1ae0ad8988038d3c7ed55be6a9b0d6363ec2b710a77"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Chart.change_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Chart.inverse_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Chart.no_center_transport' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Chart.fixed_profile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "02c58ca31e3cf1f696dbfd2cfb26b907a35681c3d68ce857e0c6e5edc4e45c21",
+      "seconds": 17.72
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.OperatorFactors",
+      "source_sha256": "316a123a6fa9bf1dd61ea8da7fb33a4402375ff31d05dc21ffcb5b14ea91e457",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ChartDerivative": "02c58ca31e3cf1f696dbfd2cfb26b907a35681c3d68ce857e0c6e5edc4e45c21"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Differential.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "cf9413c247fda4dd7ee3092b91f50d4c0c1bce2dbeba191108b1c7be7e193bc5",
+      "seconds": 14.7
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.ArmCoefficients",
+      "source_sha256": "9caf2d430c352f40322353c2d193f0705395735e15b9243725242028daac18af",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.OperatorFactors": "cf9413c247fda4dd7ee3092b91f50d4c0c1bce2dbeba191108b1c7be7e193bc5"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Wing.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "869f86fc4a48ad329a40ca08bb11f94af62cc58a41b259bcfefb231a831ab80d",
+      "seconds": 15.17
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.CurvatureIdentity",
+      "source_sha256": "ee49f3fafb0e9b72eaa028b80974766663cc3404156393ed458cf9a353c0d9f5",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ArmCoefficients": "869f86fc4a48ad329a40ca08bb11f94af62cc58a41b259bcfefb231a831ab80d"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Wing.physical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Wing.equation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fe7392c294897d0dc33ba14c8d38e1840e47d4d84cb28224bfabaecc935143e5",
+      "seconds": 16.06
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.HighCoefficients",
+      "source_sha256": "9adec6cdea25474ab0fb62f415dc1ee4a5ee02a127996f67d96cf41677e392df",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.CurvatureIdentity": "fe7392c294897d0dc33ba14c8d38e1840e47d4d84cb28224bfabaecc935143e5"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.third' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.secondOrder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a1f4556ecd3a2efcbd3f05d21cd943fe347ab60c637c6e60f3001bee54d76124",
+      "seconds": 14.73
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.LowCoefficients",
+      "source_sha256": "5b059becf0ec67f7f91e5bbc29dabbb20b31c659bb32101c3dc02d81dd9a4db9",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.HighCoefficients": "a1f4556ecd3a2efcbd3f05d21cd943fe347ab60c637c6e60f3001bee54d76124"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.zeroth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.firstOrder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "cce28f1c87d550cd0a1cdd475faa2ab0a9ceaae824aeeb26ce7d0d2bfbf8d06b",
+      "seconds": 14.41
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.FiveCoefficientsAudit",
+      "source_sha256": "b8247e3f16a393f8d3aa16ceb9366eb1020cd034c90d2a3a20fe1565416b9b74",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.LowCoefficients": "cce28f1c87d550cd0a1cdd475faa2ab0a9ceaae824aeeb26ce7d0d2bfbf8d06b"
+      },
+      "log": "Checked 2847 declarations including 1992 theorems in LengthGrowth.TwoEnds.",
+      "olean_sha256": "af17ce7d51ab186553823464fdc2aebff93e70b7220e7ecbf1218e137ce4d149",
+      "seconds": 14.81
+    }
+  ],
+  "exit_code": 0
+}

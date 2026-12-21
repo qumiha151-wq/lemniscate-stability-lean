@@ -32,6 +32,10 @@ $$
 
 这一结论对满足速度方程的整个输入球成立。
 
+## 接续证明
+
+[曲率方程的五个系数](../FiveCoefficients/README.zh.md)推导第一行的非线性受迫项并分别估计。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.NonlinearLengthsAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1036 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/NonlinearLengthsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2783 个声明，其中 1946 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
