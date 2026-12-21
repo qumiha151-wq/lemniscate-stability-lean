@@ -37,6 +37,10 @@ $$
 
 [`Wing.predicted_eq` 与 `Wing.predicted_split`](../../LengthGrowth/TwoEnds/ArmFeedback.lean) 分别证明 $p=-G_b(K+v)(L)-\omega$ 和与加权速度输入的精确换算。式 (7) 第二行要求 $b'=p$，因而在第一行的坐标速度中可以直接代入 $p$。这里证明的是代入公式，解的存在还需余项估计和压缩论证。
 
+## 接续证明
+
+[一致差值估计](../CoordinateBounds/README.zh.md)控制雅可比及其逆的各次幂。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.PrimitiveSplitAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1009 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/PrimitiveSplitAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2512 个声明，其中 1745 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
