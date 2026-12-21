@@ -8,4 +8,10 @@
 
 [终止弧长积分判据](../WeakTerminal/README.zh.md)证明了更弱的比较条件也足够。小系数下如果终止曲线的弧长测度弱收敛，就能推出最低投影收敛。这一步允许终止曲线自交。
 
+## 非零转数的角度方程
+
+| 已核验的步骤 | 范围 |
+| --- | --- |
+| [固定转数的频谱扰动](../WindingFlow/README.zh.md) | 给定自由频谱解，固定角度增量和初始形状，改变标量初值。 |
+
 **验证范围。** [条件定理](../../PenalizedMigration/Carrier/UniformPenalty.lean)已经把小系数终止图像的单向逼近推到整段系数的统一结论。还需构造满足目标的初始简单自由流，并证明相应的小系数存在与比较结论。此前转数为零的具体构造另有[独立 Lean 入口](../../Native/PenalizedOpenVerified.lean)和[验证范围说明](../OpenMigration/README.zh.md)。

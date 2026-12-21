@@ -46,6 +46,10 @@ $$
 
 [`Penalty.weak_migration`](../../PenalizedMigration/Carrier/WeakMigration.lean)把这个结论接到[系数区间的缩放](../UniformPenaltyScaling/README.zh.md)。给定初始无自交的严格自由流例子，若小系数流存在且其终止弧长测度满足上述弱收敛，就能推出一个有界系数区间共用初始曲线、时间和分隔线。也可直接使用[单个积分判据](../../PenalizedMigration/Carrier/IntegralMargin.lean)。这里没有假设终止图像逐点收敛，也没有从方程中推出小系数解的存在或弱收敛。
 
+## 接续证明
+
+[固定转数的频谱扰动](../WindingFlow/README.zh.md)用一个常数模分离切线角的线性项与周期余项。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.WeakTerminalAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 677 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/WeakTerminalAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Gap.Penalty` 中 110 个声明，其中 89 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
