@@ -54,17 +54,11 @@ The [turning tangent theorem](../Turning/README.zh.md) gives rotation number 1 o
 
 The [signed traversal theorem](../SignedCover/README.zh.md) prescribes any nonzero winding and length, given an embedded free example at the correspondingly larger gap ratio.
 
-An [exact identity for the modulated force](../ForceIdentity/README.zh.md) isolates the slow phase velocity before taking any average.
+### Section 10
 
-An [explicit vector correction](../FirstCorrection/README.zh.md) eliminates the entire first-order defect before projection onto the translation modes.
+The [force identity](../ForceIdentity/README.zh.md) and [vector correction](../FirstCorrection/README.zh.md) yield [smooth error bounds](../SmoothRemainder/README.zh.md) for [closed approximate trajectories](../LongApproximation/README.zh.md) on the full time window.
 
-The [uniform smooth error estimate](../SmoothRemainder/README.zh.md) uses one step range for every derivative order.
-
-The [closed approximate trajectories](../LongApproximation/README.zh.md) have uniformly nonzero speed and a quadratic defect in every spatial derivative on the full time window.
-
-The [translation projection](../TranslationProjection/README.zh.md) identifies the mean stress and the first variation of the leading term for the vector correction.
-
-The [frozen normal variation](../FrozenVariation/README.zh.md) recovers the same Jacobi operator as the spectral argument.
+The [translation projection](../TranslationProjection/README.zh.md) and [frozen normal variation](../FrozenVariation/README.zh.md) identify the two principal operators. The [coefficient estimate](../OperatorEstimate/README.zh.md) controls the difference of the full differentials.
 
 ## Scope
 

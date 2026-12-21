@@ -27,16 +27,14 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | [法向速度方程推出拉直](../FrozenStress/README.zh.md) | 固定参考时刻的应力推导第一变分，在给定全时流上证明四个极限。 |
 | [法向力线性化和真实初值](../GraphLinearization/README.zh.md) | 对实际法向力求导得到 $J$，再把负特征扰动的坐标直接代入拉直判据。 |
 
-## 第 10 节的逐点计算
+## 第 10 节的长时间近似解与线性化
 
-| 已核验的结论 | 方法 |
+| 问题 | Lean 证明 |
 | --- | --- |
-| [调制波的法向力恒等式](../ForceIdentity/README.zh.md) | 分解实际法向力，分离辅助速度和显式余项。 |
-| [显式向量修正与逐点二阶误差](../FirstCorrection/README.zh.md) | 周期原函数直接修正位置，原参数下逐点提出误差中的二次因子。 |
-| [第一修正的光滑误差界](../SmoothRemainder/README.zh.md) | 固定步长后，所有相位和慢时间导数都保留二次因子。 |
-| [长时间闭合近似解](../LongApproximation/README.zh.md) | 物理时间长达常数乘以 $n^2$，速度有正下界，实际法向误差各阶空间导数均为 $O(n^{-2})$。 |
-| [平移投影与慢方程的线性化](../TranslationProjection/README.zh.md) | 直接计算平均应力和线性化的两个相反主方向。 |
-| [冻结波的法向线性化](../FrozenVariation/README.zh.md) | 从实际法向图求导，精确还原第 8 节的雅可比算子。 |
+| 如何使一阶误差逐点消失？ | [法向力恒等式](../ForceIdentity/README.zh.md) · [显式向量修正](../FirstCorrection/README.zh.md) |
+| 能否在整段时间控制误差？ | [光滑系数](../SmoothRemainder/README.zh.md) · [闭合、速度上下界和各阶空间误差](../LongApproximation/README.zh.md) |
+| 线性化的主项是什么？ | [平移投影与慢方程](../TranslationProjection/README.zh.md) · [冻结法向图与雅可比算子](../FrozenVariation/README.zh.md) |
+| 变系数与冻结值相差多少？ | [完整微分的算子范数估计](../OperatorEstimate/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
