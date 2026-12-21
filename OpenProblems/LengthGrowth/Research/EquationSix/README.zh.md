@@ -20,6 +20,10 @@ $$
 
 [`all_turns_linear`](../../LengthGrowth/TwoEnds/EquationSix.lean) 使用已验证的三零点轮廓和残差指数 $1/512$，并给出 $0<\eta<\min(1/8,\omega/1024)$。结论限于受约束线性演化。任意转数下的全时间非线性演化还涉及式 (7) 及后续光滑化和几何重建。
 
+## 接续证明
+
+[两端速度的线性项](../EndpointVelocity/README.zh.md)把受约束解与两个长度方程联系起来。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.EquationSixAudit`。本组 7 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 957 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/EquationSixAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 1939 个声明，其中 1371 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
