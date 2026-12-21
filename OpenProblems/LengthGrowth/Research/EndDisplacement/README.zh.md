@@ -21,6 +21,10 @@ $$
 
 [双端位移](../../LengthGrowth/TwoEnds/Displacements.lean)采用两个分量的最大范数，保留相同的界。[`length_derivative`](../../LengthGrowth/TwoEnds/LengthDirections.lean) 把[两端速度](../EndpointVelocity/README.zh.md)及任意额外速度输入代回线性长度方程。
 
+## 接续证明
+
+[三个方程的共同右逆](../LinearSystem/README.zh.md)将位移直接接入带初始约束的线性演化。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.EndDisplacementAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 972 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/EndDisplacementAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2127 个声明，其中 1487 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

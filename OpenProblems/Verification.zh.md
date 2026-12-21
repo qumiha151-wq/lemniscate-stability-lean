@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 含长度变化的受约束线性系统，式 (7) 左侧 | [证明](LengthGrowth/Research/LinearSystem/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/EquationSevenLinear.lean) | [核验记录](LengthGrowth/Research/LinearSystem/verification.json) |
 | 两端位移与积分算子的精确范数 | [证明](LengthGrowth/Research/EndDisplacement/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/PositionSharp.lean) | [核验记录](LengthGrowth/Research/EndDisplacement/verification.json) |
 | 两端速度的一阶变化与时间权重 | [证明](LengthGrowth/Research/EndpointVelocity/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/GammaPair.lean) | [核验记录](LengthGrowth/Research/EndpointVelocity/verification.json) |
 | 任意转数的受约束线性演化，式 (6) | [证明](LengthGrowth/Research/EquationSix/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/EquationSix.lean) | [核验记录](LengthGrowth/Research/EquationSix/verification.json) |
