@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 整线加权右逆 | [时间演化](LengthGrowth/Research/CentralEvolution/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/CentralSolver.lean) | [核验记录](LengthGrowth/Research/CentralEvolution/verification.json) |
 | 整线四阶算子和接缝条件 | [定义域](LengthGrowth/Research/WholeLineDomain/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/SectorCoordinates.lean) | [核验记录](LengthGrowth/Research/WholeLineDomain/verification.json) |
 | 具体剖面的奇偶解算子 | [方向导数](LengthGrowth/Research/CenteredVariation/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/ProfileSolvers.lean) | [核验记录](LengthGrowth/Research/CenteredVariation/verification.json) |
 | 双端线性算子的共同权重 | [证明](LengthGrowth/Research/EvenLines/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/CommonWeight.lean) | [核验记录](LengthGrowth/Research/EvenLines/verification.json) |

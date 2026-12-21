@@ -20,7 +20,7 @@ $$
 2. [低阶项](../../LengthGrowth/TwoEnds/ArmModel.lean)只读取 $v,v',v''$，保留中心取值。其在两个分量上的限制恰好给出[已验证的算子](../CenteredVariation/README.zh.md)。
 3. [整线与两半轴的有界线性双射](../../LengthGrowth/TwoEnds/LineCoordinates.lean)用于合并输出。[`ArmModel.line_variation`](../../LengthGrowth/TwoEnds/WholeOperator.lean)证明，对任意 $C^4$ 且各阶至四阶平方可积的输入，整线算子几乎处处等于原方程的方向导数。
 
-这一组结果确定了空间算子和定义域。把时间解算子合并以及随时间移动的端点仍需分别处理。
+这一组结果确定了空间算子和定义域。[整线加权右逆](../CentralEvolution/README.zh.md)给出了时间演化与统一估计。
 
 ## 复核
 
