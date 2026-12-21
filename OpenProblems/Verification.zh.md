@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 有符号闭合量的导数与余项 | [证明](LengthGrowth/Research/SignedReadings/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/ClosureDerivative.lean) | [核验记录](LengthGrowth/Research/SignedReadings/verification.json) |
 | 整段的两条截断估计 | [证明](LengthGrowth/Research/SignedComparison/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/BothEstimates.lean) | [核验记录](LengthGrowth/Research/SignedComparison/verification.json) |
 | 截断线性化的双端右逆 | [证明](LengthGrowth/Research/PhysicalInverse/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/PairedSolution.lean) | [核验记录](LengthGrowth/Research/PhysicalInverse/verification.json) |
 | 截断线性化的空间算子估计 | [证明](LengthGrowth/Research/OperatorEstimate/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/IntervalOperator.lean) | [核验记录](LengthGrowth/Research/OperatorEstimate/verification.json) |

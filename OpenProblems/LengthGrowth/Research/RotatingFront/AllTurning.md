@@ -105,7 +105,7 @@ $$
                 =\int_0^{b_\epsilon}
                    \big(X_{K_0}(x)\cdot N_{K_0}(b_\epsilon)\big)v(x)\,dx .
 $$
-This follows by differentiating the cosine integral, including the variation of the endpoint tangent. For the negative endpoint both nested integrals are signed, so exchanging their order gives the same formula. Hence $\|\beta\|_{L^2\to\mathbb R^2}\le C\sqrt{L_0}$, and the remainder $R_\mathcal C(v)=\mathcal C(K_0+v)-\mathcal C(K_0)-\beta v$ has the same bound (13) as in the closed-flow proof by adding the two one-sided estimates.
+This follows by differentiating the cosine integral, including the variation of the endpoint tangent. For the negative endpoint both nested integrals are signed, so exchanging their order gives the same formula. Hence $\|\beta\|_{L^2\to\mathbb R^2}\le C\sqrt{L_0}$, and the remainder $R_\mathcal C(v)=\mathcal C(K_0+v)-\mathcal C(K_0)-\beta v$ has the same bound (13) as in the closed-flow proof by adding the two one-sided estimates. The [signed Fréchet derivative](../SignedReadings/README.zh.md) verifies both weights and the quadratic Lipschitz bound on the product of the two $L^2$ spaces.
 
 Use two smooth nonnegative functions $\psi_1,\psi_2$ on $y\ge0$, each of integral one, supported respectively in $0\le y<1/4$ and $|y-\pi|<1/4$, with smooth even extensions. Solve the homogeneous right-end $A_0$ equation with these initial data. Multiply by the same right cutoff as in the proof of (4), and return to $x$. For each resulting $v_i$, $i=1,2$,
 $$
