@@ -21,6 +21,10 @@ $R$ 是六个实变量上的线性映射，分别关于两种空间相位周期�
 
 以上控制的是实际几何微分及其周期系数。还要把这些界转入文稿的时空傅里叶范数。
 
+## 接续证明
+
+[原法向误差的完整线性化](../PhysicalLinearization/README.zh.md)把两个方向合并并保留所有小参数因子。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingVerticalAudit`。本组 15 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 132 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingVerticalAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 855 个声明，其中 651 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

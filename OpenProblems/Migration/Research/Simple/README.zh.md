@@ -38,6 +38,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 平移的一阶导数会放大误差吗？ | [平移方向的低阶项和二次误差](../TranslationColumns/README.zh.md) |
 | 提升后还剩哪些高阶项？ | [平移扰动的完整导数](../MovingHorizontal/README.zh.md) |
 | 慢变量变化后如何控制法向误差？ | [法向扰动的完整导数](../MovingVertical/README.zh.md) |
+| 恢复原方程后如何合并两个方向？ | [原法向误差的完整线性化](../PhysicalLinearization/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
