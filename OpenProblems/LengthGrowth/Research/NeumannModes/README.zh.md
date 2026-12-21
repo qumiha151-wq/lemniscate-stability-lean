@@ -25,6 +25,10 @@ $$
 * [有向曲率、斜率与原函数](../../LengthGrowth/TwoEnds/SignedReading.lean)的左臂符号依次为负、正、负。[积分换元](../../LengthGrowth/TwoEnds/CoordinateIntegral.lean)还保留了左臂区间的逆向。
 * [固定区间数据](../../LengthGrowth/TwoEnds/NeumannCoefficients.lean)及[衰减项分离](../../LengthGrowth/TwoEnds/NeumannForcing.lean)给出上式。[`Evolution.rate_eq`](../../LengthGrowth/TwoEnds/ModeReadings.lean)核对两种表示的右侧完全相同。
 
+## 接续证明
+
+[固定区间上的闭合系统](../FixedNeumann/README.zh.md)给出长度和输运系数的积分表达式。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.NeumannModesAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1111 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/NeumannModesAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3544 个声明，其中 2443 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
