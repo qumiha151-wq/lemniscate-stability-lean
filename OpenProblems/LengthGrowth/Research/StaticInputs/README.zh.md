@@ -27,6 +27,10 @@ $$
 
 [`Base.size`](../../LengthGrowth/TwoEnds/BaseSources.lean) 把两类输入及初始闭合缺陷放在同一个乘积范数里。[`fixed_size`](../../LengthGrowth/TwoEnds/ForcedClosure.lean) 从压缩常数 $1/2$ 得到解的范数不超过映射在原点范数的两倍，因而保留 $e^{-R/512}$ 的衰减率。
 
+## 接续证明
+
+[每一时刻的曲率与斜率](../EveryTime/README.zh.md)给出取向、端点和一致估计。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.StaticInputsAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 992 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/StaticInputsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2343 个声明，其中 1622 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

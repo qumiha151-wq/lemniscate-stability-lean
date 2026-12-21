@@ -161,7 +161,7 @@ $$
 $$
 which is sufficient for the estimate in $Y_2=L^2(e^{\eta\tau}d\tau)$. The [weighted endpoint functionals](../EndpointVelocity/README.zh.md) include the trace term and the change of sign in the left length equation. Solve the first and third linear equations by (6), then integrate each second equation from zero. By (6) and the weighted bound for the endpoint functionals, the [linear left side](../LinearSystem/README.zh.md) has a right inverse of norm at most $C\sqrt{L_0}$ from $Y\times Y_2^2\times\mathbb R^2$ to $X\times Z^2$. In particular the bound $C L_0$ suffices for the contraction below.
 
-For clarity, write $m=\|u(\tau)\|_{H^2(I)}$ and $|a|=|a_+|+|a_-|$. Relative to the estimates (17) of the closed-flow proof, the new nonlinear center term is $u(0,\tau)u_x(0,\tau)$, bounded by $C m^2$ by the one-dimensional trace inequality. Thus the primitive estimates on both sides are
+For clarity, write $m=\|u(\tau)\|_{H^2(I)}$ and $|a|=|a_+|+|a_-|$. Relative to the estimates (17) of the closed-flow proof, the new nonlinear center term is $u(0,\tau)u_x(0,\tau)$, bounded by $C m^2$ by the [one-dimensional trace inequality](../EveryTime/README.zh.md). Thus the primitive estimates on both sides are
 $$
  \|\mathcal G_K u\|_\infty\le C\sqrt L\,m,\qquad
  \|R_G\|_\infty\le C(m^2+|a|m),\qquad
