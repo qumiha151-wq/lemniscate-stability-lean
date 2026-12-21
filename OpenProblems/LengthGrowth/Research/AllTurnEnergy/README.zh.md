@@ -21,6 +21,10 @@ $$
 
 两臂的长度允许不同。由于 $U$ 为奇函数，平方后的偏差为偶函数，且在半轴上[绝对可积](../../LengthGrowth/TwoEnds/ProfileOffset.lean)。[两段积分](../../LengthGrowth/TwoEnds/ProfileIntegral.lean)各给出同一常数，长度乘以[一致误差](../../LengthGrowth/TwoEnds/IntegralError.lean)趋于零。[反射与换参](../../LengthGrowth/TwoEnds/MaterialBending.lean)给出的倍数 $2$ 和能量定义中的 $1/2$ 抵消。这就得到[精确的能量差](../../LengthGrowth/TwoEnds/BendingCorrection.lean)。
 
+## 接续证明
+
+[端点高度极限](../OuterHeight/README.zh.md)从端点力的时间积分估计确定反射轴上的位置。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.AllTurnEnergyAudit`。本组 13 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1225 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/AllTurnEnergyAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 4150 个声明，其中 2910 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
