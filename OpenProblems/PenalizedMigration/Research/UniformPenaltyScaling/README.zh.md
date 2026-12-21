@@ -28,6 +28,10 @@ $$
 
 [`Penalty.Local.every_length`](../../PenalizedMigration/Carrier/UniformLengths.lean)可先定 $L$，再同时处理 $0\le\gamma\le D/L^2$。也可先定 $\Gamma$，得到一整段可用的正长度。这是充分条件，未断言阈值最优，也未推出固定正系数时可以任意指定长度。
 
+## 减弱比较条件
+
+[从一个弧长积分控制整条曲线](../WeakTerminal/README.zh.md)给出另一条推导，只需终止弧长测度的弱收敛。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.UniformPenaltyScalingAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 667 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/UniformPenaltyScalingAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Gap.Penalty` 中 53 个声明，其中 43 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
