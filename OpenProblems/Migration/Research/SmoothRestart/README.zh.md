@@ -34,6 +34,10 @@ $$
 
 [`Gap.smooth_selection`](../../Migration/Carrier/SmoothSelection.lean)把这个结论接到[两端的几何估计](../GapTransfer/README.zh.md)和[初始能量的精确系数](../InitialScaling/README.zh.md)。假设给定正则曲线族、初始位置及前两阶导数估计、终止图像的单向误差和参考曲线之间的严格不等式，定理同时给出重启时刻、共同分隔线和两个极限。构造满足这些条件的非线性演化仍是独立的分析任务。
 
+## 接续证明
+
+[自由流的缩放与指定长度](../FreeScaling/README.zh.md)从原有运动学定义证明四次时间缩放与间隔倍数不变。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SmoothRestartAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 143 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SmoothRestartAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 1492 个声明，其中 1130 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
