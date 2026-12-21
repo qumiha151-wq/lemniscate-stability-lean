@@ -23,6 +23,10 @@ $$
 
 这一步控制了近似曲线的误差。构造精确解还需要长时间反演和非线性估计。
 
+## 接续证明
+
+[长时间闭合近似解](../LongApproximation/README.zh.md)把相位上的估计转到完整曲线。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SmoothRemainderAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 38 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SmoothRemainderAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 355 个声明，其中 255 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

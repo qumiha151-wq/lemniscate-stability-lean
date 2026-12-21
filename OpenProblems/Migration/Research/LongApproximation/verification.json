@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 47,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.ProfilePeriods",
+      "source_sha256": "804ed9c4a185ee2eedcca922afa71746ceb9d7c2de9eebc709d3fae1f7a80209",
+      "direct_project_imports": {
+        "Migration.Carrier.SmoothError": "4b66985b715f6dde8feba67821945da4f77e91b87dad7622737ba72257af67a5"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Cyclic.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Cyclic.temporal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.sample_fast' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Cyclic.sample_slow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b059df4095ec843648345398b2a073797cdab0e80384014701179ca6eb377014",
+      "seconds": 19.81
+    },
+    {
+      "module": "Migration.Carrier.RepeatBounds",
+      "source_sha256": "48f43d96dcbc50b9944f3cfeaf6182c8e4f8d400770932bfae1041ff310c21b2",
+      "direct_project_imports": {
+        "Migration.Carrier.ProfilePeriods": "b059df4095ec843648345398b2a073797cdab0e80384014701179ca6eb377014"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Repeats.pick' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Repeats.comp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Repeats.jets' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4a8a4d05d0c820c5dafd8f7a54c932e5707c3f24800177082b75ef2be132200a",
+      "seconds": 12.94
+    },
+    {
+      "module": "Migration.Carrier.GlobalProfile",
+      "source_sha256": "3c2c24c6607bdbf3b858276093be2277a9c95258c581a8f72f02584b4a2b9e3d",
+      "direct_project_imports": {
+        "Migration.Carrier.RepeatBounds": "4a8a4d05d0c820c5dafd8f7a54c932e5707c3f24800177082b75ef2be132200a"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Cyclic.error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.global_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d450a2a40db5fcccd554a3eacda90bbf5f6f87c32522a8707d5dc1ece1f3ef10",
+      "seconds": 13.12
+    },
+    {
+      "module": "Migration.Carrier.ClosedTrack",
+      "source_sha256": "5ccac256ef9cbc369a5d010d3571913cb1cc9e2d5cd5c6b4063389b1ce242865",
+      "direct_project_imports": {
+        "Migration.Carrier.GlobalProfile": "d450a2a40db5fcccd554a3eacda90bbf5f6f87c32522a8707d5dc1ece1f3ef10"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.clock_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.physical_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Cyclic.closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.RegularOn.track_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "bbfe327757d2adc7148203425decd8cc2ab7e09de140de1440d34870b9fe35e6",
+      "seconds": 13.42
+    },
+    {
+      "module": "Migration.Carrier.TrackDefect",
+      "source_sha256": "0132438223d341e9ab7edf4d7acc85b0c7a000c9ebba74a57205d4fb102bbc78",
+      "direct_project_imports": {
+        "Migration.Carrier.ClosedTrack": "bbfe327757d2adc7148203425decd8cc2ab7e09de140de1440d34870b9fe35e6"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.RegularOn.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.immersed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e0d6690808cd181186fd72476d00d372c363819857859f24c298590430773b7b",
+      "seconds": 12.97
+    },
+    {
+      "module": "Migration.Carrier.DiagonalPath",
+      "source_sha256": "3f5f42fd172b8b0be712ebdbbf845325aa183c97d59806c448d7a6455d504995",
+      "direct_project_imports": {
+        "Migration.Carrier.TrackDefect": "e0d6690808cd181186fd72476d00d372c363819857859f24c298590430773b7b"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.along_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.path_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.path_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.path_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6cf2a66269ba6538df92de2aa5305a9512b88def510da1cebeed386c94ea34ae",
+      "seconds": 12.94
+    },
+    {
+      "module": "Migration.Carrier.DiagonalBound",
+      "source_sha256": "20fe771af82bdd7b95694a65f217562b7211ee6ff2ae2aaa6e80d840fd8c714c",
+      "direct_project_imports": {
+        "Migration.Carrier.DiagonalPath": "6cf2a66269ba6538df92de2aa5305a9512b88def510da1cebeed386c94ea34ae"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b8b7bfd2abb89874383edd9a587cea3628e0a6f5d8e1926c3e7411dfcdf1a116",
+      "seconds": 13.17
+    },
+    {
+      "module": "Migration.Carrier.PhysicalDefect",
+      "source_sha256": "ab4f4e96650b3659e6f065403cae1beb31bb7b6497e9c98352667d9acf03d2bf",
+      "direct_project_imports": {
+        "Migration.Carrier.DiagonalBound": "b8b7bfd2abb89874383edd9a587cea3628e0a6f5d8e1926c3e7411dfcdf1a116"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.Cyclic.raw_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.raw_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.exact_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.Control.spatial_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "646e457590485e78c6bf5c693a0d2a974451733baa29de303376233528cd8fef",
+      "seconds": 13.2
+    },
+    {
+      "module": "Migration.Carrier.LongApproximation",
+      "source_sha256": "50352cd6a80cc4dc191581bb136600a96fae9b163a00f277fbf4226e0d7b34fc",
+      "direct_project_imports": {
+        "Migration.Carrier.PhysicalDefect": "646e457590485e78c6bf5c693a0d2a974451733baa29de303376233528cd8fef"
+      },
+      "log": "'MigrationGeometry.Carrier.Modulation.steps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.window_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Modulation.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d6ce111c9a9e26c789e4214ae0d53c74d318a87fa1e299eff595a2e60251a26f",
+      "seconds": 13.42
+    },
+    {
+      "module": "Migration.Carrier.LongApproximationAudit",
+      "source_sha256": "971b2f5299b675edc6db3f2f2499a68099dea03034c01041a3881e5b01eba9c1",
+      "direct_project_imports": {
+        "Migration.Carrier.LongApproximation": "d6ce111c9a9e26c789e4214ae0d53c74d318a87fa1e299eff595a2e60251a26f"
+      },
+      "log": "Checked 425 declarations including 311 theorems in MigrationGeometry.Carrier.Modulation.",
+      "olean_sha256": "bd318aaffbd0a1efc88424280fc6038e72cde040b9ccd703cfd7fe41dae19405",
+      "seconds": 13.58
+    }
+  ],
+  "exit_code": 0
+}

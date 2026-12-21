@@ -34,6 +34,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | [调制波的法向力恒等式](../ForceIdentity/README.zh.md) | 分解实际法向力，分离辅助速度和显式余项。 |
 | [显式向量修正与逐点二阶误差](../FirstCorrection/README.zh.md) | 周期原函数直接修正位置，原参数下逐点提出误差中的二次因子。 |
 | [第一修正的光滑误差界](../SmoothRemainder/README.zh.md) | 固定步长后，所有相位和慢时间导数都保留二次因子。 |
+| [长时间闭合近似解](../LongApproximation/README.zh.md) | 物理时间长达常数乘以 $n^2$，速度有正下界，实际法向误差各阶空间导数均为 $O(n^{-2})$。 |
 
 ## 由微观估计到闭曲线几何
 
