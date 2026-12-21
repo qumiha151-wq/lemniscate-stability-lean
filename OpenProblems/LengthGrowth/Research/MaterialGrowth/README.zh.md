@@ -30,6 +30,10 @@ $$
 3. [沿参数求导](../../LengthGrowth/TwoEnds/CarriedArc.lean)抵消两个坐标中的切向项。[换参前后长度相同](../../LengthGrowth/TwoEnds/MaterialArc.lean)，故保留增长常数。
 4. [空间各阶导数的连续性](../../LengthGrowth/TwoEnds/MaterialSpace.lean)提供归纳起点。[Frenet 公式](../../LengthGrowth/TwoEnds/MaterialFrenet.lean)从坐标导数恢复速度、单位切向、曲率及弧长导数。用纯法向方程[逐阶提高时间正则性](../../LengthGrowth/TwoEnds/MaterialSmooth.lean)，最后将物理起点平移一个单位。
 
+## 接续证明
+
+[每时刻六个简单拐点](../SixAllTurns/README.zh.md)把曲率的三个内部零点和反射出的三个零点落实到同一条光滑轨道上。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.MaterialGrowthAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1164 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/MaterialGrowthAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3969 个声明，其中 2764 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

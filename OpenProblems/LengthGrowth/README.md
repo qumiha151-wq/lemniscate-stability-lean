@@ -8,9 +8,9 @@
 
 [Miura–Wheeler 的第 1.2 节](https://arxiv.org/pdf/2404.12619v3#page=4)问是否存在长度增长超出 $O(t^{1/4})$ 的自由弹性流。答案是肯定的。
 
-[任意整数转数的光滑纯法向流](Research/MaterialGrowth/README.zh.md)已经给出同一个长度增长常数。对转数零，还有如下拐点计数结论。
+[任意转数下的六拐点定理](Research/SixAllTurns/README.zh.md)已经由 [Lean 验证](LengthGrowth/TwoEnds/SixAllTurns.lean)。
 
-**存在一族时空光滑的闭合浸入平面曲线，转数为零，每个时刻恰有六个简单拐点，满足纯法向的自由弹性流方程，并且**
+**对任意指定的整数转数，都存在一族时空光滑的闭合浸入平面曲线，每个时刻恰有六个简单拐点，满足纯法向的自由弹性流方程，并且**
 $$
  \lim_{t\to\infty}\frac{L(t)}{t^{1/4}\log t}=c>0 .
 $$

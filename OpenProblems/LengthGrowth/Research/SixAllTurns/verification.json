@@ -1,0 +1,131 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 1180,
+  "compiled": [
+    {
+      "module": "LengthGrowth.TwoEnds.UniformThreshold",
+      "source_sha256": "fc19b13d36c1330508668f0a2b165f6ca911768efe80a6b7aebc3e486107738b",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.MaterialGrowth": "6250701c1b7a884112d23e391471a2d4bfa4c1d8b5fb835b1c856384c564232c"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.eventually_accurate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.Strip.tail_small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0af591374828332e32ba86bc9e2d41e27ac13c116eed484281d6e1bcca398d02",
+      "seconds": 15.86
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.ArmAccuracy",
+      "source_sha256": "c054835fa8305230b3463f86e57643bbeaea87ea9687fdce76168b1ae920137b",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.UniformThreshold": "0af591374828332e32ba86bc9e2d41e27ac13c116eed484281d6e1bcca398d02"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.Strip.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.Strip.core_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2e0e0f6a3d4196e8bf00e75e87445e5ef4b323ad91cc57f5306cb89c8d1b3e82",
+      "seconds": 15.88
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.PanelAccuracy",
+      "source_sha256": "30f9f149e42ab6589cc4adaef15c2877e85ad1e2b063cbc0599dbfa46f5158ed",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ArmAccuracy": "2e0e0f6a3d4196e8bf00e75e87445e5ef4b323ad91cc57f5306cb89c8d1b3e82"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.Strip.panel_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "598adec1f8983433447fcd155888537ea820c6deaa7b88f278141f44053d1a49",
+      "seconds": 14.7
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.SignedAccuracy",
+      "source_sha256": "6ac0a8fa449ace3b0a13dcbb3351cea187e8291c2f3e9c2643d33e361a251c24",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.PanelAccuracy": "598adec1f8983433447fcd155888537ea820c6deaa7b88f278141f44053d1a49"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.System.Evolution.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3710a278cff5cae6d439ce88553321678867438f77c4f8ee67a71376caee253f",
+      "seconds": 14.8
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.ActualCoordinate",
+      "source_sha256": "f1d997616dfa126252cbf6e680a78d8917f8808664f9f8d4136a98af979aa531",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.SignedAccuracy": "3710a278cff5cae6d439ce88553321678867438f77c4f8ee67a71376caee253f"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.System.Evolution.observed_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dcd53a8ada33b1068c9abbeed0480722f6699b73d4c21b7d6352a2c5bfa47024",
+      "seconds": 14.94
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.ActualError",
+      "source_sha256": "ff153c4913d48617482d08929adfda175ac2b85b83a89079880a9b202fd2a724",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ActualCoordinate": "dcd53a8ada33b1068c9abbeed0480722f6699b73d4c21b7d6352a2c5bfa47024"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.System.Evolution.observed_near' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.System.Evolution.observedP_near' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "9245a0542092e4c3f3629f6ad8653b732c39f0c49fae75896083bdd242f42008",
+      "seconds": 14.8
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.FoldedObservation",
+      "source_sha256": "40f0bc25c18707679ccc1b2774635954c49761c7df9ca3f410bfcb43d9ed0177",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ActualError": "9245a0542092e4c3f3629f6ad8653b732c39f0c49fae75896083bdd242f42008",
+        "LengthGrowth.Inflections.TwoEndCount": "131cba8018b118ce24a5aa25c1bdec3d020a5af16b72d24fc02de1614f3043f4"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.System.Evolution.folded_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a095f1f6c4902d93fd5bb1b5c8b4fbc37eed4047059ceaf07028339098ee27d7",
+      "seconds": 15.39
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.MovingZeros",
+      "source_sha256": "2e65b1f525f06ee171e3f1fe65e64a36a2bba55415bb97ab0c920fbc7cf2e789",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.FoldedObservation": "a095f1f6c4902d93fd5bb1b5c8b4fbc37eed4047059ceaf07028339098ee27d7"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.System.Evolution.three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.System.Evolution.material_six' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6c601de6cf861774211920c8c0ad8783fdb5ff38c90e2b31ff7d1a07d0d175fe",
+      "seconds": 15.22
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.MaterialDeterminant",
+      "source_sha256": "eef70ebd6b260f74392e588de7761229ef3aff18e21e1bc413ed67969b3b41e1",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.MovingZeros": "6c601de6cf861774211920c8c0ad8783fdb5ff38c90e2b31ff7d1a07d0d175fe",
+        "LengthGrowth.TwoEnds.PlaneImmersion": "e947af557a09b14ccb0e4d4eca75fab8085f518a0d91b5a6348a05ccfb35c77f"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Neumann.Material.signed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "159b707d0ced6413e3c55547b9ecd376e5af866a0251e33b209c6ad6c097d58c",
+      "seconds": 15.03
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.SixEvolution",
+      "source_sha256": "ef97a73c20ebb30e7870a5bc3e79aa43e28bdf14c635f22810624be96bbc51dd",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.MaterialDeterminant": "159b707d0ced6413e3c55547b9ecd376e5af866a0251e33b209c6ad6c097d58c"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.System.Trajectory.coordinates_six' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'LengthGrowth.TwoEnds.Motion.trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d369a68656aabe289e42deb616c528d961b949a4c8b82f2207036ac212baab1d",
+      "seconds": 15.12
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.SixAllTurns",
+      "source_sha256": "7128bcb7700bbd3ac335394a805eda546f92a48466d27bd85b8d421dfba3a409",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.SixEvolution": "d369a68656aabe289e42deb616c528d961b949a4c8b82f2207036ac212baab1d"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.six_all_turns' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "55192464fd39d3f061f204fa4c2984bdf4d070801a2d50b1bdd8b054113ae760",
+      "seconds": 15.03
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.SixAllTurnsAudit",
+      "source_sha256": "f6a4b3cce687826e6e19e5212429bc71a8af94e510bcabc43dd4e61258feb3a4",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.SixAllTurns": "55192464fd39d3f061f204fa4c2984bdf4d070801a2d50b1bdd8b054113ae760"
+      },
+      "log": "Checked 4082 declarations including 2852 theorems in LengthGrowth.TwoEnds.",
+      "olean_sha256": "1fb83c98d16de7d9117f05cb4d22b744e6ab3865504644ed24466ae0476c18b4",
+      "seconds": 15.88
+    }
+  ],
+  "exit_code": 0
+}
