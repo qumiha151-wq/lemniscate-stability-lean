@@ -23,6 +23,10 @@ $$
 
 下一步需要从自由流的速度方程推出零系数重建与基准解相符。
 
+## 接续证明
+
+[等速自由流的稳定性与迁移](../GaugeStability/README.zh.md)从实际自由流推出零系数时整条曲线和时钟的等式。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.CommonClockAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 724 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/CommonClockAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Winding` 中 221 个声明，其中 174 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

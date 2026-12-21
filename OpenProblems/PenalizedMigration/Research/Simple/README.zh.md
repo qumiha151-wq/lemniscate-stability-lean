@@ -17,5 +17,6 @@
 | [从等速自由流到频谱解](../FreeReference/README.zh.md) | 假定一条等速参数的光滑自由流，平均切向速度为零。 |
 | [平面曲线闭合与纯法向速度](../PlaneClosure/README.zh.md) | 各系数共享初始参数化，终止时刻可不同。 |
 | [共同物理时间与双向距离](../CommonClock/README.zh.md) | 比较任意严格缩短的时间区间，假定零系数重建与基准路径相符。 |
+| [等速自由流的稳定性](../GaugeStability/README.zh.md) | 已去掉零系数重建假设，覆盖任意内部闭区间。 |
 
 **验证范围。** [条件定理](../../PenalizedMigration/Carrier/UniformPenalty.lean)已经把小系数终止图像的单向逼近推到整段系数的统一结论。还需构造满足目标的初始简单自由流，并证明相应的小系数存在与比较结论。此前转数为零的具体构造另有[独立 Lean 入口](../../Native/PenalizedOpenVerified.lean)和[验证范围说明](../OpenMigration/README.zh.md)。
