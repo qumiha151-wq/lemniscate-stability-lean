@@ -29,6 +29,10 @@ $$
 
 当两侧初始长度都在 $[1,2R]$ 时，[双侧映射](../../LengthGrowth/TwoEnds/PairedRates.lean)从曲率的时空分量到两个速度的 $L^2$ 空间，算子范数至多为 $C\sqrt R$。连续的低阶轨道给出连续的速度代表。[`physical_rates`](../../LengthGrowth/TwoEnds/GammaPair.lean) 验证解除时间权重后得到原速度。
 
+## 接续证明
+
+[积分与极限](../EndDisplacement/README.zh.md)从加权速度恢复两端位移。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.EndpointVelocityAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 965 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/EndpointVelocityAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2068 个声明，其中 1436 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
