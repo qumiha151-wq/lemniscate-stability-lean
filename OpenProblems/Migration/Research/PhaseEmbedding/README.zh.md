@@ -25,6 +25,10 @@ $$
 
 这里先按位置误差确定 $D$，再选择允许的导数误差。判据使用给定的两项逼近估计。真实演化是否满足这两项估计仍需在长时间构造中证明。
 
+## 接续证明
+
+[宏观初始长度与弯曲能量](../InitialScaling/README.zh.md)给出精确的能量增长系数和长度极限。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.PhaseEmbeddingAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 115 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/PhaseEmbeddingAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 1230 个声明，其中 947 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
