@@ -258,6 +258,8 @@ $$
      \sup_{-l_-\le s\le l_+}|X(s,\tau)-C(\tau)-
                 \exp(i\theta_c(\tau))X_U(s)|\le d^2\|k-U\|_\infty\to0 .
 $$
+The [formal proof](../ArcDisk/README.zh.md) gives a sharper estimate. For $T=e^{i\theta}$, write $P$ for the profile in its moving frame, with $P'=1-iUP$. Then $(X-TP)'=i(U-k)TP$. Since $P(0)=0$ and $|P|\le A+1$, comparison of the angles gives a position error at most $2(A+1)|s|\|k-U\|_\infty$ after subtracting the center. To fix the center, the formal proof uses the [integrable endpoint force error](../OuterHeight/README.zh.md) and the fixed terminal tangent on the left arm.
+
 By Part I, the profile approaches a circle on each end. Its angle differs from $\epsilon s$ by a constant plus an exponentially small error there. For a continuous test function the averages over complete turns of the limiting circular motion all equal its circle mean, independently of the angular origin. The two bounded remainders and any fixed central arc have relative length tending to zero. Uniform continuity gives the stated convergence on the first arc. On the second arc use reflection in the normalized line of Section 6, whose distance to the origin tends to zero. These conclusions persist under a fixed time translation.
 
 

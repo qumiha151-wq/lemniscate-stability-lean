@@ -22,6 +22,10 @@ $$
 
 直接积分高度方程即可。初值项按指数衰减，其余误差为 $F+1/2$ 与指数核的卷积，由[支配收敛](../../LengthGrowth/TwoEnds/ExponentialMemory.lean)趋于零，因而 $h(\tau)\to1$。这个证明只需要端点力误差的积分控制。
 
+## 接续证明
+
+[中心与全弧位置](../ArcDisk/README.zh.md)给出随弧长线性增长的误差界和统一圆盘界。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.OuterHeightAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1233 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/OuterHeightAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 4180 个声明，其中 2938 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
