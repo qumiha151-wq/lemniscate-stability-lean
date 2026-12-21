@@ -40,6 +40,12 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 慢变量变化后如何控制法向误差？ | [法向扰动的完整导数](../MovingVertical/README.zh.md) |
 | 恢复原方程后如何合并两个方向？ | [原法向误差的完整线性化](../PhysicalLinearization/README.zh.md) |
 
+## 第 10.3 节的谱估计
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 怎样控制两种基下的系数绝对和？ | [不用特征值计数的双向换基估计](../TwoWay/README.zh.md) |
+
 ## 由微观估计到闭曲线几何
 
 | 第 13 节已核验的结论 | 使用的假设 |

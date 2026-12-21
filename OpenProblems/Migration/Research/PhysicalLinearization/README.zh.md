@@ -31,6 +31,10 @@ $$
 
 这是原方程的导数公式和系数估计。它为 (10.5) 至 (10.7) 提供几何计算，还需验证傅里叶范数中的乘子界、反演和非线性收敛。
 
+## 接续证明
+
+[不用特征值计数的双向换基估计](../TwoWay/README.zh.md)给出第 10.3 节谱估计的一条较短路线。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.PhysicalLinearizationAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 142 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/PhysicalLinearizationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 939 个声明，其中 702 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
