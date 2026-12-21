@@ -1,0 +1,71 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 1134,
+  "compiled": [
+    {
+      "module": "LengthGrowth.TwoEnds.NeumannJet",
+      "source_sha256": "5ea8ef9139bfa11157ea32a5b96ffddd63f3595e6529b269149a7bd6bc781a7c",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.NeumannSmoothing": "7a9eab594c190f930bccebc8f4808ab5887f065b0a793ecf4f7b0dee037186cc",
+        "LengthGrowth.ActualFlow.StripDeriv": "a5af54fcfd99d0b5910ae76ecfab82fee8d3fdc394208b1ab9dab04bc296c852"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Neumann.Data.Solution.derive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Neumann.Data.Solution.odd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a10bee41038ca9aa84168bb8f5ffba9f0b87067384ebeaafe76f9fae2cf5a9a1",
+      "seconds": 32.05
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.NeumannRhs",
+      "source_sha256": "32e432a6b013eaeac19196f5e89856ed06b663b28fdc4a151455a5a23291dc3e",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.NeumannJet": "a10bee41038ca9aa84168bb8f5ffba9f0b87067384ebeaafe76f9fae2cf5a9a1"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Neumann.Data.Solution.rhs_cont' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5a72cd055e8449a35260730eb05e15d9b82c90126dcb80e56b887ccd09525c71",
+      "seconds": 217.03
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.ProjectionPrimitive",
+      "source_sha256": "cd610dd5cc7a553ba672285fb48fc430ac65cb3697ee67364da586bc28dee9bc",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.NeumannRhs": "5a72cd055e8449a35260730eb05e15d9b82c90126dcb80e56b887ccd09525c71"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Neumann.Data.Solution.projected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b2b5a98619abaf58699d484b96b9fcbdb3c987db1e4046ace3f33923f12b55d9",
+      "seconds": 14.97
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.NeumannSwap",
+      "source_sha256": "7d9e4cffc43fc688832708582a8a39e884c9fe803551017725b59d2c274a5594",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ProjectionPrimitive": "b2b5a98619abaf58699d484b96b9fcbdb3c987db1e4046ace3f33923f12b55d9",
+        "LengthGrowth.ActualFlow.StripTime": "d011366313c08c2e4a0c68dd5333e333e28f35bc3e1cb2f683cb50d0cb3b03df"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Neumann.Data.Solution.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1d4cb5b3597241454f4f22783bebca84706e1612b4bbfd337969cb4034d121eb",
+      "seconds": 14.16
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.NeumannClassical",
+      "source_sha256": "7369e1f80cb9fa636a9acd1dda9d9399863c35ad1edbdf21115a9ff9765353d4",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.NeumannSwap": "1d4cb5b3597241454f4f22783bebca84706e1612b4bbfd337969cb4034d121eb"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Neumann.Data.Solution.time' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.System.Evolution.classical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "bd72a3db8531286126284d5e1521789d8a4e58b335f414394fe7a1a0f41277a9",
+      "seconds": 14.03
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.NeumannClassicalAudit",
+      "source_sha256": "16dea499545cc08ddd7fcc544c3bf6ccb58d12c2b9e39d26bc330a48da318c68",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.NeumannClassical": "bd72a3db8531286126284d5e1521789d8a4e58b335f414394fe7a1a0f41277a9"
+      },
+      "log": "Checked 3699 declarations including 2566 theorems in LengthGrowth.TwoEnds.",
+      "olean_sha256": "590c3f02317ea5935b541858f5f6fea2ffe9e29c9d2a2cb378872375dd8d198d",
+      "seconds": 14.45
+    }
+  ],
+  "exit_code": 0
+}

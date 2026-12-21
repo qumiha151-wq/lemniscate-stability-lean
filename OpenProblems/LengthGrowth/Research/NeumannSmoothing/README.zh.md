@@ -22,6 +22,10 @@ $$
 
 [级数逐阶求导](../../LengthGrowth/TwoEnds/CosineSynthesis.lean)保留两端的奇偶条件。[余弦系数唯一性](../../LengthGrowth/TwoEnds/CosineUniqueness.lean)与[零均值级数](../../LengthGrowth/TwoEnds/NeumannExpansion.lean)给出[完整恢复](../../LengthGrowth/TwoEnds/NeumannRecovery.lean)，其中零频的空间均值单独加回。每一步将正则性从 $r$ 提升到 $r+1$，取 $s=a/2$ 即可归纳。
 
+## 接续证明
+
+[逐点曲率方程](../NeumannClassical/README.zh.md)从全部余弦系数恢复每个正时间和每个空间点的时间导数。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.NeumannSmoothingAudit`。本组 14 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1129 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/NeumannSmoothingAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3672 个声明，其中 2542 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
