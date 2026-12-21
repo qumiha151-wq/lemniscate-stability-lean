@@ -26,6 +26,10 @@ $$
 
 [参考方程](../../LengthGrowth/TwoEnds/PulseLaw.lean)使用 $q$ 作为时间分量，已计入导数与指数权重之间的差。局部化的非局部项在校正函数上消失。[初值读数](../../LengthGrowth/TwoEnds/PulseReading.lean)由连续 $L^2$ 轨道的零时刻取值计算，两个分量都精确等于指定的数。
 
+## 接续证明
+
+[双端受约束右逆](../JointReference/README.zh.md)将校正项加入双端参考方程的解。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.ControlLawAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 943 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/ControlLawAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 1848 个声明，其中 1301 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

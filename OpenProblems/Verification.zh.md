@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 带初始约束的双端参考方程 | [证明](LengthGrowth/Research/JointReference/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/UniformReference.lean) | [核验记录](LengthGrowth/Research/JointReference/verification.json) |
 | 右端校正的时间导数、方程与读数 | [证明](LengthGrowth/Research/ControlLaw/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/PulseEstimate.lean) | [核验记录](LengthGrowth/Research/ControlLaw/verification.json) |
 | 校正函数的空间导数与中心迹 | [证明](LengthGrowth/Research/ControlFields/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/PulseIsolation.lean) | [核验记录](LengthGrowth/Research/ControlFields/verification.json) |
 | 闭合读数与双侧受迫项 | [证明](LengthGrowth/Research/ClosureSystem/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/UniformClosing.lean) | [核验记录](LengthGrowth/Research/ClosureSystem/verification.json) |
