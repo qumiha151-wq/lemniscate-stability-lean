@@ -26,6 +26,10 @@ $$
 
 这保证重建过程中的物理惩罚系数是常数。还需处理原始自由流的输入和物理曲线的重建。
 
+## 接续证明
+
+[从等速自由流到频谱解](../FreeReference/README.zh.md)证明角度增量守恒，原有轨道给出频谱扰动的基准解。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.WindingRatesAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 522 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/WindingRatesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Winding` 中 102 个声明，其中 82 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
