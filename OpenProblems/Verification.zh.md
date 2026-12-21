@@ -86,18 +86,9 @@
 | 非零转数的低能流 | [长度极限与收敛速率](LengthGrowth/OneTurn/OneTurnFlow/Asymptotic.lean) · [光滑圆形极限](LengthGrowth/OneTurn/OneTurnFlow/RoundTheorem.lean) · [独立核验](LengthGrowth/OneTurn/README.zh.md) | 从任一满足 $U\le16\pi^2$ 的时刻起成立。等号时允许二重圆。 |
 | 两种极限形状 | [统一定理](LengthGrowth/Bernoulli/BernoulliFlow/TwoShapes.lean) · [证明与核验](LengthGrowth/Bernoulli/Orientation.zh.md) | 只需某一时刻 $U\le4\pi^2+74$。零转数下光滑收敛到固定双扭线，非零转数下光滑收敛到固定圆。两者都有精确长度系数。 |
 | 惯性矩与长度 | [等价判据](LengthGrowth/Bernoulli/BernoulliFlow/MomentGrowth.lean) · [双扭线比较公式与核验](LengthGrowth/Bernoulli/README.zh.md) | 适用于任意转数。由局部比较不等式推出的是充分条件，尚未据此确定整个吸引域。 |
-| 平稳弹性波 | [构造](Migration/Research/StationaryWave/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/StationaryWave.lean) | [核验记录](Migration/Research/StationaryWave/verification.json) |
-| 周期波的负指数 | [证明](Migration/Research/CellIndex/README.zh.md) · [定理](Migration/Migration/Carrier/CellIndex.lean) | [核验记录](Migration/Research/CellIndex/verification.json) |
-| 平稳波的四个雅可比场 | [证明](Migration/Research/JacobiModes/README.zh.md) · [定理](Migration/Migration/Carrier/PeriodicKernel.lean) | [核验记录](Migration/Research/JacobiModes/verification.json) |
-| 周期逆算子与平均矩阵 | [证明](Migration/Research/PeriodicInverse/README.zh.md) · [定理](Migration/Migration/Carrier/CellInverse.lean) | [核验记录](Migration/Research/PeriodicInverse/verification.json) |
-| 雅可比算子的定量谱隙 | [证明](Migration/Research/BlochGap/README.zh.md) · [定理](Migration/Migration/Carrier/SpectralGap.lean) | [核验记录](Migration/Research/BlochGap/verification.json) |
-| 唯一的负特征方向 | [证明](Migration/Research/GroundMode/README.zh.md) · [定理](Migration/Migration/Carrier/GroundState.lean) | [核验记录](Migration/Research/GroundMode/verification.json) |
-| 真实曲线的角宽变化 | [证明](Migration/Research/AngleSide/README.zh.md) · [定理](Migration/Migration/Carrier/WidthSide.lean) | [核验记录](Migration/Research/AngleSide/verification.json) |
-| 弯曲能量的二阶变化 | [证明](Migration/Research/GraphEnergy/README.zh.md) · [定理](Migration/Migration/Carrier/EnergySide.lean) | [核验记录](Migration/Research/GraphEnergy/verification.json) |
-| 角宽的能量屏障 | [证明](Migration/Research/EnergyBarrier/README.zh.md) · [定理](Migration/Migration/Carrier/Trapping.lean) | [核验记录](Migration/Research/EnergyBarrier/verification.json) |
-| 全周期耗散下界与拉直 | [证明](Migration/Research/Straightening/README.zh.md) · [定理](Migration/Migration/Carrier/StraightLimits.lean) | [核验记录](Migration/Research/Straightening/verification.json) |
-| 自由流的耗散与拉直 | [证明](Migration/Research/FrozenStress/README.zh.md) · [定理](Migration/Migration/Carrier/FreeStraightening.lean) | [核验记录](Migration/Research/FrozenStress/verification.json) |
-| 法向力的直接线性化 | [证明](Migration/Research/GraphLinearization/README.zh.md) · [定理](Migration/Migration/Carrier/GroundEvolution.lean) | [核验记录](Migration/Research/GraphLinearization/verification.json) |
+| 周期波、负特征函数与谱隙 | [完整表格](Migration/Research/Simple/WaveChecks.zh.md) · [负特征函数](Migration/Migration/Carrier/GroundState.lean) | [核验记录](Migration/Research/GroundMode/verification.json) |
+| 角宽屏障与给定全时流的拉直 | [扰动曲线](Migration/Migration/Carrier/GroundEvolution.lean) · [演化定理](Migration/Migration/Carrier/FreeStraightening.lean) | [核验记录](Migration/Research/GraphLinearization/verification.json) |
+| 相位区间的无自交判据 | [证明](Migration/Research/PhaseEmbedding/README.zh.md) · [定理](Migration/Migration/Carrier/StableEmbedding.lean) | [核验记录](Migration/Research/PhaseEmbedding/verification.json) |
 | 初始曲线简单的整体迁移 | [三阶位移](Migration/Migration/Drift/Theorem.lean) · [折返点估计](Migration/Migration/Density/Theorem.lean) · [位移界](Migration/Migration/Stress/Displacement.lean) | [自由流研究稿](Migration/Research/Simple/README.zh.md)与[正惩罚推广](PenalizedMigration/Research/Simple/README.zh.md)要求初始曲线无自交、相对间隔任意大。完整的非线性构造仍待核验。 |
 | 高应力极限 | [椭圆或直径](SolitonClassification/Research/Limits/README.zh.md) · [径向运动](SolitonClassification/Research/Radial/README.zh.md) | 已核验[直径拼接](SolitonClassification/Research/Chain/README.zh.md)、[时长、相位与能量求和](SolitonClassification/Research/Duration/README.zh.md)和[周期奇偶性与变差](SolitonClassification/Research/Cyclic/README.zh.md)。 |
 | 直径极限的实现 | [完整构造](SolitonClassification/Research/DiameterLimit/README.zh.md) · [主定理](SolitonClassification/Research/DiameterTheorem/README.zh.md) | 已核验两两不相似的转数一原始闭合纯膨胀解、全周期的零应力弧与非零回程、归一化长度和拐点比极限，以及渐近拐点比的最小性。 |

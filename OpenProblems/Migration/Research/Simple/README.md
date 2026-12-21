@@ -1,17 +1,17 @@
-# Cubic drift in closed elastic migration
+# Analytic migration from an embedded loop
 
 [中文导读](README.zh.md) · [Research draft](Simple.tex) · [Chinese typesetting source](Guide.zh.tex) · [Theorem list](../../Migration/Drift/Theorem.lean) · [Audit record](verification.json)
 
-The draft gives an analytic construction starting from an embedded loop with a projected gap arbitrarily large in units of initial length. Its main geometric conclusion remains under review. The Lean development below concerns the cubic mechanism and its optimal redistribution. The [distance and curvature estimates](../Stress/README.md) used in Section 7 have a separate proof from the geometric free flow equation.
+The draft gives an analytic construction starting from an embedded loop with a projected gap arbitrarily large in units of initial length. Its main geometric conclusion remains under review. Lean proofs cover the cubic mechanism, stationary cells and a geometric criterion for preserving simplicity. The [distance and curvature estimates](../Stress/README.md) used in Section 7 have a separate proof from the geometric free flow equation.
 
-## Checked statements
+## Cubic drift
 
 * [Cell.factor_two](../../Migration/Drift/Law.lean) proves $P_3=-2Q_3$ from the heat, biharmonic and density coefficient equations. It includes spatial integration by parts, the improper time integrals, differentiation and the trace at zero. The quantification is over all fields satisfying the displayed hypotheses in the Cell structure, without a frequency cutoff.
 * [Profile.realization](../../Migration/Drift/Profile.lean) constructs these fields for arbitrary finite sums of real modes with positive integer frequencies, independent phases and repeated frequencies permitted.
 * [Profile.Q_formula and Profile.sharp_range](../../Migration/Drift/Spectrum.lean) give the resonant triple formula and sharp phase bounds. The two-frequency example is computed exactly.
 * [Cell.best and Cell.unique](../../Migration/Drift/Redistribution.lean) prove that the unique optimal continuous zero-mean shift is half of the early coefficient times the difference between the mean envelope and its local value. The last lemma transfers uniform error estimates to a strict positive lower bound.
 
-## Reproduction
+## Reproducing the cubic calculation
 
 Run these commands inside the Migration project. The checkout pins Lean 4.33.1 and mathlib. For the standalone archive the same working directory contains the Lake files.
 
@@ -25,31 +25,22 @@ The [source checker](verify_sources.py) checks hashes, direct project imports, t
 
 Typeset the paper and the five-page guide with XeLaTeX, twice on each file. The guide uses Fandol fonts.
 
-## Stationary wave in Section 8
+## The stationary cell in Section 8
 
-A [regular change of phase](../StationaryWave/README.zh.md) constructs the carrier. [Lean](../../Migration/Carrier/StationaryWave.lean) verifies unit speed, the free stationary equation, injectivity, zero total turning and strict horizontal advance per period.
+The [complete index](WaveChecks.zh.md) links each theorem to its source and audit.
 
-The [periodic Jacobi form has index one](../CellIndex/README.zh.md). A direct square completion proves nonnegativity under one constraint, and the curvature itself gives a strictly negative trial field.
+| Topic | Result |
+| --- | --- |
+| [Carrier](../StationaryWave/README.zh.md) | A regular phase variable gives a unit-speed stationary wave with strictly increasing horizontal coordinate. |
+| [Jacobi equation](../JacobiModes/README.zh.md) | The first-order reduction identifies the kernel and gives a [periodic inverse](../PeriodicInverse/README.zh.md). |
+| [Spectrum](../BlochGap/README.zh.md) | Two period differences yield a uniform gap away from the trivial multiplier. [Index one](../CellIndex/README.zh.md) gives a unique normalized [negative eigenfunction](../GroundMode/README.zh.md) once its sign is specified. |
+| [Variation](../GraphEnergy/README.zh.md) | A normal perturbation lowers both [width](../AngleSide/README.zh.md) and bending energy. |
+| [Barrier](../EnergyBarrier/README.zh.md) | Subcritical cells stay narrow and a [global multiplier](../Straightening/README.zh.md) controls dissipation. |
+| [Straightening](../GraphLinearization/README.zh.md) | An existing global regular motion with the specified initial graph straightens under the [free normal law](../FrozenStress/README.zh.md). |
 
-The [Jacobi equation reduces to quadratures](../JacobiModes/README.zh.md). The four similarity fields exhaust its kernel on the line. Only translations are periodic.
+## Geometric consequences in Section 13
 
-The [periodic inverse](../PeriodicInverse/README.zh.md) gives the two solvability conditions, a unique orthogonal solution, and a gain of four derivatives in the cell variable.
-
-The [quantitative spectral gap](../BlochGap/README.zh.md) follows by taking two period differences. It bounds the modulus of every classical eigenvalue below by a constant times the squared distance of the multiplier from one, with a separate positive bound on the periodic translation complement.
-
-The [negative periodic eigenfunction](../GroundMode/README.zh.md) is obtained by maximizing the inverse Rayleigh quotient with a sign constraint. Index one forces uniform convergence and fixes the eigenfunction up to scale.
-
-The [first derivative of angular width](../AngleSide/README.zh.md) equals the jump of the derivative of the normal displacement at the two inflections. This selects the side of smaller width on the actual immersed graph.
-
-The [geometric bending Hessian](../GraphEnergy/README.zh.md) is the periodic Jacobi form. The oriented negative mode decreases both the energy and the angle width.
-
-The [stationary barrier](../EnergyBarrier/README.zh.md) holds for arbitrary positive speeds and is attained by the carrier. A subcritical path of fixed displacement stays uniformly below a half turn if its width is continuous and its energy stays below its initial bound.
-
-A [single multiplier over the full period](../Straightening/README.zh.md) gives the dissipation bound even with arbitrarily many curvature zeros, and yields quantitative straightening under the energy law.
-
-The [cell evolution theorem](../FrozenStress/README.zh.md) derives dissipation and all four limits from the normal velocity on a given global regular family, with arbitrary tangential velocity.
-
-The [geometric force linearizes to the same Jacobi operator](../GraphLinearization/README.zh.md). Matching just the initial positions of a parameterized graph suffices to apply the straightening criterion to a given global motion.
+The [uniform embedding criterion](../PhaseEmbedding/README.zh.md) gives a positive chord ratio on the full phase interval from the position and slope estimates.
 
 ## Scope
 
