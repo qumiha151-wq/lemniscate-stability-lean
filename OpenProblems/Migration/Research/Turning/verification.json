@@ -1,0 +1,99 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 163,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.SecantAverage",
+      "source_sha256": "146370a6814a7ae0be8107bbbd1e192e0299520106d92c19bc8aad908b7dd9de",
+      "direct_project_imports": {
+        "Migration.Carrier.FreeFromSlices": "26e115f15b01c7132c99d26766963861c6ee12b0eda7d78ebe2a94c5aa79d2e5"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.meanT_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.meanT_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.meanT_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "498ab97f17836e8ac16d304b8cc17bcf5cb576a9d9dbf89442389e800ce1f148",
+      "seconds": 15.22
+    },
+    {
+      "module": "Migration.Carrier.SecantField",
+      "source_sha256": "708a42f00c1d68093195d65d400df73c0600b253d90de5615ff42e3e283de044",
+      "direct_project_imports": {
+        "Migration.Carrier.SecantAverage": "498ab97f17836e8ac16d304b8cc17bcf5cb576a9d9dbf89442389e800ce1f148"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.secant_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.flip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.secant_end' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a5f8a26adac33900cd918fa2908fd2147304e802d64c810ace207aee33d8eeb9",
+      "seconds": 13.91
+    },
+    {
+      "module": "Migration.Carrier.SecantRegular",
+      "source_sha256": "d4c3b4e1436559e5a727601cce53e302ceb7c657ac8125876523a8b89268e5c6",
+      "direct_project_imports": {
+        "Migration.Carrier.SecantField": "a5f8a26adac33900cd918fa2908fd2147304e802d64c810ace207aee33d8eeb9"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.secant_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.secant_ne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.supporting_point' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e4317099e4f6c2e82101b8f5daa6e7098d57f43729ec92eece98b53998ac0f88",
+      "seconds": 13.3
+    },
+    {
+      "module": "Migration.Carrier.SupportedSecant",
+      "source_sha256": "edea21d9adf7b29265af6e5e28b7abc1769886aee324fc4b5efad5794f341e0f",
+      "direct_project_imports": {
+        "Migration.Carrier.SecantRegular": "e4317099e4f6c2e82101b8f5daa6e7098d57f43729ec92eece98b53998ac0f88"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.single_chart' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.half_turn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5d789e69b3a2fb5fb29efd2f8e80ac12dc2a99f7eafd741feb77acc05598c257",
+      "seconds": 13.3
+    },
+    {
+      "module": "Migration.Carrier.GlobalArgument",
+      "source_sha256": "7aaf4c500f55a88dafc6dc273b9ae89a6d347e8345e60ff920b07e73584c8cde",
+      "direct_project_imports": {
+        "Migration.Carrier.SupportedSecant": "5d789e69b3a2fb5fb29efd2f8e80ac12dc2a99f7eafd741feb77acc05598c257"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.real_argument' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.lift_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d480a844d732b49a3f45b7ebae48924255d220d42025ed40d4e3546cec0760ae",
+      "seconds": 13.38
+    },
+    {
+      "module": "Migration.Carrier.SecantLift",
+      "source_sha256": "02c4c622ec7a533c11214591ef60348c0bdf767628ac3cfebf1fd28ef65cb70c",
+      "direct_project_imports": {
+        "Migration.Carrier.GlobalArgument": "d480a844d732b49a3f45b7ebae48924255d220d42025ed40d4e3546cec0760ae"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.secant_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.Lift.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d8956d8882183a7d1e0cfaf687c9f30e0fc1998082efa4d82dd4683b6a9605dd",
+      "seconds": 13.67
+    },
+    {
+      "module": "Migration.Carrier.SecantTurn",
+      "source_sha256": "e517bd41aee58970ed95cf4616b1f25e25dcfc6d59f60d17f9a51c9f9e0e29f4",
+      "direct_project_imports": {
+        "Migration.Carrier.SecantLift": "d8956d8882183a7d1e0cfaf687c9f30e0fc1998082efa4d82dd4683b6a9605dd"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.Lift.support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.Lift.double' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f5094733acae0444f9cf6a6f70e26e8921807bc33caa6f4485c083b00b4c4241",
+      "seconds": 14.23
+    },
+    {
+      "module": "Migration.Carrier.TurningTheorem",
+      "source_sha256": "e2bd4689e0745cb87cca51db68fdb3f4059634b7bc63f8391481801b1427de01",
+      "direct_project_imports": {
+        "Migration.Carrier.SecantTurn": "f5094733acae0444f9cf6a6f70e26e8921807bc33caa6f4485c083b00b4c4241"
+      },
+      "log": "'MigrationGeometry.Carrier.Degree.Turns.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.turning' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Degree.unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f84a9046f78e21077573f759bd324515c61b2884479a3a9350ae4a0f4911a1d2",
+      "seconds": 14.39
+    },
+    {
+      "module": "Migration.Carrier.TurningAudit",
+      "source_sha256": "f467c5c73e436cf0de910a05cae9d4a14b88e7e9d8f4de0562bf2581e1d5685a",
+      "direct_project_imports": {
+        "Migration.Carrier.TurningTheorem": "f84a9046f78e21077573f759bd324515c61b2884479a3a9350ae4a0f4911a1d2"
+      },
+      "log": "Checked 42 declarations including 33 theorems in MigrationGeometry.Carrier.Degree.",
+      "olean_sha256": "3bacba0c4e6d6f4d1e1d5bda2e7836b47aefae79a3cf69c499621163364c55d9",
+      "seconds": 14.05
+    }
+  ],
+  "exit_code": 0
+}

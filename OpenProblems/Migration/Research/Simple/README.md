@@ -50,6 +50,8 @@ A [smooth restart](../SmoothRestart/README.zh.md) preserves the same line and te
 
 [Free-flow rescaling](../FreeScaling/README.zh.md) preserves the actual normal law and fixes any positive initial length once a strict example is available.
 
+The [turning tangent theorem](../Turning/README.zh.md) gives rotation number 1 or −1 for every regular simple closed C¹ curve.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
