@@ -17,6 +17,10 @@ $$
 
 这一公式可以将两侧的读数相加。取权重为整段归一化坐标的余弦乘其有向雅可比，就能同时处理中心位置和两端长度的变化。
 
+## 接续证明
+
+[统一坐标的余弦权重](../CosineGrid/README.zh.md)把权重的时间导数写成空间导数。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.ArmMomentsAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1085 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/ArmMomentsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3205 个声明，其中 2240 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
