@@ -172,7 +172,7 @@ $$
              C L_0^2(M_1+M_2)\|(\Delta u,\Delta a)\|_{X\times Z^2}
                         \qquad(M_i\le1).
 $$
-The [independent terms](../StaticInputs/README.zh.md) have norm $C e^{-\sigma L_0}$ by (3), (5) and $\eta<\sigma\omega/2$. The same contraction on the ball of radius $e^{-\sigma L_0/2}$ as in Section 7 of the closed-flow proof gives a solution of (7), hence (1), on the entire positive time half-line, with
+The [independent terms](../StaticInputs/README.zh.md) have norm $C e^{-\sigma L_0}$ by (3), (5) and $\eta<\sigma\omega/2$. The [contraction for all three equations](../EquationSeven/README.zh.md) on the ball of radius $e^{-\sigma L_0/2}$ as in Section 7 of the closed-flow proof gives a solution of (7), hence (1), on the entire positive time half-line, with
 $$
                     l_\epsilon=L_\epsilon+O(1).                       \tag{8}
 $$

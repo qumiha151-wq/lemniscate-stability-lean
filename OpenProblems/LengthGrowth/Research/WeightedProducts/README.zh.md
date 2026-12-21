@@ -18,6 +18,10 @@ $$
 
 [单个乘积](../../LengthGrowth/TwoEnds/JetDifferences.lean)中，令 $m=\sqrt R\,r$，系数至多 $O(Rm)$，导数的差至多 $O(\sqrt R\|x-y\|)$。两项由此都得到 $O(R^2 r\|x-y\|)$。[`Gain.add`](../../LengthGrowth/TwoEnds/ControlLoads.lean) 将它们相加并保留实值性和零输入性质。
 
+## 接续证明
+
+[式 (7) 的完整固定点](../EquationSeven/README.zh.md)加入中心项并同时满足三行方程。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.WeightedProductsAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1050 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/WeightedProductsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2914 个声明，其中 2042 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
