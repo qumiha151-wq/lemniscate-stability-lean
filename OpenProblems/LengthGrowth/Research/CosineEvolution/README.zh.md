@@ -27,6 +27,10 @@ $$
 
 最后，时间弱导数等于一个连续函数，故余弦读数在正时间处可逐点求导。整个推导不需要对随时间变化的逆坐标求四阶导数。
 
+## 接续证明
+
+[整段曲率的余弦系数方程](../NeumannModes/README.zh.md)在同一个单位区间上分离四阶衰减与两个低阶源项。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.CosineEvolutionAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1102 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/CosineEvolutionAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3436 个声明，其中 2381 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
