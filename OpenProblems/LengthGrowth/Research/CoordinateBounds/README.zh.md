@@ -29,6 +29,10 @@ $$
 
 [`eventual_strip`](../../LengthGrowth/TwoEnds/MovingStrip.lean) 给出所需的小量条件。[`Strip.jacobian`](../../LengthGrowth/TwoEnds/MovingStrip.lean) 据此排除坐标退化。
 
+## 接续证明
+
+[原函数余项的时间衰减](../PrimitiveBoundsTime/README.zh.md)分别估计中心项和端点速度。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.CoordinateBoundsAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1019 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/CoordinateBoundsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2634 个声明，其中 1827 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
