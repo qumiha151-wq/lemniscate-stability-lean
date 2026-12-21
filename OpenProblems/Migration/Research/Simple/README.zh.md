@@ -25,6 +25,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | [角宽屏障与平稳波取等](../EnergyBarrier/README.zh.md) | 对任意正速度参数证明屏障不等式，并控制低于阈值的演化。 |
 | [耗散下界与拉直](../Straightening/README.zh.md) | 一个全周期乘子给出耗散常数，并在耗散律下推出指数衰减与切向量一致收敛。 |
 | [法向速度方程推出拉直](../FrozenStress/README.zh.md) | 固定参考时刻的应力推导第一变分，在给定全时流上证明四个极限。 |
+| [法向力线性化和真实初值](../GraphLinearization/README.zh.md) | 对实际法向力求导得到 $J$，再把负特征扰动的坐标直接代入拉直判据。 |
 
 ## 为什么会保留一半
 

@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 107,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.GraphCoefficients",
+      "source_sha256": "e29248d2bf9d219dd500551ecffddc002956525a65860539eb64a30f6ac7d32d",
+      "direct_project_imports": {
+        "Migration.Carrier.FreeStraightening": "bfbeeb404eab9c3d67b4af29413bb96b9619f2d12a19021c507b3facec0d8871"
+      },
+      "log": "'MigrationGeometry.Carrier.Jet.axx_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Jet.det2x_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "701b187d3230083b878b2fdd961039fa781e6a2d963aac16e4771f84982e0e73",
+      "seconds": 13.55
+    },
+    {
+      "module": "Migration.Carrier.GraphNumerators",
+      "source_sha256": "3f981d3a07112fdf346a71654e2a20e207a4f19e73a3c30e64adf5b003bedfe0",
+      "direct_project_imports": {
+        "Migration.Carrier.GraphCoefficients": "701b187d3230083b878b2fdd961039fa781e6a2d963aac16e4771f84982e0e73"
+      },
+      "log": "'MigrationGeometry.Carrier.Jet.metric_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Jet.detX_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "16943ec8d07d7700215f163d89c1eb98deb3c613f6e6c7d0417e39fbcd05b8ff",
+      "seconds": 13.42
+    },
+    {
+      "module": "Migration.Carrier.GraphForce",
+      "source_sha256": "2e51055430316ddb210518d95f708a8e205698a0ecf065b78d45d0e5bb199059",
+      "direct_project_imports": {
+        "Migration.Carrier.GraphNumerators": "16943ec8d07d7700215f163d89c1eb98deb3c613f6e6c7d0417e39fbcd05b8ff"
+      },
+      "log": "'MigrationGeometry.Carrier.Jet.K_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Jet.P_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d80d698e6ca87957e7fa12a87f94b787a247ce02cdc951198ea90c18e2952df4",
+      "seconds": 13.58
+    },
+    {
+      "module": "Migration.Carrier.ForceBase",
+      "source_sha256": "febc654db8c7f4e1231bb8ec1070038da044656b73fbfb3b8919a1e0cf907d72",
+      "direct_project_imports": {
+        "Migration.Carrier.GraphForce": "d80d698e6ca87957e7fa12a87f94b787a247ce02cdc951198ea90c18e2952df4"
+      },
+      "log": "'MigrationGeometry.Carrier.Jet.detXX_zero_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "977a3ae5891d94a5ce6f8cfd45c078b349bc43e8aa00e053cf99c5c2ac8fa84d",
+      "seconds": 13.3
+    },
+    {
+      "module": "Migration.Carrier.ForceDerivative",
+      "source_sha256": "0337b20ac2718bc7774e3ebcc79f19646d9081e2b93868b436c446520ac301c9",
+      "direct_project_imports": {
+        "Migration.Carrier.ForceBase": "977a3ae5891d94a5ce6f8cfd45c078b349bc43e8aa00e053cf99c5c2ac8fa84d"
+      },
+      "log": "'MigrationGeometry.Carrier.Jet.K_zero_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Jet.P_zero_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Jet.force_zero_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f9574c6a7d1648ccf2a3eba2a328d9f8aea252d2237efdd758e20c53d3e9be5d",
+      "seconds": 13.7
+    },
+    {
+      "module": "Migration.Carrier.GraphSlice",
+      "source_sha256": "408f2c048d1ca8930a16b494117610eb3fd11593f023d3c2178c55614a01a82d",
+      "direct_project_imports": {
+        "Migration.Carrier.ForceDerivative": "f9574c6a7d1648ccf2a3eba2a328d9f8aea252d2237efdd758e20c53d3e9be5d"
+      },
+      "log": "'MigrationGeometry.Carrier.Jet.force_cont' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d6f412510d54e98a020dce4d6464421742b371cd1d939a04e46d0b45c0b935e4",
+      "seconds": 12.97
+    },
+    {
+      "module": "Migration.Carrier.GraphTrack",
+      "source_sha256": "66ce76b108a124b44ddd5d887274d6ef28195c84e539880a4e200d25c1f09ca9",
+      "direct_project_imports": {
+        "Migration.Carrier.GraphSlice": "d6f412510d54e98a020dce4d6464421742b371cd1d939a04e46d0b45c0b935e4"
+      },
+      "log": "'MigrationGeometry.Carrier.Jet.track' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Jet.slice_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Jet.graph_subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e3f0ccfd3c61b79a8840fdd7a5f734f3bf25b7bf2117d5e485a168487765a659",
+      "seconds": 13.16
+    },
+    {
+      "module": "Migration.Carrier.TraceInvariants",
+      "source_sha256": "a8343227b9b8d05069c92c837a29194a771700d610580029e91c2d5a90de9661",
+      "direct_project_imports": {
+        "Migration.Carrier.GraphTrack": "e3f0ccfd3c61b79a8840fdd7a5f734f3bf25b7bf2117d5e485a168487765a659"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.Track.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a8289a6cb65b2af36f2a22fa8277010fa0e91ce5ac058981f8e009aaf94770d3",
+      "seconds": 13.7
+    },
+    {
+      "module": "Migration.Carrier.GroundEvolution",
+      "source_sha256": "ae76630a4028167e1b8b234ee90bf2838c0acf8f09635fcbac00c6a46475c545",
+      "direct_project_imports": {
+        "Migration.Carrier.TraceInvariants": "a8289a6cb65b2af36f2a22fa8277010fa0e91ce5ac058981f8e009aaf94770d3"
+      },
+      "log": "'MigrationGeometry.Carrier.Jet.ground_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d419c4f6fec0f908de0cbb7df4607dfe6fb52704b7f23be5d9265de4dd746ad7",
+      "seconds": 13.09
+    },
+    {
+      "module": "Migration.Carrier.GraphLinearizationAudit",
+      "source_sha256": "067463e2bb2ab7f075946d7e0c737a39c7701ddaa30254e5d51cda7b006c5e39",
+      "direct_project_imports": {
+        "Migration.Carrier.GroundEvolution": "d419c4f6fec0f908de0cbb7df4607dfe6fb52704b7f23be5d9265de4dd746ad7"
+      },
+      "log": "Checked 1176 declarations including 906 theorems in MigrationGeometry.Carrier.",
+      "olean_sha256": "4e6d74bb5c234f46a5e083eb59a550cc663c457b5feb8e45baa5a80925608684",
+      "seconds": 13.45
+    }
+  ],
+  "exit_code": 0
+}

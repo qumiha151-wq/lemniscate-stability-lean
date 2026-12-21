@@ -49,6 +49,8 @@ A [single multiplier over the full period](../Straightening/README.zh.md) gives 
 
 The [cell evolution theorem](../FrozenStress/README.zh.md) derives dissipation and all four limits from the normal velocity on a given global regular family, with arbitrary tangential velocity.
 
+The [geometric force linearizes to the same Jacobi operator](../GraphLinearization/README.zh.md). Matching just the initial positions of a parameterized graph suffices to apply the straightening criterion to a given global motion.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

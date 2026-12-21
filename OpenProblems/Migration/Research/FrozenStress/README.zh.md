@@ -30,6 +30,10 @@ $$
 
 切向速度任意。取 $N\cdot\gamma_t=-F$ 即得 $E'=-\int F^2\,ds$。[角宽和能量的连续性](../../Migration/Carrier/SliceObservables.lean)覆盖零时刻，因此可以直接应用[屏障](../EnergyBarrier/README.zh.md)和[衰减估计](../Straightening/README.zh.md)。
 
+## 接续证明
+
+[法向力的直接线性化](../GraphLinearization/README.zh.md)将实际图的法向力、负特征方向与给定全时流的拉直接到一起。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.FrozenStressAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 98 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/FrozenStressAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 1072 个声明，其中 818 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
