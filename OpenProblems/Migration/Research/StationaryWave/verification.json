@@ -1,0 +1,87 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 8,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.WaveClock",
+      "source_sha256": "3a7b7a15370b0fe491024f924ccc52b5bbeac978549c64ebbc8c559a0532f655",
+      "direct_project_imports": {},
+      "log": "'MigrationGeometry.Carrier.gear_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.clock_onto' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3eaab1a05ff5a8a288be2217ee89980fa45b63864e895d9b2ddec8f2bccb1f97",
+      "seconds": 14.97
+    },
+    {
+      "module": "Migration.Carrier.WavePhase",
+      "source_sha256": "f516aaa3e9fe5fc3d4aff95bf2f954f862420cf03edbe6b0a8fd87f65b10e4e3",
+      "direct_project_imports": {
+        "Migration.Carrier.WaveClock": "3eaab1a05ff5a8a288be2217ee89980fa45b63864e895d9b2ddec8f2bccb1f97"
+      },
+      "log": "'MigrationGeometry.Carrier.phase_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.phase_d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f214b61341b131e5d7a76afb680012cd97a62f5ca62ab6581eaaa314a1138a96",
+      "seconds": 13.05
+    },
+    {
+      "module": "Migration.Carrier.WaveCurvature",
+      "source_sha256": "cb45b37955d6e36eba5065dd35a6824a8ee0067c53b2c795e4b0c42a100a0216",
+      "direct_project_imports": {
+        "Migration.Carrier.WavePhase": "f214b61341b131e5d7a76afb680012cd97a62f5ca62ab6581eaaa314a1138a96"
+      },
+      "log": "'MigrationGeometry.Carrier.k_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.p_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.stress_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.k_first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.k_second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dc46f102cf4a397c5205298c2804950df4e3ef0dff1f6c920e283418474902a8",
+      "seconds": 14.23
+    },
+    {
+      "module": "Migration.Carrier.WaveTangent",
+      "source_sha256": "66345863b6c81bcbb9dbc3c6419669b142c96682b8ccefd9f34180b6fdaa5520",
+      "direct_project_imports": {
+        "Migration.Carrier.WaveCurvature": "dc46f102cf4a397c5205298c2804950df4e3ef0dff1f6c920e283418474902a8"
+      },
+      "log": "'MigrationGeometry.Carrier.k_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.p_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.tangent_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.constant_stress' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "9026d5dd281596543d0abd92c8dd531f939f9349e841d58bacb93bcbb81c69c0",
+      "seconds": 14.73
+    },
+    {
+      "module": "Migration.Carrier.WaveAdvance",
+      "source_sha256": "e005bd556716f9b76c55ff7bdf40629fda47045edd7c234886e383da10714a84",
+      "direct_project_imports": {
+        "Migration.Carrier.WaveTangent": "9026d5dd281596543d0abd92c8dd531f939f9349e841d58bacb93bcbb81c69c0"
+      },
+      "log": "'MigrationGeometry.Carrier.X_strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.X_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.drift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ab42ee10b9b4d3f6c361d37033d18838942c83e4e31ae9895a4b63cb1603fc8b",
+      "seconds": 14.06
+    },
+    {
+      "module": "Migration.Carrier.WaveHeading",
+      "source_sha256": "59a7f351423cf709be409e6bca1a9fa3a59a35be0196ded4f7fb54a9da7869bf",
+      "direct_project_imports": {
+        "Migration.Carrier.WaveAdvance": "ab42ee10b9b4d3f6c361d37033d18838942c83e4e31ae9895a4b63cb1603fc8b"
+      },
+      "log": "'MigrationGeometry.Carrier.heading_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.heading_cos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.heading_sin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.heading_period' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3970a72db91dd8b79708f86741d8a21ce4435cbc6d9054925667026a8e00977c",
+      "seconds": 14.12
+    },
+    {
+      "module": "Migration.Carrier.StationaryWave",
+      "source_sha256": "0b75ee35c434cc6b04d1d570e51f1f7fe4c5e0ffe86e18b2213865bd631bcf34",
+      "direct_project_imports": {
+        "Migration.Carrier.WaveHeading": "3970a72db91dd8b79708f86741d8a21ce4435cbc6d9054925667026a8e00977c"
+      },
+      "log": "'MigrationGeometry.Carrier.wave_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.T_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.wave_advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.wave_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5b430a36d706e0ad96a86397df83602a78a08eb9b711fe210b6defc2ad7aba6c",
+      "seconds": 14.84
+    },
+    {
+      "module": "Migration.Carrier.StationaryWaveAudit",
+      "source_sha256": "023046c1c8c0308316814df2af8d7b0baade4d7ee3cf0bb13164e381cc4f93be",
+      "direct_project_imports": {
+        "Migration.Carrier.StationaryWave": "5b430a36d706e0ad96a86397df83602a78a08eb9b711fe210b6defc2ad7aba6c"
+      },
+      "log": "Checked 151 declarations including 132 theorems in MigrationGeometry.Carrier.",
+      "olean_sha256": "0cce7605bc2f3a86522f122355ba3581a396eed83c5ee1692b854a062a9114f2",
+      "seconds": 14.8
+    }
+  ],
+  "exit_code": 0
+}

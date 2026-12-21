@@ -267,6 +267,7 @@
 
 | 主题 | 资料 |
 | --- | --- |
+| 平稳波的显式构造 | [无奇性换元](Migration/Research/StationaryWave/README.zh.md) · [曲线定理](Migration/Migration/Carrier/StationaryWave.lean) |
 | 三阶位移与高度分配 | [中文导读](Migration/Research/Simple/README.zh.md) · [解析研究稿](Migration/Research/Simple/Simple.tex) · [Lean 定理](Migration/Migration/Drift/Theorem.lean) · [长度惩罚问题](PenalizedMigration/Research/Simple/README.zh.md) |
 | 折返点与对数损失 | [中文导读](Migration/Research/Density/README.zh.md) · [英文证明](Migration/Research/Density/Density.tex) · [Lean 主定理](Migration/Migration/Density/Theorem.lean) |
 | 薄椭圆的法向模式 | [中文导读](Migration/Research/Focus/README.zh.md) · [解析证明](Migration/Research/Focus/Focus.tex) · [平面模式分类](Migration/Migration/Focus/Theorem.lean) |

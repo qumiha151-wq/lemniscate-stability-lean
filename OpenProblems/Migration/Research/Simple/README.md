@@ -25,6 +25,10 @@ The [source checker](verify_sources.py) checks hashes, direct project imports, t
 
 Typeset the paper and the five-page guide with XeLaTeX, twice on each file. The guide uses Fandol fonts.
 
+## Stationary wave in Section 8
+
+A [regular change of phase](../StationaryWave/README.zh.md) constructs the carrier. [Lean](../../Migration/Carrier/StationaryWave.lean) verifies unit speed, the free stationary equation, injectivity, zero total turning and strict horizontal advance per period.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

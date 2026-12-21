@@ -8,6 +8,10 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 
 **验证范围。** 这是供审查的解析研究稿。新做的 Lean 验证覆盖第 6 节的三阶公式及最优分配。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。第 7 节使用的[曲率和距离定理](../Stress/README.zh.md)已从光滑闭曲线的速度方程证明。它们只用初始曲线上的带权积分，就能在满足判据时排除两端的急弯碰到指定位置。完整构造还需把各步估计应用于同一条非线性闭曲线流。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
 
+## 平稳波与后续步骤
+
+[第 8 节的平稳波](../StationaryWave/README.zh.md)由一个正则相位变量直接构造。单位速、平稳方程、无自交、每周期严格正的水平位移都已在 Lean 中证明。
+
 ## 为什么会保留一半
 
 把第一段辅助运动和第二段普通松弛的平均高度变化按波形振幅展开，记三阶系数为 $P_3,Q_3$。在周期性、衰减和光滑性条件下，
