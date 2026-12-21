@@ -32,6 +32,10 @@ $$
 
 左臂的 $Z_u$ 为负，正好给向外读取的曲率补上方向符号。
 
+## 接续证明
+
+[余弦读数的演化方程](../CosineEvolution/README.zh.md)消去高阶空间导数和中心边界项。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.CosineGridAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1092 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/CosineGridAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3352 个声明，其中 2314 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
