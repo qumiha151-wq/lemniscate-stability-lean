@@ -64,6 +64,8 @@ The [closed approximate trajectories](../LongApproximation/README.zh.md) have un
 
 The [translation projection](../TranslationProjection/README.zh.md) identifies the mean stress and the first variation of the leading term for the vector correction.
 
+The [frozen normal variation](../FrozenVariation/README.zh.md) recovers the same Jacobi operator as the spectral argument.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

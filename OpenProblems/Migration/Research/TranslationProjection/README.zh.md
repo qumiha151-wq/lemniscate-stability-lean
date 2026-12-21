@@ -51,6 +51,10 @@ $$
 
 这一步计算一阶项的变化。[先投影再求导](../../Migration/Carrier/HeadVariation.lean)也得到同一结果。完整算子尚需控制其余项，尤其是试探函数的高频导数。
 
+## 接续证明
+
+[冻结波的法向线性化](../FrozenVariation/README.zh.md)把原始几何方程的导数与已核验的谱算子相连。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TranslationProjectionAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 79 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TranslationProjectionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 547 个声明，其中 414 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

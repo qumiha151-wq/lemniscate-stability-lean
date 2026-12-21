@@ -36,6 +36,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | [第一修正的光滑误差界](../SmoothRemainder/README.zh.md) | 固定步长后，所有相位和慢时间导数都保留二次因子。 |
 | [长时间闭合近似解](../LongApproximation/README.zh.md) | 物理时间长达常数乘以 $n^2$，速度有正下界，实际法向误差各阶空间导数均为 $O(n^{-2})$。 |
 | [平移投影与慢方程的线性化](../TranslationProjection/README.zh.md) | 直接计算平均应力和线性化的两个相反主方向。 |
+| [冻结波的法向线性化](../FrozenVariation/README.zh.md) | 从实际法向图求导，精确还原第 8 节的雅可比算子。 |
 
 ## 由微观估计到闭曲线几何
 
