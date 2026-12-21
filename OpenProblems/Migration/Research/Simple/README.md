@@ -46,6 +46,8 @@ The [macroscopic length and energy limits](../InitialScaling/README.zh.md) follo
 
 The [directional gap criterion](../GapTransfer/README.zh.md) transfers a strict limiting inequality to one common line for all large frequencies. Only the initial side needs a derivative estimate.
 
+A [smooth restart](../SmoothRestart/README.zh.md) preserves the same line and terminal slice. Choosing the restart time separately at each frequency preserves the exact quadratic energy coefficient.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

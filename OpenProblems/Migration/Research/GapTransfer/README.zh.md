@@ -40,6 +40,10 @@ $$
 
 这些定理完成从两端估计到间隔的推导。要用于解析稿的主定理，还需为同一条弹性流建立这两端的估计。
 
+## 接续证明
+
+[光滑重启与精确极限](../SmoothRestart/README.zh.md)保持同一观测时刻、分隔线和能量增长系数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.GapTransferAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 133 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/GapTransferAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 1409 个声明，其中 1080 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
