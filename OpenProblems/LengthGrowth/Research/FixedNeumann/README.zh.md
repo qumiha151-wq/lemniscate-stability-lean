@@ -23,6 +23,10 @@ $$
 
 [单臂原函数](../../LengthGrowth/TwoEnds/ArmIntegral.lean)先分别在两侧成立。[拼接积分](../../LengthGrowth/TwoEnds/JoinedIntegral.lean)保留中心锚点，再将积分下限改到左端。[整体斜率和端点条件](../../LengthGrowth/TwoEnds/WholeSlope.lean)及[总长与输运公式](../../LengthGrowth/TwoEnds/WholePrimitive.lean)消去中心位置。到这一步，正则性证明只需处理固定区间系统。
 
+## 接续证明
+
+[全部空间阶数](../NeumannSmoothing/README.zh.md)由一阶曲率控制逐次推出任意阶正时间空间正则性。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.FixedNeumannAudit`。本组 6 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1116 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/FixedNeumannAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3593 个声明，其中 2479 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
