@@ -1,0 +1,100 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 133,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.DirectionalGap",
+      "source_sha256": "4f236e3fd34d3e4158a4c1885debc4e21871d33501944dc8e84bb70c8f869c15",
+      "direct_project_imports": {
+        "Migration.Carrier.DerivativeErrors": "af87e8c0d452bbceb81fbc1632dc9084e8cfd8f3566818a2b215d747ecc4466c"
+      },
+      "log": "'MigrationGeometry.Carrier.Gap.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "391bdde88677d1c8bfa100daa52914ad4acc206206460d48d14a3c12a741f854",
+      "seconds": 13.76
+    },
+    {
+      "module": "Migration.Carrier.ImageError",
+      "source_sha256": "f72baa6fb6c1f0daf061ca2a7e679062ffe3a1c8af564586de563778922a1c4c",
+      "direct_project_imports": {
+        "Migration.Carrier.DirectionalGap": "391bdde88677d1c8bfa100daa52914ad4acc206206460d48d14a3c12a741f854"
+      },
+      "log": "'MigrationGeometry.Carrier.Gap.loss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6cb0ad96dc1c4b06138b0338bcaadd207c35bc7700b60895be2580eb6ff9e682",
+      "seconds": 13.28
+    },
+    {
+      "module": "Migration.Carrier.EmbeddedPeriod",
+      "source_sha256": "d99a3d5d68d2638428b63d513a71a72f5ddc730060ea9b30de299c42119680c5",
+      "direct_project_imports": {
+        "Migration.Carrier.ImageError": "6cb0ad96dc1c4b06138b0338bcaadd207c35bc7700b60895be2580eb6ff9e682",
+        "Migration.Carrier.StableEmbedding": "0f52136b49168af8281652d6961e3154f638da462e5e4bc28e087d10f9ae6e62"
+      },
+      "log": "'MigrationGeometry.Carrier.Gap.Embedded.simple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Gap.Embedded.length_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Gap.Embedded.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "17a1235e6e5157c9678b260ac8410454384f09867313326f86faffc03c6a4ffa",
+      "seconds": 13.69
+    },
+    {
+      "module": "Migration.Carrier.NormalizedFit",
+      "source_sha256": "6796112fb1e98c892d596eb4097817663872cc73596fd2e25c48d2f676def30a",
+      "direct_project_imports": {
+        "Migration.Carrier.EmbeddedPeriod": "17a1235e6e5157c9678b260ac8410454384f09867313326f86faffc03c6a4ffa"
+      },
+      "log": "'MigrationGeometry.Carrier.Gap.fit_near' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Gap.fit_embedded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3803dc6cb1dacf6543dd5c37014eac9612ffa228a4fd57356b22ab2001c41c1a",
+      "seconds": 13.89
+    },
+    {
+      "module": "Migration.Carrier.PreparedStart",
+      "source_sha256": "406625f354febd3bc50ca7cd832dc383cd6ae8e889ba82681a0876b03f425bcd",
+      "direct_project_imports": {
+        "Migration.Carrier.NormalizedFit": "3803dc6cb1dacf6543dd5c37014eac9612ffa228a4fd57356b22ab2001c41c1a"
+      },
+      "log": "'MigrationGeometry.Carrier.Gap.Start.embedded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Gap.Start.length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Gap.Start.near' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2a246c93b1c70baf94457e2ad68f153c7cff52bd11de18be43ce5e11a21607d2",
+      "seconds": 13.36
+    },
+    {
+      "module": "Migration.Carrier.SeparatingLine",
+      "source_sha256": "17abb2911d97b73076b11d7936c9a3514e879ce9740f8ae1d8bb29fd7547814d",
+      "direct_project_imports": {
+        "Migration.Carrier.PreparedStart": "2a246c93b1c70baf94457e2ad68f153c7cff52bd11de18be43ce5e11a21607d2"
+      },
+      "log": "'MigrationGeometry.Carrier.Gap.embedded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Gap.Window.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Gap.Window.all' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f4aceee1a44b33789d92e6bb876db3938e69b3c10a54651e163ae67f8cb5e6b8",
+      "seconds": 13.3
+    },
+    {
+      "module": "Migration.Carrier.LimitMargin",
+      "source_sha256": "075afcd1c3958b00fafb581ee0acdddebf944c4d28a3ed49e0b027faac9b9c91",
+      "direct_project_imports": {
+        "Migration.Carrier.SeparatingLine": "f4aceee1a44b33789d92e6bb876db3938e69b3c10a54651e163ae67f8cb5e6b8"
+      },
+      "log": "'MigrationGeometry.Carrier.Gap.Start.margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Gap.Start.events' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "14062558ea43ded132edd0d4a9580ca46b7710fa12049d9d08620b4d142aaa4b",
+      "seconds": 13.72
+    },
+    {
+      "module": "Migration.Carrier.HeightSeparation",
+      "source_sha256": "83743cfd025249ea9b2e21d06805456e50433cfc278104d67fda96998d3359c1",
+      "direct_project_imports": {
+        "Migration.Carrier.LimitMargin": "14062558ea43ded132edd0d4a9580ca46b7710fa12049d9d08620b4d142aaa4b"
+      },
+      "log": "'MigrationGeometry.Carrier.Gap.height_separation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c508174f720f43f1bce3b0bd3fb79ed321933e15bb3a0ac21aea2adcf820e17d",
+      "seconds": 13.72
+    },
+    {
+      "module": "Migration.Carrier.GapTransferAudit",
+      "source_sha256": "ec2080a47b8cda89716d2458225f4a536ddbb56def43fde634a512659b239244",
+      "direct_project_imports": {
+        "Migration.Carrier.HeightSeparation": "c508174f720f43f1bce3b0bd3fb79ed321933e15bb3a0ac21aea2adcf820e17d"
+      },
+      "log": "Checked 1409 declarations including 1080 theorems in MigrationGeometry.Carrier.",
+      "olean_sha256": "ac0a4a132ec8c7fe2342d9c951bccd998150ac19cea6a7fe0552705783280899",
+      "seconds": 13.49
+    }
+  ],
+  "exit_code": 0
+}

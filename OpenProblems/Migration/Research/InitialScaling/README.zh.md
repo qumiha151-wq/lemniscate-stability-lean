@@ -35,6 +35,10 @@ $$
 
 [平均公式](../../Migration/Carrier/CellMean.lean)适用于任意连续的慢权重和连续的周期快变量。把区间分成 $n$ 个等长小段。减去周期均值后，每段与常数权重的积分为零。将权重替换成它在左端点的值，误差由长度 $2\pi/n$ 上的振幅控制。这给出[有限频率下的误差上界](../../Migration/Carrier/OscillationAverage.lean)。
 
+## 接续证明
+
+[长度倍数与共同分隔线](../GapTransfer/README.zh.md)把初末两端的估计转化为相对于初始长度的严格间隔。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.InitialScalingAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 125 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/InitialScalingAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 1329 个声明，其中 1023 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
