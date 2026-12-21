@@ -34,6 +34,10 @@ $$
 
 [`Horizontal.symbol_slow`](../../Migration/Carrier/LowProjection.lean)还验证了 $U=u(\kappa e^2\tau,ex)$ 时 $S/|Z|^4$ 恰好是[此前通过慢曲线扰动求出的主项](../TranslationProjection/README.zh.md)。这里仅估计三个低阶项。提升中产生的高阶空间导数和时空混合导数仍要分别控制。
 
+## 接续证明
+
+[平移扰动的完整导数](../MovingHorizontal/README.zh.md)把所有高阶导数纳入同一个线性映射。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TranslationColumnsAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 109 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TranslationColumnsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 733 个声明，其中 558 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

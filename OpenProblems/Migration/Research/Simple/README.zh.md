@@ -36,6 +36,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 线性化的主项是什么？ | [平移投影与慢方程](../TranslationProjection/README.zh.md) · [冻结法向图与雅可比算子](../FrozenVariation/README.zh.md) |
 | 变系数与冻结值相差多少？ | [完整微分的算子范数估计](../OperatorEstimate/README.zh.md) |
 | 平移的一阶导数会放大误差吗？ | [平移方向的低阶项和二次误差](../TranslationColumns/README.zh.md) |
+| 提升后还剩哪些高阶项？ | [平移扰动的完整导数](../MovingHorizontal/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
