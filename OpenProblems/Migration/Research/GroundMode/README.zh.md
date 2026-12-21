@@ -53,6 +53,10 @@ $$
 
 若有两个互异负特征值，其特征函数正交，二次型在它们张成的平面上负定，违背负指数为一。[相同负特征值的两个解](../../Migration/Carrier/SimpleNegative.lean)则可消去 $j$，所得组合只能恒为零。
 
+## 接续证明
+
+[真实曲线的角宽变化](../AngleSide/README.zh.md)证明一阶角宽变化恰为两处切线角变化之差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.GroundModeAudit`。本组 15 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 53 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/GroundModeAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 590 个声明，其中 465 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
