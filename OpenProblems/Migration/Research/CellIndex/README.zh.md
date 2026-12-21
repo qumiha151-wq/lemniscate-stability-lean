@@ -37,6 +37,10 @@ $$
 
 周期积分给出[精确的瑞利商](../../Migration/Carrier/NegativeMode.lean) $-2C^2/5$，而且 $v'(\pi)-v'(0)=-2C<0$。这给出一个试验方向。该商并不直接给出负特征值，也没有假定 $k$ 是特征函数。
 
+## 接续证明
+
+[平稳波的四个雅可比场](../JacobiModes/README.zh.md)用一阶方程刻画全部零解，并确定周期核与复乘子。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.CellIndexAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 15 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/CellIndexAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 256 个声明，其中 208 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
