@@ -29,6 +29,10 @@ $$
 
 [`gain_nonlinear`](../../LengthGrowth/TwoEnds/NonlinearLoad.lean) 将六项放入同一空间，Lipschitz 常数至多为 $D' R^2r$，与转数无关。取足够大的 $R$，这个常数不超过 $1/2$。非线性余项在零输入时为零，故[独立误差](../StaticInputs/README.zh.md)控制固定点的大小。
 
+## 接续证明
+
+[移动坐标下的曲率演化](../MovingEvolution/README.zh.md)消去人工权重与受迫项，并识别连续曲率的初始闭合条件。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.EquationSevenAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1059 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/EquationSevenAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2974 个声明，其中 2091 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
