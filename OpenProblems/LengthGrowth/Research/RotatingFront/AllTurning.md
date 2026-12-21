@@ -124,6 +124,8 @@ $$
 $$
 The modes both lie at the positive end before correction. No adjustment of the angular origin or the center position is used to obtain invertibility.
 
+The [coupled linear system](../ClosureSystem/README.zh.md) in Lean uses two smooth controls with exactly normalized readings on the flat part of the right arm. Eliminating the forcing reduces the simultaneous equations to a two-dimensional map whose distance from the identity is bounded by $C/l$, with $l$ the initial right length.
+
 ## 4. Nonlinear matching with two moving boundaries
 
 Put $l_\epsilon=L_\epsilon+a_\epsilon$ and use the same cutoff $\rho$ as in Section 6 of the closed-flow proof. The reference coordinate becomes
