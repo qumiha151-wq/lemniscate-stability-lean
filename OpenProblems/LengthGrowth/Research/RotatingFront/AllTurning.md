@@ -107,24 +107,29 @@ $$
 $$
 This follows by differentiating the cosine integral, including the variation of the endpoint tangent. For the negative endpoint both nested integrals are signed, so exchanging their order gives the same formula. Hence $\|\beta\|_{L^2\to\mathbb R^2}\le C\sqrt{L_0}$, and the remainder $R_\mathcal C(v)=\mathcal C(K_0+v)-\mathcal C(K_0)-\beta v$ has the same bound (13) as in the closed-flow proof by adding the two one-sided estimates. The [signed Fréchet derivative](../SignedReadings/README.zh.md) verifies both weights and the quadratic Lipschitz bound on the product of the two $L^2$ spaces.
 
-Use two smooth nonnegative functions $\psi_1,\psi_2$ on $y\ge0$, each of integral one, supported respectively in $0\le y<1/4$ and $|y-\pi|<1/4$, with smooth even extensions. Solve the homogeneous right-end $A_0$ equation with these initial data. Multiply by the same right cutoff as in the proof of (4), and return to $x$. For each resulting $v_i$, $i=1,2$,
+Use the following [explicit right-end correction](../ControlLaw/README.zh.md). Write $l=L_+(0)$, $m=L_-(0)$ and $y=L_+(\tau)-x$. Choose a smooth unit-mass bump $b(y)=l^{-1}\zeta(y/l)$ supported in $l/4<y<l/2$. Set
 $$
-     \|v_i\|_X\le C,\qquad \|\mathcal L v_i\|_Y\le C/L_0 .
+    w=b+b'',\qquad v=(-2b\sin y+b'\cos y)'.
 $$
-At time zero the whole support lies in the positive terminal circle, with no contribution to $DQ_-$. Thus
+Integration by parts gives $(\int w,\int v)=(1,0)$ and $(\int w\cos y,\int v\cos y)=(0,-1)$. On this part of the initial terminal circle the second weight is exactly $c-\cos y$, with $c$ uniformly bounded. For $z=(z_1,z_2)$ use
 $$
-       \beta v_i(0)
-       =\left(1,-\int_0^\infty\psi_i(y)\cos y\,dy\right)
-                              +O(e^{-\sigma L_0}).
+    Vz=z_1 e^{-2\tau} w(y)+(z_2-cz_1)e^{-\tau/2} v(y)
 $$
-The second coordinates of the displayed leading terms are respectively at most $-\cos(1/4)$ and at least $\cos(1/4)$. Replace $v_i$ by $v_i^*=v_i-R_L\mathcal L v_i$. Equation (4) bounds the change of each column by $C/\sqrt{L_0}$, and $\mathcal L v_i^*=0$. Consequently the two columns $\beta v_i^*(0)$ form a matrix with uniformly bounded inverse. Given $f,h$, add to $R_L f$ the linear combination of the $v_i^*$ with coefficients found by applying this inverse to $h-\beta (R_Lf)(0)$. We have proved a bounded linear solution operator for
-$$
-     \mathcal L u=f,\qquad \beta u(0)=h\in\mathbb R^2,\qquad
-            \|u\|_X\le C(\sqrt{L_0}\|f\|_Y+|h|).                      \tag{6}
-$$
-The modes both lie at the positive end before correction. No adjustment of the angular origin or the center position is used to obtain invertibility.
+on the right arm and zero on the left. Then $\beta(Vz)(0)=z$ exactly. All spatial derivatives vanish near the center and both endpoints. In particular the localized nonlocal term of the reference operator vanishes on $Vz$.
 
-The [coupled linear system](../ClosureSystem/README.zh.md) in Lean uses two smooth controls with exactly normalized readings on the flat part of the right arm. Eliminating the forcing reduces the simultaneous equations to a two-dimensional map whose distance from the identity is bounded by $C/l$, with $l$ the initial right length.
+For the reference operator let $Fz=\mathcal L_{\rm ref}Vz$. The transport terms cancel in $y$. The remaining spatial expressions are $w^{(4)}+\tfrac52 w''$ and $v^{(4)}+\tfrac52 v''+\tfrac32 v$, each bounded by $C/l^2$ since the second polynomial annihilates sine and cosine. The support has length at most $l$, and the exponential factors give
+$$
+     \|Vz\|_X\le C|z|/\sqrt l,\qquad
+     \|Fz\|_Y\le C|z|/(l\sqrt l).
+$$
+Let $S$ be the reference right inverse and $Bf=\beta(Sf)(0)$. Then $\|B\|\le C\sqrt l$ since $m\le 4l$. To solve the [joint system](../ClosureSystem/README.zh.md) $f+Fz=g$, $Bf+z=h$, invert $I-BF$ in two dimensions. Its distance from the identity is at most $C/l$. Thus $S_* (g,h)=Sf+Vz$ solves the constrained reference problem with norm bounded by $C(\|g\|_Y+|h|/\sqrt l)$.
+
+Finally write $\mathcal L=\mathcal L_{\rm ref}-T$ and hold $h$ fixed. Solve $f-TS_*(f,h)=g$ by inverting $I-TS_*(\cdot,0)$ using (3). The [resulting bounded linear solution](../EquationSix/README.zh.md) $u=S_*(f,h)$ satisfies, uniformly for $|n\pi|\le L_0$,
+$$
+     \mathcal L u=g,\qquad \beta u(0)=h\in\mathbb R^2,\qquad
+     \|u\|_X\le C\left(\|g\|_Y+\frac{|h|}{\sqrt{L_0}}\right).          \tag{6}
+$$
+This implies the bound $C(\sqrt{L_0}\|g\|_Y+|h|)$ used below. The construction leaves the angular origin and the center position free.
 
 ## 4. Nonlinear matching with two moving boundaries
 

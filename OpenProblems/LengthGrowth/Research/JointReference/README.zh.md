@@ -18,6 +18,10 @@ $C$ 与 $l,m,n$ 无关。实际截断算子与这里的参考算子相差一个�
 - [初始条件](../../LengthGrowth/TwoEnds/AssembledLaw.lean)直接使用原闭合函数的 Fréchet 导数。[连续轨道的唯一性](../../LengthGrowth/TwoEnds/ConstrainedInverse.lean)保证零时刻的取值与所选代表无关。
 - [范数估计](../../LengthGrowth/TwoEnds/AssembledBound.lean)将两侧解的界 $C_0\|f\|$ 和右端校正的界 $B|z|/\sqrt l$ 相加，再代入联合系统的系数界。
 
+## 接续证明
+
+[实际截断算子的受约束右逆](../EquationSix/README.zh.md)验证式 (6) 和更强的长度估计。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.JointReferenceAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 951 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/JointReferenceAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 1910 个声明，其中 1345 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

@@ -135,7 +135,7 @@
 | --- | --- |
 | 光滑解的构造 | [Lean 总定理](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean) · [中文证明](LengthGrowth/Research/RotatingFront/SmoothFlowExample.md) · [独立项目](LengthGrowth/) · [公理核验](LengthGrowth/Research/Barrier/verification.json) |
 | 流的拐点计数 | [四分之一弧](LengthGrowth/Research/QuarterZeros/README.zh.md) · [六个简单拐点](LengthGrowth/Research/SixFlow/README.zh.md) · [能量与最大曲率](LengthGrowth/Research/EnergyPeaks/README.zh.md) · [弧长分布](LengthGrowth/Research/AllTests/README.zh.md) · [Lean 定理](LengthGrowth/LengthGrowth/Inflections/SixInflections.lean) |
-| 双端演化的初始约束 | [闭合量与导数](LengthGrowth/Research/SignedReadings/README.zh.md) · [联合线性系统](LengthGrowth/Research/ClosureSystem/README.zh.md) · [参考方程的受约束右逆](LengthGrowth/Research/JointReference/README.zh.md) |
+| 双端演化的初始约束 | [闭合量与导数](LengthGrowth/Research/SignedReadings/README.zh.md) · [联合线性系统](LengthGrowth/Research/ClosureSystem/README.zh.md) · [式 (6) 与更强的估计](LengthGrowth/Research/EquationSix/README.zh.md) |
 | 双端截断估计 | [残差与速度](LengthGrowth/Research/SignedEstimate/README.zh.md) · [线性化之差](LengthGrowth/Research/OperatorEstimate/README.zh.md) · [整段式 (3)](LengthGrowth/Research/SignedComparison/README.zh.md) |
 | 双端移动区间 | [联合校正](LengthGrowth/Research/CoupledWindows/README.zh.md) · [拼接方程](LengthGrowth/Research/ArmRegularity/README.zh.md) · [参考右逆](LengthGrowth/Research/PairedInverse/README.zh.md) · [截断线性化右逆](LengthGrowth/Research/PhysicalInverse/README.zh.md) |
 | 双端演化的线性分析 | [共同权重](LengthGrowth/Research/EvenLines/README.zh.md) · [中心项和方向导数](LengthGrowth/Research/CenteredVariation/README.zh.md) · [整线定义域](LengthGrowth/Research/WholeLineDomain/README.zh.md) · [整线右逆](LengthGrowth/Research/CentralEvolution/README.zh.md) |
