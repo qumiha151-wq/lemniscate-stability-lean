@@ -1,0 +1,99 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 98,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.SliceStress",
+      "source_sha256": "6c899c4547a14e95509f3e98f5c01f8745592d1d4ca2983dc874327105a9534e",
+      "direct_project_imports": {
+        "Migration.Carrier.StraightLimits": "923ccb5ba16b2c7e7736422822c5cdbc4e5030ba2e508a759d4febc1788d445e"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.sx_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.sy_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.Track.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "858760f72a2152254efd321bd705decf842bfa3affcc46e046681f5c5fe764c4",
+      "seconds": 13.48
+    },
+    {
+      "module": "Migration.Carrier.FrozenFlux",
+      "source_sha256": "7f038b651e7441f79d31235fa995a0dc0a556e17d0fc76d59d690007a40f448c",
+      "direct_project_imports": {
+        "Migration.Carrier.SliceStress": "858760f72a2152254efd321bd705decf842bfa3affcc46e046681f5c5fe764c4"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.flux_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.corrected_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "26168ed672aad13863c7ba95a0bf0bb3ef0192bdb0996be9c6734130dc9316fe",
+      "seconds": 13.59
+    },
+    {
+      "module": "Migration.Carrier.TimeRegularity",
+      "source_sha256": "069631fee6a97fad92a49b866af4614aabb09c6c1dbe406a86c193dccc9dcda3",
+      "direct_project_imports": {
+        "Migration.Carrier.FrozenFlux": "26168ed672aad13863c7ba95a0bf0bb3ef0192bdb0996be9c6734130dc9316fe"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.Regular.integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "7300bdbcd69de227bfc63076127db0020889e10609c9832a0798b77592a688ad",
+      "seconds": 13.11
+    },
+    {
+      "module": "Migration.Carrier.CellMotion",
+      "source_sha256": "a53c9e51cd1e76fd1fa0c7c64657b20ca6f3d8be8bd13a120c5f05c973e06dc5",
+      "direct_project_imports": {
+        "Migration.Carrier.TimeRegularity": "7300bdbcd69de227bfc63076127db0020889e10609c9832a0798b77592a688ad"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.Motion.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6ecc5b0b11ad38097bf804b06ece308394398c200ac271cc1ee3e754d1621e4d",
+      "seconds": 12.89
+    },
+    {
+      "module": "Migration.Carrier.FrozenDerivative",
+      "source_sha256": "cfcb806878d8adb7530cd804363460dcd0ce2cd5ce23471010afdcf25222ea87",
+      "direct_project_imports": {
+        "Migration.Carrier.CellMotion": "6ecc5b0b11ad38097bf804b06ece308394398c200ac271cc1ee3e754d1621e4d"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.Motion.modified_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.Motion.first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "15f426a565d9f7b816c9444244709e92f52285b13539c15d2bb2dbb459e1b628",
+      "seconds": 13.25
+    },
+    {
+      "module": "Migration.Carrier.UniformOnSlice",
+      "source_sha256": "66824b3c5c02114574497cb980ef2ceb6f7f941c56efc95b13a69324769e8cf2",
+      "direct_project_imports": {
+        "Migration.Carrier.FrozenDerivative": "15f426a565d9f7b816c9444244709e92f52285b13539c15d2bb2dbb459e1b628"
+      },
+      "log": "'MigrationGeometry.Carrier.uniform_strip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.peak_cont' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "84515f15f811871abb19b6180bf0c65a571b08b0af1184c369c021f1f2672891",
+      "seconds": 13.27
+    },
+    {
+      "module": "Migration.Carrier.SliceObservables",
+      "source_sha256": "60509440fac2d8352e14e68333d45040ada6f0fff8dd442363171a3980e9cdb3",
+      "direct_project_imports": {
+        "Migration.Carrier.UniformOnSlice": "84515f15f811871abb19b6180bf0c65a571b08b0af1184c369c021f1f2672891"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.Motion.width_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.Motion.energy_cont' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f075abbb34fc48614a92d71108dddcdf51c65003206550d701e48085816d8a9d",
+      "seconds": 12.98
+    },
+    {
+      "module": "Migration.Carrier.FreeStraightening",
+      "source_sha256": "34b19e721cf22c99a0aa82a5125e05cccfde20f3892e28a83bb6c886bb399630",
+      "direct_project_imports": {
+        "Migration.Carrier.SliceObservables": "f075abbb34fc48614a92d71108dddcdf51c65003206550d701e48085816d8a9d"
+      },
+      "log": "'MigrationGeometry.Carrier.Slice.Motion.dissipates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Slice.Motion.straightens' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "bfbeeb404eab9c3d67b4af29413bb96b9619f2d12a19021c507b3facec0d8871",
+      "seconds": 13.05
+    },
+    {
+      "module": "Migration.Carrier.FrozenStressAudit",
+      "source_sha256": "56d71489145d1e81c6c3f2794b18cc528946dd06676c25c66eae1f13a7aaccca",
+      "direct_project_imports": {
+        "Migration.Carrier.FreeStraightening": "bfbeeb404eab9c3d67b4af29413bb96b9619f2d12a19021c507b3facec0d8871"
+      },
+      "log": "Checked 1072 declarations including 818 theorems in MigrationGeometry.Carrier.",
+      "olean_sha256": "1946c48c7fe4e6d9092a7c48ed86d6e9688c3360bb08531195b08aa9c03ff9bd",
+      "seconds": 13.34
+    }
+  ],
+  "exit_code": 0
+}

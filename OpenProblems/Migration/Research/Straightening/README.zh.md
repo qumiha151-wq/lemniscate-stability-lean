@@ -52,6 +52,10 @@ $$
 
 这里把平面视为复数，$1$ 是水平单位向量。[`Slice.History.limits`](../../Migration/Carrier/StraightLimits.lean) 证明能量和角宽趋于零、长度趋于 $P$、切向量一致趋于水平。该定理从给定演化及耗散律出发。
 
+## 接续证明
+
+[自由流的耗散与拉直](../FrozenStress/README.zh.md)从位置、切向量和法向速度推出能量耗散，再得到全部极限。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.StraighteningAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 90 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/StraighteningAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 994 个声明，其中 766 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

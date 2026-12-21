@@ -273,6 +273,7 @@
 | 雅可比算子的定量谱隙 | [中文导读](Migration/Research/BlochGap/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/SpectralGap.lean) |
 | 唯一的负特征方向 | [中文导读](Migration/Research/GroundMode/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/GroundState.lean) |
 | 角宽的能量屏障 | [中文导读](Migration/Research/EnergyBarrier/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/Trapping.lean) |
+| 自由流的耗散与拉直 | [中文导读](Migration/Research/FrozenStress/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/FreeStraightening.lean) |
 | 平稳波的显式构造 | [无奇性换元](Migration/Research/StationaryWave/README.zh.md) · [曲线定理](Migration/Migration/Carrier/StationaryWave.lean) |
 | 三阶位移与高度分配 | [中文导读](Migration/Research/Simple/README.zh.md) · [解析研究稿](Migration/Research/Simple/Simple.tex) · [Lean 定理](Migration/Migration/Drift/Theorem.lean) · [长度惩罚问题](PenalizedMigration/Research/Simple/README.zh.md) |
 | 折返点与对数损失 | [中文导读](Migration/Research/Density/README.zh.md) · [英文证明](Migration/Research/Density/Density.tex) · [Lean 主定理](Migration/Migration/Density/Theorem.lean) |
