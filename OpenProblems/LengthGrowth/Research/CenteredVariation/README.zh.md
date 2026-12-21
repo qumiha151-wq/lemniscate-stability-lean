@@ -25,7 +25,7 @@ $$
 - [三个局部乘子](../../LengthGrowth/TwoEnds/EvenTerms.lean)和[积分项](../../LengthGrowth/TwoEnds/EvenDefect.lean)连同中心项都紧、保持实值，并由至多二阶的范数控制。
 - [光滑输入的嵌入](../../LengthGrowth/TwoEnds/EvenClassical.lean)保留原点取值。[`even_action` 和 `odd_action`](../../LengthGrowth/TwoEnds/EvenAction.lean)把两个算子与同一方向导数对应起来。奇分量的取值为零，偶分量保留完整修正。
 
-这里的解算子分别作用于两个半轴分量。整线传递条件和移动区间的拼接还需要后续证明。
+这里的解算子分别作用于两个半轴分量。[整线传递条件和空间算子](../WholeLineDomain/README.zh.md)已验证。
 
 ## 复核
 
