@@ -26,6 +26,10 @@ $$
 
 这是迁移研究稿的局部波形构造。由许多小波组成一条闭曲线并控制其非线性演化，仍是单独的证明任务。
 
+## 接续证明
+
+[周期波的负方向](../CellIndex/README.zh.md)用配平方和一个显式试验函数确定二次型的负指数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.StationaryWaveAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 8 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/StationaryWaveAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier` 中 151 个声明，其中 132 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
