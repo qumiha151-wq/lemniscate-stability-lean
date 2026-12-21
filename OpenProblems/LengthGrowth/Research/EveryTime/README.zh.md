@@ -29,6 +29,10 @@ $$
 
 同一文件给出长度位移差的界 $C\|x-y\|/\sqrt\eta$。
 
+## 接续证明
+
+[移动坐标与非局部余项](../PrimitiveSplit/README.zh.md)证明原函数分解和端点速度公式。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.EveryTimeAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1000 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/EveryTimeAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2436 个声明，其中 1692 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

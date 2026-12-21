@@ -167,7 +167,7 @@ $$
  \|R_G\|_\infty\le C(m^2+|a|m),\qquad
  \|R_G\|_{L^\infty(\operatorname{supp}K_x)}\le C m^2 .
 $$
-The last estimate holds because every path of integration to the support of $K_x$ avoids the changed portion, on either side. The differences of the center terms cost $C(m_1+m_2)\|\Delta u\|_{H^2}$. All the differential and time-coordinate estimates (18) of the closed-flow proof apply on both sides. In fact, $D^j-\partial_x^j$ has coefficients of size $C|a|/L$ on the two constant portions for $1\le j\le4$, and $|s_\tau|\le C\sum_\epsilon(|a_\epsilon'|+|a_\epsilon|/L)$ there. The unchanged local coefficients and derivatives across zero are smooth. With $M$ denoting the $X\times Z^2$ norm, the nonlinear data of (7) have difference bound
+The [exact splitting](../PrimitiveSplit/README.zh.md) writes $R_G=Q+T$. Every term of $Q$ contains at least two factors of $u,u_x$. The term $T$ vanishes along the integration path to the support of $K_x$ on either side, so $K_x R_G=K_x Q$. The differences of the center terms cost $C(m_1+m_2)\|\Delta u\|_{H^2}$. All the differential and time-coordinate estimates (18) of the closed-flow proof apply on both sides. In fact, $D^j-\partial_x^j$ has coefficients of size $C|a|/L$ on the two constant portions for $1\le j\le4$, and $|s_\tau|\le C\sum_\epsilon(|a_\epsilon'|+|a_\epsilon|/L)$ there. The unchanged local coefficients and derivatives across zero are smooth. With $M$ denoting the $X\times Z^2$ norm, the nonlinear data of (7) have difference bound
 $$
              C L_0^2(M_1+M_2)\|(\Delta u,\Delta a)\|_{X\times Z^2}
                         \qquad(M_i\le1).

@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 移动坐标与原函数的非线性分解 | [证明](LengthGrowth/Research/PrimitiveSplit/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/ArmFeedback.lean) | [核验记录](LengthGrowth/Research/PrimitiveSplit/verification.json) |
 | 两臂的逐时连续代表和一致估计 | [证明](LengthGrowth/Research/EveryTime/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/ArmBounds.lean) | [核验记录](LengthGrowth/Research/EveryTime/verification.json) |
 | 双端曲率与长度的独立误差 | [证明](LengthGrowth/Research/StaticInputs/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/LeadingSolution.lean) | [核验记录](LengthGrowth/Research/StaticInputs/verification.json) |
 | 演化解族的非线性初始闭合 | [证明](LengthGrowth/Research/NonlinearReadings/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/ClosedInputs.lean) | [核验记录](LengthGrowth/Research/NonlinearReadings/verification.json) |
