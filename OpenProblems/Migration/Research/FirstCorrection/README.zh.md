@@ -29,6 +29,10 @@ $$
 
 $\mathcal R$ 是 `error` 中给出的显式函数。这一步省去了求解一阶修正的周期雅可比方程。把近似曲线变成精确的长时间轨道仍需后续分析。
 
+## 接续证明
+
+[第一修正的光滑误差界](../SmoothRemainder/README.zh.md)给出所有混合导数共用的步长范围。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.FirstCorrectionAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 28 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/FirstCorrectionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 273 个声明，其中 203 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
