@@ -19,6 +19,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | [四个雅可比场](../JacobiModes/README.zh.md) | 由线性化应力逐次积分，周期核只有两个平移方向。 |
 | [周期逆与平均矩阵](../PeriodicInverse/README.zh.md) | 两个矩条件刻画可解性，正交解唯一，正则性提高四阶。 |
 | [定量谱隙](../BlochGap/README.zh.md) | 二次差分消去全部齐次解，特征值模长下界正比于乘子到 $1$ 的距离平方。 |
+| [唯一的负特征方向](../GroundMode/README.zh.md) | 由负指数得到极大化序列的一致收敛，并从周期逆构造光滑单位特征函数。 |
 
 ## 为什么会保留一半
 
