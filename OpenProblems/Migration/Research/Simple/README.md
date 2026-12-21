@@ -35,6 +35,8 @@ The [Jacobi equation reduces to quadratures](../JacobiModes/README.zh.md). The f
 
 The [periodic inverse](../PeriodicInverse/README.zh.md) gives the two solvability conditions, a unique orthogonal solution, and a gain of four derivatives in the cell variable.
 
+The [quantitative spectral gap](../BlochGap/README.zh.md) follows by taking two period differences. It bounds the modulus of every classical eigenvalue below by a constant times the squared distance of the multiplier from one, with a separate positive bound on the periodic translation complement.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

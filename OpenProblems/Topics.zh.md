@@ -270,6 +270,7 @@
 | 周期波的负指数 | [中文导读](Migration/Research/CellIndex/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/CellIndex.lean) |
 | 平稳波的四个雅可比场 | [中文导读](Migration/Research/JacobiModes/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/PeriodicKernel.lean) |
 | 周期逆算子与平均矩阵 | [中文导读](Migration/Research/PeriodicInverse/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/CellInverse.lean) |
+| 雅可比算子的定量谱隙 | [中文导读](Migration/Research/BlochGap/README.zh.md) · [Lean 定理](Migration/Migration/Carrier/SpectralGap.lean) |
 | 平稳波的显式构造 | [无奇性换元](Migration/Research/StationaryWave/README.zh.md) · [曲线定理](Migration/Migration/Carrier/StationaryWave.lean) |
 | 三阶位移与高度分配 | [中文导读](Migration/Research/Simple/README.zh.md) · [解析研究稿](Migration/Research/Simple/Simple.tex) · [Lean 定理](Migration/Migration/Drift/Theorem.lean) · [长度惩罚问题](PenalizedMigration/Research/Simple/README.zh.md) |
 | 折返点与对数损失 | [中文导读](Migration/Research/Density/README.zh.md) · [英文证明](Migration/Research/Density/Density.tex) · [Lean 主定理](Migration/Migration/Density/Theorem.lean) |

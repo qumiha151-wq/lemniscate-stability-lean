@@ -6,17 +6,19 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 
 **解析稿中的更强结论。** 给定 $B>0$，稿件构造一条初始光滑、没有自交的闭曲线，使初始曲线与后来曲线沿同一方向的间隔大于初始总长度的 $B$ 倍。每个 $B$ 都可以换一条初始曲线。自由流还可以指定初始长度。适当缩放后，给定有界区间内的所有非负长度惩罚系数可以共用初始曲线、分隔线和观察时刻。允许以后的曲线有自交。[长度惩罚问题单独说明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/PenalizedMigration/Research/Simple)
 
-**验证范围。** 这是供审查的解析研究稿。新做的 Lean 验证覆盖第 6 节的三阶公式及最优分配。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。第 7 节使用的[曲率和距离定理](../Stress/README.zh.md)已从光滑闭曲线的速度方程证明。它们只用初始曲线上的带权积分，就能在满足判据时排除两端的急弯碰到指定位置。完整构造还需把各步估计应用于同一条非线性闭曲线流。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
+**验证范围。** 这是供审查的解析研究稿。Lean 已验证第 6 节的三阶公式及最优分配、第 8 节的平稳波及多项线性结论。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。第 7 节使用的[曲率和距离定理](../Stress/README.zh.md)已从光滑闭曲线的速度方程证明。它们只用初始曲线上的带权积分，就能在满足判据时排除两端的急弯碰到指定位置。完整构造还需把各步估计应用于同一条非线性闭曲线流。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
 
 ## 平稳波与后续步骤
 
-[第 8 节的平稳波](../StationaryWave/README.zh.md)由一个正则相位变量直接构造。单位速、平稳方程、无自交、每周期严格正的水平位移都已在 Lean 中证明。
+第 8 节研究组成闭曲线的一个小波。下表按证明依赖顺序排列。
 
-[周期二次型的负指数为一](../CellIndex/README.zh.md)。取曲率作试验函数即得严格负值。恒等式还给出非负子空间的定量下界。
-
-[四阶线性方程可逐次积分](../JacobiModes/README.zh.md)。零解由平移、伸缩和旋转产生，周期核恰为两个平移方向。
-
-[周期逆算子](../PeriodicInverse/README.zh.md)给出两个矩条件、唯一的正交解和四阶正则性增益。平均矩阵为 $\operatorname{diag}(2/3,1/3)$。
+| 已验证的结论 | 方法 |
+| --- | --- |
+| [单位速平稳波](../StationaryWave/README.zh.md) | 用正则相位穿过竖直切线，证明横坐标严格递增。 |
+| [负指数为一](../CellIndex/README.zh.md) | 一条约束下配平方，曲率本身给出负方向。 |
+| [四个雅可比场](../JacobiModes/README.zh.md) | 由线性化应力逐次积分，周期核只有两个平移方向。 |
+| [周期逆与平均矩阵](../PeriodicInverse/README.zh.md) | 两个矩条件刻画可解性，正交解唯一，正则性提高四阶。 |
+| [定量谱隙](../BlochGap/README.zh.md) | 二次差分消去全部齐次解，特征值模长下界正比于乘子到 $1$ 的距离平方。 |
 
 ## 为什么会保留一半
 
