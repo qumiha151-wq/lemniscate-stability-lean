@@ -30,6 +30,10 @@ $$
 
 这是一族近似解。误差足够小能否在整段时间上转化为精确解，仍需验证线性反演和非线性修正。
 
+## 接续证明
+
+[平移投影与慢方程的线性化](../TranslationProjection/README.zh.md)给出任意试探曲线的主项，验证 (10.2) 和 (10.7)。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LongApproximationAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 47 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LongApproximationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 425 个声明，其中 311 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
