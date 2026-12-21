@@ -81,6 +81,8 @@ $$
                                                                         \tag{4}
 $$
 
+The [two-arm inverse for the truncated operator](../PhysicalInverse/README.zh.md) proves the right-inverse assertion and a continuous trace bound for its output. The last inequality of (4) for arbitrary fields has a wider domain.
+
 ## 3. Two closure parameters
 
 At time zero choose the reference position and tangent angle at $x=0$ to be zero. For a curvature $H$ on $I(0)$ let $\theta_H(x)=\int_0^x H$, $T_H=(\cos\theta_H,\sin\theta_H)$, $N_H=iT_H$, $X_H(x)=\int_0^x T_H$. In this section use $b_\epsilon=\epsilon L_\epsilon(0)$ and $K_0=K(\cdot,0)$. Define

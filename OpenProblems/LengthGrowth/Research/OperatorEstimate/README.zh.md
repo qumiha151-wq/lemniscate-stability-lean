@@ -22,7 +22,7 @@ $$
 
 [固定算子](../../LengthGrowth/TwoEnds/WeightedRow.lean) $v\mapsto e^{-x/256}\int_0^x v$ 在半直线 $L^2$ 上有界。把逆权重移到积分外的系数上，两项中各有一个指数小的因子。[原点迹](../../LengthGrowth/TwoEnds/SpatialFamilies.lean)用同一权重处理。[四维状态比较](../SignedEstimate/README.zh.md)统一控制其余系数。
 
-[`change_small`](../../LengthGrowth/TwoEnds/RowDifference.lean) 和 [`uncut_small`](../../LengthGrowth/TwoEnds/UncutDifference.lean) 还证明了长度连续变化时可以选取强连续的算子族。这里的结论是空间算子估计，时间上的求逆仍需单独验证。
+[`change_small`](../../LengthGrowth/TwoEnds/RowDifference.lean) 和 [`uncut_small`](../../LengthGrowth/TwoEnds/UncutDifference.lean) 还证明了长度连续变化时可以选取强连续的算子族。[时间上的求逆](../PhysicalInverse/README.zh.md)将这条估计应用于实际的双端方程。
 
 ## 复核
 

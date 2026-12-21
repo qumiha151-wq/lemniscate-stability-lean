@@ -19,7 +19,7 @@ $$
 - [连续迹](../../LengthGrowth/TwoEnds/ArmTrace.lean)在前三个空间分量的 $L^2$ 范数下连续，并有独立于区间长度的拼接估计。区间外按零延拓。
 - [`SideWindows.regular`](../../LengthGrowth/TwoEnds/ArmRegular.lean)汇总实值性、逐时空间正则性、时间弱方程和支集。实值性证明包括[原点迹与积分项](../../LengthGrowth/TwoEnds/ArmReal.lean)。
 
-参考方程的低阶部分为 $\chi_L T$。要得到[手稿式 (4)](../RotatingFront/AllTurning.md) 中截断轮廓的线性化算子，还需处理系数之差。
+参考方程的低阶部分为 $\chi_L T$。要得到[手稿式 (4)](../RotatingFront/AllTurning.md) 中截断轮廓的线性化算子，可用[空间算子比较](../OperatorEstimate/README.zh.md)和[时间上的校正](../PhysicalInverse/README.zh.md)。
 
 ## 接续证明
 
