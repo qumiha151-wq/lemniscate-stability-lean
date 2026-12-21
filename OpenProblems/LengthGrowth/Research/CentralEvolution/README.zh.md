@@ -28,7 +28,7 @@ Lean 对有限列使用最大范数，等价于通常的各阶范数之和。构
 | [时间迹](../../LengthGrowth/TwoEnds/AllTimeTrace.lean) | 在每个时刻拼接低阶导数，连续性和[统一界](../../LengthGrowth/TwoEnds/WholeEstimate.lean)覆盖初始时刻。 |
 | [时间积分](../../LengthGrowth/TwoEnds/WholeTimeLaw.lean) | 任意两时刻的差等于 $q+\eta p$ 的积分。[移除权重](../../LengthGrowth/TwoEnds/RemoveTimeWeight.lean)后得到弱方程 $u_\tau=f+Au$。 |
 
-本结果解决整线中心与平坦端各自的线性问题。长度不同的两侧在移动区间上的截断误差和联合求逆需另外验证。
+本结果解决整线中心与平坦端各自的线性问题。[长度不同的双端](../CoupledWindows/README.zh.md)已经完成截断误差的联合校正。
 
 ## 复核
 
