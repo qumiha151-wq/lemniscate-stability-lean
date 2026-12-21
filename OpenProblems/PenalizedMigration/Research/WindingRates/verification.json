@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 522,
+  "compiled": [
+    {
+      "module": "PenalizedMigration.Carrier.LiftedAngle",
+      "source_sha256": "1c7cb6bac21248a38ed6dd1e9221e2d2ddbf5f91edf9e14f1838036aa991491d",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.WindingPerturbation": "9a4ce8ae6203ed7ac058292cf09f26940625bbb5de91e66ea3eab2a6a76a0098"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.seam' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.angle_d4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.fields' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "df448ce665f097409d509f87941b9b592fbf4cd02b12a0190cdac40f2614afb7",
+      "seconds": 14.47
+    },
+    {
+      "module": "PenalizedMigration.Carrier.LiftedStress",
+      "source_sha256": "2aee82a2522895fa860376108afd433ad972f76c10ca635b6d09b8fe5edb2c33",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.LiftedAngle": "df448ce665f097409d509f87941b9b592fbf4cd02b12a0190cdac40f2614afb7"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.strain_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.unweighted_field' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6f61c0f6c14d524e7c704d4a3a37b242f3dc169a4c662f5f39c11f0318ddcc28",
+      "seconds": 14.03
+    },
+    {
+      "module": "PenalizedMigration.Carrier.LiftedNonlinearity",
+      "source_sha256": "59201f58aa338cb12938da14363a36f5224059480b3c06a67452e9bb1bb6064c",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.LiftedStress": "6f61c0f6c14d524e7c704d4a3a37b242f3dc169a4c662f5f39c11f0318ddcc28"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.slide_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.unforced_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.correction_field' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0959c6053507411ec0957ab55f7cda6d3fdd03989a1e5f877e195937f11b0f96",
+      "seconds": 14.33
+    },
+    {
+      "module": "PenalizedMigration.Carrier.LiftedAverages",
+      "source_sha256": "07cfc25afe4036fb89d0710b81fb1eb584b0ccb29b3a3a7496079d7dc0580e9d",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.LiftedNonlinearity": "0959c6053507411ec0957ab55f7cda6d3fdd03989a1e5f877e195937f11b0f96"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.loss_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.scalar_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "162fde9e96fd12feafe781924fe8a42c200cce87bef78b9ea089c71c5adc2aad",
+      "seconds": 14.05
+    },
+    {
+      "module": "PenalizedMigration.Carrier.LiftedRate",
+      "source_sha256": "bc6124a07e6e08bc7987b7f84945fb206a9a060a85a34e9bc89928a483613906",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.LiftedAverages": "162fde9e96fd12feafe781924fe8a42c200cce87bef78b9ea089c71c5adc2aad"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.drive_field' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "05b1c839cba84e26727be99396143378d4f15b67b9db5449fa8c9a09eb03850a",
+      "seconds": 13.77
+    },
+    {
+      "module": "PenalizedMigration.Carrier.WindingEvolution",
+      "source_sha256": "6b7749ca17f939ec747600a8a8e23b324a1fd457b06e02eacd51807bfd537f5b",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.LiftedRate": "05b1c839cba84e26727be99396143378d4f15b67b9db5449fa8c9a09eb03850a"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.Solution.derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.Solution.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d9ec96c7e621cd5040b4a32febbadfa8b3ba8fe0b58b8da925fa94d9f26cc4b0",
+      "seconds": 13.72
+    },
+    {
+      "module": "PenalizedMigration.Carrier.AffineFamily",
+      "source_sha256": "33782cf1ad67fc9ed66b278e2d451acee0af13b8b0263e89026ee864796f3e05",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.WindingEvolution": "d9ec96c7e621cd5040b4a32febbadfa8b3ba8fe0b58b8da925fa94d9f26cc4b0"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8b7f73d254d035f176f8c8b6abeff372436c84a4b9ad3b30f45e7faf455dcf6d",
+      "seconds": 13.52
+    },
+    {
+      "module": "PenalizedMigration.Carrier.AffineJets",
+      "source_sha256": "0c2e8e7913bd2d411fc65f8c61ad0114984a8d708047de407083f29e020d8a5a",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.AffineFamily": "8b7f73d254d035f176f8c8b6abeff372436c84a4b9ad3b30f45e7faf455dcf6d"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.Family.jets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.Family.radius' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.Family.plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "294b9dce3b001ef53598c7d743f5f87743e1f5bb739f43c0564c67d3658d9b23",
+      "seconds": 13.45
+    },
+    {
+      "module": "PenalizedMigration.Carrier.AffineRadius",
+      "source_sha256": "ac19eb0ca2534e1b68d12ea6992069409a978016ec7b5d59b76bf601a0ce997f",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.AffineJets": "294b9dce3b001ef53598c7d743f5f87743e1f5bb739f43c0564c67d3658d9b23"
+      },
+      "log": "'MigrationGeometry.Carrier.Winding.Family.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Winding.Family.scale_free' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "67df69070f05d1533c8e1d51504aeddddffb0a0bc9da27fdcdb4dcacbfae0ac2",
+      "seconds": 13.7
+    },
+    {
+      "module": "PenalizedMigration.Carrier.WindingRatesAudit",
+      "source_sha256": "99182bf3d4da58d7af38b45d2a490fdae584dad87dfe47b859ee024bdfd7b8e3",
+      "direct_project_imports": {
+        "PenalizedMigration.Carrier.AffineRadius": "67df69070f05d1533c8e1d51504aeddddffb0a0bc9da27fdcdb4dcacbfae0ac2"
+      },
+      "log": "Checked 102 declarations including 82 theorems in MigrationGeometry.Carrier.Winding.",
+      "olean_sha256": "e451d7598d31de18db26c75f20137541658779ed395b4243e8ae70ed8657dd1c",
+      "seconds": 14.28
+    }
+  ],
+  "exit_code": 0
+}

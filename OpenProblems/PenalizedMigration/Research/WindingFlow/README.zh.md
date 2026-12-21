@@ -30,6 +30,10 @@ $$
 
 这一组先解决频谱上的局部扰动。还需识别物理空间中的各项，提供自由曲线流对应的频谱解，并验证曲线重建、闭合和物理时钟。
 
+## 接续证明
+
+[提升角度的微分方程](../WindingRates/README.zh.md)把频谱积分方程还原为逐点方程，并验证物理系数保持不变。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.WindingFlowAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 513 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/WindingFlowAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Winding` 中 60 个声明，其中 47 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
