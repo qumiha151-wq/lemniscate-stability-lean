@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 双扭线 | [原有稳定性证明](../Lemniscate.lean) · [多重覆盖谱隙](LemniscateSpectrum/LemniscateSpectrum/Theorem.lean) | [谱隙说明](LemniscateSpectrum/README.zh.md) · [核验记录](LemniscateSpectrum/verification.json) |
 | 自相似解 | [有向遍历](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [图像](SolitonClassification/SolitonClassification/ArcConclusion.lean) · [解析参数](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) | [解析分类](SolitonClassification/Research/Moduli/verification.json) · [能隙](SolitonClassification/Research/Third/verification.json) |
+| 双端的弱时间导数与移动加权积分 | [证明](LengthGrowth/Research/ArmMoments/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/ArmMomentRule.lean) | [核验记录](LengthGrowth/Research/ArmMoments/verification.json) |
 | 双端四阶空间导数与中心匹配 | [证明](LengthGrowth/Research/ArmSections/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/PairedSections.lean) | [核验记录](LengthGrowth/Research/ArmSections/verification.json) |
 | 两臂的曲率演化与实际初始读数 | [证明](LengthGrowth/Research/MovingEvolution/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/ReferenceEvolution.lean) | [核验记录](LengthGrowth/Research/MovingEvolution/verification.json) |
 | 任意转数的双端非线性匹配，式 (7) | [证明](LengthGrowth/Research/EquationSeven/README.zh.md) · [定理](LengthGrowth/LengthGrowth/TwoEnds/EquationSeven.lean) | [核验记录](LengthGrowth/Research/EquationSeven/verification.json) |

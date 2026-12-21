@@ -26,6 +26,10 @@ $$
 
 换成从左到右的统一方向后，四个迹逐项相等。这样两次或四次分部积分时中心边界项可以成对消去。
 
+## 接续证明
+
+[移动加权积分](../ArmMoments/README.zh.md)说明如何在固定区间上读取时间弱导数。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.ArmSectionsAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1076 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/ArmSectionsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3152 个声明，其中 2209 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
