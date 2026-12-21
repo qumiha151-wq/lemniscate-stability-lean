@@ -37,6 +37,10 @@ $$
 
 $D$ 由[显式矩阵](../../Migration/Carrier/LiftMatrix.lean)和[实际变系数微分](../../Migration/Carrier/OperatorFamilies.lean)复合而成。三个映射的所有固定阶导数在周期方块上一致有界。这一步把几何求导中的高阶项列完了。对低频支撑利用频率小量估计 $\|q\|$ 属于后面的傅里叶分析。
 
+## 接续证明
+
+[法向扰动的完整导数](../MovingVertical/README.zh.md)给出互补方向的精确几何导数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingHorizontalAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 118 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingHorizontalAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Modulation` 中 774 个声明，其中 591 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
