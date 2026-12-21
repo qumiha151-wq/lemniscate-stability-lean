@@ -1,0 +1,89 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 1050,
+  "compiled": [
+    {
+      "module": "LengthGrowth.TwoEnds.ClampedRows",
+      "source_sha256": "09076dc16a815df70302a558234b98b72dd5fe117b2641b3b3344030c4dfabe0",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.LowCoefficients": "cce28f1c87d550cd0a1cdd475faa2ab0a9ceaae824aeeb26ce7d0d2bfbf8d06b"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.clamp_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.act_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "eb68c179522a337539f25c8a2be0e05435915e213d8e745a3a6d83ac56a6b57e",
+      "seconds": 21.86
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.MultiplierDifference",
+      "source_sha256": "532d96d2964dc6271dfe4583f667c73a44e8f13eba7cf10045a2a8df3fad75e8",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ClampedRows": "eb68c179522a337539f25c8a2be0e05435915e213d8e745a3a6d83ac56a6b57e"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.act_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.act_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "412c4ca55dae00e3a76ea671d93188de0e3e1205360bd3d0de2661e6edfe15bb",
+      "seconds": 14.97
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.JetMultiplier",
+      "source_sha256": "5ee49fd718fdfba3cac9b7a4eb4871ad89643690d2f18b3c2261a9221752039b",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.MultiplierDifference": "412c4ca55dae00e3a76ea671d93188de0e3e1205360bd3d0de2661e6edfe15bb"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Wing.piece_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.caps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.Strip.piece_real' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d3c6545e03a4c09949902e5795548ce34d096de018e3be73347b244ea03545ca",
+      "seconds": 20.73
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.JetDifferences",
+      "source_sha256": "09e5a39c9fb70bbcba69435be38940a8589f14ae92b9b19d707af48bf76d4906",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.JetMultiplier": "d3c6545e03a4c09949902e5795548ce34d096de018e3be73347b244ea03545ca"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.piece_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d9430f8f66573f1da3d47b9b9e999713046113c51eca610fba185f0540732fcf",
+      "seconds": 15.83
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.ControlLoads",
+      "source_sha256": "191e50f9e5f96054941be83cafdd8e29bcf38b5baf60d98da93a822766799525",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.JetDifferences": "d9430f8f66573f1da3d47b9b9e999713046113c51eca610fba185f0540732fcf"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.Gain.add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.Gain.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.Gain.small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4936c5e34f1271d2da6a3d6f1828ce529d47fe64f93ff9f16174262a73cabd14",
+      "seconds": 19.05
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.LoadValues",
+      "source_sha256": "3e868e32343a2c6e069cda62c9a109a1cd8acd76a14c1fe218805cb4981e6498",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ControlLoads": "4936c5e34f1271d2da6a3d6f1828ce529d47fe64f93ff9f16174262a73cabd14"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Gauge.Value.add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.piece_value' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "57bbeda78d020988886c9bf068390eb669a1bd04502eb6999acdfb2329bc56f0",
+      "seconds": 15.2
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.ProductLoad",
+      "source_sha256": "db708ecb1bf4e0f46d895d7fddf394531761f914af36f31b3d4f9dfd2170ee57",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.LoadValues": "57bbeda78d020988886c9bf068390eb669a1bd04502eb6999acdfb2329bc56f0"
+      },
+      "log": "'LengthGrowth.TwoEnds.Motion.Wing.product_jet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.gain_terms' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.terms_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.TwoEnds.Motion.Gauge.terms_small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "70f1094d6e6021ae7272ba571676f72bb5dd12e4c5fe5445503a2bcf902ecc12",
+      "seconds": 14.41
+    },
+    {
+      "module": "LengthGrowth.TwoEnds.WeightedProductsAudit",
+      "source_sha256": "59e0ce4690d9cf8e07bdab87bee1ab1a3d6cec84c29a270bd7b5b3b7b956e414",
+      "direct_project_imports": {
+        "LengthGrowth.TwoEnds.ProductLoad": "70f1094d6e6021ae7272ba571676f72bb5dd12e4c5fe5445503a2bcf902ecc12"
+      },
+      "log": "Checked 2914 declarations including 2042 theorems in LengthGrowth.TwoEnds.",
+      "olean_sha256": "9d4da1ab68a6e261048ac790ed8817007888602d6a95e086e6c48a2702bd48e4",
+      "seconds": 14.84
+    }
+  ],
+  "exit_code": 0
+}

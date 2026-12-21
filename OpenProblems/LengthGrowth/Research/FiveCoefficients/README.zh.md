@@ -34,6 +34,10 @@ $$
 
 因而可以在原来的加权 $L^2$ 空间控制每一项，无须对高阶导数作点值估计。$K'Q$ 单独使用[两个衰减因子](../PrimitiveBoundsTime/README.zh.md)。
 
+## 接续证明
+
+[加权空间中的五个乘积](../WeightedProducts/README.zh.md)证明乘积和具有趋零的 Lipschitz 常数。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.FiveCoefficientsAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1043 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/FiveCoefficientsAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2847 个声明，其中 1992 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
