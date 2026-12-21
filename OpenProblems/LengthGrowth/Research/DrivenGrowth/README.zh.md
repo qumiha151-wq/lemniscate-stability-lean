@@ -19,6 +19,10 @@ $$
 
 [物理曲线](../../LengthGrowth/TwoEnds/PhysicalDouble.lean)从归一化时间 $1$ 启动，取 $\tau=\log(e^2+2t)/2$，$\rho=e^{\tau/2}$。物理长度等于 $2\rho\,d(\tau)$。两端位移都有极限，故 $d(\tau)/2-\omega\tau$ 有有限极限。由此 $c=2\cdot 2^{1/4}\omega$，其中 $\omega$ 来自同一个已验证的剖面，和 $j$ 无关。
 
+## 接续证明
+
+[纯法向光滑流](../MaterialGrowth/README.zh.md)消去切向速度并验证时空联合光滑性和相同的长度增长率。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.DrivenGrowthAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1153 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/DrivenGrowthAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 3877 个声明，其中 2698 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
