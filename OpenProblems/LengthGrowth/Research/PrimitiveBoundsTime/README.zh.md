@@ -25,6 +25,10 @@ $$
 
 非线性速度输入只需要一个时间衰减因子，乘上 $K'$ 的曲率受迫项则需要两个。两个结论都来自同一个原函数分解。
 
+## 接续证明
+
+[两端的非线性长度方程](../NonlinearLengths/README.zh.md)把逐时界用于完整的速度与初始闭合方程。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.PrimitiveBoundsTimeAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1027 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/PrimitiveBoundsTimeAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 2680 个声明，其中 1870 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

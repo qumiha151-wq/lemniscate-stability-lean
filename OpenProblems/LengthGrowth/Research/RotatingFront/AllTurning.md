@@ -155,7 +155,7 @@ $$
  \beta u(0)={}&-\mathcal C(K_0)-R_\mathcal C(u(0)).
  \end{aligned}                                                       \tag{7}
 $$
-The time derivative $s_\tau$ is at fixed $x$. The last equation uses $a_\epsilon(0)=0$. The extra center trace in (2) gives
+The time derivative $s_\tau$ is at fixed $x$. The [two nonlinear length equations](../NonlinearLengths/README.zh.md) and the initial closure equation can first be solved together for prescribed small curvature forcing. The last equation uses $a_\epsilon(0)=0$. The extra center trace in (2) gives
 $$
      |\Gamma_\epsilon u|\le C\sqrt L\,\|u\|_{H^2(I)},
 $$
