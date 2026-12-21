@@ -14,7 +14,7 @@
 
 [`bothErrors_bound`](../../LengthGrowth/TwoEnds/SideLoads.lean) 在两侧受迫项的乘积空间上证明 $\|E\|\le1/2$。这里 $E$ 包含两侧共用中心产生的耦合项。[`joint_correction`](../../LengthGrowth/TwoEnds/JointCorrection.lean) 给出 $\|S\|\le 2$ 且 $(I+E)S=I$。[`both_equations`](../../LengthGrowth/TwoEnds/SideEquation.lean) 将等式投影回两个移动区间，恢复原来的左右输入。
 
-这一阶段的方程由中心和端点的算子表示。还需把它写成只含区间内拼接函数的方程，并验证相应的空间和时间正则性。
+这一阶段的方程由中心和端点的算子表示。[拼接方程](../ArmRegularity/README.zh.md)进一步消去区间外数据，并验证空间和时间正则性。
 
 ## 复核
 

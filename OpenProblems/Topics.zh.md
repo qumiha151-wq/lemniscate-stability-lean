@@ -135,7 +135,7 @@
 | --- | --- |
 | 光滑解的构造 | [Lean 总定理](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean) · [中文证明](LengthGrowth/Research/RotatingFront/SmoothFlowExample.md) · [独立项目](LengthGrowth/) · [公理核验](LengthGrowth/Research/Barrier/verification.json) |
 | 流的拐点计数 | [四分之一弧](LengthGrowth/Research/QuarterZeros/README.zh.md) · [六个简单拐点](LengthGrowth/Research/SixFlow/README.zh.md) · [能量与最大曲率](LengthGrowth/Research/EnergyPeaks/README.zh.md) · [弧长分布](LengthGrowth/Research/AllTests/README.zh.md) · [Lean 定理](LengthGrowth/LengthGrowth/Inflections/SixInflections.lean) |
-| 双端移动区间 | [联合校正](LengthGrowth/Research/CoupledWindows/README.zh.md) · [投影方程](LengthGrowth/LengthGrowth/TwoEnds/SideEquation.lean) |
+| 双端移动区间 | [联合校正](LengthGrowth/Research/CoupledWindows/README.zh.md) · [拼接方程](LengthGrowth/Research/ArmRegularity/README.zh.md) |
 | 双端演化的线性分析 | [共同权重](LengthGrowth/Research/EvenLines/README.zh.md) · [中心项和方向导数](LengthGrowth/Research/CenteredVariation/README.zh.md) · [整线定义域](LengthGrowth/Research/WholeLineDomain/README.zh.md) · [整线右逆](LengthGrowth/Research/CentralEvolution/README.zh.md) |
 | 指定转数的双端闭合 | [反射轴与初始误差](LengthGrowth/Research/CommonAxis/README.zh.md) · [精确初值](LengthGrowth/Research/ExactClosure/README.zh.md) · [光滑初始曲线](LengthGrowth/Research/InitialLoops/README.zh.md) · [统一估计](LengthGrowth/LengthGrowth/TwoEnds/SmallClosure.lean) |
 | 旋转剖面的零点 | [三个简单零点与扰动界](LengthGrowth/Research/ProfileZeros/README.zh.md) · [非对称扰动](LengthGrowth/Research/TwoSides/README.zh.md) · [双端反射](LengthGrowth/Research/DoubleCount/README.zh.md) · [Lean 定理](LengthGrowth/LengthGrowth/Inflections/ThreeCrossings.lean) |
