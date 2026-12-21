@@ -66,7 +66,7 @@ $$
  \|(A_L-A)u\|_{L^2(I)} &\le C e^{-\sigma L}\|u\|_{H^2(I)} .
 \end{aligned}                                                       \tag{3}
 $$
-The [signed residual estimate](../SignedEstimate/README.zh.md) proves the first line with an explicit rate $1/512$ and gives a comparison lemma for smooth functions of the local state.
+The [signed residual estimate](../SignedEstimate/README.zh.md) proves the first line with an explicit rate $1/512$ and gives a comparison lemma for smooth functions of the local state. The [spatial operator comparison](../OperatorEstimate/README.zh.md) treats the second line in the outward coordinates of either arm, including the origin trace and the full Volterra term.
 
 These follow from the same truncation estimates as (9) of the closed-flow proof applied to each side, with $L_\epsilon\ge L/2$. At the center the profiles and all the coefficients in the trace terms agree. On the outer region $\epsilon x\ge L_\epsilon/5$, $A_L=A_0+G[K](\epsilon L_\epsilon)\partial_x$. Fix the weight $0<\eta<\min(1/8,\sigma\omega/2)$ on an admissible resolvent line, decreasing $\sigma$ first if necessary to include the errors in Section 3 below.
 

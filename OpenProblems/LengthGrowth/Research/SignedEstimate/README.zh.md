@@ -18,7 +18,7 @@ $$
 2. [`observable`](../../LengthGrowth/TwoEnds/CoefficientClass.lean) 将同样的估计传给任意固定的 $C^1$ 函数 $F$。证明用的是紧凸球上的 Lipschitz 估计，因此不必逐项展开多项式。
 3. 若 $F(1,0,0,-\omega)=0$，[`clipped_estimates`](../../LengthGrowth/TwoEnds/ClippedTail.lean) 证明把 $F(z(U))$ 换成 $\chi_A F(z(U))$ 仍保留上述指数。即使把差乘上 $e^{x/256}$，仍有 $C e^{-A/256}$ 的界。
 
-这组引理控制标量系数。式 (3) 第二行还需要把局部项、积分项和原点迹合成为算子估计。
+这组引理控制标量系数。[空间算子估计](../OperatorEstimate/README.zh.md)把局部项、积分项和原点迹合在一起，给出式 (3) 第二行的单侧估计。
 
 ## 复核
 
