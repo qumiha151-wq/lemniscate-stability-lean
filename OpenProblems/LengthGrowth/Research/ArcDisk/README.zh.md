@@ -31,6 +31,10 @@ $$
 
 因此[中心趋于原点](../../LengthGrowth/TwoEnds/CentreLimit.lean)。两臂总长乘以 $\varepsilon$ 趋于零，故即使不扣除中心平移，[全弧误差也一致趋于零](../../LengthGrowth/TwoEnds/UniformTracking.lean)。结合有限时间上的紧性，可取一个[固定圆盘](../../LengthGrowth/TwoEnds/ArcDisk.lean)容纳所有 $\tau\ge1$ 时刻的归一化原弧。
 
+## 接续证明
+
+[任意整数转数的联合极限定理](../AllTurnLimits/README.zh.md)把圆盘界和弧长分布极限落实到同一条纯法向解上。
+
 ## 复核
 
 在 [LengthGrowth](../../) 运行 `lake build LengthGrowth.TwoEnds.ArcDiskAudit`。本组 13 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1245 个模块，未变动的依赖按哈希复用。[公理检查](../../LengthGrowth/TwoEnds/ArcDiskAudit.lean)覆盖本次导入的 `LengthGrowth.TwoEnds` 中 4277 个声明，其中 3018 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

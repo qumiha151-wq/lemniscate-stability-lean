@@ -1,13 +1,13 @@
 # Logarithmic length growth and its verification
 
-The construction gives **one smooth closed trajectory** of planar free elastic flow with
+For every signed turning number the construction gives a smooth closed trajectory of planar free elastic flow with
 $$
        L(t)\sim 2^{5/4}\omega\,t^{1/4}\log t,\qquad
                0.115035<\omega<0.115036 .
 $$
-The symmetric construction has turning number zero. [Part III](AllTurning.md) provides a trajectory for every prescribed integer turning number with the same coefficient. The [combined manuscript](LogarithmicGrowth.tex) includes all three parts. The flow may be started sufficiently late to have six simple inflections at every time. This is a proposed answer to the length question in [Miura and Wheeler, Section 1.2](https://arxiv.org/abs/2404.12619). It also attains the order in the earlier [finite sign-change estimate](../FiniteSignChanges/FiniteSignChanges.md). The proof is a research manuscript with a finite computer-assisted part and partial Lean verification.
+[Part III](AllTurning.md) and the [combined manuscript](LogarithmicGrowth.tex) address the length question in [Miura and Wheeler, Section 1.2](https://arxiv.org/abs/2404.12619). The growth rate attains the order of the [finite sign-change estimate](../FiniteSignChanges/FiniteSignChanges.md).
 
-**Formal status.** Lean proves the [smooth closed flow with turning number zero](../../LengthGrowth/ActualFlow/SmoothOutcome.lean) with [exactly six simple inflections at all times](../SixFlow/README.zh.md) and the [three simple zeros of a stationary rotating profile](../ProfileZeros/README.zh.md). The [energy and maximum curvature theorem](../EnergyPeaks/README.zh.md) proves the three limits in Part III, Section 7 for the zero-turn example. The [single-interval construction](../Barrier/README.zh.md) supersedes the older finite checks for existence. [The smooth pure normal flow for every signed turn](../MaterialGrowth/README.zh.md) has the same length coefficient in all classes. [Six simple inflections on every slice](../SixAllTurns/README.zh.md) hold for each signed turn. [Energy and maximum curvature limits](../AllTurnEnergy/README.zh.md) including finite corrections hold in all classes.
+**Formal status.** The [joint theorem](../../LengthGrowth/TwoEnds/AllTurnLimits.lean) proves all claims in Part III, Section 7 for the same smooth pure normal flow in each signed class. Each time slice has [six simple inflections](../SixAllTurns/README.zh.md). The [energy and peak laws](../AllTurnEnergy/README.zh.md), [uniform position estimate](../ArcDisk/README.zh.md), disk bound and [weak limit for all continuous tests](../AllTurnLimits/README.zh.md) hold together. The [single-interval profile proof](../Barrier/README.zh.md) supersedes the historical finite checks for existence. Run `lake build LengthGrowth.TwoEnds.AllTurnLimitsAudit` in [LengthGrowth](../../) to check the main result. [Audit record](../AllTurnLimits/verification.json).
 
 ## What to read and reproduce
 
