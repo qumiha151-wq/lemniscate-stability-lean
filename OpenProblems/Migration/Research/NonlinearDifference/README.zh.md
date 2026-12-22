@@ -22,6 +22,10 @@ $K$ 控制参考数据和斜率的倒数。$\delta\le1$ 且 $K\delta\le1/2$。�
 
 [`fixed_prices`](../../Migration/Carrier/Corrector/CurvatureDifferences.lean) 在已有代数规则上同时验证四阶主系数、曲率三次项、切向项和长度项。取 $\lambda=0$ 即自由流。
 
+## 接续证明
+
+[零初值差的非线性修正](../UniformCorrection/README.zh.md)给出统一的小误差条件，解出修正并保持非零速度。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Corrector.NonlinearDifferenceAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 779 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Corrector/NonlinearDifferenceAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Corrector` 中 133 个声明，其中 61 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

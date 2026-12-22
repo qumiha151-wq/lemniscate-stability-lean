@@ -177,6 +177,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 非线性余项的哪一部分必须足够小？ | [四阶项与低阶项的差值估计](../NonlinearDifference/README.zh.md) |
+| 参考曲线与真实初值重合时，怎样解出非线性修正？ | [零初值差的非线性修正](../UniformCorrection/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
