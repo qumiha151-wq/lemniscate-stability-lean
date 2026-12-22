@@ -26,6 +26,10 @@ $$
 
 这里的接续指位置在共同时间切片逐点相等。单周期向前解的构造、跨接点的光滑重参数化及宏观第二段比较仍需另证。
 
+## 接续证明
+
+[由时间积分控制整个时间段](../StrongInverse/README.zh.md)同时控制变系数方程的解及其高阶导数的时间积分。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Corrector.FirstComparisonAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 785 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Corrector/FirstComparisonAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Corrector` 中 280 个声明，其中 173 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
