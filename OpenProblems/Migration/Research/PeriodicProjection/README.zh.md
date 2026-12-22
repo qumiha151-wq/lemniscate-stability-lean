@@ -14,6 +14,10 @@
 
 这些结论使周期支的投影和前面几何计算中的平移矩一致。式 (10.8) 还需要时间积分和慢变量估计。
 
+## 接续证明
+
+[用紧参数区间统一估计时间核](../Propagator/README.zh.md)给出式 (10.8) 所需的衰减估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Frequency.PeriodicProjectionAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 104 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Frequency/PeriodicProjectionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Frequency` 中 589 个声明，其中 426 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

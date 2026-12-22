@@ -51,6 +51,12 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 平方可积的特征向量怎样恢复为经典解？ | [光滑雅可比特征基的存在与一致估计](../CompleteJacobi/README.zh.md) |
 | 删去零特征值是否等于消去平移矩？ | [换基互逆与周期投影](../PeriodicProjection/README.zh.md) |
 
+## 时间积分与式 (10.8)
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 怎样同时控制正向与反向的时间核？ | [用紧参数区间统一估计时间核](../Propagator/README.zh.md) |
+
 ## 由微观估计到闭曲线几何
 
 | 第 13 节已核验的结论 | 使用的假设 |
