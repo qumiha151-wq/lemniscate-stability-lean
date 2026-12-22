@@ -169,6 +169,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 常系数求解时四阶导数的估计能否取系数 1？ | [常系数四阶方程的精确求解](../ConstantInverse/README.zh.md) |
+| 怎样同时选取适用于所有长周期的截断次数？ | [变系数的统一幂次估计](../PrincipalMultiplier/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

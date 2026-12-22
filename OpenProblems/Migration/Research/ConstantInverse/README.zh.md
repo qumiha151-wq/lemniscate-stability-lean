@@ -21,6 +21,10 @@ $$
 
 这一部分用于修正[与真实末态精确对齐的参考运动](../ComparisonInput/README.zh.md)。沿曲线变化的最高阶系数需另行处理。
 
+## 接续证明
+
+[变系数的统一幂次估计](../PrincipalMultiplier/README.zh.md)利用紧参数族控制幂次，避免对每个频率单独选取截断次数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Damped.ConstantInverseAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 770 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Damped/ConstantInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Damped` 中 83 个声明，其中 62 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
