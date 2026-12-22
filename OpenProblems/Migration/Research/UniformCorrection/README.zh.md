@@ -12,6 +12,10 @@
 
 `penalty_price` 给出从自由方程加上惩罚系数 $\kappa$ 后的误差上界 $M+|\kappa|K^3$。当前定理使用加权傅里叶空间和完全对齐的初始位置。仅知初始位置与斜率接近的情形还需要另一项论证。
 
+## 接续证明
+
+[第一段比较的精确演化](../FirstComparison/README.zh.md)对已构造的长轨道应用零初值修正，证明法向方程和十阶空间误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Corrector.UniformCorrectionAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 782 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Corrector/UniformCorrectionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Corrector` 中 213 个声明，其中 119 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

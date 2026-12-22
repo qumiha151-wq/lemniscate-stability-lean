@@ -130,6 +130,8 @@ The [microscopic comparison input](../ComparisonInput/README.zh.md) keeps the en
 
 The [variable-coefficient inverse](../VariableInverse/README.zh.md) treats strictly positive smooth two-scale coefficients in the long-period Wiener norms. A finite product-rule construction gives a uniform fourth-derivative bound and a damping gain on lower derivatives.
 
+The [first comparison](../FirstComparison/README.zh.md) now constructs an exact regular segment from the actual terminal slice, assuming a smooth forward cell. It proves the pointwise normal law and an inverse-period bound through ten spatial derivatives in the free case. The second, macroscopic comparison is separate.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
