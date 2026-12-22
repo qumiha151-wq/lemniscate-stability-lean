@@ -20,6 +20,10 @@ $$
 
 这些估计包括全部慢频率。这里给出的是权重方法本身，解方程时还要分别验证乘子、平移投影和宏观方程的条件。
 
+## 接续证明
+
+[中心微观方程只有两项误差](../CentralResidual/README.zh.md)在实际微分和变系数乘法中分别估计去权重的误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Center.SmoothingOrdersAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 264 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Center/SmoothingOrdersAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Center` 中 60 个声明，其中 49 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
