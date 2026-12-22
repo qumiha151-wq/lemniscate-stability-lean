@@ -20,6 +20,10 @@ $$
 
 这组定理处理导数与分母。完整非线性方程还需把这些估计组合到主项、曲率项和切向项。
 
+## 接续证明
+
+[非线性余项的临界估计](../CriticalBound/README.zh.md)证明曲率、切向、惩罚和四阶主项的完整差值估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TraceSpace.GradedJetsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 794 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TraceSpace/GradedJetsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TraceSpace` 中 210 个声明，其中 152 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
