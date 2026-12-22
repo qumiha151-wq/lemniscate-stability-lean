@@ -30,6 +30,10 @@ $$
 
 对于已拼接的自由运动，该式在两个接缝也成立。`coordinate_time` 还给出归一化弧长坐标 $\ell/\lambda$ 在每一段内及其边界的时间导数。
 
+## 接续证明
+
+[等速运动与连续速度](../BalancedMotion/README.zh.md)消去旧参数带来的切向跳跃，并保留每个时刻的像集。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ArcGauge.ArclengthRateAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 819 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ArcGauge/ArclengthRateAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.ArcGauge` 中 81 个声明，其中 65 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
