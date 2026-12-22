@@ -19,6 +19,10 @@ $$
 
 本组对任意正交归一族成立。要对所有右端求解 (10.8)，还须证明完备性、处理周期零模并验证时间估计。
 
+## 接续证明
+
+[傅里叶矩阵的紧自伴逆算子](../SelfAdjointShift/README.zh.md)从矩阵列直接构造移位后的逆算子。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Frequency.JacobiSystemAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 73 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Frequency/JacobiSystemAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Frequency` 中 349 个声明，其中 249 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
