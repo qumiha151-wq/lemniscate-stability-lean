@@ -35,6 +35,10 @@ $$
 
 这里固定快变量的相位，允许慢变量和时间同时变化。完整曲线的右逆还需要宏观方程以及把两个空间变量限制到同一条长周期曲线上的估计。
 
+## 接续证明
+
+[从两个空间变量回到长周期曲线](../LineMultiplier/README.zh.md)保留所有重合频率，并证明慢变量卷积的交换公式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Evolution.FrozenInverseAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 200 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Evolution/FrozenInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Evolution` 中 640 个声明，其中 448 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
