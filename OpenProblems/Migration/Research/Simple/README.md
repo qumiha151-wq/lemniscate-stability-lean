@@ -136,6 +136,8 @@ The [nonzero-data stability theorem](../LowTraceStability/README.zh.md) controls
 
 The [second comparison](../SecondComparison/README.zh.md) produces regular closed motions satisfying the geometric normal equation on the open time interval. A smooth free reference and a sufficiently small first-order displacement are required. The same initial-data threshold works for an interval of penalties.
 
+The [matching theorem](../CommonUnits/README.zh.md) combines the two comparisons with the long history. Under phase separation and cell relaxation it proves a common strict gap relative to the initial length. Matching values alone do not establish smoothness at the two junctions. The long history is free in this theorem.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

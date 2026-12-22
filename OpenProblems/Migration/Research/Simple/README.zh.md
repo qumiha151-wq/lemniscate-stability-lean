@@ -191,6 +191,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 初始五阶范数可能很大，能否只用一阶傅里叶小量控制位置和斜率？ | [非零初值的一阶稳定性](../LowTraceStability/README.zh.md) |
 | 怎样验证放大后的真实末态满足一阶傅里叶小量？ | [第一段末态的宏观初值](../TraceHandoff/README.zh.md) |
 | 给定光滑参考流，怎样让扰动解精确满足原法向方程？ | [第二段比较的精确演化](../SecondComparison/README.zh.md) |
+| 两段衔接之后，能否用最早那条曲线的实际长度衡量分离？ | [同一条初始曲线上的严格分离](../CommonUnits/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

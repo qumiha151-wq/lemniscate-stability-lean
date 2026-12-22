@@ -26,6 +26,10 @@ $$
 
 这一步给出了扰动后的真实运动。它以给定的光滑自由流为前提，尚未证明各段在接缝处光滑。
 
+## 接续证明
+
+[同一条初始曲线上的严格分离](../CommonUnits/README.zh.md)把第一段末态作为第二段初值，换算时间与惩罚系数并保留严格几何余量。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macroscopic.SecondComparisonAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 806 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macroscopic/SecondComparisonAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macroscopic` 中 109 个声明，其中 75 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
