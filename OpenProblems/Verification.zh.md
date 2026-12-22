@@ -71,6 +71,7 @@
 | 固定转数的频谱扰动 | [推导](PenalizedMigration/Research/WindingFlow/README.zh.md) · [定理](PenalizedMigration/PenalizedMigration/Carrier/WindingPerturbation.lean) | [核验记录](PenalizedMigration/Research/WindingFlow/verification.json) |
 | 自由流与整段惩罚系数的等价性 | [推导](PenalizedMigration/Research/FreeToPenalty/README.zh.md) · [定理](PenalizedMigration/PenalizedMigration/Carrier/FreeEquivalence.lean) | [核验记录](PenalizedMigration/Research/FreeToPenalty/verification.json) |
 | 整段系数的转数和长度 | [推导](PenalizedMigration/Research/PenalizedDegree/README.zh.md) · [定理](PenalizedMigration/PenalizedMigration/Carrier/UniformWinding.lean) | [核验记录](PenalizedMigration/Research/PenalizedDegree/verification.json) |
+| 同一条运动的所有有向遍历 | [推导](PenalizedMigration/Research/CommonSwitch/README.zh.md) · [定理](PenalizedMigration/PenalizedMigration/Carrier/CommonSwitch.lean) | [核验记录](PenalizedMigration/Research/CommonSwitch/verification.json) |
 | 初始无自交的惩罚流 | [统一缩放](PenalizedMigration/Research/UniformPenaltyScaling/README.zh.md) · [弧长积分与最低投影](PenalizedMigration/Research/WeakTerminal/README.zh.md) | [缩放核验](PenalizedMigration/Research/UniformPenaltyScaling/verification.json) · [弱收敛核验](PenalizedMigration/Research/WeakTerminal/verification.json) |
 | 正惩罚迁移 | [任意正系数、统一缩放和初值邻域](PenalizedMigration/KernelReplay/Penalized.lean) | [独立复算入口](PenalizedMigration/KernelReplay/README.zh.md) · [共用轨道的记录](Migration/KernelReplay/verification.json) |
 

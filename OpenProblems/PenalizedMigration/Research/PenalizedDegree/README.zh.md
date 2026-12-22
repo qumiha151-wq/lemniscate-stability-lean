@@ -16,6 +16,10 @@
 
 固定正惩罚系数时，已证明的长度范围为每个充分小的正长度。任意指定长度的情形仍待研究。
 
+## 接续证明
+
+[同一条运动的所有有向遍历](../CommonSwitch/README.zh.md)固定系数时先选运动，再同时得到全部非零转数，保持绝对间隔。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.PenalizedDegreeAudit`。本组 6 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 763 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/PenalizedDegreeAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Signed` 中 29 个声明，其中 22 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
