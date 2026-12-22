@@ -30,6 +30,10 @@ $R$ 可以依赖初始五阶范数，$L,D,\eta$ 均先于该范数选定。特�
 
 这是向量方程的定理。宏观应用还需核对参考运动、初值重标度和单周期末态的傅里叶小量。
 
+## 接续证明
+
+[第一段末态的宏观初值](../TraceHandoff/README.zh.md)保留绝对位置，给出小斜率初值的精确重标度和单周期衰减的充分条件。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TraceSpace.LowTraceStabilityAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 801 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TraceSpace/LowTraceStabilityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TraceSpace` 中 417 个声明，其中 296 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
