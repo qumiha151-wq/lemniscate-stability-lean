@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 104,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.Frequency.BasisReturn",
+      "source_sha256": "227aa1d4288673eed5365ae9eba5755096003197c23f55ff09979ad2300af7a0",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.CompleteJacobi": "10759d4aa4fd97cb8194969146afcd7c55b7e59f403b0f35a40864ef63b2da3d"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "56fca6831b6714ac5a54d358c0e24e72d86ccace55ebb385c42935595c042ffe",
+      "seconds": 13.02
+    },
+    {
+      "module": "Migration.Carrier.Frequency.CoefficientInverses",
+      "source_sha256": "cb348a9635fcc375da39f16e3df821ef650d6997e72110d833987606720be184",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.BasisReturn": "56fca6831b6714ac5a54d358c0e24e72d86ccace55ebb385c42935595c042ffe"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.CellBasis.analyze_synth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.CellBasis.synth_analyze' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dd062504299d4453bc635dee710cdca0369a5312276dc8474aae8eb6def99022",
+      "seconds": 12.92
+    },
+    {
+      "module": "Migration.Carrier.Frequency.CellPairing",
+      "source_sha256": "5d8284e0be7ea2c36e78c4796a7726af66b29df4488d3216a2d3ac7b53ecb357",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.CoefficientInverses": "dd062504299d4453bc635dee710cdca0369a5312276dc8474aae8eb6def99022"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.CellBasis.analyze_cf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.CellBasis.reconstruct_cf' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.Carrier.Frequency.CellBasis.analyze_pairing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "4b006dd4facfa5d3246d7d324a77d8a46a5653fd7a37710406aa36815303f5c4",
+      "seconds": 12.72
+    },
+    {
+      "module": "Migration.Carrier.Frequency.TranslationPair",
+      "source_sha256": "aa5b77e070f9a68e1efc792bc2f52f8dec1684e16444df75545f4aef9d6faf4f",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.CellPairing": "4b006dd4facfa5d3246d7d324a77d8a46a5653fd7a37710406aa36815303f5c4"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.pairing_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.translated_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4a04d577631fffef99eaf3027a2728d78d1ac40d324332e59b304e630cec8896",
+      "seconds": 12.62
+    },
+    {
+      "module": "Migration.Carrier.Frequency.RemoveTranslations",
+      "source_sha256": "f8544870cca90f70387e2c71e65a1e04006a176bea3ecd04bbc0012e892b1d77",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.TranslationPair": "4a04d577631fffef99eaf3027a2728d78d1ac40d324332e59b304e630cec8896"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.Translation.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.removeC_centered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.removeC_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "765c3d1ab46c0c33a89c8a866ceddebbb11dfbd2a25f93b3b0395e933ab5110e",
+      "seconds": 12.84
+    },
+    {
+      "module": "Migration.Carrier.Frequency.TranslationKernel",
+      "source_sha256": "183c24697fd39b9cd6ef1d3b2e38266965210addd5430349caa954bb4e639975",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.RemoveTranslations": "765c3d1ab46c0c33a89c8a866ceddebbb11dfbd2a25f93b3b0395e933ab5110e"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.zero_translation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.translation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.periodic_centered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2ee238c236581cb1eb98dccd6793a5942298d523827ea763f532256c6d14b3fb",
+      "seconds": 12.47
+    },
+    {
+      "module": "Migration.Carrier.Frequency.ZeroMask",
+      "source_sha256": "3cd587ce586fee13c18ab33aae28b39fa7f2f5c860c478c6d6a502bfe22dff7d",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.TranslationKernel": "2ee238c236581cb1eb98dccd6793a5942298d523827ea763f532256c6d14b3fb"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.mask_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.periodic_mask' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3c94e6037bd266aace2dab780c614d5e4baa5f305a2354f56bc37f69c52dab0f",
+      "seconds": 12.66
+    },
+    {
+      "module": "Migration.Carrier.Frequency.BoundedProjection",
+      "source_sha256": "9cb61ad3799807a0745a3abb6d72b99a398c7d21d385cb697a71019e5b3ae630",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.ZeroMask": "3c94e6037bd266aace2dab780c614d5e4baa5f305a2354f56bc37f69c52dab0f"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.project0_cf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.project0_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.project0_twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "31d8f731bd6ebac0640b9643137717e17891c011fbed3dcafb7c49dfaaf9d3b5",
+      "seconds": 12.89
+    },
+    {
+      "module": "Migration.Carrier.Frequency.PeriodicProjection",
+      "source_sha256": "3e2ca5d8ee017cc2e8996bbd2c47fd7827cc968dbcc1ea053192497c3ef79620",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.BoundedProjection": "31d8f731bd6ebac0640b9643137717e17891c011fbed3dcafb7c49dfaaf9d3b5"
+      },
+      "log": "'MigrationGeometry.Carrier.Frequency.project0_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.removeC_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Frequency.project0_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a993af7a396a033b0ee77e9acf4c83cdaed4489ea6292739ba59867fa00ef022",
+      "seconds": 13.0
+    },
+    {
+      "module": "Migration.Carrier.Frequency.PeriodicProjectionAudit",
+      "source_sha256": "1eaac1ba58757e34b94edd1915a5f9a617012ee65f220769b04012b7b5806e76",
+      "direct_project_imports": {
+        "Migration.Carrier.Frequency.PeriodicProjection": "a993af7a396a033b0ee77e9acf4c83cdaed4489ea6292739ba59867fa00ef022"
+      },
+      "log": "Checked 589 declarations including 426 theorems in MigrationGeometry.Carrier.Frequency.",
+      "olean_sha256": "03265a1fe1823917a7ed0a3cf0d56387650e8f38cf15b41daccb4004373eb69a",
+      "seconds": 13.22
+    }
+  ],
+  "exit_code": 0
+}

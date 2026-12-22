@@ -13,6 +13,10 @@
 
 由此，第 10.3 节换基估计所用的光滑完备特征基已有构造。时间方程 (10.8) 的解和估计仍是独立的证明任务。
 
+## 接续证明
+
+[换基互逆与周期投影](../PeriodicProjection/README.zh.md)证明两种变换互逆，并把谱投影识别为原来的几何操作。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Frequency.CompleteJacobiAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 95 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Frequency/CompleteJacobiAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Frequency` 中 537 个声明，其中 382 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
