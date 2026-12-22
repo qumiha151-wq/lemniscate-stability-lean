@@ -20,6 +20,10 @@ $$
 
 [`parts_sum` 和 `Samples.recover`](../../Migration/Carrier/TwoModes/TranslationSamples.lean) 对零特征空间的绝对收敛展开应用同一个恢复公式。指数集合无须排序，也无须为每个特征函数选择统一符号。证明适用于任意完备复赋范空间，因此包含连续路径和时间 $L^1$ 等价类。
 
+## 接续证明
+
+[物理时间中的平移方程](../TranslationSolver/README.zh.md)对微观投影去掉的两个方向建立精确的宏观方程和统一上界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TwoModes.TranslationInputAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 425 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TwoModes/TranslationInputAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TwoModes` 中 81 个声明，其中 52 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
