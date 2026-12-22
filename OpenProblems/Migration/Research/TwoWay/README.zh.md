@@ -31,6 +31,10 @@ $$
 
 这组定理只使用上述矩阵条件，不要求给定系统完备。具体算子的矩阵条件、完备性和式 (10.8) 的时间估计需要另证。
 
+## 接续证明
+
+[准周期方程的傅里叶矩阵](../CellMatrix/README.zh.md)从四阶方程推得上文所需的逐向量界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Frequency.TwoWayAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 12 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Frequency/TwoWayAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Frequency` 中 118 个声明，其中 75 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
