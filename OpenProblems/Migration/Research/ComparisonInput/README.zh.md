@@ -23,6 +23,10 @@ $$
 
 位置修正一次选定，随后可取任意固定的有限时间段。结论以单周期向前解为条件。这里完成了比较用的参考运动，还需证明精确流的稳定延拓。
 
+## 接续证明
+
+[常系数四阶方程的精确求解](../ConstantInverse/README.zh.md)证明长周期上的零初值解、精确四阶估计和低阶导数增益。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Comparison.ComparisonInputAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 767 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Comparison/ComparisonInputAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Comparison` 中 387 个声明，其中 272 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

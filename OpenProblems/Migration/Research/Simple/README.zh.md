@@ -164,6 +164,12 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 前一段运动的估计怎样带到下一区间？ | [从真实末态保留两组斜率](../LinkedHistories/README.zh.md) |
 | 能否在第一段比较开始时令位置差严格为零？ | [与真实末态逐点相等的参考运动](../ComparisonInput/README.zh.md) |
 
+## 第 11 节中的四阶求解器
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 常系数求解时四阶导数的估计能否取系数 1？ | [常系数四阶方程的精确求解](../ConstantInverse/README.zh.md) |
+
 ## 由微观估计到闭曲线几何
 
 | 第 13 节已核验的结论 | 使用的假设 |
