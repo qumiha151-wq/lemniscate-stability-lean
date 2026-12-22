@@ -202,6 +202,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 两段速度可能有跳跃，法向速度在接缝时刻是否还有双侧导数定义？ | [接缝时刻的法向速度](../NormalPassages/README.zh.md) |
 | 怎样在原切向速度可能跳跃时求弧长的时间导数？ | [弧长变化与接缝](../ArclengthRate/README.zh.md) |
 | 如何选择弧长坐标的原点，使接缝处的整个速度向量连续？ | [等速运动与连续速度](../BalancedMotion/README.zh.md) |
+| 能否只用新曲线写出速度，同时保留原始长度、嵌入性和分隔余量？ | [等速方程与严格间隙](../EqualPassage/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

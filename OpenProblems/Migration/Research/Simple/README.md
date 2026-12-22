@@ -144,6 +144,8 @@ For the free case the [normal projection](../NormalPassages/README.zh.md) has th
 
 An [equal-speed parametrization](../BalancedMotion/README.zh.md) preserves each image and has a continuous vector velocity across the two junctions. Its moving origin removes the old tangential speed.
 
+The [intrinsic equation](../EqualPassage/README.zh.md) retains all available joint spatial derivatives, the initial length and the original separating line with its full margin.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

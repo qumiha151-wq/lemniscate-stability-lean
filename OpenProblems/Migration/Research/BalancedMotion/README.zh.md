@@ -17,6 +17,10 @@ $$
 
 这里只处理参数与速度。空间高阶导数的保留和正时间的光滑性还需要后续证明。
 
+## 接续证明
+
+[等速方程与严格间隙](../EqualPassage/README.zh.md)把弯曲力与速度写成新曲线的量，严格保留初始长度和原来的分隔余量。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ArcGauge.BalancedMotionAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 821 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ArcGauge/BalancedMotionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.ArcGauge` 中 156 个声明，其中 122 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
