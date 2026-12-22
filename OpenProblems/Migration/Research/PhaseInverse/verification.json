@@ -1,0 +1,150 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 541,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.PhaseLinear.LowerTime",
+      "source_sha256": "54f0eafb851cb7729a676dda71e26c68d0fdb0eea26930d3e2276f217ed015a1",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.OrthogonalSystem": "76dae22450bd44c019c249b6b5a8831f276345c6b4773c3980e8a3e5d237c98f",
+        "Migration.Carrier.PhysicalLinearization": "fa95d2695588479d75303d34fc5ef46f753afb103b0a7ff4586f98056e50ac62"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.lower_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.lower_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.lower_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.lower_ge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "30d3103b240b05332881d90189406fbad6689f78c3408b16f05cd307c3afc6f1",
+      "seconds": 40.16
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.TimeExtension",
+      "source_sha256": "b026b588dc989a00754f815d39cad9d9ea1d48928890173064b3f2a94f7f2252",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.LowerTime": "30d3103b240b05332881d90189406fbad6689f78c3408b16f05cd307c3afc6f1"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.restrict_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.restrict_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.restrict_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.restrict_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ad1a45827146b322217c957fbb4db19a21849a4654ef4810d445ce51528db6da",
+      "seconds": 38.36
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.RegularTangent",
+      "source_sha256": "cf955cd131c5cdf2f5543ac074766f4541e082b19fb0514704820da454d90c7d",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.TimeExtension": "ad1a45827146b322217c957fbb4db19a21849a4654ef4810d445ce51528db6da"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.regular_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.Fits.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "93cc33e34d77b2bff9d6095f62179ed4c01780d1e25d58453d102b0e495697f3",
+      "seconds": 37.27
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.AuxiliarySpeed",
+      "source_sha256": "090eb056b15c10f9ae0b93a381ad76f24100631d8bac7a178a10f421f7a0437b",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.RegularTangent": "93cc33e34d77b2bff9d6095f62179ed4c01780d1e25d58453d102b0e495697f3"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.Tangent.rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.Fits.speed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3f9e18f375e0f68a8a42256cb7c98f820779b77e8bc5e1cc75e13e2ed7684ea9",
+      "seconds": 39.75
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PlanePair",
+      "source_sha256": "518bdf435d50b46dd0fc3d9ba3aecc1970d6930fccbb66bc7583f043c1333fbf",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.AuxiliarySpeed": "3f9e18f375e0f68a8a42256cb7c98f820779b77e8bc5e1cc75e13e2ed7684ea9"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.pair_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.pair_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.act_axis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1dfedbedb1e2a8dcd5a1a4c23476f633592f6ce093bb4e8017fd0255eb9f7c9c",
+      "seconds": 39.05
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PlaneOperator",
+      "source_sha256": "e0d0af634da66843534d7cef712450fbe97b832213f9d96b91e88005c9a4c0ef",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.PlanePair": "1dfedbedb1e2a8dcd5a1a4c23476f633592f6ce093bb4e8017fd0255eb9f7c9c"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.Plane.apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Plane.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2adcf4b98e7abad2f241f1c0a469e50a4ae27853cec66aab5653dbdf10657525",
+      "seconds": 37.69
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PlaneFrame",
+      "source_sha256": "cdf603579ab6e7c5a4afc1a2157c8db8adccf281f897103542033a76a45f44c3",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.PlaneOperator": "2adcf4b98e7abad2f241f1c0a469e50a4ae27853cec66aab5653dbdf10657525"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.Tangent.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.divided' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.multiplied' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "52e23f1cd794b9f01db168c0603476a57b4dd396e67a2c49a41a34b32c5988b3",
+      "seconds": 39.0
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PhaseDirections",
+      "source_sha256": "b439cbe03d4006db5c4170e9f8f3a66b18b10f26bc0640add48cab372a883007",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.PlaneFrame": "52e23f1cd794b9f01db168c0603476a57b4dd396e67a2c49a41a34b32c5988b3"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.phase_on_frame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.phase_axis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.phase_linear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "678e46c29500478995e47723202bb4732c36f0bde01b7e7f00fda745ffdcdb3f",
+      "seconds": 39.08
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PhaseCoefficient",
+      "source_sha256": "78d3359e9021f08afef5762e917ea8af7de57a7df808e8cbcd6ce29adee6858e",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.PhaseDirections": "678e46c29500478995e47723202bb4732c36f0bde01b7e7f00fda745ffdcdb3f"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.Tangent.rate_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.lower_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "bbb6c8dfc8ae538d5bf7cbead4267058174cb3ef4cce67d3edf4612ba7daa04f",
+      "seconds": 38.45
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PhaseSystem",
+      "source_sha256": "61b1025a8632f42a544f5c27b1de31c4d5bd738405376480d4613538beeb0c2c",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.PhaseCoefficient": "bbb6c8dfc8ae538d5bf7cbead4267058174cb3ef4cce67d3edf4612ba7daa04f"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.low_linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.principal_apply' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "6e675e47d230d5c542fa487da874669c845a0d5b345feee781ac1d62a8bd8170",
+      "seconds": 42.11
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.TangentFrame",
+      "source_sha256": "af7ca2a4c4c1b53a199ebd8c4573505577d6e8286d572b29ca3760a5cabd4a32",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.PhaseSystem": "6e675e47d230d5c542fa487da874669c845a0d5b345feee781ac1d62a8bd8170"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.Tangent.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a8074c5e7d73d8f3a9e91af526a118937c4f093e62e62e190cd5ae1aa9c4a88d",
+      "seconds": 38.51
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PhaseAction",
+      "source_sha256": "67a140bf211d0b963a99d96bb32f2a04f5bc05aea9fe08ecdab63f8ee710fe51",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.TangentFrame": "a8074c5e7d73d8f3a9e91af526a118937c4f093e62e62e190cd5ae1aa9c4a88d"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.Tangent.action' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.PhaseLinear.Tangent.Fits.linearized' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "e833591178342589dc9ddad7a96e1535de6c2381cb004ef236fb3a508390b156",
+      "seconds": 38.03
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PhaseInverse",
+      "source_sha256": "a53cc73e8992b10ccc320f3d6c594153656550cffbd67a92b29001749d1a1a81",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.PhaseAction": "e833591178342589dc9ddad7a96e1535de6c2381cb004ef236fb3a508390b156"
+      },
+      "log": "'MigrationGeometry.Carrier.PhaseLinear.phase_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ba45da80177f6e90fe0557bea1aecb66e6c15c90748e06fe677c0fd2a252a097",
+      "seconds": 37.86
+    },
+    {
+      "module": "Migration.Carrier.PhaseLinear.PhaseInverseAudit",
+      "source_sha256": "f8b8498ada4a1bf052389071ccf197890ec61ddfc85938292079eb3803266a91",
+      "direct_project_imports": {
+        "Migration.Carrier.PhaseLinear.PhaseInverse": "ba45da80177f6e90fe0557bea1aecb66e6c15c90748e06fe677c0fd2a252a097"
+      },
+      "log": "Checked 119 declarations including 78 theorems in MigrationGeometry.Carrier.PhaseLinear.",
+      "olean_sha256": "a929c262ce07ce59f6ad72d3d908c6efd54fbd5ee17d00cd69d9cd0bbea1af08",
+      "seconds": 39.44
+    }
+  ],
+  "exit_code": 0
+}

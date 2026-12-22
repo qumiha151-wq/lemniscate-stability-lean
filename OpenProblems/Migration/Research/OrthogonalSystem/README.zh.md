@@ -26,6 +26,10 @@ $$
 
 这一步解决固定宏观区间上的线性问题。长周期曲线还需要换算时间尺度，将平移方向与其余频率重新组合，并控制非线性误差。
 
+## 接续证明
+
+[相位方程的两个主方向与共同右逆](../PhaseInverse/README.zh.md)直接使用切向量及其垂线作为主方向，证明相位线性化的右逆估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingFrame.OrthogonalSystemAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 415 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingFrame/OrthogonalSystemAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingFrame` 中 264 个声明，其中 174 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
