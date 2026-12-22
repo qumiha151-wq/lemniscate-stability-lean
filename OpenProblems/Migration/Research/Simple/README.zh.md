@@ -88,6 +88,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 一阶增益为什么足以重建伴随解及其混合导数？ | [从一阶频率增益到伴随解的空间正则性](../VanishingColumns/README.zh.md) |
 | 变系数微分算子转置后，多出来的项都能控制吗？ | [核对具体二阶系统的伴随方程](../AdjointControl/README.zh.md) |
 | 怎样从任意有界泛函得到所需的快速衰减？ | [统一零频率的近似逆和一阶误差增益](../TrialEquation/README.zh.md) |
+| 怎样避免逐个选择缺失方向的基和核的补空间？ | [从可解右端的稠密性构造有界线性右逆](../KernelApproximation/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

@@ -1,0 +1,119 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 353,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.Macro.FiniteApproximations",
+      "source_sha256": "5deb80109f6d84b5b9aa7571da26e124b7dce5af9eee0bb0880dbd70523be3da",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.TrialEquation": "ee19f58fb46eefe6e38277767c3b8cb2e5889c2d2c355ea8dfa8748ee16f2d6f"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.approximable_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c259543342802492a77f03cfa24e851cfec48123680f4f647dfb3e710c5fd8eb",
+      "seconds": 16.02
+    },
+    {
+      "module": "Migration.Carrier.Macro.ApproximationIdeal",
+      "source_sha256": "2c768e46da9d513cda2f44774115a1a0abe61461f3c17c2837d554d471cfa95f",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.FiniteApproximations": "c259543342802492a77f03cfa24e851cfec48123680f4f647dfb3e710c5fd8eb"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Approximable.push' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.Approximable.pull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.approximable_series' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "da1cced5f688d53c4f21ff84af6a84eee81a126e1d5a0f217b4edbc82e54dc36",
+      "seconds": 13.38
+    },
+    {
+      "module": "Migration.Carrier.Macro.ReachableOutputs",
+      "source_sha256": "62ac20cc88cd959bb950f9383f51a982ffce49f12c77d90785bf77ae67d02f64",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.ApproximationIdeal": "da1cced5f688d53c4f21ff84af6a84eee81a126e1d5a0f217b4edbc82e54dc36"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.rank_lift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3717c1c9c5327d13b6a1a4b050774870bb999835d60e5208e60284fea64f7fe1",
+      "seconds": 13.27
+    },
+    {
+      "module": "Migration.Carrier.Macro.DensePairs",
+      "source_sha256": "a29393c72c6f516e2cb523cf910e67d6bbec16c39de07b3fe1cef63d9f4be1aa",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.ReachableOutputs": "3717c1c9c5327d13b6a1a4b050774870bb999835d60e5208e60284fea64f7fe1"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Separates.lift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d56107e61bbfdf8ebf29f076ce43a0d8a197613f38a5c46ba01c28cf205d96fe",
+      "seconds": 13.7
+    },
+    {
+      "module": "Migration.Carrier.Macro.GraphInverse",
+      "source_sha256": "f10bdc7cb12a164d994d7ca5c4d50a4f6acbc5d0c0ae00d882521c31066c9526",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.DensePairs": "d56107e61bbfdf8ebf29f076ce43a0d8a197613f38a5c46ba01c28cf205d96fe"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.graph_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "07b9754435c384aac2a39968bed5424c41be235e1730808c14d9506180ae5953",
+      "seconds": 13.67
+    },
+    {
+      "module": "Migration.Carrier.Macro.SamplingWeights",
+      "source_sha256": "ff3628a72b84ec02386f6b616478fb7bcb9fa9a8a9cf787dbb44d7f1c7365f11",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.GraphInverse": "07b9754435c384aac2a39968bed5424c41be235e1730808c14d9506180ae5953"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.hats' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e8d07e2df8501bbae6d552d5ff25832d1fc015bd21c1025ecb2a9f6e6a07b591",
+      "seconds": 14.03
+    },
+    {
+      "module": "Migration.Carrier.Macro.SamplingOperator",
+      "source_sha256": "d701ef0e5ed93159c74d5c56aead9ad77c69f498f8f2a1cd46b94f1feaeb8f74",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.SamplingWeights": "e8d07e2df8501bbae6d552d5ff25832d1fc015bd21c1025ecb2a9f6e6a07b591"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.sample_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "25114d80724eb81aa3aebdbe7aa8276968079573c0345896730931ef76d78559",
+      "seconds": 13.22
+    },
+    {
+      "module": "Migration.Carrier.Macro.SamplingApproximation",
+      "source_sha256": "3d9f4f9b72794af31820cbae93d3d211370d87d827827c29b1a76c72753600f7",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.SamplingOperator": "25114d80724eb81aa3aebdbe7aa8276968079573c0345896730931ef76d78559"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.sample_approx' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b223dea9c6097e83c9f23c7f8b86ba91b7b7587189ce6011ac17af3abe21b803",
+      "seconds": 13.33
+    },
+    {
+      "module": "Migration.Carrier.Macro.SamplingEvolution",
+      "source_sha256": "e041a0a4e50ef7e5e1a9ac73d533fbf8a7f1dc56846f707b71aa1f47d7e627c3",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.SamplingApproximation": "b223dea9c6097e83c9f23c7f8b86ba91b7b7587189ce6011ac17af3abe21b803"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.time_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "910a5891c7d843dcc934d2724dae84f38a58777e73974e65ea7d8bffef3cb786",
+      "seconds": 13.36
+    },
+    {
+      "module": "Migration.Carrier.Macro.KernelApproximation",
+      "source_sha256": "306e9de4504eca7ebf95851a02f7d3e34a57b2548e4793380c950462a9ecc107",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.SamplingEvolution": "910a5891c7d843dcc934d2724dae84f38a58777e73974e65ea7d8bffef3cb786"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Law.remainder_approx' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "480f18073ff67cd8a1dbf72c3bb495d9b39d9ade5a659247e7a3172f18e8ee5b",
+      "seconds": 13.89
+    },
+    {
+      "module": "Migration.Carrier.Macro.KernelApproximationAudit",
+      "source_sha256": "81d266ec7cac3f349c8294650c0181e42d5afd3fd3f365ed171c001d6a677a48",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.KernelApproximation": "480f18073ff67cd8a1dbf72c3bb495d9b39d9ade5a659247e7a3172f18e8ee5b"
+      },
+      "log": "Checked 598 declarations including 429 theorems in MigrationGeometry.Carrier.Macro.",
+      "olean_sha256": "f8e99f9809ce88c30b1a5ead622b8319e57ac96e4302b6e682bc43c2c94d0e60",
+      "seconds": 13.42
+    }
+  ],
+  "exit_code": 0
+}

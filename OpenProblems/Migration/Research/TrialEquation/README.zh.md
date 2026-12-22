@@ -33,6 +33,10 @@ $$
 
 对每个指定阶数都可选取该阶加权可和的 $M,N$。第一行同时适用于 $L^1$ 和连续路径的一致范数。两行合用时，第一次应用 $K$ 获得的频率权重可供第二次从可积时间数据转到连续路径时使用。
 
+## 接续证明
+
+[从可解右端的稠密性构造有界线性右逆](../KernelApproximation/README.zh.md)给出从有限秩逼近到精确右逆的通用证明。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macro.TrialEquationAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 343 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macro/TrialEquationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macro` 中 535 个声明，其中 377 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
