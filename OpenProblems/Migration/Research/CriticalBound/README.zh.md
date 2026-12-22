@@ -25,6 +25,10 @@ $Du$ 在此代表从一阶到四阶的导数列，切向和惩罚参数保持不
 
 此处给出压缩估计的非线性部分，尚需处理非零初值并构造实际运动。
 
+## 接续证明
+
+[非零初值的一阶稳定性](../LowTraceStability/README.zh.md)构造带非零初值的精确修正，证明稳定常数与初始五阶范数无关。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TraceSpace.CriticalBoundAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 797 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TraceSpace/CriticalBoundAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TraceSpace` 中 334 个声明，其中 233 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

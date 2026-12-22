@@ -188,6 +188,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样处理高阶导数的乘积，同时保留短时间内的衰减？ | [高频相消时仍有效的乘积估计](../GradedEmbeddingLaw/README.zh.md) |
 | 怎样把解算子的界用于四阶导数和斜率倒数？ | [曲线导数和倒数](../GradedJets/README.zh.md) |
 | 带高频的扰动能否使整个曲率方程的余项足够小？ | [非线性余项的临界估计](../CriticalBound/README.zh.md) |
+| 初始五阶范数可能很大，能否只用一阶傅里叶小量控制位置和斜率？ | [非零初值的一阶稳定性](../LowTraceStability/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
