@@ -16,6 +16,10 @@ $$
 
 求和时有一个容易忽略的区别。时间积分输入仅保证 $y$ 在连续路径范数中保留原有的空间阶数。处理 $\mu_i y_i$ 时必须换到有四阶增益的时间范数，再做[绝对收敛的换序](../../Migration/Carrier/Evolution/AcrossSeries.lean)。[积分恒等式](../../Migration/Carrier/Evolution/RestorePaths.lean)分别在连续路径和积分等价类中求和，所以不需要假设 $w$ 在时间上一致有界。
 
+## 接续证明
+
+[式 (10.8) 的两个右端和四阶算子](../FrozenEquation/README.zh.md)识别四阶算子，并区分周期投影与非周期输入。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Evolution.RestoreEquationAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 180 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Evolution/RestoreEquationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Evolution` 中 523 个声明，其中 374 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
