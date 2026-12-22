@@ -140,6 +140,8 @@ The [matching theorem](../CommonUnits/README.zh.md) combines the two comparisons
 
 The [assembled trajectory](../AssembledFamily/README.zh.md) has jointly continuous spatial derivatives through order five on the entire closed slab, including both junctions. Its velocity has one-sided limits on each piece.
 
+For the free case the [normal projection](../NormalPassages/README.zh.md) has the prescribed two-sided time derivative even at the junctions. Each jump of the vector velocity is a continuous multiple of the spatial derivative.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

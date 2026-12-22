@@ -14,6 +14,10 @@
 
 假设沿用相位分离、光滑参考流与单周期松弛。自由情形在三个开区间内满足同一方程。带惩罚时首段仍为自由流。这里还没有证明原参数下的时间导数穿过接缝连续。
 
+## 接续证明
+
+[接缝时刻的法向速度](../NormalPassages/README.zh.md)证明投影后的双侧导数存在，速度差只能沿切向。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Junction.AssembledFamilyAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 814 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Junction/AssembledFamilyAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Junction` 中 122 个声明，其中 77 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
