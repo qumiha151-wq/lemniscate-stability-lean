@@ -19,6 +19,10 @@ $$
 
 如果 $Y$ 在整个紧时间区间内简单，[`embedded_release`](../../Migration/Carrier/Release/EmbeddedRelease.lean) 先用统一的位置界选弦长尺度，再选振幅阈值，最后增大 $N$。所得弦长比的正下界适用于整个开物理时间区间、所有足够小的固定振幅和任意起点的一个半开周期，也给出速度的统一正下界。
 
+## 接续证明
+
+[长时间轨道的高阶空间展开](../SpatialProfile/README.zh.md)在包含时间端点的区间上控制任意指定阶的空间余项。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Release.EmbeddedReleaseAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 746 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Release/EmbeddedReleaseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Release` 中 401 个声明，其中 301 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
