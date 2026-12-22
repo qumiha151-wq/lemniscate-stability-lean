@@ -22,6 +22,10 @@ $$
 
 这就落实了文稿式（12.1）之前的投影条件以及式（12.1）。后续还需要构造正时间延拓，并完成与长周期演化的比较。
 
+## 接续证明
+
+[长周期上的双相位展开与时间积分](../LocalizedExpansion/README.zh.md)把均匀估计推广到任意连续参数路径，利用时间权重同时控制上确界和积分。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Departure.PrescribedExitAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 719 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Departure/PrescribedExitAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Departure` 中 729 个声明，其中 547 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

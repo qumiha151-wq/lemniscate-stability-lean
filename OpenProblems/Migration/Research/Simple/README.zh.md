@@ -128,6 +128,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样避免事先指定几百阶导数？ | [从单个收敛展开得到任意阶正则性](../SmoothBranch/README.zh.md) |
 | 怎样在全部负时间上控制式（12.1）的混合导数？ | [单周期古解的任意阶指数衰减](../AncientDecay/README.zh.md) |
 | 能否精确指定末端负模投影并保持二阶误差？ | [精确指定末端负模投影](../PrescribedExit/README.zh.md) |
+| 时间区间增长到周期数平方时，怎样保持系数范数有界？ | [长周期上的双相位展开与时间积分](../LocalizedExpansion/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
