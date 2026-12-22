@@ -27,6 +27,10 @@ $$
 
 `Ready.straightens` 证明，从这些截面出发的任意满足 `Slice.Motion` 和 `Slice.free` 的全局正则延拓，能量和宽度都趋于零，单周期长度趋于水平位移，单位切向量一致趋于 $1$。该结论以给定这样的延拓为前提。
 
+## 接续证明
+
+[从单个收敛展开得到任意阶正则性](../SmoothBranch/README.zh.md)用方程恢复最高阶导数，把一次收敛展开提升到任意阶联合光滑。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Departure.SubcriticalExitAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 710 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Departure/SubcriticalExitAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Departure` 中 471 个声明，其中 369 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
