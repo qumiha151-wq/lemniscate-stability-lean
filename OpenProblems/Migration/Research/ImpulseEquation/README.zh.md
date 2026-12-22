@@ -20,6 +20,10 @@ $$
 
 这一步允许任意实数 $\nu$，包括零。与时间长度无关的有界性还需要按 $\nu$ 的符号选择积分方向。推广到任意多个输入频率还需要估计求和。
 
+## 接续证明
+
+[单个频率的时间估计与四阶增益](../FourthGain/README.zh.md)用同一标量方程处理正、负特征值。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Evolution.ImpulseEquationAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 111 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Evolution/ImpulseEquationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Evolution` 中 117 个声明，其中 86 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
