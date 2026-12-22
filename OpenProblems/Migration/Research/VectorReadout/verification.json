@@ -1,0 +1,99 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 388,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.MovingFrame.AbsoluteSeries",
+      "source_sha256": "9ef5affb30c80284b6b19af1c3f21834ae2db7191a476cf6b890d62180770dbc",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.InverseEstimates": "0725f9f7d53396aad3cf3dfb21b6ed52654ca1953e2c0cf51ae2862c9038284b"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.absolute_cf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "db84b61c690d66ce14103303dbaa6c681c52f247e0aa3bfb27fb935aeca967e9",
+      "seconds": 15.16
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.FrameSamples",
+      "source_sha256": "57c6e5361f0fb71e48b794ea42c8f05d1f525ee2047c89a3209a00156e48c63e",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.AbsoluteSeries": "db84b61c690d66ce14103303dbaa6c681c52f247e0aa3bfb27fb935aeca967e9"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.val_joint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.val_cf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "06530f34415a8a77a416f4bafda72d1e99170dfa67e42f35c112a8d178f780f9",
+      "seconds": 13.17
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.FrameDifferentiation",
+      "source_sha256": "2275fc9da4298bd59363edc5dab0f5929ece700be43fa6e468c1d5957e9d374d",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.FrameSamples": "06530f34415a8a77a416f4bafda72d1e99170dfa67e42f35c112a8d178f780f9"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.val_ext' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.val_x' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "23430a162f836f7eed51e68b68a6b1930d61a321a4a4836127be483c9ba4e436",
+      "seconds": 13.31
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.TimeSynthesis",
+      "source_sha256": "c406fd1f2cc0a6c4db69d4583c471e0a26f96df2515ae4496e8961688dfc8fa4",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.FrameDifferentiation": "23430a162f836f7eed51e68b68a6b1930d61a321a4a4836127be483c9ba4e436"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.time_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6b6183b2a533b208e8b62f18b85b97143caf52bb7044dfee2619df610b8691c8",
+      "seconds": 13.89
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.TimeReadout",
+      "source_sha256": "c8cf102f965a65aeecfe85a636edca8f13714979f945cafc1ffb10d3449c54bf",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.TimeSynthesis": "6b6183b2a533b208e8b62f18b85b97143caf52bb7044dfee2619df610b8691c8"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.read_time' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.read_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e3a5c98495bb8a0e7aa41dafea3e5bfbd720584a1011533b0f61ab619de9dc77",
+      "seconds": 13.67
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.PhysicalTime",
+      "source_sha256": "97f985e7116fba6ebfae25587c94bce9941e54dd96f101d21e3324f732dfb976",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.TimeReadout": "e3a5c98495bb8a0e7aa41dafea3e5bfbd720584a1011533b0f61ab619de9dc77"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Motion.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Integrated.motion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "46b73ab7d7f7e77237d6082ab274333875c296d9547fd9231d1f4cff8530c614",
+      "seconds": 14.0
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.TimeDerivative",
+      "source_sha256": "efbdbdb87ccfe2ce2158618ddbaa7e86f260030e5eb80fa470b35656670c6b06",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.PhysicalTime": "46b73ab7d7f7e77237d6082ab274333875c296d9547fd9231d1f4cff8530c614"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.motion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "64871c09bf3db307e724613490a4816f98b62c637d035cdf345a852f8343eba0",
+      "seconds": 14.39
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.VectorReadout",
+      "source_sha256": "5eb6fa3f0a49b875a0da20e6fac7a551991c6a55284e59d61cfc0514d218c60b",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.TimeDerivative": "64871c09bf3db307e724613490a4816f98b62c637d035cdf345a852f8343eba0"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.vector_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.vector_cf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d11b668b4fcf64a76a32054606f8d6347a02dea9ff89e9dff0da9bca775fc2bf",
+      "seconds": 14.31
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.VectorReadoutAudit",
+      "source_sha256": "7c9515cb4a43bba5f3ddcb954f1af5599276e90b55fdf487a8fef5764fc0b068",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.VectorReadout": "d11b668b4fcf64a76a32054606f8d6347a02dea9ff89e9dff0da9bca775fc2bf"
+      },
+      "log": "Checked 60 declarations including 51 theorems in MigrationGeometry.Carrier.MovingFrame.",
+      "olean_sha256": "322b07cf8f752b0e91ad77aacc974c748e85fe26bb34928e7c2256397f5975b0",
+      "seconds": 13.72
+    }
+  ],
+  "exit_code": 0
+}

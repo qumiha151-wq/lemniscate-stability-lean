@@ -24,6 +24,10 @@ $$
 
 本页结论的主部是 $\operatorname{diag}(c,-c)$。回到一般变化的主方向还需要验证基底变换与一、二阶导数的关系。
 
+## 接续证明
+
+[傅里叶积分方程与时空点值方程](../VectorReadout/README.zh.md)用绝对收敛级数还原时空导数以及端点的取值。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macro.InverseEstimatesAudit`。本组 13 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 380 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macro/InverseEstimatesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macro` 中 806 个声明，其中 587 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
