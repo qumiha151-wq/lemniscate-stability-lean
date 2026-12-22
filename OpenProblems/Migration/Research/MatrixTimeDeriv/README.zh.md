@@ -18,6 +18,10 @@ $$
 
 [空间乘积法则](../../Migration/Carrier/MovingFrame/MatrixSpaceDeriv.lean)只用到输入具有二阶带权绝对和。在 $f$ 满足连续右端的时间积分方程时，[`Term.time`](../../Migration/Carrier/MovingFrame/MatrixTimeDeriv.lean) 还在开时间区间证明 $(Mf)_t=M_t f+M f_t$。因此主方向随时空变化产生的低阶项都可以逐项核对。
 
+## 接续证明
+
+[从主方向回到原坐标的连续右逆](../FrameContinuous/README.zh.md)在原坐标中得到连续输入的有界线性右逆。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingFrame.MatrixTimeDerivAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 397 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingFrame/MatrixTimeDerivAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingFrame` 中 109 个声明，其中 89 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

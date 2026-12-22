@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 406,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.MovingFrame.PhysicalSystem",
+      "source_sha256": "d9a78cca41eceadccaf032129f02e1c408a3e6e98123cf57e5d45341968e5787",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixTimeDeriv": "734c6030f88b062dd8ec7b39656eb8f873061f5025c5f391a3bf1eae91b2e658"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.System.coeff_diag' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.System.operator_exists' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "459cca4f6e98f250e99c0fce6390af60a99e7d1f4fc1bf078840a229270fa93d",
+      "seconds": 13.49
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.SystemRows",
+      "source_sha256": "13761a508db9d363268f5ce5f5c292179dcd01022321fcfa899597158d105d63",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.PhysicalSystem": "459cca4f6e98f250e99c0fce6390af60a99e7d1f4fc1bf078840a229270fa93d"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.System.Represents.rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.System.Represents.inc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.System.diag_represents' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "b4fc790a8fd16b5f5d1ffa28efbdc0c43eb586137a27e92cb6721e2bd61e1791",
+      "seconds": 15.53
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.SystemReadout",
+      "source_sha256": "30acc58e87fd708fb7ad2f041cccda55271bd5dfa6831e05c901829b19e91ffc",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.SystemRows": "b4fc790a8fd16b5f5d1ffa28efbdc0c43eb586137a27e92cb6721e2bd61e1791"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.System.Represents.physical' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.System.Represents.trace_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "986aa13d42247482eb90f32a5935934c5dbb464830601945c09d4c7eaf21ffcb",
+      "seconds": 14.58
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.PrincipalFrame",
+      "source_sha256": "43cba4f358f14a52330e4b857be2a3b3851c2ff9f54f6a04de70a7ef650811c4",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.SystemReadout": "986aa13d42247482eb90f32a5935934c5dbb464830601945c09d4c7eaf21ffcb"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Frame.law' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "55e7a49d58d14fb67fdd730bbacc48c304c5135913d6040c4ef64a1df057549b",
+      "seconds": 12.95
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.FrameIdentity",
+      "source_sha256": "71a17028c4c4836f6458ca1e954b60aa2fe196a60371ea25b3948c59027581c3",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.PrincipalFrame": "55e7a49d58d14fb67fdd730bbacc48c304c5135913d6040c4ef64a1df057549b"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Frame.Diagonalizes.chain' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "b001b32b92d431e920309b584cf462dca29718ae5380d2f17f9179acbea86c95",
+      "seconds": 13.08
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.FrameSpaceIdentity",
+      "source_sha256": "55cfcb5d8b7fb29d690f0c39932781633955907c08ef18ef94145c57b7d54b99",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.FrameIdentity": "b001b32b92d431e920309b584cf462dca29718ae5380d2f17f9179acbea86c95"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Frame.spatial_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Frame.Diagonalizes.physical_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "01016695a75f08a3757d12d3afe29610a30b6c92fe6990e807eee4e5803ed088",
+      "seconds": 14.81
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.FrameMotion",
+      "source_sha256": "0b68fa18fe7f622afd99701a902ccd0b3e83d66d17b2b23622c2af4200dd29d8",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.FrameSpaceIdentity": "01016695a75f08a3757d12d3afe29610a30b6c92fe6990e807eee4e5803ed088"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Frame.Diagonalizes.pull' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Frame.Diagonalizes.lift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "eb4a54104b1ef0fbdd87ba1eeb0082ae1605c69e9a2a6010fa1f1025f750e3f5",
+      "seconds": 15.5
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.ClassicalSystem",
+      "source_sha256": "45da3ce30e587f650d37104f6f14349663e49c8c6088b68aba9d09ea85f50955",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.FrameMotion": "eb4a54104b1ef0fbdd87ba1eeb0082ae1605c69e9a2a6010fa1f1025f750e3f5"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.System.Represents.classical_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "ef7457ad320b3853e486ff501494a43383cf2903701d446138756a061e9febc8",
+      "seconds": 14.48
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.FrameContinuous",
+      "source_sha256": "3c60d3b5260828345e75a771f69d6ce26c08111ef434a815fdb271fa3d5766fd",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.ClassicalSystem": "ef7457ad320b3853e486ff501494a43383cf2903701d446138756a061e9febc8"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Frame.Diagonalizes.continuous_inverse' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "olean_sha256": "57f1ca052eaaa98d6b7fc382ba75f9331c47bd1d48bc5933812e6181c536ee64",
+      "seconds": 14.61
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.FrameContinuousAudit",
+      "source_sha256": "7882bb6c2c2f6aa38053894b7fca8503c9ee7689732c96737b3d3b6cfd9de4ce",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.FrameContinuous": "57f1ca052eaaa98d6b7fc382ba75f9331c47bd1d48bc5933812e6181c536ee64"
+      },
+      "log": "Checked 191 declarations including 126 theorems in MigrationGeometry.Carrier.MovingFrame.",
+      "olean_sha256": "5f38f788f46055087cc0db6774b32769de70fd2c885c367437b94057d60ea747",
+      "seconds": 13.83
+    }
+  ],
+  "exit_code": 0
+}

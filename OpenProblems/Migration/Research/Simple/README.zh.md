@@ -94,6 +94,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 时间可积与连续输入能否共用同一个精确右逆？ | [对角主部下的共同右逆与式（9.1）](../InverseEstimates/README.zh.md) |
 | 旋转基底前，能否把逐个系数的时间积分方程还原为点值方程？ | [傅里叶积分方程与时空点值方程](../VectorReadout/README.zh.md) |
 | 时变基底如何影响二阶空间导数和一阶时间导数？ | [时变矩阵的乘积法则与傅里叶乘子估计](../MatrixTimeDeriv/README.zh.md) |
+| 主方向随时空变化时，怎样还原原坐标中的方程？ | [从主方向回到原坐标的连续右逆](../FrameContinuous/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
