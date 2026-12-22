@@ -20,6 +20,10 @@ $$
 
 [`order_series`](../../Migration/Carrier/LongPeriod/AbsoluteAssembly.lean) 还允许无穷多个具有可和范数的输出。
 
+## 接续证明
+
+[非中心输入的共同近似右逆](../HighInverse/README.zh.md)将非中心部分的误差统一控制在与周期成反比的量级。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LongPeriod.ApproxAssemblyAudit`。本组 13 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 248 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LongPeriod/ApproxAssemblyAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LongPeriod` 中 232 个声明，其中 176 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

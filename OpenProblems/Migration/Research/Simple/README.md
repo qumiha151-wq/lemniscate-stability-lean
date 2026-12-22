@@ -80,6 +80,8 @@ The [time solution operators](../CommonBounds/README.zh.md) act on genuine L¹ e
 
 The [frozen inverse for (10.8)](../FrozenInverse/README.zh.md) includes both time norms, integral-to-trace control, the periodic projection and the spectral endpoint conditions.
 
+The [noncentral approximate right inverse](../HighInverse/README.zh.md) sums the exact residues without an auxiliary group width or cutoff. Its principal-operator error is bounded by a constant times the inverse period.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
