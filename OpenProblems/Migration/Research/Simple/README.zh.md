@@ -185,6 +185,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 放大后高阶导数很大，怎样控制整个时间段的斜率？ | [由时间积分控制整个时间段](../StrongInverse/README.zh.md) |
+| 怎样处理高阶导数的乘积，同时保留短时间内的衰减？ | [高频相消时仍有效的乘积估计](../GradedEmbeddingLaw/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

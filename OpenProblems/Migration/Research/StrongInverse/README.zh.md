@@ -26,6 +26,10 @@ $$
 
 这是第二段比较所需的线性结论。非零初值和非线性乘积还需要单独处理。
 
+## 接续证明
+
+[高频相消时仍有效的乘积估计](../GradedEmbeddingLaw/README.zh.md)用带频率上界的展开证明双范数乘积估计和不动点定理。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TraceSpace.StrongInverseAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 788 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TraceSpace/StrongInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TraceSpace` 中 61 个声明，其中 41 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
