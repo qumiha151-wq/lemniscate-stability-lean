@@ -21,6 +21,10 @@ $$
 
 这里的时间输入是连续的。推广到时间 $L^1$ 时，还需要证明连续轨迹和二阶可积解兼容。
 
+## 接续证明
+
+[变化主方向下的自由端右逆](../OrthogonalSystem/README.zh.md)利用稠密性恢复可积输入的方程，在原坐标中证明三项估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingFrame.FrameContinuousAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 406 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingFrame/FrameContinuousAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingFrame` 中 191 个声明，其中 126 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
