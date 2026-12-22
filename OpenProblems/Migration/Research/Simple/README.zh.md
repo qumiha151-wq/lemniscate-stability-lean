@@ -86,6 +86,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样排除在时间两端为零的非零伴随解？ | [用带权能量证明伴随方程的唯一性](../AdjointUniqueness/README.zh.md) |
 | 如何从自由端点测试推出时间正则性和两个端点值？ | [两次时间积分给出连续的伴随解](../ClassicalAdjoint/README.zh.md) |
 | 一阶增益为什么足以重建伴随解及其混合导数？ | [从一阶频率增益到伴随解的空间正则性](../VanishingColumns/README.zh.md) |
+| 变系数微分算子转置后，多出来的项都能控制吗？ | [核对具体二阶系统的伴随方程](../AdjointControl/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

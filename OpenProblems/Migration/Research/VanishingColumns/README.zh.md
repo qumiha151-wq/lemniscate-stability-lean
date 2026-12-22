@@ -21,6 +21,10 @@ $W_j(f)=-\sum_i W_i(K_{ij}f)$。[`dual_gain`](../../Migration/Carrier/Macro/Smoo
 
 这里的一阶增益和低阶项控制是明确的假设。对具体算子还需分别验证。
 
+## 接续证明
+
+[核对具体二阶系统的伴随方程](../AdjointControl/README.zh.md)对第 9 节的对角主部逐项验证低阶估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macro.VanishingColumnsAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 322 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macro/VanishingColumnsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macro` 中 329 个声明，其中 235 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
