@@ -16,6 +16,10 @@ $$
 
 应用到式（12.4）时，仍需从实际位移和方程误差中分别提出振幅、压缩时间以及 $1/N$ 的因子。
 
+## 接续证明
+
+[长周期曲线上的实际离开项](../ReleaseBounds/README.zh.md)验证式（12.3）的位移及其空间、时间导数，得到式（12.4）的第一组估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Release.LocalizedExpansionAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 593 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Release/LocalizedExpansionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Release` 中 59 个声明，其中 40 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
