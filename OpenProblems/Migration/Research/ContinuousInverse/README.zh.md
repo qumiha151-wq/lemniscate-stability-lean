@@ -18,6 +18,10 @@ $$
 
 此结论针对连续时间输入。还需构造与时间 $L^1$ 估计兼容的选取。
 
+## 接续证明
+
+[对角主部下的共同右逆与式（9.1）](../InverseEstimates/README.zh.md)用两次余项作用构造共同右逆。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macro.ContinuousInverseAudit`。本组 8 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 368 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macro/ContinuousInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macro` 中 703 个声明，其中 518 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

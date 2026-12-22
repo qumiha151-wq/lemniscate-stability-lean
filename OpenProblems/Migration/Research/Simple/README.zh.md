@@ -91,6 +91,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样避免逐个选择缺失方向的基和核的补空间？ | [从可解右端的稠密性构造有界线性右逆](../KernelApproximation/README.zh.md) |
 | 单个频率的时间采样能否控制整个误差算子？ | [从逐个频率到整个余项算子](../TotalAdjoint/README.zh.md) |
 | 排除所有障碍后，如何得到对任意连续输入都有效的线性解算子？ | [连续时间输入的精确自由端点右逆](../ContinuousInverse/README.zh.md) |
+| 时间可积与连续输入能否共用同一个精确右逆？ | [对角主部下的共同右逆与式（9.1）](../InverseEstimates/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

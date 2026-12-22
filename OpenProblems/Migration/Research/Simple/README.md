@@ -90,6 +90,8 @@ The [quadratic parametrix](../TrialEquation/README.zh.md) uses a single formula 
 
 The [continuous free-end inverse](../ContinuousInverse/README.zh.md) solves the two-component equation in its diagonal principal frame.
 
+The [joint inverse](../InverseEstimates/README.zh.md) proves all three estimates of (9.1) in the diagonal principal frame, including the continuous trace for integrable forcing.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
