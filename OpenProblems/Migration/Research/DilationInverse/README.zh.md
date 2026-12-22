@@ -23,6 +23,10 @@ $$
 
 本组对任意具备第 9 节右逆的系统成立。代入 $\sigma=\kappa/n^2$ 后，$W$ 的二阶导数还需按长周期空间变量换算。
 
+## 接续证明
+
+[宏观右逆与实际法向主项](../TranslationSource/README.zh.md)把空间导数和时间导数的比例代入法向方程，完整还原平移主项。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.PhaseLinear.DilationInverseAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 423 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/PhaseLinear/DilationInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.PhaseLinear` 中 118 个声明，其中 91 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
