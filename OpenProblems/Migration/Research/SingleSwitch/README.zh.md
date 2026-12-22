@@ -31,6 +31,10 @@ $$
 
 [同一条运动的所有有向遍历](../../../PenalizedMigration/Research/CommonSwitch/README.zh.md)在惩罚流项目中从同一组条件推出有界系数区间的统一结论。
 
+## 接续证明
+
+[带周期位移的单胞怎样延拓到所有正时间](../EternalAngle/README.zh.md)直接从角度与能量屏障控制半径、实际时间和耗散。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.NormalFlow.SingleSwitchAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 909 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/NormalFlow/SingleSwitchAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.NormalFlow` 中 94 个声明，其中 61 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

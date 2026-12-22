@@ -154,6 +154,8 @@ In the [semilinear equation](../ThirdOrderBound/README.zh.md) the coefficient of
 
 [A single switch](../SingleSwitch/README.zh.md) suffices for every initial length and gap. The proof removes the tangential velocity by smooth characteristics. It still requires a shrinking simple phase history, a separating reference flow and relaxation of a released cell.
 
+[Global continuation for a subcritical affine cell](../EternalAngle/README.zh.md) now follows from the initial angle and speed. The conserved displacement is positive. The physical clock covers all positive times, with an explicit exponential energy estimate.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
