@@ -14,6 +14,10 @@ $$
 
 这完成了式（12.8）和此前的长时间轨道构造。还需构造所要求的相位，并验证同一条轨道在终点后的延拓和比较。
 
+## 接续证明
+
+[把法向方程写成向量方程](../UniformGauge/README.zh.md)引入切向参数速度，证明冻结后的完整向量方程和速度下界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Terminal.RealizedProfileAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 751 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Terminal/RealizedProfileAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Terminal` 中 111 个声明，其中 78 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
