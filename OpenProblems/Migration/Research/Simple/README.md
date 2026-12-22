@@ -150,6 +150,8 @@ In the [semilinear equation](../ThirdOrderBound/README.zh.md) the coefficient of
 
 [Spatial smoothing](../PositiveTimeSpace/README.zh.md) holds on every positive-time subinterval including the terminal slice. A maximum estimate for each mode gains four orders and closes an induction from the initial five continuous spatial derivatives.
 
+[Joint smoothness](../JointRegularity/README.zh.md) now holds on the open time interval, including both former seams. The induction commutes spatial differentiation with the time integral of the velocity.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
