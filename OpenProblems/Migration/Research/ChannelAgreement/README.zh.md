@@ -18,6 +18,10 @@ $$
 
 Lean 还证明了[线性性](../../Migration/Carrier/Evolution/ChannelLinear.lean)和[相容性](../../Migration/Carrier/Evolution/ChannelAgreement.lean)。连续输入放入 $L^1$ 后，解仍是同一条连续路径，时间导数对应同一等价类。
 
+## 接续证明
+
+[全部谱值的加权估计](../SpectralSuperposition/README.zh.md)把单个谱值的估计推广到任意谱值族。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Evolution.ChannelAgreementAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 149 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Evolution/ChannelAgreementAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Evolution` 中 409 个声明，其中 297 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

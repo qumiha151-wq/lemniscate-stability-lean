@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 158,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.Evolution.MixedSums",
+      "source_sha256": "a7a15f7817cf17395d3f954395bf1138cf5e2d9946a341bc25d1e0e0695bc385",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.ChannelAgreement": "08543da783009d61740b9e2d98e0691fc3c6b9cabaf26a27900590dcaa4c0b87"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.mixed_nn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.mixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "7b18e47b6959f575895fd54939a874c2428925537df34afe20edc55bfb3a6252",
+      "seconds": 13.11
+    },
+    {
+      "module": "Migration.Carrier.Evolution.MixedFlip",
+      "source_sha256": "81e2249dda9854b4d1b0c76ca1ebc9bc9e7bfb4397ba31701a5fa6c6c6960c97",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.MixedSums": "7b18e47b6959f575895fd54939a874c2428925537df34afe20edc55bfb3a6252"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.Mixed.flip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.Mixed.flip_norm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ed68d18c706a4c330a077f248c4f19fa9bf5732bd508ca40bf354806d482932d",
+      "seconds": 12.83
+    },
+    {
+      "module": "Migration.Carrier.Evolution.MixedGain",
+      "source_sha256": "0f482cb53b680511149edf2bc26239db847a2a95ca8e113b914135374d510a0f",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.MixedFlip": "ed68d18c706a4c330a077f248c4f19fa9bf5732bd508ca40bf354806d482932d"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.Mixed.gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.Mixed.bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "afc5f4bdc30d7a6177f6cfbb29e9373ee5cf9670badfd0f61e1b0b071fe21e4d",
+      "seconds": 13.09
+    },
+    {
+      "module": "Migration.Carrier.Evolution.MixedColumns",
+      "source_sha256": "76d7dfd4e5440f4d9f343cffa0877235e612d47a60d6bd23ed17bf1eef9dbfc1",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.MixedGain": "afc5f4bdc30d7a6177f6cfbb29e9373ee5cf9670badfd0f61e1b0b071fe21e4d"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.Mixed.columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.Mixed.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5026078e7fd50c5ef8a0d9672aa16312e4fade63bc54ddb0a359fd884bf139b6",
+      "seconds": 12.67
+    },
+    {
+      "module": "Migration.Carrier.Evolution.SpectralFamily",
+      "source_sha256": "4743eb9b8a7e31986359f30d1b587091ee1d5db47fc2cecb8c50f1fe907581fa",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.MixedColumns": "5026078e7fd50c5ef8a0d9672aa16312e4fade63bc54ddb0a359fd884bf139b6"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.Rate.evolution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.Rate.family_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "75a461ba02cfe5d81c3f20c6a12b2700cb123a82f3d0e8f917decc1b04a283d9",
+      "seconds": 12.73
+    },
+    {
+      "module": "Migration.Carrier.Evolution.SpectralTrace",
+      "source_sha256": "1ba9c310b0d79b82eeecbae81c9e5483aa6a03d793fcaa5025d8c54ed4386677",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.SpectralFamily": "75a461ba02cfe5d81c3f20c6a12b2700cb123a82f3d0e8f917decc1b04a283d9"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.Rate.Family.path' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.Rate.Family.cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.Rate.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "e1436a3ea32a59c45932659f1e30ac8d38758ca6bff95bf061a763793fddf3f0",
+      "seconds": 13.48
+    },
+    {
+      "module": "Migration.Carrier.Evolution.SpectralGain",
+      "source_sha256": "fb364b1cb1e12111f80c0e651077df4282763ee42d1fd1d8109f2e84eafa5dd6",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.SpectralTrace": "e1436a3ea32a59c45932659f1e30ac8d38758ca6bff95bf061a763793fddf3f0"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.Rate.Family.speed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.Rate.Family.gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "91446fee0f95a3ef75c820329cb168334034c6d67bcf06abe6382b3178f8aac6",
+      "seconds": 12.84
+    },
+    {
+      "module": "Migration.Carrier.Evolution.SpectralAction",
+      "source_sha256": "13dcf682373c2e37c8087979e9eab528384d273fc7e7c815c6559c54ca4e47d4",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.SpectralGain": "91446fee0f95a3ef75c820329cb168334034c6d67bcf06abe6382b3178f8aac6"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.Mixed.act' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.spectral_action' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a6eea36d1b84a3ee1ce828308cb3c36bf9924d73641aa88eb0fadb3472c71787",
+      "seconds": 12.72
+    },
+    {
+      "module": "Migration.Carrier.Evolution.SpectralSuperposition",
+      "source_sha256": "0d4f84d4a31296a2cdea417469a00f3e08bb875153214768317d727d7386d3b3",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.SpectralAction": "a6eea36d1b84a3ee1ce828308cb3c36bf9924d73641aa88eb0fadb3472c71787"
+      },
+      "log": "'MigrationGeometry.Carrier.Evolution.Rate.family_linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Evolution.Rate.Family.operator' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2bc4960f44d4c999ca240f5ac2fd82a0bf8b89b985d6a7fdb6e6412d2892b848",
+      "seconds": 13.62
+    },
+    {
+      "module": "Migration.Carrier.Evolution.SpectralSuperpositionAudit",
+      "source_sha256": "0041fff0222b1c3733a60348118a3324fbad40a8cf24a0d300a85942ad66d838",
+      "direct_project_imports": {
+        "Migration.Carrier.Evolution.SpectralSuperposition": "2bc4960f44d4c999ca240f5ac2fd82a0bf8b89b985d6a7fdb6e6412d2892b848"
+      },
+      "log": "Checked 453 declarations including 324 theorems in MigrationGeometry.Carrier.Evolution.",
+      "olean_sha256": "b4e4dd98d6dc0556772ff29969a6652c6b783a6a55558b59a2af28f67b09b133",
+      "seconds": 13.28
+    }
+  ],
+  "exit_code": 0
+}
