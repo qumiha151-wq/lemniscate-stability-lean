@@ -46,6 +46,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | --- | --- |
 | 怎样控制两种基下的系数绝对和？ | [不用特征值计数的双向换基估计](../TwoWay/README.zh.md) |
 | 怎样从微分方程得到系数估计？ | [准周期方程的傅里叶矩阵](../CellMatrix/README.zh.md) |
+| 具体曲率系数和两个平移方向如何处理？ | [雅可比算子的双向估计与谱隙](../JacobiSystem/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

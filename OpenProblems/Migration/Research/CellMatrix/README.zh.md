@@ -20,6 +20,10 @@ $$
 
 [`MatrixEq.envelope`](../../Migration/Carrier/Frequency/MatrixBound.lean) 只在 $z_n\ne 0$ 的行使用方程，因而也适用于补零的有限截断。这里尚未构造完备特征基。
 
+## 接续证明
+
+[雅可比算子的双向估计与谱隙](../JacobiSystem/README.zh.md)将这个结论用于实际载波和归一化的特征函数族。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Frequency.CellMatrixAudit`。本组 13 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 24 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Frequency/CellMatrixAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Frequency` 中 248 个声明，其中 173 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
