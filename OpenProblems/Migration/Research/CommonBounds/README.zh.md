@@ -14,7 +14,11 @@ $$
 
 [累积积分](../../Migration/Carrier/Evolution/Cumulative.lean)直接作用于等价类，无需在某个时刻给 $x$ 选取点值。这个[积分恒等式](../../Migration/Carrier/Evolution/IntegralPath.lean)可以逐项求和。[两种范数的估计](../../Migration/Carrier/Evolution/FullEstimates.lean)、端点取零和谱隙下的四阶增益全部保留。
 
-这里仍按单个频率差定义算子，所有慢频率的卷积合成需要继续验证。
+这里的算子按单个频率差定义。
+
+## 接续证明
+
+[任意慢频率输入的演化方程](../SlowSuperposition/README.zh.md)给出任意加权可和输入的方程和端点值。
 
 ## 复核
 
