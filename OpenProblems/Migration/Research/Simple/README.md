@@ -126,6 +126,8 @@ The [embedded release](../EmbeddedRelease/README.zh.md) transfers the initial em
 
 The [terminal profile theorem](../RealizedProfile/README.zh.md) gives (12.8) on the same orbit as the embedding and length limits. The projection is prescribed before the period count. The translation stays bounded and the remainder is controlled through six spatial derivatives.
 
+The [microscopic comparison input](../ComparisonInput/README.zh.md) keeps the entire terminal displacement. This makes the initial difference exactly zero and leaves the vector and normal errors of order $1/N$ through six weighted Fourier orders. The result assumes a smooth forward cell flow.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

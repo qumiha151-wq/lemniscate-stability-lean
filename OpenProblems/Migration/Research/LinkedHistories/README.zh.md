@@ -10,6 +10,10 @@
 
 [`trace_cap`](../../Migration/Carrier/Comparison/FourierTrace.lean) 逐个读取原区间某一时刻的傅里叶系数，在新区间将其视为常数路径。系数的上确界不会增大，因此任意新区间都适用同一个估计。这是将两种位置修正用于[法向误差估计](../GeometricError/README.zh.md)所需的联系。
 
+## 接续证明
+
+[与真实末态逐点相等的参考运动](../ComparisonInput/README.zh.md)把整个位置差放入参考运动，验证两种修正下的六阶空间界和法向误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Comparison.LinkedHistoriesAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 764 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Comparison/LinkedHistoriesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Comparison` 中 308 个声明，其中 216 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
