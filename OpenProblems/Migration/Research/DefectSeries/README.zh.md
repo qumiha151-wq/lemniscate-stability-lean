@@ -19,6 +19,10 @@ $$
 
 在 `defect_series` 中，归一化误差恰好是 $n^{-2}$ 乘以这样的系数。限制到长周期不损失这个因子。
 
+## 接续证明
+
+[移动周期单元的系数方程右逆](../MovingCellInverse/README.zh.md)把实际微分列成 24 个实分量，验证全部低阶条件。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.CellFourier.DefectSeriesAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 572 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/CellFourier/DefectSeriesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.CellFourier` 中 56 个声明，其中 38 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
