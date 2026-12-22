@@ -17,6 +17,10 @@ $$
 
 **范围。** 该结果以相位分离、光滑自由参考流和可松弛的单周期解为前提。一般不能从法向投影有导数推出原参数下位置向量在接缝处可导。等速重参数化和正时间光滑性需另证。
 
+## 接续证明
+
+[弧长变化与接缝](../ArclengthRate/README.zh.md)通过两个切片的精确差分求弧长变化，整圈公式在接缝处也成立。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Junction.NormalPassagesAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 816 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Junction/NormalPassagesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Junction` 中 173 个声明，其中 108 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
