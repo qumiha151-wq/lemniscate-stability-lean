@@ -16,6 +16,10 @@ $$
 
 这些结论控制代入方程的输入。比较实际流还需要控制方程误差并解出修正。
 
+## 接续证明
+
+[傅里叶误差的四则运算](../TrackingAlgebra/README.zh.md)证明小扰动下的倒数估计和物理函数的不动点原理。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Comparison.ReferenceJetsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 756 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Comparison/ReferenceJetsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Comparison` 中 183 个声明，其中 129 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
