@@ -161,6 +161,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 分母随周期变化时怎样保持误差阶？ | [傅里叶误差的四则运算](../TrackingAlgebra/README.zh.md) |
 | 完整的向量方程还有多大误差？ | [从五个输入到向量误差](../VectorDefect/README.zh.md) |
 | 怎样得到原法向误差的空间 Hölder 界？ | [原法向误差的统一估计](../GeometricError/README.zh.md) |
+| 前一段运动的估计怎样带到下一区间？ | [从真实末态保留两组斜率](../LinkedHistories/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

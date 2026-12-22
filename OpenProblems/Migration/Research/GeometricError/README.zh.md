@@ -23,6 +23,10 @@ $$
 
 短距离用一阶导数上界，长距离用函数值上界。这一步验证参考运动的误差条件。要把参考运动换成精确流，仍需稳定性论证。
 
+## 接续证明
+
+[从真实末态保留两组斜率](../LinkedHistories/README.zh.md)在保留几何结论的同时，给出慢修正与整个位置差的傅里叶斜率估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Comparison.GeometricErrorAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 762 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Comparison/GeometricErrorAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Comparison` 中 264 个声明，其中 191 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

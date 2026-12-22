@@ -19,7 +19,7 @@ $$
 
 ## 接续证明
 
-[原法向误差的统一估计](../GeometricError/README.zh.md)恢复真实速度因子，给出同时适用于 $0<lpha\le 1$ 的误差界。
+[原法向误差的统一估计](../GeometricError/README.zh.md)恢复真实速度因子，给出同时适用于 $0<\alpha\le 1$ 的误差界。
 
 ## 复核
 
