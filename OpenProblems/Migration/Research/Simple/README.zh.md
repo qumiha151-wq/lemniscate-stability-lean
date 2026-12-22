@@ -123,6 +123,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 振幅展开的所有高阶系数能用同一个估计求解吗？ | [离开驻波时各阶系数的统一逆](../ClassicalInverse/README.zh.md) |
 | 所有高阶项如何在同一个收敛范围内相乘并求和？ | [联合振幅级数的完备空间与线性解](../SeriesResponse/README.zh.md) |
 | 如何证明沿负特征方向的非线性展开收敛？ | [单周期不稳定方向上的收敛展开](../UnstableExpansion/README.zh.md) |
+| 六个级数如何给出真正满足演化方程的曲线？ | [从收敛展开得到单周期古解](../AncientCell/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

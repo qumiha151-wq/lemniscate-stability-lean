@@ -18,6 +18,10 @@ $$
 
 这里的 $\delta$ 固定一次项的系数，允许末端投影有二阶修正。把六个级数辨认为同一曲线的实际导数和证明后续拉直需要另外的论证。
 
+## 接续证明
+
+[从收敛展开得到单周期古解](../AncientCell/README.zh.md)验证了实际导数、原始方程和整个负时间区间上的二阶误差界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Departure.UnstableExpansionAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 706 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Departure/UnstableExpansionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Departure` 中 348 个声明，其中 271 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
