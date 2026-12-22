@@ -17,6 +17,10 @@ $U(t,x+2\pi)=U(t,x)+\mathrm{step}$。切向量在驻波标架中与 $1$ 的距�
 
 这一结论只涉及有固定水平平移量的单周期曲线。末端的角度宽度和弯曲能量还要分别与驻波比较。
 
+## 接续证明
+
+[非线性古解越过严格拉直阈值](../SubcriticalExit/README.zh.md)给出角度宽度的一阶系数和弯曲能量的二阶系数，证明实际截面满足两个严格不等式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Departure.AncientCellAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 708 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Departure/AncientCellAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Departure` 中 409 个声明，其中 319 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
