@@ -30,6 +30,10 @@ $$
 
 代入 $\tau=m/N$，使用 $|\tau|(1+|\tau|)^3\le (1+|m|)^4/N$，再对所有慢频率求和。[冻结右逆](../FrozenInverse/README.zh.md)能提供这一权重，尤其适用于仅在慢频率零行输入的余数类。
 
+## 接续证明
+
+[每个非中心余数类的一致误差界](../Noncentral/README.zh.md)直接用精确相位构造解，并在两种时间范数中证明误差界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LongPeriod.PhysicalErrorAudit`。本组 14 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 223 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LongPeriod/PhysicalErrorAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LongPeriod` 中 106 个声明，其中 86 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
