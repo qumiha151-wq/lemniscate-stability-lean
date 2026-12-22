@@ -25,6 +25,10 @@ $$
 
 [谱乘法](../../Migration/Carrier/Evolution/SpectralAction.lean)消耗至多四阶权重，故 $(\mu_i y_{ni})_{n,i}$ 也在原空间中。[线性性与算子估计](../../Migration/Carrier/Evolution/SpectralSuperposition.lean)同时保留。
 
+## 接续证明
+
+[从谱方程回到傅里叶方程](../RestoreEquation/README.zh.md)在傅里叶坐标中还原积分方程和时间乘积。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Evolution.SpectralSuperpositionAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 158 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Evolution/SpectralSuperpositionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Evolution` 中 453 个声明，其中 324 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
