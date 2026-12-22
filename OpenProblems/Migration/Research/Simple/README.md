@@ -54,7 +54,7 @@ The [turning tangent theorem](../Turning/README.zh.md) gives rotation number 1 o
 
 The [signed traversal theorem](../SignedCover/README.zh.md) prescribes any nonzero winding and length, given an embedded free example at the correspondingly larger gap ratio.
 
-### Section 10
+## Section 10 and its linear estimates
 
 The [force identity](../ForceIdentity/README.zh.md) and [vector correction](../FirstCorrection/README.zh.md) yield [smooth error bounds](../SmoothRemainder/README.zh.md) for [closed approximate trajectories](../LongApproximation/README.zh.md) on the full time window.
 
@@ -84,6 +84,8 @@ The [noncentral approximate right inverse](../HighInverse/README.zh.md) sums the
 
 The [central cell estimate](../CenterInverse/README.zh.md) uses a reciprocal weight with constants fixed before the central width.
 
+## Section 9 and the moving inverse
+
 The [moving energy proof](../AdjointUniqueness/README.zh.md) of free-end adjoint uniqueness works directly in the original coordinates.
 
 The [quadratic parametrix](../TrialEquation/README.zh.md) uses a single formula for all modes, including zero.
@@ -102,11 +104,15 @@ The [moving-cell coefficient inverse](../MovingCellInverse/README.zh.md) include
 
 The [geometric right inverse](../GeometricInverse/README.zh.md) differentiates the original normalized normal defect along the constructed periodic direction with only the spatial and temporal derivatives supplied by the estimates.
 
+## Nonlinear construction on the long period
+
 The [polynomial normal equation](../PolynomialDefect/README.zh.md) has the same zeros near the background, and preserves its value and derivative even when the initial defect is nonzero.
 
 The [exact periodic background](../ExactBackground/README.zh.md) solves the nonlinear geometric normal equation for all sufficiently large periods, given a regular smooth phase on a slightly longer interval. The directional release and the subsequent evolution require additional arguments.
 
 The [geometry of the exact background](../HistoryGeometry/README.zh.md) gives uniform simplicity on a compact simple phase history, or simplicity at just one chosen observation. The normalized lengths converge to the phase length divided by the carrier drift.
+
+## Section 12 and the departure from the stationary cell
 
 The [ancient cell solution](../AncientCell/README.zh.md) solves the geometric normal equation on the whole negative time axis. Its displacement, four spatial derivatives and time derivative have a uniform quadratic remainder.
 
@@ -114,6 +120,8 @@ The [prescribed terminal projection](../PrescribedExit/README.zh.md) uses the lo
 
 The [physical release estimates](../PhysicalEstimates/README.zh.md) prove both bounds of (12.4) for the original normalized normal defect. The two time norms are uniform in the number of cells, for every fixed spatial order.
 
+The [coupled release theorem](../ExactRelease/README.zh.md) constructs two periodic solutions of the original normal equation on the open time slab. Their position estimates share one bounded microscopic translation. A single amplitude threshold works for every sufficiently large period count.
+
 ## Scope
 
-The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
+The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

@@ -17,6 +17,10 @@ $$
 
 `tilt_bound` 在紧参数块上控制相对切向偏差。`physical_value` 在实际曲线上去掉延拓，逐点还原 `Modulation.normalized`，包括两个时间端点。因此最后一项直接估计原始的法向速度误差。
 
+## 接续证明
+
+[一次收缩同时得到两条精确轨道](../ExactRelease/README.zh.md)把五个场分量和两种时间范数接入同一个求解器，保留两个解的共同平移。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Release.PhysicalEstimatesAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 736 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Release/PhysicalEstimatesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Release` 中 333 个声明，其中 250 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

@@ -6,7 +6,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 
 **解析稿中的更强结论。** 给定 $B>0$，稿件构造一条初始光滑、没有自交的闭曲线，使初始曲线与后来曲线沿同一方向的间隔大于初始总长度的 $B$ 倍。每个 $B$ 都可以换一条初始曲线。自由流还可以指定初始长度。适当缩放后，给定有界区间内的所有非负长度惩罚系数可以共用初始曲线、分隔线和观察时刻。允许以后的曲线有自交。[长度惩罚问题单独说明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/PenalizedMigration/Research/Simple)
 
-**验证范围。** 这是供审查的解析研究稿。Lean 已验证第 6 节的三阶公式及最优分配、第 8 节的平稳波及多项线性结论。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。第 7 节使用的[曲率和距离定理](../Stress/README.zh.md)已从光滑闭曲线的速度方程证明。它们只用初始曲线上的带权积分，就能在满足判据时排除两端的急弯碰到指定位置。完整构造还需把各步估计应用于同一条非线性闭曲线流。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
+**验证范围。** 这是供审查的解析研究稿。Lean 已验证第 6 节的三阶公式及最优分配、第 8 节的平稳波及多项线性结论。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。第 7 节使用的[曲率和距离定理](../Stress/README.zh.md)已从光滑闭曲线的速度方程证明。它们只用初始曲线上的带权积分，就能在满足判据时排除两端的急弯碰到指定位置。给定满足相位方程的光滑正则周期曲线，现已构造[两条精确法向轨道](../ExactRelease/README.zh.md)。完整构造还需把各步估计应用于同一条非线性闭曲线流。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
 
 ## 平稳波与后续步骤
 
@@ -97,6 +97,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 主方向随时空变化时，怎样还原原坐标中的方程？ | [从主方向回到原坐标的连续右逆](../FrameContinuous/README.zh.md) |
 | 能否在变化的主方向下同时证明式（9.1）的三项估计？ | [变化主方向下的自由端右逆](../OrthogonalSystem/README.zh.md) |
 | 实际相位律的线性化满足第 9 节的条件吗？ | [相位方程的两个主方向与共同右逆](../PhaseInverse/README.zh.md) |
+
+## 移动周期上的精确右逆
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 时间区间增长到原来的 $n^2/\kappa$ 倍，右逆估计会损失多少？ | [从宏观时间回到物理时间](../DilationInverse/README.zh.md) |
 | 宏观右逆给出的解能否逐点实现指定的平移轮廓？ | [宏观右逆与实际法向主项](../TranslationSource/README.zh.md) |
 | 怎样从微观投影中准确提取两个平移分量？ | [两个固定频率恢复全部平移分量](../TranslationInput/README.zh.md) |
@@ -111,6 +116,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何从复系数方程恢复法向微分中的每一项？ | [实值法向方程的逐点还原](../PointwiseInverse/README.zh.md) |
 | 傅里叶级数能否给出真正的空间导数和时间导数？ | [线性方程的周期函数解](../InteriorResponse/README.zh.md) |
 | 能否用这些有限阶导数直接验证原几何方程的方向导数？ | [原法向方程的方向导数右逆](../GeometricInverse/README.zh.md) |
+
+## 背景解与联合收缩
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 如何用乘积差抵消时间积分中的周期数？ | [合并处理慢背景和局部扰动](../CoupledProduct/README.zh.md) |
 | 两项修正能否使用同一个完备空间和一次收缩？ | [慢背景与局部扰动的联合不动点](../CoupledSolve/README.zh.md) |
 | 怎样消去未知速度的分母，同时保留求逆时的一阶导数？ | [与原误差同一阶的多项式方程](../PolynomialDefect/README.zh.md) |
@@ -120,6 +130,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何从给定相位构造满足原法向方程的周期曲线？ | [长周期上的精确背景解](../ExactBackground/README.zh.md) |
 | 怎样保留平移并控制精确解的位置和切向？ | [精确解的位置、平移与切向误差](../PhysicalProfile/README.zh.md) |
 | 什么时候精确解没有自交，长度怎样收敛？ | [初始简单性和长度极限](../HistoryGeometry/README.zh.md) |
+
+## 第 12 节的单周期分支与长时间演化
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 振幅展开的所有高阶系数能用同一个估计求解吗？ | [离开驻波时各阶系数的统一逆](../ClassicalInverse/README.zh.md) |
 | 所有高阶项如何在同一个收敛范围内相乘并求和？ | [联合振幅级数的完备空间与线性解](../SeriesResponse/README.zh.md) |
 | 如何证明沿负特征方向的非线性展开收敛？ | [单周期不稳定方向上的收敛展开](../UnstableExpansion/README.zh.md) |
@@ -132,6 +147,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何将古解按变化的切向量旋转并缩放时间？ | [长周期曲线上的实际离开项](../ReleaseBounds/README.zh.md) |
 | 误差的变化为什么比位移多一个逆周期因子？ | [冻结抵消与额外的逆周期因子](../LocalizedDefect/README.zh.md) |
 | 怎样在实际轨道上恢复原始速度分母？ | [原始几何方程的两组估计](../PhysicalEstimates/README.zh.md) |
+| 如何固定离开振幅并在整个长时间区间解出真实法向运动？ | [一次收缩同时得到两条精确轨道](../ExactRelease/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
@@ -177,4 +193,4 @@ $$
 
 [构建步骤](README.md)列出了复核命令。此次独立编译 10 个模块，对 37 个主要结论逐一检查公理依赖，并对该命名空间的 403 项声明执行[公理审计](../../Migration/Drift/AxiomAudit.lean)。使用 Lean 标准公理，无数值证书。
 
-还需形式化非线性泰勒展开、变系数反演、第 7 节中判据的具体应用和图形比较、长时间振荡近似及其转入普通弹性流的过程。请结合英文稿第 14 节阅读。
+接下来需要把非线性相位构造、第 7 节的判据应用和图形比较、离开后的演化及其与普通弹性流的衔接连成完整证明。请结合英文稿第 14 节阅读。
