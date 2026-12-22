@@ -18,6 +18,10 @@ $$
 
 `principal_linear` 和 `principal_common` 验证主项的线性与两种时间空间间的相容。`Lower.near` 再合并上面的余项估计，最后用[右端修正](../SimultaneousRepair/README.zh.md)消去误差。
 
+## 接续证明
+
+[原始近似曲线在加权傅里叶范数中的误差](../DefectSeries/README.zh.md)证明实际右端在加权系数范数中为二阶小量，并给出一般双周期系数引理。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Assembly.PerturbedInverseAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 568 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Assembly/PerturbedInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Assembly` 中 230 个声明，其中 133 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
