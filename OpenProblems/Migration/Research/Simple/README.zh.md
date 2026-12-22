@@ -64,6 +64,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 合成所有谱值会损失四阶增益吗？ | [全部谱值的加权估计](../SpectralSuperposition/README.zh.md) |
 | 变系数乘法怎样穿过无穷谱展开？ | [从谱方程回到傅里叶方程](../RestoreEquation/README.zh.md) |
 | 谱乘法怎样还原成原四阶算子？ | [式 (10.8) 的两个右端和四阶算子](../FrozenEquation/README.zh.md) |
+| 完整的冻结频率右逆和三个一致估计在哪里？ | [式 (10.8) 的共同线性右逆](../FrozenInverse/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
