@@ -11,6 +11,10 @@
 
 每段内都得到五阶空间导数的连续性。原参数下相邻两段的切向速度未必相同，仍需处理接缝处的参数选择。
 
+## 接续证明
+
+[同一时钟上的一条浸入曲线](../AssembledFamily/README.zh.md)把各段的实际端点等式和联合连续性用于同一条轨道，保留严格分离和全程正则性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Junction.TracedComparisonsAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 811 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Junction/TracedComparisonsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Junction` 中 52 个声明，其中 35 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

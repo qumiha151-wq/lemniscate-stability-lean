@@ -198,6 +198,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 端点取值是否等于各段趋近接缝时的极限？ | [到时间端点的联合正则性](../TracedComparisons/README.zh.md) |
+| 怎样把三段拼成一条五阶空间导数连续的曲线？ | [同一时钟上的一条浸入曲线](../AssembledFamily/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
