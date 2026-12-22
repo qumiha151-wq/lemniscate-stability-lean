@@ -33,6 +33,10 @@ $$
 
 **范围。** 最早的长时间段始终是自由流。取 $\kappa=0$ 时，三段在各自内部满足同一个自由流方程。取 $\kappa\ne0$ 时，只有后两段带惩罚。仅靠接缝等式不能推出整条轨道在接缝处光滑。相位分离假设和单周期松弛也仍待构造。
 
+## 接续证明
+
+[到时间端点的联合正则性](../TracedComparisons/README.zh.md)把五阶空间导数和各段的时间导数连续延伸到端点。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macroscopic.CommonUnitsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 808 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macroscopic/CommonUnitsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macroscopic` 中 223 个声明，其中 158 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
