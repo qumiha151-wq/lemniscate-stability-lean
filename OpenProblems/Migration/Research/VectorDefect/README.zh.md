@@ -17,6 +17,10 @@ $$
 
 `Prepared.change` 允许再加入大小为 $O(1/N)$ 的导数或速度修正。这个表述保留处理空间变化的末态位置修正的余地。这里尚未由参考曲线构造后续的精确流。
 
+## 接续证明
+
+[原法向误差的统一估计](../GeometricError/README.zh.md)恢复真实速度因子，给出同时适用于 $0<lpha\le 1$ 的误差界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Comparison.VectorDefectAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 760 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Comparison/VectorDefectAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Comparison` 中 244 个声明，其中 175 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
