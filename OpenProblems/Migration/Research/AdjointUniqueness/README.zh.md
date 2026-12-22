@@ -41,6 +41,10 @@ $$
 
 上述结论用于满足正则性条件的伴随解。从值域的湮灭泛函导出这样的解，以及构造同时适用于两种时间范数的右逆，是另外的步骤。
 
+## 接续证明
+
+[两次时间积分给出连续的伴随解](../ClassicalAdjoint/README.zh.md)说明如何从抽象泛函得到逐个频率的伴随方程。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macro.AdjointUniquenessAudit`。本组 17 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 300 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macro/AdjointUniquenessAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macro` 中 127 个声明，其中 77 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

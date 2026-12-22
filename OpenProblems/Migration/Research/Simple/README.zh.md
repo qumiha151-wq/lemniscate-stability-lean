@@ -84,6 +84,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 怎样排除在时间两端为零的非零伴随解？ | [用带权能量证明伴随方程的唯一性](../AdjointUniqueness/README.zh.md) |
+| 如何从自由端点测试推出时间正则性和两个端点值？ | [两次时间积分给出连续的伴随解](../ClassicalAdjoint/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
