@@ -11,6 +11,10 @@
 
 这一步适用于连续时间输入。只有时间 $L^1$ 正则性时，仍使用积分形式。
 
+## 接续证明
+
+[时变矩阵的乘积法则与傅里叶乘子估计](../MatrixTimeDeriv/README.zh.md)把矩阵卷积和点值乘法对应起来，并证明空间、时间乘积法则。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingFrame.VectorReadoutAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 388 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingFrame/VectorReadoutAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingFrame` 中 60 个声明，其中 51 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

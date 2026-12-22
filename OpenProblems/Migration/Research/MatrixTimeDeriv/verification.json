@@ -1,0 +1,109 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 397,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixFamily",
+      "source_sha256": "29940c26a1b4f0d937a7c270350cde5311f7182263f66cc0daf512cd7dab319f",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.VectorReadout": "d11b668b4fcf64a76a32054606f8d6347a02dea9ff89e9dff0da9bca775fc2bf"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.dt_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "37e0a0aa29538af725e2f696c1589b35e9ab234dbb18de056d982e5c5c61c7fc",
+      "seconds": 13.44
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixAction",
+      "source_sha256": "4c872bcbceb790ce569df52537db53c73a48291f845c6429a38780efe70f7a78",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixFamily": "37e0a0aa29538af725e2f696c1589b35e9ab234dbb18de056d982e5c5c61c7fc"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.act_plus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.act_minus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.act_compose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.act_sub' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "a431cbf3021a94aa6514f3c83029c030c5fe533ef71609bac06131d96ed21e5b",
+      "seconds": 12.94
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixDerivatives",
+      "source_sha256": "614726e105c5e9bd222dbe21b24bca5a5d20d3c36711c93dcf6ff84dfe584295",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixAction": "a431cbf3021a94aa6514f3c83029c030c5fe533ef71609bac06131d96ed21e5b"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.act_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.act_t' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "d742f4d48cdcd765534c2e40b4aa9ff2355e82d973fd01fb1313fe8c67cc8137",
+      "seconds": 13.14
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixEntry",
+      "source_sha256": "453e7fe45b716807439f5dc1a0baf2e2b587a592a48fda4c207e3ce293243575",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixDerivatives": "d742f4d48cdcd765534c2e40b4aa9ff2355e82d973fd01fb1313fe8c67cc8137"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.term_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Term.row' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "471fc34eb25b10a159b85b3ee63371410e3cb86053336871b0fd2c7c109a8162",
+      "seconds": 13.53
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixPaths",
+      "source_sha256": "3cc67563bc61dcfd2db6dc639a357e1441da921de9ec65bb3ddf5240c342ca46",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixEntry": "471fc34eb25b10a159b85b3ee63371410e3cb86053336871b0fd2c7c109a8162"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Term.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Term.eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Term.lowerOrder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b615bd112e7f6ce280016b61d16aa6e3cf66de21c13fe6b29fda45f6751199b9",
+      "seconds": 16.25
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixConvolution",
+      "source_sha256": "e96b6895dce957f875bca27e83a60804a59cdf347df9ecf9b59a337c474c3c64",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixPaths": "b615bd112e7f6ce280016b61d16aa6e3cf66de21c13fe6b29fda45f6751199b9"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.piece_cont' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.piece_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "7fcecc7ac18a1473e39b1c5df8ce6a7dcab094850b2a13e5b69a48d38ed24862",
+      "seconds": 15.03
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixReadout",
+      "source_sha256": "c0acee4e8782ca51360f0c2027b564a85f340014a3df802de544e5672ec6e4d8",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixConvolution": "7fcecc7ac18a1473e39b1c5df8ce6a7dcab094850b2a13e5b69a48d38ed24862"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Term.component' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Term.readout' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Term.physical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "aecdb3cbd2a2ee4f7a0040e5c5742efe6731e15350408b3d7a6117ed47ec9520",
+      "seconds": 14.7
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixSpaceDeriv",
+      "source_sha256": "1e18bdc8ee674ff42d1e6de180e36909394c2cd9072726191b03e55a21ff38ae",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixReadout": "aecdb3cbd2a2ee4f7a0040e5c5742efe6731e15350408b3d7a6117ed47ec9520"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Term.first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.MovingFrame.Term.second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "1d05d6871e576b96163591575c786cedf428ee5b214390421fd962e10a3b36b0",
+      "seconds": 14.81
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixTimeDeriv",
+      "source_sha256": "de2b32f40b4d9b07978e489d27c554580852bd7c2c9f694c812f3a5b2815c979",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixSpaceDeriv": "1d05d6871e576b96163591575c786cedf428ee5b214390421fd962e10a3b36b0"
+      },
+      "log": "'MigrationGeometry.Carrier.MovingFrame.Term.time' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "734c6030f88b062dd8ec7b39656eb8f873061f5025c5f391a3bf1eae91b2e658",
+      "seconds": 14.05
+    },
+    {
+      "module": "Migration.Carrier.MovingFrame.MatrixTimeDerivAudit",
+      "source_sha256": "dc715f3b80d5db6ef36eb1a41b68e8c9dccfa2824b93193d6e84cfd57c14e722",
+      "direct_project_imports": {
+        "Migration.Carrier.MovingFrame.MatrixTimeDeriv": "734c6030f88b062dd8ec7b39656eb8f873061f5025c5f391a3bf1eae91b2e658"
+      },
+      "log": "Checked 109 declarations including 89 theorems in MigrationGeometry.Carrier.MovingFrame.",
+      "olean_sha256": "ffb4c4f51b2dd118194d67f0aaf589ebeee41048e685cec3537462a556d8aa2d",
+      "seconds": 13.44
+    }
+  ],
+  "exit_code": 0
+}
