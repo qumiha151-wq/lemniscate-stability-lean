@@ -25,6 +25,10 @@ $$
 
 [`remainder_order`](../../Migration/Carrier/Smoothing/ThirdOrderBound.lean) 对任意自然数 $j$ 证明，若 $X$ 满足 $j+3$ 阶条件，则 $R$ 满足 $j$ 阶条件。关键是先对 $Q_x$ 使用乘积估计，再用原函数引理处理 $Q$。要让空间正则性逐阶提高，还需证明四阶主项在正时间的增益。
 
+## 接续证明
+
+[正时间的任意阶空间正则性](../PositiveTimeSpace/README.zh.md)对时间乘子修正后的各频率取最大值，得到四阶增益，迭代至任意阶。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Smoothing.ThirdOrderBoundAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 827 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Smoothing/ThirdOrderBoundAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Smoothing` 中 94 个声明，其中 86 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

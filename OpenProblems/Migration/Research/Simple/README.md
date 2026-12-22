@@ -148,6 +148,8 @@ The [intrinsic equation](../EqualPassage/README.zh.md) retains all available joi
 
 In the [semilinear equation](../ThirdOrderBound/README.zh.md) the coefficient of the fourth derivative depends only on time. Correcting the tangential primitive by the curvature times its arclength derivative leaves a remainder of order three.
 
+[Spatial smoothing](../PositiveTimeSpace/README.zh.md) holds on every positive-time subinterval including the terminal slice. A maximum estimate for each mode gains four orders and closes an induction from the initial five continuous spatial derivatives.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

@@ -209,6 +209,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 如何把切向积分中的四阶导数消掉？ | [四阶主项与三阶余项](../ThirdOrderBound/README.zh.md) |
+| 只从五阶空间正则性出发，为什么以后每个时刻都具有任意阶空间导数？ | [正时间的任意阶空间正则性](../PositiveTimeSpace/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
