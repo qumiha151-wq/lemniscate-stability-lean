@@ -79,6 +79,12 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 去掉权重后，代回方程会产生哪些误差？ | [中心微观方程只有两项误差](../CentralResidual/README.zh.md) |
 | 中心部分的估计常数会随频带变窄而增大吗？ | [中心微观方程的共同近似右逆](../CenterInverse/README.zh.md) |
 
+## 第 9 节的宏观方程
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 怎样排除在时间两端为零的非零伴随解？ | [用带权能量证明伴随方程的唯一性](../AdjointUniqueness/README.zh.md) |
+
 ## 由微观估计到闭曲线几何
 
 | 第 13 节已核验的结论 | 使用的假设 |
