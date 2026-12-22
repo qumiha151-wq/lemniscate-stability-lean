@@ -28,6 +28,10 @@ $$
 
 这里解决了带阻尼的线性问题。后续还需控制曲线的非线性余项和初始数据。
 
+## 接续证明
+
+[四阶项与低阶项的差值估计](../NonlinearDifference/README.zh.md)单独控制四阶项的系数差，并给出包括长度项的加权估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Damped.VariableInverseAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 776 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Damped/VariableInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Damped` 中 276 个声明，其中 186 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

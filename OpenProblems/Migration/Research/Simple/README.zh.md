@@ -172,6 +172,12 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样同时选取适用于所有长周期的截断次数？ | [变系数的统一幂次估计](../PrincipalMultiplier/README.zh.md) |
 | 沿曲线变化的主系数能否使用一个统一的解算子估计？ | [变系数四阶方程的统一右逆](../VariableInverse/README.zh.md) |
 
+## 第 11 节中的非线性修正
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 非线性余项的哪一部分必须足够小？ | [四阶项与低阶项的差值估计](../NonlinearDifference/README.zh.md) |
+
 ## 由微观估计到闭曲线几何
 
 | 第 13 节已核验的结论 | 使用的假设 |
