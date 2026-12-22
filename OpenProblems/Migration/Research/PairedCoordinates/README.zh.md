@@ -17,6 +17,10 @@
 
 `coordinate_sub` 还证明在函数层面相减与先对输入相减再求解一致，供[多项式余项估计](../PolynomialEstimate/README.zh.md)使用。
 
+## 接续证明
+
+[五个几何量的联合估计](../FiveBounds/README.zh.md)证明两个斜率列在其余四行恒为零，并把方向导数等式连续延拓到时间端点。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Orbit.PairedCoordinatesAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 600 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Orbit/PairedCoordinatesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Orbit` 中 67 个声明，其中 50 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
