@@ -121,6 +121,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样保留平移并控制精确解的位置和切向？ | [精确解的位置、平移与切向误差](../PhysicalProfile/README.zh.md) |
 | 什么时候精确解没有自交，长度怎样收敛？ | [初始简单性和长度极限](../HistoryGeometry/README.zh.md) |
 | 振幅展开的所有高阶系数能用同一个估计求解吗？ | [离开驻波时各阶系数的统一逆](../ClassicalInverse/README.zh.md) |
+| 所有高阶项如何在同一个收敛范围内相乘并求和？ | [联合振幅级数的完备空间与线性解](../SeriesResponse/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

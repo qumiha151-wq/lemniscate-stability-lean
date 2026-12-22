@@ -30,6 +30,10 @@ $$
 
 还须证明非线性各项可在同一收敛半径内求和，才能得到实际离开驻波的演化。
 
+## 接续证明
+
+[联合振幅级数的完备空间与线性解](../SeriesResponse/README.zh.md)把逐阶逆放入同一个完备空间，控制位移、导数和它们的差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Departure.ClassicalInverseAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 676 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Departure/ClassicalInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Departure` 中 91 个声明，其中 74 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
