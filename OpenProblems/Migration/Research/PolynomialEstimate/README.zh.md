@@ -18,6 +18,10 @@ $$
 
 当 $B\delta\le 1/2$，该界可用于[联合收缩判据](../CoupledSolve/README.zh.md)。具体应用还需核对十个输入的大小和导数的取值。
 
+## 接续证明
+
+[右逆输出的 24 个实分量](../PairedCoordinates/README.zh.md)验证 22 个强分量和两个水平斜率分量在物理函数上的联合估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Wiener.PolynomialEstimateAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 597 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Wiener/PolynomialEstimateAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Wiener` 中 343 个声明，其中 208 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
