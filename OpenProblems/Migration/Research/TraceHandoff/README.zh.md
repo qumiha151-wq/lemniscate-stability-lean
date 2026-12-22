@@ -27,6 +27,10 @@ $$
 
 本组尚未从单周期初值证明向前解存在和上述衰减。仅有切向量一致收敛还不足以直接调用这里的傅里叶估计。
 
+## 接续证明
+
+[第二段比较的精确演化](../SecondComparison/README.zh.md)给出从该初值出发的真实运动，阈值与五阶初始范数的大小无关。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macroscopic.TraceHandoffAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 804 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macroscopic/TraceHandoffAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macroscopic` 中 58 个声明，其中 41 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
