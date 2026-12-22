@@ -17,6 +17,10 @@ $$
 
 `variation_formula` 验证用实际导数代入这个表达式时，所得公式与原始 [`Remainders.value`](../../Migration/Carrier/PhysicalLinearization.lean) 一致。此处以傅里叶乘子给出各阶导数的候选值。空间和时间的可微性需要另行验证。
 
+## 接续证明
+
+[线性方程的周期函数解](../InteriorResponse/README.zh.md)从积分恒等式和一致收敛证明导数存在，在线性方程中逐点代回。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.CellFourier.PointwiseInverseAudit`。本组 6 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 581 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/CellFourier/PointwiseInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.CellFourier` 中 338 个声明，其中 228 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
