@@ -89,6 +89,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 变系数微分算子转置后，多出来的项都能控制吗？ | [核对具体二阶系统的伴随方程](../AdjointControl/README.zh.md) |
 | 怎样从任意有界泛函得到所需的快速衰减？ | [统一零频率的近似逆和一阶误差增益](../TrialEquation/README.zh.md) |
 | 怎样避免逐个选择缺失方向的基和核的补空间？ | [从可解右端的稠密性构造有界线性右逆](../KernelApproximation/README.zh.md) |
+| 单个频率的时间采样能否控制整个误差算子？ | [从逐个频率到整个余项算子](../TotalAdjoint/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

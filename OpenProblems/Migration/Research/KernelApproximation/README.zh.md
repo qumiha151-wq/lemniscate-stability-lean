@@ -16,6 +16,10 @@
 
 从单个矩阵元到整个绝对可和系数空间，还要使用频率尾部的界。
 
+## 接续证明
+
+[从逐个频率到整个余项算子](../TotalAdjoint/README.zh.md)在系数绝对可和的巴拿赫空间中完成余项逼近。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macro.KernelApproximationAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 353 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macro/KernelApproximationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macro` 中 598 个声明，其中 429 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

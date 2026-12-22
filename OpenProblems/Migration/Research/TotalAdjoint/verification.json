@@ -1,0 +1,99 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 361,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.Macro.AbsoluteData",
+      "source_sha256": "9b63068d86ef0daaf1b07a4b3ff9e800155b5c355681d203cb4e4fc9c0566ca9",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.KernelApproximation": "480f18073ff67cd8a1dbf72c3bb495d9b39d9ade5a659247e7a3172f18e8ee5b"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.data_cols' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.data_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.data_ext' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f06bda628f753ae0b3627448f8bb5ea048685f6764e6c4a78f543c90676e3b35",
+      "seconds": 15.0
+    },
+    {
+      "module": "Migration.Carrier.Macro.AbsoluteExtension",
+      "source_sha256": "22a06eef059a7144d2118d96b156814bd87db928013686216d4871893c47d1e5",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.AbsoluteData": "f06bda628f753ae0b3627448f8bb5ea048685f6764e6c4a78f543c90676e3b35"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.extend_cols' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.column_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b8c18fc4292fb79f135623d30ec00d15c71ba69e2e47daa9a6bf08fad86d0bf0",
+      "seconds": 13.66
+    },
+    {
+      "module": "Migration.Carrier.Macro.OperatorColumns",
+      "source_sha256": "e59537c8d6c72edaa879a16d393fd04a8d148a7ca2ca47a7168d7dcf05dbc82f",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.AbsoluteExtension": "b8c18fc4292fb79f135623d30ec00d15c71ba69e2e47daa9a6bf08fad86d0bf0"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Assembles.row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.lifted_apply' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b6e80991c22461e83b3cbcfd39b7fc3c622389f8f2e89a220730f7a3e24de5f5",
+      "seconds": 15.48
+    },
+    {
+      "module": "Migration.Carrier.Macro.MatrixAssembly",
+      "source_sha256": "b31421e19fd0905c4bb901395c01c8049dd318852c9142fe5ca0e8394388a58a",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.OperatorColumns": "b6e80991c22461e83b3cbcfd39b7fc3c622389f8f2e89a220730f7a3e24de5f5"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.EntryBound.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8483772c45dc6b7a6a64230a4d6f5097364d51e651ebef4fc7bcd3f66f102bea",
+      "seconds": 14.14
+    },
+    {
+      "module": "Migration.Carrier.Macro.SmallColumns",
+      "source_sha256": "b3d6e9e29062c33760795355ff0f23d40868079e9ba650c0289d6c802bfb294f",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.MatrixAssembly": "8483772c45dc6b7a6a64230a4d6f5097364d51e651ebef4fc7bcd3f66f102bea"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.EntryBound.tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.Assembles.bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "34ee211c5981955048b309cf1638992581c131ebb5315a70d1be641835ad5f6e",
+      "seconds": 14.2
+    },
+    {
+      "module": "Migration.Carrier.Macro.FiniteInput",
+      "source_sha256": "26387605e028f3f7bd394256995717a573986466428bf4b1c099e6697b3edfea",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.SmallColumns": "34ee211c5981955048b309cf1638992581c131ebb5315a70d1be641835ad5f6e"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.column_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "46825b35657af437b2f44164aaf549516069c070ca66c4867e2e115e317ccc44",
+      "seconds": 14.24
+    },
+    {
+      "module": "Migration.Carrier.Macro.ApproximationMatrix",
+      "source_sha256": "0825f38c157f9be35204c401dd4a558c8f1748e5ed9c3bcb0a26ff847c844b1d",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.FiniteInput": "46825b35657af437b2f44164aaf549516069c070ca66c4867e2e115e317ccc44"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Assembles.approx' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.Law.complete_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "036bb4d976df195112dce5ca7d6ca4444f236a6f40c2a70977140ca605085012",
+      "seconds": 13.56
+    },
+    {
+      "module": "Migration.Carrier.Macro.TotalAdjoint",
+      "source_sha256": "0f1e8d19216ce00b55ffbdd7266e67c2bf403db0e53bfc694fa69616a2c2746b",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.ApproximationMatrix": "036bb4d976df195112dce5ca7d6ca4444f236a6f40c2a70977140ca605085012"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.forms_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.forms_ext' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "db821eb6508616dd9549ba0dd825511b279fdcc0e9136cf8ea13921aca592ff6",
+      "seconds": 13.88
+    },
+    {
+      "module": "Migration.Carrier.Macro.TotalAdjointAudit",
+      "source_sha256": "7781c0cc956bc0cedc25cdf2d5eef4a696f2309a79aa84538c392425ea36326a",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.TotalAdjoint": "db821eb6508616dd9549ba0dd825511b279fdcc0e9136cf8ea13921aca592ff6"
+      },
+      "log": "Checked 645 declarations including 469 theorems in MigrationGeometry.Carrier.Macro.",
+      "olean_sha256": "9c4fc37221b91db87646c6cfbf826651c15f1d78c4850119245d2a9e8bd90980",
+      "seconds": 13.41
+    }
+  ],
+  "exit_code": 0
+}
