@@ -17,6 +17,10 @@ $$
 
 这里验证的是线性表达式。要在这个正则度下识别几何方程的方向导数，还需验证曲线的四阶微分法则。
 
+## 接续证明
+
+[原法向方程的方向导数右逆](../GeometricInverse/README.zh.md)证明右逆的输出满足全部可微性条件，并沿该方向对原法向误差求导。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Reconstruction.InteriorResponseAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 584 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Reconstruction/InteriorResponseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Reconstruction` 中 110 个声明，其中 78 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

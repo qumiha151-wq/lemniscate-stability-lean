@@ -110,6 +110,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 原始四组余项是否全部满足精确求逆的条件？ | [移动周期单元的系数方程右逆](../MovingCellInverse/README.zh.md) |
 | 如何从复系数方程恢复法向微分中的每一项？ | [实值法向方程的逐点还原](../PointwiseInverse/README.zh.md) |
 | 傅里叶级数能否给出真正的空间导数和时间导数？ | [线性方程的周期函数解](../InteriorResponse/README.zh.md) |
+| 能否用这些有限阶导数直接验证原几何方程的方向导数？ | [原法向方程的方向导数右逆](../GeometricInverse/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
