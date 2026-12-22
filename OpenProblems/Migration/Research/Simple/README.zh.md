@@ -148,6 +148,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 误差的变化为什么比位移多一个逆周期因子？ | [冻结抵消与额外的逆周期因子](../LocalizedDefect/README.zh.md) |
 | 怎样在实际轨道上恢复原始速度分母？ | [原始几何方程的两组估计](../PhysicalEstimates/README.zh.md) |
 | 如何固定离开振幅并在整个长时间区间解出真实法向运动？ | [一次收缩同时得到两条精确轨道](../ExactRelease/README.zh.md) |
+| 加入实际离开项后，初始简单性和长度极限是否保留？ | [离开轨道的初始嵌入与长度极限](../EmbeddedRelease/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

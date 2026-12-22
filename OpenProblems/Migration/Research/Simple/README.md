@@ -122,6 +122,8 @@ The [physical release estimates](../PhysicalEstimates/README.zh.md) prove both b
 
 The [coupled release theorem](../ExactRelease/README.zh.md) constructs two periodic solutions of the original normal equation on the open time slab. Their position estimates share one bounded microscopic translation. A single amplitude threshold works for every sufficiently large period count.
 
+The [embedded release](../EmbeddedRelease/README.zh.md) transfers the initial embedding and length limit to the perturbed trajectory. Simplicity of the whole phase family also yields one chord bound on the open interval.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
