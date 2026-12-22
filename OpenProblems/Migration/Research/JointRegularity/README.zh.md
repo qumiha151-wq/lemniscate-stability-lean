@@ -18,6 +18,10 @@ $$
 
 本结论仍保留等速参数下的切向速度。要得到纯法向演化，还需沿曲线重新选择随时间移动的参数。
 
+## 接续证明
+
+[一次切换与任意大的相对间隔](../SingleSwitch/README.zh.md)解周期特征方程消去切向速度，并列出构造任意大相对间隔仍需的输入。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Smoothing.JointRegularityAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 832 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Smoothing/JointRegularityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Smoothing` 中 169 个声明，其中 157 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
