@@ -24,6 +24,10 @@ $$
 
 这里估计的是物理主算子 $Y_\tau+c\mathcal J_{\rm phys}Y$。中心余数类还涉及平移方向和宏观方程。
 
+## 接续证明
+
+[不同余数类怎样合并](../ApproxAssembly/README.zh.md)按每个输入系数只计一次的方式合并估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LongPeriod.NoncentralAudit`。本组 14 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 236 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LongPeriod/NoncentralAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LongPeriod` 中 185 个声明，其中 138 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
