@@ -113,6 +113,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 能否用这些有限阶导数直接验证原几何方程的方向导数？ | [原法向方程的方向导数右逆](../GeometricInverse/README.zh.md) |
 | 如何用乘积差抵消时间积分中的周期数？ | [合并处理慢背景和局部扰动](../CoupledProduct/README.zh.md) |
 | 两项修正能否使用同一个完备空间和一次收缩？ | [慢背景与局部扰动的联合不动点](../CoupledSolve/README.zh.md) |
+| 怎样消去未知速度的分母，同时保留求逆时的一阶导数？ | [与原误差同一阶的多项式方程](../PolynomialDefect/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

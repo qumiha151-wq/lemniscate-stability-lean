@@ -102,6 +102,8 @@ The [moving-cell coefficient inverse](../MovingCellInverse/README.zh.md) include
 
 The [geometric right inverse](../GeometricInverse/README.zh.md) differentiates the original normalized normal defect along the constructed periodic direction with only the spatial and temporal derivatives supplied by the estimates.
 
+The [polynomial normal equation](../PolynomialDefect/README.zh.md) has the same zeros near the background, and preserves its value and derivative even when the initial defect is nonzero.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

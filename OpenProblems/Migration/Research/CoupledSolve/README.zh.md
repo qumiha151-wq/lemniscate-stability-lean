@@ -13,6 +13,10 @@
 
 在这个闭子空间上取映射 $P\mapsto\operatorname{Re}P-F(P)$。`fixed_point` 应用压缩映射定理。映射的值为实数，因此不动点也是实数，代回即得两个误差同时为零。
 
+## 接续证明
+
+[与原误差同一阶的多项式方程](../PolynomialDefect/README.zh.md)把实际法向误差换为有限多项式，并保留基准点的值和全部一阶变化。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Wiener.CoupledSolveAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 593 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Wiener/CoupledSolveAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Wiener` 中 126 个声明，其中 99 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
