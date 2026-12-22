@@ -111,6 +111,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何从复系数方程恢复法向微分中的每一项？ | [实值法向方程的逐点还原](../PointwiseInverse/README.zh.md) |
 | 傅里叶级数能否给出真正的空间导数和时间导数？ | [线性方程的周期函数解](../InteriorResponse/README.zh.md) |
 | 能否用这些有限阶导数直接验证原几何方程的方向导数？ | [原法向方程的方向导数右逆](../GeometricInverse/README.zh.md) |
+| 如何用乘积差抵消时间积分中的周期数？ | [合并处理慢背景和局部扰动](../CoupledProduct/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

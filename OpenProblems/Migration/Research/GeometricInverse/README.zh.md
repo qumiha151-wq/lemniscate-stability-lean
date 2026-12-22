@@ -17,6 +17,10 @@ $$
 
 该结论给出一阶抵消。要在有限位移下解出误差为零的曲线，还需控制非线性余项。
 
+## 接续证明
+
+[合并处理慢背景和局部扰动](../CoupledProduct/README.zh.md)建立慢背景、总场与二者之差的统一乘积界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Reconstruction.GeometricInverseAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 588 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Reconstruction/GeometricInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Reconstruction` 中 271 个声明，其中 198 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
