@@ -28,6 +28,10 @@ $$
 
 这里的 $U$ 由平滑权重控制，允许有高频尾部。原稿第 10.4 节使用紧支集截断。该定理处理修正位移的主项，还需控制[完整微分](../../Migration/Carrier/PhysicalLinearization.lean)中的其余项并消去误差。
 
+## 接续证明
+
+[两种时间范数下同时消去误差](../SimultaneousRepair/README.zh.md)给出从近似解到精确解的充分条件和常数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Assembly.PhysicalParametrixAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 564 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Assembly/PhysicalParametrixAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Assembly` 中 99 个声明，其中 49 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

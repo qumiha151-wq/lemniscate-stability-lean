@@ -104,6 +104,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 平滑平移方向后，能否控制六阶导数与方程误差？ | [长周期水平位移的高阶估计](../HorizontalCandidate/README.zh.md) |
 | 两个平移分量与微观补空间能否恢复整个中心频带？ | [中心频带的标量误差](../CenterBalance/README.zh.md) |
 | 怎样把中心和非中心解放回同一个长周期？ | [全频率的主项近似右逆](../PhysicalParametrix/README.zh.md) |
+| 怎样把小误差消去并保留所有导数估计？ | [两种时间范数下同时消去误差](../SimultaneousRepair/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
