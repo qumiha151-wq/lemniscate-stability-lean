@@ -108,6 +108,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 什么条件保证完整方程仍有共同的精确右逆？ | [对低阶扰动一致的精确右逆](../PerturbedInverse/README.zh.md) |
 | 双周期系数限制到长周期后，能否保留二阶误差？ | [原始近似曲线在加权傅里叶范数中的误差](../DefectSeries/README.zh.md) |
 | 原始四组余项是否全部满足精确求逆的条件？ | [移动周期单元的系数方程右逆](../MovingCellInverse/README.zh.md) |
+| 如何从复系数方程恢复法向微分中的每一项？ | [实值法向方程的逐点还原](../PointwiseInverse/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

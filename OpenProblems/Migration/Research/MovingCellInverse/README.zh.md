@@ -23,6 +23,10 @@
 
 这个结果处理系数方程。将解还原到实值曲线、验证逐点微分方程，以及求解非线性问题，仍需单独证明。
 
+## 接续证明
+
+[实值法向方程的逐点还原](../PointwiseInverse/README.zh.md)证明逐点实部公式，包括 Jacobi 散度项和全部余项。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.CellFourier.MovingCellInverseAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 576 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/CellFourier/MovingCellInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.CellFourier` 中 204 个声明，其中 119 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
