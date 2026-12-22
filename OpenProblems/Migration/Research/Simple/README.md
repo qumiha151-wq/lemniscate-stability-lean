@@ -112,6 +112,8 @@ The [ancient cell solution](../AncientCell/README.zh.md) solves the geometric no
 
 The [prescribed terminal projection](../PrescribedExit/README.zh.md) uses the local inverse of a signed square root. It gives the exact projection, quadratic endpoint bounds and exponential estimates for every mixed derivative in (12.1).
 
+The [physical release estimates](../PhysicalEstimates/README.zh.md) prove both bounds of (12.4) for the original normalized normal defect. The two time norms are uniform in the number of cells, for every fixed spatial order.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

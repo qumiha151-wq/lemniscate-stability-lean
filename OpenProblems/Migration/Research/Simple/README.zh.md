@@ -131,6 +131,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 时间区间增长到周期数平方时，怎样保持系数范数有界？ | [长周期上的双相位展开与时间积分](../LocalizedExpansion/README.zh.md) |
 | 如何将古解按变化的切向量旋转并缩放时间？ | [长周期曲线上的实际离开项](../ReleaseBounds/README.zh.md) |
 | 误差的变化为什么比位移多一个逆周期因子？ | [冻结抵消与额外的逆周期因子](../LocalizedDefect/README.zh.md) |
+| 怎样在实际轨道上恢复原始速度分母？ | [原始几何方程的两组估计](../PhysicalEstimates/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

@@ -16,7 +16,11 @@ $$
 3. [`double_factor`](../../Migration/Carrier/Release/DoubleDivision.lean) 先沿场增量积分导数，提出 $r^2 z^2$，再沿逆周期 $e$ 积分导数，提出 $e$。冻结只改 $e$，保留慢时间和慢空间坐标。这里 $z=(1-\tau)^{-1}$，两个步骤都允许参数取零。
 4. [`tested_bound`](../../Migration/Carrier/Release/LocalizedDefect.lean) 只用测试的光滑性、双周期性和冻结抵消。将余项拉回实际轨道后，由 $z^2$ 的可积性得到时间积分界。
 
-这一步验证式（12.4）第二组估计的多项式版本。原始几何误差还需单独核对速度分母。
+这一步验证式（12.4）第二组估计的多项式版本。原始速度分母的核对见下节。
+
+## 接续证明
+
+[原始几何方程的两组估计](../PhysicalEstimates/README.zh.md)验证原始法向速度，合并式（12.4）的两组估计。
 
 ## 复核
 

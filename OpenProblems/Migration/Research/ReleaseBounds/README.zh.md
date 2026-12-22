@@ -15,7 +15,7 @@ $$
 2. [`scan_fields`](../../Migration/Carrier/Release/PhysicalTrace.lean) 同时处理实际绕线与冻结慢变量的单周期。物理空间导数为 $\partial_x+N^{-1}\partial_y$，物理时间导数为 $z^2\partial_z+\kappa N^{-2}\partial_s$。对提取出的权重求导还产生 $2z$ 倍余项。
 3. `trace_motion` 验证空间周期性和实际可微性。`release_space` 结合[任意连续路径上的估计](../LocalizedExpansion/README.zh.md)，对任意固定阶空间导数给出同样的界。
 
-方程误差还要用冻结时的精确抵消来取得额外的 $1/N$。
+[原始方程的完整估计](../PhysicalEstimates/README.zh.md)用冻结时的精确抵消取得额外的 $1/N$。
 
 ## 接续证明
 
