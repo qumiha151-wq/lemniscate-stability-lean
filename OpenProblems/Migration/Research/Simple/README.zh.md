@@ -159,6 +159,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样把单周期运动放回变化的慢曲线？ | [把法向方程写成向量方程](../UniformGauge/README.zh.md) |
 | 在慢曲线上求导会积累多大误差？ | [长周期参考曲线的导数误差](../ReferenceJets/README.zh.md) |
 | 分母随周期变化时怎样保持误差阶？ | [傅里叶误差的四则运算](../TrackingAlgebra/README.zh.md) |
+| 完整的向量方程还有多大误差？ | [从五个输入到向量误差](../VectorDefect/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
