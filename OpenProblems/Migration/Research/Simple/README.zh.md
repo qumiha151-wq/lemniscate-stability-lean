@@ -71,6 +71,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 物理频率重合时怎样求和？ | [从两个空间变量回到长周期曲线](../LineMultiplier/README.zh.md) |
+| 不截断高频也能控制微分误差吗？ | [平移相位与实际微分的误差](../PhysicalError/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

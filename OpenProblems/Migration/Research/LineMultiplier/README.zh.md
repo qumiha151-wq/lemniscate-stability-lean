@@ -23,6 +23,10 @@ $$
 
 把该类输入 $f_l$ 放在慢频率 $m=0$ 上，就可以用[冻结逆](../FrozenInverse/README.zh.md)估计任意阶慢频率权重。[`lift_bound` 和 `coset_at`](../../Migration/Carrier/LongPeriod/InputRow.lean) 验证输入范数保持不变，并且在 $q=r+Nl$ 处准确还原 $f_l$。这为直接估计物理微分与冻结微分的差提供了条件。
 
+## 接续证明
+
+[平移相位与实际微分的误差](../PhysicalError/README.zh.md)证明无须截断慢频率即可得到与周期成反比的误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LongPeriod.LineMultiplierAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 210 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LongPeriod/LineMultiplierAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LongPeriod` 中 53 个声明，其中 44 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

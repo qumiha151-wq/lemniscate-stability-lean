@@ -1,0 +1,149 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 223,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.LongPeriod.PhysicalRow",
+      "source_sha256": "3bf1465626bcdbfeee66cb22034de8146e28bf55b3ecb24f29b8609fa0948316",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.LineMultiplier": "3211bcb49f3c08f2b82d63b991e2c6cabb5844c17f06deb8f6d819c563c7e66f"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.row_cell' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.row_total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.row_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "4e05a68230cbb77e1ce43746159a511a4164bd753d1ecdc04605d32f4aa7f7ef",
+      "seconds": 15.45
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.CellRowSum",
+      "source_sha256": "fa558f1c897ad6e210b774dc2aa735f95eaf364fd1a141a17ea9567cb08792da",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.PhysicalRow": "4e05a68230cbb77e1ce43746159a511a4164bd753d1ecdc04605d32f4aa7f7ef"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.cell_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.scalar_array' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "da7d975ee8cfb606dd6aec6b6662841a5a9c42a5e588774844f5c4cc73880c64",
+      "seconds": 19.01
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.FastIndex",
+      "source_sha256": "751d5e406fdb044ab6c5c31b7644dd1786f9946055f9384a4a70912adef10cc3",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.CellRowSum": "da7d975ee8cfb606dd6aec6b6662841a5a9c42a5e588774844f5c4cc73880c64"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.fast_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.fast_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fdfe475aae02606b4c5d794d399ca545ab78a4a251d0e81cef53c3ea65dad1be",
+      "seconds": 23.58
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.MovedCell",
+      "source_sha256": "304e1ced4d6bb7a9268de18332b25d7bffabb98eac1195f489358c87d429df06",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.FastIndex": "fdfe475aae02606b4c5d794d399ca545ab78a4a251d0e81cef53c3ea65dad1be"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.summand_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.summand_fast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "0edc868d29382357da9987ffa3b640dbe26e0bdfa67d525479cd8a46ad6eb244",
+      "seconds": 13.59
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.PhysicalInterchange",
+      "source_sha256": "7c3febdf43f2a7da2f1a5948645148f29e9780157fde044931178cfeb11efe84",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.MovedCell": "0edc868d29382357da9987ffa3b640dbe26e0bdfa67d525479cd8a46ad6eb244"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.summand_slow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.physical_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.physical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "477e39c5b8227d4bee83a23053c9fd16e25ac9c903e20b49d4696a8f2bd7aa74",
+      "seconds": 12.94
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.FourthDifference",
+      "source_sha256": "19f168ccbe765b5ae854bd1c1b1bb6e13af1f66c8c023f4a93df1ba2677711b0",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.PhysicalInterchange": "477e39c5b8227d4bee83a23053c9fd16e25ac9c903e20b49d4696a8f2bd7aa74"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.fourth_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.quadratic_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "3f90fc6bdb15ab9a3263ff1680530f361a6817fbec9056710872b85dd63453ed",
+      "seconds": 13.62
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.RowDifference",
+      "source_sha256": "1a088703ba2398acf1a3e241145d05323b55451d105ffea069149be718c422f2",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.FourthDifference": "3f90fc6bdb15ab9a3263ff1680530f361a6817fbec9056710872b85dd63453ed"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.row_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.local_variation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "238ceb5900624ffff646c659fe80bc60b0e6230c12563f4599d9559cbcbdc388",
+      "seconds": 13.03
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.VariationKernel",
+      "source_sha256": "55a85c2968109a9ade94de9f1ad28a4d7b4efa1b242437a7c3a333690e82b846",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.RowDifference": "238ceb5900624ffff646c659fe80bc60b0e6230c12563f4599d9559cbcbdc388"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.variation_rapid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.shift_major' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "07967ac6cd666ca24fbae0f7e77c13af2755667ddec0a140e04a4cb689582f03",
+      "seconds": 13.34
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.PhaseWeight",
+      "source_sha256": "b2b713cacf3d55c01f7afe963eac638f73c6c2037c28c71e3b85dd0432534cad",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.VariationKernel": "07967ac6cd666ca24fbae0f7e77c13af2755667ddec0a140e04a4cb689582f03"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.shifted_weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.phase_weight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "5426dabfd1372bdad9ee41477dfd3d93b55117d646d40df8e2e026532e5c49fd",
+      "seconds": 13.34
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.PhaseDifference",
+      "source_sha256": "77594cb5cdf78cd4cec405d92c01339299a6ee287e5a1a5dd56c4fc804ff6a0c",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.PhaseWeight": "5426dabfd1372bdad9ee41477dfd3d93b55117d646d40df8e2e026532e5c49fd"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.diff_series' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fbd87e0b9e286adce0dcb6f8960ce49fe01b2d2797b4a71614e1bc7fdf9a764a",
+      "seconds": 12.78
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.VariableShift",
+      "source_sha256": "3455f298729ca872dd8f6700b81ae03db01c6320808ee586d72a1245ae436acb",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.PhaseDifference": "fbd87e0b9e286adce0dcb6f8960ce49fe01b2d2797b4a71614e1bc7fdf9a764a"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.change_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "598d86b24bd5eba750a3e5bb43feb80bfdf02055be52f699ec50e4c5e738d441",
+      "seconds": 13.03
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.ShiftError",
+      "source_sha256": "6972fa926724706907c88f620c12eb43efb15aabfe05d7969b561ae9545f35f1",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.VariableShift": "598d86b24bd5eba750a3e5bb43feb80bfdf02055be52f699ec50e4c5e738d441"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2e45fa7e735a0cf6b0d57d17a3a08abfe11c7a29b3a7e725f5719d5d532a3c18",
+      "seconds": 13.23
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.PhysicalError",
+      "source_sha256": "e0fa617d8eaf359cb3248569fa06eebd8b1473eedb97bf9ab9444958c3f54b58",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.ShiftError": "2e45fa7e735a0cf6b0d57d17a3a08abfe11c7a29b3a7e725f5719d5d532a3c18"
+      },
+      "log": "'MigrationGeometry.Carrier.LongPeriod.physical_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.LongPeriod.physical_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "7eda32b1e316287e8b5d17771e65581f13b197e08d6f752fbcb8abf321079adc",
+      "seconds": 13.02
+    },
+    {
+      "module": "Migration.Carrier.LongPeriod.PhysicalErrorAudit",
+      "source_sha256": "a9cbc26dff4b826a695fa2cf2e54a32f8d4b00dd38fc2d5790d763395525dfd3",
+      "direct_project_imports": {
+        "Migration.Carrier.LongPeriod.PhysicalError": "7eda32b1e316287e8b5d17771e65581f13b197e08d6f752fbcb8abf321079adc"
+      },
+      "log": "Checked 106 declarations including 86 theorems in MigrationGeometry.Carrier.LongPeriod.",
+      "olean_sha256": "349225c6da438e35b4e808245c3de78a309b9edc9468cfd668a4984217c24d19",
+      "seconds": 13.62
+    }
+  ],
+  "exit_code": 0
+}
