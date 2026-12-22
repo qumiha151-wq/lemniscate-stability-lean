@@ -21,6 +21,10 @@ $$
 
 在 $|\nu|\ge\delta>0$ 时，[`TimeEstimates.fourth`](../../Migration/Carrier/Evolution/FourthGain.lean) 将 $|\nu|$ 增益换成 $(1+|\nu|^{1/4})^4$。这里先对连续输入验证两个范数。一般 $L^1$ 输入和所有频率的合成还须另证。
 
+## 接续证明
+
+[一般时间输入的共同解算子](../CommonBounds/README.zh.md)通过稠密延拓保存三类估计和积分方程。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Evolution.FourthGainAudit`。本组 10 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 120 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Evolution/FourthGainAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Evolution` 中 200 个声明，其中 138 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
