@@ -24,6 +24,10 @@ $$
 
 这一步不要求 $\nu$ 远离零。跨越所有谱值的四阶估计还需使用谱隙。
 
+## 接续证明
+
+[两种时间范数下的同一逆算子](../ChannelAgreement/README.zh.md)给出四阶增益和不依赖谱隙的导数估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Evolution.SlowSuperpositionAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 140 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Evolution/SlowSuperpositionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Evolution` 中 333 个声明，其中 247 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

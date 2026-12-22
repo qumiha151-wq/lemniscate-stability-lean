@@ -60,6 +60,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 常数会随长时间区间放大吗？ | [单个频率的时间估计与四阶增益](../FourthGain/README.zh.md) |
 | 连续输入与一般 $L^1$ 输入怎样共用一个解？ | [一般时间输入的共同解算子](../CommonBounds/README.zh.md) |
 | 怎样合成无限多个慢频率的响应？ | [任意慢频率输入的演化方程](../SlowSuperposition/README.zh.md) |
+| 时间导数的估计也需要谱隙吗？ | [两种时间范数下的同一逆算子](../ChannelAgreement/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
