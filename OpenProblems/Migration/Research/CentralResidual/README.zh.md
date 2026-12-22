@@ -26,6 +26,10 @@ $$
 
 $P$ 由已证明的换基常数和可和系数矩给出。这个结论从单胞方程出发，平移方向仍由宏观方程负责。
 
+## 接续证明
+
+[中心微观方程的共同近似右逆](../CenterInverse/README.zh.md)将误差估计接到实际的周期雅可比方程上。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Center.CentralResidualAudit`。本组 14 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 277 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Center/CentralResidualAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Center` 中 108 个声明，其中 86 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

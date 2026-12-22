@@ -77,6 +77,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 所有非中心频率加在一起能得到什么？ | [非中心输入的共同近似右逆](../HighInverse/README.zh.md) |
 | 中心部分怎样处理求解后产生的高频？ | [中心输入与可逆频率权重](../SmoothingOrders/README.zh.md) |
 | 去掉权重后，代回方程会产生哪些误差？ | [中心微观方程只有两项误差](../CentralResidual/README.zh.md) |
+| 中心部分的估计常数会随频带变窄而增大吗？ | [中心微观方程的共同近似右逆](../CenterInverse/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
