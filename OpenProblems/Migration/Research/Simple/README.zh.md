@@ -56,6 +56,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 怎样同时控制正向与反向的时间核？ | [用紧参数区间统一估计时间核](../Propagator/README.zh.md) |
+| 一个输入频率怎样产生所有输出频率？ | [单个慢频率的精确积分解](../ImpulseEquation/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

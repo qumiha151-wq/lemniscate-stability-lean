@@ -28,6 +28,10 @@ $$
 
 本组证明核及其估计。时间积分给出的解、两种时间范数和四阶增益另行验证。
 
+## 接续证明
+
+[单个慢频率的精确积分解](../ImpulseEquation/README.zh.md)证明卷积方程和正确的对角线项。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Evolution.PropagatorAudit`。本组 11 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 28 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Evolution/PropagatorAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Evolution` 中 86 个声明，其中 57 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
