@@ -28,6 +28,10 @@ $$
 
 `simultaneous` 也允许给定附加层，条件是其大小和剩余误差满足规定的界。构造实际离开驻波的附加层、选取产生大迁移的相位以及连接后续演化仍是独立问题。单凭本页定理不能推出任意迁移距离。
 
+## 接续证明
+
+[精确解的位置、平移与切向误差](../PhysicalProfile/README.zh.md)给出整个慢时间区间上的位置估计和内部时间的切向误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Orbit.ExactBackgroundAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 607 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Orbit/ExactBackgroundAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Orbit` 中 242 个声明，其中 172 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

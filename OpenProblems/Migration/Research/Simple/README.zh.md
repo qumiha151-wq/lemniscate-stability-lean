@@ -118,6 +118,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 右逆的哪些分量提供强估计，怎样控制水平斜率？ | [右逆输出的 24 个实分量](../PairedCoordinates/README.zh.md) |
 | 水平斜率的损失为什么只影响第一个几何量？ | [五个几何量的联合估计](../FiveBounds/README.zh.md) |
 | 如何从给定相位构造满足原法向方程的周期曲线？ | [长周期上的精确背景解](../ExactBackground/README.zh.md) |
+| 怎样保留平移并控制精确解的位置和切向？ | [精确解的位置、平移与切向误差](../PhysicalProfile/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
