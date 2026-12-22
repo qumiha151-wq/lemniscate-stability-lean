@@ -16,6 +16,10 @@ $$
 
 若连续线性泛函 $W$ 在 $I-K$ 的值域上为零，就有 $W=WK$。[`forms_decay`](../../Migration/Carrier/Macro/TotalAdjoint.lean) 将这一等式限制到单列，再反复使用一阶增益，得到 $\|W_j\|$ 的任意阶多项式衰减。这个结论可以接到[具体二阶系统的伴随唯一性](../AdjointControl/README.zh.md)上。
 
+## 接续证明
+
+[连续时间输入的精确自由端点右逆](../ContinuousInverse/README.zh.md)将频率估计和两类自由端点测试接到实际方程。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Macro.TotalAdjointAudit`。本组 9 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 361 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Macro/TotalAdjointAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Macro` 中 645 个声明，其中 469 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
