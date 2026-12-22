@@ -19,6 +19,10 @@ $$
 
 此处的误差仍在慢变量的两分量方程中。将其转回标量法向速度以及合并全部频率还需要后续证明。
 
+## 接续证明
+
+[中心频带的标量误差](../CenterBalance/README.zh.md)给出转回标量后的估计，并证明平滑后的输入能精确重组。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TwoModes.HorizontalCandidateAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 559 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TwoModes/HorizontalCandidateAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TwoModes` 中 267 个声明，其中 185 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
