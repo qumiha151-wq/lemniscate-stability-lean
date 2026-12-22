@@ -11,6 +11,10 @@
 
 `Branch.all_orders` 重复这一步，始终使用原来的解和同一个开带。这就免去了为每个新阶数重新做收缩估计的过程。
 
+## 接续证明
+
+[单周期古解的任意阶指数衰减](../AncientDecay/README.zh.md)对任意两阶数给出混合导数的指数衰减，保留线性速率。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Departure.SmoothBranchAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 714 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Departure/SmoothBranchAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Departure` 中 623 个声明，其中 464 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

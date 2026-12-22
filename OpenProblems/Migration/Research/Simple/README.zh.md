@@ -126,6 +126,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 六个级数如何给出真正满足演化方程的曲线？ | [从收敛展开得到单周期古解](../AncientCell/README.zh.md) |
 | 二阶余项会不会破坏宽度和能量的严格下降？ | [非线性古解越过严格拉直阈值](../SubcriticalExit/README.zh.md) |
 | 怎样避免事先指定几百阶导数？ | [从单个收敛展开得到任意阶正则性](../SmoothBranch/README.zh.md) |
+| 怎样在全部负时间上控制式（12.1）的混合导数？ | [单周期古解的任意阶指数衰减](../AncientDecay/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
