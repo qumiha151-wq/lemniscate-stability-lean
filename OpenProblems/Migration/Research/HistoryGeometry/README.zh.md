@@ -22,6 +22,10 @@ $$
 
 `Histories.separation` 说明，一旦后续演化的目标曲线与初始相位满足严格的间距条件，对该目标足够接近的末曲线也满足以实际初始长度为单位的间距要求。构造这样的后续演化及目标曲线仍需独立证明。
 
+## 接续证明
+
+[离开驻波时各阶系数的统一逆](../ClassicalInverse/README.zh.md)开始构造第 12 节所需的单周期离开驻波解。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Orbit.HistoryGeometryAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 707 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Orbit/HistoryGeometryAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Orbit` 中 406 个声明，其中 295 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
