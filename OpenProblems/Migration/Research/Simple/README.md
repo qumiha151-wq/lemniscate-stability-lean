@@ -86,6 +86,8 @@ The [central cell estimate](../CenterInverse/README.zh.md) uses a reciprocal wei
 
 The [moving energy proof](../AdjointUniqueness/README.zh.md) of free-end adjoint uniqueness works directly in the original coordinates.
 
+The [quadratic parametrix](../TrialEquation/README.zh.md) uses a single formula for all modes, including zero.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
