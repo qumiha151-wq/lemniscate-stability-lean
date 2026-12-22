@@ -26,6 +26,10 @@ $$
 
 高阶导数公式给出小参数的幂次。要得到长周期估计，还需从微观投影提取两个平移系数，并用频率权重控制慢变量的高阶导数。
 
+## 接续证明
+
+[两个固定频率恢复全部平移分量](../TranslationInput/README.zh.md)从被投影去掉的部分读取两个固定频率，恢复所有平移系数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.PhaseLinear.TranslationSourceAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 552 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/PhaseLinear/TranslationSourceAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.PhaseLinear` 中 310 个声明，其中 222 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

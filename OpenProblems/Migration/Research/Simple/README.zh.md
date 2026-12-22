@@ -99,6 +99,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 实际相位律的线性化满足第 9 节的条件吗？ | [相位方程的两个主方向与共同右逆](../PhaseInverse/README.zh.md) |
 | 时间区间增长到原来的 $n^2/\kappa$ 倍，右逆估计会损失多少？ | [从宏观时间回到物理时间](../DilationInverse/README.zh.md) |
 | 宏观右逆给出的解能否逐点实现指定的平移轮廓？ | [宏观右逆与实际法向主项](../TranslationSource/README.zh.md) |
+| 怎样从微观投影中准确提取两个平移分量？ | [两个固定频率恢复全部平移分量](../TranslationInput/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
