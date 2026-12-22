@@ -27,6 +27,10 @@ $$
 
 这里 $C$ 控制水平位移，在选定 $\eta$ 前已确定。$L_\eta$ 控制微观位移，可以依赖 $\eta$。`near_of_small` 将这个余量与主项误差相加。具体的低阶系数仍须逐项验证。
 
+## 接续证明
+
+[对低阶扰动一致的精确右逆](../PerturbedInverse/README.zh.md)验证两个主项的线性与相容性，并明确低阶项需要满足的估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Assembly.SimultaneousRepairAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 566 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Assembly/SimultaneousRepairAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Assembly` 中 174 个声明，其中 93 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
