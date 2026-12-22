@@ -23,6 +23,10 @@ $$
 
 本页没有假设水平位移的平均值为零，也没有重新选取随时间变化的原点。实际离开驻波所需的附加层还须单独构造。
 
+## 接续证明
+
+[初始简单性和长度极限](../HistoryGeometry/README.zh.md)把精确背景解接到周期上的弦长下界和初始长度公式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Orbit.PhysicalProfileAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 611 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Orbit/PhysicalProfileAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Orbit` 中 360 个声明，其中 267 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
