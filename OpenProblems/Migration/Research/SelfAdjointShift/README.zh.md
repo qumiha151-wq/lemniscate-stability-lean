@@ -22,6 +22,10 @@ $$
 
 这一步给出了构造完备特征基所用的有界算子。从其抽象特征向量恢复原微分方程还需证明。
 
+## 接续证明
+
+[光滑雅可比特征基的存在与一致估计](../CompleteJacobi/README.zh.md)将移位逆算子的特征向量还原为原方程的经典解。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Frequency.SelfAdjointShiftAudit`。本组 12 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 84 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Frequency/SelfAdjointShiftAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Frequency` 中 470 个声明，其中 337 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

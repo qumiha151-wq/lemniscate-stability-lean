@@ -48,6 +48,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样从微分方程得到系数估计？ | [准周期方程的傅里叶矩阵](../CellMatrix/README.zh.md) |
 | 具体曲率系数和两个平移方向如何处理？ | [雅可比算子的双向估计与谱隙](../JacobiSystem/README.zh.md) |
 | 怎样构造谱分解所需的紧算子？ | [傅里叶矩阵的紧自伴逆算子](../SelfAdjointShift/README.zh.md) |
+| 平方可积的特征向量怎样恢复为经典解？ | [光滑雅可比特征基的存在与一致估计](../CompleteJacobi/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
