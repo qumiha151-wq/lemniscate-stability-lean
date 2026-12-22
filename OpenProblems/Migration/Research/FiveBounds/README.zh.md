@@ -13,6 +13,10 @@
 
 [`actual_trace`](../../Migration/Carrier/Orbit/FieldTrace.lean) 验证五个量在开区间中就是位移的实际微分量。[`trace_time` 和 `trace_inverse`](../../Migration/Carrier/Orbit/ClosedTrace.lean) 用连续性将右逆等式延拓到两个端点，`closed_derivative` 进而识别整段时间上的多项式方向导数。这里的方向导数针对扰动参数，时间导数在端点采用连续迹。
 
+## 接续证明
+
+[长周期上的精确背景解](../ExactBackground/README.zh.md)把统一估计用于一次联合收缩，得到原几何方程的精确背景解。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Orbit.FiveBoundsAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 603 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Orbit/FiveBoundsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Orbit` 中 141 个声明，其中 106 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

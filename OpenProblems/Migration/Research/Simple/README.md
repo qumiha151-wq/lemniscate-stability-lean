@@ -104,6 +104,8 @@ The [geometric right inverse](../GeometricInverse/README.zh.md) differentiates t
 
 The [polynomial normal equation](../PolynomialDefect/README.zh.md) has the same zeros near the background, and preserves its value and derivative even when the initial defect is nonzero.
 
+The [exact periodic background](../ExactBackground/README.zh.md) solves the nonlinear geometric normal equation for all sufficiently large periods, given a regular smooth phase on a slightly longer interval. The directional release and the subsequent evolution require additional arguments.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

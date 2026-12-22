@@ -117,6 +117,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样得到与长周期和时间区间无关的余项估计？ | [多项式非线性余项的统一界](../PolynomialEstimate/README.zh.md) |
 | 右逆的哪些分量提供强估计，怎样控制水平斜率？ | [右逆输出的 24 个实分量](../PairedCoordinates/README.zh.md) |
 | 水平斜率的损失为什么只影响第一个几何量？ | [五个几何量的联合估计](../FiveBounds/README.zh.md) |
+| 如何从给定相位构造满足原法向方程的周期曲线？ | [长周期上的精确背景解](../ExactBackground/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
