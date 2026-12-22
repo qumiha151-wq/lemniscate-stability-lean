@@ -150,6 +150,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何固定离开振幅并在整个长时间区间解出真实法向运动？ | [一次收缩同时得到两条精确轨道](../ExactRelease/README.zh.md) |
 | 加入实际离开项后，初始简单性和长度极限是否保留？ | [离开轨道的初始嵌入与长度极限](../EmbeddedRelease/README.zh.md) |
 | 终点也能逐阶控制微观位置的误差吗？ | [长时间轨道的高阶空间展开](../SpatialProfile/README.zh.md) |
+| 指定单周期投影后，能否在同一条轨道上验证式（12.8）？ | [指定投影的长时间轨道与式（12.8）](../RealizedProfile/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

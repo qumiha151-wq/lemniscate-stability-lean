@@ -18,6 +18,10 @@ $$
 
 取 $j\ge6$，在 $\tau=0$ 代入单周期末态便得到式（12.8）所需的空间余项。
 
+## 接续证明
+
+[指定投影的长时间轨道与式（12.8）](../RealizedProfile/README.zh.md)在同一条解上合并初始简单性、精确方程、指定离开投影和六阶终点展开。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Terminal.SpatialProfileAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 749 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Terminal/SpatialProfileAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Terminal` 中 74 个声明，其中 55 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
