@@ -24,6 +24,10 @@ $$
 
 以上结论以分段运动和端点间隙为输入。能否进一步得到正时间的任意阶光滑性，取决于该方程的正则性估计。
 
+## 接续证明
+
+[四阶主项与三阶余项](../ThirdOrderBound/README.zh.md)用曲率和其弧长导数的乘积修正切向通量，使剩余部分至多消耗三阶。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ArcGauge.EqualPassageAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 824 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ArcGauge/EqualPassageAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.ArcGauge` 中 253 个声明，其中 201 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
