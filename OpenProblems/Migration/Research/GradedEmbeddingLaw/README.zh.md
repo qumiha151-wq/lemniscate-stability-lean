@@ -29,6 +29,10 @@ $$
 
 这些是一般乘积与不动点定理。要应用到曲线，还需验证解的各阶导数和斜率倒数具有这样的展开。
 
+## 接续证明
+
+[曲线导数和倒数](../GradedJets/README.zh.md)证明四个导数共用同一上界，并控制扰动曲线的斜率倒数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TraceSpace.GradedEmbeddingLawAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 792 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TraceSpace/GradedEmbeddingLawAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TraceSpace` 中 166 个声明，其中 119 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
