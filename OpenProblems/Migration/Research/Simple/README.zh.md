@@ -101,6 +101,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 宏观右逆给出的解能否逐点实现指定的平移轮廓？ | [宏观右逆与实际法向主项](../TranslationSource/README.zh.md) |
 | 怎样从微观投影中准确提取两个平移分量？ | [两个固定频率恢复全部平移分量](../TranslationInput/README.zh.md) |
 | 能否用原始双频率输入统一控制平移方向的解？ | [物理时间中的平移方程](../TranslationSolver/README.zh.md) |
+| 平滑平移方向后，能否控制六阶导数与方程误差？ | [长周期水平位移的高阶估计](../HorizontalCandidate/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

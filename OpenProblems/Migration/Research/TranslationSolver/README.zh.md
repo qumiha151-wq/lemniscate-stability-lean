@@ -17,6 +17,10 @@ $$
 
 右端是原双频率输入的范数，慢频率用零阶权，快频率用 $j$ 阶权。这一步尚未平滑慢频率，高阶空间误差需单独估计。
 
+## 接续证明
+
+[长周期水平位移的高阶估计](../HorizontalCandidate/README.zh.md)用一个权重控制全部额外导数，误差与中心频带宽度成正比。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TwoModes.TranslationSolverAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 556 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TwoModes/TranslationSolverAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TwoModes` 中 157 个声明，其中 106 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
