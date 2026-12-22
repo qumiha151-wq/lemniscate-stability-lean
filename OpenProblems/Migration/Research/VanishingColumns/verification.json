@@ -1,0 +1,129 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 322,
+  "compiled": [
+    {
+      "module": "Migration.Carrier.Macro.TwinIndex",
+      "source_sha256": "74a46e7cb92ced2d63efe2260f35b871ef075ba75399d0cdea67ecc72a7aaf40",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.ClassicalAdjoint": "ff36bd7499f0745eb28a187c641bb72c701ca362751115237687c94928f2752b"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.slot_weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.size_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "6a80d4ee36446a07ab6764138580a861b4c487b61c49532833287eb810b88b3a",
+      "seconds": 22.11
+    },
+    {
+      "module": "Migration.Carrier.Macro.RapidMatrix",
+      "source_sha256": "0bacb305a1bfd33046540616ca50471ee367191568e7bbb128bc523215bfffd9",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.TwinIndex": "6a80d4ee36446a07ab6764138580a861b4c487b61c49532833287eb810b88b3a"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.MatrixBound.forward' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "cec8e834d8a567f4db3b95898f3a7c1115184cd9b3f893cc0ebcc7c02953c5c4",
+      "seconds": 14.39
+    },
+    {
+      "module": "Migration.Carrier.Macro.BackColumn",
+      "source_sha256": "0f1a904ba9e3406f50c6da66c603549a765646bd1b47bf6d1eb7a362ca5353d9",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.RapidMatrix": "cec8e834d8a567f4db3b95898f3a7c1115184cd9b3f893cc0ebcc7c02953c5c4"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.MatrixBound.back' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "aea0c9339f0495a4c935020accd5abb0531caa77a7a466abab8f74b57db11d09",
+      "seconds": 16.17
+    },
+    {
+      "module": "Migration.Carrier.Macro.AdjointDecay",
+      "source_sha256": "7db16d55466035a75a140a4a250512c513f68e721bc07bd8f59fb57d0656d591",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.BackColumn": "aea0c9339f0495a4c935020accd5abb0531caa77a7a466abab8f74b57db11d09"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Decays.sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.Decays.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "7bb76d1c63bd59430d39dd71a1778bf954c529bb04eeb48b6e8bddd300a91b7b",
+      "seconds": 13.36
+    },
+    {
+      "module": "Migration.Carrier.Macro.ColumnDecay",
+      "source_sha256": "86f319d093a8dd40fb21562200d4319668c3c22a02e7b3ef55713aabc328a236",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.AdjointDecay": "7bb76d1c63bd59430d39dd71a1778bf954c529bb04eeb48b6e8bddd300a91b7b"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.column_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.profile_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.adj_decay' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "9afdc9f964afb35a21201fdfdf8d5ea7e9ba5c8f1c1251adbec0f62444684bb0",
+      "seconds": 14.49
+    },
+    {
+      "module": "Migration.Carrier.Macro.SmoothingAdjoint",
+      "source_sha256": "cd46fd3eb26105d498e1dbee22c5a9d816d570e4f10d7bc70fa0c2a94c33aa87",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.ColumnDecay": "9afdc9f964afb35a21201fdfdf8d5ea7e9ba5c8f1c1251adbec0f62444684bb0"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.dual_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.regular_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "b470420aa793802bffad94fb6c1d99d468b57a7e0af7ca4ec9e922926d5f860a",
+      "seconds": 16.42
+    },
+    {
+      "module": "Migration.Carrier.Macro.InteriorSeries",
+      "source_sha256": "d2f0f05950ab662e06fae0175d1a5049130e1b03b445bf508ad7b1673578fa0d",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.SmoothingAdjoint": "b470420aa793802bffad94fb6c1d99d468b57a7e0af7ca4ec9e922926d5f860a"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.interior_series' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2d37a7b1caaae264f9526e30391dac15c8cee77f6784eb743ff52eb51354f226",
+      "seconds": 14.89
+    },
+    {
+      "module": "Migration.Carrier.Macro.DualSeries",
+      "source_sha256": "aa0d10cdf39dfc746d61ef9147e41fae30032075dd337f9152e9b69ce4980467",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.InteriorSeries": "2d37a7b1caaae264f9526e30391dac15c8cee77f6784eb743ff52eb51354f226"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Spatial.field_cf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.Spatial.field_cont' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f3017e4c2b1c8f4103e3bd78a099d7ae2978c1f47be5934e7a2a21ac13539f74",
+      "seconds": 13.94
+    },
+    {
+      "module": "Migration.Carrier.Macro.DualDifferentiation",
+      "source_sha256": "786178ce04eaaf1e68ffcd954701d4434aa588ec7c1aee8e4109dc325e87a997",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.DualSeries": "f3017e4c2b1c8f4103e3bd78a099d7ae2978c1f47be5934e7a2a21ac13539f74"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Spatial.field_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.Varies.field_t' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "8621b0d653a627ff395b857936c7cf5bbf081e9bd450707a062a8917c42b867d",
+      "seconds": 13.95
+    },
+    {
+      "module": "Migration.Carrier.Macro.DualField",
+      "source_sha256": "9485fb66d4857ff847840d851bd74dfbd45431caa2eed4caf7bfdf1090f9202e",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.DualDifferentiation": "8621b0d653a627ff395b857936c7cf5bbf081e9bd450707a062a8917c42b867d"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.Spatial.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MigrationGeometry.Carrier.Macro.dualField' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "dcc9a0699bc669a62dde1cc753acd9687ef3dfc5ce389a267f1512418b37b8bb",
+      "seconds": 13.98
+    },
+    {
+      "module": "Migration.Carrier.Macro.VanishingColumns",
+      "source_sha256": "246d75d7871494cf12db6d61372f750115920d89c56a899616e77e70e0c6c5f0",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.DualField": "dcc9a0699bc669a62dde1cc753acd9687ef3dfc5ce389a267f1512418b37b8bb"
+      },
+      "log": "'MigrationGeometry.Carrier.Macro.erase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "ed24459a494907b6d6d85174fc6d705fab4ef7a948749d57e24b74390654e24f",
+      "seconds": 14.33
+    },
+    {
+      "module": "Migration.Carrier.Macro.VanishingColumnsAudit",
+      "source_sha256": "b007403c62351a59062d543ab3af2608609759f446a4e87edc3ea103b90ff151",
+      "direct_project_imports": {
+        "Migration.Carrier.Macro.VanishingColumns": "ed24459a494907b6d6d85174fc6d705fab4ef7a948749d57e24b74390654e24f"
+      },
+      "log": "Checked 329 declarations including 235 theorems in MigrationGeometry.Carrier.Macro.",
+      "olean_sha256": "b32da8386d1599dab6651932b0a5a20eb57bcbfca1460a8e69997b089470a5cc",
+      "seconds": 14.25
+    }
+  ],
+  "exit_code": 0
+}
