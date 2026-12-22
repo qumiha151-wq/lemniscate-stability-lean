@@ -75,6 +75,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 非中心频率还需要分组和截断吗？ | [每个非中心余数类的一致误差界](../Noncentral/README.zh.md) |
 | 余数类数目会放大误差吗？ | [不同余数类怎样合并](../ApproxAssembly/README.zh.md) |
 | 所有非中心频率加在一起能得到什么？ | [非中心输入的共同近似右逆](../HighInverse/README.zh.md) |
+| 中心部分怎样处理求解后产生的高频？ | [中心输入与可逆频率权重](../SmoothingOrders/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

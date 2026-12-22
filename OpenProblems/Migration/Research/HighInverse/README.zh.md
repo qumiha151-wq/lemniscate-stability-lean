@@ -23,6 +23,10 @@ $$
 
 这里的算子是式 (10.5) 的主项。完整线性化还含慢曲线引起的余项。中心频率涉及两个平移方向，仍需单独处理。
 
+## 接续证明
+
+[中心输入与可逆频率权重](../SmoothingOrders/README.zh.md)给出中心输入的还原以及处理高阶导数和乘法误差的权重。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LongPeriod.HighInverseAudit`。本组 7 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 254 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LongPeriod/HighInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LongPeriod` 中 266 个声明，其中 198 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
