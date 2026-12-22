@@ -128,6 +128,8 @@ The [terminal profile theorem](../RealizedProfile/README.zh.md) gives (12.8) on 
 
 The [microscopic comparison input](../ComparisonInput/README.zh.md) keeps the entire terminal displacement. This makes the initial difference exactly zero and leaves the vector and normal errors of order $1/N$ through six weighted Fourier orders. The result assumes a smooth forward cell flow.
 
+The [variable-coefficient inverse](../VariableInverse/README.zh.md) treats strictly positive smooth two-scale coefficients in the long-period Wiener norms. A finite product-rule construction gives a uniform fourth-derivative bound and a damping gain on lower derivatives.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

@@ -18,6 +18,10 @@ $$
 
 利用已验证的光滑延拓，$Q$ 在 $z=0$ 处仍然光滑。对这个紧参数族只做一次双周期傅里叶估计，就有 $\|\beta^k\|_j\le C_j/(k+1)$。这提供了与[常系数四阶求解器](../ConstantInverse/README.zh.md)结合所需的统一小量。
 
+## 接续证明
+
+[变系数四阶方程的统一右逆](../VariableInverse/README.zh.md)通过有限次修正与收缩映射求解变系数方程，并给出解的差值界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Damped.PrincipalMultiplierAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 772 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Damped/PrincipalMultiplierAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Damped` 中 121 个声明，其中 87 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

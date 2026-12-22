@@ -170,6 +170,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | --- | --- |
 | 常系数求解时四阶导数的估计能否取系数 1？ | [常系数四阶方程的精确求解](../ConstantInverse/README.zh.md) |
 | 怎样同时选取适用于所有长周期的截断次数？ | [变系数的统一幂次估计](../PrincipalMultiplier/README.zh.md) |
+| 沿曲线变化的主系数能否使用一个统一的解算子估计？ | [变系数四阶方程的统一右逆](../VariableInverse/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
