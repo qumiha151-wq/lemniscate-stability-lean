@@ -23,6 +23,10 @@ $$
 
 这一步建立非线性估计使用的乘法规则，接续[几何方向导数右逆](../GeometricInverse/README.zh.md)。
 
+## 接续证明
+
+[慢背景与局部扰动的联合不动点](../CoupledSolve/README.zh.md)用三个系数序列构成闭子空间，证明一个实值方程组的不动点判据。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Wiener.CoupledProductAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 591 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Wiener/CoupledProductAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Wiener` 中 85 个声明，其中 67 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
