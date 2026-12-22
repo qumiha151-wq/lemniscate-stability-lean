@@ -18,6 +18,10 @@ $H$ 的具体实多项式见 `lowerTerm`。实函数 $g$ 只改变切向速度�
 
 本组从单周期解的向前延拓假设出发。它接续[已验证的末态展开](../RealizedProfile/README.zh.md)，向前延拓的存在性仍是独立步骤。
 
+## 接续证明
+
+[长周期参考曲线的导数误差](../ReferenceJets/README.zh.md)给出任意阶导数的误差和统一正速度下界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Comparison.UniformGaugeAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 754 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Comparison/UniformGaugeAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Comparison` 中 128 个声明，其中 87 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

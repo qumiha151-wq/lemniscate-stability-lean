@@ -157,6 +157,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 怎样把单周期运动放回变化的慢曲线？ | [把法向方程写成向量方程](../UniformGauge/README.zh.md) |
+| 在慢曲线上求导会积累多大误差？ | [长周期参考曲线的导数误差](../ReferenceJets/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
