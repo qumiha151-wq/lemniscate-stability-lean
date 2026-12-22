@@ -23,6 +23,10 @@ $$
 
 这样可以用有限次加法、乘法、共轭和实虚部投影核实[联合不动点](../CoupledSolve/README.zh.md)中的非线性界。
 
+## 接续证明
+
+[多项式非线性余项的统一界](../PolynomialEstimate/README.zh.md)用有限条乘法和共轭规则证明强估计对整个多项式成立。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Wiener.PolynomialDefectAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 594 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Wiener/PolynomialDefectAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Wiener` 中 174 个声明，其中 137 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
