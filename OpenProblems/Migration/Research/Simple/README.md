@@ -96,6 +96,8 @@ The [moving-frame theorem](../OrthogonalSystem/README.zh.md) gives all three bou
 
 The [physical reduction](../TranslationSource/README.zh.md) recovers the full translation profile and identifies the powers of the cell size in every excess derivative.
 
+The [all-frequency parametrix](../PhysicalParametrix/README.zh.md) bounds the principal residual by a constant times the central width plus a width-dependent constant divided by the number of periods. Both time norms use the same displacement and velocity.
+
 ## Scope
 
 The passage from nonlinear solutions to their Taylor coefficients, the moving inverse, the application of the distance test to the caps and the sheet comparison, and the long-time realization by a single geometric flow are analytic arguments in the manuscript. They are outside this Lean check. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

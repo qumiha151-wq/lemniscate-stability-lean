@@ -17,6 +17,10 @@ $$
 2. [`plane_error` 与 `normal_out`](../../Migration/Carrier/TwoModes/ScalarReadout.lean) 把两分量误差还原成标量。两个法向轮廓的傅里叶系数有任意阶矩，因而限制到长周期时有统一上界。
 3. [`split_output` 与 `central_error`](../../Migration/Carrier/TwoModes/CenterBalance.lean) 证明平移核与补空间接受同一平滑权重，重组后右端精确相等。余下的两个误差可直接用三角不等式合并。
 
+## 接续证明
+
+[全频率的主项近似右逆](../PhysicalParametrix/README.zh.md)恢复全部输入，给出两种时间范数下的总误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TwoModes.CenterBalanceAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 562 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TwoModes/CenterBalanceAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TwoModes` 中 392 个声明，其中 258 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
