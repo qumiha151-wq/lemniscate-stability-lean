@@ -17,6 +17,10 @@ $$
 
 `Chart.Sound.mass_q` 同时给出 $m$ 的导数。`Chart.from_solution` 检查真实脉冲在正弦零点的邻域消失，因此只需另外控制修正商的连续性。
 
+## 接续证明
+
+[向量应力与材料速度](../AngularStress/README.zh.md)先合并两个分量，再用倒数共轭变换表示材料速度。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MaterialPhase.TurnRegularityAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 121 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MaterialPhase/TurnRegularityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MaterialPhase` 中 38 个声明，其中 30 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
