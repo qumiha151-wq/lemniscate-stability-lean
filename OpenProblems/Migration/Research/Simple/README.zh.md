@@ -360,6 +360,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样同时得到标签的时间导数和空间导数？ | [单调材料标签和整周期逆映射](../MaterialLabels/README.zh.md) |
 | 逆角度随时间怎样移动？ | [同时反演时间和材料坐标](../InverseAngles/README.zh.md) |
 | 怎样把收缩尺度换算为物理时间？ | [以任意内部时刻为零点的物理时钟](../PhysicalClock/README.zh.md) |
+| 物理时间下是否确实满足原相位方程？ | [从角度方程到精确材料演化](../MaterialEvolution/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

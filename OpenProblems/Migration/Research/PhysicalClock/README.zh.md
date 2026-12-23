@@ -15,6 +15,10 @@ $$
 
 $T$ 把 $(-\infty,0)$ 严格单调地映到含物理时间零的开区间。它在该区间的逆映射光滑，导数为 $1/T'(t)$。这个选取允许在物理时间零的两侧求导，且只使用角度方程在 $t<0$ 的内部正则性。
 
+## 接续证明
+
+[从角度方程到精确材料演化](../MaterialEvolution/README.zh.md)证明周期、联合光滑、浸入及精确演化方程，明确所需的内部正则性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MaterialPhase.PhysicalClockAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 168 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MaterialPhase/PhysicalClockAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MaterialPhase` 中 224 个声明，其中 179 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
