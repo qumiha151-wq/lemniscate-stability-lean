@@ -18,6 +18,10 @@
 
 该定理解决了正向单胞的存在和拼接。传给宏观曲线还需要控制大时间的斜率误差。
 
+## 接续证明
+
+[任意长时间上的空间导数界](../UniformJets/README.zh.md)用可求和的逐频上界控制角度解。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.AffineCell.GlobalReleaseAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1249 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/AffineCell/GlobalReleaseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.AffineCell` 中 440 个声明，其中 315 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
