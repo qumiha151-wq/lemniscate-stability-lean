@@ -377,6 +377,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 厚度求导会在转弯点损失幂次吗？ | [两个变化项保持原有权重](../WeightPreservation/README.zh.md) |
 | 各阶导数的对数损失可以统一写出吗？ | [对数厚度的阶乘估计](../LogarithmicBounds/README.zh.md) |
 | 权重和倒数的导数如何一起控制？ | [变化权重的相对估计](../WeightFactors/README.zh.md) |
+| 能否同时对实际输入、逆算子和输出权重求导？ | [五个输入与七个归一化输出](../NormalizedSymbol/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

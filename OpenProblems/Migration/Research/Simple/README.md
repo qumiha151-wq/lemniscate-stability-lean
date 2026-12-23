@@ -237,6 +237,8 @@ The [fixed-domain isomorphism](../DomainEquivalence/README.zh.md) identifies the
 
 The [all-order logarithmic bounds](../LogarithmicBounds/README.zh.md) give the explicit factor $j!16^j L^{j+1}$ for fixed data, a moving-data extension, and joint complex analyticity of the inverse in operator norm.
 
+The [normalized symbol theorem](../NormalizedSymbol/README.zh.md) handles all five actual data components and differentiates all seven output weights, including the continuous turn quotient.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
