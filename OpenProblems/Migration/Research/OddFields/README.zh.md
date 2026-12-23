@@ -22,6 +22,10 @@ $$
 
 [绝对叠加定理](../Superposition/README.zh.md)给出紧角域上的函数值反演。本页的全局估计不含远离转弯处的额外抵消。
 
+## 接续证明
+
+[第 3 节的时间卷积估计](../EnvelopeConvolution/README.zh.md)用两种频率大小关系同时处理三个权阶，给出显式对数常数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.HeatFourier.OddFieldsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 18 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/HeatFourier/OddFieldsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.HeatFourier` 中 133 个声明，其中 108 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
