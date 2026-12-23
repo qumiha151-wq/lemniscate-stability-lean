@@ -261,6 +261,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 反射后如何保证通量和角导数在整圈上衔接？ | [整圈波形的光滑性、对称性与通量](../CircleSymmetry/README.zh.md) |
 | 波列误差如何统一控制到所有角度和全部负时间？ | [整圈波列的两条物理误差界](../CircleErrors/README.zh.md) |
 | 切换时刻的慢项平均值为什么为正？ | [切换时刻的整圈展开与正平均增益](../SwitchMean/README.zh.md) |
+| 式（4.12）中每个场的时间导数带多少次频率因子？ | [快波列各场的时间导数](../FastProfiles/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

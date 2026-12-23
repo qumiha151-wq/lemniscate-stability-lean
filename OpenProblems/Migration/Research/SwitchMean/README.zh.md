@@ -21,6 +21,10 @@ $$
 $$
 这个正号属于切换展开中的慢项。整条闭曲线的位移还需要控制其余项并比较两段演化。
 
+## 接续证明
+
+[快波列各场的时间导数](../FastProfiles/README.zh.md)统一推导快波列所有物理量的各阶时间估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Pulse.SwitchMeanAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 68 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Pulse/SwitchMeanAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Pulse` 中 184 个声明，其中 133 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
