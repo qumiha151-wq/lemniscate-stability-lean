@@ -21,6 +21,10 @@ $$
 $$
 常数与 $n,\kappa$ 以及截断的具体形状无关。第 3 节的变系数线性逆还需另行构造。
 
+## 接续证明
+
+[热模态的精确傅里叶变换](../HeatMultiplier/README.zh.md)将两侧的时间积分化成有限个有理式，并证明加权导数的移频等式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SlowHeat.ThinWindowAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 13 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SlowHeat/ThinWindowAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SlowHeat` 中 280 个声明，其中 215 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

@@ -305,6 +305,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 为什么厚度对数的每阶导数都能由一次总变差估计控制？ | [厚度对数的逐点界与积分界](../LogThickness/README.zh.md) |
 | 怎样控制整个时间轴上厚度对数偏离极限值的积分？ | [厚度对数与共同极限的积分偏差](../LogDeviation/README.zh.md) |
 | 原稿给定的各个小数指数能否同时满足厚度假设？ | [式（3.1）的厚度条件](../ThinWindow/README.zh.md) |
+| 加权反射会怎样改变一个热模态的频谱？ | [热模态的精确傅里叶变换](../HeatMultiplier/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
