@@ -22,6 +22,10 @@ $$
 
 在零点和端点都无需另取极限。每个连续线性观测都与这次积分交换。因此可以逐点使用标量频谱估计，又能保留整组解的空间结构。
 
+## 接续证明
+
+[高频近似右逆的三行方程](../HighSystem/README.zh.md)证明两项误差的符号、通量方程的精确性与两端的零值。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.CommonIntegralAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 167 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/CommonIntegralAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 603 个声明，其中 430 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

@@ -249,6 +249,8 @@ The [time derivative and mass correction](../ShiftedTime/README.zh.md) follow fr
 
 After [absorbing the logarithmic losses](../HighFrequencyGain/README.zh.md) the high-frequency error is at most $n^{-0.25}$ for height and $n^{-0.01}$ for the mass datum, in their respective norms.
 
+The [physical high-frequency equations](../HighSystem/README.zh.md) include the two signed data errors, the exact middle row at every angle, and both endpoint conditions.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
