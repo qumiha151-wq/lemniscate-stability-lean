@@ -371,6 +371,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 比较误差会依赖最小厚度吗？ | [两种厚度之间的统一误差](../ThicknessComparison/README.zh.md) |
 | 第 3 节的实际频率窗口有多大余量？ | [低频差估计的幂次余量](../LowBand/README.zh.md) |
 | 改变参数时要不要改变函数空间？ | [厚度与频率无关的公共定义域](../FixedDomain/README.zh.md) |
+| 能否消去厚度变化带来的分母？ | [只含四个标量系数的算子](../ParameterOperator/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

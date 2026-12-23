@@ -14,6 +14,10 @@ $$
 
 这些约束均不含 $d$ 或 $\omega$，所以改变参数时可以在同一对空间上讨论逆映射。
 
+## 接续证明
+
+[只含四个标量系数的算子](../ParameterOperator/README.zh.md)把三行方程写成固定有界算子的组合，并验证可逆点的参数正则性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.FixedDomainAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 26 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/FixedDomainAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 152 个声明，其中 70 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
