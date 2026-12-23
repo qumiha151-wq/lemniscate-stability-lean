@@ -226,6 +226,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 哪些量能连续延拓到倒数时间的零点？ | [相对角度的指数衰减](../InvertedProfile/README.zh.md) |
 | 如何从相对角度恢复原坐标下的斜率，并控制全部混合导数？ | [等速单胞在时间无穷远处的光滑斜率](../ReciprocalFlow/README.zh.md) |
 | 能否对所有采样次数同时证明单胞松弛？ | [单胞松弛条件自动成立](../AutomaticExit/README.zh.md) |
+| 普通流的角度方程能否从非零转数的初值出发？ | [任意转角增量的局部演化](../LiftedLaunch/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

@@ -21,6 +21,10 @@ $$
 
 一旦这两条曲线存在，就能指定任意初始长度和任意大的间隔。这里证明了由此推出结论的定理。两条曲线共同满足这些条件的存在性仍需证明。
 
+## 接续证明
+
+[任意转角增量的局部演化](../LiftedLaunch/README.zh.md)将周期角度的存在性证明推广到任意转角增量。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Flattening.AutomaticExitAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1281 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Flattening/AutomaticExitAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Flattening` 中 159 个声明，其中 137 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
