@@ -16,6 +16,10 @@ $$
 $$
 `Regular.linear`、`Regular.mul` 和 `Regular.invSq` 验证取一次泰勒多项式、相乘和取 $(1+F^2)^{-1}-1$ 保留时间正则性。下一步是把针对实际波列的时间方程写成这些运算的组合。
 
+## 接续证明
+
+[任意阶时间导数下的二阶余项](../TemporalTaylor/README.zh.md)在闭负半轴上证明任意给定阶时间导数的二阶余项界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.TemporalClosureAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 57 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/TemporalClosureAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1392 个声明，其中 1021 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
