@@ -21,6 +21,10 @@ $$
 $$
 对热模态的有理式分母，一条下界控制空间频率的相对变化，另一条保留 $(1+|\xi|)^{-1}$。当 $|\xi|>x^2$ 时，对整个变换先用移频等式，再取差分，便可保留完整的高频权重。这样无需把每一阶的高斯导数分别展开。
 
+## 接续证明
+
+[角向级数的分部求和](../AngularSummation/README.zh.md)证明带端点项的有限与无穷分部求和，并给出实际光滑截断的差分界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SpatialDifference.HeatSymbolDifferencesAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 17 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SpatialDifference/HeatSymbolDifferencesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SpatialDifference` 中 109 个声明，其中 91 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
