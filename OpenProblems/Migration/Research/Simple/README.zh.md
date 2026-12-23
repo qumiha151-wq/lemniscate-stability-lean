@@ -386,6 +386,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 七个归一化分量能否沿厚度曲线逐点还原？ | [两个周期逆的真实时间核](../HeatKernels/README.zh.md) |
 | 控制任意频移权重具体需要求导多少次？ | [频移矩的明确导数阶数](../WeightedShift/README.zh.md) |
 | 输入频率各有不同的时间核时，怎样交换积分？ | [依赖输入频率的乘子怎样合成](../ExactSuperposition/README.zh.md) |
+| 输入和频移相消时还能获得高频增益吗？ | [时间频率权重与高频误差](../TransferEstimates/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

@@ -243,6 +243,8 @@ The [reduced low-frequency pair](../ReducedPair/README.zh.md) uses the existing 
 
 The [time-frequency kernel bounds](../ShiftKernelDecay/README.zh.md) implement the two decay regimes in (3.2) on the actual heat-generated thickness, with absolute integrability and pointwise inversion.
 
+The [frequency transfer estimates](../TransferEstimates/README.zh.md) bound both integrated high-frequency errors even when the output frequency is zero.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
