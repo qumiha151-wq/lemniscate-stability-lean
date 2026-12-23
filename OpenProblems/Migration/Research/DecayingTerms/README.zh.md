@@ -18,6 +18,10 @@ $$
 
 `Basic.limit` 证明上述运算也保留联合极限。`Basic.past` 给出切换时刻的单侧连续性，`Basic.joint` 给出在负时间交换导数时需要的联合连续性。
 
+## 接续证明
+
+[时间正则性与三个方向的求导](../TemporalClosure/README.zh.md)证明三个方向与时间导数交换，给出非线性运算下的正则性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.DecayingTermsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 55 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/DecayingTermsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1338 个声明，其中 981 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
