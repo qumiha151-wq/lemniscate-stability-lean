@@ -20,6 +20,10 @@ $$
 
 [解析解分支](../PeriodicGraph/README.zh.md)满足 $\|H(a^2)-H(0)\|\le (C/2)a^2$。对它施加有界线性解算子，再乘上原来的 $a^3$，得到五次余项。这里的结论针对周期图像。闭曲线两端与图像区域的比较还需要单独证明。
 
+## 接续证明
+
+[相位周期问题的非线性解](../PeriodicPhase/README.zh.md)构造耦合相位方程的解，保留终端平均并证明零质量条件。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.GraphFloorAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 32 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/GraphFloorAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 488 个声明，其中 393 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

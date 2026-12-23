@@ -168,6 +168,8 @@ The [periodic graph solution](../PeriodicGraph/README.zh.md) verifies both the d
 
 The [periodic graph estimates](../GraphFloor/README.zh.md) give (6.3) and (6.4) for the same solution, uniformly for all amplitude fractions between zero and one.
 
+The [coupled phase cell](../PeriodicPhase/README.zh.md) solves (4.4) on the negative half-line by treating the density flux as the second unknown.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
