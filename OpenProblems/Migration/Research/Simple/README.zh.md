@@ -227,6 +227,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何从相对角度恢复原坐标下的斜率，并控制全部混合导数？ | [等速单胞在时间无穷远处的光滑斜率](../ReciprocalFlow/README.zh.md) |
 | 能否对所有采样次数同时证明单胞松弛？ | [单胞松弛条件自动成立](../AutomaticExit/README.zh.md) |
 | 普通流的角度方程能否从非零转数的初值出发？ | [任意转角增量的局部演化](../LiftedLaunch/README.zh.md) |
+| 非零转数怎样给出长度的上下界？ | [转数如何控制长度和时间](../WoundLength/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

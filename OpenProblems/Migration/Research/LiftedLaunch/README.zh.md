@@ -20,6 +20,10 @@ $$
 
 此处证明的是角度方程的局部解。闭曲线的延拓还要控制长度、弯曲能量和重启所需的谱范数。
 
+## 接续证明
+
+[转数如何控制长度和时间](../WoundLength/README.zh.md)用完整角度的能量耗散控制几何尺度与物理时间。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Ordinary.LiftedLaunchAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 378 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Ordinary/LiftedLaunchAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Ordinary` 中 73 个声明，其中 53 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
