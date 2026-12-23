@@ -308,6 +308,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 加权反射会怎样改变一个热模态的频谱？ | [热模态的精确傅里叶变换](../HeatMultiplier/README.zh.md) |
 | 同一估计能否覆盖所有热衰减率和时间频率？ | [热模态的统一衰减与反演](../HeatSpectrum/README.zh.md) |
 | 无穷多项空间模态能否在连续函数范数下反演？ | [热模态的绝对叠加与函数值反演](../Superposition/README.zh.md) |
+| 奇热解的全局频谱界和转弯处的商怎样得到？ | [式（4.9）的全局傅里叶估计](../OddFields/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

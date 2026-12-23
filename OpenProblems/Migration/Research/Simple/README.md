@@ -199,6 +199,8 @@ The [positive reflection identity](../PositiveReflection/README.zh.md) rewrites 
 
 The [thickness theorem](../ThinWindow/README.zh.md) supplies the bounds in (3.1), uniform logarithmic derivative estimates and an integrable log deviation at the exact scales of Section 4. The order of matching can be chosen before the construction.
 
+The [global odd heat estimates](../OddFields/README.zh.md) cover the nonstationary height, two spatial derivatives, the smooth slope quotient and the time derivative of the slope in (4.9). The stationary harmonic is split off before applying the exponential weight.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
