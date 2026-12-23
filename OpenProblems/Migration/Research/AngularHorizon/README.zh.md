@@ -14,6 +14,10 @@ $$
 
 这里的结论是角度方程延拓。将角度还原为初始参数下的平面曲线，还需验证位移守恒、时间变换和几何速度。
 
+## 接续证明
+
+[从闭曲线到整数转数，再回到平面](../TurningReconstruction/README.zh.md)由初始曲线确定转数，再证明位移守恒与法向速度公式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Ordinary.AngularHorizonAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 403 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Ordinary/AngularHorizonAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Ordinary` 中 138 个声明，其中 116 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
