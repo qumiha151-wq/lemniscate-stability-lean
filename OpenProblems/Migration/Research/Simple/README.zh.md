@@ -322,6 +322,12 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 差分怎样恢复远离转弯处的角向抵消？ | [角向级数的分部求和](../AngularSummation/README.zh.md) |
 | 远离转弯的区域上，能否同时把三个场的界降到 e 的量级？ | [式（4.9）的局部傅里叶估计](../LocalizedOddFields/README.zh.md) |
 
+## 式（4.10）的两组偶热解
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 偶热解在切换时刻能否精确恢复去均值的给定初值？ | [偶热解的初值重建](../EvenReconstruction/README.zh.md) |
+
 ## 由微观估计到闭曲线几何
 
 | 第 13 节已核验的结论 | 使用的假设 |

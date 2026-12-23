@@ -18,6 +18,10 @@ $$
 
 这个证明还适用于满足 $|G(q)|\le B\sin^2 q$ 的连续因子，允许其支撑碰到转弯处。
 
+## 接续证明
+
+[偶热解的初值重建](../EvenReconstruction/README.zh.md)验证余弦系数的绝对可和性、任意次频率矩以及每个角度上的反演。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SpatialDifference.LocalizedOddFieldsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 24 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SpatialDifference/LocalizedOddFieldsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SpatialDifference` 中 195 个声明，其中 162 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
