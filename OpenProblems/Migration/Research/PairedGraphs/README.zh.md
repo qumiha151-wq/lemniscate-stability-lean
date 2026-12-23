@@ -27,6 +27,10 @@ $$
 
 这是[手稿](../Simple/Simple.tex)式 (4.5) 与第 6 节对同一组周期波的结论。相位和普通演化是两种不同的方程。把周期波放到闭曲线的两条长边上、控制转弯区并实现为同一条自由流，还需要后续几何论证。
 
+## 接续证明
+
+[变振幅相位波的一阶修正方程](../SlowEquations/README.zh.md)给出带有统一范数上界的解析解算子，验证比例系数、高度和密度通量的一阶方程。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.PairedGraphsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 36 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/PairedGraphsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 677 个声明，其中 538 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
