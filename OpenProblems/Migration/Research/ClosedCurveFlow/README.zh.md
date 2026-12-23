@@ -22,6 +22,10 @@ $$
 
 这里证明了光滑闭浸入的自由流存在性。上面的光滑性与速度公式在正时间陈述。比较定理在初始端点使用双侧光滑延拓，这一步单独处理。迁移还需证明特定初值演化后的最低高度严格超过收缩点。
 
+## 接续证明
+
+[保持周期的光滑端点插值](../PeriodicBorel/README.zh.md)给出保持空间周期的光滑延拓工具。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Ordinary.ClosedCurveFlowAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1285 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Ordinary/ClosedCurveFlowAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Ordinary` 中 262 个声明，其中 202 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
