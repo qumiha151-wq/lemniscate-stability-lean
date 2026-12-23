@@ -209,6 +209,8 @@ The [off-turn estimates](../LocalizedOddFields/README.zh.md) finish (4.9) for th
 
 The [flat lift estimates](../LiftEstimates/README.zh.md) give the four powers of n in (4.10) for the actual cutoff, including its mean and the divided slope at the turns.
 
+The [two even heat corrections](../PulseBalance/README.zh.md) satisfy all of (4.10) for the true pulse. Their terminal identity separates the constant shift, local half-gain, oscillation, lift and fast remainder.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
