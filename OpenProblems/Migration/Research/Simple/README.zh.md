@@ -233,6 +233,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 角度增加一整圈时，重构的曲线为什么仍闭合？ | [从闭曲线到整数转数，再回到平面](../TurningReconstruction/README.zh.md) |
 | 能否对所有正时刻选定同一条流并保留初始标签？ | [任意转数闭浸入的一条全局自由弹性流](../ClosedCurveFlow/README.zh.md) |
 | 能否同时匹配任意多阶初始时间导数？ | [保持周期的光滑端点插值](../PeriodicBorel/README.zh.md) |
+| 只在正时间知道运动方程，如何证明初始端点光滑？ | [从右侧演化得到双侧光滑延拓](../InitialCollar/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
