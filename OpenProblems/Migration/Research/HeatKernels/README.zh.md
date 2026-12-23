@@ -15,6 +15,10 @@ Lean 同时给出常数项的上界、频移核的两种衰减界和对所有时
 
 在 $n^{-1.01}\le d\le n^{-0.77}$ 上，零阶估计由最小厚度处的值 $L_*$ 控制，求导的阶乘估计取统一底数 $16L_*+18$。$L_*$ 至多为常数乘以 $1+\log n$。沿热方程生成的厚度曲线使用 $n^{0.47}$ 的时间导数尺度。这里仍固定一个输入频率，下一步是对输入频率积分。
 
+## 接续证明
+
+[频移矩的明确导数阶数](../WeightedShift/README.zh.md)给出导数阶数的充分条件和一阶频移矩的绝对积分估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.HeatKernelsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 157 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/HeatKernelsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 228 个声明，其中 131 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
