@@ -14,6 +14,10 @@ $$
 $$
 因此任意固定的常数和对数幂乘上左端后，最终都小于等于 $n^{-0.01}$。这一步验证了符号估计和幂次预算。沿实际时间曲线产生的频移仍需傅里叶积分估计。
 
+## 接续证明
+
+[低频只需已有的周期逆](../ReducedPair/README.zh.md)从同一个正厚度逆提取基准质量和通量，并给出替换高度后的精确误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.FullMassBoundsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 146 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/FullMassBoundsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 577 个声明，其中 385 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
