@@ -26,6 +26,10 @@ $$
 $$
 可把初值写成[共同紧支撑的光滑族](../LocalizedCoefficient/README.zh.md)。全局三阶尺度由 $H/n$ 依次除以 $1,\rho,\rho^2$ 得出，局部三项和平均值则共同带有因子 $H\rho/n$。
 
+## 接续证明
+
+[两个偶热解的平均值和一半增益](../HalfGain/README.zh.md)证明整圆平均与半周期平均相等，并给出两项的终值。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.EvenHeat.LiftEstimatesAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 37 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/EvenHeat/LiftEstimatesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.EvenHeat` 中 371 个声明，其中 294 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

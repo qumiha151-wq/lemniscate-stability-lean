@@ -332,6 +332,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 高度和前两阶空间导数如何在远离转弯处共同多得到一个角宽因子？ | [偶热解的局部宽度增益](../EvenOffTurns/README.zh.md) |
 | 窄支撑的初值为什么在每次相邻差分后多得到一个角宽因子？ | [缩放初值的系数差分](../LocalizedCoefficient/README.zh.md) |
 | 文稿的具体抬升如何同时满足平均值和各阶热解界？ | [式（4.10）中两端抬升的全部估计](../LiftEstimates/README.zh.md) |
+| 为何可以留下局部增益的一半，并把另一半均匀分布到整条曲线上？ | [两个偶热解的平均值和一半增益](../HalfGain/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
