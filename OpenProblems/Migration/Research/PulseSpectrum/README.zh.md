@@ -17,6 +17,10 @@ $$
 
 上表的 $1/n^2$ 来自两种不同的机制。积分质量误差在时域已经有这个大小。高度误差在时域只有 $1/n$，改用一阶傅里叶界后再得到一个 $1/n$。
 
+## 接续证明
+
+[连续函数空间中的式（4.12）](../PulseWindow/README.zh.md)给出在连续函数空间中绝对可积的傅里叶密度，并反演到切换时刻。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeFourier.PulseSpectrumAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 73 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeFourier/PulseSpectrumAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeFourier` 中 157 个声明，其中 118 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

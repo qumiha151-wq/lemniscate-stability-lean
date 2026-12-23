@@ -226,6 +226,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 哪些量能连续延拓到倒数时间的零点？ | [相对角度的指数衰减](../InvertedProfile/README.zh.md) |
 | 如何从相对角度恢复原坐标下的斜率，并控制全部混合导数？ | [等速单胞在时间无穷远处的光滑斜率](../ReciprocalFlow/README.zh.md) |
 | 能否对所有采样次数同时证明单胞松弛？ | [单胞松弛条件自动成立](../AutomaticExit/README.zh.md) |
+
+## 闭曲线的普通演化与初始时刻的正则性
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 普通流的角度方程能否从非零转数的初值出发？ | [任意转角增量的局部演化](../LiftedLaunch/README.zh.md) |
 | 非零转数怎样给出长度的上下界？ | [转数如何控制长度和时间](../WoundLength/README.zh.md) |
 | 延拓时，哪些量决定下一段解的存在时间？ | [二阶能量与重启范数](../WoundSpectrum/README.zh.md) |
@@ -236,6 +241,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 只在正时间知道运动方程，如何证明初始端点光滑？ | [从右侧演化得到双侧光滑延拓](../InitialCollar/README.zh.md) |
 | 怎样避免逐项展开任意高阶时间导数？ | [方程怎样给出各阶端点导数](../SmoothTraces/README.zh.md) |
 | 有了相位轨迹后，普通参考流是否还要额外假设？ | [任意光滑闭浸入的普通参考流](../ClosedReference/README.zh.md) |
+
+## 第 4 节与第 6 节的两种周期图像
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 怎样同时控制全部空间导数和非线性乘积？ | [半直线上衰减的傅里叶级数](../HalfLineProduct/README.zh.md) |
 | 如何对初值和无穷远两种条件作统一估计？ | [时间方程的两个有界逆](../PathResolvers/README.zh.md) |
 | 热方程与四阶方程能共用一个解算子吗？ | [三种线性演化的共同解算子](../LinearWaves/README.zh.md) |
@@ -243,6 +253,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 图像演化会损失多少高度？ | [非线性图像的三次漂移与一致高度下界](../GraphFloor/README.zh.md) |
 | 怎样求解高度和密度时间方向相反的方程？ | [相位周期问题的非线性解](../PeriodicPhase/README.zh.md) |
 | 相位高度与普通图像接起来能否严格分离？ | [两段非线性周期图像的净增益](../PairedGraphs/README.zh.md) |
+
+## 第 4 节的变振幅波列与物理误差
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 波幅沿曲线变化时，怎样求解一阶修正？ | [变振幅相位波的一阶修正方程](../SlowEquations/README.zh.md) |
 | 变振幅下的全部空间混合导数怎样控制？ | [缓变振幅下的一阶修正和混合导数](../PatchBounds/README.zh.md) |
 | 如何同时控制高度余项和通量取散度后的余项？ | [高度和密度通量的一致二阶余项](../SignedRemainder/README.zh.md) |
@@ -257,15 +272,26 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 高阶时间导数在切换点还能保留波数的二次增益吗？ | [任意阶时间导数下的二阶余项](../TemporalTaylor/README.zh.md) |
 | 怎样从两个原方程同时证明任意阶时间正则性？ | [两个非线性时间方程的同时递推](../TimeBootstrap/README.zh.md) |
 | 取任意阶快时间导数后，两个物理误差界仍然成立吗？ | [式（4.6）在任意阶快时间导数下的估计](../AllTimeOrders/README.zh.md) |
+
+## 整圈反射与切换时刻的平均增益
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 如何从任意小区间上的振幅得到整圈的正平均增益？ | [对称振幅与正的三阶平均增益](../CubicMean/README.zh.md) |
 | 反射后如何保证通量和角导数在整圈上衔接？ | [整圈波形的光滑性、对称性与通量](../CircleSymmetry/README.zh.md) |
 | 波列误差如何统一控制到所有角度和全部负时间？ | [整圈波列的两条物理误差界](../CircleErrors/README.zh.md) |
 | 切换时刻的慢项平均值为什么为正？ | [切换时刻的整圈展开与正平均增益](../SwitchMean/README.zh.md) |
 | 式（4.12）中每个场的时间导数带多少次频率因子？ | [快波列各场的时间导数](../FastProfiles/README.zh.md) |
+
+## 快波列的时间傅里叶估计
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 怎样跨过切换点保留任意指定阶导数与指数衰减？ | [用有限反射延拓负时间剖面](../PastExtension/README.zh.md) |
 | 怎样让带权与不带权的傅里叶估计共用一组常数？ | [指数时间权与傅里叶乘子](../WeightedTransform/README.zh.md) |
 | 如何从快时间估计得到一阶范数中的额外因子 1/n？ | [任意阶频率衰减和两种傅里叶界](../FastSpectrum/README.zh.md) |
 | 两项物理误差为什么在各自的时间范数中都达到二次逆频率？ | [式（4.12）的逐点傅里叶界](../PulseSpectrum/README.zh.md) |
+| 这些逐点界能否提升为整个角区间上的函数值估计？ | [连续函数空间中的式（4.12）](../PulseWindow/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

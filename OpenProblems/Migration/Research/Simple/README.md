@@ -126,6 +126,9 @@ The [embedded release](../EmbeddedRelease/README.zh.md) transfers the initial em
 
 The [terminal profile theorem](../RealizedProfile/README.zh.md) gives (12.8) on the same orbit as the embedding and length limits. The projection is prescribed before the period count. The translation stays bounded and the remainder is controlled through six spatial derivatives.
 
+
+## Section 11 and the two comparisons
+
 The [microscopic comparison input](../ComparisonInput/README.zh.md) keeps the entire terminal displacement. This makes the initial difference exactly zero and leaves the vector and normal errors of order $1/N$ through six weighted Fourier orders. The result assumes a smooth forward cell flow.
 
 The [variable-coefficient inverse](../VariableInverse/README.zh.md) treats strictly positive smooth two-scale coefficients in the long-period Wiener norms. A finite product-rule construction gives a uniform fourth-derivative bound and a damping gain on lower derivatives.
@@ -139,6 +142,9 @@ The [second comparison](../SecondComparison/README.zh.md) produces regular close
 The [matching theorem](../CommonUnits/README.zh.md) combines the two comparisons with the long history. Under phase separation and cell relaxation it proves a common strict gap relative to the initial length. Matching values alone do not establish smoothness at the two junctions. The long history is free in this theorem.
 
 The [assembled trajectory](../AssembledFamily/README.zh.md) has jointly continuous spatial derivatives through order five on the entire closed slab, including both junctions. Its velocity has one-sided limits on each piece.
+
+
+## Normal velocity and smoothing
 
 For the free case the [normal projection](../NormalPassages/README.zh.md) has the prescribed two-sided time derivative even at the junctions. Each jump of the vector velocity is a continuous multiple of the spatial derivative.
 
@@ -154,6 +160,9 @@ In the [semilinear equation](../ThirdOrderBound/README.zh.md) the coefficient of
 
 [A single switch](../SingleSwitch/README.zh.md) suffices for every initial length and gap. The proof removes the tangential velocity by smooth characteristics. The microscopic hypothesis is discharged below.
 
+
+## Release and ordinary evolution
+
 [Global continuation for a subcritical affine cell](../EternalAngle/README.zh.md) now follows from the initial angle and speed. The conserved displacement is positive. The physical clock covers all positive times, with an explicit exponential energy estimate.
 
 The [free cell through each cut](../GlobalRelease/README.zh.md) is smooth across the release time, keeps the exact initial parametrization and agrees with the equal-speed flow from time two onward.
@@ -164,6 +173,9 @@ The [automatic cell exit](../AutomaticExit/README.zh.md) holds for every smooth 
 
 [A reference flow from every smooth immersed loop](../ClosedReference/README.zh.md) proves the physical normal law at time zero and supplies a single smooth benchmark for all positive horizons. Given a shrinking history, the geometric step left for this flow is to establish strict separation from the shrinking point.
 
+
+## The two periodic problems in Sections 4 and 6
+
 The [periodic graph solution](../PeriodicGraph/README.zh.md) verifies both the divergence equation (6.2) and the elastic normal law for small signed amplitudes, using an analytic equation for the rescaled forcing.
 
 The [periodic graph estimates](../GraphFloor/README.zh.md) give (6.3) and (6.4) for the same solution, uniformly for all amplitude fractions between zero and one.
@@ -172,11 +184,16 @@ The [coupled phase cell](../PeriodicPhase/README.zh.md) solves (4.4) on the nega
 
 The [paired periodic graphs](../PairedGraphs/README.zh.md) have identical transition traces, opposite cubic coefficients of ratio two and a uniform positive gap between sufficiently early and late graphs. Localization and closing the ends are separate steps.
 
+
+## Physical pulse estimates in Section 4
+
 The [physical residual estimates](../IntegratedMass/README.zh.md) establish the two basic bounds in (4.6) on interior patches. The integrated mass estimate includes the switching time.
 
 The [interior pulse theorem](../InteriorPulse/README.zh.md) constructs profiles on any compact set away from the turns. It proves (4.7) and the fifth-order remainder in the slow gain in every fixed spatial norm.
 
 The [closed-time version of (4.6)](../AllTimeOrders/README.zh.md) retains both physical bounds after every fixed fast-time derivative, with left derivatives at the switching time and a single amplitude window for all orders.
+
+The [fast time Fourier estimates](../PulseWindow/README.zh.md) prove (4.12) in the space of continuous functions on the angular interval. The densities are Bochner integrable and give exact inversion on the closed past, with or without the time weight. Finite reflection suffices for these fields without a further cutoff.
 
 ## Scope
 
