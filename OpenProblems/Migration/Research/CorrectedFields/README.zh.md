@@ -20,6 +20,10 @@ $$
 $$
 这里用前两阶时间方程的右端来构造 $Y_r$。下一步需核对这些表达式的常数项和一次项，才能用[统一余项估计](../SignedRemainder/README.zh.md)证明误差界。
 
+## 接续证明
+
+[高度方程的一阶抵消与二阶误差](../VerticalResidual/README.zh.md)验证实际时间导数和高度方程的二阶误差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.CorrectedFieldsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 43 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/CorrectedFieldsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1021 个声明，其中 758 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
