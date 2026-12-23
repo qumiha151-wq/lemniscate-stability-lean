@@ -24,6 +24,10 @@ $$
 
 `branch_smooth` 证明原始离开轨迹在所有非正时刻联合光滑。这里已经识别了初始标记。后续仍要把左、右两段轨迹接成一个使用原始初值的光滑运动，并证明比较定理所需的大时间松弛。
 
+## 接续证明
+
+[在两种参数下消去切向速度](../TwoDrifts/README.zh.md)分别给出两个速度场，只要求各阶空间导数联合连续。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.AffineCell.SubcriticalLaunchAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1243 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/AffineCell/SubcriticalLaunchAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.AffineCell` 中 246 个声明，其中 186 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
