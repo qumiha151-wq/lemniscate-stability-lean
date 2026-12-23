@@ -17,6 +17,10 @@ $$
 $$
 这些结果为时间乘积的连续密度估计提供了常数。
 
+## 接续证明
+
+[连续傅里叶密度的乘法](../FourierProduct/README.zh.md)验证绝对换序、联合连续、精确反演与零阶乘子在各权阶上的作用。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeAlgebra.EnvelopeConvolutionAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 5 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeAlgebra/EnvelopeConvolutionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeAlgebra` 中 25 个声明，其中 22 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
