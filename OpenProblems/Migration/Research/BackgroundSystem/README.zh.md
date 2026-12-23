@@ -12,6 +12,10 @@
 
 时间恒等式均覆盖 $t=0$，其中脉冲的时间导数取左导数。
 
+## 接续证明
+
+[从修正方程返回式（2.1）](../ExactChart/README.zh.md)在闭半轴上合并全部项，还原原方程和连续商。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Correction.BackgroundSystemAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 117 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Correction/BackgroundSystemAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Correction` 中 305 个声明，其中 175 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
