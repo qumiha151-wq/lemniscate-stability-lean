@@ -16,6 +16,10 @@ $$
 $$
 每个偶频率使用有限个奇余弦之和，因而可以直接在零点取值。该构造还保留偶对称、周期 $\pi$ 和关于 $\pi/2$ 的镜像对称。
 
+## 接续证明
+
+[任意角宽下的偶热解傅里叶界](../EvenGlobalSpectrum/README.zh.md)由一个有限阶系数界导出高度、斜率、二阶空间导数和两端连续商的共同估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.EvenHeat.EvenTurnsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 28 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/EvenHeat/EvenTurnsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.EvenHeat` 中 153 个声明，其中 128 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
