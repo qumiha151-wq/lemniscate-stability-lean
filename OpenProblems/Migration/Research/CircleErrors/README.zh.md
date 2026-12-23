@@ -13,6 +13,10 @@ $$
 
 在支撑外，`absent_errors` 从[所有角度上的函数定义](../CircleSymmetry/README.zh.md)推出两项恒为零。用导数的局部性便得到同样的任意阶估计。结论在转弯点也有效，但仍只涉及内部波列在整圈上的延拓，尚未加入使曲线正则的奇高度。
 
+## 接续证明
+
+[切换时刻的整圈展开与正平均增益](../SwitchMean/README.zh.md)把各阶空间估计和切换公式接到整圈，并验证慢项的正平均值。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Pulse.CircleErrorsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 67 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Pulse/CircleErrorsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Pulse` 中 168 个声明，其中 117 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
