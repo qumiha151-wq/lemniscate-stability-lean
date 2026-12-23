@@ -197,6 +197,8 @@ The [fast time Fourier estimates](../PulseWindow/README.zh.md) prove (4.12) in t
 
 The [positive reflection identity](../PositiveReflection/README.zh.md) rewrites the same finite extension as a sum of nonnegative terms on every decaying heat exponential. This removes the need for a separate time reparametrization to keep the thickness positive.
 
+The [thickness theorem](../ThinWindow/README.zh.md) supplies the bounds in (3.1), uniform logarithmic derivative estimates and an integrable log deviation at the exact scales of Section 4. The order of matching can be chosen before the construction.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
