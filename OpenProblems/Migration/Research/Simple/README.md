@@ -160,6 +160,8 @@ The [free cell through each cut](../GlobalRelease/README.zh.md) is smooth across
 
 The [automatic cell exit](../AutomaticExit/README.zh.md) holds for every smooth periodic immersion. The released cell is fixed before the slow phase is chosen. For each such phase a single bound of order $1/t$ controls the wound fast derivative for every positive integer winding number.
 
+[Global closed free flow](../ClosedCurveFlow/README.zh.md) constructs one trajectory for every smooth immersed closed curve, with its original labels at time zero, any integer turning number and joint smoothness at positive times. It supplies the ordinary evolution in Section 5. Strict separation at a later time is a separate geometric condition.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
