@@ -22,6 +22,10 @@ $$
 
 这一结果针对快变量的固定周期问题。将振幅改为沿闭曲线变化的慢变量后，还要处理一阶修正和余项。
 
+## 接续证明
+
+[两段非线性周期图像的净增益](../PairedGraphs/README.zh.md)证明相位端的三次系数为六分之一，并给出两段周期解的严格分离。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.PeriodicPhaseAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 34 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/PeriodicPhaseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 611 个声明，其中 489 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

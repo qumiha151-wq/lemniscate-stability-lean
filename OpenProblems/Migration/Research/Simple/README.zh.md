@@ -242,6 +242,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样直接构造式 (6.2) 的解并核对法向速度？ | [半直线上的非线性周期图像](../PeriodicGraph/README.zh.md) |
 | 图像演化会损失多少高度？ | [非线性图像的三次漂移与一致高度下界](../GraphFloor/README.zh.md) |
 | 怎样求解高度和密度时间方向相反的方程？ | [相位周期问题的非线性解](../PeriodicPhase/README.zh.md) |
+| 相位高度与普通图像接起来能否严格分离？ | [两段非线性周期图像的净增益](../PairedGraphs/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
