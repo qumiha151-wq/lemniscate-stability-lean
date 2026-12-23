@@ -313,6 +313,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 频率卷积反演后是否就是乘积，指数权怎样合并？ | [连续傅里叶密度的乘法](../FourierProduct/README.zh.md) |
 | 乘积估计里的对数因子对热模态是必要的吗？ | [热模态乘积的无对数估计](../HeatIntegral/README.zh.md) |
 | 加权平方差和它的时间导数能否同时达到指定幂次？ | [式（4.11）的无对数界](../WeightedSlopeSquare/README.zh.md) |
+| 相邻空间频率相减时，能否保留完整的时间频率衰减？ | [热模态的任意阶空间频率差分](../HeatSymbolDifferences/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

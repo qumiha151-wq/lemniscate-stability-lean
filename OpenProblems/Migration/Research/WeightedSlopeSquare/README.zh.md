@@ -19,6 +19,10 @@ $$
 $$
 指数权只给第一个因子。两个乘积共同使用[按模态缩放的积分估计](../HeatIntegral/README.zh.md)。`Square.joint` 给出 $C_{J,K}m^2D_*^2$ 的控制，最后由 $2(0.23)-2(0.78)=-1.10$ 得出结论。
 
+## 接续证明
+
+[热模态的任意阶空间频率差分](../HeatSymbolDifferences/README.zh.md)对精确有理式计算相邻差分，所有阶数共用一个乘积和倒数归纳。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeAlgebra.WeightedSlopeSquareAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 23 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeAlgebra/WeightedSlopeSquareAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeAlgebra` 中 104 个声明，其中 85 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
