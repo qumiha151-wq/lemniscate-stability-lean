@@ -301,6 +301,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 把任意偶对称背景与小误差加回去后，如何排除交点和零速度？ | [保持分离所需的误差条件](../SheetGap/README.zh.md) |
 | 转弯处的表面奇点如何消去，厚度在远过去趋于什么值？ | [奇对称热解的斜率、厚度与第一谐波](../OddEstimates/README.zh.md) |
 | 交错符号的反射延拓为什么能够保留厚度的正性？ | [保持正性的有限反射](../PositiveReflection/README.zh.md) |
+| 正时间延拓后的厚度能否同时控制各阶导数并保持下界？ | [全实轴上的正厚度及其导数](../ExtendedThickness/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
