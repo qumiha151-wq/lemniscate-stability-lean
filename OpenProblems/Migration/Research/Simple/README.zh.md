@@ -375,6 +375,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 原周期方程与三行算子如何相互还原？ | [公共空间上的双射](../DomainEquivalence/README.zh.md) |
 | 为何反复求导只需要同一个逆？ | [所有阶的对数厚度方程](../LogEquation/README.zh.md) |
 | 厚度求导会在转弯点损失幂次吗？ | [两个变化项保持原有权重](../WeightPreservation/README.zh.md) |
+| 各阶导数的对数损失可以统一写出吗？ | [对数厚度的阶乘估计](../LogarithmicBounds/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

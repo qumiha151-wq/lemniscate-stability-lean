@@ -16,6 +16,10 @@ $$
 $$
 这里 $d^2 c^2/M\le1$ 在转弯点同样成立。故 $Vs$ 的输入范数至多为 $K+L$，没有额外的负次厚度因子。
 
+## 接续证明
+
+[对数厚度的阶乘估计](../LogarithmicBounds/README.zh.md)给出显式阶乘界及逆算子关于两个复参数的局部解析性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.WeightPreservationAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 31 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/WeightPreservationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 366 个声明，其中 231 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
