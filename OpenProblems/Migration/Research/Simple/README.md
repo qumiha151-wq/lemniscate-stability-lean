@@ -162,6 +162,8 @@ The [automatic cell exit](../AutomaticExit/README.zh.md) holds for every smooth 
 
 [Global closed free flow](../ClosedCurveFlow/README.zh.md) constructs one trajectory for every smooth immersed closed curve, with its original labels at time zero, any integer turning number and joint smoothness at positive times. It supplies the ordinary evolution in Section 5. Strict separation at a later time is a separate geometric condition.
 
+[A reference flow from every smooth immersed loop](../ClosedReference/README.zh.md) proves the physical normal law at time zero and supplies a single smooth benchmark for all positive horizons. Given a shrinking history, the geometric step left for this flow is to establish strict separation from the shrinking point.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

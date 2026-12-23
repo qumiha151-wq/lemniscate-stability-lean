@@ -12,6 +12,10 @@
 
 `RightJets.extend` 保留方程给定的第一阶速度。如果速度具备以上各阶性质，位置就可以从零时刻向左作光滑周期延拓，延拓后在零时刻的双侧导数等于该速度的初值。
 
+## 接续证明
+
+[任意光滑闭浸入的普通参考流](../ClosedReference/README.zh.md)把端点延拓应用到闭曲线的全局自由流。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Collar.SmoothTracesAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 837 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Collar/SmoothTracesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Collar` 中 110 个声明，其中 79 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
