@@ -327,6 +327,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 偶热解在切换时刻能否精确恢复去均值的给定初值？ | [偶热解的初值重建](../EvenReconstruction/README.zh.md) |
+| 切换时刻的热方程和除以正弦后的两端值怎样核对？ | [偶热解与两端的连续商](../EvenTurns/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
