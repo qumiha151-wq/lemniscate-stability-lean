@@ -33,6 +33,10 @@ $$
 $$
 第二式括号内的空间导数恰是第一式括号内的项。两式对所有频率成立，没有对 $d$ 作泰勒展开。
 
+## 接续证明
+
+[两种厚度之间的统一误差](../ThicknessComparison/README.zh.md)证明只含最大厚度的质量与通量差界，允许两个厚度之比任意大。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.CommonMassAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 25 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/CommonMassAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 27 个声明，其中 17 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
