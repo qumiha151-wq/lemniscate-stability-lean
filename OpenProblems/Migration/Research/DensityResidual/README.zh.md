@@ -22,6 +22,10 @@ $$
 $$
 这一结论仍在快慢变量分开时成立。回到原角变量需要沿 $\theta=nq$ 求导，并对密度误差作时间积分。
 
+## 接续证明
+
+[代入实际角变量后的高度和通量](../PhysicalFields/README.zh.md)给出原角变量中的高度、通量和密度恒等式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.DensityResidualAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 47 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/DensityResidualAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1104 个声明，其中 835 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

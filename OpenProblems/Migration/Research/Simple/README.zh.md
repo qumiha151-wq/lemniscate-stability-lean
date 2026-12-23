@@ -249,6 +249,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何在同一个振幅区间内求出非线性系数？ | [修正后的非线性高度和密度通量](../CorrectedFields/README.zh.md) |
 | 高度残差里的一次项为什么恰好为零？ | [高度方程的一阶抵消与二阶误差](../VerticalResidual/README.zh.md) |
 | 密度通量取散度后还能保留二阶误差吗？ | [密度方程的二阶误差与正平方根](../DensityResidual/README.zh.md) |
+| 沿实际角变量取值时，两个导数如何合并？ | [代入实际角变量后的高度和通量](../PhysicalFields/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
