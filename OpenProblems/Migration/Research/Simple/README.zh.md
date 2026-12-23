@@ -259,6 +259,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 取任意阶快时间导数后，两个物理误差界仍然成立吗？ | [式（4.6）在任意阶快时间导数下的估计](../AllTimeOrders/README.zh.md) |
 | 如何从任意小区间上的振幅得到整圈的正平均增益？ | [对称振幅与正的三阶平均增益](../CubicMean/README.zh.md) |
 | 反射后如何保证通量和角导数在整圈上衔接？ | [整圈波形的光滑性、对称性与通量](../CircleSymmetry/README.zh.md) |
+| 波列误差如何统一控制到所有角度和全部负时间？ | [整圈波列的两条物理误差界](../CircleErrors/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
