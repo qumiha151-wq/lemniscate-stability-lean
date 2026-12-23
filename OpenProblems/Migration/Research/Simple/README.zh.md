@@ -219,6 +219,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | --- | --- |
 | 如何从单胞初值推出全局角度解和能量衰减？ | [带周期位移的单胞怎样延拓到所有正时间](../EternalAngle/README.zh.md) |
 | 怎样恢复平面位置，并检查物理时间下的法向速度？ | [从周期角度解还原单胞运动](../PlaneMotion/README.zh.md) |
+| 等速化后怎样保留初始能量和角度屏障？ | [从实际离开时的曲线启动单胞演化](../SubcriticalLaunch/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

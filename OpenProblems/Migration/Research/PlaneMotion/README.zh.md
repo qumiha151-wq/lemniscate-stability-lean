@@ -22,6 +22,10 @@ $$
 
 初始曲线在这里使用等速参数。还需匹配离开平稳波时的原始参数，并处理零时刻的联合光滑性和大时间松弛。
 
+## 接续证明
+
+[从实际离开时的曲线启动单胞演化](../SubcriticalLaunch/README.zh.md)对每个充分小的截断尺度保留原始单胞的位移、能量和角度振幅。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.AffineCell.PlaneMotionAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1241 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/AffineCell/PlaneMotionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.AffineCell` 中 169 个声明，其中 128 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
