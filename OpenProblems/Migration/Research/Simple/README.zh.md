@@ -373,6 +373,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 改变参数时要不要改变函数空间？ | [厚度与频率无关的公共定义域](../FixedDomain/README.zh.md) |
 | 能否消去厚度变化带来的分母？ | [只含四个标量系数的算子](../ParameterOperator/README.zh.md) |
 | 原周期方程与三行算子如何相互还原？ | [公共空间上的双射](../DomainEquivalence/README.zh.md) |
+| 为何反复求导只需要同一个逆？ | [所有阶的对数厚度方程](../LogEquation/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
