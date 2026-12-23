@@ -19,6 +19,10 @@ $$
 
 `vertical_zero` 用零阶方程消去常数项。`vertical_h` 用一阶方程消去线性项。`height_remainder` 随后把实际残差识别为[泰勒余项](../SignedRemainder/README.zh.md)。该估计针对内部周期波形，尚未处理转弯处和闭曲线拼接。
 
+## 接续证明
+
+[密度方程的二阶误差与正平方根](../DensityResidual/README.zh.md)证明二阶密度残差，统一两式的参数范围并确认正平方根。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.VerticalResidualAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 45 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/VerticalResidualAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1063 个声明，其中 800 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
