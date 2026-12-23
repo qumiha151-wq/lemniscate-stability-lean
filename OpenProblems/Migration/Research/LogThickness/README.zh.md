@@ -18,6 +18,10 @@ $$
 
 `differentiated_balance` 反复微分 $f'=(\log f)'f$，每次保留最高阶对数导数，其余项只含较低阶数。`log_bound` 对任意满足相对导数界的正函数实现这一步归纳。代入厚度后，`logarithmic_pointwise` 给出共同上界 $C_{J,j} M^{j-1}V(t)$，即可同时得到两条估计。
 
+## 接续证明
+
+[厚度对数与共同极限的积分偏差](../LogDeviation/README.zh.md)按每个频率自己的热率积分，证明对数偏差可积。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SlowHeat.LogThicknessAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 11 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SlowHeat/LogThicknessAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SlowHeat` 中 219 个声明，其中 172 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
