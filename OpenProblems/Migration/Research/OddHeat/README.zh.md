@@ -23,6 +23,10 @@ $$
 
 由 $m^2/4\le L\le m^2$，`Band.U_size` 得到 $|u-e\sin q|\le4D_*/m$。`Band.ends` 和 `Band.tip` 验证在切换时刻，$0$ 与 $\pi$ 两处的导数恰为 $e+D_*$ 与 $-(e+D_*)$。
 
+## 接续证明
+
+[保持分离所需的误差条件](../SheetGap/README.zh.md)允许任意大小的偶对称高度，给出非对称误差的定量导数阈值。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SlowHeat.OddHeatAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 6 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SlowHeat/OddHeatAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SlowHeat` 中 85 个声明，其中 61 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
