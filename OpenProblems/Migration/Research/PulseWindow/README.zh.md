@@ -18,6 +18,10 @@ $$
 
 本结论处理快波列及两个误差。慢热方程背景与含变厚度系数的修正方程另需证明。
 
+## 接续证明
+
+[奇对称热解怎样保持两条分支分开](../OddHeat/README.zh.md)处理慢背景中的奇对称分量，给出完整的时间方程与两端斜率。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeFourier.PulseWindowAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 74 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeFourier/PulseWindowAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeFourier` 中 191 个声明，其中 141 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
