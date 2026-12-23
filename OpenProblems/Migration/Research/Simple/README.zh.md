@@ -367,6 +367,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 零时刻仅知二阶连续性时如何切换？ | [把切换时刻移到内部并保留两阶误差界](../InteriorSwitch/README.zh.md) |
 | 总曲线的末端正则性如何从修正量推出？ | [四项背景至二阶的末端连续性](../ClosedTraces/README.zh.md) |
 | 普通弹性流如何恢复原角度和放大尺度？ | [从角度修正到原参数的普通弹性流](../OrdinaryPassage/README.zh.md) |
+| 不同厚度的低频解如何比较？ | [从任意正厚度解直接提取公共质量主项](../CommonMass/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
