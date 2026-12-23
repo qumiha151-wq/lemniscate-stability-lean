@@ -15,6 +15,10 @@ $$
 $$
 两个变化系数在基点都为零。于是每一阶都用同一个逆，右端没有待求的 $s_j$。推导适用于任意可微至所有阶的数据曲线，特别包括与厚度无关的输入。
 
+## 接续证明
+
+[两个变化项保持原有权重](../WeightPreservation/README.zh.md)在原加权范数中分别控制两个变化项，转弯点也包括在内。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.LogEquationAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 30 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/LogEquationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 306 个声明，其中 189 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
