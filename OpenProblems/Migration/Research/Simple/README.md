@@ -245,7 +245,7 @@ The [time-frequency kernel bounds](../ShiftKernelDecay/README.zh.md) implement t
 
 The [frequency transfer estimates](../TransferEstimates/README.zh.md) bound both integrated high-frequency errors even when the output frequency is zero.
 
-The [time derivative and mass correction](../ShiftedTime/README.zh.md) follow from the exact difference of output and input frequencies. The upper-radius normalization still has to be converted back to the moving radius.
+The [time derivative and mass correction](../ShiftedTime/README.zh.md) follow from the exact difference of output and input frequencies. The [moving multiplier](../MovingRadius/README.zh.md) converts the corrected mass to the physical radius, preserving the time equation exactly.
 
 ## Scope
 

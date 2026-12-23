@@ -28,6 +28,10 @@ $$
 
 这固定了修正项的符号，也说明为什么质量要包含原输入。微分公式只用到频谱的一阶矩，前一节给出高频增益时用到更高阶的衰减。
 
+## 接续证明
+
+[实际半径下的质量修正](../MovingRadius/README.zh.md)证明四种时变乘子的作用，并给出实际半径下的质量修正界和逐点微分公式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.ShiftedTimeAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 164 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/ShiftedTimeAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 496 个声明，其中 340 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
