@@ -240,6 +240,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何对初值和无穷远两种条件作统一估计？ | [时间方程的两个有界逆](../PathResolvers/README.zh.md) |
 | 热方程与四阶方程能共用一个解算子吗？ | [三种线性演化的共同解算子](../LinearWaves/README.zh.md) |
 | 怎样直接构造式 (6.2) 的解并核对法向速度？ | [半直线上的非线性周期图像](../PeriodicGraph/README.zh.md) |
+| 图像演化会损失多少高度？ | [非线性图像的三次漂移与一致高度下界](../GraphFloor/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

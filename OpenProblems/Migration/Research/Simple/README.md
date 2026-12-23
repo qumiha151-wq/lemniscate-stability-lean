@@ -166,6 +166,8 @@ The [automatic cell exit](../AutomaticExit/README.zh.md) holds for every smooth 
 
 The [periodic graph solution](../PeriodicGraph/README.zh.md) verifies both the divergence equation (6.2) and the elastic normal law for small signed amplitudes, using an analytic equation for the rescaled forcing.
 
+The [periodic graph estimates](../GraphFloor/README.zh.md) give (6.3) and (6.4) for the same solution, uniformly for all amplitude fractions between zero and one.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

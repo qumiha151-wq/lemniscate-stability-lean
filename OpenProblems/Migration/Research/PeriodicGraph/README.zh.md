@@ -22,6 +22,10 @@ $RH(z)$ 在零时刻的值与 $x$ 无关，所以初值完全保留。
 
 `height_limit` 证明最终高度为 $-a^3(RH(z))(0,0)$。三次系数的数值和一致误差估计需要对该常数作进一步计算。
 
+## 接续证明
+
+[非线性图像的三次漂移与一致高度下界](../GraphFloor/README.zh.md)证明最终平移的三次系数和适用于所有小振幅的五次误差界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.PeriodicGraphAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 23 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/PeriodicGraphAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 428 个声明，其中 344 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
