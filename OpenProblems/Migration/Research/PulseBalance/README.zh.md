@@ -19,6 +19,10 @@ $$
 $$
 这是偶对称部分的恒等式。式（4.1）完整的高度还含奇热解和非线性修正。
 
+## 接续证明
+
+[切换高度的三阶主项和相对误差](../CubicShift/README.zh.md)合并两项误差，得到相对二阶界、严格正下界和厚度之比的极限。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.EvenHeat.PulseBalanceAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 109 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/EvenHeat/PulseBalanceAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.EvenHeat` 中 418 个声明，其中 331 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
