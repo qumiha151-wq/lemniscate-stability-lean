@@ -30,6 +30,10 @@ $$
 
 则 $T[u(H)-R P_c]=u(\omega H)$ 对每个时刻和角度成立。证明先把 $R P_c$ 化为固定半径乘以原始修正，再用已验证的微分公式。`massPrice` 给出 $P_c$ 的 $E_k$ 界，其中已经计入 $n^{0.24}$ 的代价。
 
+## 接续证明
+
+[两个高频误差的最终幂次](../HighFrequencyGain/README.zh.md)证明高度误差至多为输入的四分之一次负幂量级，质量修正满足文稿要求的百分之一次负幂界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.MovingRadiusAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 165 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/MovingRadiusAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 535 个声明，其中 368 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

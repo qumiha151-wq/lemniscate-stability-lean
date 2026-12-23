@@ -247,6 +247,8 @@ The [frequency transfer estimates](../TransferEstimates/README.zh.md) bound both
 
 The [time derivative and mass correction](../ShiftedTime/README.zh.md) follow from the exact difference of output and input frequencies. The [moving multiplier](../MovingRadius/README.zh.md) converts the corrected mass to the physical radius, preserving the time equation exactly.
 
+After [absorbing the logarithmic losses](../HighFrequencyGain/README.zh.md) the high-frequency error is at most $n^{-0.25}$ for height and $n^{-0.01}$ for the mass datum, in their respective norms.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
