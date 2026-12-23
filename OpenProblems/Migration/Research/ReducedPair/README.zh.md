@@ -17,6 +17,10 @@ $$
 $$
 所有等式在转弯点仍然成立。两处误差都有一个显式的厚度因子。新高度由第一行另解，质量误差还要在时间合成后修正。
 
+## 接续证明
+
+[低频两个误差的全阶估计](../LowSymbolBounds/README.zh.md)在整个低频带证明两个误差的任意阶估计，无需厚度下限。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.ReducedPairAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 147 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/ReducedPairAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 612 个声明，其中 409 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
