@@ -383,6 +383,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 厚度因子会在高阶求导时消失吗？ | [低频两个误差的全阶估计](../LowSymbolBounds/README.zh.md) |
 | 怎样保留一阶的总变差界？ | [从厚度导数到时间导数](../CompositionBounds/README.zh.md) |
 | 如何同时保留总变差和高阶频率衰减？ | [时间变换的两种频移估计](../ShiftKernelDecay/README.zh.md) |
+| 七个归一化分量能否沿厚度曲线逐点还原？ | [两个周期逆的真实时间核](../HeatKernels/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

@@ -17,6 +17,10 @@ $$
 
 当 $J\ge2$ 时，频移核连续且绝对可积。逆变换后加回 $F(l)$ 就逐点还原 $F(g(t))$，因此无需把常数当作可积密度。
 
+## 接续证明
+
+[两个周期逆的真实时间核](../HeatKernels/README.zh.md)同时处理全数据与低频简化数据，给出统一的频移衰减和逐点还原。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.ShiftKernelDecayAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 25 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/ShiftKernelDecayAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 126 个声明，其中 82 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
