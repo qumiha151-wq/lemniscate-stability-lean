@@ -33,6 +33,10 @@ $$
 
 这两条界对应内部波形本身。高阶时间导数、转弯区域和全局非线性修正还需分别处理。
 
+## 接续证明
+
+[内部波列的存在性与切换高度](../InteriorPulse/README.zh.md)构造共同参数区间内的波列，给出切换高度和任意固定阶的五阶余项。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.IntegratedMassAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 51 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/IntegratedMassAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1208 个声明，其中 925 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

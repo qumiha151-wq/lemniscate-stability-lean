@@ -251,6 +251,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 密度通量取散度后还能保留二阶误差吗？ | [密度方程的二阶误差与正平方根](../DensityResidual/README.zh.md) |
 | 沿实际角变量取值时，两个导数如何合并？ | [代入实际角变量后的高度和通量](../PhysicalFields/README.zh.md) |
 | 时间缩放后，两条物理误差界为何相差一个波数因子？ | [式（4.6）的高度残差与密度积分](../IntegratedMass/README.zh.md) |
+| 从任意光滑振幅形状出发，能同时得到误差界和切换高度吗？ | [内部波列的存在性与切换高度](../InteriorPulse/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
