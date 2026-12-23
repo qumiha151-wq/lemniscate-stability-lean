@@ -239,6 +239,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样同时控制全部空间导数和非线性乘积？ | [半直线上衰减的傅里叶级数](../HalfLineProduct/README.zh.md) |
 | 如何对初值和无穷远两种条件作统一估计？ | [时间方程的两个有界逆](../PathResolvers/README.zh.md) |
 | 热方程与四阶方程能共用一个解算子吗？ | [三种线性演化的共同解算子](../LinearWaves/README.zh.md) |
+| 怎样直接构造式 (6.2) 的解并核对法向速度？ | [半直线上的非线性周期图像](../PeriodicGraph/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

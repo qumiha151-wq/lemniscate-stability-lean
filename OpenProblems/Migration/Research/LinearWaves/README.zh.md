@@ -14,6 +14,10 @@
 
 在零频，平移后的频率一律为 $-1/2$。因此正向方程的解在 $t=0$ 仍保有一个空间常数。`Law.initial` 和 `Law.start_flat` 证明减去它即可得到零初值，且空间导数保持不变。这个常数决定图像的最终平移。
 
+## 接续证明
+
+[半直线上的非线性周期图像](../PeriodicGraph/README.zh.md)由解析隐函数定理解出图像，并验证散度和曲率两种形式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.LinearWavesAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 19 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/LinearWavesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 224 个声明，其中 173 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
