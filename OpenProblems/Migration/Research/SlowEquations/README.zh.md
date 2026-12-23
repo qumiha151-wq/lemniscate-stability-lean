@@ -34,6 +34,10 @@ $$
 
 求解时将 $d-W$ 作为第三个未知量。在零输入处，三条方程右端同时变成零，因而可用一个解析隐函数定理。`trace` 给出 $U(0,x)$ 与 $x$ 无关，`decay` 给出任意阶空间导数的指数衰减。以上是小输入下的解算子结论。慢变量的具体代入和剩余高阶项还需核对。
 
+## 接续证明
+
+[缓变振幅下的一阶修正和混合导数](../PatchBounds/README.zh.md)代入实际慢变振幅，在整个紧集上得到统一衰减估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.SlowEquationsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 38 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/SlowEquationsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 743 个声明，其中 585 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
