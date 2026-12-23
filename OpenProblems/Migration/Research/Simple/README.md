@@ -245,6 +245,8 @@ The [time-frequency kernel bounds](../ShiftKernelDecay/README.zh.md) implement t
 
 The [frequency transfer estimates](../TransferEstimates/README.zh.md) bound both integrated high-frequency errors even when the output frequency is zero.
 
+The [time derivative and mass correction](../ShiftedTime/README.zh.md) follow from the exact difference of output and input frequencies. The upper-radius normalization still has to be converted back to the moving radius.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

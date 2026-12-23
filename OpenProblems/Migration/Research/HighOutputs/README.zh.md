@@ -23,6 +23,10 @@ $$
 
 `heightCost` 与 `massCost` 明列常数，都含有 $n^{0.48}/n^{0.74}$。这里质量仍按 $R_+$ 归一化，换回实际 $R$ 需要另一次乘法估计。
 
+## 接续证明
+
+[时间微分与质量修正](../ShiftedTime/README.zh.md)用输入、输出频率之差证明时间微分公式，并在质量中精确消去厚度变化项。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.HighOutputsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 163 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/HighOutputsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 454 个声明，其中 302 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

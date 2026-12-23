@@ -390,6 +390,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样把各个输入频率上的实际解合成为同一个连续频谱？ | [时变频谱的逐点合成](../JointSynthesis/README.zh.md) |
 | 两套空间逆算子的七个输出能否同时沿实际厚度合成？ | [七个输出的时变频谱](../FieldSynthesis/README.zh.md) |
 | 合成后能否保留高度的额外衰减，并控制质量的频移矩？ | [高频的高度与完整质量](../HighOutputs/README.zh.md) |
+| 如何避免对每个输入频率上的空间解单独求时间导数？ | [时间微分与质量修正](../ShiftedTime/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
