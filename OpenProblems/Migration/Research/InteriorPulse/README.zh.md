@@ -25,6 +25,10 @@ $$
 
 本页只涉及远离转弯点的波列。它没有假定已经构造出完整的简单闭曲线相位。
 
+## 接续证明
+
+[混合导数交换与负时间衰减](../DecayingTerms/README.zh.md)用两次一元中值估计交换导数，验证非线性运算下的衰减和连续性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.InteriorPulseAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 53 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/InteriorPulseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1241 个声明，其中 947 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
