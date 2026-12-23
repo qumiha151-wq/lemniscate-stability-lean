@@ -22,6 +22,10 @@ $$
 
 这是从角度解到材料解的严格推导。构造满足假设的非线性修正场以及验证普通弹性流的末端分离是另外的步骤。
 
+## 接续证明
+
+[一个有界点就能保证整条相位曲线收缩](../ShrinkingHistory/README.zh.md)只用守恒质量与逆映射的绕行量控制曲长，并给出单次切换所需的收缩历史。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MaterialPhase.MaterialEvolutionAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 169 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MaterialPhase/MaterialEvolutionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MaterialPhase` 中 242 个声明，其中 195 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
