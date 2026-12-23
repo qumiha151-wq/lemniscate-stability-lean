@@ -19,6 +19,10 @@ $$
 
 [三角递推](../LogEquation/README.zh.md)的两组低阶项都可用 $\binom ji (j-i)!\le j!$ 处理。提取目标上界后，每组所占比例至多 $2\sum_{i\ge1}8^{-i}=2/7$。正阶的原始输入至多占 $1/4$，三项合计小于一。因此不需要为每个导数阶数重新选择常数。
 
+## 接续证明
+
+[变化权重的相对估计](../WeightFactors/README.zh.md)验证标量因子的阶乘界，同时证明在数据空间中乘除半径的光滑性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.LogarithmicBoundsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 32 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/LogarithmicBoundsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 386 个声明，其中 250 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
