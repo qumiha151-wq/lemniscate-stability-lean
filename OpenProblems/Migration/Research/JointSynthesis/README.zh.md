@@ -24,6 +24,10 @@ $$
 
 取 $X=\mu^\ell E_k$，$0\le\ell\le2$ 为整数，$k\ge2$，$J\ge k+48$。[时间频率权重](../TransferEstimates/README.zh.md)给出 $|V(\xi,q)|\le C\mu^\ell E_k(\xi)$，常数在 `cost` 中明列。
 
+## 接续证明
+
+[七个输出的时变频谱](../FieldSynthesis/README.zh.md)把频率直线上的连续算子作用到五项数据，得到两套七个输出的逐点逆变换和共同权重界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.JointSynthesisAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 161 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/JointSynthesisAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 361 个声明，其中 237 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
