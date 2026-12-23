@@ -18,6 +18,10 @@ $$
 
 该空间提供非线性方程所需的乘法和衰减估计。时间演化方程还需另外求解。
 
+## 接续证明
+
+[时间方程的两个有界逆](../PathResolvers/README.zh.md)证明两种指数积分都定义连续线性算子，给出导数和范数估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.HalfLineProductAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 17 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/HalfLineProductAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 127 个声明，其中 107 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
