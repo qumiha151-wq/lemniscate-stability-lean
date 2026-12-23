@@ -19,6 +19,10 @@ $$
 
 以上还乘以明示的常数和一次 $\log n$。分别取 $J\ge k+55$ 和 $J\ge k+54$ 即可。这一步处理给定频移核的积分估计，质量从上半径换回真实半径的代价见[固定上半径](../FullMassBounds/README.zh.md)。
 
+## 接续证明
+
+[时变频谱的逐点合成](../JointSynthesis/README.zh.md)证明合成频谱联合连续、可积，逆变换对每个时刻和角度都给出原积分，并保留频率权重。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.TransferEstimatesAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 160 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/TransferEstimatesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 344 个声明，其中 223 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

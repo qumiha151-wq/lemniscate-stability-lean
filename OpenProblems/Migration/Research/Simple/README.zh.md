@@ -387,6 +387,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 控制任意频移权重具体需要求导多少次？ | [频移矩的明确导数阶数](../WeightedShift/README.zh.md) |
 | 输入频率各有不同的时间核时，怎样交换积分？ | [依赖输入频率的乘子怎样合成](../ExactSuperposition/README.zh.md) |
 | 输入和频移相消时还能获得高频增益吗？ | [时间频率权重与高频误差](../TransferEstimates/README.zh.md) |
+| 怎样把各个输入频率上的实际解合成为同一个连续频谱？ | [时变频谱的逐点合成](../JointSynthesis/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
