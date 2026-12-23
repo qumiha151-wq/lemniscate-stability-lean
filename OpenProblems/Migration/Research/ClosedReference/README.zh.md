@@ -24,6 +24,10 @@ $$
 
 **仍待证明的是存在性与严格不等式的组合。** 需要构造具体的简单收缩相位轨迹，并证明从其末态出发的普通流达到上述高度。单独的流存在性不能推出严格不等式。
 
+## 接续证明
+
+[半直线上衰减的傅里叶级数](../HalfLineProduct/README.zh.md)给出两个周期问题共用的逐点乘法和全部空间导数估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Collar.ClosedReferenceAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1333 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Collar/ClosedReferenceAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Collar` 中 148 个声明，其中 111 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

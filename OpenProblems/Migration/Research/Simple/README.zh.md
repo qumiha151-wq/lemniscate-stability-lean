@@ -236,6 +236,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 只在正时间知道运动方程，如何证明初始端点光滑？ | [从右侧演化得到双侧光滑延拓](../InitialCollar/README.zh.md) |
 | 怎样避免逐项展开任意高阶时间导数？ | [方程怎样给出各阶端点导数](../SmoothTraces/README.zh.md) |
 | 有了相位轨迹后，普通参考流是否还要额外假设？ | [任意光滑闭浸入的普通参考流](../ClosedReference/README.zh.md) |
+| 怎样同时控制全部空间导数和非线性乘积？ | [半直线上衰减的傅里叶级数](../HalfLineProduct/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
