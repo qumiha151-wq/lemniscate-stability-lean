@@ -172,6 +172,8 @@ The [coupled phase cell](../PeriodicPhase/README.zh.md) solves (4.4) on the nega
 
 The [paired periodic graphs](../PairedGraphs/README.zh.md) have identical transition traces, opposite cubic coefficients of ratio two and a uniform positive gap between sufficiently early and late graphs. Localization and closing the ends are separate steps.
 
+The [physical residual estimates](../IntegratedMass/README.zh.md) establish the two basic bounds in (4.6) on interior patches. The integrated mass estimate includes the switching time.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

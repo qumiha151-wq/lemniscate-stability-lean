@@ -20,6 +20,10 @@ $$
 $$
 `Positive.flux_q` 还计算了 $I_p'$，用于下一步的密度积分。
 
+## 接续证明
+
+[式（4.6）的高度残差与密度积分](../IntegratedMass/README.zh.md)给出内部波形在原时间中的高度与积分密度误差界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.PhysicalFieldsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 49 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/PhysicalFieldsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1149 个声明，其中 871 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
