@@ -15,6 +15,10 @@ $$
 
 对 $i$ 阶频移矩的绝对积分取 $k=1$、$r=0$ 即可。因此一阶时间导数付出的代价至多为常数乘以 $B n^{0.48}\log n$，只需要 $J\ge50$。
 
+## 接续证明
+
+[依赖输入频率的乘子怎样合成](../ExactSuperposition/README.zh.md)证明双重积分绝对可积、输出密度连续，并逐点还原原来的时间合成。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.WeightedShiftAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 158 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/WeightedShiftAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 256 个声明，其中 155 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
