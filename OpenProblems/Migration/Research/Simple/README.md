@@ -223,6 +223,8 @@ The [return to (2.1)](../ExactChart/README.zh.md) verifies all three chart equat
 
 The [positivity and embedding test](../ChartPositivity/README.zh.md) only uses two weighted correction bounds in addition to the equations and periodicity. It controls both turns and yields a dilation rate strictly above one half.
 
+The [turn calculation](../TurnRegularity/README.zh.md) recovers the strain derivative from a continuous quotient and gives the exact flux at each turn without differentiating that quotient.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

@@ -343,11 +343,17 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 实际背景曲线有多大分离余量，修正后何时仍保持简单？ | [整段过去时间的背景曲线与分离余量](../PastEmbedding/README.zh.md) |
 | 同一修正半径如何同时留下分离余量和两阶导数预算？ | [从修正半径到式（4.2）的三个阈值](../CorrectionRadius/README.zh.md) |
 | 加入快速余项后，怎样控制高度和斜率各自的上确界？ | [修正估计如何推出式（4.1）和（4.2）](../TerminalTarget/README.zh.md) |
+
+## 修正方程与材料坐标
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 怎样同时消去三个数据差分中的逆指数因子？ | [非线性修正的有限差分公式](../Polarization/README.zh.md) |
 | 通量和质量公式在转弯点及切换时刻如何成立？ | [真实脉冲的质量与通量恒等式](../PulseIdentities/README.zh.md) |
 | 三个热解与真实脉冲如何同时给出修正方程所用的系数？ | [背景高度、斜率和质量的共同方程](../BackgroundSystem/README.zh.md) |
 | 修正方程中的解代回原式后，三条方程是否同时成立？ | [从修正方程返回式（2.1）](../ExactChart/README.zh.md) |
 | 怎样从加权修正界推出两端速度、正质量和整周期单射？ | [两个加权界如何保证正质量和曲线简单](../ChartPositivity/README.zh.md) |
+| 连续商怎样确定转弯点的导数和通量？ | [不在转弯点除以正弦的求导法](../TurnRegularity/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

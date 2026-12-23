@@ -19,6 +19,10 @@ $$
 $$
 两项都趋于零。高度方面，由[修正半径](../CorrectionRadius/README.zh.md)可知 $Ar_*\le e/\pi$，正好满足[几何稳定性](../PastEmbedding/README.zh.md)所需的条件。这一步只依赖两项加权估计，仍需构造具有相应界的修正解。
 
+## 接续证明
+
+[不在转弯点除以正弦的求导法](../TurnRegularity/README.zh.md)由两侧极限和连续商直接推出转弯处的导数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Correction.ChartPositivityAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 120 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Correction/ChartPositivityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Correction` 中 422 个声明，其中 239 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
