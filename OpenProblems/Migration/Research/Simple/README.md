@@ -176,6 +176,8 @@ The [physical residual estimates](../IntegratedMass/README.zh.md) establish the 
 
 The [interior pulse theorem](../InteriorPulse/README.zh.md) constructs profiles on any compact set away from the turns. It proves (4.7) and the fifth-order remainder in the slow gain in every fixed spatial norm.
 
+The [closed-time version of (4.6)](../AllTimeOrders/README.zh.md) retains both physical bounds after every fixed fast-time derivative, with left derivatives at the switching time and a single amplitude window for all orders.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

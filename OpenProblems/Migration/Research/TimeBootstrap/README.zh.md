@@ -19,6 +19,10 @@ $$
 
 高度、密度残差分别等于 $LH-H$ 和 $LM-M$，因此可应用[闭半轴上的二阶余项界](../TemporalTaylor/README.zh.md)。此处先估计代入 $\theta=nq$ 之前的方程。
 
+## 接续证明
+
+[式（4.6）在任意阶快时间导数下的估计](../AllTimeOrders/README.zh.md)把两条物理估计推广到闭负半轴上的任意阶快时间导数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.TimeBootstrapAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 60 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/TimeBootstrapAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 1449 个声明，其中 1072 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
