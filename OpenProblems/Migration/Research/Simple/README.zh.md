@@ -246,6 +246,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 波幅沿曲线变化时，怎样求解一阶修正？ | [变振幅相位波的一阶修正方程](../SlowEquations/README.zh.md) |
 | 变振幅下的全部空间混合导数怎样控制？ | [缓变振幅下的一阶修正和混合导数](../PatchBounds/README.zh.md) |
 | 如何同时控制高度余项和通量取散度后的余项？ | [高度和密度通量的一致二阶余项](../SignedRemainder/README.zh.md) |
+| 如何在同一个振幅区间内求出非线性系数？ | [修正后的非线性高度和密度通量](../CorrectedFields/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
