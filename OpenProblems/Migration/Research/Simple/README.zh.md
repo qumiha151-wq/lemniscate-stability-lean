@@ -223,6 +223,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 零时刻尚无联合光滑性时，能否构造光滑的空间标记？ | [在两种参数下消去切向速度](../TwoDrifts/README.zh.md) |
 | 每个切点能否既保留初始标记，又在有限时间后恢复等速？ | [拼接为全时间光滑的自由单胞](../GlobalRelease/README.zh.md) |
 | 时间趋于无穷时，怎样同时控制各阶空间导数？ | [任意长时间上的空间导数界](../UniformJets/README.zh.md) |
+| 哪些量能连续延拓到倒数时间的零点？ | [相对角度的指数衰减](../InvertedProfile/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
