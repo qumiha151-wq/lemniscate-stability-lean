@@ -343,6 +343,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 实际背景曲线有多大分离余量，修正后何时仍保持简单？ | [整段过去时间的背景曲线与分离余量](../PastEmbedding/README.zh.md) |
 | 同一修正半径如何同时留下分离余量和两阶导数预算？ | [从修正半径到式（4.2）的三个阈值](../CorrectionRadius/README.zh.md) |
 | 加入快速余项后，怎样控制高度和斜率各自的上确界？ | [修正估计如何推出式（4.1）和（4.2）](../TerminalTarget/README.zh.md) |
+| 怎样同时消去三个数据差分中的逆指数因子？ | [非线性修正的有限差分公式](../Polarization/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

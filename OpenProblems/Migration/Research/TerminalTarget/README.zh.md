@@ -20,6 +20,10 @@ $$
 
 同一个频率阈值保证了过去各时刻的几何稳定性。只要周期修正的斜率至多 $Ar_*$，两层的分离量就至少为 $e\sin q$。这些结论仍以修正估计为前提，尚需由非线性方程构造修正。
 
+## 接续证明
+
+[非线性修正的有限差分公式](../Polarization/README.zh.md)直接比较两个状态，推导精确的质量、通量和高度差。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Correction.TerminalTargetAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 113 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Correction/TerminalTargetAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Correction` 中 88 个声明，其中 61 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
