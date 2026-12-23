@@ -16,6 +16,10 @@
 
 负时间一侧仅提供光滑延拓。该定理没有假设反向演化方程可解。
 
+## 接续证明
+
+[方程怎样给出各阶端点导数](../SmoothTraces/README.zh.md)证明光滑复合、空间求导和积分都保留端点所需的正则性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Collar.InitialCollarAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 835 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Collar/InitialCollarAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Collar` 中 78 个声明，其中 52 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
