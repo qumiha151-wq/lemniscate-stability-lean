@@ -23,6 +23,10 @@ $$
 
 这里的混合估计针对两个空间变量。将其用于原方程残差还要验证时间微分和一阶抵消。
 
+## 接续证明
+
+[高度和密度通量的一致二阶余项](../SignedRemainder/README.zh.md)证明带时间衰减的统一二阶余项估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WaveFlow.PatchBoundsAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 41 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WaveFlow/PatchBoundsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WaveFlow` 中 887 个声明，其中 682 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
