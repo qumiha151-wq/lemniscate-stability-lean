@@ -255,6 +255,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 交换时间与空间导数需要预先假定两种混合导数都存在吗？ | [混合导数交换与负时间衰减](../DecayingTerms/README.zh.md) |
 | 对空间和波数倒数求导，会损失时间正则阶数吗？ | [时间正则性与三个方向的求导](../TemporalClosure/README.zh.md) |
 | 高阶时间导数在切换点还能保留波数的二次增益吗？ | [任意阶时间导数下的二阶余项](../TemporalTaylor/README.zh.md) |
+| 怎样从两个原方程同时证明任意阶时间正则性？ | [两个非线性时间方程的同时递推](../TimeBootstrap/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
