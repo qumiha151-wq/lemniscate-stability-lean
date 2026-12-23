@@ -23,6 +23,10 @@ $$
 
 [`profile_space`](../../Migration/Carrier/Flattening/InvertedProfile.lean) 令 $s=1/t$，把 $s^{-n}\varphi(1/s,x)$ 在 $s\le0$ 置零。对任意非负整数 $n$，所有空间导数都联合连续地通过 $s=0$。这项结论只涉及空间求导。时间求导需要再使用演化方程。
 
+## 接续证明
+
+[等速单胞在时间无穷远处的光滑斜率](../ReciprocalFlow/README.zh.md)借助位移守恒和加权角度方程，补上时间正则性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Flattening.InvertedProfileAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1248 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Flattening/InvertedProfileAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Flattening` 中 103 个声明，其中 88 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
