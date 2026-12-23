@@ -241,6 +241,8 @@ The [normalized symbol theorem](../NormalizedSymbol/README.zh.md) handles all fi
 
 The [reduced low-frequency pair](../ReducedPair/README.zh.md) uses the existing periodic inverse at positive thickness and yields the exact two defects for an arbitrary replacement slope.
 
+The [time-frequency kernel bounds](../ShiftKernelDecay/README.zh.md) implement the two decay regimes in (3.2) on the actual heat-generated thickness, with absolute integrability and pointwise inversion.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
