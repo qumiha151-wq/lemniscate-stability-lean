@@ -27,6 +27,10 @@ $$
 $$
 因此平均应力至少为 $-A^3/P$，物理时间下的长度增长率得到控制。以上估计在解的已有区间上成立。
 
+## 接续证明
+
+[二阶能量与重启范数](../WoundSpectrum/README.zh.md)由一阶能量推出二阶能量及重启范数的界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Ordinary.WoundLengthAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 398 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Ordinary/WoundLengthAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Ordinary` 中 113 个声明，其中 92 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
