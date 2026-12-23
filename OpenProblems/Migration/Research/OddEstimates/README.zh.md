@@ -21,6 +21,10 @@ $$
 $$
 这些是式（4.9）所需的时域控制。时间傅里叶估计还需处理正时间延拓及频率衰减。
 
+## 接续证明
+
+[保持正性的有限反射](../PositiveReflection/README.zh.md)以牛顿插值重写反射公式，给出所有非负热率的正下界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SlowHeat.OddEstimatesAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 8 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SlowHeat/OddEstimatesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SlowHeat` 中 117 个声明，其中 91 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

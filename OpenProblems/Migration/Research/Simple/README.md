@@ -195,6 +195,8 @@ The [closed-time version of (4.6)](../AllTimeOrders/README.zh.md) retains both p
 
 The [fast time Fourier estimates](../PulseWindow/README.zh.md) prove (4.12) in the space of continuous functions on the angular interval. The densities are Bochner integrable and give exact inversion on the closed past, with or without the time weight. Finite reflection suffices for these fields without a further cutoff.
 
+The [positive reflection identity](../PositiveReflection/README.zh.md) rewrites the same finite extension as a sum of nonnegative terms on every decaying heat exponential. This removes the need for a separate time reparametrization to keep the thickness positive.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
