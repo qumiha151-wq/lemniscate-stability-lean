@@ -18,6 +18,10 @@ $$
 
 应用于完整相位构造时，还需从非线性修正方程得到满足这个导数界的 $R$。
 
+## 接续证明
+
+[奇对称热解的斜率、厚度与第一谐波](../OddEstimates/README.zh.md)给出厚度的单调性、精确极限及全圈导数界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SlowHeat.SheetGapAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 7 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SlowHeat/SheetGapAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SlowHeat` 中 98 个声明，其中 73 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
