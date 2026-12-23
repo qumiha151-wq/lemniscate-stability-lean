@@ -10,6 +10,10 @@
 
 当 $\kappa>0$ 且 $N$ 充分大时，[加权界](../ChartPositivity/README.zh.md)给出正性及嵌入性。对满足这些条件的每个修正解、每个参考时刻 $\tau<0$，`shrinking_of_bounds` 给出 `NormalFlow.Shrinking`。这里仍须构造修正解并验证它的内部正则性。
 
+## 接续证明
+
+[把切换时刻移到内部并保留两阶误差界](../InteriorSwitch/README.zh.md)在邻近内部切片合并两档误差，同时得到收缩历史和完整的终端剖面估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MaterialPhase.CorrectedHistoryAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1023 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MaterialPhase/CorrectedHistoryAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MaterialPhase` 中 282 个声明，其中 226 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

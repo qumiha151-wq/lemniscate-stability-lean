@@ -227,6 +227,8 @@ The [turn calculation](../TurnRegularity/README.zh.md) recovers the strain deriv
 
 The [shrinking history](../ShrinkingHistory/README.zh.md) follows from an interior angular solution with only one bounded point at each sufficiently early time. Conserved mass and winding control length without a uniform slope bound.
 
+The [interior switching theorem](../InteriorSwitch/README.zh.md) preserves (4.1) and (4.2) while requiring only continuity through two spatial derivatives at the endpoint. Smoothness on the open past remains a separate hypothesis.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

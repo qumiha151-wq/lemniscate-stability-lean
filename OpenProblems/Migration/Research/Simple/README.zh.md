@@ -364,6 +364,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 能否省去全局斜率上界？ | [一个有界点就能保证整条相位曲线收缩](../ShrinkingHistory/README.zh.md) |
 | 通量还要另证联合光滑和周期性吗？ | [由两个主场恢复全部通量](../AutomaticFlux/README.zh.md) |
 | 四项背景在过去能否保持一个点有界？ | [具体修正方程如何给出收缩历史](../CorrectedHistory/README.zh.md) |
+| 零时刻仅知二阶连续性时如何切换？ | [把切换时刻移到内部并保留两阶误差界](../InteriorSwitch/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
