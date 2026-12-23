@@ -13,6 +13,10 @@ $$
 
 `Site.height_diff` 和 `Site.middle_diff` 也消去了差分中的 $1/\epsilon$。这些等式用于估计修正映射。要得到[切换结论](../TerminalTarget/README.zh.md)，还需在相应的函数空间中控制乘积并求解方程。
 
+## 接续证明
+
+[真实脉冲的质量与通量恒等式](../PulseIdentities/README.zh.md)核对脉冲原始定义、转弯处的零值及时间积分的左导数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Correction.PolarizationAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 115 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Correction/PolarizationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Correction` 中 223 个声明，其中 120 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
