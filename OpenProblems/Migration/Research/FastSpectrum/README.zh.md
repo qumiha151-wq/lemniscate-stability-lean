@@ -13,6 +13,10 @@ $$
 
 当 $K\ge1$ 时，`envelope_integrable` 验证 $E_K$ 可积，`Bounds.representation` 验证频率密度连续、绝对可积，且以 $d\xi/(2\pi)$ 反演后，在每个 $t\le0$ 恢复 $e^{-\alpha t}f(n^2t)$。
 
+## 接续证明
+
+[式（4.12）的逐点傅里叶界](../PulseSpectrum/README.zh.md)对快波列各场验证式（4.12）的逐点频域估计和负时间恢复公式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeFourier.FastSpectrumAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 4 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeFourier/FastSpectrumAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeFourier` 中 127 个声明，其中 98 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

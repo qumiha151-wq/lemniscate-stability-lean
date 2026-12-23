@@ -265,6 +265,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样跨过切换点保留任意指定阶导数与指数衰减？ | [用有限反射延拓负时间剖面](../PastExtension/README.zh.md) |
 | 怎样让带权与不带权的傅里叶估计共用一组常数？ | [指数时间权与傅里叶乘子](../WeightedTransform/README.zh.md) |
 | 如何从快时间估计得到一阶范数中的额外因子 1/n？ | [任意阶频率衰减和两种傅里叶界](../FastSpectrum/README.zh.md) |
+| 两项物理误差为什么在各自的时间范数中都达到二次逆频率？ | [式（4.12）的逐点傅里叶界](../PulseSpectrum/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
