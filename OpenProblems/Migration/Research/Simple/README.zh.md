@@ -263,6 +263,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 切换时刻的慢项平均值为什么为正？ | [切换时刻的整圈展开与正平均增益](../SwitchMean/README.zh.md) |
 | 式（4.12）中每个场的时间导数带多少次频率因子？ | [快波列各场的时间导数](../FastProfiles/README.zh.md) |
 | 怎样跨过切换点保留任意指定阶导数与指数衰减？ | [用有限反射延拓负时间剖面](../PastExtension/README.zh.md) |
+| 怎样让带权与不带权的傅里叶估计共用一组常数？ | [指数时间权与傅里叶乘子](../WeightedTransform/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
