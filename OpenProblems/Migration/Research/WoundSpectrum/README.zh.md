@@ -21,6 +21,10 @@ $$
 
 [`Pathway.spectral_bound`](../../Migration/Carrier/Ordinary/WoundSpectrum.lean) 进一步控制周期部分的重启范数 $\sum_n(1+n^2)|\widehat f_n|$。零频项至多随归一化时间线性增长，非零频项的增量由可求和的 $1/n^2$ 控制。
 
+## 接续证明
+
+[所有整数转数的角度延拓](../AngularHorizon/README.zh.md)统一处理零转数与非零转数的角度延拓。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Ordinary.WoundSpectrumAudit`。本组 4 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 401 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Ordinary/WoundSpectrumAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Ordinary` 中 129 个声明，其中 107 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

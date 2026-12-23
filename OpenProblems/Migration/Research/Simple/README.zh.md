@@ -229,6 +229,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 普通流的角度方程能否从非零转数的初值出发？ | [任意转角增量的局部演化](../LiftedLaunch/README.zh.md) |
 | 非零转数怎样给出长度的上下界？ | [转数如何控制长度和时间](../WoundLength/README.zh.md) |
 | 延拓时，哪些量决定下一段解的存在时间？ | [二阶能量与重启范数](../WoundSpectrum/README.zh.md) |
+| 能否保留已有轨迹并到达给定的物理时间？ | [所有整数转数的角度延拓](../AngularHorizon/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
