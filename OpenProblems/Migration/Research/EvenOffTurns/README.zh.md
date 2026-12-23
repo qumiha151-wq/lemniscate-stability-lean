@@ -10,6 +10,10 @@ $$
 
 该定理给出从系数差分到局部估计的推导，具体端部抬升函数仍需验证这些系数界。
 
+## 接续证明
+
+[缩放初值的系数差分](../LocalizedCoefficient/README.zh.md)在固定区间完成伸缩和傅里叶积分，给出任意阶系数差分与平均值的共同估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.EvenHeat.EvenOffTurnsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 31 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/EvenHeat/EvenOffTurnsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.EvenHeat` 中 229 个声明，其中 185 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
