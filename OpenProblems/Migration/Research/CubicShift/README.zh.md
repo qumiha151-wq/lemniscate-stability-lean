@@ -17,6 +17,10 @@ $$
 $$
 厚度 $e$ 除以 $\lambda^3/n$ 恰为 $n^{-\kappa/2}$。`Background.base_negligible` 和 `Background.shift_dominates` 证明 $e/C_n\to0$，从而 $C_n$ 最终超过 $e$ 的任意固定倍数。
 
+## 接续证明
+
+[整段过去时间的背景曲线与分离余量](../PastEmbedding/README.zh.md)证明过去时间的整周期单射性、正则性、端点导数及对斜率扰动的稳定性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.EvenHeat.CubicShiftAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 110 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/EvenHeat/CubicShiftAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.EvenHeat` 中 429 个声明，其中 341 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
