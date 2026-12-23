@@ -15,6 +15,10 @@ $$
 
 `product_integrable` 验证换序所用的绝对可积性。`inverse_combine` 保留了角频率变换的归一化因子。这里的结论针对具有上述连续密度的场，足够用于反射热解的乘积。
 
+## 接续证明
+
+[热模态乘积的无对数估计](../HeatIntegral/README.zh.md)按热衰减率逐项缩放频率，得到独立于大参数的积分常数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeAlgebra.FourierProductAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 6 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeAlgebra/FourierProductAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeAlgebra` 中 52 个声明，其中 40 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
