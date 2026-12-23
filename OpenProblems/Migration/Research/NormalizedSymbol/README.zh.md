@@ -19,6 +19,10 @@ $$
 
 [半径算子及其逆](../WeightFactors/README.zh.md)给出数据曲线在公共空间中的光滑性。坐标取值与求导交换，逐点相对估计给出所有阶的数据范数。再用带变化数据的逆估计以及标量乘积的阶乘界，七个输出共用一个上界。
 
+## 接续证明
+
+[高频质量项与固定上半径](../FullMassBounds/README.zh.md)保留完整质量，控制归一化、半径变换及高频的剩余幂次。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.NormalizedSymbolAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 34 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/NormalizedSymbolAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 545 个声明，其中 355 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
