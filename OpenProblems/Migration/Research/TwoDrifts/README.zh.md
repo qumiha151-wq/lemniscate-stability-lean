@@ -19,6 +19,10 @@ $$
 
 这两个标记方程分别有解。将它们作用在相应的轨迹上并证明接缝光滑，是下一步。
 
+## 接续证明
+
+[拼接为全时间光滑的自由单胞](../GlobalRelease/README.zh.md)给出接缝上的光滑性和整个时间轴上的法向方程。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.AffineCell.TwoDriftsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1246 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/AffineCell/TwoDriftsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.AffineCell` 中 343 个声明，其中 249 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

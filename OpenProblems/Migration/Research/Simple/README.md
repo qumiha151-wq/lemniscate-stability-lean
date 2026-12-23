@@ -156,6 +156,8 @@ In the [semilinear equation](../ThirdOrderBound/README.zh.md) the coefficient of
 
 [Global continuation for a subcritical affine cell](../EternalAngle/README.zh.md) now follows from the initial angle and speed. The conserved displacement is positive. The physical clock covers all positive times, with an explicit exponential energy estimate.
 
+The [free cell through each cut](../GlobalRelease/README.zh.md) is smooth across the release time, keeps the exact initial parametrization and agrees with the equal-speed flow from time two onward.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
