@@ -393,6 +393,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何避免对每个输入频率上的空间解单独求时间导数？ | [时间微分与质量修正](../ShiftedTime/README.zh.md) |
 | 换回时变半径后，质量的时间微分公式是否仍然精确？ | [实际半径下的质量修正](../MovingRadius/README.zh.md) |
 | 换回半径并计入全部对数损失后，高频误差能有多小？ | [两个高频误差的最终幂次](../HighFrequencyGain/README.zh.md) |
+| 如何让空间导数、反射对称性和端点条件同时通过时间频率积分？ | [整组空间解的一次积分](../CommonIntegral/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

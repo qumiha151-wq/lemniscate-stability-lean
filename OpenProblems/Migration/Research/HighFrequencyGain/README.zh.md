@@ -15,6 +15,10 @@
 
 这里控制的是高频逆算子的两项误差。要得到整个线性问题的右逆，仍需低频构造和误差迭代。
 
+## 接续证明
+
+[整组空间解的一次积分](../CommonIntegral/README.zh.md)证明两套逆算子在共同定义域中绝对可积，并将积分与每个连续线性观测交换。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.HighFrequencyGainAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 166 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/HighFrequencyGainAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 577 个声明，其中 406 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
