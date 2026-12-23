@@ -195,6 +195,8 @@ The [closed-time version of (4.6)](../AllTimeOrders/README.zh.md) retains both p
 
 The [fast time Fourier estimates](../PulseWindow/README.zh.md) prove (4.12) in the space of continuous functions on the angular interval. The densities are Bochner integrable and give exact inversion on the closed past, with or without the time weight. Finite reflection suffices for these fields without a further cutoff.
 
+## Reflected heat solutions and time Fourier estimates
+
 The [positive reflection identity](../PositiveReflection/README.zh.md) rewrites the same finite extension as a sum of nonnegative terms on every decaying heat exponential. This removes the need for a separate time reparametrization to keep the thickness positive.
 
 The [thickness theorem](../ThinWindow/README.zh.md) supplies the bounds in (3.1), uniform logarithmic derivative estimates and an integrable log deviation at the exact scales of Section 4. The order of matching can be chosen before the construction.
@@ -202,6 +204,8 @@ The [thickness theorem](../ThinWindow/README.zh.md) supplies the bounds in (3.1)
 The [global odd heat estimates](../OddFields/README.zh.md) cover the nonstationary height, two spatial derivatives, the smooth slope quotient and the time derivative of the slope in (4.9). The stationary harmonic is split off before applying the exponential weight.
 
 The [weighted square theorem](../WeightedSlopeSquare/README.zh.md) proves (4.11) on the entire time line without logarithmic loss. The proof uses the intrinsic frequency mass of each heat mode and identifies the derivative at the switch.
+
+The [off-turn estimates](../LocalizedOddFields/README.zh.md) finish (4.9) for the smooth band. Two finite differences control all three spatial orders at once, giving the size D / m before the stationary harmonic is added back.
 
 ## Scope
 
