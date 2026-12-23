@@ -18,6 +18,10 @@ $$
 $$
 因为被积函数等于 $|\sin q|D(\phi(q))^3$，在整圈非负，在某个开区间内严格为正。这一结论适用于所有满足上述支撑和非零条件的振幅。
 
+## 接续证明
+
+[整圈波形的光滑性、对称性与通量](../CircleSymmetry/README.zh.md)核对反射符号并证明中间方程在全部角度成立。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Pulse.CubicMeanAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 64 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Pulse/CubicMeanAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Pulse` 中 78 个声明，其中 58 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
