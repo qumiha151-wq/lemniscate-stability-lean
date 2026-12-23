@@ -20,6 +20,10 @@ $$
 
 本定理没有将任意固定的有限阶正则性提升为无限阶。角度方程仍需在开半轴内有光滑解。
 
+## 接续证明
+
+[四项背景至二阶的末端连续性](../ClosedTraces/README.zh.md)分别处理快脉冲和三个热解，再由修正的三项连续性和加权界核对切换条件。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MaterialPhase.InteriorSwitchAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1024 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MaterialPhase/InteriorSwitchAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MaterialPhase` 中 305 个声明，其中 241 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
