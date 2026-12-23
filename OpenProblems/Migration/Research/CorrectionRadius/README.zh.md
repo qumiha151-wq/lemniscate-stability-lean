@@ -13,6 +13,10 @@ $$
 
 `radius_ge_fast` 另证 $\lambda/n^2\le r_*$，可将脉冲终值的快速余项并入同一尺度。这些是误差阈值，尚需对实际修正证明相应的导数估计。
 
+## 接续证明
+
+[修正估计如何推出式（4.1）和（4.2）](../TerminalTarget/README.zh.md)把修正与快速余项合并，并从两个独立角度的估计推出上确界之和。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Correction.CorrectionRadiusAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 112 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Correction/CorrectionRadiusAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Correction` 中 43 个声明，其中 32 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

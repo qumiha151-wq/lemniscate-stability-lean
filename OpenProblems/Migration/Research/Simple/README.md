@@ -215,6 +215,8 @@ The [uniform shift](../CubicShift/README.zh.md) satisfies n Cₙ / λ³ = m₀ /
 
 The [assembled background](../PastEmbedding/README.zh.md) is embedded at each past time. A periodic correction with slope at most e / π still leaves a separation of at least e sin q on the upper half circle.
 
+The [terminal reduction](../TerminalTarget/README.zh.md) derives the full target (4.1)–(4.2) from the correction bounds, including the sum of two separate suprema. Constructing that correction remains necessary.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
