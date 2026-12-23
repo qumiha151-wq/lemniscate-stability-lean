@@ -18,6 +18,10 @@ $$
 
 本定理明确列出所用的系数假设，具体初值需要分别验证该假设。
 
+## 接续证明
+
+[偶热解的局部宽度增益](../EvenOffTurns/README.zh.md)证明四阶差分足以同时控制三项，也给出适用于更高空间阶数的公式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.EvenHeat.EvenGlobalSpectrumAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 29 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/EvenHeat/EvenGlobalSpectrumAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.EvenHeat` 中 189 个声明，其中 153 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

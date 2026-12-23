@@ -329,6 +329,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 偶热解在切换时刻能否精确恢复去均值的给定初值？ | [偶热解的初值重建](../EvenReconstruction/README.zh.md) |
 | 切换时刻的热方程和除以正弦后的两端值怎样核对？ | [偶热解与两端的连续商](../EvenTurns/README.zh.md) |
 | 怎样从余弦系数同时控制两组不同宽度的热解？ | [任意角宽下的偶热解傅里叶界](../EvenGlobalSpectrum/README.zh.md) |
+| 高度和前两阶空间导数如何在远离转弯处共同多得到一个角宽因子？ | [偶热解的局部宽度增益](../EvenOffTurns/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
