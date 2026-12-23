@@ -15,6 +15,10 @@ $$
 $$
 对热模态这比单纯使用[一般乘积估计](../FourierProduct/README.zh.md)少了 $\log N$。归一化与反演等式保持不变。
 
+## 接续证明
+
+[式（4.11）的无对数界](../WeightedSlopeSquare/README.zh.md)将乘积估计用于真实的加权平方差及其导数，得到没有对数损失的精确幂次。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeAlgebra.HeatIntegralAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 22 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeAlgebra/HeatIntegralAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeAlgebra` 中 72 个声明，其中 59 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
