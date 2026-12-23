@@ -20,6 +20,10 @@ $$
 
 在 `Thin` 和 `Parameters.Control` 成立时，三行等式需要 $k\ge2$、$J_{\rm time}\ge k+48$，这里 $J_{\rm time}$ 表示时间正则阶数。取 $J_{\rm time}\ge k+55$，对充分大的 $n$，[误差估计](../HighFrequencyGain/README.zh.md)给出 $E_y$ 的 $\mu E_k$ 范数至多为输入振幅的 $n^{-0.25}$ 倍，$P_c$ 的 $E_k$ 范数至多为 $n^{-0.01}$ 倍。
 
+## 接续证明
+
+[连续频谱的完备空间](../FrequencySpace/README.zh.md)证明归一化频谱空间完备，保留反射对称性，并把联合连续性换成空间一致范数连续性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.HighSystemAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 168 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/HighSystemAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 640 个声明，其中 457 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
