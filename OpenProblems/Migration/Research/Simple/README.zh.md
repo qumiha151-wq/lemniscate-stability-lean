@@ -381,6 +381,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 把随厚度变化的质量输入一起求导会多损失多少？ | [高频质量项与固定上半径](../FullMassBounds/README.zh.md) |
 | 可否省去低频的第二个边值问题？ | [低频只需已有的周期逆](../ReducedPair/README.zh.md) |
 | 厚度因子会在高阶求导时消失吗？ | [低频两个误差的全阶估计](../LowSymbolBounds/README.zh.md) |
+| 怎样保留一阶的总变差界？ | [从厚度导数到时间导数](../CompositionBounds/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

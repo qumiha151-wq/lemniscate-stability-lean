@@ -18,6 +18,10 @@ $$
 
 设 $d\le n^{-0.77}$、$|\Im\omega|\le B n^{0.74}$，其中 $B$ 固定。对每个固定求导阶数以及任意固定的常数和对数幂，乘上这些因子后的两个误差最终分别至多为 $n^{-0.76}N$、$n^{-0.02}N$。这里控制的是合成前的符号。关于实际时间的导数还涉及厚度曲线的导数。
 
+## 接续证明
+
+[从厚度导数到时间导数](../CompositionBounds/README.zh.md)从参数估计推出时间导数的上确界与绝对积分界，同时保留一阶的较小代价。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.LowSymbolBoundsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 149 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/LowSymbolBoundsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 652 个声明，其中 441 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
