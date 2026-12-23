@@ -22,6 +22,10 @@ $$
 
 `change_all` 用积分证明新方程在零点依然成立。由该方程对所有权重同时归纳，每一步多得到一阶时间正则性。再用上面的位移公式，就得到原坐标系下的斜率延拓。
 
+## 接续证明
+
+[单胞松弛条件自动成立](../AutomaticExit/README.zh.md)对任意光滑正则周期曲线给出一致的快导数估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Flattening.ReciprocalFlowAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1255 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Flattening/ReciprocalFlowAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Flattening` 中 146 个声明，其中 125 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

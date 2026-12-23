@@ -6,7 +6,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 
 **解析稿中的更强结论。** 给定 $B>0$，稿件构造一条初始光滑、没有自交的闭曲线，使初始曲线与后来曲线沿同一方向的间隔大于初始总长度的 $B$ 倍。每个 $B$ 都可以换一条初始曲线。自由流还可以指定初始长度。适当缩放后，给定有界区间内的所有非负长度惩罚系数可以共用初始曲线、分隔线和观察时刻。允许以后的曲线有自交。[长度惩罚问题单独说明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/PenalizedMigration/Research/Simple)
 
-**验证范围。** 这是供审查的解析研究稿。Lean 已验证第 6 节的三阶公式及最优分配、第 8 节的平稳波及多项线性结论。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。第 7 节使用的[曲率和距离定理](../Stress/README.zh.md)已从光滑闭曲线的速度方程证明。它们只用初始曲线上的带权积分，就能在满足判据时排除两端的急弯碰到指定位置。给定满足相位方程的光滑正则周期曲线，现已构造[两条精确法向轨道](../ExactRelease/README.zh.md)。完整构造还需把各步估计应用于同一条非线性闭曲线流。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
+**验证范围。** 这是供审查的解析研究稿。Lean 已验证第 6 节的三阶公式及最优分配、第 8 节的平稳波及多项线性结论。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。第 7 节使用的[曲率和距离定理](../Stress/README.zh.md)已从光滑闭曲线的速度方程证明。它们只用初始曲线上的带权积分，就能在满足判据时排除两端的急弯碰到指定位置。给定满足相位方程的光滑正则周期曲线，现已构造[两条精确法向轨道](../ExactRelease/README.zh.md)。[单胞松弛定理](../AutomaticExit/README.zh.md)已经取消了切换判据中的微观假设。现在还需构造从一点收缩极限出发的简单相位轨迹，并证明接续的普通弹性流严格越过该点。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
 
 ## 平稳波与后续步骤
 
@@ -225,6 +225,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 时间趋于无穷时，怎样同时控制各阶空间导数？ | [任意长时间上的空间导数界](../UniformJets/README.zh.md) |
 | 哪些量能连续延拓到倒数时间的零点？ | [相对角度的指数衰减](../InvertedProfile/README.zh.md) |
 | 如何从相对角度恢复原坐标下的斜率，并控制全部混合导数？ | [等速单胞在时间无穷远处的光滑斜率](../ReciprocalFlow/README.zh.md) |
+| 能否对所有采样次数同时证明单胞松弛？ | [单胞松弛条件自动成立](../AutomaticExit/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
@@ -270,4 +271,4 @@ $$
 
 [构建步骤](README.md)列出了复核命令。此次独立编译 10 个模块，对 37 个主要结论逐一检查公理依赖，并对该命名空间的 403 项声明执行[公理审计](../../Migration/Drift/AxiomAudit.lean)。使用 Lean 标准公理，无数值证书。
 
-接下来需要把非线性相位构造、第 7 节的判据应用和图形比较、离开后的演化及其与普通弹性流的衔接连成完整证明。请结合英文稿第 14 节阅读。
+宏观部分仍需证明非线性相位轨迹的存在性，并完成第 7 节对端部和中间图形的比较。请结合英文稿第 14 节阅读。

@@ -152,12 +152,14 @@ In the [semilinear equation](../ThirdOrderBound/README.zh.md) the coefficient of
 
 [Joint smoothness](../JointRegularity/README.zh.md) now holds on the open time interval, including both former seams. The induction commutes spatial differentiation with the time integral of the velocity.
 
-[A single switch](../SingleSwitch/README.zh.md) suffices for every initial length and gap. The proof removes the tangential velocity by smooth characteristics. It still requires a shrinking simple phase history, a separating reference flow and relaxation of a released cell.
+[A single switch](../SingleSwitch/README.zh.md) suffices for every initial length and gap. The proof removes the tangential velocity by smooth characteristics. The microscopic hypothesis is discharged below.
 
 [Global continuation for a subcritical affine cell](../EternalAngle/README.zh.md) now follows from the initial angle and speed. The conserved displacement is positive. The physical clock covers all positive times, with an explicit exponential energy estimate.
 
 The [free cell through each cut](../GlobalRelease/README.zh.md) is smooth across the release time, keeps the exact initial parametrization and agrees with the equal-speed flow from time two onward.
 
+The [automatic cell exit](../AutomaticExit/README.zh.md) holds for every smooth periodic immersion. The released cell is fixed before the slow phase is chosen. For each such phase a single bound of order $1/t$ controls the wound fast derivative for every positive integer winding number.
+
 ## Scope
 
-The exact long-period solutions assume a smooth regular phase satisfying the phase law. A complete proof still requires the nonlinear phase construction, the cap and sheet comparisons and the continuation from the release to the final geometric flow. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
+The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
