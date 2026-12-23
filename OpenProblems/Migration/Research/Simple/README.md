@@ -207,6 +207,8 @@ The [weighted square theorem](../WeightedSlopeSquare/README.zh.md) proves (4.11)
 
 The [off-turn estimates](../LocalizedOddFields/README.zh.md) finish (4.9) for the smooth band. Two finite differences control all three spatial orders at once, giving the size D / m before the stationary harmonic is added back.
 
+The [flat lift estimates](../LiftEstimates/README.zh.md) give the four powers of n in (4.10) for the actual cutoff, including its mean and the divided slope at the turns.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

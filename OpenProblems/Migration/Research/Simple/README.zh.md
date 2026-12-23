@@ -331,6 +331,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样从余弦系数同时控制两组不同宽度的热解？ | [任意角宽下的偶热解傅里叶界](../EvenGlobalSpectrum/README.zh.md) |
 | 高度和前两阶空间导数如何在远离转弯处共同多得到一个角宽因子？ | [偶热解的局部宽度增益](../EvenOffTurns/README.zh.md) |
 | 窄支撑的初值为什么在每次相邻差分后多得到一个角宽因子？ | [缩放初值的系数差分](../LocalizedCoefficient/README.zh.md) |
+| 文稿的具体抬升如何同时满足平均值和各阶热解界？ | [式（4.10）中两端抬升的全部估计](../LiftEstimates/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

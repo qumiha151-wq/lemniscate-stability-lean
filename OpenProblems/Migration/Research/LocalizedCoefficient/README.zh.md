@@ -21,6 +21,10 @@ $$
 $$
 整个右侧在 $\rho=0$ 也光滑。每次差分因此都能提取一个宽度因子，另一个来自积分换元。对固定紧区间上的函数族反复作傅里叶分部积分，即可得到[偶热解局部估计](../EvenOffTurns/README.zh.md)要求的高频衰减。
 
+## 接续证明
+
+[式（4.10）中两端抬升的全部估计](../LiftEstimates/README.zh.md)验证原抬升的光滑性，代入所有有理数指数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.EvenHeat.LocalizedCoefficientAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 35 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/EvenHeat/LocalizedCoefficientAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.EvenHeat` 中 294 个声明，其中 236 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
