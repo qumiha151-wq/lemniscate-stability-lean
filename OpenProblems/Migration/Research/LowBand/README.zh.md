@@ -15,6 +15,10 @@ $$
 
 若最大厚度至多 $n^{-\alpha}$，其中 $\alpha>0$，且 $|\xi|\le Bn^\gamma$，则任取 $\beta<\alpha$，上面两个右端可分别换为 $n^{-\beta}K$ 和 $n^{\gamma-\beta}K$。因此只要 $\gamma<\beta<\alpha$，就同时获得衰减。该结论是单频估计，时间合成还需要控制乘子和时间导数。
 
+## 接续证明
+
+[厚度与频率无关的公共定义域](../FixedDomain/README.zh.md)证明周期、反射、转弯商与空间导数关系构成闭子空间。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingDensity.LowBandAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 138 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingDensity/LowBandAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingDensity` 中 58 个声明，其中 41 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
