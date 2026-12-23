@@ -20,6 +20,10 @@ $$
 
 `Thin.on_radius` 利用算子范数下的光滑性。`Lines.full_state` 和 `Lines.low_state` 把它作用到连续数据上。最后，`observe_joint` 在有界连续函数空间中同时改变函数和求值点，从而保留角度的连续性。
 
+## 接续证明
+
+[高频的高度与完整质量](../HighOutputs/README.zh.md)在真实五项输入上证明高度、完整质量的频谱界和两项频移矩界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TimeSynthesis.FieldSynthesisAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 162 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TimeSynthesis/FieldSynthesisAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TimeSynthesis` 中 418 个声明，其中 274 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
