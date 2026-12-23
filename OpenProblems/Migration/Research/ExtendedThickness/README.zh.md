@@ -16,6 +16,10 @@ $$
 $$
 因此所有导数都由同一个可积函数控制。再用 $d'\le M(d-e)$，`Band.thick_relative` 给出 $e\ge0$ 时的相对导数界 $L_{J,k+1}M^{k+1}\widetilde d(t)$。这两种界分别用于时间积分和逐点估计。
 
+## 接续证明
+
+[厚度对数的逐点界与积分界](../LogThickness/README.zh.md)从一阶恒等式递推并保留可积上界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SlowHeat.ExtendedThicknessAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 10 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SlowHeat/ExtendedThicknessAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SlowHeat` 中 186 个声明，其中 147 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
