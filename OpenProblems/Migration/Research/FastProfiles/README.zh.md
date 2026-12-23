@@ -18,6 +18,10 @@ $$
 
 这些是时域估计。要转成频域估计，还需处理跨过 $t=0$ 的延拓及其傅里叶变换。
 
+## 接续证明
+
+[用有限反射延拓负时间剖面](../PastExtension/README.zh.md)用插值给出可直接求导的整线延拓，保留快波列的指数衰减。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Pulse.FastProfilesAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 69 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Pulse/FastProfilesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Pulse` 中 199 个声明，其中 145 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
