@@ -11,6 +11,10 @@ $$
 
 若 $j<J$，频谱连续、绝对可积，按角频率约定反演得到每个实数时刻的原函数，包括拼接处 $t=0$。
 
+## 接续证明
+
+[热模态的绝对叠加与函数值反演](../Superposition/README.zh.md)证明可数求和与时间反演交换，并给出任意紧角域上的 Bochner 积分。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.HeatFourier.HeatSpectrumAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 15 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/HeatFourier/HeatSpectrumAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.HeatFourier` 中 48 个声明，其中 41 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
