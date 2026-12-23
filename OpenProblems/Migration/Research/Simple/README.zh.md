@@ -357,6 +357,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何把角度方程的两个分量化成材料速度？ | [向量应力与材料速度](../AngularStress/README.zh.md) |
 | 把材料周期改为 2π 时，物理时间需要怎样调整？ | [材料周期归一化后的精确时间因子](../MaterialRate/README.zh.md) |
 | 不同时间和不同起点的整周期质量是否相同？ | [材料周期为什么与时间无关](../ConservedPeriod/README.zh.md) |
+| 怎样同时得到标签的时间导数和空间导数？ | [单调材料标签和整周期逆映射](../MaterialLabels/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

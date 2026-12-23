@@ -16,6 +16,10 @@ $$
 
 由于 $F_q=m$，混合导数对称性和 $m_t=I_q$ 给出 $\partial_q(F_t-I)=0$。在 $q=0$ 处代入 $F(t,0)=0$ 即得第一式。由通量周期性知整周期差的时间导数为零，再由质量的空间周期性得到第二式。这确定了[材料时间因子](../MaterialRate/README.zh.md)中允许使用的同一个归一化常数。
 
+## 接续证明
+
+[单调材料标签和整周期逆映射](../MaterialLabels/README.zh.md)构造严格单调且满射的材料标签，证明它和逆映射每周期都前进 2π。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MaterialPhase.ConservedPeriodAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 165 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MaterialPhase/ConservedPeriodAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MaterialPhase` 中 153 个声明，其中 123 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
