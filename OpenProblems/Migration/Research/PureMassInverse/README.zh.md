@@ -4,6 +4,10 @@
 
 直接构造的状态只有四个非零输出坐标。将其多余的通量和质量送入精确右逆，逐项抵消后再作实投影。估计不含最小厚度的倒数。
 
+## 接续证明
+
+[热斜率平方的固定解](../SquarePreparation/README.zh.md)验证热斜率平方、移位导数和固定实解的统一衰减估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SlowSource.PureMassInverseAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 191 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SlowSource/PureMassInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SlowSource` 中 91 个声明，其中 61 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

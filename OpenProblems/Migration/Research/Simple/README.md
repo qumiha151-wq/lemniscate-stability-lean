@@ -263,6 +263,8 @@ The [low-frequency theorem](../LowSolutionOperator/README.zh.md) controls all el
 
 The [exact moving right inverse](../ExactRightInverse/README.zh.md) cancels both frequency errors in the common five-component source space. All eleven solution coordinates satisfy a uniform polylogarithmic estimate, with all three physical rows verified for the original forcing.
 
+The [fixed slow mass solution](../SquarePreparation/README.zh.md) for (4.11) is obtained at the actual thickness with a polylogarithmic multiple of N^(-1.10), alongside the real right inverse.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

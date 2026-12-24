@@ -446,6 +446,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | --- | --- |
 | 怎样避免在转弯处将固定质量除以很小的宽度？ | [慢质量输入的直接构造](../ShiftedMass/README.zh.md) |
 | 能否只用移位时间导数控制整个解？ | [纯质量输入的精确求解](../PureMassInverse/README.zh.md) |
+| 文稿中的实际厚度和慢质量能否同时使用？ | [热斜率平方的固定解](../SquarePreparation/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
