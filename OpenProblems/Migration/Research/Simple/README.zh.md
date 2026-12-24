@@ -440,6 +440,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 十一项输出和误差能否同时受控？ | [低频近似右逆](../LowSolutionOperator/README.zh.md) |
 | 怎样消去高低频全部误差？ | [时变方程的精确右逆](../ExactRightInverse/README.zh.md) |
 | 怎样保证解的所有分量均为实值？ | [实值右逆](../RealRightInverse/README.zh.md) |
+## 第 4 节的慢质量输入与非线性修正
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 怎样避免在转弯处将固定质量除以很小的宽度？ | [慢质量输入的直接构造](../ShiftedMass/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

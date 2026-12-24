@@ -10,6 +10,10 @@ $$
 
 所得算子对实数线性，满足与复数右逆相同的对数幂上界。任意输入得到的是右端实部的解。若三行右端均为实值，解就满足原方程。
 
+## 接续证明
+
+[慢质量输入的直接构造](../ShiftedMass/README.zh.md)先控制移位时间导数，再构造常数密度和周期通量。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingSolver.RealRightInverseAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 189 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingSolver/RealRightInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingSolver` 中 79 个声明，其中 67 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
