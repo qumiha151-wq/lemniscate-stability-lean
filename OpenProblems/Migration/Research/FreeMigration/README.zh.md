@@ -18,6 +18,10 @@
 
 当 `|n|>1` 时，初值是同一条简单曲线的多重覆盖。零转数由另一个[独立的自由流例子](../../KernelReplay/README.zh.md)处理，不包含在本定理中。
 
+## 接续证明
+
+[迁移解的初始能量](../EnergySequence/README.zh.md)证明严格迁移的同一组光滑解满足初始长度与能量极限。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WeightedOval.FreeMigrationAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1617 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WeightedOval/FreeMigrationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WeightedOval` 中 399 个声明，其中 317 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
