@@ -17,6 +17,10 @@
 
 [`start_bending`、`start_length` 和 `start_error`](../../Migration/Carrier/LengthFrame/InitialCriteria.lean)使用[弧长坐标](../ArcCoordinates/README.zh.md)，把所有初始条件写成原角参数下的量。对于具体的收缩相位终点，仍需证明第 1、2 项与选择合适的图像。
 
+## 接续证明
+
+[从两个有界原函数估计加权积分](../WeightedIntegrals/README.zh.md)把两个积分上界化为初始曲线上可逐点检查的中段条件或端部条件。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LengthFrame.InitialCriteriaAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1592 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LengthFrame/InitialCriteriaAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LengthFrame` 中 172 个声明，其中 130 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
