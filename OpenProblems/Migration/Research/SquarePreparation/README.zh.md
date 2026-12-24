@@ -9,6 +9,10 @@
 
 证明使用傅里叶反演唯一性来辨认时间导数。延拓后奇频余弦的反射变号在平方中消去。上述两项都是后续非线性不动点构造的输入。
 
+## 接续证明
+
+[正则修正的闭球定理](../CorrectionBall/README.zh.md)核对球半径和全部幂次，证明条件压缩及实值方程重建。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SlowSource.SquarePreparationAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 192 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SlowSource/SquarePreparationAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SlowSource` 中 122 个声明，其中 90 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
