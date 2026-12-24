@@ -457,11 +457,13 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 能否为五个显式输入获得同一个实值解？ | [非线性修正方程的条件解](../NonlinearSolver/README.zh.md) |
 | 分量重组后是否确实等于原稿的三个非线性表达式？ | [三个物理右端的重组](../PhysicalLoads/README.zh.md) |
 | 实值解怎样恢复原方程和切换误差？ | [闭半轴上的嵌入图](../PhysicalChart/README.zh.md) |
+
 ## 第 4 节的实际背景构造
 
 | 问题 | Lean 证明 |
 | --- | --- |
 | 哪些实际输入已经满足全时间 Fourier 估计？ | [快脉冲和共同截断](../PulseExtension/README.zh.md) |
+| 偶频热解怎样满足转点和脉冲区两种估计？ | [偶频热解的整体与局部界](../EvenProfiles/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

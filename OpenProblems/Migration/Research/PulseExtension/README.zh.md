@@ -8,6 +8,10 @@
 
 局部项在选定的光滑频带上启用。其余频带只用于统一估计，未要求它们满足物理匹配。
 
+## 接续证明
+
+[偶频热解的整体与局部界](../EvenProfiles/README.zh.md)把偶频热解接入全时间范数，证明带权端点控制和脉冲区增强。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ProfileConstruction.PulseExtensionAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 212 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ProfileConstruction/PulseExtensionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.ProfileConstruction` 中 94 个声明，其中 62 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
