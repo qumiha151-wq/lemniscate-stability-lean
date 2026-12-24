@@ -475,6 +475,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 能否把切换时刻移到开半轴内部？ | [实际图解的切换区间](../InteriorWindow/README.zh.md) |
 | 真实图方程的各分量能否在同一条解上对时间求导？ | [实际物理场的两阶时间导数](../InitialRegularity/README.zh.md) |
 | 不预设无穷光滑性，物质周期是否已经守恒？ | [有限阶图解的质量守恒](../FiniteConservation/README.zh.md) |
+| 怎样让空间微分算子的系数只依赖时间？ | [归一化度量角与输运公式](../MetricAngle/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
