@@ -4,11 +4,9 @@
 
 研究稿要求膨胀率为正、旋转率非零的闭曲线。转数记录沿曲线走完一圈时切向量的总转角，旋转系数则描述形状怎样随时间转动。两者可以分别检验。
 
-**主定理**　每个充分大的偶数都是某条旋转膨胀解的单纯拐点数。按最小正周期计数。曲线恰好两次经过中心，交角趋于直角。
+**[主定理](../../SolitonClassification/Spiral/RotatingExpanders.lean)**　每个充分大的偶数都能实现为最小正周期内的单纯拐点数。两个旋转方向均可实现。曲线恰好两次经过中心，交角趋于直角。
 
-[结论与公式](../EvenRotations/README.zh.md) · [Lean 主定理](../../SolitonClassification/Spiral/EvenRotations.lean) · [无穷多个相似类](../InfiniteFamily/README.zh.md)
-| [文稿归一化与反射](../UnitRotations/README.zh.md) | 将构造化为单位生成元，两个旋转方向的曲线互为镜像，拐点数以及全部首项公式一并转移。 |
-| [总定理与实际法向流](../RotatingExpanders/README.zh.md) | 给出两个旋转方向的纯法向演化。不同拐点数对应的图像在任意相似变换下至多有有限个交点。 |
+[主定理与审计](../RotatingExpanders/README.zh.md) · [首项公式](../EvenRotations/README.zh.md) · [相似类](../InfiniteFamily/README.zh.md)
 
 ## Lean 证明
 
@@ -29,7 +27,9 @@
 | [出发段的线性比较解](../SlopeComparison/README.zh.md) | 一次分部积分证明线性解恒正，直接估计真实射击解的斜率误差。 |
 | [紧区间上的出发正性](../CompactDeparture/README.zh.md) | 确定初始斜率的正首项，证明缩放后的曲率与导数在任意固定区间上一致收敛。 |
 | [每个充分大的偶数](../EvenRotations/README.zh.md) | 完成整个出发段正性，合并首次回返、精确计数和全部首项极限。 |
+| [文稿归一化与反射](../UnitRotations/README.zh.md) | 将构造化为单位生成元，两个旋转方向的曲线互为镜像，拐点数以及全部首项公式一并转移。 |
+| [总定理与实际法向流](../RotatingExpanders/README.zh.md) | 给出两个旋转方向的纯法向演化。不同拐点数对应的图像在任意相似变换下至多有有限个交点。 |
 
 ## 核验边界
 
-上表已从出发数据证明到实际闭曲线。构造取膨胀系数为 1，旋转系数为正。[横向符号](../../SolitonClassification/IncomingSign.lean)和正性均采用解析证明。表中的存在性与渐近结论不使用数值包围，也没有断言所有高应力解都来自这族。
+构造先取膨胀系数为 1、旋转系数为正，再作缩放和镜像，得到单位生成元与两种旋转方向。[横向符号](../../SolitonClassification/IncomingSign.lean)和出发段正性均有解析证明。主定理不使用数值包围。它没有断言相同拐点数只对应一个相似类，也没有断言所有高应力解都来自这一族。

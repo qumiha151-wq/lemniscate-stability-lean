@@ -1,6 +1,6 @@
 # Closed rotating expanders at the sharp pitch scale
 
-**Research manuscript with an analytic proof and partial Lean verification.**
+**The main theorem has an analytic proof in Lean.** [Theorem and audit](../RotatingExpanders/README.zh.md) · [Proof guide](../RotatingFamily/README.zh.md)
 
 We construct smooth closed, noncircular, **genuinely rotating** free-elastic expanders. Their turning number is zero. The pitch has a nonzero leading coefficient at the scale of the upper bound in [SmallPitchLimits.md](SmallPitchLimits.md). The sign needed for closure follows by an angle comparison and a differential inequality on a single limiting orbit. All closing parameters of the actual curves are obtained by a continuous existence argument.
 
@@ -345,8 +345,20 @@ Since $a\to1$, $b=B R^{-2/3}$, $L=2R(1+\tau)$ and $n=2m+2$, these limits give (1
 
 The count here includes all inflections on the closed curve. The [classification near minimum length](NearMinimumClassification.md) uses a label counting only the zeros on the oscillating part.
 
-## 7. Verification
+## 7. A formal proof with four shooting parameters
 
-[AngularInflection](../../SolitonClassification/AngularInflection.lean) proves the force derivative at a curvature zero and compares the angular coefficients of two support profiles with matching signed curvature up to signs of arclength and curvature. It excludes the arclength reflection described in Section 5.
+The Lean theorem [rotating_expanders](../../SolitonClassification/Spiral/RotatingExpanders.lean) gives the family, both signs of rotation, (1), and a reparametrization with purely normal velocity for all forward times. It also separates different counts by a stronger criterion. After any similarity the two images have at most finitely many common points. Indeed an infinite intersection gives an arclength correspondence by analytic continuation. Minimality of the periods then gives a bijection of inflections, counted on the parameter circles even at self-intersections.
 
-[UnstableLimit](../../SolitonClassification/UnstableLimit.lean) treats the infinite tail in the conventions of [FrozenScattering](../ReflectedScattering/FrozenScattering.md). In those coordinates $p=-f$ and $q=g$ in (7). The theorem **unstable_convergence** requires only a sufficiently large radial projection. The extra input bounds in (11) for the tighter optional enclosure come from the [finite calculation](verify_unstable.py). The full boundary-value construction and the optional numerical enclosure have not been formalized. [Audit record](RotatingRadialWaveVerification.json).
+**Four parameters.** The [shooting proof](../../SolitonClassification/Spiral/RotatingExistence.lean) works first with dilation coefficient one. Write $\beta_0$ for the angular coefficient in this gauge and $R$ for the arclength at departure. The four variables are $k_s(0)$, $\beta_0 R^{2/3}$, $R^{1/3}$ and terminal slow time. The first exit separates the two slope faces. Only on the set satisfying the departure condition do we need the continuous terminal projections and lifted phase. Their face signs give a common zero without a continuous choice of initial slope. At the end, put $\lambda=(1+\beta_0^2)^{-1/8}$ and replace $X(s)$ by $X(\lambda s)/\lambda$. The generator becomes $\lambda^4(1,\beta_0)$ as required.
+
+**A shorter positivity test.** On fixed compact intervals, $k/\beta_0$ and its derivative converge to the sine integral in Section 2 and its derivative. For the [initial slope](../../SolitonClassification/Spiral/InitialSlope.lean), an error of size at least $\epsilon$ in the scaled slope forces an error of at least $\epsilon r^3/2$ in the scaled curvature at any sufficiently large fixed $s=r^3$, for large enough shooting index. This contradicts the uniform $O(r)$ bound. Continuous dependence now gives positivity away from zero and positive derivative near zero.
+
+For the [entire remaining arc](../../SolitonClassification/Spiral/PositiveTail.lean) put $d=r^{-4}$, $h=\beta_0d$, $y=(k/r-h,k_s/r^2,F/r^3)$, $u=\sum_i y_i$ and $Z=\sum_{i<j}(y_i-y_j)^2$. In time $3r^4/4$ the equations are
+$$ y'_1=y_2-dy_1/3+dh,\qquad y'_2=y_3-(y_1+h)^3/2-2dy_2/3,\qquad y'_3=y_1+(G/r^3-1)(y_1+h)-dy_3. $$
+The shift cancels the constant term in the third equation. The cyclic linear part gives $(u^2)'=2u^2$ and $Z'=-Z$. In the small departure strip the loss in the first bound and the increase in the second are each at most $10^{-4}(u^2+Z+h^2)$ by direct multiplication. Thus the [two quadratic estimates](../../SolitonClassification/Spiral/ShiftedEnergy.lean) read
+$$ P_+=u^2-Z/10-h^2/100,\qquad P_-=Z-u^2/10-h^2/100,\qquad P'_+\ge 2P_+/3,\quad P'_-\le-2P_-/3. $$
+At a fixed starting radius $P_-=O(\beta_0^2)$. Exponential decay gives $P_-\le h^2/100$ beyond a fixed larger radius, since $r^8\exp(-r^4/2)\to0$. If $k\le0$ there, then $y_1\le-h$ and the bound on $Z$ forces $u<0$ and $P_+>0$. The latter inequality prevents $u$ from changing sign, contradicting the positive terminal sum.
+
+**A regular transverse integral.** On the return use the transverse projection of $(1+\beta_0J)Y$ in place of that of $Y$. In the notation of (13) this adds $-B(1-\gamma\tau)\sqrt{w_0(\tau)}$ to the limiting scaled displacement. The identity
+$$ \mathcal M(\tau)-(1-\gamma\tau)\sqrt{w_0(\tau)}=\gamma\mathcal B(\tau) $$
+follows by differentiation and the value at zero. The transformed displacement and the original one agree at the limiting center time. In Lean the [corrected drift](../../SolitonClassification/Spiral/TransverseDrift.lean) gives the regular integral directly. The sign of the incoming offset follows from the [analytic bound](../../SolitonClassification/IncomingSign.lean) on the limiting orbit. The optional interval refinement (11) is outside the formal proof.

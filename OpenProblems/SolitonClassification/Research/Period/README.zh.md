@@ -20,7 +20,7 @@ $$
 | $-1/\omega\le t\le1/\omega$ | $\gamma t$ | $1-\omega^2t^2$ |
 | $1/\omega\le t\le1/\omega+2D$ | $1/\omega+D-t$ | $0$ |
 
-同一条直径从 $-D$ 到 $D$ 以速率 $\gamma$ 走过，再以速率 $1$ 返回。这里描述的是达到下界的序列必须满足的性质。构造达到该下界的实际闭合序列以及下一阶对数修正，仍需独立证明。
+同一条直径从 $-D$ 到 $D$ 以速率 $\gamma$ 走过，再以速率 $1$ 返回。[转数为零的旋转膨胀解](../RotatingExpanders/README.zh.md)给出达到首项下界的实际序列。[下一阶对数修正](../HighStress/LogarithmicLength.md)还需要单独的误差估计。
 
 ## 证明要点
 

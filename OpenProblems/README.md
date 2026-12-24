@@ -17,7 +17,7 @@
 
 ## 证明思路
 
-- **自相似解**　[用五个数记录一条闭曲线](SolitonClassification/Research/Analytic/README.zh.md)，再利用[能量恒等式](SolitonClassification/Research/Moduli/README.zh.md)控制长度。圆和双扭线是[前两个能级](SolitonClassification/Research/Minimum/README.zh.md)，双扭线之上有[严格能隙](SolitonClassification/Research/Third/README.zh.md)。
+- **自相似解**　[用五个数记录一条闭曲线](SolitonClassification/Research/Analytic/README.zh.md)，再利用[能量恒等式](SolitonClassification/Research/Moduli/README.zh.md)控制长度。圆和双扭线是[前两个能级](SolitonClassification/Research/Minimum/README.zh.md)，双扭线之上有[严格能隙](SolitonClassification/Research/Third/README.zh.md)。[转数为零的旋转膨胀解](SolitonClassification/Research/RotatingExpanders/README.zh.md)可实现每个充分大的偶数拐点数。
 - **长度和质心**　[反复绕圈](LengthGrowth/Research/Winding/README.zh.md)解释长度为何多出一个对数。[两个位置观测](CentroidEscape/Research/Intrinsic/README.zh.md)就能证明质心偏离膨胀中心。这两个例子可以是不同的曲线。
 - **整体迁移**　[初始简单曲线的解析证明](Migration/Research/EmbeddedMigration/README.zh.md)用同一个周期图解比较上下两条弧。另有零转数的[自由流](Migration/KernelReplay/README.zh.md)和[正惩罚流](PenalizedMigration/KernelReplay/README.zh.md)例子，共用一条经过 454 段核验的参考轨道。
 
