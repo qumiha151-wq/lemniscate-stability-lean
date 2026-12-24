@@ -12,6 +12,10 @@
 
 三行使用同一个连续商 `r`，由空间状态满足 `B−A=sin(q)r`。这些等式保留端点 `t=0`。
 
+## 接续证明
+
+[闭半轴上的嵌入图](../PhysicalChart/README.zh.md)恢复原稿的微分方程，在背景假设下给出过去各时刻的嵌入性、正性和二阶误差界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ChartRecovery.PhysicalLoadsAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 210 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ChartRecovery/PhysicalLoadsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.ChartRecovery` 中 156 个声明，其中 126 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
