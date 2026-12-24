@@ -287,6 +287,8 @@ The [bounded penalty theorem](../../../PenalizedMigration/PenalizedMigration/Car
 
 The [initial energy calculation](../EnergySequence/README.zh.md) holds for the actual smooth migrating flows after restarting. Their bending energies grow quadratically in the number of oscillations, with an explicit coefficient.
 
+[At fixed total length](../PrescribedEnergy/README.zh.md), either orientation admits simultaneous arbitrary lower bounds on initial bending energy and separation. The product of energy and length counts the square of the covering degree.
+
 ## Scope
 
 [A shrinking embedded phase and a matching ordinary free elastic flow](../ActualReference/README.zh.md) have been constructed on the same slice. [Disk matching](../../Migration/Carrier/WeightedOval/DiskMatching.lean) and [ordinary_at_horizon](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) give strict positive height on the whole curve at the time specified in Section 7. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

@@ -516,6 +516,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何从实际初始曲线得到整圈越线和任意间隔？ | [自由流主定理](../EmbeddedMigration/README.zh.md) |
 | 能否同时指定初始长度和转数？ | [指定转数的自由迁移](../FreeMigration/README.zh.md) |
 | 哪些解达到二次能量增长？ | [迁移解的初始能量](../EnergySequence/README.zh.md) |
+| 固定长度与方向后，能量和间隔能否同时任意大？ | [固定长度下的能量](../PrescribedEnergy/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

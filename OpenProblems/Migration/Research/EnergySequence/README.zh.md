@@ -24,6 +24,10 @@ $$
 
 [`large`](../../Migration/Carrier/InitialEnergy/EnergySequence.lean) 因此能同时满足任意给定的间隔比和任意给定的初始能量长度积下限。这里描述的是这组构造的能量代价，结论没有给所有迁移解施加二次增长条件。
 
+## 接续证明
+
+[固定长度下的能量](../PrescribedEnergy/README.zh.md)保留精确的能量长度积，并可指定每个非零转数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.InitialEnergy.EnergySequenceAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1619 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/InitialEnergy/EnergySequenceAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.InitialEnergy` 中 39 个声明，其中 37 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
