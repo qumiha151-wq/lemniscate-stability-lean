@@ -12,6 +12,10 @@
 
 这一步是逐点估计。时间积分还需沿真实流控制曲率。
 
+## 接续证明
+
+[相对高度和斜率的局部能量界](../HeightCoercivity/README.zh.md)减去一个在整圈上积分为零的全导数，保留二阶和三阶导数的耗散。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RelativeGraph.DefectScaleAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 25 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RelativeGraph/DefectScaleAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RelativeGraph` 中 90 个声明，其中 65 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

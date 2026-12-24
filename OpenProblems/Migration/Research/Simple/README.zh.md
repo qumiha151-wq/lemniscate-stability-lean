@@ -492,6 +492,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | --- | --- |
 | 必须先把闭曲线分成两张图才能比较吗？ | [沿曲线的相对高度方程](../IntrinsicError/README.zh.md) |
 | 能否保留曲率偏差前的一次幂？ | [相对高度的逐点误差界](../DefectScale/README.zh.md) |
+| 曲率较大时，怎样吸收二阶导数的正项？ | [相对高度和斜率的局部能量界](../HeightCoercivity/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
