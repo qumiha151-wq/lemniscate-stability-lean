@@ -6,6 +6,10 @@
 
 [`field_slab` 和 `field_rows`](../../Migration/Carrier/OppositeHeat/AngularRegularity.lean)用 `Wₓ=uW` 逐阶恢复应力本身。这里的结论包括所有角向导数关于时间和角度的联合连续性。更高的时间导数以及原坐标下的正则性另行证明。
 
+## 接续证明
+
+[转折点和周期平均](../TurnAndMean/README.zh.md)在固定转折点确定速度和伸缩率，再用周期平均计算尺度导数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.OppositeHeat.AngularRegularityAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1129 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/OppositeHeat/AngularRegularityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.OppositeHeat` 中 21 个声明，其中 19 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
