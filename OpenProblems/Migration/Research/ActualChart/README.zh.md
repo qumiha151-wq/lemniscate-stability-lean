@@ -16,6 +16,10 @@
 
 这一步没有断言同一个图解具有任意阶内点正则性，也没有断言后续自由弹性流已经越过收缩点。
 
+## 接续证明
+
+[修正解的时间导数与联合连续性](../TemporalJets/README.zh.md)证明七个分量至 k−2 阶的时间导数与空间变量联合连续。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ProfileConstruction.ActualChartAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 215 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ProfileConstruction/ActualChartAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.ProfileConstruction` 中 187 个声明，其中 145 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
