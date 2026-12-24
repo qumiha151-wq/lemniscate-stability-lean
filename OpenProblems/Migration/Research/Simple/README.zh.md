@@ -464,6 +464,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | --- | --- |
 | 哪些实际输入已经满足全时间 Fourier 估计？ | [快脉冲和共同截断](../PulseExtension/README.zh.md) |
 | 偶频热解怎样满足转点和脉冲区两种估计？ | [偶频热解的整体与局部界](../EvenProfiles/README.zh.md) |
+| 怎样处理奇频热解中不衰减的项？ | [奇频热解与第一谐波](../OddProfiles/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
