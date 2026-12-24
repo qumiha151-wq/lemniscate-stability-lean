@@ -14,6 +14,10 @@
 
 [`all_labels` 和 `integrate_start`](../../Migration/Carrier/LengthFrame/ArcCoordinates.lean)证明曲线像集保持不变，并把初始弧长积分还原为带速度因子的角参数积分。
 
+## 接续证明
+
+[原角参数下的整圈分离判据](../InitialCriteria/README.zh.md)证明几何运动满足应力方程，把整圈正高度化为初始加权积分及精确图像的局部条件。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LengthFrame.ArcCoordinatesAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1590 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LengthFrame/ArcCoordinatesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LengthFrame` 中 59 个声明，其中 49 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

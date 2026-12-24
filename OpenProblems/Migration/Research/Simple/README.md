@@ -279,6 +279,8 @@ All [spatial derivatives in the metric angle](../AngularRegularity/README.zh.md)
 
 [A local comparison for immersed free flows](../DiskComparison/README.zh.md) bounds the terminal vertical error by δ³⁷ using only initial agreement on a disk, two initial weighted integrals, a time bound and an exact shallow reference graph. The actual curve need never be presented as a graph.
 
+[The initial-data criterion](../InitialCriteria/README.zh.md) reduces strict positive height on the whole later curve to estimates on the original angular parametrization. It uses radial avoidance where the initial disk is empty and the local height comparison otherwise.
+
 ## Scope
 
 [A shrinking embedded phase and a matching ordinary free elastic flow](../ActualReference/README.zh.md) have been constructed on the same slice. The remaining geometric estimate is strict positive height of the entire ordinary curve at a positive time. The cap and sheet comparisons in Section 7 are still under review. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
