@@ -259,6 +259,8 @@ A [single additional frequency weight](../SlowSpectrum/README.zh.md) propagates 
 
 The [low height equation](../HeightEquation/README.zh.md) is verified after Fourier inversion, including both spatial derivatives and the time derivative.
 
+The [low-frequency theorem](../LowSolutionOperator/README.zh.md) controls all eleven normalized observations and the full error operator on the same spaces as its high-frequency counterpart.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
