@@ -14,6 +14,10 @@
 
 **还需证明的高度估计。** 对无界的偶数频率子列，证明上述初值产生的普通自由弹性流在某个正时间满足 `∀ q, Im Z(T,q)>0`。这是充分条件，时间可以依赖于初值。[`switch_of_rise` 和 `gap_of_rise`](../../Migration/Carrier/MatchedFlow/ActualReference.lean)已证明该估计推出切换判据，从而在给定初始总长度时取得任意大的投影间隔。这里最后两个定理仍以高度估计为前提。
 
+## 接续证明
+
+[沿曲线的相对高度方程](../IntrinsicError/README.zh.md)直接沿实际曲线推导相对高度方程，使误差的消去与曲线的朝向无关。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MatchedFlow.ActualReferenceAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1559 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MatchedFlow/ActualReferenceAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MatchedFlow` 中 25 个声明，其中 17 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

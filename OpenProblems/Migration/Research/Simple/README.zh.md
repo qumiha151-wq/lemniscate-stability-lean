@@ -486,6 +486,12 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 转折点处的高度和应变也光滑吗？ | [恢复原坐标的联合光滑性](../OriginalRegularity/README.zh.md) |
 | 能否在满足终点误差界的同一切片上接续普通弹性流？ | [收缩相位和接续普通流](../ActualReference/README.zh.md) |
 
+## 普通流的相对高度估计
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 必须先把闭曲线分成两张图才能比较吗？ | [沿曲线的相对高度方程](../IntrinsicError/README.zh.md) |
+
 ## 由微观估计到闭曲线几何
 
 | 第 13 节已核验的结论 | 使用的假设 |
