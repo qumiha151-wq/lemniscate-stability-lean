@@ -18,6 +18,10 @@
 
 所以无需控制法向力的逐点最大值。剩下的工作是把这些界沿时间积分，并估计截断误差和初值。
 
+## 接续证明
+
+[初值、边缘和末时刻的误差](../LocalExpense/README.zh.md)把边缘项写成加权空间积分的显式组合，并证明演化期间只要相对高度的粗界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RelativeGraph.LocalHeightWeightAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 50 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RelativeGraph/LocalHeightWeightAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RelativeGraph` 中 459 个声明，其中 303 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

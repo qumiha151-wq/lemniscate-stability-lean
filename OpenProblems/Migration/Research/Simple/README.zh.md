@@ -498,6 +498,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 固定相位和比例后，图像还满足原方程吗？ | [固定观察点的精确参照图像](../FrozenGraph/README.zh.md) |
 | 实际曲线出现竖直切线或折返时，怎样比较高度？ | [闭浸入曲线与图像的直接比较](../ImmersedComparison/README.zh.md) |
 | 局部权重的导数与法向速度怎样估计？ | [局部截断和法向力的代价](../LocalHeightWeight/README.zh.md) |
+| 初始的精细斜率估计要一直保持吗？ | [初值、边缘和末时刻的误差](../LocalExpense/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
