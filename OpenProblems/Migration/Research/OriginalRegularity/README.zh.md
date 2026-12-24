@@ -16,6 +16,10 @@
 
 [`grid_smooth`](../../Migration/Carrier/TurnDivision/OriginalRegularity.lean)由带时间参数的逆函数定理恢复正向坐标。最后把位置和度量复合回原坐标，取位置的虚部并使用 `b=(D²−1)/2`。
 
+## 接续证明
+
+[收缩相位和接续普通流](../ActualReference/README.zh.md)把真实修正解接到收缩相位与普通弹性流，单独列出仍需证明的正高度条件。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TurnDivision.OriginalRegularityAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1133 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TurnDivision/OriginalRegularityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TurnDivision` 中 39 个声明，其中 36 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
