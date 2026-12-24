@@ -448,6 +448,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 能否只用移位时间导数控制整个解？ | [纯质量输入的精确求解](../PureMassInverse/README.zh.md) |
 | 文稿中的实际厚度和慢质量能否同时使用？ | [热斜率平方的固定解](../SquarePreparation/README.zh.md) |
 | 哪两个估计足以得到不动点和原方程？ | [正则修正的闭球定理](../CorrectionBall/README.zh.md) |
+| 非线性公式只在闭球上有界时怎样使用右逆？ | [实值场的乘积与五分量编码](../RealFields/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

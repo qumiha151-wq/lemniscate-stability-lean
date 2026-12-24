@@ -13,6 +13,10 @@
 
 本定理保留上述两个估计为前提。把式 (4.15) 至 (4.17) 的实际输入代入，还须逐项验证。
 
+## 接续证明
+
+[实值场的乘积与五分量编码](../RealFields/README.zh.md)证明带权乘积、解分量的差分界和右端项的唯一编码，并将闭球内的实值估计接到不动点定理。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RegularCorrection.CorrectionBallAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 193 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RegularCorrection/CorrectionBallAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RegularCorrection` 中 59 个声明，其中 39 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
