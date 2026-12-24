@@ -8,6 +8,7 @@
 
 [结论与公式](../EvenRotations/README.zh.md) · [Lean 主定理](../../SolitonClassification/Spiral/EvenRotations.lean) · [无穷多个相似类](../InfiniteFamily/README.zh.md)
 | [文稿归一化与反射](../UnitRotations/README.zh.md) | 将构造化为单位生成元，两个旋转方向的曲线互为镜像，拐点数以及全部首项公式一并转移。 |
+| [总定理与实际法向流](../RotatingExpanders/README.zh.md) | 给出两个旋转方向的纯法向演化。不同拐点数对应的图像在任意相似变换下至多有有限个交点。 |
 
 ## Lean 证明
 
