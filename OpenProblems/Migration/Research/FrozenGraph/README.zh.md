@@ -16,6 +16,10 @@
 
 [`Trial.path` 和 `Trial.tangent_path`](../../Migration/Carrier/RelativeGraph/FrozenGraph.lean)给出任意可微路径上的高度与斜率变化，为[运动能量估计](../TransportedHeight/README.zh.md)提供参照项。实际位置和切线的导数仍由闭曲线流给出。
 
+## 接续证明
+
+[闭浸入曲线与图像的直接比较](../ImmersedComparison/README.zh.md)从曲线的运动方程导出相对高度估计，允许同一横坐标对应任意多个点。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RelativeGraph.FrozenGraphAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 48 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RelativeGraph/FrozenGraphAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RelativeGraph` 中 306 个声明，其中 204 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
