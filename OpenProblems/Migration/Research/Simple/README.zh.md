@@ -500,6 +500,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 局部权重的导数与法向速度怎样估计？ | [局部截断和法向力的代价](../LocalHeightWeight/README.zh.md) |
 | 初始的精细斜率估计要一直保持吗？ | [初值、边缘和末时刻的误差](../LocalExpense/README.zh.md) |
 | 只给定初始误差和局部积分，可以直接控制后来曲线上的任意一点吗？ | [从初始局部误差控制末时刻高度](../DiskComparison/README.zh.md) |
+| 怎样把原稿的角参数换成比较定理需要的弧长参数？ | [普通自由流的弧长坐标](../ArcCoordinates/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

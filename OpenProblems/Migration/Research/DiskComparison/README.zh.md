@@ -26,6 +26,10 @@
 
 当 `λ=δ¹²` 时，三阶位移的尺度为 `δ³⁶`。此处的误差比它多一个 `δ` 因子。要用于[匹配的普通流](../ActualReference/README.zh.md)，还须验证运动参数与这些初始界，选出有足够末时刻高度的参照图像，并处理靠近端部的点。
 
+## 接续证明
+
+[普通自由流的弧长坐标](../ArcCoordinates/README.zh.md)构造随时间光滑的弧长逆映射，证明几何量和法向方程在换元后保持不变。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RelativeGraph.DiskComparisonAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 53 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RelativeGraph/DiskComparisonAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RelativeGraph` 中 569 个声明，其中 385 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
