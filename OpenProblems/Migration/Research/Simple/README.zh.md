@@ -452,6 +452,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样直接估计正平方根、倒数及其变化？ | [平方根与倒数](../RealCalculus/README.zh.md) |
 | 怎样保住倒数中的精确厚度尺度？ | [移动几何权重](../MovingWeights/README.zh.md) |
 | 怎样分别核对非线性项的大小与 Lipschitz 常数？ | [闭球上的值与差分估计](../BallCalculus/README.zh.md) |
+| 怎样去掉质量变化中的时间指数分母？ | [相对质量与正性](../RelativeMass/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

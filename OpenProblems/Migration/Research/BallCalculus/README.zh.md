@@ -12,6 +12,10 @@
 
 乘积的第一项须为类型零。对固定的非衰减系数，`Coeff` 只要求其乘法作用有界。`Fixed` 记录固定右端项的大小，可用于比整个闭球更精细的原点估计。
 
+## 接续证明
+
+[相对质量与正性](../RelativeMass/README.zh.md)验证式 (4.14) 的条件估计和正性，以平方差分解控制式 (4.17) 随修正变化的两项。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.CorrectionEstimates.BallCalculusAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 197 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/CorrectionEstimates/BallCalculusAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.CorrectionEstimates` 中 90 个声明，其中 64 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
