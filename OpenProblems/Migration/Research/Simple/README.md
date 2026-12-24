@@ -281,6 +281,8 @@ All [spatial derivatives in the metric angle](../AngularRegularity/README.zh.md)
 
 [The initial-data criterion](../InitialCriteria/README.zh.md) reduces strict positive height on the whole later curve to estimates on the original angular parametrization. It uses radial avoidance where the initial disk is empty and the local height comparison otherwise.
 
+[Prescribed turning and initial length](../FreeMigration/README.zh.md) now follow for every nonzero signed turning number. The two unit orientations stay embedded for a positive initial interval.
+
 ## Scope
 
 [A shrinking embedded phase and a matching ordinary free elastic flow](../ActualReference/README.zh.md) have been constructed on the same slice. [Disk matching](../../Migration/Carrier/WeightedOval/DiskMatching.lean) and [ordinary_at_horizon](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) give strict positive height on the whole curve at the time specified in Section 7. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

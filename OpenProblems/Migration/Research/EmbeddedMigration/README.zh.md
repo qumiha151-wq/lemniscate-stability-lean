@@ -8,7 +8,7 @@
 * 时刻 `T` 的曲线完全位于水平线下方。
 * 初始曲线的最低点与最终曲线的最高点之间的竖直间隔大于 `R`。
 
-取 `R=BL` 即得任意大的相对间隔。每次都可以重新选取初始形状。嵌入性只要求在初始时刻成立。速度方程固定法向分量，允许切向重参数化。
+取 `R=BL` 即得任意大的相对间隔。每次都可以重新选取初始形状。嵌入性只要求在初始时刻成立。证明过程中使用重参数化。最终的 [`Gap.NormalLaw`](../../Migration/Carrier/NormalMotion.lean) 要求在开时间区间内速度向量等于法向速度乘以单位法向量，切向速度为零。
 
 ## 证明的关键一步
 
@@ -22,6 +22,10 @@
 4. [加权比较](../DiskComparison/README.zh.md)和[弧长坐标上的分离判据](../InitialCriteria/README.zh.md)把局部下界传给实际曲线，由此得到 [`ordinary_at_horizon`](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean)。证明直接在浸入曲线上计算，允许圆盘内出现多条弧。
 
 [`switches` 和 `exists_switch`](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean)在原尺度上得到切换时间 `10κ log n / n⁴`，再用已证明的切换定理和缩放得到 `embedded_gap`。整条链不需要零转数例子的分段数值轨道。
+
+## 接续证明
+
+[指定转数的自由迁移](../FreeMigration/README.zh.md)证明所有非零转数的结论，并给出初始嵌入区间。
 
 ## 复核
 
