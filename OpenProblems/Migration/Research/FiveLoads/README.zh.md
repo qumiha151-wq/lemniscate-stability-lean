@@ -14,6 +14,10 @@
 
 这里证明显式输入的界。背景的构造、对称性和输入重组的方程核对是独立步骤。
 
+## 接续证明
+
+[非线性修正方程的条件解](../NonlinearSolver/README.zh.md)验证全部反射符号，在背景估计和对称性下得到实际五分量映射的不动点，并恢复三行方程。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.CorrectionEstimates.FiveLoadsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 199 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/CorrectionEstimates/FiveLoadsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.CorrectionEstimates` 中 309 个声明，其中 170 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

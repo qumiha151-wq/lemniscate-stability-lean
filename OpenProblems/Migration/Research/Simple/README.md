@@ -265,6 +265,8 @@ The [exact moving right inverse](../ExactRightInverse/README.zh.md) cancels both
 
 The [fixed slow mass solution](../SquarePreparation/README.zh.md) for (4.11) is obtained at the actual thickness with a polylogarithmic multiple of N^(-1.10), alongside the real right inverse.
 
+The [nonlinear correction theorem](../NonlinearSolver/README.zh.md) constructs one real state satisfying all three split equations with explicit height, flux and mass inputs. Its hypotheses specify bounds and reflection symmetries for the background profiles. Verifying those hypotheses for the constructed profiles and returning to the geometric flow are separate steps.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
