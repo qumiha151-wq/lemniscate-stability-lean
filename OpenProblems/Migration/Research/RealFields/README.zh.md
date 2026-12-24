@@ -8,6 +8,10 @@
 
 式 (4.15) 至 (4.17) 的具体估计仍须验证。
 
+## 接续证明
+
+[平方根与倒数](../RealCalculus/README.zh.md)将 Fourier 密度归一化，在完备空间中解两个代数不动点方程，得到明确的正性条件和差分常数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.FieldAlgebra.RealFieldsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 194 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/FieldAlgebra/RealFieldsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.FieldAlgebra` 中 56 个声明，其中 39 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
