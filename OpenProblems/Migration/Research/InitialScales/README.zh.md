@@ -14,6 +14,10 @@
 
 [`Scales.lift_bounds`](../../Migration/Carrier/WeightedOval/InitialScales.lean)在整个周期内给出 `|L′|≤Cρ²` 和 `|L″|≤2C`。余弦为零时，截断函数已在邻域内消失。其余位置只需在余弦符号固定的邻域里求导。常数 `C` 只取决于固定截断函数的一、二阶导数。
 
+## 接续证明
+
+[实际初值](../InitialOutline/README.zh.md)证明两个积分界，并把局部图比较化为高度和一阶导数估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WeightedOval.InitialScalesAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1595 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WeightedOval/InitialScalesAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WeightedOval` 中 196 个声明，其中 149 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

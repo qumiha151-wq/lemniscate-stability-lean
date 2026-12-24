@@ -510,6 +510,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样同时估计任意观察点的弯曲能量和局部长度？ | [从两个有界原函数估计加权积分](../WeightedIntegrals/README.zh.md) |
 | 如何同时估计两个转向点附近的曲率？ | [初始曲率](../TipGeometry/README.zh.md) |
 | 怎样在原稿的观察时间上控制转向点附近的抬升项？ | [时间与抬升](../InitialScales/README.zh.md) |
+| 匹配得到的曲线是否满足两个加权积分界？ | [实际初值](../InitialOutline/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
