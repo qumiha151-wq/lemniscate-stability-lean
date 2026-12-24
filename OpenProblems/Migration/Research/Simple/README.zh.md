@@ -367,6 +367,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 零时刻仅知二阶连续性时如何切换？ | [把切换时刻移到内部并保留两阶误差界](../InteriorSwitch/README.zh.md) |
 | 总曲线的末端正则性如何从修正量推出？ | [四项背景至二阶的末端连续性](../ClosedTraces/README.zh.md) |
 | 普通弹性流如何恢复原角度和放大尺度？ | [从角度修正到原参数的普通弹性流](../OrdinaryPassage/README.zh.md) |
+
+## 第 2 节的固定空间与低频比较
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 不同厚度的低频解如何比较？ | [从任意正厚度解直接提取公共质量主项](../CommonMass/README.zh.md) |
 | 比较误差会依赖最小厚度吗？ | [两种厚度之间的统一误差](../ThicknessComparison/README.zh.md) |
 | 第 3 节的实际频率窗口有多大余量？ | [低频差估计的幂次余量](../LowBand/README.zh.md) |
@@ -381,6 +386,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 把随厚度变化的质量输入一起求导会多损失多少？ | [高频质量项与固定上半径](../FullMassBounds/README.zh.md) |
 | 可否省去低频的第二个边值问题？ | [低频只需已有的周期逆](../ReducedPair/README.zh.md) |
 | 厚度因子会在高阶求导时消失吗？ | [低频两个误差的全阶估计](../LowSymbolBounds/README.zh.md) |
+
+## 第 3 节的时间频谱与连续合成
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 怎样保留一阶的总变差界？ | [从厚度导数到时间导数](../CompositionBounds/README.zh.md) |
 | 如何同时保留总变差和高阶频率衰减？ | [时间变换的两种频移估计](../ShiftKernelDecay/README.zh.md) |
 | 七个归一化分量能否沿厚度曲线逐点还原？ | [两个周期逆的真实时间核](../HeatKernels/README.zh.md) |
@@ -389,18 +399,29 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 输入和频移相消时还能获得高频增益吗？ | [时间频率权重与高频误差](../TransferEstimates/README.zh.md) |
 | 怎样把各个输入频率上的实际解合成为同一个连续频谱？ | [时变频谱的逐点合成](../JointSynthesis/README.zh.md) |
 | 两套空间逆算子的七个输出能否同时沿实际厚度合成？ | [七个输出的时变频谱](../FieldSynthesis/README.zh.md) |
+
+## 高频方程与误差估计
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 合成后能否保留高度的额外衰减，并控制质量的频移矩？ | [高频的高度与完整质量](../HighOutputs/README.zh.md) |
 | 如何避免对每个输入频率上的空间解单独求时间导数？ | [时间微分与质量修正](../ShiftedTime/README.zh.md) |
 | 换回时变半径后，质量的时间微分公式是否仍然精确？ | [实际半径下的质量修正](../MovingRadius/README.zh.md) |
 | 换回半径并计入全部对数损失后，高频误差能有多小？ | [两个高频误差的最终幂次](../HighFrequencyGain/README.zh.md) |
 | 如何让空间导数、反射对称性和端点条件同时通过时间频率积分？ | [整组空间解的一次积分](../CommonIntegral/README.zh.md) |
 | 高频解在真实时间上满足哪些方程和端点条件？ | [高频近似右逆的三行方程](../HighSystem/README.zh.md) |
+
+## 五项输入空间与高频解算子
+
+| 问题 | Lean 证明 |
+| --- | --- |
 | 怎样将频谱的逐点估计用于反复求解与取极限？ | [连续频谱的完备空间](../FrequencySpace/README.zh.md) |
 | 怎样把五项输入分成连续的高低频数据而不放大范数？ | [五项输入与连续的频率分解](../FiveInputs/README.zh.md) |
 | 把五个频谱分别逆变换与组装后再积分，是否得到同一组数据？ | [时间域的三行数据](../PhysicalData/README.zh.md) |
 | 频移造成的误差怎样重新作为五项输入，并保持范数小？ | [高频误差回到原输入空间](../HighResidual/README.zh.md) |
 | 原五项空间上的高频误差是否为有界线性算子？ | [高频误差算子的范数](../HighOperator/README.zh.md) |
 | 怎样把二阶导数、通量和差商的两个频谱分量明确写出？ | [解范数的十一个分量](../SolutionCoordinates/README.zh.md) |
+| 方程、解的全部分量和两项误差能否由同一对有界线性算子给出？ | [高频近似右逆的联合定理](../HighSolutionOperator/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
