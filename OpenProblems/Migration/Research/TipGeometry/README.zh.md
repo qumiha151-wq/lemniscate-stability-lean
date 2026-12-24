@@ -12,6 +12,10 @@
 
 [`start_tail`](../../Migration/Carrier/WeightedOval/TipGeometry.lean)把这一估计用于实际初值中的奇频带和非线性修正之和 `g`。[`Height.constant_cap`](../../Migration/Carrier/WeightedOval/TipGeometry.lean)处理 `f−g` 局部常数的情形。若端部高度至少为 `U`，且 `δ⁴U≥2`、`δ³⁰U³Nd²≥15552·12⁷`，便得到端部条件。这里 `d` 是奇频带导数的尺度。
 
+## 接续证明
+
+[时间与抬升](../InitialScales/README.zh.md)验证幂次余量及整个周期内的抬升导数界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WeightedOval.TipGeometryAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1594 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WeightedOval/TipGeometryAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WeightedOval` 中 129 个声明，其中 92 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
