@@ -481,6 +481,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 两个时间方向怎样给出同一个解的正则性？ | [共轭热方程的一阶增益](../HeatGain/README.zh.md) |
 | 非线性项会不会抵消一阶增益？ | [所有角向导数](../AngularRegularity/README.zh.md) |
 | 方程中只依赖时间的未知量怎样确定？ | [转折点和周期平均](../TurnAndMean/README.zh.md) |
+| 怎样避免每提高一阶就重新选解？ | [度量角下的时空光滑性](../SmoothAngle/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

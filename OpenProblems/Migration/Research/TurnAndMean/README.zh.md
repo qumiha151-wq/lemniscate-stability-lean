@@ -10,6 +10,10 @@
 
 最后用 [`rest_formula`](../../Migration/Carrier/OppositeHeat/TurnAndMean.lean)从原点积分，即可恢复任意角度的速度。
 
+## 接续证明
+
+[度量角下的时空光滑性](../SmoothAngle/README.zh.md)用四个量同时归纳，证明度量角下同一个解的所有时空导数存在且连续。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.OppositeHeat.TurnAndMeanAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1130 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/OppositeHeat/TurnAndMeanAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.OppositeHeat` 中 47 个声明，其中 39 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
