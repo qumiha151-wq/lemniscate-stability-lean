@@ -80,7 +80,7 @@
 - 长度反例在一个区间上检查 13 个多项式残差。后续的全时间演化由解析估计控制。
 - 质心逃逸的解析证明单独放在 `CentroidEscape/Research/Radial`。该工程引用分类工程的直径极限和质心工程的光滑流，两个原工程仍可独立核验。
 - 质心的两点法在单个区间上核验闭合所需的多项式。独立的高精度构造采用 72 段，给出更窄的系数范围。
-- 两种迁移的最终结果共用 454 段参考轨道。按[完整复算步骤](Migration/KernelReplay/README.zh.md)恢复固定输入并逐段核验。一般引理编译成功，只能说明这些引理成立。具体轨道还需要单独核验。[变系数配平方](Migration/Research/AdaptiveRate/README.zh.md)改进了误差上界，现有实例仍使用原网格。
+- 两个零转数迁移例子共用 454 段参考轨道。按[完整复算步骤](Migration/KernelReplay/README.zh.md)恢复固定输入并逐段核验。一般引理编译成功，只能说明这些引理成立。具体轨道还需要单独核验。[变系数配平方](Migration/Research/AdaptiveRate/README.zh.md)改进了误差上界，现有实例仍使用原网格。
 
 ## 研究稿中的加强结论
 
@@ -182,7 +182,7 @@
 | 非线性嵌入图与终点公式 | [证明](Migration/Research/ActualChart/README.zh.md) · [定理](Migration/Migration/Carrier/ProfileConstruction/ActualChart.lean) | [核验记录](Migration/Research/ActualChart/verification.json) |
 | 收缩相位和接续普通流 | [证明](Migration/Research/ActualReference/README.zh.md) · [定理](Migration/Migration/Carrier/MatchedFlow/ActualReference.lean) | [核验记录](Migration/Research/ActualReference/verification.json) |
 | 从初始局部误差控制末时刻高度 | [证明](Migration/Research/DiskComparison/README.zh.md) · [定理](Migration/Migration/Carrier/RelativeGraph/DiskComparison.lean) | [核验记录](Migration/Research/DiskComparison/verification.json) |
-| 初始曲线简单的整体迁移 | [三阶位移](Migration/Migration/Drift/Theorem.lean) · [折返点估计](Migration/Migration/Density/Theorem.lean) · [位移界](Migration/Migration/Stress/Displacement.lean) | [自由流研究稿](Migration/Research/Simple/README.zh.md)与[正惩罚推广](PenalizedMigration/Research/Simple/README.zh.md)要求初始曲线无自交、相对间隔任意大。收缩相位和接续普通流均已构造，普通流的整圈正高度估计尚待完成。 |
+| 初始曲线简单的自由迁移 | [主定理](Migration/Migration/Carrier/WeightedOval/EmbeddedMigration.lean) · [导读](Migration/Research/EmbeddedMigration/README.zh.md) · [核验记录](Migration/Research/EmbeddedMigration/verification.json) | 初始长度与所需间隔可独立指定。解析证明使用精确周期图解与加权比较，后续曲线允许自交。 |
 | 高应力极限 | [椭圆或直径](SolitonClassification/Research/Limits/README.zh.md) · [径向运动](SolitonClassification/Research/Radial/README.zh.md) | 已核验[直径拼接](SolitonClassification/Research/Chain/README.zh.md)、[时长、相位与能量求和](SolitonClassification/Research/Duration/README.zh.md)和[周期奇偶性与变差](SolitonClassification/Research/Cyclic/README.zh.md)。 |
 | 直径极限的实现 | [完整构造](SolitonClassification/Research/DiameterLimit/README.zh.md) · [主定理](SolitonClassification/Research/DiameterTheorem/README.zh.md) | 已核验两两不相似的转数一原始闭合纯膨胀解、全周期的零应力弧与非零回程、归一化长度和拐点比极限，以及渐近拐点比的最小性。 |
 | 周期长度、能量与拐点数 | [弧段误差](SolitonClassification/Research/ArcEstimates/README.zh.md) · [周期公式](SolitonClassification/Research/Inflections/README.zh.md) · [精确计数与二阶误差](SolitonClassification/Research/PhasePeriod/README.zh.md) | 已核验[长度](SolitonClassification/Research/Period/README.zh.md)、[能量及乘积](SolitonClassification/Research/Bending/README.zh.md)的下界与取等条件，以及[能量三次方上界](SolitonClassification/Research/Ellipse/README.zh.md)和[拐点数二次方上界](SolitonClassification/Research/Inflections/README.zh.md)。 |

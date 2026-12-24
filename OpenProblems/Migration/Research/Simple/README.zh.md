@@ -6,7 +6,9 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 
 **解析稿中的更强结论。** 给定 $B>0$，稿件构造一条初始光滑、没有自交的闭曲线，使初始曲线与后来曲线沿同一方向的间隔大于初始总长度的 $B$ 倍。每个 $B$ 都可以换一条初始曲线。自由流还可以指定初始长度。适当缩放后，给定有界区间内的所有非负长度惩罚系数可以共用初始曲线、分隔线和观察时刻。允许以后的曲线有自交。[长度惩罚问题单独说明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/PenalizedMigration/Research/Simple)
 
-**验证范围。** 这是供审查的解析研究稿。Lean 已验证第 6 节的三阶公式及最优分配、第 8 节的平稳波及多项线性结论。第 2 节的折返点线性估计已有[独立证明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density)。第 7 节使用的[曲率和距离定理](../Stress/README.zh.md)已从光滑闭曲线的速度方程证明。它们只用初始曲线上的带权积分，就能在满足判据时排除两端的急弯碰到指定位置。给定满足相位方程的光滑正则周期曲线，现已构造[两条精确法向轨道](../ExactRelease/README.zh.md)。[单胞松弛定理](../AutomaticExit/README.zh.md)已经取消了切换判据中的微观假设。已构造[收缩的简单相位轨迹和接续的普通流](../ActualReference/README.zh.md)。还需证明在某个正时间，接续的普通流整条严格越过收缩极限点所在的水平线。早先通过具体轨道得到的零转数例子与这里的构造相互独立。
+**自由流主定理已在 Lean 中证明。** [证明导读](../EmbeddedMigration/README.zh.md) · [主定理 embedded_gap](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) · [复核记录](../EmbeddedMigration/verification.json)
+
+证明从[收缩相位与普通流的接续](../ActualReference/README.zh.md)出发，用[加权局部比较](../DiskComparison/README.zh.md)和[实际初始积分界](../InitialOutline/README.zh.md)证明整条曲线严格越线。第 7 节的这条证明直接比较曲线与精确图解，省去了原稿中间的图延拓步骤。无自交的要求施加在初始曲线上，后续允许自交。
 
 ## 平稳波与后续步骤
 
@@ -511,6 +513,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何同时估计两个转向点附近的曲率？ | [初始曲率](../TipGeometry/README.zh.md) |
 | 怎样在原稿的观察时间上控制转向点附近的抬升项？ | [时间与抬升](../InitialScales/README.zh.md) |
 | 匹配得到的曲线是否满足两个加权积分界？ | [实际初值](../InitialOutline/README.zh.md) |
+| 如何从实际初始曲线得到整圈越线和任意间隔？ | [自由流主定理](../EmbeddedMigration/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
@@ -556,4 +559,4 @@ $$
 
 [构建步骤](README.md)列出了复核命令。此次独立编译 10 个模块，对 37 个主要结论逐一检查公理依赖，并对该命名空间的 403 项声明执行[公理审计](../../Migration/Drift/AxiomAudit.lean)。使用 Lean 标准公理，无数值证书。
 
-第 4 节的[非线性嵌入图与终点公式](../ActualChart/README.zh.md)已经构造。[原坐标的光滑性](../OriginalRegularity/README.zh.md)和[两段运动的接续](../ActualReference/README.zh.md)已经证明。第 7 节对端部和中间图形的比较尚待完成。请结合英文稿第 14 节阅读。
+第 4 节的[非线性嵌入图与终点公式](../ActualChart/README.zh.md)、[原坐标的光滑性](../OriginalRegularity/README.zh.md)和[两段运动的接续](../ActualReference/README.zh.md)构成初始数据。第 7 节的[整圈分离证明](../EmbeddedMigration/README.zh.md)给出任意大的投影间隔。

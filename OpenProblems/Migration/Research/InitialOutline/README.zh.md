@@ -23,6 +23,10 @@
 
 [`Models` 和 `Outline.ready`](../../Migration/Carrier/WeightedOval/InitialOutline.lean)将余下任务写成区间上的图比较。每个区间只需选取一个精确解，同时控制初始高度及一阶导数残差，并证明终时的正下界。导数残差带有因子 `|sin q|`，因此归一化成单位切向量的误差时不会发散。
 
+## 接续证明
+
+[初始简单曲线的自由迁移](../EmbeddedMigration/README.zh.md)构造每个区间上的精确解，得到全曲线迁移和任意投影间隔。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WeightedOval.InitialOutlineAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1597 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WeightedOval/InitialOutlineAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WeightedOval` 中 318 个声明，其中 248 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

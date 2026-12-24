@@ -2,7 +2,7 @@
 
 [中文导读](README.zh.md) · [Research draft](Simple.tex) · [Chinese typesetting source](Guide.zh.tex) · [Theorem list](../../Migration/Drift/Theorem.lean) · [Audit record](verification.json)
 
-The draft gives an analytic construction starting from an embedded loop with a projected gap arbitrarily large in units of initial length. Its main geometric conclusion remains under review. Lean proofs cover the cubic mechanism, stationary cells and a geometric criterion for preserving simplicity. The [distance and curvature estimates](../Stress/README.md) used in Section 7 have a separate proof from the geometric free flow equation.
+For each prescribed initial length and each finite gap, [embedded_gap](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) constructs a smooth free elastic evolution from an embedded loop above the line to a curve below it. The vertical gap exceeds the prescribed value. Only the initial loop is required to be embedded. The [proof guide](../EmbeddedMigration/README.zh.md) and [Lean audit](../EmbeddedMigration/verification.json) cover the analytic proof, including a direct weighted comparison in place of the graph continuation argument in Section 7.
 
 ## Cubic drift
 
@@ -215,7 +215,7 @@ The [uniform shift](../CubicShift/README.zh.md) satisfies n Cₙ / λ³ = m₀ /
 
 The [assembled background](../PastEmbedding/README.zh.md) is embedded at each past time. A periodic correction with slope at most e / π still leaves a separation of at least e sin q on the upper half circle.
 
-The [terminal reduction](../TerminalTarget/README.zh.md) derives the full target (4.1)–(4.2) from the correction bounds, including the sum of two separate suprema. Constructing that correction remains necessary.
+The [terminal reduction](../TerminalTarget/README.zh.md) derives the full target (4.1)–(4.2) from the correction bounds, including the sum of two separate suprema. The [nonlinear chart](../ActualChart/README.zh.md) supplies the correction.
 
 The [two-state identities](../Polarization/README.zh.md) give exact finite differences for (4.15)–(4.17). Symmetric polarization removes the inverse exponential without integrating along a segment.
 
@@ -283,4 +283,4 @@ All [spatial derivatives in the metric angle](../AngularRegularity/README.zh.md)
 
 ## Scope
 
-[A shrinking embedded phase and a matching ordinary free elastic flow](../ActualReference/README.zh.md) have been constructed on the same slice. The remaining geometric estimate is strict positive height of the entire ordinary curve at a positive time. The cap and sheet comparisons in Section 7 are still under review. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
+[A shrinking embedded phase and a matching ordinary free elastic flow](../ActualReference/README.zh.md) have been constructed on the same slice. [Disk matching](../../Migration/Carrier/WeightedOval/DiskMatching.lean) and [ordinary_at_horizon](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) give strict positive height on the whole curve at the time specified in Section 7. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
