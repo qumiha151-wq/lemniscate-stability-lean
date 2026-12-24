@@ -18,6 +18,10 @@
 
 令 $F=n^{0.74}$，取 $\chi=\min(1,\max(0,|\xi|/F-1))$。高频部分乘 $\chi$，低频部分乘 $1-\chi$。两者逐频相加恢复原权重，各自振幅都不增加。高频在 $|\xi|\le F$ 时为零，低频在 $|\xi|\ge 2F$ 时为零。过渡区不会产生频率跳跃，因而两者可以直接使用连续空间逆算子。
 
+## 接续证明
+
+[时间域的三行数据](../PhysicalData/README.zh.md)验证三行数据的时间域公式、复线性及高低频逐点重组。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SpectralData.FiveInputsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 170 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SpectralData/FiveInputsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SpectralData` 中 128 个声明，其中 67 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

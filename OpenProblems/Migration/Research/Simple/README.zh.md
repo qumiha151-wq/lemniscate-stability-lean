@@ -397,6 +397,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 高频解在真实时间上满足哪些方程和端点条件？ | [高频近似右逆的三行方程](../HighSystem/README.zh.md) |
 | 怎样将频谱的逐点估计用于反复求解与取极限？ | [连续频谱的完备空间](../FrequencySpace/README.zh.md) |
 | 怎样把五项输入分成连续的高低频数据而不放大范数？ | [五项输入与连续的频率分解](../FiveInputs/README.zh.md) |
+| 把五个频谱分别逆变换与组装后再积分，是否得到同一组数据？ | [时间域的三行数据](../PhysicalData/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
