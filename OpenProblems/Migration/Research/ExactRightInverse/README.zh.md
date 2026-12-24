@@ -16,6 +16,10 @@
 
 这里处理的是复数线性方程。实值条件、非线性修正和最终的嵌入几何结论需要各自的论证。
 
+## 接续证明
+
+[实值右逆](../RealRightInverse/README.zh.md)用一次频率反射共轭投影取得实解，不增加范数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.MovingSolver.ExactRightInverseAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 188 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/MovingSolver/ExactRightInverseAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.MovingSolver` 中 18 个声明，其中 16 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
