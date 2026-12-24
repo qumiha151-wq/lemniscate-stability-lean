@@ -8,6 +8,10 @@
 
 [`conjugate_gain`](../../Migration/Carrier/OppositeHeat/HeatGain.lean)把 `X` 分成 `X+conj X` 和 `X−conj X`，前者从左端估计，后者从右端估计，然后在同一内区间上相加。这样，`Xₜ=α(t) conj Xₓₓ+Fₓ` 在 `α≥D` 时就得到完整的一阶空间增益。估计只用该闭区间上的信息。
 
+## 接续证明
+
+[所有角向导数](../AngularRegularity/README.zh.md)证明速度和通量保留每一阶界，在任意负时间闭区间上反复使用一阶增益，得到所有角向导数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.OppositeHeat.HeatGainAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1128 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/OppositeHeat/HeatGainAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.OppositeHeat` 中 8 个声明，其中 7 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

@@ -273,6 +273,8 @@ The [actual embedded chart](../ActualChart/README.zh.md) starts with any closed 
 
 The [conjugate heat equation](../ConjugateEquation/README.zh.md) follows at finite regularity. In the reciprocal metric angle the real and imaginary parts have opposite heat operators, with a spatial primitive in the nonlinear flux.
 
+All [spatial derivatives in the metric angle](../AngularRegularity/README.zh.md) exist on the same negative-time solution. The drift is controlled by one periodic primitive, and each induction step works on an enlarged interval.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This still requires interior regularity of the constructed chart and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
