@@ -96,6 +96,7 @@
 | 相位区间的无自交判据 | [证明](Migration/Research/PhaseEmbedding/README.zh.md) · [定理](Migration/Migration/Carrier/StableEmbedding.lean) | [核验记录](Migration/Research/PhaseEmbedding/verification.json) |
 | 宏观初始长度与弯曲能量 | [证明](Migration/Research/InitialScaling/README.zh.md) · [定理](Migration/Migration/Carrier/EnergyAsymptotic.lean) | [核验记录](Migration/Research/InitialScaling/verification.json) |
 | 长度倍数与共同分隔线 | [证明](Migration/Research/GapTransfer/README.zh.md) · [定理](Migration/Migration/Carrier/HeightSeparation.lean) | [核验记录](Migration/Research/GapTransfer/verification.json) |
+| 实际迁移解的能量 | [自由流极限](Migration/Research/EnergySequence/README.zh.md) · [指定长度与转数](Migration/Research/PrescribedEnergy/README.zh.md) · [有界惩罚区间](PenalizedMigration/Research/PenaltyEnergy/README.zh.md) | 对同一组迁移解证明二次能量增长。固定正惩罚系数时，允许的初始长度上限可随振荡次数变化。 |
 | 光滑重启与精确极限 | [证明](Migration/Research/SmoothRestart/README.zh.md) · [定理](Migration/Migration/Carrier/SmoothSelection.lean) | [核验记录](Migration/Research/SmoothRestart/verification.json) |
 | 自由流的缩放与指定长度 | [证明](Migration/Research/FreeScaling/README.zh.md) · [定理](Migration/Migration/Carrier/PrescribedLength.lean) | [核验记录](Migration/Research/FreeScaling/verification.json) |
 | 简单闭曲线的切线转数 | [证明](Migration/Research/Turning/README.zh.md) · [定理](Migration/Migration/Carrier/TurningTheorem.lean) | [核验记录](Migration/Research/Turning/verification.json) |

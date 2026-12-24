@@ -24,6 +24,10 @@
 
 [`WeightedOval.exists_switch`](../../../Migration/Migration/Carrier/WeightedOval/EmbeddedMigration.lean)给出实际自由流的切换实例。[物理时间的连续依赖](../FreeToPenalty/README.zh.md)保留严格间隔，[统一缩放](../UniformPenaltyScaling/README.zh.md)再把小系数区间放大到所需范围。最后应用[有向遍历定理](../CommonSwitch/README.zh.md)。这里不需要零转数的分段轨道证书。
 
+## 初始能量
+
+[带惩罚的能量公式](../PenaltyEnergy/README.zh.md)还允许独立指定初始能量与长度之积的下限。充分小的长度范围可以随这个下限变化。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.EmbeddedPenaltyAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1775 个模块，未变动的依赖按哈希复用。[公理检查](../../PenalizedMigration/Carrier/EmbeddedPenaltyAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.AnalyticPenalty` 中 8 个声明，其中 7 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
