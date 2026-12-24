@@ -20,6 +20,10 @@
 
 这些式子只用 `c²+d²=1`，没有除以 `c`。它们对两种定向以及竖直切线都成立。后续还要控制误差的大小和随时间的积累。
 
+## 接续证明
+
+[相对高度的逐点误差界](../DefectScale/README.zh.md)分别估计两个余项，再把总误差控制在相对高度的一阶和二阶导数上。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RelativeGraph.IntrinsicErrorAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 24 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RelativeGraph/IntrinsicErrorAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RelativeGraph` 中 58 个声明，其中 39 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
