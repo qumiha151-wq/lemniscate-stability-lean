@@ -16,6 +16,10 @@
 
 [`SectionData.Regular.at_center`](../../Migration/Carrier/RelativeGraph/ClosedHeight.lean)在 `a=1` 处给出 `r²≤4∫D+∫e²r²`，其中 `e` 是截断边界允许的小量。以上是单个时间切片的结论。沿运动积分还需要验证时间微分公式并控制系数。
 
+## 接续证明
+
+[相对高度的时间估计](../TransportedHeight/README.zh.md)证明切向速度只产生周期通量，进而用时间积分控制相对高度能量。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RelativeGraph.ClosedHeightAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 28 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RelativeGraph/ClosedHeightAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RelativeGraph` 中 231 个声明，其中 147 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
