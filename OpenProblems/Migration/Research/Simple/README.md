@@ -277,6 +277,8 @@ All [spatial derivatives in the metric angle](../AngularRegularity/README.zh.md)
 
 [Joint smoothness in the original variables](../OriginalRegularity/README.zh.md) now follows for the same solution throughout the open past, including moving turns. The square of the continuous reciprocal metric is recovered by smooth division at simple horizontal stress zeros.
 
+[A local comparison for immersed free flows](../DiskComparison/README.zh.md) bounds the terminal vertical error by δ³⁷ using only initial agreement on a disk, two initial weighted integrals, a time bound and an exact shallow reference graph. The actual curve need never be presented as a graph.
+
 ## Scope
 
 [A shrinking embedded phase and a matching ordinary free elastic flow](../ActualReference/README.zh.md) have been constructed on the same slice. The remaining geometric estimate is strict positive height of the entire ordinary curve at a positive time. The cap and sheet comparisons in Section 7 are still under review. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
