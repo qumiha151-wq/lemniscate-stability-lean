@@ -265,10 +265,12 @@ The [exact moving right inverse](../ExactRightInverse/README.zh.md) cancels both
 
 The [fixed slow mass solution](../SquarePreparation/README.zh.md) for (4.11) is obtained at the actual thickness with a polylogarithmic multiple of N^(-1.10), alongside the real right inverse.
 
-The [nonlinear correction theorem](../NonlinearSolver/README.zh.md) constructs one real state satisfying all three split equations with explicit height, flux and mass inputs. Its hypotheses specify bounds and reflection symmetries for the background profiles. Verifying those hypotheses for the constructed profiles and returning to the geometric flow are separate steps.
+The [nonlinear correction theorem](../NonlinearSolver/README.zh.md) constructs one real state satisfying all three split equations with explicit height, flux and mass inputs. Its hypotheses specify bounds and reflection symmetries for the background profiles. The actual chart theorem below verifies these hypotheses.
 
 The [physical chart theorem](../PhysicalChart/README.zh.md) recovers the original equations on the closed past, including the one-sided mass derivative at zero. Under the specified profile and matching assumptions it proves embeddedness and gives the terminal error with explicit constants.
 
+The [actual embedded chart](../ActualChart/README.zh.md) starts with any closed subinterval of the first quadrant and 0 < κ ≤ 1/10000. It attains (4.1) and (4.2) for every sufficiently large even frequency and stays embedded on every past slice. The proof discharges all profile and matching assumptions.
+
 ## Scope
 
-The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
+The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This still requires interior regularity of the constructed chart and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
