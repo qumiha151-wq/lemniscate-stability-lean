@@ -7,6 +7,7 @@
 **主定理**　每个充分大的偶数都是某条旋转膨胀解的单纯拐点数。按最小正周期计数。曲线恰好两次经过中心，交角趋于直角。
 
 [结论与公式](../EvenRotations/README.zh.md) · [Lean 主定理](../../SolitonClassification/Spiral/EvenRotations.lean) · [无穷多个相似类](../InfiniteFamily/README.zh.md)
+| [文稿归一化与反射](../UnitRotations/README.zh.md) | 将构造化为单位生成元，两个旋转方向的曲线互为镜像，拐点数以及全部首项公式一并转移。 |
 
 ## Lean 证明
 
