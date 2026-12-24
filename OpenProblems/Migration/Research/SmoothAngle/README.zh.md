@@ -8,6 +8,10 @@
 
 [`angular_smooth`](../../Migration/Carrier/OppositeHeat/SmoothAngle.lean)由此得到任意 `t<0` 上的联合无穷光滑性。这里始终使用同一个解。原坐标的恢复还需要处理水平应力的零点。
 
+## 接续证明
+
+[有时间参数的光滑除法](../TransverseDivision/README.zh.md)证明一般的光滑除法引理，只要求待恢复的商连续，且分母在零点处具有非零空间导数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.OppositeHeat.SmoothAngleAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1131 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/OppositeHeat/SmoothAngleAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.OppositeHeat` 中 84 个声明，其中 70 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
