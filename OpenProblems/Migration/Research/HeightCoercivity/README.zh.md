@@ -14,6 +14,10 @@
 
 系数 `L` 留给弧长元和权重随时间的变化。这里验证的是逐点不等式及分部积分所需的代数恒等式。
 
+## 接续证明
+
+[闭曲线整圈的相对高度界](../ClosedHeight/README.zh.md)通过一维积分控制变系数项，再由整圈能量恢复观察点的高度界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RelativeGraph.HeightCoercivityAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 26 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RelativeGraph/HeightCoercivityAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RelativeGraph` 中 123 个声明，其中 86 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
