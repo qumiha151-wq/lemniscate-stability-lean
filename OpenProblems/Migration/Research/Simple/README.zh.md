@@ -478,6 +478,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样让空间微分算子的系数只依赖时间？ | [归一化度量角与输运公式](../MetricAngle/README.zh.md) |
 | 怎样在整圈上处理切向量的方向变化？ | [复切向量的导数商守恒式](../StressQuotient/README.zh.md) |
 | 怎样消去方程中随空间变化的最高阶系数？ | [两种时间方向的热方程](../ConjugateEquation/README.zh.md) |
+| 两个时间方向怎样给出同一个解的正则性？ | [共轭热方程的一阶增益](../HeatGain/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
