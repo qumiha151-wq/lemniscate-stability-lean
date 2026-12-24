@@ -422,6 +422,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 原五项空间上的高频误差是否为有界线性算子？ | [高频误差算子的范数](../HighOperator/README.zh.md) |
 | 怎样把二阶导数、通量和差商的两个频谱分量明确写出？ | [解范数的十一个分量](../SolutionCoordinates/README.zh.md) |
 | 方程、解的全部分量和两项误差能否由同一对有界线性算子给出？ | [高频近似右逆的联合定理](../HighSolutionOperator/README.zh.md) |
+## 第 3 节的低频构造与质量修正
+
+| 问题 | Lean 证明 |
+| --- | --- |
+| 怎样直接求解独立的高度方程，并保留两端的零斜率？ | [低频高度的周期求解器](../PeriodicSolver/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
