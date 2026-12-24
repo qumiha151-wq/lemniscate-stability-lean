@@ -455,6 +455,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样去掉质量变化中的时间指数分母？ | [相对质量与正性](../RelativeMass/README.zh.md) |
 | 高度、通量、质量怎样同时达到闭球定理的两个门槛？ | [五个右端项的统一界](../FiveLoads/README.zh.md) |
 | 能否为五个显式输入获得同一个实值解？ | [非线性修正方程的条件解](../NonlinearSolver/README.zh.md) |
+| 分量重组后是否确实等于原稿的三个非线性表达式？ | [三个物理右端的重组](../PhysicalLoads/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

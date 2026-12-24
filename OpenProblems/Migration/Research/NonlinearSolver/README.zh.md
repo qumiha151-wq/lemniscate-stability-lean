@@ -14,6 +14,10 @@
 
 下一步是核对过去半轴的原始方程和实际背景构造。完整的简单初始曲线结论还需正则性与几何拼接。
 
+## 接续证明
+
+[三个物理右端的重组](../PhysicalLoads/README.zh.md)对同一个解逐点核对式 (4.15) 至 (4.17)，包括转点和闭半轴端点。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.CorrectionEstimates.NonlinearSolverAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 200 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/CorrectionEstimates/NonlinearSolverAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.CorrectionEstimates` 中 409 个声明，其中 253 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
