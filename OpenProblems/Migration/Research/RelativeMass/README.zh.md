@@ -13,6 +13,10 @@
 
 这样保留了完整差分，并避免除以延拓后的 `ε`。本组验证两项的闭球界和原点消失性。背景估计、原点质量以及与物理方程逐点对应的验证另列。
 
+## 接续证明
+
+[五个右端项的统一界](../FiveLoads/README.zh.md)从明确列出的背景界推出五个分量的值界和差分界，包括脉冲局部化和带时间权的端部质量。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.CorrectionEstimates.RelativeMassAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 198 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/CorrectionEstimates/RelativeMassAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.CorrectionEstimates` 中 254 个声明，其中 143 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
