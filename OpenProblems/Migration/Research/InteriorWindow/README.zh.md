@@ -7,6 +7,10 @@
 - `near_switch` 再应用[终点估计](../TerminalTarget/README.zh.md)，保留实际修正路径及任意可用的有限阶时间导数。
 - `interior_window` 同时保留过去半轴上的正则嵌入、通量周期性以及一个高度有界的点。该结论不要求预先给出无穷光滑相位。
 
+## 接续证明
+
+[实际物理场的两阶时间导数](../InitialRegularity/README.zh.md)把背景和修正合并，在切换区间所在的图解上给出两阶时间正则性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ChartRegularity.InteriorWindowAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1122 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ChartRegularity/InteriorWindowAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.ChartRegularity` 中 103 个声明，其中 81 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
