@@ -13,6 +13,10 @@
 
 另一个关键是 `R² ≤ 4M`。沿对数参数，`M` 是 `exp(2t)` 的非负仿射函数，复用已有的仿射倒数导数估计就能控制 `R²/M`。
 
+## 接续证明
+
+[闭球上的值与差分估计](../BallCalculus/README.zh.md)为两种估计分别追踪 N 的幂次，并证明非线性运算和解分量读出的统一界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.FieldAlgebra.MovingWeightsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 196 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/FieldAlgebra/MovingWeightsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.FieldAlgebra` 中 179 个声明，其中 133 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

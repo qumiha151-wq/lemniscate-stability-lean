@@ -451,6 +451,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 非线性公式只在闭球上有界时怎样使用右逆？ | [实值场的乘积与五分量编码](../RealFields/README.zh.md) |
 | 怎样直接估计正平方根、倒数及其变化？ | [平方根与倒数](../RealCalculus/README.zh.md) |
 | 怎样保住倒数中的精确厚度尺度？ | [移动几何权重](../MovingWeights/README.zh.md) |
+| 怎样分别核对非线性项的大小与 Lipschitz 常数？ | [闭球上的值与差分估计](../BallCalculus/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
