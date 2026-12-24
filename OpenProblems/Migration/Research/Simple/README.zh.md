@@ -472,6 +472,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 问题 | Lean 证明 |
 | --- | --- |
 | 固定一个解，哪些时间导数与角度联合连续？ | [修正解的时间导数与联合连续性](../TemporalJets/README.zh.md) |
+| 能否把切换时刻移到开半轴内部？ | [实际图解的切换区间](../InteriorWindow/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

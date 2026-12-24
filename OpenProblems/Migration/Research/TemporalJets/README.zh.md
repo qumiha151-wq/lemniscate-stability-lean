@@ -6,6 +6,10 @@
 
 固定 `k` 给出有限阶结论。改变 `k` 时所选的解可以不同。
 
+## 接续证明
+
+[实际图解的切换区间](../InteriorWindow/README.zh.md)把终点的两项误差界推广到同一图解的一整个左邻域。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.ChartRegularity.TemporalJetsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 216 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/ChartRegularity/TemporalJetsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.ChartRegularity` 中 69 个声明，其中 59 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
