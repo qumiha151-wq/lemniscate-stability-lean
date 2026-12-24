@@ -21,6 +21,10 @@ $$
 
 把自由流的目标比值改成 $B|n|$ 即可补偿多重遍历。`Switch.free_degree` 允许任意正总长度。`Switch.penalty_degree` 对每个固定的有界非负系数区间，允许所有充分小的正总长度。这里没有推出固定正惩罚系数下任意初始长度都可行。
 
+## 应用
+
+[有界系数区间的迁移定理](../EmbeddedPenalty/README.zh.md)从自由流解析构造得到这里的切换条件。
+
 ## 复核
 
 在 [PenalizedMigration](../../) 运行 `lake build PenalizedMigration.Carrier.CommonSwitchAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1465 个模块，已有依赖按源码和编译对象的哈希核对后复用。[公理检查](../../PenalizedMigration/Carrier/CommonSwitchAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.NormalFlow` 中 108 个声明，其中 69 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

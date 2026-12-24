@@ -8,8 +8,8 @@
 | 如何分类所有闭合自相似解 | 有全局的唯一参数对应。任一有界能量范围只涉及有限个解析参数块。固定绕数与互素的大拐点半数时，指定高应力条件下[镜面对称形状恰有三类](SolitonClassification/Research/ThreeShapes/README.zh.md)。在固定正相对应力下界和固定绝对转数 $N\ge1$ 下，应力充分大时最短周期内的 $2M$ 个拐点给出[恰好 $M(N-1)$ 个横截双点](SolitonClassification/Research/CollisionCount/README.zh.md)，无需对称性。转角有界的闭解满足[应力间隙](SolitonClassification/Research/StressGapLaw/README.zh.md)。[转数为一的原始纯膨胀解](SolitonClassification/Research/DiameterTheorem/README.zh.md)达到最小渐近拐点比 $\sqrt{3\pi/8}$。一般高能解的清单仍不完整 | [返回条件](SolitonClassification/SolitonClassification/ArcCriterion.lean) · [双向对应](SolitonClassification/SolitonClassification/ArcAnswer.lean) · [解析分类](SolitonClassification/SolitonClassification/Moduli/Theorem.lean) |
 | 所有解是否满足四次根长度上界 | 否。任取整数转数，均有光滑全时解在每个时刻恰有六个简单拐点，且 $L(t)/(t^{1/4}\log t)\to c>0$，常数可统一选取 | [任意转数](LengthGrowth/LengthGrowth/TwoEnds/AllTurnLimits.lean) · [长度、能量与圆周极限](LengthGrowth/Research/AllTurnLimits/README.zh.md) |
 | 弧长质心能否逃向无穷远 | 能。有光滑解的质心横坐标为 $c(1+4t)^{1/4}$，两点法证明 $c>1/60$，另一项构造给出 $0.5048248661035<c<0.5048248661036$ | [解析构造](CentroidEscape/Research/Radial/README.zh.md) · [两点法](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) · [高精度界](CentroidEscape/CentroidEscape/ShortSolution.lean) |
-| 自由流能否整条越过直线 | 能。一个光滑闭浸入及其邻域内的光滑初值均可迁移 | [自由迁移](Migration/KernelReplay/Free.lean) · [高度界](Migration/KernelReplay/Chain.lean) |
-| 正长度惩罚的闭曲线能否迁移 | 能。先取同一个形状，给定任意正系数后作适当缩放 | [正惩罚迁移](PenalizedMigration/KernelReplay/Penalized.lean) |
+| 自由流能否整条越过直线 | 能。初值可无自交，同时可指定长度、方向和任意大的间隔 | [自由迁移](Migration/Research/EmbeddedMigration/README.zh.md) · [有向版本](Migration/Research/FreeMigration/README.zh.md) |
+| 正长度惩罚的闭曲线能否迁移 | 能。给定任意有界非负系数区间和间隔比，整个区间共用嵌入初值和时间 | [正惩罚迁移](PenalizedMigration/Research/EmbeddedPenalty/README.zh.md) |
 
 ## 分类的确切含义
 
@@ -37,7 +37,9 @@ $$
 
 这一步省去了对整段质心积分的数值跟踪。为证明合适的半段曲线存在，仍需在单个区间上核验多项式。独立的高精度证明使用 72 段，两条证明不预设所构造的解相同。
 
-**迁移。** 两种迁移各有独立的定理文件，共用同一条 454 段参考轨道。正惩罚版本使用连续依赖和缩放。新的[变系数平方估计](Migration/Research/AdaptiveRate/README.zh.md)把两项局部判据所需的四次方因子降至原来的 86% 以下。已核验的完整迁移证明保留原网格。重复构建迁移证明时还需恢复[固定输入分片](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/b71107ff268b22559f03efbcb6beccc03d5a1253/OpenProblems/Migration/Inputs)。
+**解析迁移。** [整圈分离](Migration/Migration/Carrier/WeightedOval/EmbeddedMigration.lean)在上下两条弧上比较同一个精确图解。[正惩罚版本](PenalizedMigration/PenalizedMigration/Carrier/EmbeddedPenalty.lean)对一个有界系数区间使用共同缩放。两个证明都不需要下述数值轨道。
+
+**零转数例子。** 这两个独立的特例共用一条 454 段参考轨道。新的[变系数平方估计](Migration/Research/AdaptiveRate/README.zh.md)把两项局部判据所需的四次方因子降至原来的 86% 以下。具体例子保留原网格。复算零转数例子时还需恢复[固定输入分片](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/b71107ff268b22559f03efbcb6beccc03d5a1253/OpenProblems/Migration/Inputs)。
 
 - [双扭线原稿与形式化的对应](../Lemniscate.lean) · [谱隙核验](LemniscateSpectrum/verification.json)
 - [长度增长核验](LengthGrowth/Research/Barrier/verification.json) · [质心两点法核验](CentroidEscape/Research/Intrinsic/verification.json) · [质心高精度核验说明](CentroidEscape/Research/Chords/README.zh.md)

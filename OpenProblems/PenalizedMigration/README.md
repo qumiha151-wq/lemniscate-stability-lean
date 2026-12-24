@@ -1,5 +1,11 @@
 # Whole-curve migration for every positive length penalty
 
+[Analytic proof for an embedded start](PenalizedMigration/Carrier/EmbeddedPenalty.lean) · [Guide](Research/EmbeddedPenalty/README.zh.md) · [Lean audit](Research/EmbeddedPenalty/verification.json)
+
+Fix a gap ratio and a finite upper bound on the penalty. One smooth embedded initial loop and one time work for all nonnegative coefficients up to this bound. The orientation can be chosen in advance. The theorem also gives a range of admissible lengths with observation time proportional to the fourth power of length.
+
+## Independent zero-turning construction
+
 [Full proof using standard Lean axioms](KernelReplay/Penalized.lean) · [Reproduction](KernelReplay/README.zh.md). The finite verification is shared with the free reference orbit. Earlier files under Native document the original evaluation method.
 
 [Open set of initial shapes](Native/PenalizedOpenVerified.lean) · [Geometric criterion and proof](Research/OpenMigration/MigrationOpen.tex) · [Verification instructions](Research/OpenMigration/README.zh.md)
@@ -14,7 +20,7 @@ The proof for every positive penalty uses one verified free trajectory. Its 454 
 
 [Equivalence theorem](PenalizedMigration/Carrier/FreeEquivalence.lean) · [Proof and scope](Research/FreeToPenalty/README.zh.md)
 
-For each fixed nonnegative gap ratio, one strict example with an embedded start for the free flow is equivalent to a common crossing for a bounded interval of nonnegative penalties. This uses [stability for every winding number](PenalizedMigration/Carrier/FreePersistence.lean). The construction of embedded free examples for arbitrarily large ratios remains to be verified.
+For each fixed nonnegative gap ratio, one strict example with an embedded start for the free flow is equivalent to a common crossing for a bounded interval of nonnegative penalties. This uses [stability for every winding number](PenalizedMigration/Carrier/FreePersistence.lean). The [embedded free examples](../Migration/Migration/Carrier/WeightedOval/EmbeddedMigration.lean) now give this hypothesis for every ratio.
 
 ## Perturb one free orbit, then rescale
 

@@ -214,7 +214,8 @@
 
 | 主题 | 资料 |
 | --- | --- |
-| 自由流与正惩罚流 | [自由流](Migration/KernelReplay/README.zh.md) · [正长度惩罚](PenalizedMigration/KernelReplay/README.zh.md) · [核对记录](Migration/KernelReplay/verification.json) |
+| 初始简单曲线的整体迁移 | [自由流](Migration/Research/EmbeddedMigration/README.zh.md) · [指定转数和长度](Migration/Research/FreeMigration/README.zh.md) · [有界长度惩罚区间](PenalizedMigration/Research/EmbeddedPenalty/README.zh.md) |
+| 零转数迁移例子 | [自由流](Migration/KernelReplay/README.zh.md) · [正长度惩罚](PenalizedMigration/KernelReplay/README.zh.md) · [核对记录](Migration/KernelReplay/verification.json) |
 | 初值邻域与缩放 | [中文导读](PenalizedMigration/Research/OpenMigration/README.zh.md) · [英文证明](PenalizedMigration/Research/OpenMigration/MigrationOpen.tex) · [自由流](Migration/KernelReplay/Free.lean) · [带长度惩罚的流](PenalizedMigration/KernelReplay/Penalized.lean) |
 | 给定时间内的位移上界 | [中文导读](Migration/Research/Stress/README.zh.md) · [八页英文短文](Migration/Research/Stress/Stress.tex) · [Lean 证明](Migration/Migration/Stress/Displacement.lean) |
 | 变系数配平方 | [迁移估计的解析简化](Migration/Research/AdaptiveRate/README.zh.md) |
