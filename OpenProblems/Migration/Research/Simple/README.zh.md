@@ -483,6 +483,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 方程中只依赖时间的未知量怎样确定？ | [转折点和周期平均](../TurnAndMean/README.zh.md) |
 | 怎样避免每提高一阶就重新选解？ | [度量角下的时空光滑性](../SmoothAngle/README.zh.md) |
 | 怎样在移动零点处约去一个平方因子？ | [有时间参数的光滑除法](../TransverseDivision/README.zh.md) |
+| 转折点处的高度和应变也光滑吗？ | [恢复原坐标的联合光滑性](../OriginalRegularity/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

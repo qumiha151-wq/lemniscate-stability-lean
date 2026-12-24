@@ -8,6 +8,10 @@
 
 这一引理适用于水平应力的零点，因为那里有非零空间斜率。
 
+## 接续证明
+
+[恢复原坐标的联合光滑性](../OriginalRegularity/README.zh.md)由水平位置和应力恢复正度量，再用局部反三角函数和逆函数定理恢复原坐标。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.TurnDivision.TransverseDivisionAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1132 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/TurnDivision/TransverseDivisionAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.TurnDivision` 中 10 个声明，其中 10 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
