@@ -271,6 +271,8 @@ The [physical chart theorem](../PhysicalChart/README.zh.md) recovers the origina
 
 The [actual embedded chart](../ActualChart/README.zh.md) starts with any closed subinterval of the first quadrant and 0 < κ ≤ 1/10000. It attains (4.1) and (4.2) for every sufficiently large even frequency and stays embedded on every past slice. The proof discharges all profile and matching assumptions.
 
+The [conjugate heat equation](../ConjugateEquation/README.zh.md) follows at finite regularity. In the reciprocal metric angle the real and imaginary parts have opposite heat operators, with a spatial primitive in the nonlinear flux.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This still requires interior regularity of the constructed chart and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
