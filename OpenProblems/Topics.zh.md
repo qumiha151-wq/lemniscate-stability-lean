@@ -85,6 +85,7 @@
 | 镜面对称性研究稿 | [研究稿](SolitonClassification/Research/HighStress/MultiplePass.md) · [中文说明](AnalyticApproach.zh.md) |
 | 旋转膨胀解研究稿 | [构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md) · [长度接近最短的范围](SolitonClassification/Research/HighStress/NearMinimumClassification.md) · [从负无穷远到正无穷远的 Lean 符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [旋转与最短长度合并稿](SolitonClassification/Research/HighStress/RotatingExpanders.tex) · [高应力三种形状合并稿](SolitonClassification/Research/HighStress/HighStressClassification.tex) |
 | 旋转膨胀解的形式化 | [主定理](SolitonClassification/Research/RotatingExpanders/README.zh.md) · [分步证明](SolitonClassification/Research/RotatingFamily/README.zh.md) · [拐点数与渐近公式](SolitonClassification/Research/EvenRotations/README.zh.md) |
+| 长度接近下界 | [核验索引](SolitonClassification/Research/LengthExcess/README.zh.md) · [对数修正](SolitonClassification/Research/HighStress/LogarithmicLength.md) · [近等号分类](SolitonClassification/Research/HighStress/NearMinimumClassification.md) |
 
 <details>
 <summary>补充资料与早期证明（38 项）</summary>
