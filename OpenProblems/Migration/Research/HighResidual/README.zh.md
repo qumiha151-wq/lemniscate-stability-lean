@@ -20,6 +20,10 @@ $$
 
 [时间域三行数据](../PhysicalData/README.zh.md)记作 $F$，高频截断后的数据记作 $F_+$。`HighError.equation` 证明高频解满足的方程右端恰为 $F_+(u)+F(v)$。误差可能含低频，因此 $v$ 保留全部输出频率。
 
+## 接续证明
+
+[高频误差算子的范数](../HighOperator/README.zh.md)证明复线性，并将逐输入界提升为统一的算子范数界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SpectralData.HighResidualAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 172 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SpectralData/HighResidualAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SpectralData` 中 215 个声明，其中 130 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

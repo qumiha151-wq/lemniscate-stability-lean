@@ -399,6 +399,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样把五项输入分成连续的高低频数据而不放大范数？ | [五项输入与连续的频率分解](../FiveInputs/README.zh.md) |
 | 把五个频谱分别逆变换与组装后再积分，是否得到同一组数据？ | [时间域的三行数据](../PhysicalData/README.zh.md) |
 | 频移造成的误差怎样重新作为五项输入，并保持范数小？ | [高频误差回到原输入空间](../HighResidual/README.zh.md) |
+| 原五项空间上的高频误差是否为有界线性算子？ | [高频误差算子的范数](../HighOperator/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
