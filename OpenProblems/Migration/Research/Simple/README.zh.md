@@ -428,6 +428,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | --- | --- |
 | 怎样直接求解独立的高度方程，并保留两端的零斜率？ | [低频高度的周期求解器](../PeriodicSolver/README.zh.md) |
 | 时变乘法多次改变频率后，怎样保留一次时间导数的界？ | [低频时间导数的单权重估计](../SlowSpectrum/README.zh.md) |
+| 时变系数如何作用在整个输入空间上？ | [保留时间矩的线性乘法](../LinearMultipliers/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 

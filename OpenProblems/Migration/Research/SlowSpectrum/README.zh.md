@@ -23,6 +23,10 @@ $$
 $$
 第二个不等式把额外权重归入已有的[频移矩](../WeightedShift/README.zh.md)。当 $k\ge2$、$J\ge k+49$、$\ell=0,1,2$ 时，时变合成保持 $X_\ell$，显式代价见 `transfer`。第一个不等式随即给出一次时间微分的 $F$ 因子。重复应用时不必重新划分频谱尾部。
 
+## 接续证明
+
+[保留时间矩的线性乘法](../LinearMultipliers/README.zh.md)证明复线性、带权上界和逆变换的乘法恒等式。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LowHeight.SlowSpectrumAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 177 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LowHeight/SlowSpectrumAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LowHeight` 中 97 个声明，其中 72 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
