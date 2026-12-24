@@ -11,6 +11,10 @@
 
 平方根对应 `r = F−r²/2`，逐点估计保证 `1+r>0`。差分只需除以 `1+(r_F+r_G)/2`。倒数对应 `r = −F−Fr`。常数项始终单独处理，避免假设时间常数有可积的 Fourier 密度。
 
+## 接续证明
+
+[移动几何权重](../MovingWeights/README.zh.md)平移对数厚度，证明实际热延拓的倒数只耗费一个 1/e，并统一控制 R²/M 等乘子。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.FieldAlgebra.RealCalculusAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 195 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/FieldAlgebra/RealCalculusAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.FieldAlgebra` 中 91 个声明，其中 66 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
