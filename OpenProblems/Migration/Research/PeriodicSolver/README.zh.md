@@ -26,6 +26,10 @@ $$
 
 这个标量求解器可以用于合成后的时间频谱，包括频移进入的全部频率。
 
+## 接续证明
+
+[低频时间导数的单权重估计](../SlowSpectrum/README.zh.md)用一个额外频率权重替代逐段尾部估计，同时证明周期高度解的联合连续性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.LowHeight.PeriodicSolverAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 176 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/LowHeight/PeriodicSolverAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.LowHeight` 中 44 个声明，其中 29 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
