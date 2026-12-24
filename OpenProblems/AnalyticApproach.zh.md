@@ -2,6 +2,8 @@
 
 [各问题进度](README.md) · [Miura 与 Wheeler 的原问题](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
+本页保留了几条早期推导。各结论的现行 Lean 入口见[核验范围](Verification.zh.md)。其中[镜面对称的三种形状](SolitonClassification/Research/ThreeShapes/README.zh.md)已证明。下文讨论的自动对称性和旋转膨胀解分类还有未核验的步骤。
+
 以下用 $s$ 表示弧长，$k$ 表示带符号曲率，$T,N$ 表示单位切向和左法向。令
 
 $$
@@ -33,9 +35,7 @@ $$
 
 这也说明在[曲率变号次数有界时](LengthGrowth/Research/FiniteSignChanges/FiniteSignChanges.md)，已有上界里的对数因子不能去掉。[斜率判据](LengthGrowth/Research/RotatingFront/ActiveSlopes.md)则表明，对曲率较大的弧段，如果零点处的归一化斜率平均值足够小，仍能得到四次根上界。
 
-**核验程度。** [英文合并稿](LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)是研究稿。[证明范围](LengthGrowth/Research/RotatingFront/Verification.md)区分了整数计算、解析证明和 Lean 验证。Lean 已检查[非线性方程组的求解步骤](LengthGrowth/LengthGrowth/ActualFlow/RotatingImplicit.lean)、[两个初始调整方向](LengthGrowth/LengthGrowth/ActualFlow/RotatingTwoModes.lean)、[端点反射与转数](LengthGrowth/LengthGrowth/ActualFlow/TurningJoin.lean)和[长度极限](LengthGrowth/LengthGrowth/ActualFlow/TwoEndGrowth.lean)。[早期的 Lean 定理](LengthGrowth/Research/RotatingFront/Matching.md)把整条旋转轮廓的存在性归结为一张有限表。每个小段只需用一次带权积分估计，权函数 $P(t)=1+4t^2$ 满足 $\int_0^t P(r)\,dr\le P(t)/2$。同一论证可以处理全部小段。无穷远处用两个实二维平面求解线性方程，再用收缩映射处理非线性项。给定表和符号条件，Lean 还能证明轮廓恰有三个简单零点，正半轴唯一的零点在 $(2.5,2.625)$ 内。
-
-原来这张表的完整验证依靠独立的整数程序和书面论证。下面的短证明已经在 Lean 中完成轮廓的构造。[转数为零的闭合光滑流](LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean)已在 Lean 中无条件构造。[三个简单零点的证明](LengthGrowth/Research/ProfileZeros/README.zh.md)只增加一对权重。[实际流的六个简单拐点](LengthGrowth/Research/SixFlow/README.zh.md)已随长度增长定理一起证明。指定任意转数的双端构造仍只核验了部分步骤。
+**核验范围。** [任意整数转数的联合定理](LengthGrowth/LengthGrowth/TwoEnds/AllTurnLimits.lean)已经同时证明光滑全时解的存在、转数、六个简单拐点和长度渐近式。[证明导读](LengthGrowth/Research/AllTurnLimits/README.zh.md)给出了所有转数共用的首项系数。下文介绍构造旋转轮廓的几种方法。
 
 **更短的轮廓证明。** [两参数射击法](LengthGrowth/Research/RotatingFront/ShortShooting.md)只需追踪到弧长 48。两列变分分别记录改变初始斜率、角速度后终点怎样移动。终点的两个偏差给出一个收缩映射，压缩因子小于 $1/5$。找到不动点后，就能接上趋向圆形的无穷长尾部。[独立有理数程序](LengthGrowth/Research/RotatingFront/short_shoot.py)只用 64 段，无需计算长程矩阵乘积或逆矩阵。
 
@@ -50,7 +50,7 @@ $$
 
 **所有有限数据都已通过 Lean 内核。** 对每组残差多项式，把系数顺序反过来与原多项式相乘，中间一项就是平方和。用这个恒等式和两次整数求值，Lean 逐段验证全部 64 组系数与 63 个接点，再由收缩映射选出正确的初值。[完整的旋转轮廓定理](LengthGrowth/LengthGrowth/ActualFlow/ShortBalanced.lean)不再带有任何输入条件，复核时也无需信赖生成数据的程序。
 
-**由轮廓直接重建曲线。** [几何证明](LengthGrowth/Research/RotatingFront/RotatingImmersion.md)只需先积分一次曲率得到单位切向量 $T$，再用 $X=(G-iF)T/(1/2-i\omega)$ 得到位置。对 $X$ 求导即得 $X'=T$。这使得曲线转动的方向、弧长因子和真实法向速度都能从位置函数算出。Lean 已证明[全时间运动定理](LengthGrowth/LengthGrowth/ActualFlow/ShortImmersion.lean)，包括非周期性、材料点的重新标记和无限区间积分平衡律。闭曲线长度反例还需把这个实线解接到随时间变长的有限区间，再证明反射闭合及长时间误差控制。
+**由轮廓直接重建曲线。** [几何证明](LengthGrowth/Research/RotatingFront/RotatingImmersion.md)只需先积分一次曲率得到单位切向量 $T$，再用 $X=(G-iF)T/(1/2-i\omega)$ 得到位置。对 $X$ 求导即得 $X'=T$。这使得曲线转动的方向、弧长因子和真实法向速度都能从位置函数算出。Lean 已证明[全时间运动定理](LengthGrowth/LengthGrowth/ActualFlow/ShortImmersion.lean)，包括非周期性、材料点的重新标记和无限区间积分平衡律。[双端闭合构造](LengthGrowth/Research/AllTurnLimits/README.zh.md)把轮廓用于随时间变长的有限区间，再反射成实际闭曲线。
 
 原来 896 段的路线独立保留。它的长程矩阵核验也能用[14 个相邻转移和 15 个对角块](LengthGrowth/Research/RotatingFront/CompactGreen.md)代替逐对检验。两种方法给出的轮廓都可用于后续构造，无须断言两次所得轮廓相同。
 
@@ -72,7 +72,7 @@ $$
 * [从弯曲能量到曲率距离](LengthGrowth/Research/BernoulliBall/Initial.md)给出 $R<0.324$。
 * 若 $R\le0.325$，取归一化时间 $d\tau=(2\pi/L)^4dt$，就有 $R(\tau)^2\le R(0)^2e^{-3\tau/2}$。这个条件本身也适用于更高能量的零转数初值。
 
-这部分用有理数运算检验固定的矩阵和傅里叶系数界，无需模拟演化。展开、误差吸收和条件性的长度推论已有 Lean 证明。[二次和三次项的估计](LengthGrowth/Research/BernoulliBall/SpectralBounds.md)及其余几何步骤尚未全部转为 Lean。完整极限结论是研究稿中的书面证明。
+[两种形状的统一定理](LengthGrowth/Bernoulli/BernoulliFlow/TwoShapes.lean)已经证明上述阈值下的光滑极限和精确长度系数。详见[核验范围与证明路线](LengthGrowth/Bernoulli/Orientation.zh.md)。
 
 ## 任意非零转数的长度界
 
@@ -130,7 +130,7 @@ $$
 - [应力很大时](SolitonClassification/Research/HighStress/SmallPitchLimits.md)，该比值趋于零。若最小应力至少是最大值的某个固定正比例，还得到[指数估计](SolitonClassification/Research/PitchLimit/README.zh.md)。Lean 证明对任意周期支撑成立，使用应力对数的周期积分处理共振项。
 - [短周期分类与拐点数下界](SolitonClassification/Research/HighStress/ShortPeriodClassification.md)区分了圆极限的短周期分支和更长的周期。一般分类还需处理应力接近零和周期不受控等情形。
 
-**验证范围。** Lean 已验证[实际曲线的椭圆或直径极限](SolitonClassification/Research/Limits/README.zh.md)、[振子的严格矩界、轴比方程和三次漂移的角度积分](SolitonClassification/Research/Oscillator/README.zh.md)。[二阶平均的六个系数及真实周期的精确积分约束](SolitonClassification/Research/SecondDrift/README.zh.md)也已在 Lean 中推导。[最小应力判据与轴比选择](SolitonClassification/Research/AxisChoice/README.zh.md)已在转角为半圈整数倍且周期或转角有界时，将圆形极限限定在双拐点支撑族。对转角允许偏离半圈整数倍的周期，Lean 已验证[二阶转角极限](SolitonClassification/Research/RotationLaw/README.zh.md)，包含圆形端点。[拐点数归一化的公式及逆向估计](SolitonClassification/Research/BoundedAngle/README.zh.md)无需预设极限椭圆。选定轴比的真实闭合族的存在性仍需验证。
+**验证范围。** Lean 已验证[实际曲线的椭圆或直径极限](SolitonClassification/Research/Limits/README.zh.md)、[振子的严格矩界、轴比方程和三次漂移的角度积分](SolitonClassification/Research/Oscillator/README.zh.md)。[二阶平均的六个系数及真实周期的精确积分约束](SolitonClassification/Research/SecondDrift/README.zh.md)也已在 Lean 中推导。[最小应力判据与轴比选择](SolitonClassification/Research/AxisChoice/README.zh.md)已在转角为半圈整数倍且周期或转角有界时，将圆形极限限定在双拐点支撑族。对转角允许偏离半圈整数倍的周期，Lean 已验证[二阶转角极限](SolitonClassification/Research/RotationLaw/README.zh.md)，包含圆形端点。[拐点数归一化的公式及逆向估计](SolitonClassification/Research/BoundedAngle/README.zh.md)无需预设极限椭圆。选定轴比的闭合族见[镜面对称的三种形状](SolitonClassification/Research/ThreeShapes/README.zh.md)。
 
 ## 固定转数与拐点数，还有多少种形状？
 
@@ -141,7 +141,7 @@ $$
 
 ### 能从方程本身推出镜面对称性吗？
 
-**在本节范围内，新的研究稿给出了肯定答案。** 预先固定任意正整数 $N$。对充分大的应力峰值 $A^2$，如果最低应力至少为 $\delta A^2$，则每条这样的原始闭合自相似解都有镜面对称性，并且只膨胀、不旋转。应力条件还可放宽到 $\min|S|>K A^{2/3}$，其中 $K$ 取决于 $N$ 且足够大。因而每个充分大且与 $N$ 互素的 $M$ 对应的全部形状恰有三种。这个结论不覆盖任意能量、零转数或者应力很低的情形。
+**研究稿提出的自动对称性结论。** 以下结论仍有证明步骤待核验。 预先固定任意正整数 $N$。对充分大的应力峰值 $A^2$，如果最低应力至少为 $\delta A^2$，则每条这样的原始闭合自相似解都有镜面对称性，并且只膨胀、不旋转。应力条件还可放宽到 $\min|S|>K A^{2/3}$，其中 $K$ 取决于 $N$ 且足够大。因而每个充分大且与 $N$ 互素的 $M$ 对应的全部形状恰有三种。这个结论不覆盖任意能量、零转数或者应力很低的情形。
 
 困难在于两条曲线可能在所有通常的幂次近似里都相同。先用[同一个实变量](SolitonClassification/Research/HighStress/MirrorDefect.md)标记从哪一段开始绕行。闭合条件剩下一个周期函数，变化量随绕行次数呈指数级缩小。只估计变化量有多小，无法判断函数有多少个零点。
 
@@ -157,13 +157,13 @@ $$
 
 用一个共同的周期估计就能判断有没有重复绕行。固定步数 $d$。若返回映射在一个凸邻域上的微分充分接近同一个 $I+B$，且 $B^2=0$，则落在这个邻域里的 $d$ 步周期只能是同一点的重复。把这个估计用于带小误差的返回，还能对齐曲线的各圈。两圈快相位相反时，最低阶近似给出相切。再计算一阶，位移差正比于切向角在两个拐点之间的变化量，这个角差恰好是 $\pm\pi$，从而可以确定交点数。
 
-[完整分类条件](SolitonClassification/Research/HighStress/ThreeShapes.md) · [自交分析](SolitonClassification/Research/HighStress/CrossingCount.md) · [合并英文稿](SolitonClassification/Research/HighStress/ThreeShapes.tex)。Lean 已证明[周期估计](SolitonClassification/SolitonClassification/ShearReturn.lean)、[由返回条件推出互素](SolitonClassification/SolitonClassification/PhaseCoprime.lean)、[半周期积分](SolitonClassification/SolitonClassification/CrossingSplit.lean)和[三次方程的扰动定理](SolitonClassification/SolitonClassification/CubicCrossing.lean)。从实际几何到这些条件还需要书面证明。[验证记录](SolitonClassification/Research/HighStress/ThreeShapesVerification.json)
+[完整分类条件](SolitonClassification/Research/HighStress/ThreeShapes.md) · [自交分析](SolitonClassification/Research/HighStress/CrossingCount.md) · [合并英文稿](SolitonClassification/Research/HighStress/ThreeShapes.tex)。Lean 已证明[周期估计](SolitonClassification/SolitonClassification/ShearReturn.lean)、[由返回条件推出互素](SolitonClassification/SolitonClassification/PhaseCoprime.lean)、[半周期积分](SolitonClassification/SolitonClassification/CrossingSplit.lean)和[三次方程的扰动定理](SolitonClassification/SolitonClassification/CubicCrossing.lean)。现在还证明了实际曲线的[周期和旋转群阶数](SolitonClassification/Research/PrimitivePeriods/README.zh.md)。[三种形状的计数](SolitonClassification/Research/ThreeShapes/README.zh.md)目前限于镜面对称的解。[验证记录](SolitonClassification/Research/HighStress/ThreeShapesVerification.json)
 
 ### 应力比趋于零时会怎样？
 
 转数有界时，一旦应力比趋于零，必有 $\min |S|=O(A^{2/3})$。确实存在转数为 1 的一族闭合膨胀曲线，缩放后的极限沿同一条线段往返。去程的极限应力为零，回程内部则不为零。其拐点数除以 $A^2$ 趋于 $\sqrt{3\pi/8}$，因此此前的拐点数渐近下界不能再提高。尚未证明这一族没有自交。
 
-[两个应力范围之间的间隔](SolitonClassification/Research/HighStress/StressGap.md) · [线段极限的构造](SolitonClassification/Research/HighStress/RadialWave.md)。两项均为解析研究稿。
+[应力间隙](SolitonClassification/Research/StressGapLaw/README.zh.md)与[直径极限的构造](SolitonClassification/Research/DiameterTheorem/README.zh.md)都已经通过 Lean 验证。
 
 ### 最低应力可以为零时仍有哪些统一结论？
 
@@ -219,7 +219,7 @@ $$
 
 [英文文稿的 LaTeX 源文件](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.tex) · [完整证明与阅读顺序](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md) · [只保留三项的椭圆积分估计](SolitonClassification/Research/BernoulliComparison/EulerConstants.md)
 
-这是书面解析证明，已对关键不等式和常数作交叉复核，尚未对整个定理完成 Lean 验证。[相位选择、半周期反号与中心拐点判据](SolitonClassification/Research/BernoulliComparison/AngleProfile.md)已从实际曲线验证。下文从容易单独使用的判据讲起，再说明怎样消去对称性假设。
+[最低非圆能级定理](SolitonClassification/SolitonClassification/Minimum/Theorem.lean)给出全部等号情形。[中文导读](SolitonClassification/Research/Minimum/README.zh.md)解释从一般分类到显式曲线的步骤。下文保留早期分情况的论证。
 
 ## 什么时候必定是圆或伯努利双扭线？
 
@@ -294,7 +294,7 @@ $$
 
 [闭合条件给出的角度估计](SolitonClassification/Research/BernoulliComparison/ReturningAngleModes.md) · [排除旋转的证明](SolitonClassification/Research/BernoulliComparison/AnalyticRotation.md) · [保留的旧计算机辅助证明](SolitonClassification/Research/CenteredShooting/CenteredRotation.md)
 
-**Lean 核验范围**　[半周期转角区间](SolitonClassification/Research/BernoulliComparison/TurnBand.md)和[回归弧的积分恒等式](SolitonClassification/Research/BernoulliComparison/RotationReturn.md)已从曲线方程推出。还验证了从指定的积分估计和傅里叶系数界得到矛盾的实数推理。对有中心拐点的情形，[从实际曲线消去旋转的定理](SolitonClassification/Research/BernoulliComparison/RotationOdd.md)还需两条谱估计。角度估计、积分比较和收缩论证尚未在 Lean 中全部接通。
+[半周期转角区间](SolitonClassification/Research/BernoulliComparison/TurnBand.md)与[回归弧的积分恒等式](SolitonClassification/Research/BernoulliComparison/RotationReturn.md)解释有中心拐点时怎样利用曲线方程。完整定理的证明入口见[前两个能级](SolitonClassification/Research/Minimum/README.zh.md)。
 
 ### 没有中心拐点时，哪些结论仍然成立？
 
@@ -311,7 +311,7 @@ $$
 
 这次将切向角写成 $\theta(t)=q(t)+m(t)$，其中 $q(t+1)=-q(t)$，$m(t+1)=m(t)$。有向面积限制了 $m'$ 的余弦分量，闭合条件限制了正弦分量。如果 $m'$ 仍不为零，那么把它的高频部分归一化后代入方程，同一个量一面要大于 $65$，另一面又小于 $63$。这迫使 $m$ 为零。
 
-[Lean 已验证这两组估计如何推出矛盾](SolitonClassification/Research/BernoulliComparison/HalfShiftScalar.md)。其中一部分输入仍需从曲线的几何与傅里叶分析中导出。
+[Lean 已验证这两组估计如何推出矛盾](SolitonClassification/Research/BernoulliComparison/HalfShiftScalar.md)。
 
 [高频部分的能量下界](SolitonClassification/Research/BernoulliComparison/HalfShiftEnergy.md) · [上界和半周期镜面对称](SolitonClassification/Research/BernoulliComparison/HalfShiftSymmetry.md)
 
@@ -323,7 +323,7 @@ $$
 
 [第二次反射的证明](SolitonClassification/Research/BernoulliComparison/OddFrequencyReflection.md) · [最低能量非圆解的唯一性](SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md)
 
-高于这个能量范围的自相似解仍未完全分类。
+更高能量下，[全局参数表](SolitonClassification/Research/Moduli/README.zh.md)给出了必要充分条件。尚未逐一列出所有形状。
 
 ## 任意初值的长度和能量
 
@@ -334,7 +334,7 @@ L(t)\le C_X(1+t)^{1/2-\beta/4},\qquad
 E(t)\le C_X(1+t)^{-\beta/(6-2\beta)} .
 $$
 
-这里 $C_X$ 可以依赖初始曲线。证明给出充分小的正指数存在，未计算最优值。特别地，弯曲能量趋于零。该结论不需要小能量、对称性或固定转数。**这是解析文稿的结论，Lean 已核验其中若干步骤。**
+这里 $C_X$ 可以依赖初始曲线。证明给出充分小的正指数存在，未计算最优值。特别地，弯曲能量趋于零。该结论不需要小能量、对称性或固定转数。
 
 仅用 $E'=-D$ 和 $|L'|^2\le 2ED$ 就可以推出平方根上界。要进一步降低指数，需要知道曲线的哪些部分正在释放能量。向量
 
@@ -346,9 +346,8 @@ $$
 
 接着在每个点选取半径 $a$，使长度为 $a$ 这一尺度上的局部加权弯曲能量乘以 $a$ 恰好等于一。用小正幂 $a^\beta$ 对能量和耗散加权，可以同时控制每个时刻的加权能量以及所有时间的加权耗散。最后在观察时间 $t$ 选取弧长尺度 $t^{1/4}$，分别估计低弯曲区域的长度与其余区域的长度，得到上述幂次。
 
-* [平均方法与能量趋零](LengthGrowth/Research/ArclengthAveraging/BendingDecayByAveraging.md)和[长度幂次估计](LengthGrowth/Research/ArclengthAveraging/PowerBound.md)给出书面证明。
-* Lean 已证明[平均半径的存在唯一性](LengthGrowth/LengthGrowth/ActualFlow/AveragingRadius.lean)、[耗散项的吸收](LengthGrowth/LengthGrowth/ActualFlow/AveragedAbsorption.lean)、[从微分估计推出长度上界](LengthGrowth/LengthGrowth/ActualFlow/AveragedFlowTransfer.lean)和[从加权能量上界推出能量衰减](LengthGrowth/LengthGrowth/ActualFlow/AveragedEnergyDecay.lean)。平均泛函的变分、其系数的局部估计与跨尺度积分仍有形式化工作。
-* [四次根上界的等价条件](LengthGrowth/Research/ArclengthAveraging/CriticalScaleDissipation.md)把原问题化成一个具体问题。沿同一条流，最大绝对曲率与弯曲能量之比是否始终有正下界？
+* [任意维的长度和能量估计](LengthGrowth/Research/Scale/README.zh.md)已经对光滑自由流完成 [Lean 证明](LengthGrowth/LengthGrowth/Scale/Intrinsic.lean)，并推出直径趋于无穷。
+* 下文的[四次根判据](LengthGrowth/Research/ArclengthAveraging/CriticalRadius.md)可以应用于某条给定的流。
 
 ### 已完全形式化的等价条件
 
@@ -358,7 +357,7 @@ $$
 \sup_{t\ge0}\int\frac{k(t,s)^2}{2}a(t,s)\,ds<\infty.
 $$
 
-这个条件只需计算各时刻的几何量。正反两个方向都已经由真实曲线的方程在 Lean 中推出。[证明](LengthGrowth/Research/ArclengthAveraging/CriticalRadius.md) · [Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/RadiusPacking.lean)。尚未证明每条流都满足这个条件。
+这个条件只需计算各时刻的几何量。正反两个方向都已经由真实曲线的方程在 Lean 中推出。[证明](LengthGrowth/Research/ArclengthAveraging/CriticalRadius.md) · [Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/RadiusPacking.lean)。本文开头的[对数增长例子](LengthGrowth/Research/AllTurnLimits/README.zh.md)表明有些流不满足这个条件。
 
 ### 为什么还不能取 $\beta=1$？
 
@@ -438,6 +437,6 @@ $$
 
 质心可以趋于无穷远，并不能直接推出整条曲线会跨过一条直线。
 
-自由流的[整体迁移正例](Migration/Research/UnforcedFlow/CertifiedMigration.md)目前仍使用计算机辅助证明。新加入的 [Lean 拼接定理](Migration/Research/UnforcedFlow/QuarterValidation.md)说明，若四个子区间的局部误差和收缩估计成立，它们控制的是同一条真实解。[实际多项式检验](Migration/Research/UnforcedFlow/QuarterPhysicalResidual.md)把首段的逐时比较化成了方程残差与非线性差值界。四个子区间的微分残差都可由[同一个有限系数和](Migration/Research/UnforcedFlow/QuarterIntegerResidual.md)控制。独立整数程序复算得到 $40.982242<48$。Lean 已核验从这个比较到逐模误差界的推导，整数卷积本身仍由外部程序完成。[首段的非线性差值估计](Migration/Research/UnforcedFlow/QuarterMomentsActual.md)现已通过分部积分化为 13 项静态比较。其中只需将一个含 1001 个空间频率的多项式平方一次，收缩因子小于 $0.556331$。这 13 项已由 [Lean 内核直接核实](Migration/Research/UnforcedFlow/QuarterKernelMoments.md)，包含 26,598 个表项及所需平方。[新的残差估计](Migration/Research/UnforcedFlow/QuarterQuadratic.md)将剩余的高次卷积化为三项平方和与一个系数总量。[四组数据的构造](Migration/Research/UnforcedFlow/QuarterWordEnergies.md)已经在 Lean 内部完成，余项的系数总量小于 42。[平方和的提取公式](Migration/Research/UnforcedFlow/FirstEnergyDigits.md)把频率为 $n$ 和 $-n$ 的系数配对，利用一次整数平方的中间数位同时读出一整行的平方和。[第一项比较](Migration/Research/UnforcedFlow/FirstVerified.md)已由 Lean 核验，得到 $\sum_{j,n}|(V^2-U)_{j,n}|^2\le 10^{-24}$，这里的 $V$ 和 $U$ 分别是斜率多项式和它的平方近似。[第二项](Migration/Research/UnforcedFlow/SecondVerified.md)和[第三项](Migration/Research/UnforcedFlow/ThirdVerified.md)也已通过 Lean。首段总宽 $2^{-43}$，包括两个端点。每个空间频率先在这整段上取残差的上确界，再对频率求和，所得结果不超过 45。对满足初始误差条件的谱数据，[末端加权误差](Migration/Migration/VerifiedLaunch.lean)严格小于 $6\times10^{-9}$。这一步只覆盖首段四个子区间。后续时间段的误差传播和迁移终点的几何分离仍需接入 Lean。
+**初始无自交的解析例子。** [自由流](Migration/Research/EmbeddedMigration/README.zh.md)可以同时指定正初始长度和任意大的迁移间隔。[整体高度比较](Migration/Research/ExactMinimum/README.zh.md)用同一个周期图解控制两段弧，求出最低高度的三阶首项。[带长度惩罚的版本](PenalizedMigration/Research/EmbeddedPenalty/README.zh.md)为整个有界非负系数区间选择共同初值和观察时刻。
 
-另有[首时刻误差](Migration/Research/UnforcedFlow/RiccatiForm/FirstLaunch.md)已由具体的初始曲线推出。整个时间区间的终点分离尚未在 Lean 中证明。[正长度惩罚下的迁移](PenalizedMigration/Research/ExplicitPenalty/README.md)单列在另一项目中。
+**零转数的例子。** [自由流](Migration/KernelReplay/README.zh.md)和[带长度惩罚的流](PenalizedMigration/KernelReplay/README.zh.md)共用分成 454 段的参考轨道。两个问题的终点分离已分别通过 Lean 核验。

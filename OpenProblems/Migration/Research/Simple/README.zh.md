@@ -1,14 +1,26 @@
 # 一段起伏怎样推动整条闭曲线
 
-[五页中文导读源码](Guide.zh.tex) · [英文解析研究稿](Simple.tex) · [Lean 定理目录](../../Migration/Drift/Theorem.lean) · [复核记录](verification.json)
+[五页中文导读源码](Guide.zh.tex) · [英文解析研究稿](Simple.tex) · [自由流核验](../EmbeddedMigration/verification.json) · [带惩罚核验](../../../PenalizedMigration/Research/EmbeddedPenalty/verification.json)
 
 Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲线做自由弹性流时，能否从一条直线的一侧整体移到另一侧。要让最后一点也越过直线，只控制重心还不够。
 
-**解析稿中的更强结论。** 给定 $B>0$，稿件构造一条初始光滑、没有自交的闭曲线，使初始曲线与后来曲线沿同一方向的间隔大于初始总长度的 $B$ 倍。每个 $B$ 都可以换一条初始曲线。自由流还可以指定初始长度。适当缩放后，给定有界区间内的所有非负长度惩罚系数可以共用初始曲线、分隔线和观察时刻。允许以后的曲线有自交。[长度惩罚问题单独说明](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/PenalizedMigration/Research/Simple)
+**给定任意正初始长度和间隔，自由流可以从无自交的初始闭曲线出发整体越线。** 带正长度惩罚时，给定有界系数区间，间隔与初始长度之比仍可以任意大。初始长度取充分小即可。两项结论都允许后来的曲线有自交。
 
-**自由流主定理已在 Lean 中证明。** [证明导读](../EmbeddedMigration/README.zh.md) · [主定理 embedded_gap](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) · [复核记录](../EmbeddedMigration/verification.json)
+| 想核对的结论 | 证明 | Lean 定理 |
+| --- | --- | --- |
+| 自由流的任意间隔与给定长度 | [主定理导读](../EmbeddedMigration/README.zh.md) | [`embedded_gap`](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) |
+| 指定任意非零转数，多重覆盖按总长度计算 | [转数与长度](../FreeMigration/README.zh.md) | [`prescribed`](../../Migration/Carrier/WeightedOval/FreeMigration.lean) |
+| 整条曲线最低高度的首项 | [第 7 节](../ExactMinimum/README.zh.md) | [`actual`](../../Migration/Carrier/MinimumHeight/ExactMinimum.lean) |
+| 自然转数为正一，初始能量与嵌入时长的极限 | [第 13 节](../NaturalFamily/README.zh.md) | [`natural_family`](../../Migration/Carrier/Orientation/NaturalFamily.lean) |
+| 有界惩罚区间上共用初值、时间和严格余量 | [正惩罚问题](../../../PenalizedMigration/Research/EmbeddedPenalty/README.zh.md) | [`crossing`](../../../PenalizedMigration/PenalizedMigration/Carrier/EmbeddedPenalty.lean) |
+| 同时指定能量长度乘积和间隔比的下限 | [充分小的长度](../../../PenalizedMigration/Research/PenaltyEnergy/README.zh.md) | [`high_family`](../../../PenalizedMigration/PenalizedMigration/Carrier/PenaltyEnergy.lean) |
 
-证明从[收缩相位与普通流的接续](../ActualReference/README.zh.md)出发，用[加权局部比较](../DiskComparison/README.zh.md)和[实际初始积分界](../InitialOutline/README.zh.md)证明整条曲线严格越线。第 7 节的这条证明直接比较曲线与精确图解，省去了原稿中间的图延拓步骤。无自交的要求施加在初始曲线上，后续允许自交。
+第 7 节从[两段运动的接续](../ActualReference/README.zh.md)出发，用[加权局部比较](../DiskComparison/README.zh.md)和[实际初始积分界](../InitialOutline/README.zh.md)证明整条曲线严格越线。一个圆盘里只需一个精确周期图解，可以同时比较朝向相反的两段弧。第 8 至 13 节再用一条实际自由流实现两次观察。
+
+## 按证明步骤查找
+
+<details>
+<summary>周期波、长时间近似与宏观方程（第 8 至 10 节）</summary>
 
 ## 平稳波与后续步骤
 
@@ -133,6 +145,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 怎样保留平移并控制精确解的位置和切向？ | [精确解的位置、平移与切向误差](../PhysicalProfile/README.zh.md) |
 | 什么时候精确解没有自交，长度怎样收敛？ | [初始简单性和长度极限](../HistoryGeometry/README.zh.md) |
 
+</details>
+
+<details>
+<summary>微观波的拉直、两次比较与光滑接续（第 11 至 12 节）</summary>
+
 ## 第 12 节的单周期分支与长时间演化
 
 | 问题 | Lean 证明 |
@@ -243,6 +260,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 只在正时间知道运动方程，如何证明初始端点光滑？ | [从右侧演化得到双侧光滑延拓](../InitialCollar/README.zh.md) |
 | 怎样避免逐项展开任意高阶时间导数？ | [方程怎样给出各阶端点导数](../SmoothTraces/README.zh.md) |
 | 有了相位轨迹后，普通参考流是否还要额外假设？ | [任意光滑闭浸入的普通参考流](../ClosedReference/README.zh.md) |
+
+</details>
+
+<details>
+<summary>周期起伏、慢热方程与切换高度（第 4、6 节）</summary>
 
 ## 第 4 节与第 6 节的两种周期图像
 
@@ -370,6 +392,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 总曲线的末端正则性如何从修正量推出？ | [四项背景至二阶的末端连续性](../ClosedTraces/README.zh.md) |
 | 普通弹性流如何恢复原角度和放大尺度？ | [从角度修正到原参数的普通弹性流](../OrdinaryPassage/README.zh.md) |
 
+</details>
+
+<details>
+<summary>折返点的线性逆、非线性修正与正则性（第 2 至 5 节）</summary>
+
 ## 第 2 节的固定空间与低频比较
 
 | 问题 | Lean 证明 |
@@ -488,6 +515,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 转折点处的高度和应变也光滑吗？ | [恢复原坐标的联合光滑性](../OriginalRegularity/README.zh.md) |
 | 能否在满足终点误差界的同一切片上接续普通弹性流？ | [收缩相位和接续普通流](../ActualReference/README.zh.md) |
 
+</details>
+
+<details open>
+<summary>相对高度、端部曲率与最低高度（第 7 节）</summary>
+
 ## 普通流的相对高度估计
 
 | 问题 | Lean 证明 |
@@ -520,6 +552,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 振荡后转数为何仍是正一，能保证多久无自交？ | [自然方向和嵌入时间](../NaturalFamily/README.zh.md) |
 | 整条曲线最低点的三阶系数能否达到？ | [最低高度的精确首项](../ExactMinimum/README.zh.md) |
 
+</details>
+
+<details>
+<summary>初始无自交、能量与几何变换（第 13 节）</summary>
+
 ## 由微观估计到闭曲线几何
 
 | 第 13 节已核验的结论 | 使用的假设 |
@@ -531,6 +568,11 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | [自由流可指定初始长度](../FreeScaling/README.zh.md) | 给定一个有严格分隔线的自由流，按四次时间缩放保留方程和迁移倍数。 |
 | [简单闭曲线的切线转数](../Turning/README.zh.md) | 任意初始正则、无自交的闭曲线。只需一阶连续可微。 |
 | [任意非零转数与指定长度](../SignedCover/README.zh.md) | 转数为 $n$ 时，输入为间隔倍数达到 $B\lvert n\rvert$ 的嵌入自由流例子。 |
+
+</details>
+
+<details>
+<summary>三阶恒等式与最优分配（第 6 节）</summary>
 
 ## 为什么会保留一半
 
@@ -562,6 +604,8 @@ $$
 | 频率筛选、时间积分、最优相位与具体系数 | [Resonance](../../Migration/Drift/Resonance.lean) · [Spectrum](../../Migration/Drift/Spectrum.lean) |
 | 唯一最优分配及给定误差界后的正余量 | [Redistribution](../../Migration/Drift/Redistribution.lean) |
 
-[构建步骤](README.md)列出了复核命令。此次独立编译 10 个模块，对 37 个主要结论逐一检查公理依赖，并对该命名空间的 403 项声明执行[公理审计](../../Migration/Drift/AxiomAudit.lean)。使用 Lean 标准公理，无数值证书。
+[三阶定理目录](../../Migration/Drift/Theorem.lean) · [三阶部分的构建步骤](README.md) · [核验记录](verification.json)
 
-第 4 节的[非线性嵌入图与终点公式](../ActualChart/README.zh.md)、[原坐标的光滑性](../OriginalRegularity/README.zh.md)和[两段运动的接续](../ActualReference/README.zh.md)构成初始数据。第 7 节的[整圈分离证明](../EmbeddedMigration/README.zh.md)给出任意大的投影间隔。
+三阶部分独立编译了 10 个模块，逐一检查 37 个主要结论的公理依赖，并对该命名空间的 403 项声明执行[公理审计](../../Migration/Drift/AxiomAudit.lean)。各阶段的核验记录分开保存。
+
+</details>

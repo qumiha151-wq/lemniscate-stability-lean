@@ -216,6 +216,7 @@
 | --- | --- |
 | 初始简单曲线的整体迁移 | [自由流](Migration/Research/EmbeddedMigration/README.zh.md) · [指定转数和长度](Migration/Research/FreeMigration/README.zh.md) · [有界长度惩罚区间](PenalizedMigration/Research/EmbeddedPenalty/README.zh.md) |
 | 能量与迁移间隔 | [二次增长系数](Migration/Research/EnergySequence/README.zh.md) · [固定长度的自由流](Migration/Research/PrescribedEnergy/README.zh.md) · [带惩罚的短曲线](PenalizedMigration/Research/PenaltyEnergy/README.zh.md) |
+| 两个尺度的极限 | [整圈最低高度的首项](Migration/Research/ExactMinimum/README.zh.md) · [自然方向、观察时刻与嵌入时间](Migration/Research/NaturalFamily/README.zh.md) |
 | 零转数迁移例子 | [自由流](Migration/KernelReplay/README.zh.md) · [正长度惩罚](PenalizedMigration/KernelReplay/README.zh.md) · [核对记录](Migration/KernelReplay/verification.json) |
 | 初值邻域与缩放 | [中文导读](PenalizedMigration/Research/OpenMigration/README.zh.md) · [英文证明](PenalizedMigration/Research/OpenMigration/MigrationOpen.tex) · [自由流](Migration/KernelReplay/Free.lean) · [带长度惩罚的流](PenalizedMigration/KernelReplay/Penalized.lean) |
 | 给定时间内的位移上界 | [中文导读](Migration/Research/Stress/README.zh.md) · [八页英文短文](Migration/Research/Stress/Stress.tex) · [Lean 证明](Migration/Migration/Stress/Displacement.lean) |

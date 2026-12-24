@@ -1,8 +1,20 @@
 # Analytic migration from an embedded loop
 
-[中文导读](README.zh.md) · [Research draft](Simple.tex) · [Chinese typesetting source](Guide.zh.tex) · [Theorem list](../../Migration/Drift/Theorem.lean) · [Audit record](verification.json)
+[中文导读](README.zh.md) · [Research draft](Simple.tex) · [Chinese typesetting source](Guide.zh.tex) · [Free-flow audit](../EmbeddedMigration/verification.json) · [Penalty audit](../../../PenalizedMigration/Research/EmbeddedPenalty/verification.json)
 
-For each prescribed initial length and each finite gap, [embedded_gap](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) constructs a smooth free elastic evolution from an embedded loop above the line to a curve below it. The vertical gap exceeds the prescribed value. Only the initial loop is required to be embedded. The [proof guide](../EmbeddedMigration/README.zh.md) and [Lean audit](../EmbeddedMigration/verification.json) cover the analytic proof, including a direct weighted comparison in place of the graph continuation argument in Section 7.
+For each prescribed initial length and each finite gap, [embedded_gap](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) constructs a smooth free elastic evolution from an embedded loop above the line to a curve below it. The vertical gap exceeds the prescribed value. Only the initial loop is required to be embedded. The [proof guide](../EmbeddedMigration/README.zh.md) and [Lean audit](../EmbeddedMigration/verification.json) cover the analytic proof, including a direct weighted comparison in Section 7.
+
+| Question | Lean statement |
+| --- | --- |
+| Can one prescribe nonzero signed turning and total length? | [§prescribed§](../../Migration/Carrier/WeightedOval/FreeMigration.lean) |
+| How high is the lowest point of the ordinary loop? | [§uniform§ and §actual§](../../Migration/Carrier/MinimumHeight/ExactMinimum.lean) |
+| How long does the realized flow stay embedded? | [§natural_family§](../../Migration/Carrier/Orientation/NaturalFamily.lean) gives a guaranteed interval and its asymptotic length. |
+| Which coefficients share the same initial curve and time? | [§crossing§](../../../PenalizedMigration/PenalizedMigration/Carrier/EmbeddedPenalty.lean) covers every bounded interval of nonnegative coefficients. [§high_family§](../../../PenalizedMigration/PenalizedMigration/Carrier/PenaltyEnergy.lean) also prescribes a lower bound for the energy-length product. |
+
+## Proof details
+
+<details>
+<summary>Cubic drift and its audit</summary>
 
 ## Cubic drift
 
@@ -24,6 +36,11 @@ lake build Migration.Drift.AxiomAudit
 The [source checker](verify_sources.py) checks hashes, direct project imports, the reachable file set and build configuration. The Lake command checks the proofs. The recorded run built the ten project modules in a fresh object directory with the mathlib cache. It reported no errors or warnings. All 37 selected declarations have standard axiom reports. [AxiomAudit](../../Migration/Drift/AxiomAudit.lean) checks all 403 declarations in the namespace against `propext`, `Classical.choice` and `Quot.sound`.
 
 Typeset the paper and the five-page guide with XeLaTeX, twice on each file. The guide uses Fandol fonts.
+
+</details>
+
+<details>
+<summary>Stationary cells, the long interval and the two comparisons</summary>
 
 ## The stationary cell in Section 8
 
@@ -174,6 +191,11 @@ The [automatic cell exit](../AutomaticExit/README.zh.md) holds for every smooth 
 [A reference flow from every smooth immersed loop](../ClosedReference/README.zh.md) proves the physical normal law at time zero and supplies a single smooth benchmark for all positive horizons. Given a shrinking history, the geometric step left for this flow is to establish strict separation from the shrinking point.
 
 
+</details>
+
+<details>
+<summary>Periodic graphs, the matched phase and the whole-curve estimate</summary>
+
 ## The two periodic problems in Sections 4 and 6
 
 The [periodic graph solution](../PeriodicGraph/README.zh.md) verifies both the divergence equation (6.2) and the elastic normal law for small signed amplitudes, using an analytic equation for the rescaled forcing.
@@ -291,7 +313,9 @@ The [initial energy calculation](../EnergySequence/README.zh.md) holds for the a
 
 [The natural orientation and duration theorem](../NaturalFamily/README.zh.md) proves turning number +1 before any reversal. For these same solutions, the guaranteed initial interval of embedding and the leading correction to the observation time have the same inverse-square scale.
 
-[The exact minimum height](../ExactMinimum/README.zh.md) strengthens (7.8) to a two-sided estimate. A local length bound in the reverse direction supplies a terminal point close to the constant reference graph.
+[The exact minimum height](../ExactMinimum/README.zh.md) gives the two-sided estimate (7.8). A local length bound in the reverse direction supplies a terminal point close to the constant reference graph.
+
+</details>
 
 ## Scope
 

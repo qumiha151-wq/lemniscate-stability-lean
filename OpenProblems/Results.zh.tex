@@ -26,7 +26,7 @@
 \newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
 \newcommand{\note}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
 \newcommand{\ds}{\,\mathrm ds}
-\newcommand{\entry}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/bf89957bfb1ecb47e1bd17636ab97ea1ca7898a9/#1}{\mbox{\textcolor{teal}{\sffamily #2}}}}
+\newcommand{\entry}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/#1}{\mbox{\textcolor{teal}{\sffamily #2}}}}
 \newcommand{\itemlink}[2]{\entry{OpenProblems/#1}{#2}}
 \newcommand{\sol}[2]{\itemlink{SolitonClassification/SolitonClassification/#1.lean}{#2}}
  
@@ -45,24 +45,22 @@
 
 \note{闭合自相似解分类}已有覆盖全部能量的唯一参数对应。固定能量后，各类数据只需有限个参数块，每块至多三个自由参数。具体高能形状的清单尚未确定。详见下页。\sol{Moduli/Theorem}{解析分类}
 
-\note{长度能否超过四次根量级}能。存在一条光滑全时解，使得
+\note{长度能否超过四次根量级}能。任取整数转数，均有恰含六个简单拐点的光滑全时解，满足
 \[
            \frac{L(t)}{t^{1/4}\log t}\longrightarrow c>0 .
 \]
-因此 $L(t)/t^{1/4}$ 趋于正无穷。\itemlink{LengthGrowth/Research/Barrier/README.zh.md}{单区间剖面}\quad\itemlink{LengthGrowth/LengthGrowth/ActualFlow/SmoothOutcome.lean}{长度反例}
+其中 $c$ 可与转数无关。\itemlink{LengthGrowth/LengthGrowth/TwoEnds/AllTurnLimits.lean}{联合定理}\quad\itemlink{LengthGrowth/Research/AllTurnLimits/README.zh.md}{六个拐点}
 
-\note{弧长质心能否逃逸}能。一条光滑全时解的质心横坐标为 $c(1+4t)^{1/4}$。只需曲线上两点的位置就能证得 $c>1/60$。另一条独立证明给出 $0.5048248661035<c<0.5048248661036$。\itemlink{CentroidEscape/CentroidEscape/Intrinsic/Solution.lean}{两点法}\quad\itemlink{CentroidEscape/CentroidEscape/ShortSolution.lean}{高精度界}
+\note{弧长质心能否逃逸}能。无穷多条互不相似的转数一初始曲线可使质心逃逸。其中一个例子的质心横坐标为 $c(1+4t)^{1/4}$。只需曲线上两点的位置就能证得 $c>1/60$。另一条独立证明给出 $0.5048248661035<c<0.5048248661036$。\itemlink{CentroidEscape/CentroidEscape/Intrinsic/Solution.lean}{两点法}\quad\itemlink{CentroidEscape/CentroidEscape/ShortSolution.lean}{高精度界}
 
-\note{自由流能否整体迁移}能。所构造曲线起初处处高于或等于 $1/100$，在某个正时刻处处低于 $-1/1000$。邻近的光滑初值也会迁移。
-\itemlink{Migration/KernelReplay/Free.lean}{纯法向解}\quad
-\itemlink{Migration/KernelReplay/Chain.lean}{高度界}
+\note{自由流能否整体迁移}能。可指定任意正初始长度和任意大间隔。初始曲线无自交，后续允许自交。还可指定任意非零转数，多重覆盖时按总长度计算。\itemlink{Migration/Migration/Carrier/WeightedOval/EmbeddedMigration.lean}{自由迁移}\quad\itemlink{Migration/Migration/Carrier/WeightedOval/FreeMigration.lean}{转数与长度}
 
-\note{带正长度惩罚能否整体迁移}能。同一个初始形状，对任意给定的正惩罚系数，适当缩小后就能迁移。两种迁移各有独立的定理入口，共用 454 段参考轨道。\itemlink{PenalizedMigration/KernelReplay/Penalized.lean}{正惩罚迁移}
+\note{带正长度惩罚能否整体迁移}能。在任意有界非负系数区间上，可以共用初始简单曲线、分隔线和观察时刻。间隔与初始长度之比可任意大。\itemlink{PenalizedMigration/PenalizedMigration/Carrier/EmbeddedPenalty.lean}{正惩罚迁移}
 
-\note{计算用在哪里}长度和质心两点法都可在一个完整区间上核验多项式误差。两种迁移仍需要分段证明。变系数配平方改进了误差界，尚未据此缩减段数。
+\note{计算用在哪里}以上迁移证明直接比较闭曲线与周期图解。另有转数为零的例子，两个问题共用一条分成 454 段核验的参考轨道。\itemlink{Migration/KernelReplay/Chain.lean}{零转数例子}
 
 \vfill{\small \entry{OpenProblems/README.md}{GitHub 项目目录}\quad
-\itemlink{Migration/KernelReplay/verification.json}{迁移核验记录}\quad\itemlink{Migration/Research/AdaptiveRate/README.zh.md}{变系数估计}}
+\itemlink{Migration/Research/EmbeddedMigration/verification.json}{自由迁移核验记录}\quad\itemlink{PenalizedMigration/Research/EmbeddedPenalty/verification.json}{正惩罚迁移核验记录}}
 \newpage
 \head{02\quad 怎样读分类定理}{哪些结论覆盖全部能量}
 

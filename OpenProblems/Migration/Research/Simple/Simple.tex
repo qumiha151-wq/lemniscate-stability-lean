@@ -113,7 +113,7 @@ proof controls the smallest final height, including both turns.
 
 \vfill
 {\color{teal}\rule{\linewidth}{.6pt}}\par
-{\small The analytic proof is presented for review. Section 14 identifies the results already checked in Lean and the steps that remain outside that verification.}\par
+{\small The free and length-penalized existence theorems have separate Lean proofs. Section 14 gives entry points for checking the statements and their dependencies.}\par
 \newpage
 \section*{Reading the proof}
 The theorem and an outline are in Section 1. The sign computation
@@ -169,8 +169,7 @@ be fixed for the whole interval of coefficients. We claim simplicity
 at the start and during the early oscillatory part. We make no
 simplicity claim for the final observation. All curves remain regular
 immersions. The proof is analytic and uses no computed trajectory
-or numerical sign tests. The formal verification completed so far
-covers specified parts only, as described in the last section.
+or numerical sign tests. Section 14 describes the formal results.
 
 \subsection{Context}
 
@@ -223,8 +222,8 @@ placement at the two observations.
 
 Sections 2--4 solve the auxiliary problem. Sections 5--7 control
 the subsequent ordinary motion, with all lengths temporarily
-multiplied by the wave count \(n\). Fix \(\kappa>0\) sufficiently
-small in the estimates there, put \(\lambda=n^{-\kappa}\), and
+multiplied by the wave count \(n\). Fix \(0<\kappa\le10^{-4}\),
+put \(\lambda=n^{-\kappa}\), and
 then fix a sufficiently large even \(n\). Undo that spatial scaling
 and choose the initial time so far in the past of \eqn{1.2} that the
 initial length is small compared with the positive height margin.
@@ -242,7 +241,7 @@ length penalty by common scaling.
 \toprule
 \textsf{Location}&\textsf{Use}\\ \midrule
 \eqn{6.5} and \eqn{6.7} & The two cubic changes have opposite signs and a ratio of two for every profile with nonzero cubic effect.\\[5pt]
-\eqn{7.5} and \eqn{7.8} & The ends stay above the height required for the complete loop to separate.\\[5pt]
+\eqn{7.6} and \eqn{7.8} & Comparing both arcs with one graph gives a two-sided estimate for the minimum over the entire loop.\\[5pt]
 \eqn{10.2} and \eqn{10.7} & The average stress and its variation give the auxiliary equation and its linearization.\\[5pt]
 \eqn{12.4} and \eqn{12.8} & The short wave can straighten without losing the absolute position of the long curve.\\
 \bottomrule
@@ -1005,8 +1004,7 @@ heights solve the linear heat equation in reversed time.
 
 \subsection{The target at the switch}
 
-Take a large even integer \(n\). Fix \(0<\kappa<10^{-4}\), to be
-decreased once in the ordinary-flow estimate, and put
+Take a large even integer \(n\). Fix \(0<\kappa\le10^{-4}\) and put
 \[
  \lambda=n^{-\kappa},\quad e=n^{-1}\lambda^{7/2},\quad
  D_*=n^{-0.78},\quad H=n^{0.19},\quad W=n^{0.61},\quad
@@ -2011,209 +2009,241 @@ Indeed \(|s_0|\ge c\rho\), \(D_*=o(\rho)\), and
 derivatives of order \(i\ge1\) bounded by \(C_i H/W^i\).
 The slow profile \(k\) and pulses have bounded derivatives through each fixed order because
 their support stays away from the turns. It follows that
-\(E(0)+L(0)=O(n)\). For some fixed small \(c_0>0\) the pulses vanish
-on \(B_0=\{|x|\ge(1-4c_0)n\}\), so \(E_{B_0}(0)=O(n^{0.56})\).
-On the two collars \(||x|-R|\le W/3,\ R=n-W\), the lift is constant.
-The initial energy on the collars is \(O(n^{-0.61})\) and the
-slopes there are \(O(n^{-0.585})\). Initial heights on
-\(|x|\ge R-2H\) exceed \(H/2\).
+\(E(0)+L(0)=O(n)\). We will use a local consequence of the
+pointwise bounds instead of propagating estimates on individual arcs.
 
-\subsection{Propagation from the caps}
+\subsection{Which disks still meet the loop?}
 
-Write \(\Lambda=1+\log n\) and choose \(a=c_1\Lambda^{-1/4}\)
-with \(c_1>0\) sufficiently small for \eqn{7.3}.
-For a point \(z\) with \(|z_1|\ge R,\ z_2\le H/3\), use the radial
-weight in Section~7.1. All initial points are at least \(H/6\) away.
-Outside \(B_0\) the distance is at least \(c_0 n\).
-Thus \(J(0)=0\) and
+Put \(\delta=\lambda^{1/12}\), \(a=\delta^4\), and center the
+radial weight of Section~7.1 at \(z=(z_1,z_2)\). We allow all centers
+satisfying \(a(z_2-nC_n)\le 5/2\). Uniformly over these centers,
 \[
- \frac{P(0)}a\le C a^{-4}
-       \left(\frac{n^{0.56}}{H^3}+\frac{n}{n^3}\right)
-       =O(\Lambda n^{-0.01})=o(1).
-\]
-The test \eqn{7.3} excludes every such point for the entire time interval.
-In particular the two ends stay above \(H/3\).
-
-For each of the two strips \(||x|-R|\le W/4\) separately, take
-a weight equal to one on the strip and comparable to
-\((1+a\,{\rm dist}(X,\text{strip}))^{-1}\).
-For a strip \(b_-\le x\le b_+\) use
-\[
- u=\big(1+\tau(\epsilon a(x-b_+))+
-              \tau(\epsilon a(b_--x))\big)^{-1}
-\]
-with \(\tau\) smooth, nonnegative, zero on the negative half-line
-and equal to the identity above one. A fixed small \(\epsilon>0\)
-ensures both derivative bounds since \(\tau''\) vanishes outside
-the bounded transition. On the wider collar of Section~7.2 the initial
-energy is \(O(n^{-0.61})\). The rest contributes at most
-\(C a^{-3}(n^{0.56}W^{-3}+n^{-2})=o(n^{-0.61})\).
-Using the second choice of \(Y\) in \eqn{7.3} and adding the two estimates
-gives, for the union of the target strips,
-\[
-  \sup_{0\le t\le S}E_{\rm target}(t)+
-           \int_0^S D_{\rm target}\,dt\le C n^{-0.61}.        \eqtag{7.5}
+ \begin{gathered}
+ P(0)\le\delta^{18},\qquad J(0)\le\delta^{-5},\\
+ \sup_{[0,S]}P\le2\delta^{18},\qquad
+ \sup_{[0,S]}J\le4\delta^{-5},\qquad
+ \int_0^S Z\,dt\le8\delta^{18}.                         \eqtag{7.5}
+ \end{gathered}
 \]
 
-\subsection{The number of graphs at the cuts}
-
-Cover the smaller strips \(||x|-R|\le W/5\) by intervals of
-width two. For a smooth cutoff \(\phi(x)\) equal to one on a
-unit enlargement of such an interval and supported within ten
-units of its center, \(0\le\phi\le1,\ |\phi'|\le C\sqrt{\phi}\),
-put \(l=\int\phi\,ds\). The length identity gives
+To see this, first consider \(|s_0|\ge\rho\).
+The speed is at most \(2n|s_0|\) and
 \[
- |l'|\le C\sqrt{D_{\rm target}}(\sqrt{l}+\sqrt{E_{\rm target}}).
+ |K|\le C(\lambda+H/W^2+1/(n\rho^2))\le\delta^{23/2}.
 \]
-Thus \(l=O(1)\) by \eqn{7.5} and the initial graphs. Also
+Indeed, on the support of the oscillatory term \(s_0\) stays a fixed
+distance from zero. Outside that support only the lift and the
+remainder need to be differentiated. For both \(P\) and \(J\)
+the weight is bounded by \((1+a^2(x-z_1)^2)^{-3/2}\). Its integral
+against \(n|s_0|\,dq\) is at most \(4/a\), by the two monotone
+changes of variable to \(x\).
+
+On \(|s_0|\le\rho\) the lift is constant, the pulse is absent,
+and the height above the center is at least \(U=H/2\).
+Here \(aU>2\), so this part contributes nothing to \(J\).
+The calculation for \eqn{7.4} gives
 \[
- \left|\frac{d}{dt}\int\phi T_2^2\,ds\right|
- \le C\sqrt{D_{\rm target}}(\sqrt l+\sqrt{E_{\rm target}}),
+ K^2\,\frac{ds}{dq}\le
+ \frac{C}{nD_*^2}\frac{D_*^2}{(s_0^2+D_*^2)^{3/2}} .
 \]
-since \(T_t=-F_sN\) and we integrate the \(F_s\) term by parts.
-This gives \(\int\phi T_2^2\,ds=O(\Lambda n^{-0.305})\).
-A curve of length less than one through the smaller strips would lie
-entirely in the low energy region, contradicting \(2 E L\ge1\).
-On unit arcs starting there the tangent oscillates by
-\(O(n^{-0.305})\) by Cauchy--Schwarz. Hence pointwise
-\(|T_2|=O(\Lambda n^{-0.1525})\) on the smaller strips.
-
-The number of sheets over these strips stays two. The map to \((t,x)\)
-is a proper local diffeomorphism over closed substrips with open
-margins, including the one-sided statement at the two time faces.
-At fixed \(x\) follow both sheets continuously, even if they cross.
-Writing \(v\) for either graph, with frame chosen for positive
-horizontal tangent, gives
+The second factor integrates to at most \(4\pi\). In fact for
+\(R(v)=v/\sqrt{v^2+D_*^2}\) one has
+\(R'(\sin q)\le 2+(\cos q\,R(\sin q))'\), since
+\(v^2 R'(v)\le1\) on \([-1,1]\). Use \(u^3\le(aU)^{-3}\) and
 \[
-         v_t=-\sqrt{1+v_x^2}F,\qquad K=v_{xx}(1+v_x^2)^{-3/2}.
+              \delta^{30}U^3 nD_*^2
+                  =n^{1/100-5\kappa/2}/8\longrightarrow\infty .
 \]
-On intervals of length two within four units of either cut, \eqn{7.5}
-bounds the height change by \(O(\Lambda n^{-0.305})\) in \(L^2_x\),
-the second derivative by \(O(n^{-0.305})\) in \(L^2_x\), and the
-time derivative by \(O(n^{-0.305})\) in \(L^2_{t,x}\).
-These conclusions concern all passages of the parametrized curve.
+This gives \(o(\delta^{18})\) for the cap contribution. The first
+line of \eqn{7.5} follows, and \eqn{7.3} gives the bounds for \(P,Z\).
+For \(J\) use the two signs of \(b= \pm1\) in Section~7.1.
+Integration of \(|J'|\le Z/4+4P+8a^2J\), with \(S\delta\to0\),
+gives the stated bound on \(J\), and then
+\(\sup_t|J(t)-J(0)|\le1/2\).
 
-\subsection{Comparison with an ordinary periodic graph}
+There are two consequences. If the center lies on the final image,
+the initial image meets the disk of radius \(2/a\) about it. If it
+lies on the initial image, the final image meets the same disk.
+Indeed at contact the short-period alternative of Section~7.1 is
+excluded by \eqn{7.5}, so \(J\ge1/(72a)>1/2\). In the opposite
+slice \(J>0\) implies the required intersection.
 
-On \([-R-4,R+4]\) mollify \(j\) as a function of \(x\) on each
-sheet separately, by a smooth probability density supported on
-\([-1,1]\). Call the result \(j_*\). By the bounds in Section~7.2
-its first through fourth derivatives and the error in position are
-\(O(n^{-0.585})\). Write \(Q=\arccos(x/n)\), \(s_+=\sin Q\).
-Use the trial graph on each sheet
+\subsection{One comparison on the entire closed curve}
+
+Suppose \(z\) lies on the final image. Let \(V(t,x)\) solve the
+graph equation \eqn{6.2}, with its first four spatial derivatives
+bounded by \(\delta^6\). Write the actual point as \((X,Y)\) and set
+\(r=Y-V(t,X)\). The following implication uses only \eqn{7.5}
+and the initial fit on the indicated disk.
 \[
- V(t,x)=nC_n+k(Q)/2+s_+ v_{d_1(Q)}(t/s_+^4,nQ)
-                 +H\chi((n-|x|)/W)+j_*(x).
+ \left. r^2+r_s^2\le\delta^{82}\ \right|_{t=0,\ |(X,Y)-z|\le2/a}
+  \quad\Longrightarrow\quad
+             |z_2-V(S,z_1)|\le\delta^{37}.                       \eqtag{7.6}
 \]
-Here \(v_b\) is the ordinary periodic solution just constructed.
-Extend the time-dependent part by zero off the support of \(d_1\).
-At time zero the two waves agree with both initial sheets by parity.
-The initial difference from each trial has \(H^2\) norm
-\(O(n^{-0.585})\) on each unit interval.
+In particular there is no restriction on the number or orientation
+of the arcs in the disk at any intermediate time.
 
-The free graph equation has the form
-\[
- v_t=-A(v_x)v_{xxxx}+B(v_x)v_{xx}v_{xxx}+C(v_x)v_{xx}^3,
-            \qquad A(p)=(1+p^2)^{-2}>0,                       \eqtag{7.6}
-\]
-with smooth coefficients. All first through fourth spatial derivatives
-of the trials are bounded. Within four units of either cut they are
-\(O(n^{-0.585})\), with zero time derivative. On the pulse support
-a slow differentiation costs \(1/n\), while the fast derivative is
-\(-s_+^{-1}\partial_\theta\). By scaling and reflection the fast
-evolution alone solves \eqn{7.6}. Slow derivatives of the clock give
-powers of \(t/s_+^4\) accompanied by positive time derivatives, hence
-are harmless by exponential decay. The lift vanishes on this support. The spatial derivatives of \(k(Q)\) there cost \(O(1/n)\) or less.
-Elsewhere its second through fourth derivatives are
-\(O(H/W^2)=O(n^{-1.03})\), and the slope is bounded. Consequently
-the residual in \eqn{7.6} is \(O(n^{-1/2})\) everywhere.
-
-Continue
-while both sheets are graphs and the error \(u=v-V\) on every unit
-interval has \(H^2\) norm at most one. Use the cuts with the additional
-two-unit margins outside. The preceding section already gives smallness
-in these margins. The two labels are followed in time at fixed \(x\),
-even at a crossing of the two images. As long as the tangent does not
-become vertical this continuation is unambiguous. Bounded slope suffices
-to continue because the original closed solution is smooth and regular
-on its compact slab.
-
-For \(u_t+A(v_x)u_{xxxx}=G\), on each interval \(I\) of length between
-one and two we have for any \(\varepsilon>0\)
-\[
- \int_I(|G|^2+|u_{xxx}|^2)\le
- \varepsilon\int_I |u_{xxxx}|^2 + C_\varepsilon\int_I
-                 (u^2+u_x^2+u_{xx}^2)+C n^{-1}.                 \eqtag{7.7}
-\]
-Indeed the coefficient functions are bounded and Lipschitz on the
-slope range. In addition to the linear terms and the trial residual
-we have at most \(h^2,h^3,hh'\) for \(h=u_{xx}\). On such intervals
-\[
- \|h\|_\infty\le C(\|h\|_2^{3/4}\|h''\|_2^{1/4}+\|h\|_2),
-\qquad
- \|h'\|_2\le C(\|h\|_2^{1/2}\|h''\|_2^{1/2}+\|h\|_2).
-\]
-The standard one-dimensional interpolation inequalities here require
-no boundary conditions. The powers of \(\|h''\|_2\) after squaring are
-at most \(3/2\). Young's inequality gives \eqn{7.7}. In the outer margins,
-\(\int_0^S\int |u_t|^2=O(n^{-0.61})\), and the uniform spatial \(H^2\)
-norm is \(O(\Lambda n^{-0.1525})\) by Section~7.4 and the trial bounds. From \eqn{7.7}, \eqn{7.6} and the lower bound on \(A\) we get
-\(\int_0^S\int (|u_{xxxx}|^2+|u_{xxx}|^2)=O(\Lambda^3 n^{-0.305})\) there, by absorption.
-
-Take a weight \(\omega_p(x)=\exp(-\sqrt{1+(x-p)^2})\) with \(p\in[-R,R]\).
-Multiply by a smooth cutoff equal to one on \([-R,R]\) and vanishing
-outside the outer margins. Write the resulting weight as \(w\).
-Twice integrating by parts gives
-\[
- \tfrac12\partial_t\int w u_{xx}^2
- =\int (wu_{xxxx}+2w'u_{xxx}+w''u_{xx})u_t.
-\]
-Use also \(\tfrac12\partial_t\int w u^2=\int w u u_t\).
-In the central interval \(|w'|+|w''|\le Cw\), and the leading
-term is \(-w A |u_{xxxx}|^2\). The terms in the margins have total
-absolute integral \(O(\Lambda^3 n^{-0.305})\) by the previous bounds. Partition
-\([-R,R]\) into intervals of lengths in \([1,2]\). On each such interval the weight
-has bounded ratio of maximum to minimum, and the sum of their maxima
-is bounded independently of \(R,p\). Sum \eqn{7.7} with those weights,
-use the interpolation bound for \(u_x\) with \(u,u_{xx}\), and absorb
-the fourth derivatives. We obtain
-\[
- \int w(u^2+u_{xx}^2)(t)\le
-      C\Lambda^3 n^{-0.305}+C_1\int_0^t\int w(u^2+u_{xx}^2).
-\]
-All bounds are uniform in \(p\) and up to the continuation time.
-
-Here the initial discrepancy and the time integral of the squared
-trial residual are smaller than the first term displayed. The
-constant \(C_1\) is independent of \(n,\kappa\), since only the
-uniform derivative and slope bounds, the weights and fixed
-interpolation constants enter it. Fix \(\kappa\) small enough that
-\(10 C_1\kappa<0.05\). Grönwall gives squared \(H^2\) error
-\(O(\Lambda^3 n^{-0.255})\) on every unit interval, by centering
-the weight there. Thus the \(C^1\) error is \(o(\lambda^3)\).
-This closes the continuation, since the slopes stay bounded and
-the two sheet counts in the margins were obtained independently.
-
-\subsection{Strict separation}
-
-Use \eqn{6.4} at each value
-\(b=d_1(Q)\), with \(s_+\le1\). The part of the height left in
-place cancels the leading loss pointwise,
+\tagline{A divergence identity.}
+Write \((c,d)\) for the tangent, \(p,q,l,j\) for the first four
+spatial derivatives of \(V\) evaluated at \(X\), and
+\(I=4pq^2/(1+p^2)^2\). In this calculation \(q\) is a graph
+derivative. In the pure normal gauge, direct differentiation gives
 \[
  \begin{aligned}
- k(Q)/2+s_+v_b(S/s_+^4,nQ)
- &\ge \lambda^3s_+b^3/12-\lambda^3s_+b^3/12\\
- &\quad -C\lambda^5-C\lambda e^{-S/2}.
+  f=r_s&=d-pc,\qquad g=r_{ss}=(c+pd)K-qc^2,\qquad h=r_{sss},\\
+  r_t&=-(h-A)_s+B,\qquad A=4qcdK-\tfrac32 f K^2-Ic,\\
+  B&=q(d^2-\tfrac32c^2)K^2+2lc^2dK-jc^4
+        +I_x c^2-IdK-V_t .
  \end{aligned}
 \]
-Both terms on the left vanish off the pulse support.
-The last error is \(O(\lambda^6)\), the lift is nonnegative, and
-\(|j_*|=O(\lambda^{7/2})\). Using the value of \(C_n\) together
-with the much larger lower bound \(H/3\) at the ends gives
+The cancellation at \(f=g=0\) follows from \eqn{6.2}.
+More quantitatively put \(m=128(\delta^3+2\sqrt M)\), with \(M\)
+as in \eqn{7.1}. On \(u>3/4\),
+\[
+             |A|+|B|\le m^2|f|+m|g|.
+\]
+For example \(c^2(1+p^2)-1=-(d+pc)f\) and
+\(dK-pq/(1+p^2)^2\) is controlled by substituting
+\((c+pd)K=g+qc^2\) and \(d-pc=f\).
+For the square use \((c+pd)^2+f^2=1+p^2\).
+These substitutions compare \(K^2\) to \(q^2/(1+p^2)^3\)
+using only bounded denominators, even at a vertical tangent.
+
+\tagline{Local energy.}
+Set \(\eta=(4u-3)_+\), \(w=\eta^{400}\),
+\(e=\delta^{88}\eta\), \(D=w(r^2+f^2)\) and
+\(\mathcal H=\int D\,ds\). On the support write
+\(i=w_s,\ j_*=w_{ss}\). Then
+\[
+ |i|\le\min(1,m)\sqrt w(\sqrt w+e),\qquad
+ |j_*|\le m\sqrt w(\sqrt w+e).
+\]
+For the powers near the boundary split at \(\eta^2=\delta\).
+Above this value the loss of two powers of \(\eta\) is paid by
+the factors \(a\) from differentiation. Below it use
+\(\eta^{176}\le\delta^{88}\). The normal derivative of the
+weight satisfies the same first derivative bound with \(\delta^3\)
+in place of \(m\).
+
+We give the energy calculation, since loss of control of the slope
+of the moving curve would invalidate a graph argument. The terms in
+\(\mathcal H'/2\) arising from \(r_t\) integrate to the integral of
+\[
+ \begin{aligned}
+ \mathcal B={}&-w(g^2+h^2)-ifg+
+       (i(r-2g)-j_*f)h\\
+   &+\big(w(h-f)-i(r-2g)+j_*f\big)A
+          +\big(w(r-g)-if\big)B .
+ \end{aligned}
+\]
+This follows by testing with \(wr-(wf)_s\) and integrating by parts.
+For any spatially constant \(l_0\ge0\), completing squares gives
+\[
+ \begin{aligned}
+ \mathcal B+l_0(D+|D_s|)-80m^2(wfg)_s+\tfrac14w(g^2+h^2)
+  &\le C_0(w+e^2)(r^2+f^2)\\
+  &\quad+(\tfrac12+80m^2)e^2g^2,\\
+ C_0&=256m^2+38656m^4+4l_0+8l_0^2 .
+ \end{aligned}
+\]
+Indeed the cross terms in \(\mathcal B\) cost at most
+\(\frac12 w(g^2+h^2)+256(m^2+m^4)(w+e^2)(r^2+f^2)
++80m^2(w+e^2)g^2\).
+Subtracting the displayed derivative cancels \(80m^2wg^2\).
+The two new terms contain \(ifg\) and \(wfh\), and cost at most
+\(w(g^2+h^2)/8+38400m^4(w+e^2)f^2\).
+One more use of Young's inequality treats \(l_0|D_s|\).
+The derivative integrates to zero even for large \(m\).
+
+Take \(l_0=\int 16u^2(u-1/2)_+|F|(|K|+\delta^3)\,ds\).
+This controls the weight, arclength and commutator terms since the
+integrand dominates \(|F|(|K|+\delta^3)\) on the support, and
+\(\sup D\le\int(D+|D_s|)\,ds\) whenever the support is nonempty.
+Indeed, if the loop had length below one, the weight at a point in
+the support and the derivative bound for \(u\) would give \(P\ge1/64\).
+By Cauchy--Schwarz,
+\[
+ l_0^2\le 256 Z(4P+2\delta^6 J).
+\]
+Moreover \(r^2+f^2\le H_0=\delta^{-10}\) on the support. Compare to
+an initial point in the disk, use \(|V_x|\le\delta^6\),
+\(|V_t|\le C\delta^6\), and \(|f|\le2\). Thus the contributions
+with \(e^2\) and the remaining weight derivative are bounded in
+\(\mathcal H'\) by
+\[
+ \delta^{176}\big[(16(H_0+2)J+128P)(1+C_0)+H_0 l_0\big].
+\]
+Here \(g^2\le 8K^2+2\delta^{12}\) and \(\eta^2\le16(u-1/2)_+^2\).
+By \eqn{7.1} and \eqn{7.5},
+\(m^2+m^4+l_0+l_0^2\le C(\delta+Z)\).
+Consequently for large \(n\)
+\[
+ \mathcal H'\le C(\delta+Z)(\mathcal H+\delta^{76}),\qquad
+ \mathcal H(0)\le 8\delta^{82}J(0).
+\]
+The time integral of the coefficient tends to zero, so
+\(\mathcal H(S)\le2\delta^{76}\). Applying the same one-dimensional
+pointwise estimate to \(wr^2\) at \(u=1\) yields
+\(r^2\le 8\mathcal H+16\delta^{176}H_0J\). This proves \eqn{7.6}.
+
+\subsection{Freezing the phase in each disk}
+
+Choose an initial point in the disk of radius \(2/a\). Fold its
+angle into \([0,\pi]\) by keeping the cosine, and call the result
+\(Q\). Write \(\sigma=\sin Q,\ b_1=d_1(Q)\). All initial points
+in this disk have \(|\sin q|\ge\rho\), since the raised caps are
+farther away. Let \(v_{b_1}\) be the graph of Section~6 with initial
+amplitude \(\lambda b_1\). Use the single exact solution
+\[
+ V(t,x)=nC_n+\tfrac12k(Q)+nl(Q)
+    +\sigma v_{b_1}\left(t/\sigma^4,nQ-\frac{x-n\cos Q}{\sigma}\right).
+                                                              \eqtag{7.7}
+\]
+The slope and the next three derivatives are bounded by \(\delta^6\).
+For \(\sigma\ge\delta\) this follows from
+\(C\lambda\sigma^{1-j}\) for derivative \(j\le4\). At smaller
+\(\sigma\) the graph is constant.
+
+Here are details of the initial fit. At any other folded angle
+\(q\) in the disk, \(|n\cos q-n\cos Q|\le4/a\). Concavity of
+sine on the half-period gives \(|q-Q|\le4/(an\rho)\). Taylor's
+formula gives a phase error bounded by
+\(8/(a^2 n\rho^3)\). The change of the offset \(k/2+nl\) is
+\(O((1+n\rho^2)/(an\rho))\), since \(|l'|\le C\rho^2\).
+All three bounds are \(o(\delta^{80})\). The slow factor
+\(\sin q\, d_1(q)\) is Lipschitz. In the slope the leading term is
+\(-\lambda d_1(q)\psi'(nq)\), and the remaining terms are
+\(O((n^{-1}+D_*+\rho^2)/\rho)=o(\delta^{41})\).
+The leading value and slope are unchanged by folding, by parity and
+periodicity. Finally \(|j|\le C\delta^{42}\) and
+\(|r_s|\) is at most the absolute difference of the two horizontal
+slopes. This proves the initial hypothesis of \eqn{7.6} for both
+sheets together.
+
+\subsection{The exact leading minimum}
+
+By \eqn{4.1} and \eqn{6.4}, uniformly in position,
+\[
+ \tfrac12 k(Q)+\sigma v_{b_1}(S/\sigma^4,\cdot)
+  \ge \tfrac1{12}\lambda^3\sigma b_1^3
+      -\tfrac1{12}\lambda^3\sigma b_1^3
+      -C(\lambda^5+\lambda e^{-S/2}).
+\]
+Here \(e^{-S/2}=\delta^{60}\). The lift is nonnegative. Applying
+\eqn{7.6} at every final point below \(nC_n\) gives the lower bound
+below. To get the opposite inequality, take \(Q=\arcsin\delta\).
+Here \(1-\cos Q\ge\delta^2/2>3\rho^2\), so the lift vanishes,
+and \(b_1=k(Q)=0\). The initial height is \(nC_n+O(\delta^{42})\).
+The reverse disk intersection from Section~7.3 gives a final point
+within \(2/a\) of this initial point. Center a new disk there.
+It satisfies \(a(z_2-nC_n)\le5/2\), and the chosen initial point
+still belongs to it. Thus \eqn{7.7} is the constant \(nC_n\),
+and \eqn{7.6} bounds the height of this final point on both sides.
+Writing \(m_n=\min Y_{\rm ordinary}(S)\), we have proved
 \[
  \boxed{\displaystyle
-   \min Y_{\rm ordinary}(S)\ge
-         \lambda^3(m_0/12+o(1))>0 .}                     \eqtag{7.8}
+ nC_n-5\delta^{37}\le m_n\le nC_n+\delta^{37},\qquad
+ \frac{m_n}{\lambda^3}\longrightarrow \frac{m_0}{12}>0.}   \eqtag{7.8}
 \]
 This is a minimum over the entire image. Restoring the original scale
 divides the height by \(n\) and time by \(n^4\). We now fix one
@@ -3439,39 +3469,125 @@ exponentially small. The speed is \(|Z(x/N)|+O(1/N)\). Thus
                     \int_0^{2\pi}\frac{da}{|Z(a)|}>0 .
 \]
 Partitioning into complete periods and using uniform continuity of
-\(1/|Z|\) proves this average directly. In restarting one may keep
-at least half that initial energy by continuity. This also explains
-why the small-energy obstruction does not apply.
+\(1/|Z|\) proves this average directly. Denote the limit by \(K_*\),
+the limiting length by \(L_*\), and write \(\alpha<0\) for the
+initial phase time. Since \(\langle k_0^2\rangle/2=Cb\),
+\[
+ K_*=Cb^2\int_0^{2\pi}\frac{da}{|Y_a(a,\alpha)|},\qquad
+       K_*L_*\ge Cb(2\pi)^2 .
+\]
+The second assertion is Cauchy--Schwarz. To keep both limits, choose
+the smooth restart so that the absolute changes in length and energy
+are each below \(1/(N+1)\). The energy is independent of the gauge.
+For instance, the difference between the normal work of the laws
+with unit and zero penalty, tested against the curvature vector,
+is \(\int k^2\,ds=2E\). Both work integrals are invariant under
+regular changes of label.
 
-The free-flow conclusion is invariant under common rotation,
-translation and positive scaling. In particular even at prescribed
-initial total length the possible separation has no finite upper bound.
-For the length-penalized normal speed \(-F+\gamma k\), fix \(B\)
-and first take a strict free example. The uniform comparison lemma on this fixed smooth slab gives
-a flow with the same initial data for every sufficiently small
-absolute coefficient and keeps the strict margin. For a fixed finite \(\Gamma\), choose a common \(a>0\)
-so small that all \(a^2\gamma\), \(0\le\gamma\le\Gamma\), lie
-in this interval of persistence. Solve with coefficient \(a^2\gamma\)
-and then dilate lengths by \(a\) and times by \(a^4\). The ratio and initial simplicity are
-preserved. This last argument does not prescribe the initial length
-for a fixed nonzero coefficient. The original observations are made at the same times for every coefficient. The proof leaves a common strict lower bound for the vertical gap, so the same separating line and rigid motion work throughout.
+\subsection{Orientation and the time of the observations}
 
-The phase tangent has turning number one with the chosen orientation.
-Indeed interpolate the phase height linearly to \(\sin q\). Its
-derivatives at \(0,\pi\) retain opposite nonzero signs, and elsewhere
-the horizontal derivative is nonzero. This is a regular homotopy to
-a circle. One may reverse orientation and take multiple traversals to obtain
-any nonzero turning number at the cost of initial simplicity for
-multiple traversals. For a given multiplicity first increase the
-target ratio by that factor.
+The inherited turning number is \(+1\). In the cosine coordinates
+the two sheets meet at the unique leftmost point with downward
+tangent. The chords from it lie in the right half-plane. Their
+directions have a continuous argument from \(-\pi/2\) to \(\pi/2\).
+To recover the tangent angle, consider the unit chords from \(u\)
+to \(v\) on the triangle \(0\le u\le v\le2\pi\), starting at that
+leftmost point. They extend to the diagonal by the unit tangent
+and to the opposite vertex by its negative. Lift the angle on the
+triangle. The two outer edges contribute the same increment \(\pi\)
+by chord reversal, so the diagonal contributes \(2\pi\).
+Increasing relabelings preserve this increment. On the initial
+microscopic curve divide the tangent vector by its nonzero slow
+factor. The quotient is within distance less than one of the unit
+wave tangent, whose real part is nonnegative. It misses the
+nonpositive real ray and hence has zero winding. Its argument
+contributes no further turn. The sign persists along the regular flow.
+
+Fix the ordinary observation time \(S_*>0\) before choosing \(B\).
+It is the time after undoing the scaling of Section~7. For the
+corresponding choice of \(\alpha\), put
+\[
+ D_*^{\rm time}=\frac{-\alpha}{3Cb^3},\qquad
+ r_N=\frac{D_*^{\rm time}-1/(N+1)}{N^2}.
+\]
+The phase time in physical units starts at
+\(-D_*^{\rm time}/N^2\) by the clock \(\kappa=3C/b\)
+and the dilation \(1/(Nb)\). The intervening straightening time is
+\(\tau/(Nb)^4\) for a fixed \(\tau\). The changes at the two ends
+can be made less than \(1/(2N^2(N+1))\) each. The preceding
+simplicity argument therefore applies on \([0,r_N]\) after restart.
+With \(T_N\) the elapsed time to the final observation and \(E_N\)
+the initial energy after restart, we obtain
+\[
+ N^2r_N,\ N^2(T_N-S_*)\longrightarrow D_*^{\rm time},\qquad
+ E_Nr_N\longrightarrow K_*D_*^{\rm time}.
+\]
+The interval here is guaranteed to be simple. The first time of
+self-contact, if any, may be later.
+
+\subsection{Changing the length and the penalty}
+
+Reversal and repeated traversal give any nonzero signed turning
+number \(m\). For a prescribed gap ratio start with a strictly
+larger ratio than \(|m|B\), since both length and bending energy
+are multiplied by \(|m|\) while the image is unchanged. The initial
+parametrization is embedded exactly when \(|m|=1\).
+Under homothety the product \(EL\) and the ratio \(g_v/L\) are
+unchanged. Thus, at each prescribed free initial length \(L>0\),
+the gap and the energy can simultaneously exceed arbitrary
+thresholds. The leading coefficient of \(EL/N^2\) after traversal
+is \(m^2 K_* L_*\).
+
+For the penalty law normalize a strict free example to length one.
+On this fixed smooth time interval the uniform comparison lemma
+preserves a strict common margin for all sufficiently small
+coefficients. Dilate lengths by \(L\) and time by \(L^4\), solving
+before dilation with coefficient \(\gamma L^2\). In particular
+for either simple orientation and any \(B,H_1\ge0\), one may fix
+\(d,\tau_*,\sigma_*>0\) and \(K_1>H_1\) so that for each \(L>0\)
+a single initial loop of length \(L\) and \(EL=K_1\) works for
+all \(0\le\gamma\le\Gamma\) whenever \(\Gamma L^2\le d\). The time is
+\(L^4\tau_*\) and the gap exceeds \(BL+L\sigma_*\).
+The separating line and rigid motion are common to all coefficients.
+This condition on length is sufficient. Its constant may depend on
+the chosen free example.
 
 \clearpage
 \section{Verification and references}\label{s:14}
 
-This manuscript presents an analytic argument for the main theorem.
-It is a research draft. The entire nonlinear argument has not been
-checked in a proof assistant. The following checked results are
-useful for an independent review.
+The main existence statements have proofs in Lean 4. The
+formal construction uses the closures and gauges specified in its
+definitions. The supporting lemmas sometimes differ from the
+exposition here. In particular the smooth phase used in the
+application is obtained on an interior slice with the required
+bounds. The limiting height in \eqn{7.8} refers to the ordinary
+flow at the first scale. The energy and time limits of Section~13
+refer to the realized flow at the second scale.
+
+\subsection{The main statements in Lean}
+
+In the namespace \lean{MigrationGeometry.Carrier}, the following
+declarations give starting points for an independent check.
+\begin{itemize}
+\raggedright
+\item \lean{WeightedOval.embedded\_gap} gives the free example
+at each prescribed length. \lean{WeightedOval.prescribed} handles
+general nonzero turning number.
+\item \lean{MinimumHeight.uniform} and \lean{MinimumHeight.actual}
+give the two-sided estimate and the limit for ordinary loops.
+\item \lean{Orientation.natural\_family} combines turning, initial
+simplicity, the gap and the time and energy limits on one family.
+\lean{InitialEnergy.all\_lengths} handles the energy product under
+scaling and repeated traversal.
+\item In the separate project \lean{PenalizedMigration},
+\lean{AnalyticPenalty.crossing} and \lean{AnalyticPenalty.high\_family}
+give the common initial data, observation time and strict margin.
+\end{itemize}
+The final evolution predicate requires vector equality to the pure
+normal velocity in the open time interval. In the proofs one can
+work in a tangential gauge before returning to that predicate.
+The repository includes source hashes and axiom audits with the
+individual results. The checks use the standard Lean axioms.
 
 \subsection{The linear problem}
 
@@ -3490,17 +3606,17 @@ The key declarations in the namespace
  \text{\lean{Phase.uniform\_resolvent}},\qquad
  \text{\lean{Sharp.optimal}} .
 \]
-The same development includes an abstract transfer result
-\lean{gap\_transfer} for the geometry in \sref{13}. Its hypotheses
-still have to be established for the constructed flows. The checks
-use the standard Lean axioms. They do not supply the variable
-coefficient inverse of \sref{3}, the nonlinear closed solution,
-the cap estimates, or the oscillatory realization.
+The abstract result \lean{gap\_transfer} records the geometric
+implication. In the application the joint evolution, smooth
+restart and transfer to the normal gauge supply the hypotheses.
+The construction of the shared slice is in
+\lean{MatchedFlow.matched} under \lean{MigrationGeometry.Carrier}.
 
 The earlier proof by a specific trajectory concerns an immersed
 zero-turning example. That verification is separate and is not
 an input to the construction here.
 
+\newpage
 \subsection{Cubic change and redistribution}
 
 The independent development \lean{Migration.Drift} proves
@@ -3525,12 +3641,12 @@ the two-frequency formula, and \eqn{6.10}. In the namespace
 The general law assumes the differential equations for the linear
 coefficients, periodic traces and regularity and decay bounds.
 The theorem \lean{Cell.one\_patch} takes the sheet and cap error
-estimates as input. The nonlinear expansions, construction of the
-full phase history and its realization by one geometric flow remain
-outside these checks. All checked statements above use only the
-standard Lean axioms.
+estimates as input. For the actual periodic pulse, the nonlinear
+argument supplies the estimates through the exact graph solution
+and the matched phase profile. The resulting whole-curve height
+bound is in \lean{WeightedOval.ordinary\_at\_horizon}.
 
-\newpage
+\medskip
 \subsection{Testing motion without tracking a label}
 
 The third development \lean{Migration.Stress} starts with an
@@ -3574,10 +3690,15 @@ Large normalized gaps in the draft are consistent with this
 restriction because the initial microscopic oscillations can
 carry very large energy.
 
-These checks use the standard Lean axioms. The application of
-the estimates to the particular powers of \(n\), the construction
-of the strip cutoffs and the graph comparison in Section~7
-remain analytic arguments in this manuscript.
+For the full comparison in Section~7, the namespace
+\lean{MigrationGeometry.Carrier} contains
+\lean{RelativeGraph.Probe.accuracy} for \eqn{7.6} and
+\lean{MinimumHeight.persists} for the reverse disk intersection
+under the local smallness conditions. The term with a favorable
+sign after integration by parts is checked in
+\lean{RelativeGraph.Local.balance}. The initial estimates apply
+to all sufficiently large even frequencies for every fixed
+\(0<\kappa\le10^{-4}\).
 
 \subsection{Literature}
 

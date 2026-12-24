@@ -27,7 +27,7 @@
 \newcommand{\topic}[1]{\vspace{3pt}{\large\color{sea}\sffamily\bfseries #1}\par\nobreak}
 \newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
 \newcommand{\mean}[1]{\langle #1\rangle}
-\newcommand{\repo}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/#1}{#2}}
 \newcommand{\code}[1]{{\small\ttfamily #1}}
 \begin{document}
 \color{ink}
@@ -64,7 +64,7 @@
 即使重心越过直线，闭曲线的末端也可能还留在原来的半平面。证明必须单独处理两端，并在中间两层曲线的\textbf{每个位置}得到同方向的严格余量。
 
 \vfill
-\note{这是供复核的解析研究稿。三阶位移、最优分配、折返点线性方程和自由流位移上界已通过 Lean 验证。完整非线性构造仍需逐步形式化。第 5 页列出了已验证的部分和仍需检查的步骤。}
+\note{自由流和带长度惩罚的主定理均已通过 Lean 核验。第 5 页给出两组证明入口，并解释怎样由局部比较得到整条曲线的最低高度。}
 \newpage
 \pagetitle{02\qquad 核心机制}{起伏带来的位移，为什么能留下一半}
 以下把希望移动的方向记为正。英文稿在构造时取向上为正，最后旋转整幅图，便得到第 1 页的方向。考虑一段很浅的起伏
@@ -184,38 +184,38 @@
  d^4\ge 1\,600\,000\,t\quad\text{处处成立},\qquad
  8\,000\,000\,t\int_{\Gamma_0}\frac{k^2}{d^3}\,ds\le1 ,
 \]
-那么截至时刻 \(t\)，曲线都不会经过 \(z\)。距离加倍，相同弯曲能的贡献就降到八分之一。第 7 节利用这一点单独控制两个折返点。
+那么截至时刻 \(t\)，曲线都不会经过 \(z\)。距离加倍，相同弯曲能的贡献就降到八分之一。第 7 节用带权积分控制远处两个折返点的影响。
 
 \vfill
 \note{以上三个结论都经过 Lean 检查。英文短文《How far can a closed elastic curve move?》从弧上两点的配对估计开始，给出具体常数和证明。}
 \newpage
 \pagetitle{05\qquad 核查路线}{从局部公式到一条真正的闭曲线}
-\topic{最需要独立复核的三处}
-\textbf{一、让曲线闭合，并且一直保持正则。} 英文稿第 2 至 5 节构造一条很扁的闭曲线。两端折返时，横坐标的导数为零。证明先解带有共同端点值的线性方程，再处理厚度变化和非线性余项。线性估计中出现的对数损失有匹配的下界。
+\topic{一条曲线怎样经历两个阶段}
+\textbf{先确定整圈的最低高度。} 把曲线放大 \(n\) 倍。固定 \(0<\kappa\le10^{-4}\)，令 \(\lambda=n^{-\kappa}\)，在时刻 \(10\kappa\log n\) 观察。记 \(m_n\) 为整条曲线的最低高度，\(C_n\) 为切换时的常数位移，\(m_0>0\) 为起伏强度的三阶平均值。英文稿第 7 节给出
+\[
+ nC_n-5\lambda^{37/12}\le m_n\le nC_n+\lambda^{37/12},
+ \qquad \frac{m_n}{\lambda^3}\longrightarrow\frac{m_0}{12}.
+\]
+下界保证每一点都足够高。为证明上界，在没有起伏也没有抬升的地方选一个初始点。局部长度的损失很小，因此附近必有终态点。用同一个水平图解比较圆盘中的两段弧，便能确定该点的高度。
 
-\textbf{二、控制两端和中间的全部位置。} 第 6 至 7 节用三阶恒等式决定中间部分需要的高度，并预先抬高两个弯曲最强的末端。局部弯曲能估计控制两端，带权误差估计控制两层曲线的中部。式 (7.8) 是对整条曲线最低位置的估计。
+\textbf{再把两个阶段接到同一条轨道上。} 固定足够大的 \(n\)，沿辅助曲线放置 \(N\) 个更细的周期弹性波。让 \(N\) 趋于无穷，波列先跟随辅助运动，拉直后再接上普通弹性流。两次观察用同一套坐标，因而得到的是实际间隔。
 
-\textbf{三、用同一个运动实现两个阶段。} 第 8 至 13 节沿辅助曲线放置更密的周期弹性波。证明要在很长的时间里控制波形与绝对位置，让细波在合适的时刻拉直，再衔接普通自由弹性流。这一段决定了辅助方程能否真正导出原题要求的运动。
+\topic{可以直接检查哪些定理}
+点击下表左栏可打开 GitHub 中的证明。两个迁移问题各有独立的入口。
 
-\topic{哪些结论可以直接在 GitHub 查到}
-下面链接分别通向本次研究的三组独立验证。点击条目可以查看定理和源码。
-
-\begin{tabular}{@{}p{.30\linewidth}p{.65\linewidth}@{}}
+\begin{tabular}{@{}p{.28\linewidth}p{.68\linewidth}@{}}
 \toprule
-\textbf{入口}&\textbf{Lean 已核验的内容}\\
+\textbf{Lean 入口}&\textbf{说明}\\
 \midrule
-\repo{Migration/Migration/Drift/Law.lean}{三阶位移定律} & 双时间方程、积分、衰减条件给出 \(P_3=-2Q_3\)。\\[3pt]
-\repo{Migration/Migration/Drift/Profile.lean}{任意有限波形} & 显式构造满足全部线性条件的解及其密度修正。\\[3pt]
-\repo{Migration/Migration/Drift/Spectrum.lean}{精确系数与相位} & 两个频率的通式、原例的 \(1/12\) 余量和最优相位。\\[3pt]
-\repo{Migration/Migration/Drift/Redistribution.lean}{全局分配} & 平均不变时的唯一最优解，以及在给定两端和中部误差界后的正余量。\\[3pt]
-\repo{Migration/Research/Density/README.zh.md}{折返点线性方程} & 对所有时间频率的存在性、唯一性和最优对数阶。\\[3pt]
-\repo{Migration/Migration/Stress/Displacement.lean}{位移和避碰} & 曲率峰值上界、带权能量、避碰条件和整体迁移所需时间。\\
+\repo{Migration/Migration/Drift/Law.lean}{三阶位移}& 两个线性演化的三阶系数之比为 \(-2\)。\\[3pt]
+\repo{Migration/Migration/Carrier/RelativeGraph/DiskComparison.lean}{局部高度比较}& 对照精确图解，允许实际曲线有竖直切线和自交。\\[3pt]
+\repo{Migration/Migration/Carrier/MinimumHeight/ExactMinimum.lean}{最低高度极限}& 对所有合格的普通流，得到相同的正首项。\\[3pt]
+\repo{Migration/Migration/Carrier/WeightedOval/EmbeddedMigration.lean}{自由迁移}& 任意正初始长度、任意大间隔，初始无自交。\\[3pt]
+\repo{Migration/Migration/Carrier/Orientation/NaturalFamily.lean}{能量与时间}& 转数为正一，初始弯曲能量按 \(N^2\) 增长，能保证无自交的时长与 \(N^{-2}\) 同阶。\\[3pt]
+\repo{PenalizedMigration/PenalizedMigration/Carrier/PenaltyEnergy.lean}{正长度惩罚}& 在有界系数区间内共用初值和时刻，可以同时指定间隔比与能量长度乘积的下限。\\
 \bottomrule
 \end{tabular}
 
-\topic{怎样理解验证规模}
-三阶部分有 10 个模块。对 37 个主要结论逐条检查依赖，并审计该命名空间内的 403 项声明。折返点部分另有 28 个模块，位移估计有 21 个模块。三组证明只用 Lean 标准公理。声明数包括定义和辅助结果，无法据此推算全文完成比例。
-
 \vfill
-\note{英文稿第 14 节列出验证边界。此前转数为零的具体轨道例子另有计算机辅助验证。本稿的解析构造不调用那条轨道。自由流与带长度惩罚的流在仓库内分别设有入口。}
+\note{无自交保证只覆盖初始一段时间。正惩罚下可以指定充分小的初始长度。另有转数为零的分段轨道证明，以上解析构造不依赖它。}
 \end{document}
