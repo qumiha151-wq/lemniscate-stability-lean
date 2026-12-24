@@ -257,6 +257,8 @@ The [joint high-frequency theorem](../HighSolutionOperator/README.zh.md) gives b
 
 A [single additional frequency weight](../SlowSpectrum/README.zh.md) propagates the first temporal moment through all the low-frequency multipliers.
 
+The [low height equation](../HeightEquation/README.zh.md) is verified after Fourier inversion, including both spatial derivatives and the time derivative.
+
 ## Scope
 
 The exact long-period solutions assume a smooth regular phase satisfying the phase law. The remaining macroscopic step is to construct a shrinking simple phase history whose terminal curve evolves strictly past the limiting point. This includes the nonlinear phase construction and the cap and sheet comparisons. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.
