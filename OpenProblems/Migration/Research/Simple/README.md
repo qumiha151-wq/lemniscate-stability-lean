@@ -289,6 +289,8 @@ The [initial energy calculation](../EnergySequence/README.zh.md) holds for the a
 
 [At fixed total length](../PrescribedEnergy/README.zh.md), either orientation admits simultaneous arbitrary lower bounds on initial bending energy and separation. The product of energy and length counts the square of the covering degree.
 
+[The natural orientation and duration theorem](../NaturalFamily/README.zh.md) proves turning number +1 before any reversal. For these same solutions, the guaranteed initial interval of embedding and the leading correction to the observation time have the same inverse-square scale.
+
 ## Scope
 
 [A shrinking embedded phase and a matching ordinary free elastic flow](../ActualReference/README.zh.md) have been constructed on the same slice. [Disk matching](../../Migration/Carrier/WeightedOval/DiskMatching.lean) and [ordinary_at_horizon](../../Migration/Carrier/WeightedOval/EmbeddedMigration.lean) give strict positive height on the whole curve at the time specified in Section 7. The separate linear inverse is in [Migration.Density](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/research/remaining-open-problems/OpenProblems/Migration/Research/Density). The earlier computer-assisted zero-turning example is independent of this draft.

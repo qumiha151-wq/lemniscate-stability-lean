@@ -19,6 +19,10 @@ $|n|>1$ 时初始参数曲线有重复覆盖。上式给出可实现的一列能
 
 [正惩罚的对应结果](../../../PenalizedMigration/Research/PenaltyEnergy/README.zh.md)按系数区间给出可选的初始长度范围。
 
+## 接续证明
+
+[自然方向和嵌入时间](../NaturalFamily/README.zh.md)给出自然方向和保持嵌入的时间下界，并计算实际观察时间的首项修正。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.InitialEnergy.PrescribedEnergyAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1620 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/InitialEnergy/PrescribedEnergyAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.InitialEnergy` 中 50 个声明，其中 48 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
