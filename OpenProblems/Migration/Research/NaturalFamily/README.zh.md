@@ -31,6 +31,10 @@ $$
 
 [`long_passage`](../../Migration/Carrier/Orientation/NaturalPassage.lean) 对同一条实际轨道调用完整相位区间上的弦长下界。切换后的过渡段耗时 $\tau/(Nb)^4$，随后是固定时长 $S$ 的普通演化。[`measured`](../../Migration/Carrier/Orientation/EmbeddedInterval.lean) 追踪等速换参和特征线换参，把时间截短造成的误差控制到 $o(N^{-2})$，并同时保留两个能量与长度极限。
 
+## 接续证明
+
+[最低高度的精确首项](../ExactMinimum/README.zh.md)用一段未受脉冲影响的弧得到匹配的上界。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.Orientation.NaturalFamilyAudit`。本组 5 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1624 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/Orientation/NaturalFamilyAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.Orientation` 中 66 个声明，其中 57 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
