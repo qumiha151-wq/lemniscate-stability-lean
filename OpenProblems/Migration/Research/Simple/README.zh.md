@@ -433,6 +433,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 如何处理随时间移动的奇性？ | [高度方程的固定分母](../DrivenResponse/README.zh.md) |
 | 反演后第一行方程是否精确成立？ | [高度的时空导数](../HeightEquation/README.zh.md) |
 | 质量和通量各带来多大误差？ | [低频余项的衰减](../SmallRemainders/README.zh.md) |
+| 如何把冻结的守恒律带回真实厚度？ | [参考质量与通量](../ReferenceBalance/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
