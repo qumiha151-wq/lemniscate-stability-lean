@@ -15,6 +15,10 @@ $$
 
 空间逆算子对输入线性。利用上述唯一性与[频率差恒等式](../ShiftedTime/README.zh.md)，两项修正频谱对输入线性。最后，归一化表示的唯一性把等式传回 $\mathcal D$，已有的逐输入估计直接给出算子范数界。
 
+## 接续证明
+
+[解范数的十一个分量](../SolutionCoordinates/README.zh.md)给出统一拆分公式，证明全部分量的逐频厚度导数界、反射性和复线性。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.SpectralData.HighOperatorAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 173 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/SpectralData/HighOperatorAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.SpectralData` 中 258 个声明，其中 167 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
