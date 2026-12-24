@@ -84,7 +84,7 @@
 | 闭合周期的长度与能量 | [长度下界与取等条件](SolitonClassification/Research/Period/README.zh.md) · [能量与乘积](SolitonClassification/Research/Bending/README.zh.md) · [长度差](SolitonClassification/Research/Deficit/README.zh.md) · [椭圆公式与统一上界](SolitonClassification/Research/Ellipse/README.zh.md) |
 | 镜面对称性研究稿 | [研究稿](SolitonClassification/Research/HighStress/MultiplePass.md) · [中文说明](AnalyticApproach.zh.md) |
 | 旋转膨胀解研究稿 | [构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md) · [长度接近最短的范围](SolitonClassification/Research/HighStress/NearMinimumClassification.md) · [从负无穷远到正无穷远的 Lean 符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [旋转与最短长度合并稿](SolitonClassification/Research/HighStress/RotatingExpanders.tex) · [高应力三种形状合并稿](SolitonClassification/Research/HighStress/HighStressClassification.tex) |
-| 旋转膨胀解的形式化 | [分步证明与范围](SolitonClassification/Research/RotatingFamily/README.zh.md) · [中心回返与最短周期](SolitonClassification/Research/RotatingReturn/README.zh.md) |
+| 旋转膨胀解的形式化 | [分步证明](SolitonClassification/Research/RotatingFamily/README.zh.md) · [拐点数与渐近公式](SolitonClassification/Research/EvenRotations/README.zh.md) · [无穷多个相似类](SolitonClassification/Research/InfiniteFamily/README.zh.md) |
 
 <details>
 <summary>补充资料与早期证明（38 项）</summary>
