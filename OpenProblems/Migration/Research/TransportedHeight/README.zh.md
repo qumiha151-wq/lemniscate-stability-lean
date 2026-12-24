@@ -16,6 +16,10 @@
 
 [`Moving.center`](../../Migration/Carrier/RelativeGraph/TransportedHeight.lean)在末时刻用空间导数恢复中心高度，允许时间导数仅在开区间上存在。把这一结论用于具体自由流，还需构造权重和参照图像，并估计系数与边界余量。
 
+## 接续证明
+
+[固定观察点的精确参照图像](../FrozenGraph/README.zh.md)对每个观察点固定一个相位和比例，验证所得图像满足原方程，并求出沿移动横坐标的高度与斜率导数。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.RelativeGraph.TransportedHeightAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 47 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/RelativeGraph/TransportedHeightAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.RelativeGraph` 中 267 个声明，其中 175 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
