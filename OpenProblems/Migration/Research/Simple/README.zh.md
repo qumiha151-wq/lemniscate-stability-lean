@@ -438,6 +438,7 @@ Miura 和 Wheeler 在[第 1.2 节](https://arxiv.org/abs/2404.12619)问，闭曲
 | 修正守恒律后哪些输入会发生变化？ | [真实质量平衡](../MovingBalance/README.zh.md) |
 | 三个方程能否同时落在原来的输入空间？ | [低频误差算子](../LowErrorMap/README.zh.md) |
 | 十一项输出和误差能否同时受控？ | [低频近似右逆](../LowSolutionOperator/README.zh.md) |
+| 怎样消去高低频全部误差？ | [时变方程的精确右逆](../ExactRightInverse/README.zh.md) |
 
 ## 由微观估计到闭曲线几何
 
