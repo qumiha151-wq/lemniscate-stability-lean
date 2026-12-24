@@ -23,6 +23,10 @@
 
 [`Bounds.energy` 和 `Bounds.length`](../../Migration/Carrier/WeightedOval/WeightedIntegrals.lean)取 `a=δ⁴`，证明对所有 `Im z≤0` 同时有 `P≤δ¹⁸` 和 `δ⁵J≤1`。中段利用水平投影，端部利用竖直距离，整个证明无需在积分中选择分界点。对具体初值还需验证上述逐点条件及局部参照图像的误差。
 
+## 接续证明
+
+[初始曲率](../TipGeometry/README.zh.md)从高度的一、二阶导数推出中段和端部条件，并验证实际奇频带的端点估计。
+
 ## 复核
 
 在 [Migration](../../) 运行 `lake build Migration.Carrier.WeightedOval.WeightedIntegralsAudit`。本组 2 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 1593 个模块，未变动的依赖按哈希复用。[公理检查](../../Migration/Carrier/WeightedOval/WeightedIntegralsAudit.lean)覆盖本次导入的 `MigrationGeometry.Carrier.WeightedOval` 中 74 个声明，其中 50 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
