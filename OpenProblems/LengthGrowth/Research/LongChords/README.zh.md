@@ -9,3 +9,4 @@
 | [单尺度弦长和展开角](../DevelopmentLoss/README.zh.md) | 真实流的弦长等价判据、展开角损失的两向估计和任意接缝。 |
 | [展开方程与传递算子](../TransferMinimum/README.zh.md) | 任意初角的全局解、三种有界性表述和固定接缝的精确最小值。 |
 | [相似运动的相位密度](../PhaseDensity/README.zh.md) | 从空间方程和相位演化的二次恒等式出发，用周期极值证明密度固定。 |
+| [逆相位坐标与椭圆](../HarmonicMotion/README.zh.md) | 从两个分量方程推导相位固定，构造全局参数变换并接到谐振子分类。 |
