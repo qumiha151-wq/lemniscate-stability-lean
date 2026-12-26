@@ -1,5 +1,7 @@
 # Finite-stress remainders in the sharp closed-period bounds
 
+**Lean verification.** The normalized estimates (1) are [`closed_period_remainders`](../../SolitonClassification/Remainders/ClosedPeriodBounds.lean). The three corollaries in the original units are [`physical_period_remainders`](../../SolitonClassification/Remainders/PhysicalPeriodBounds.lean). The formal proof uses a first-order correction for the rotating linear model, then pairs the two orientations before taking norms. For placement it combines the existing sharp length bound with a strict margin between the maximum travel time and the endpoint displacement. The proofs apply to any marked maximum of a closed profile. [Proof index](../Remainders/README.zh.md).
+
 Use the notation of [UniformRadius.md](UniformRadius.md) and [DiameterChains.md](DiameterChains.md). In particular the normalized similarity generator is $d=a+ib$, $a>0$, $|d|=1$, and
 $$
  S=(k^2/2)T+k_sN,\quad A^2=\max|S|,\quad

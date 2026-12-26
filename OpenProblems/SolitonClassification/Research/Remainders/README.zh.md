@@ -10,3 +10,4 @@
 | [共同截面、三项积分与弦长](../QuarterMoments/README.zh.md) | 横向偏移较大时延伸到整段，较小时尾端积分只有二阶误差。 |
 | [比较弧的放置、长度与弯曲能](../ClosedBending/README.zh.md) | 用最短周期的严格余量排除绕回，分别应用一次矩和三次矩。 |
 | [相位计数与三条统一下界](../ClosedPeriodBounds/README.zh.md) | 同一常数控制任取峰值的长度、弯曲能和变号拐点数。 |
+| [还原原始单位和对数项](../PhysicalPeriodBounds/README.zh.md) | 核对三条推论的误差幂次，包含横向偏移为零的情形。 |
