@@ -1,5 +1,7 @@
 # Sublinear growth of the mean chord at large intrinsic distances
 
+[Lean verification of the three conclusions](../CoherentArcs/README.zh.md) uses scalar total variation for each projection. The vector-field argument below gives a separate analytic proof.
+
 Consider a smooth free elastic flow $X$ of closed immersed plane curves. Use arclength $s$, unit tangent $T$, normal $N$, signed curvature $k$, and write
 $$
  e=k^2/2,\quad p=k_s,\quad S=(e^2+p^2)^{1/2},\quad
