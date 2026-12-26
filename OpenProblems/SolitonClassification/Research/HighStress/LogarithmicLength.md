@@ -1,6 +1,6 @@
 # Quantized pitch and the sharp logarithmic length correction
 
-The Lean proofs cover the [uniform lower bound in (1)](../AttainmentCriterion/README.zh.md), [quantization in (2)](../PitchQuantization/README.zh.md) and the [two-sided integral in (13)](../LogarithmicArc/README.zh.md). See the [proof index](../LengthExcess/README.zh.md) for the scope of each result.
+The Lean proofs cover the [lower bound](../AttainmentCriterion/README.zh.md) and [attainment in (1)](../SharpLength/README.zh.md), [quantization in (2)](../PitchQuantization/README.zh.md) and the [two-sided integral in (13)](../LogarithmicArc/README.zh.md). See the [proof index](../LengthExcess/README.zh.md) for the scope of each result.
 
 Use the notation of [RotatingRadialWave.md](RotatingRadialWave.md). In particular $C_{\rm f}\le-1/100$ is the [transverse limit](FrozenSign.md) of the positive unstable frozen orbit. Put
 $$
