@@ -13,3 +13,4 @@
 | [还原原始单位和对数项](../PhysicalPeriodBounds/README.zh.md) | 核对三条推论的误差幂次，包含横向偏移为零的情形。 |
 | [周期支撑上的横向应力](../TransverseStress/README.zh.md) | 用周期极值原理得到行列式估计，允许应力为零。 |
 | [任意支撑点的时钟和校正项](../SupportCoordinates/README.zh.md) | 保留正反方向和自由起点，分别估计位置与应力。 |
+| [旋转项投影与区间误差](../AngularWindows/README.zh.md) | 用横向应力控制旋转对两个方向的影响。 |
