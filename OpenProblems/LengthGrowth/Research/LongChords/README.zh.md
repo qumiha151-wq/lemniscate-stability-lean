@@ -14,3 +14,4 @@
 | [长弦的空间变分问题](../FreeDiscrepancy/README.zh.md) | 一维加权变差的最小解、局部常值性质和接触点导数。 |
 | [子弧误差与应力积分](../ArcStress/README.zh.md) | 用周期截断、局部曲率恒等式和滑动平均控制应力项。 |
 | [时间变分和弧长换元](../ChargeFlux/README.zh.md) | 用在同一时刻相等的上下界证明连续性，并消去外力的空间导数。 |
+| [终时加权变差](../TerminalCharge/README.zh.md) | 通过能量耗散和接触时刻比较，得到终时极小值上界。 |
