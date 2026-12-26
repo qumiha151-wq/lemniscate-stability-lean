@@ -1,5 +1,7 @@
 # Uniform radius asymptotics and a bound on transverse stress
 
+**Lean verification.** [`uniform_radius`](../../SolitonClassification/Remainders/UniformRadius.lean) gives both estimates (1) for a periodic support with unit generator. The formal proof uses the [periodic angular correction](../../SolitonClassification/Remainders/TransverseEnvelope.lean) to bound transverse stress. It then compares the [squared length in a rotating frame](../../SolitonClassification/Remainders/SquareTransport.lean). At a maximum inside the small-stress region, [local point selection](../../SolitonClassification/Remainders/LocalLoad.lean) replaces the limiting frozen-orbit argument below. [Proof index](../Remainders/README.zh.md).
+
 Let a noncircular periodic similarity support have dilation $a>0$, rotation $b$, generator $d=a+ib$ in the complex plane, and similarity center zero. Normalize $a^2+b^2=1$. With the tangent $T$, left normal $N=iT$ and signed curvature $k$, the equation and stress are
 $$
  k_{ss}+k^3/2=-dX\cdot N,\qquad S=(k^2/2)T+k_sN,\qquad S_s=-(dX\cdot N)N .
