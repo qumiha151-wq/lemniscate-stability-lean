@@ -99,7 +99,7 @@
 | 沿同一直径往返的构造 | [转数为一时达到最小渐近拐点比](Research/DiameterTheorem/README.zh.md) · [构造步骤](Research/DiameterLimit/README.zh.md) | [闭合解序列](SolitonClassification/Ray/SharpSequence.lean) · [最小值定理](SolitonClassification/Ray/InflectionMinimum.lean) |
 | 转数为零的旋转膨胀解能否实现每个充分大的偶数拐点数 | [构造步骤](Research/RotatingFamily/README.zh.md) | [两个方向的演化与渐近公式](SolitonClassification/Spiral/RotatingExpanders.lean) |
 | 长度接近下界时，怎样识别直径两端的行为 | [证明步骤](Research/LengthExcess/README.zh.md) | [旋转系数与横向偏移的极限](SolitonClassification/Excess/PitchQuantization.lean) |
-| 闭合周期的长度超过首项下界多少 | [对数下界和达到条件](Research/AttainmentCriterion/README.zh.md) | [一致估计](SolitonClassification/Excess/LogarithmicLower.lean) · [最优系数及其实现](SolitonClassification/Excess/SharpLength.lean) |
+| 闭合周期的长度超过首项下界多少 | [对数下界和达到条件](Research/AttainmentCriterion/README.zh.md) | [一致估计](SolitonClassification/Excess/LogarithmicLower.lean) · [最优系数及其实现](SolitonClassification/Excess/SharpLength.lean) · [最短周期判据](SolitonClassification/Excess/PrimitiveWindow.lean) |
 | 长度绝对误差趋零时，转数怎样决定旋转系数 | [转数与端点符号](Research/WindingLaw/README.zh.md) | [转数公式](SolitonClassification/Excess/WindingLaw.lean) · [实转角](SolitonClassification/Excess/AngleSectors.lean) |
 | 走完整个周期后看到什么 | [椭圆周线与闭圆环](Research/WholeImages/README.zh.md) | [两族曲线的 Hausdorff 极限](SolitonClassification/Reflection/ImageLimits.lean) |
 | 弧长换参后是否仍收敛 | [位置收敛与导数间隙](Research/ArcEllipse/README.zh.md) | [两种闭合解的完整结论](SolitonClassification/Reflection/PhysicalEllipse.lean) |
