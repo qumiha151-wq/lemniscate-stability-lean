@@ -1,0 +1,11 @@
+# 曲率加权中心与共同圆盘
+
+[自由流的迁移问题](../../README.md) · [单圈估计](../Research/TurnCenter/TurnCenterProjection.md) · [多圈估计](../Research/TurnCenter/TurnWidthDisk.md)
+
+这个子项目把迁移问题中的圆盘判据接到长度项目的实际自由弹性流。证明按下表的顺序组织。表中每项列出 Lean 定理、输入条件和公理检查。
+
+| 步骤 | 结论 |
+| --- | --- |
+| [平均曲率与力](Research/CurvatureForceTest/README.zh.md) | 在实际闭曲线上消去三次矩，给出单圈与多圈所用的两个下界。 |
+
+在本目录运行 `lake build` 可编译这个子项目。它通过相对路径引用 [Migration](../lakefile.lean) 和 [LengthGrowth](../../LengthGrowth/lakefile.lean)。
