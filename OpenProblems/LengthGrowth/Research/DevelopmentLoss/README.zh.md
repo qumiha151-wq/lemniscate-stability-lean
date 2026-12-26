@@ -8,7 +8,7 @@ $$
 L(t)=O(t^{1/4})\quad\Longleftrightarrow\quad
 \sup_{t\ge1}\frac1{r^2}\int_0^L(r-|X(s+r)-X(s)|)\,ds<\infty .
 $$
-常数允许依赖这条流。对所有流的无条件长度上界仍是开放问题。
+常数允许依赖这条流。这个条件并非对每条流都成立。[任意整数转数的反例](../AllTurnLimits/README.zh.md)有额外的对数因子。
 
 ## 共同估计
 

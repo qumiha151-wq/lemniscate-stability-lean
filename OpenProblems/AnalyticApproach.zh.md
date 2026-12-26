@@ -371,7 +371,7 @@ $$
   r^{-2}\int_0^{L(t)}\left(r-|X(s+r)-X(s)|\right)\,ds .
 $$
 
-[单一尺度的证明](LengthGrowth/Research/LongChords/ChordLoss.md) · [长弦的变分估计](LengthGrowth/Research/LongChords/VariationalChords.md) · [应力上下界可比时的高频极限](LengthGrowth/Research/LongChords/MacroscopicPhase.md)。这三项是解析研究结果。长弦的估计尚不能控制同一小区域内反复绕行的曲线。
+[单尺度弦长](LengthGrowth/Research/DevelopmentLoss/README.zh.md)和[展开角与传递算子](LengthGrowth/Research/TransferMinimum/README.zh.md)两个判据均已在 Lean 中验证。对数增长反例违反这两个判据。另见[长弦的变分估计](LengthGrowth/Research/LongChords/VariationalChords.md)和[高频极限](LengthGrowth/Research/LongChords/MacroscopicPhase.md)。长弦的估计尚不能控制同一小区域内反复绕行的曲线。
 
 ### 快速振荡时能否从极限图形恢复长度？
 

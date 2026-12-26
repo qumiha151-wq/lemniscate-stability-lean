@@ -9,7 +9,7 @@ $$
               L(t)=O(t^{1/4})\quad\Longleftrightarrow\quad
               \sup_{t\ge1}C(t)<\infty.
 $$
-The integral tests only chords of one chosen intrinsic length, and uses no spatial derivatives. Its boundedness for all flows remains open.
+The integral tests only chords of one chosen intrinsic length, and uses no spatial derivatives. This test fails on the [logarithmically faster examples for every turning number](../AllTurnLimits/README.zh.md).
 
 There is a second equivalent test. At the same scale $\lambda=1/r$, take any seam and any initial angle, solve
 $$
