@@ -29,6 +29,7 @@
 | [半相位定位与精确相遇](../HalfPhaseMatch/README.zh.md) | 用质量极限定位两侧终点，再用相位和与单射性推出精确的有向参数等式。 |
 | [正则区间与端点力](../VanishingHalfLoad/README.zh.md) | 两侧相位在固定弧长后严格递增，半相位处切向力趋于零。 |
 | [单侧波形的统一估计](../IndividualBounds/README.zh.md) | 由固定弧长处的数据给出振幅及其倒数、修正横向量和相位速度的界。 |
+| [固定弧长处的相位与转角](../FixedArclength/README.zh.md) | 用轨迹比较和振子轨道的局部逆，证明相位与转角的归一化差趋于零。 |
 
 ## 核验范围
 
