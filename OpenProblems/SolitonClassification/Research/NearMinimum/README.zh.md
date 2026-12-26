@@ -1,0 +1,15 @@
+# 近最短闭解的分类
+
+[长度余项与转数](../LengthExcess/README.zh.md) · [两族分类研究稿](../HighStress/NearMinimumClassification.md) · [自相似解总览](../../README.md)
+
+记 $A^2$ 为最大应力，$L$ 为所给闭合周期的弧长。这里研究 $A\to\infty$ 且 $L-\Lambda_* A\to0$ 的解。由[最短周期判据](../PrimitiveWindow/README.zh.md)，这样的周期最终都是最短正周期。[转数公式](../WindingLaw/README.zh.md)还给出了两种端点符号组合与转数的对应关系。
+
+## 已在 Lean 中核验的步骤
+
+| 证明与核验记录 | 结论 |
+| --- | --- |
+| [回程中心标记](../UniqueMark/README.zh.md) | 径向内段有唯一的切向载荷零点。验证标记位置、原尺度初值和有界弧长窗口的直线极限。 |
+
+## 核验范围
+
+研究稿按振荡部分的拐点数区分旋转膨胀解与纯膨胀解。上表逐项记录已形式化的结论。唯一性和穷尽性需要在相同相位比较两端的拼接条件。

@@ -101,6 +101,7 @@
 | 长度接近下界时，怎样识别直径两端的行为 | [证明步骤](Research/LengthExcess/README.zh.md) | [旋转系数与横向偏移的极限](SolitonClassification/Excess/PitchQuantization.lean) |
 | 闭合周期的长度超过首项下界多少 | [对数下界和达到条件](Research/AttainmentCriterion/README.zh.md) | [一致估计](SolitonClassification/Excess/LogarithmicLower.lean) · [最优系数及其实现](SolitonClassification/Excess/SharpLength.lean) · [最短周期判据](SolitonClassification/Excess/PrimitiveWindow.lean) |
 | 长度绝对误差趋零时，转数怎样决定旋转系数 | [转数与端点符号](Research/WindingLaw/README.zh.md) | [转数公式](SolitonClassification/Excess/WindingLaw.lean) · [实转角](SolitonClassification/Excess/AngleSectors.lean) |
+| 如何识别近最短闭解的两端和中心 | [近最短解证明索引](Research/NearMinimum/README.zh.md) | [研究稿](Research/HighStress/NearMinimumClassification.md) |
 | 走完整个周期后看到什么 | [椭圆周线与闭圆环](Research/WholeImages/README.zh.md) | [两族曲线的 Hausdorff 极限](SolitonClassification/Reflection/ImageLimits.lean) |
 | 弧长换参后是否仍收敛 | [位置收敛与导数间隙](Research/ArcEllipse/README.zh.md) | [两种闭合解的完整结论](SolitonClassification/Reflection/PhysicalEllipse.lean) |
 | 在多长的区间上接近椭圆 | [位置的显式极限](Research/EllipseImage/README.zh.md) | [随振荡数增长的区间](SolitonClassification/Reflection/Subquadratic.lean) |
