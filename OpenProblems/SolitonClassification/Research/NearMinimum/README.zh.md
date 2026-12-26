@@ -30,6 +30,7 @@
 | [正则区间与端点力](../VanishingHalfLoad/README.zh.md) | 两侧相位在固定弧长后严格递增，半相位处切向力趋于零。 |
 | [单侧波形的统一估计](../IndividualBounds/README.zh.md) | 由固定弧长处的数据给出振幅及其倒数、修正横向量和相位速度的界。 |
 | [固定弧长处的相位与转角](../FixedArclength/README.zh.md) | 用轨迹比较和振子轨道的局部逆，证明相位与转角的归一化差趋于零。 |
+| [有符号零点计数下的唯一性](../SignedUniqueness/README.zh.md) | 两列实际曲线若截面、出发符号及振荡段零点数相同，则最终逐项全等。 |
 
 ## 核验范围
 
