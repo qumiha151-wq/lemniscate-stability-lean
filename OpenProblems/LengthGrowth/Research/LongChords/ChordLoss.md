@@ -18,6 +18,8 @@ $$
 $$
 Then boundedness of $B$ is equivalent to the same length bound. One may minimize over the initial angle and seam, or make arbitrary choices at each time.
 
+[Lean proofs of the two criteria](../DevelopmentLoss/README.zh.md) · [angle equation and transfer minimum](../TransferMinimum/README.zh.md)
+
 ## A record estimate
 
 If $R(t)=t^{1/4}E(t)$ is bounded then $L(t)=O(t^{1/4})$: indeed $|L'|^2\le2ED=-(E^2)'$, and the secant inequality on dyadic intervals gives this by a geometric sum. Thus if the length bound fails, $R$ attains arbitrarily large first records with $R'\ge0$ and hence
