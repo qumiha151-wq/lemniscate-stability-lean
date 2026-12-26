@@ -1,5 +1,9 @@
 # Classification within a vanishing length excess
 
+The [classification theorem](../../SolitonClassification/NearMinimum/NearMinimumClassification.lean) has been verified in Lean. [Proof guide](../NearMinimum/README.zh.md) · [Revised paper, Part IV](RotatingExpanders.tex)
+
+The proof in the revised paper compares two actual profiles at fixed phase. Sections 2–5 of this earlier note retain the alternative argument using derivatives on a neighborhood. The Lean proof uses the necessary conditions of Section 1 and proves uniqueness directly with normalized differences. The neighborhood estimates are not required for the theorem.
+
 Use the unit-generator normalization and notation of [RotatingRadialWave.md](RotatingRadialWave.md),
 $$
     \mathcal D=a\,\mathrm{Id}+bJ,\qquad a>0,\qquad a^2+b^2=1,\qquad

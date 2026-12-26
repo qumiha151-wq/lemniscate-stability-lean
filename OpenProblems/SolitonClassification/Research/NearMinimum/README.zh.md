@@ -1,6 +1,6 @@
 # 近最短闭解的分类
 
-[长度余项与转数](../LengthExcess/README.zh.md) · [两族分类研究稿](../HighStress/NearMinimumClassification.md) · [自相似解总览](../../README.md)
+[长度余项与转数](../LengthExcess/README.zh.md) · [分类论文第四部分](../HighStress/RotatingExpanders.tex) · [早期推导](../HighStress/NearMinimumClassification.md) · [自相似解总览](../../README.md)
 
 记 $A^2$ 为最大应力，$L$ 为所给闭合周期的弧长。这里研究 $A\to\infty$ 且 $L-\Lambda_* A\to0$ 的解。由[最短周期判据](../PrimitiveWindow/README.zh.md)，这样的周期最终都是最短正周期。[转数公式](../WindingLaw/README.zh.md)还给出了两种端点符号组合与转数的对应关系。
 

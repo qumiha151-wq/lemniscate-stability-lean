@@ -17,7 +17,7 @@ $$
 \frac{L}{A}\longrightarrow 2D(1+1/\gamma).
 $$
 
-两种条件都推出 $E/A^3\to 4D/3$，并确定[整个周期内的极限运动](../Period/README.zh.md)。[旋转膨胀解的构造](../RotatingExpanders/README.zh.md)给出了长度达到首项下界的序列，因而两个能量下界也同时取到极限。有限应力下的余项还需另外估计。
+两种条件都推出 $E/A^3\to 4D/3$，并确定[整个周期内的极限运动](../Period/README.zh.md)。[旋转膨胀解的构造](../RotatingExpanders/README.zh.md)给出了长度达到首项下界的序列，因而两个能量下界也同时取到极限。[最优长度余项](../SharpLength/README.zh.md)与[近最短闭解的分类](../NearMinimum/README.zh.md)还给出纯膨胀和旋转膨胀两族达到长度下界的例子。
 
 ## 如何跨过应力零点
 

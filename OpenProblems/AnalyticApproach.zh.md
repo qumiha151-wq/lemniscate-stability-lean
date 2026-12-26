@@ -2,7 +2,7 @@
 
 [各问题进度](README.md) · [Miura 与 Wheeler 的原问题](https://arxiv.org/html/2404.12619v3#S1.SS2)
 
-本页保留了几条早期推导。各结论的现行 Lean 入口见[核验范围](Verification.zh.md)。其中[镜面对称的三种形状](SolitonClassification/Research/ThreeShapes/README.zh.md)已证明。下文讨论的自动对称性和旋转膨胀解分类还有未核验的步骤。
+本页保留了几条早期推导。各结论的现行 Lean 入口见[核验范围](Verification.zh.md)。其中[镜面对称的三种形状](SolitonClassification/Research/ThreeShapes/README.zh.md)已证明。本文下方的早期讨论可与[近最短闭解的分类](SolitonClassification/Research/NearMinimum/README.zh.md)对照。该分类包含旋转解和纯膨胀解，采用固定的绝对长度误差窗口。自动镜面对称性有不同的假设与证明要求。
 
 以下用 $s$ 表示弧长，$k$ 表示带符号曲率，$T,N$ 表示单位切向和左法向。令
 

@@ -45,13 +45,13 @@ Rotating closed expanders and the\par minimum length in free elastic flow\par}
 Can a smooth closed curve change both its size and its orientation under the planar free elastic flow? We study a high-stress regime in which a radial segment meets a rapidly oscillating return. The two pieces follow the same diameter in the limit. The departure from the radial segment produces a signed displacement. A nonzero rotation cancels this displacement and permits closure at the center.
 
 \medskip
-\textbf{Proposed results.}
+\textbf{Results.}
 Part I constructs primitive closed profiles of turning number zero for every sufficiently large even number of inflections. The curves pass through their center twice and have central symmetry. Their angular component has the largest possible order at high stress. Part II proves the sign of the displacement by a comparison in the tangent angle followed by a differential inequality. Part III gives the sharp logarithmic correction to the minimum length. Part IV classifies both families near equality, including the pure expanders of absolute turning number one.
 \tableofcontents
 \vspace{6mm}
 
 \textbf{Scope.}
-Section and equation numbers restart in each part. Lean verifies the existence theorem and all the leading limits in Part I as well as the analytic sign argument in Part II. Section 7 of Part I describes a shorter positivity argument and a joint shooting construction. The optional numerical refinement and the full statements of Parts III and IV lie outside these proofs.
+The main theorems of Parts I--IV have Lean proofs. Section 7 of Part I gives the analytic shooting argument. Part III uses a comparison based at a stress maximum. Part IV uses differences of actual solutions and compares their oscillating arcs at the same phase. Section and equation numbers restart in each part. The optional numerical refinement in Part I plays no role in the proofs.
 \clearpage\section{A rotating family through the center}\label{secRotatingRadialWave}
 \textbf{The main theorem of this part has an analytic proof in Lean.}
 
@@ -619,7 +619,7 @@ The intermediate theorem \href{https://github.com/qumiha151-wq/lemniscate-stabil
 \fitmath{f=0,\qquad g=-1,\qquad K\ge0,\qquad
        4/3\le h\le1.64,\qquad B\le-0.6 .}
 \]
-It proves existence of the limit, its bound $C_{\rm f}\le-1/100$, divergence of $h$ and $A$, and convergence of the stress direction. No input at a later time is needed. Connecting the limiting boundary-value construction in \hyperref[secRotatingRadialWave]{the construction} to the hypotheses on the incoming orbit is a written argument.
+It proves existence of the limit, its bound $C_{\rm f}\le-1/100$, divergence of $h$ and $A$, and convergence of the stress direction. No input at a later time is needed. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Spiral/RotatingExpanders.lean}{existence proof} uses the qualitative incoming branch and the analytic sign bound.
 
 The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/FrozenCancellation.lean}{cancellations} are differentiated on the actual polynomial system. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/FrozenStrip.lean}{strip estimate} uses $K^2\le2h+3B^2/4$ for $h\ge4/3$, obtained by squaring, to avoid taking fourth roots. Together with the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/FrozenDrift.lean}{drift estimate}, \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/FrozenOpposite.lean}{opposite tangent bound} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/FrozenBarrier.lean}{scalar barrier} this proves persistence of the lower bound for $q$. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/FrozenGrowth.lean}{escape proof} first reaches $h>11$ by contradiction using the increment inequality of Section 4. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/UnstableLimit.lean}{tail convergence} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/FrozenError.lean}{change of variables} then identify both limits.
 \clearpage\section{Pitch and the next order of the minimum length}\label{secLogarithmicLength}
@@ -649,6 +649,8 @@ If in addition $L-\Lambda_* A=o(1)$, the only turning numbers $m$ possible for l
                           = c_*^2(1-m^2)+o(1).} \tag{3}
 \]
 Thus the zero-turn case at this length requires genuine rotation. In particular (3) holds whenever the quotient in (1) is bounded above. In that assertion the physical length error tends to zero, a stronger hypothesis than convergence of the length ratio.
+
+\textbf{Lean proofs.} The endpoints of this part are \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Excess/PitchQuantization.lean}{pitch quantization}, \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Excess/SharpLength.lean}{the sharp length constant} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Excess/WindingLaw.lean}{the winding law}. Both parities attain (1), as shown in Part IV.
 
 We first prove a local version of (2) valid for every limiting diameter traversal with a nonempty radial segment at each end pointing into the interior of its diameter. No rate of convergence is needed. The two signed offsets of the traversal determine both the pitch and the excess length.
 
@@ -744,27 +746,32 @@ The subsequence argument gives (2), and also
 \fitmath{v^2+(\pi b/4)^2=(c_*^2+o(1))\delta^2 .} \tag{10}
 \]
 
-We keep the logarithmic contribution from the rotated comparison in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ClosedPeriodRemainders.md}{ClosedPeriodRemainders}. To specify the scales, write
+For use near equality we only need the following local comparison, starting from the chosen stress maximum. Write
 \[
-\fitmath{\Pi=\frac{S}{A\sqrt{|S|}},\qquad r=|\Pi|,\qquad ds=\frac{A r}{\omega}\,dx}
+ V=\Pi=\frac{S}{A\sqrt{|S|}},\quad Z=\frac{X}{DA},\quad
+ r=|V|,\qquad ds=\frac{Ar}{\omega}\,dx.
 \]
-where $x=0$ at the stress maximum. This $x$ is now the slow comparison coordinate. Put $p=\sqrt{a+ib}$ near one and
+Here $x=0$ at the maximum and the real axis is chosen so that $V(0)=1$. We first work on either side while $r\ge\cos x/2$, $|x|<\pi/2$. The periodic primitives of the fast terms yield corrected variables $Z_1,V_1$ satisfying
 \[
-\fitmath{\Pi^d(x)=\cos(px)-p(u+iv)\sin(px).}
+ |Z_1-Z|\le C\delta^3\sec x,\quad
+ |V_1-V|+|Z_1'-V|\le C\delta^3\sec^2 x,\quad
+ |V_1'+(a+ib)Z|\le C\delta^3\sec^3 x .
 \]
-We have $|u|=O(\delta)$ by Section 1 of the cited comparison, and $|v|+|b|=O(\delta)$ by (9). Choose a fixed sufficiently large $K$ and take $q=\pi/2-K\delta$. We can choose $K$ larger than the bound for $|v|/\delta$. The comparison arc $[-q,q]$ fits inside one period. On it the estimates there give
-\[
-\fitmath{r\ge\tfrac12\cos x,\qquad
- |\Pi-\Pi^d|\le C\delta^3/\cos^2 x,\qquad
- \int_{-q}^q\big|r-|\Pi^d|\big|\,dx\le C\delta^2 .} \tag{11}
-\]
-Its endpoint displacement in physical units is at least $A(2D-C\delta^2)$. Here we use the truncated interval in that comparison, using $\cos x\ge\sin(K\delta)$.
+The factor saved in the position estimate comes from the factor $V$ in its fast derivative. See \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Excess/PeakResiduals.lean}{the exact correctors}. On a fixed short interval around zero, comparison with the solution of $Z'=V$, $V'=-(a+ib)Z$ has error $O(\delta^3)$. Its squared speed is at most $1+O(\delta^3)$ and has bounded second derivative. Testing at $\pm\delta^{3/2}$ gives $|au-bv|=O(\delta^{3/2})$. In particular $u=O(\delta)$, since $|v|+|b|=O(\delta)$ by (9).
 
-Uniformly on the interval,
+Choose $q$ by $\cos q=K\delta$ for sufficiently large fixed $K$. Variation of constants first gives $|V-\cos x|+|Z-\sin x|=O(\delta)$ out to $|x|=q$. Indeed $\int_0^x\sec^3 y\,dy\le C\sec^2 x$ for $0\le x<\pi/2$. The resulting error is smaller than $\cos x/2$ for large $K$, so the interval continues by first contact. For the next comparison put
 \[
-\fitmath{\Pi^d=\cos x-u\sin x-i(v+bx/2)\sin x+O(\delta^2)}
+ V_1^0=\cos x-u\sin x-i(v+bx/2)\sin x,\qquad
+ Z_1^0=u+iv+\int_0^x V_1^0(y)\,dy .
 \]
-by $p=1+ib/2+O(\delta^2)$. We can enlarge $K$ to ensure $\cos x-u\sin x\ge\tfrac12\cos x$. Thus
+Their residual in the second equation is $O(\delta^2)$, since the first-order forcing is $-ib\sin x$. A second application of variation of constants gives
+\[
+ r\ge\tfrac12\cos x,\qquad
+ |V-V_1^0|\le C(\delta^2+\delta^3\sec^2 x),\qquad
+ |Z-Z_1^0|\le C\delta^2 . \tag{11}
+\]
+For the last bound integrate the velocity error, using $\delta^3\tan q=O(\delta^2)$, and include the position correction at each endpoint. Thus the chord has length $2DA+O(A\delta^2)$. The arc itself fits inside one closed period, since its length divided by $A$ tends to $2/\omega<\Lambda_*$. This proof of (11) only uses the narrow regime (9). The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Excess/PeakCuts.lean}{pointwise bounds} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Excess/LogarithmicLower.lean}{chord estimate} give the same comparison in the formal argument.
+Integrating the velocity error in (11) costs $O(\delta^2)$. Enlarge $K$ so that $\cos x-u\sin x\ge\tfrac12\cos x$. Thus
 \[
 \fitmath{\int_{-q}^q r\,dx
       =2+\int_{-q}^q \frac{(v+bx/2)^2\sin^2 x}{2\cos x}\,dx+O(\delta^2).} \tag{12}
@@ -800,7 +807,7 @@ Indeed $\sigma(t)\,dt=ds/(1+s)$, and $s(D_0/2)$ is comparable to $R_0$. The inte
 \[
 \fitmath{\int_0^{R_0}|\theta-\theta_0|^2\,ds=O(A^{-1/3})}
 \]
-since $b=O(R_0^{-2/3})$. By central symmetry the tangent on the other radial half is the even extension. Consequently the complementary piece loses only $O(A^{-1/3})$ in projection onto the fixed direction of $\theta_0$, including its two extra end intervals. Its chord length is at most twice the maximum radius, hence at most $2DA+O(A^{-1/3})$ by \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/UniformRadius.md}{UniformRadius}. This proves the claimed complementary length using the lower displacement bound as well. Equation (13) now gives equality in the limit in (1).
+since $b=O(R_0^{-2/3})$. By central symmetry the tangent on the other radial half is the even extension. Consequently the complementary piece loses only $O(A^{-1/3})$ in projection onto the fixed direction of $\theta_0$, including its two extra end intervals. By (11) its chord has length $2DA+O(A^{-1/3})$. This gives the claimed complementary length. Equation (13) now gives equality in the limit in (1).
 
 \Needspace{5\baselineskip}\subsection{5. Winding when the physical excess tends to zero}
 
@@ -843,7 +850,7 @@ This is an \textbf{absolute} length error. It includes all sequences with bounde
 
 Both families consist of primitive curves and attain the sharp logarithmic coefficient in \hyperref[secLogarithmicLength]{Part III}. More precisely, the two families satisfy (1), and every sequence in (1) belongs to their union from some index onward. Equivalently the classification is exhaustive for all sufficiently large $A$ with $L-\Lambda_* A$ smaller than some fixed positive constant. The equivalence uses the asymptotic lower bound in \hyperref[secLogarithmicLength]{Part III} and a contradiction sequence. We do not identify the even label with the number of zeros on the whole curve.
 
-The key to uniqueness is to compare the two oscillating arcs at a prescribed \textbf{phase}. Their length in arclength is then an output. This removes the rapid variation of the terminal phase with the scale. We give first derivative estimates through the layer where the stress in the slow variables tends to zero.
+The key is to compare two actual candidate curves at the same \textbf{phase}. The length in arclength is an output. This removes the rapid variation of the terminal phase with the scale. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/NearMinimumClassification.lean}{Lean theorem} includes both the sequential and the uniform formulation. We give the difference argument used in that proof.
 
 \Needspace{5\baselineskip}\subsection{1. Necessary cuts and the phase label}
 
@@ -899,279 +906,199 @@ From (2) and (8) of \hyperref[secLogarithmicLength]{Part III}, the four unknowns
       \left(1,1,0,-\frac{\sigma_++\sigma_-}{2 M_*}C_{\rm f}\right).} \tag{4}
 \]
 
-\Needspace{5\baselineskip}\subsection{2. The two radial boundary problems}
-
-Now prescribe $n$ large, $\Phi=nP/2$, signs compatible with (3), and the four parameters in a fixed small neighborhood of (4). The statements on derivatives below concern these four real parameters, keeping $n$ fixed. Use $b=B\delta_*$ and $a=\sqrt{1-b^2}$. Each radial system has equations
+\Needspace{5\baselineskip}\subsection{2. Comparing actual radial arcs}
+Suppose that two sequences with the same $n$, the same ordered departure signs and the same cut height violate uniqueness. We index the two members of a pair by $1,2$. All limits below allow a common subsequence. We retain both endpoints of each radial interval. In the coordinates of Section 1 each side satisfies
 \[
-\fitmath{\begin{aligned}
- \dot y_1&=y_2-\nu y_1/3,\qquad
- \dot y_2=y_3-y_1^3/2-2\nu y_2/3,\qquad
- \dot y_3=q y_1-\nu y_3-b\nu,\\
+\begin{aligned}
+ \dot y_1&=y_2-\nu y_1/3,&
+ \dot y_2&=y_3-y_1^3/2-2\nu y_2/3,\\
+ \dot y_3&=q y_1-\nu y_3-b\nu,&
  \dot q&=\nu(a-q)-y_1y_3 .
- \end{aligned}} \tag{5}
+\end{aligned}\tag{5}
 \]
-Impose
+At the mark and the first sections the conditions are
 \[
-\fitmath{\begin{gathered}
- q_\pm(0)=0,\qquad y_{+,1}(0)=c,\qquad y_{-,1}(0)=-c,\qquad
- y_{+,2}(0)=y_{-,2}(0),\qquad y_{+,3}(0)=-y_{-,3}(0),\\
-                   l(y_j(D_j))=\sigma_j\lambda .
- \end{gathered}} \tag{6}
+\begin{gathered}
+ q_\pm(0)=0,\qquad y_{+,1}(0)=c,\qquad y_{-,1}(0)=-c,\\
+ y_{+,2}(0)=y_{-,2}(0),\qquad y_{+,3}(0)=-y_{-,3}(0),\qquad
+ l(y_j(D_j))=\sigma_j\lambda .
+\end{gathered}\tag{6}
 \]
-These are precisely the center reversal conditions and the terminal cuts. The position is reconstructed by $\mathcal D X=GT-FN$, with initial tangents $(1,0)$ and $(-1,0)$.
+The signs at zero are forced by reversing arclength. The position follows from
+$\mathcal D X=GT-FN$ once the initial tangents $(1,0)$ and $(-1,0)$ have been chosen.
 
-\Needspace{4\baselineskip}\subsubsection*{Uniform inverse and small solutions}
-
-In the two $y$ equations linearized at the straight solution use $q=q_0$, with matrix $M(t)$ as in (5) of \hyperref[secRotatingRadialWave]{Part I}. Use the maximum of the two norms $\sup|y_j|/H_j$ with
+\textbf{A distance on pairs of arcs.}
+For a single side write $D_1,D_2$ for the two terminal times, $e=D_2/D_1$ and
 \[
-\fitmath{H_j(t)=e^{-\mu t}+e^{-\mu(D_j-t)}+\sqrt{\delta_*}\nu(t),
-                              \qquad 0<\mu<1/2 .}
+ w_D(t)=(1+t/1000)^{-3/2}+(1+(D-t)/1000)^{-3/2}.
 \]
-The inverse is uniformly bounded from the six scalar boundary data in (6) and the two weighted forcing norms to the weighted solution norm. The proof by translation of a normalized maximum is the same as for (5) in that paper, since the weight ratios at displacement $x$ are bounded by $2e^{\mu|x|}+1+4|x|/3$. At interior or terminal points the matrix limit $M_\infty y=(y_2,y_3,y_1)$ has no nonzero admissible homogeneous solution, by its eigenvalues and the terminal functional as there. At bounded distance from the origin take limits on \textbf{both} half-lines. They decay and solve $k'''=sk$. Their initial values are zero, their first derivatives agree and their second derivatives are opposites. The sum has zero initial value and second derivative, the difference zero initial value and first derivative. Positivity of the equation excludes a nonzero remaining derivative in either case. This proves the bound and linear solvability follows from the six-dimensional boundary system.
-
-For $q$ solved first as a functional of $y$, (5) gives
+Take $d$ to be the largest of the two absolute changes of $\alpha_j$, the absolute change of $B$, and the two weighted suprema of $|y^{(2)}(et)-y^{(1)}(t)|/w_{D_1}(t)$. The norm in these suprema is Euclidean. All suprema are attained. If $d=0$, then $b$, hence $a$, and the full initial data in (5) agree. Uniqueness for the arclength equation gives the same curve after rotation and shift. We may therefore take $d>0$ throughout a counterexample sequence. Denote a difference divided by $d$ by $\Delta$, always comparing at the stretched time on the radial interval. Pass to limits
 \[
-\fitmath{\sup|q-q_0|\le C(b^2+\|y\|_H^2)}
+ \Delta\alpha_\pm\longrightarrow U_\pm,\qquad \Delta B\longrightarrow K.
 \]
-and a difference estimate $C(\|y\|_H+\|\tilde y\|_H)\|y-\tilde y\|_H$ since $\int H_j^2\,dt\le C$. The forcing $b\nu$ costs $O(\sqrt{\delta_*})$. The other nonlinear terms in the inverse equation have Lipschitz constant $O(b^2+r^2)$ in a ball of radius $r$. Hence for small fixed $\lambda$, small $|c|$ and large $n$ there is a unique solution in a fixed small ball, with
+
+\textbf{Control of the two ends.}
+We give the estimates used to locate the possible mass of these differences. If $\dot y=(y_2,y_3,y_1)+f$, the sum $u=y_1+y_2+y_3$ and the squared norm $E=|y|^2$ satisfy
 \[
-\fitmath{\|y\|_H\le C(\lambda+|c|+\sqrt{\delta_*}).} \tag{7}
+ \dot u=u+\textstyle\sum f_i,\qquad \dot E=u^2-E+2y\cdot f .
 \]
-Every candidate in (1) belongs to this ball. In fact the linear estimate applied to such a solution costs at most $C(\lambda+|c|+\sqrt{\delta_*})+C(\sup|y|^2+\sup|q-q_0|)\|y\|_H$, and (2) permits absorption. Thus solving (5)–(6) loses no candidates.
-
-\Needspace{4\baselineskip}\subsubsection*{Parameter derivatives and the two ends}
-
-On each finite pair of intervals smooth dependence follows from the contraction or the linearized inverse after rescaling by $t/D_j$. At fixed $t/D_j$ each first parameter derivative satisfies
+Integrate the first equation backwards and the second forwards. On a tail starting at a large fixed time, the terms in $f$ linear in $y$ have arbitrarily small coefficients by (2) and the small choice of $\lambda$. The cubic term is absorbed by the same estimate. The bound is uniform in the right endpoint, since a weight with logarithmic derivative bounded by $1/16$ changes by at most $e^{|t-t'|/16}$ in either integral. With the rotation term separated this gives
 \[
-\fitmath{|\partial y_j|\le C H_j,\qquad |\partial q_j|\le C .} \tag{8}
+ |y_j(t)|\le C\lambda\left(e^{-t/32}+e^{-(D_j-t)/32}\right)+20|b|\nu(t).
+ \tag{7}
 \]
-Here are details to control the increasing intervals. Write $\kappa=\partial D_j/D_j=O(1)$. For a system $\dot z=f(t,z)$ the differentiated equation in the original $t$ variable has the extra term $\kappa(f+t f_t)$, in addition to the state and explicit parameter derivatives. In the $q$ equation the extra term is $\kappa[(\nu+t\dot\nu)(a-q)-y_1y_3]$, with $\nu+t\dot\nu=\nu^2$. Solve with the factor from $-\nu\,\partial q$. The terms just displayed have bounded integrals, the term $(\partial a)\nu$ costs at most $|\partial a|$, and the $y$ derivatives cost $C\|y\|_H\|\partial y\|_H$. Thus
+Here and below a fixed initial interval is handled by the arclength equation. The quantitative absorption and the passage to the full interval are given in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/ExponentialControl.lean}{the radial estimates}.
+
+The difference equations use the exact identity
 \[
-\fitmath{\sup|\partial q|\le C+C\|y\|_H\|\partial y\|_H.}
+ \frac{e\nu(et)-\nu(t)}d=\frac{e-1}d\,\nu(t)\nu(et).
 \]
-For $y$ the extra terms cost $O(1)$ in the weighted norm, using $|t\dot\nu|\le\nu$ and (7). The remaining linearized perturbations cost at most $C(\sup|q-q_0|+\|y\|_H^2)\|\partial y\|_H+C\|y\|_H\sup|\partial q|$. The differentiated boundary data are bounded. Absorption proves (8).
+The quotient $(e-1)/d$ stays bounded, by $D_j=3((1+R_j)^{4/3}-1)/4$. Also $\Delta b=O(\delta_*)$ and $\Delta a=O(\delta_*^2)$. Subtracting the last equation of (5) and using the integrating factor $(1+4t/3)^{3/4}$ gives a bounded $\Delta q$. In the interior, as the distances to both ends tend to infinity, $\Delta q$ tends to zero. Indeed the contribution from any fixed initial interval decays with the integrating factor, the two tails of $w_{D_1}$ have uniformly small integrals, and (7) controls the remaining terms. The precise scalar inequality is recorded in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/InteriorDecay.lean}{the interior estimate}. The four difference equations now give compactness on bounded windows at both ends.
 
-At fixed initial $t$ the two solutions converge with first derivatives on compact intervals to the small decaying pair on the two half-lines with $a=1,b=0$ and the initial data relations (6). To see this, (7)–(8) give compactness of the solutions and their first derivatives by their differential equations. Derivatives at fixed $t$ are obtained by subtracting $\kappa t\dot z$, so their limits in the $y$ variables decay at least as fast as $C(1+t)e^{-\mu t}$. The small decaying pair and the bounded decaying linearized solutions are unique. Indeed the same half-line linear estimate for weights $e^{-\mu t/2}$ follows by the normalized maximum argument, with only the initial and whole-line cases, and the small perturbations can again be absorbed. For this argument the $q$ variables are determined by their zero initial data. Thus all subsequential limits agree. This compactness argument applies also along converging parameter sequences, giving locally uniform convergence with first derivatives.
-
-Changing $y\mapsto-y$ on both sides and exchanging the two sides in the limiting equations shows $y_-=-y_+$ and $q_-=q_+$. Write
+\textbf{The terminal window.}
+Let $P(\xi)$ be the signed frozen orbit with its section at $\xi=0$. In the window $D_1+\xi$, $\xi\le0$, the limiting difference is exactly
 \[
-\fitmath{\Theta(c)=\int_0^\infty y_{+,1}^{\rm lim}(t)\,dt .}
+ Z(\xi)=\kappa\,\xi P'(\xi),\qquad
+ \kappa=\lim (e-1)/d. \tag{8}
 \]
-The derivative bound just proved allows differentiation under the integral. At $c=0$ the derivative of the physical curvature on the positive side solves $k'''=sk$, $k(0)=1$, $k_s(0)=0$ and decays. It is $f(s)/f(0)$ with $f(s)=\int_{\mathbb R}e^{-\xi^4/4}\cos(s\xi)\,d\xi$ as in (7) of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/RadialWave.md}{RadialWave}. Since $y_1\,dt=k\,ds$, we have $\Theta(0)=0$, $\Theta'(0)=\pi/f(0)>0$.
+To see this, subtract the displayed function from the inhomogeneous linearized equation. In the resulting homogeneous equation the variation of $P_F^2+P_G^2$ vanishes. Its constant value is fixed at the negative end by interior decay and $P_F\to0$. The fourth component is therefore controlled by the third, since $|P_F|\le |P_G|$ on the chosen small tail. The first three components have zero sum at $\xi=0$. Apply the two scalar estimates above with weight $(32-\xi)^2$ on the negative half-line. The left boundary contribution vanishes because the difference after subtraction grows at most linearly. Absorbing the small coefficients forces all components to vanish. This proves (8), in particular the two actual section values differ by $o(d)$. The terminal contribution to the variation of the integrated angle is also zero. The factor $e$ from changing the interval gives precisely the missing term in $(\kappa\xi P_1(\xi))'$, whose primitive vanishes at both endpoints.
 
-At any fixed fraction $0<t/D_j<1$, the tangent converges with its first derivatives to
+\textbf{The center window.}
+The angle accumulated on a radial leg is $\int y_1\,dt$. The two weights are integrable with uniformly vanishing tails, so the preceding calculation leaves only the center in its normalized variation. In physical arclength the center equations for the limiting variation are
 \[
-\fitmath{E_+(c)=e^{i\Theta(c)},\qquad
-              E_-(c)=-e^{-i\Theta(c)} .} \tag{9}
+ \theta'=k_0,\qquad k_0'=v_0,\qquad v_0'=F_0,\qquad F_0'=s k_0 .
 \]
-Indeed the real angle change integrates $y_1$. At fixed fraction its derivative integrates $\partial y_1+\kappa y_1$ in the original $t$ variable. In the initial limit the extra contribution due to rescaling is $\kappa (t y_1^{\rm lim})'$ and has zero full integral. The omitted tails are uniformly small by (7)–(8) and $\sqrt{\delta_*}\int_0^{D_j}\nu\,dt=o(1)$. The tangent derivatives at fixed fractions are bounded all the way to the ends by the same estimates. It follows that $X(R_j)/R_j\to E_j(c)$ with first derivatives. Indeed in the position integral in $z=t/D_j$ the density $D_j/(\rho R_j)$ and its first derivatives are bounded by $C z^{-1/4}$, the density has integral one, and $X(0)/R_j$ and its derivatives tend to zero.
-
-In the terminal coordinate $x=R_j^{1/3}(s-R_j)$ the rescaled data
+The three fields $k_0,v_0,F_0$ tend to zero, by the weight above and the factors $\rho,\rho^2,\rho^3$. Write $L_\pm$ for the two limiting angles. If $L_+=L_-$, subtract this common constant from both angles. Put
 \[
-\fitmath{(k/R_j^{1/3},k_s/R_j^{2/3},F/R_j,G/R_j)}
+ E=k_0v_0-F_0\theta+s\theta^2/2,\quad
+ E'=v_0^2+\theta^2/2,\quad
+ \left(\frac{E-\epsilon}{s}\right)'=
+ \frac{s v_0^2+\epsilon-k_0v_0+F_0\theta}{s^2}.
 \]
-converge with first derivatives on bounded $x$ intervals to the signed frozen unstable branch cut at $l=\sigma_j\lambda$. Here the limiting scalar data do not depend on the four parameters. To verify this first work at $t=D_j+\xi$, $\xi\le0$ fixed. The parameter derivative at fixed $\xi$ is the one in (8) minus $\kappa \xi\dot z$ for each state variable $z$. Thus the $y$ derivatives have limiting bounds $C(1+|\xi|)e^{\mu\xi}$ and compactness on bounded negative intervals. The limiting position divided by $R_j$ is $E_j(c)$ with first derivatives also here, by the preceding position integral and the bounded terminal displacement in $t$. Hence the limiting relation $f^2+g^2=1$ of the frozen scalar coordinates holds also on differentiation, since $F^2+G^2=|X|^2$. The limiting scalar derivatives therefore solve the homogeneous linearization of the small past problem with zero terminal $l$ and $g=\sqrt{1-f^2}$. The two projection kernels of Section 2 of \hyperref[secRotatingRadialWave]{Part I} imply they vanish. The conversion $t-D_j=x+o(1)$ and $\rho/R_j^{1/3}=1+o(1)$ is valid with first derivatives on bounded $x$ intervals. Ordinary smooth dependence in the inner equations gives the result also on bounded positive intervals. The vector data converge with the rotation (9) because $\mathcal D X=GT-FN$.
+For every $\epsilon>0$ the quotient is eventually increasing to zero. Thus $E\le\epsilon$ everywhere, by monotonicity of $E$. At zero the two energies add to zero by (6), so both vanish identically. The two modes are zero by the derivative identity.
 
-\Needspace{5\baselineskip}\subsection{3. Differentiating the wave map at fixed phase}
-
-Suppress the side index. Set $R=\alpha R_*$, $\epsilon=R_*^{-2}$, $\delta_R=R^{-2/3}$ and use the outward orientation. As in Section 4 of \hyperref[secRotatingRadialWave]{Part I}, put
+Consequently
 \[
-\fitmath{Y=X/R,\quad w=|S|/R^2,\quad e=S/|S|,\quad
-  \eta=Y\cdot e,\quad \zeta=Y\cdot Je,\quad I=\sqrt w\,\zeta .}
+              (U_+,U_-,K,L_+-L_-)\ne(0,0,0,0).                     \tag{9}
 \]
-In this section $U_\sigma=\sigma U(\phi)$ denotes the signed oscillator value,  $v=\sigma U'(\phi)$, $u=U^2/2$, and
+Indeed if the first three limits vanish, then $\kappa=0$ on both sides and the two terminal limits in (8) vanish. If the last limit vanishes as well, the center argument gives arbitrarily small data on any fixed initial window. On the remaining interval the forward and backward estimates with weight $w_{D_1}$ give a bound strictly below one for the normalized difference. Here $\sum\Delta y_i(D_1)=0$, the clock error tends to zero in the weighted estimate, and the terms with $\Delta q$ are multiplied by (7). See \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/RadialResidual.lean}{the residual bounds} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/RadialResponse.lean}{the two-end argument}. This contradicts the defining maximum for $d$. This use of the angle energy removes the need to evaluate a Fourier integral at the center.
+\Needspace{5\baselineskip}\subsection{3. Comparing the waves at equal phase}
+Write $\xi$ for outward arclength from the cut multiplied by $(1+R_j)^{1/3}$. In this paragraph curvature, its derivative, $F,G$ are in the corresponding units, with respective divisors $(1+R_j)^{1/3},(1+R_j)^{2/3},1+R_j,1+R_j$. Put
 \[
-\fitmath{T=ue-vJe,\quad N=ve+uJe,\quad p=\mathcal D Y\cdot N,\qquad
- \ell=(w/\delta_R^2)^{3/2},\quad g=(1+U_\sigma p/(2\ell))^{-1}.}
+ \eta=R_*^{-2/3},\qquad d_j=(1+R_j)/R_*,\qquad P_j=d_j^{-4/3}.
 \]
-We prove at the terminal phase $\phi=\Phi/2=\mathcal B_*/\epsilon$ the following convergence \textbf{with first derivatives in all four parameters}:
+Thus $d_j\to1$, $\Delta d_j=\Delta\alpha_j$ and the two coefficients of the inner equation are $aP_j\eta^2$ and $P_jB\eta^3$. We suppress the side subscript except in $P_j,d_j$. Use $t=\phi^{1/3}$ in the region of large positive phase. Its upper endpoint $T_*=(\Phi/2)^{1/3}$ is common to all four waves and $\eta T_*=\mathcal B_*^{1/3}$. In the following formulas $h=\sigma_j U(t^3)$, $v=\sigma_j U'(t^3)$ and $u=h^2/2$. Set
 \[
-\fitmath{\begin{aligned}
-  w&\to w_0(\tau_\alpha),\quad \eta\to \gamma\tau_\alpha-1,\quad
-        e\to-E_j(c),\\
-  I/\delta_R&\to \sigma C_{\rm f}
-                  +B\alpha^{2/3}\mathcal M(\tau_\alpha),
-      \qquad \mathcal B(\tau_\alpha)=\mathcal B_*/\alpha^2 .
- \end{aligned}} \tag{10}
+ r=\sqrt{|S|},\qquad A_0=r/t,\qquad m=A_0^3,\quad
+ -W=uG-vF,\qquad Y=-uF-vG,\quad p=-vW+uY.
 \]
-The last equation uses the unique $\tau_\alpha$ near $1/\gamma$. Throughout we may shrink the fixed parameter neighborhood.
-
-For convergence without derivatives the argument of (13) of \hyperref[secRotatingRadialWave]{Part I} applies from the cut. The incoming data there have just been proved, with the fixed radial vector replaced by $E_j(c)$ and the frozen orbit reflected for the negative sign. The proof uses only bounded $|b|/\delta_R$ and the exact signed drift (14) there. The limiting phase equation gives $\epsilon\phi\to\alpha^2\mathcal B(\tau)$, with $\tau=(s-R)/R$. In particular the terminal phase is attained in the region of strictly increasing phase.
-
-\Needspace{4\baselineskip}\subsubsection*{Equations and starting data}
-
-From now on take a large fixed positive phase $\phi_1$ on the departing oscillation as the initial point for the phase equations. On the frozen solution the phase becomes strictly increasing and unbounded, with derivative comparable to $\sqrt{A_f}$ and $A_f$ comparable to inner time for large positive times by the projection bounds. Thus for sufficiently large fixed $\phi_1$ this point is unambiguous and transverse, and its data converge with first derivatives by Section 2. The actual phase stays increasing from there through the terminal point by (12) and the outgoing lower bound in \hyperref[secRotatingRadialWave]{Part I}.
-
-A prime in the next formulas denotes differentiation in $\phi$. Directly from the phase equations,
+In particular $p=-F$. The two useful primitives are
 \[
-\fitmath{\ell'=-3pvg/2,\qquad
-     Y'=\delta_R^2 T g/\ell^{1/3},\qquad e'=-pu g Je/\ell .} \tag{11}
+\begin{aligned}
+ \psi(h,v,X,Y)&=\tfrac16 h^3(X^2-Y^2/2)-\tfrac12 hvXY,\\
+ J&=rY-\psi(h,v,-W,Y)/r^2+aP_j\eta^2h,\\
+ L&=\int_0^{\xi(t)} k(s)\,ds-\int_{T_*}^{t}3z^2\sigma_j U(z^3)\,dz,\qquad
+ L_c=L-\frac{h^3W}{6t^3m}.
+\end{aligned}\tag{10}
 \]
-Write $P_1$ for the polynomial in the transverse corrector of \hyperref[secRotatingRadialWave]{Part I}, with signed oscillator variables,
+The integral with lower endpoint $T_*$ cancels in the differences on each side. At the meeting point $L$ is the actual turn after the cut.
+
+\textbf{Regularity and entry.}
+Use the positive-stress estimates from Part III on the interval from a sufficiently large fixed inner arclength to a little past the meeting point. They give $\xi\le C r^2$ and upper and lower positive bounds on the ratio of phase speed to $r$. One way to see the uniformity is to divide a putative bad sequence into bounded inner distances, distances tending to infinity at zero relative slow time, and positive limiting slow times. The frozen, outgoing and interior estimates apply to these three cases respectively. Inverting the phase gives
 \[
-\fitmath{P_1=\frac{U_\sigma^3}6(A_1\eta-B_1\zeta/2)
-     -\frac{U_\sigma v}3(B_1\eta+A_1\zeta/2)-wU_\sigma,\qquad
-       A_1=a\eta-b\zeta,\quad B_1=b\eta+a\zeta.}
+ \xi'(t)=\frac{3t^2}{r}\left(1+\frac{hp}{2r^3}\right)^{-1}.
 \]
-Set
+Since $(r^2)_\xi$ is bounded, integrating the upper phase-speed bound gives $t^3\le C r^3$. For the reverse inequality integrate $(r^3)_\xi\le C\phi_\xi$ from the fixed initial point. The equation for $J$ is the sum of an integrable error $O(\xi^{-2})$ and a rotation term with bounded integral up to the meeting point. These estimates, including the initial interval, give
 \[
-\fitmath{J_0=I/\delta_R=\ell^{1/3}\zeta,\qquad
-             J_c=J_0-P_1/\ell^{2/3}.}
+ A_0+A_0^{-1}+|W|+|J|+t|Y|\le C \qquad(t_0\le t\le T_*).
 \]
-Then
+See \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/IndividualBounds.lean}{the individual bounds}. By (8), division by $d$ leaves zero limiting differences of all four cut data. The driven coefficients also have differences $o(d)$, since they carry $\eta^2$ and $\eta^3$. On bounded inner intervals ordinary continuous dependence with a Lipschitz estimate therefore gives differences $o(d)$. Local phase inversion transfers this to every sufficiently large fixed $t_0$. Thus the five variations of $m,W,Y,J,L$ tend to zero there. No inverse is needed near the cut itself.
+
+\textbf{Four equations.}
+On one side write $M=\Delta m$, $N=\Delta W$, and let $A_1,A_2$ stand for the two values of $A_0$. Subscripts in parentheses distinguish the two waves. Substitution of (10) gives
 \[
-\fitmath{J_c'=\frac{b|Y|^2}{3\ell^{2/3}}+
-                      \ell^{-5/3}\mathcal R .} \tag{12}
+\begin{aligned}
+ t M'+3M&=\tfrac92 v^2 N+t^{-1}\Delta E_m,\\
+ N'&=3\eta^2tu\left(
+ \frac{P_{j,(1)} M}{A_1A_2(A_1^2+A_1A_2+A_2^2)}
+ -\frac{\Delta P_j}{A_2}\right)+t^{-2}\Delta E_W,\\
+ (\Delta J)'&=3\eta^3t^2u\,\Delta(P_jB)+t^{-2}\Delta E_J,\\
+ (\Delta L_c)'&=t^{-2}\Delta E_L .
+\end{aligned}\tag{11}
 \]
-Here $\mathcal R$ is a smooth periodic function of phase and a smooth function of $Y,e,w,1/\ell,a,b$ on the compact range in use, with bounded derivatives. Indeed (14) of the same paper gives $J_0'=\ell^{-2/3}g[(P_1)_\phi+b|Y|^2/3]$, where the partial derivative keeps the slow variables fixed. Since $\ell(g-1)=-U_\sigma p g/2$, $\ell Y'=wTg$, $\ell e'=-pu g Je$ and $\ell w'=2w\ell'/3$, differentiation gives (12) with the stated regularity.
-
-At $\phi_1$ we have $\ell_1\asymp\phi_1$, $Y_1\to E_j(c)$, $\ell_1$ tends to the corresponding frozen $A_f^{3/2}$, and $J_{c,1}$ tends to the signed frozen corrected value at that phase. All these convergences hold in first derivatives as well, so $\partial\ell_1,\partial J_{c,1}\to0$ for fixed $\phi_1$. As $\phi_1\to\infty$ the limiting corrected value tends to $\sigma C_{\rm f}$.
-
-\Needspace{4\baselineskip}\subsubsection*{Uniform estimates at small slow time}
-
-For $\phi_1\le\phi\le h_0/\epsilon$, with $h_0>0$ sufficiently small, we have
+For clarity, the identities used in collecting powers of $t$ are
 \[
-\fitmath{\ell\asymp\phi,\qquad |J_0|\le C,\qquad \eta<-1/2 .} \tag{13}
+ Y=\frac{J+\psi/r^2-aP_j\eta^2h}{tA_0},\quad
+ a-1=-\frac{(\eta t B)^2}{(1+a)t^2},\quad
+ (1+hp/(2r^3))^{-1}-1=\frac{-hp}{2t^3m+hp}.
 \]
-The constants are independent of large fixed $\phi_1$ once $n$ is large enough depending on it. To see this, start the small-stress argument of (15) in \hyperref[secRotatingRadialWave]{Part I} at $\phi_1$. It gives $w\asymp w_1+\tau-\tau_1$, by the lower bound there and the bounded arclength derivative in $\tau$. Integrating the phase speed comparable to $R^2\sqrt w$ gives $\ell\asymp\phi$ since $\ell_1\asymp\phi_1$. The integrated transverse bound divided by $\delta_R$ is at most $|J_0(\phi_1)|+C/\ell_1^{2/3}+C|b|\sqrt w/\delta_R$, which is uniformly bounded by the frozen limit and the parameter range. This proves (13).
+The term $3uvW/(tm)$ in the angle derivative cancels against the derivative of $h^3$ in (10). The errors are smooth functions on bounded sets of the displayed variables, $1/t,\eta t,h,v$, with denominators bounded away from zero. In particular their divided differences are uniformly bounded as long as the state and parameter differences divided by $d$ are bounded. The exact numerators are in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/CubicDynamics.lean}{the differentiated equations} and the subtraction is in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/WaveDifferences.lean}{the secant equations}.
 
-For a first parameter derivative at fixed $\phi$ take suprema over the indicated interval,
+\textbf{Uniform bounds for the differences.}
+The positive off-diagonal coefficients in the first two lines of (11) are decisive. For
 \[
-\fitmath{U_0=\sup|\partial Y|,\quad V_0=\sup|\partial\ell|/\ell,\quad
-                W_0=\sup|\partial J_c|,\qquad Z_0=1+U_0+V_0+W_0 .}
+ |tM'+3M-u_1 N|\le C/t,\quad |N'-v_1M-P_0 D_0|\le C/t^2,
+ \quad 0\le u_1\le 6,\quad 0\le v_1,P_0\le C\eta,
 \]
-Because $\eta<-1/2$, the direction $e$ is a smooth function of $Y,\zeta$ on this range. Differentiating $\zeta=\ell^{-1/3}J_c+P_1/\ell$ and using $|\partial w|\le Cw(1+V_0)$ gives
+use $2H,H$ as comparison functions, where
 \[
-\fitmath{|\partial\zeta|\le C\ell^{-1/3} Z_0,\qquad
-         |\partial e|\le C(U_0+\ell^{-1/3} Z_0).}
+ H(t)=(\epsilon+C/t_0-C/t)\exp(3C\eta t).
 \]
-In the first bound the term $C|\partial e|/\ell$ is absorbed by taking $\phi_1$ large. Now differentiate (11)–(12). Since $|\partial b|\le\delta_*$, $|\partial a|\le C\delta_*^2$ and $|\partial g|\le C Z_0/\ell$, integration gives
+Multiplication of the first inequality by $t^2$ gives the derivative of $t^3 M$. The term $3(2H)$ dominates $u_1 H$. The derivative of $H$ absorbs $2v_1H$ and the error, with room for a forcing $|D_0|\le\epsilon$. Apply the comparison with both signs.
+
+To justify the bound on the errors, first replace $d$ by $R d$ for a sufficiently large fixed $R$. Up to the first time one of the four divided differences of $m,W,J,Y$ has magnitude one, all error constants are independent of $R$. Choose $\epsilon$ small, then $R$ large enough to bound the divided parameter changes by $\epsilon$, and finally $t_0$ large. The comparison just proved and integration of the third line give strict bounds below one for the first three differences. The identity for $Y$ bounds the fourth by $C/t$. This excludes a first contact. Returning to the original divisor costs a fixed factor. Integration of the last line of (11), followed by $t_0\to\infty$, gives $\Delta L(T_*)\to0$.
+
+\textbf{Endpoint signs.}
+We say that a sequence responds to $D_0$ when it tends to zero for $D_0=0$, is eventually bounded below by a positive constant for $D_0>0$, and satisfies the reversed assertion for $D_0<0$. The forcing has a strictly positive integrated coefficient. Indeed
 \[
-\fitmath{\begin{aligned}
- \sup|\partial Y-\partial Y_1|&\le C h_0^{2/3} Z_0,\\
- \sup|\partial J_c-\partial J_{c,1}|&\le
-                  C(h_0^{1/3}+\phi_1^{-2/3})Z_0,\\
- V_0&\le C\left(|\partial\ell_1|/\ell_1+
-                   U_0+\delta_*+\phi_1^{-1/3}Z_0\right).
- \end{aligned}} \tag{14}
+ (t^3-hv)'=9t^2u^2,\qquad 0\le u\le1,\qquad \eta T_*=\mathcal B_*^{1/3}>0 .
 \]
-For the first two lines the integrands are bounded by $C\delta_*^2\phi^{-1/3} Z_0$ and $C(\delta_*\phi^{-2/3}+\phi^{-5/3})Z_0$ respectively. For the third line $|\partial\ell'|\le C(U_0+\delta_*+\phi^{-1/3}Z_0)$ and we divide the integrated estimate by $\ell\asymp\phi$. Substituting the first bound into the third, then choosing $h_0$ small and $\phi_1$ large, bounds $Z_0$ uniformly. This argument also holds on every shorter such interval.
-
-\Needspace{4\baselineskip}\subsubsection*{Passing the derivatives through the slow limit}
-
-Set $h=\epsilon\phi$, $L_1=\epsilon\ell=\alpha^2 w^{3/2}$. At any fixed small $h>0$ the estimates just proved give uniform bounds on all derivatives of first order, with $|\partial L_1|\le Ch$ and $L_1\asymp h$. On compact intervals away from zero through $h=\mathcal B_*$, $L_1$ is bounded below by the already proved convergence without derivatives. The equations in $h$ and their parameter derivatives now give compactness on all these intervals by the linear variational equation and Gronwall's inequality. In this coordinate the equations read
+Integration on $[T_*/2,T_*]$ gives a positive lower bound for the integrals of both $\eta^3t^2u$ and $\eta^2tu$. For positive limiting forcing use the one-sided lower comparison with arbitrarily small initial errors. Thus $M,N$ have vanishing negative parts at the endpoint, and $N$ has a strictly positive lower bound there. The zero and negative cases follow by two-sided comparison and sign reversal. In (11), $-\Delta P_j\to4U_j/3$. Since $m$ is bounded below and $W(T_*)\to0$, the product rule for differences now shows that
 \[
-\fitmath{\begin{aligned}
- (L_1)_h&=-3pvg/2,\quad Y_h=\alpha^{-4/3}Tg/L_1^{1/3},\quad
- e_h=-pu g Je/L_1,\\
- (J_c)_h&= B|Y|^2/(3L_1^{2/3})+\epsilon^{2/3}\mathcal R/L_1^{5/3}.
- \end{aligned}}
+       \Delta(d_j m),\quad \Delta(d_j W)
+       \quad\hbox{both respond to } U_j \quad\hbox{at } T_* .
+ \tag{12}
 \]
-The fast argument $h/\epsilon$ is independent of all four parameters. Hence the limiting first derivatives solve the differentiated averaged equations
+If $U_j=0$, then $\Delta(P_jB)\to K$. The third equation and the $O(t^{-2})$ correction in $J-rY$ show that $\Delta(P_j^{-1}rY)$ responds to $K$. The proof of these implications is \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/TerminalResponse.lean}{the endpoint comparison}.
+\Needspace{5\baselineskip}\subsection{4. Closure and uniqueness}
+At the common half-phase the two outward arclengths give the same physical parameter modulo the period. This is stronger than equality of position at a possible self-intersection. Indeed, reverse one coordinate and use (3) in the interval of strict phase increase around the midpoint. The reversed parameter also gives the prescribed half-phase. Injectivity there identifies the parameters. Write $\Theta_j$ for the radial turns. In the next display the subscript labels the outward side. Scaling the same physical curvature, load and tangent from the two ends gives
 \[
-\fitmath{(L_1)_h=-\eta,\quad Y_h=\gamma\alpha^{-4/3}e/L_1^{1/3},\quad
- e_h=-\zeta Je/(3L_1),\quad (J_c)_h=B|Y|^2/(3L_1^{2/3}).} \tag{15}
+\begin{aligned}
+ d_+m_+&=d_-m_-,&
+ d_+W_+&=-d_-W_-,\\
+ P_+^{-1}(rY)_+&=-P_-^{-1}(rY)_-,&
+ e^{i(\Theta_++L_+^{\rm wave})}&=e^{i(\Theta_-+L_-^{\rm wave})}.
+\end{aligned}\tag{13}
 \]
-Indeed $a\to1,b\to0,g\to1$ with first derivatives on such compact intervals. For the mean-zero terms use periodic phase primitives and integrate by parts with factor $\epsilon$, also in the differentiated system whose slow variables include the bounded first derivatives. Their $h$ derivatives are bounded by the same equations. The phase means here use $\overline{uv}=\bar v=0$, $\overline{v^2}=2/3$, $\overline{u^2}=1/3$.
+Here $L_j^{\rm wave}$ denotes the value of $L$ in (10) at $T_*$. The sign in the last identity accounts for reversing both the initial and terminal tangents. The factors $d_j$ and $P_j^{-1}$ undo the third and fourth powers of the change of scale. See \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/PhaseMeeting.lean}{the physical matching equations}.
 
-In these limits $\zeta$ and its parameter derivatives vanish because $\zeta=\ell^{-1/3}J_c+P_1/\ell$. In particular $e$ and its derivatives are constant in (15). Their limiting values at $h=0$ are $-E_j(c)$ and its derivatives, by $\eta<0$ near zero and (14). More precisely, apply (14) with $h_0=h$, take $n\to\infty$ and then $\phi_1\to\infty$. The limiting derivatives of $Y,J_c$ tend at zero to $\partial E_j(c),0$, respectively. The limiting value of $J_c$ there is $\sigma C_{\rm f}$ by the same integrable estimate in (12).
+Subtract (13) for the two curves. By (12) the first equality forces the two radius responses to have the same sign, or both to vanish. The second forces opposite signs, or both to vanish. Therefore $U_+=U_-=0$. The third has a common forcing $K$ on the two sides and opposite outputs. Thus $K=0$.
 
-These conditions determine the derivatives uniquely despite the singular initial value $L_1=0$. For differences of two possible derivative limits the $e$ difference is zero. The $L_1$ difference is bounded at time $h$ by $h$ times the supremum of the $Y$ difference up to $h$. The $Y$ difference consequently has supremum bounded by $C\int_0^h t^{-4/3}t\,dt$ times that same supremum, since $L_1\asymp h$. For small $h$ the factor is less than one. The last equation then determines the $J_c$ derivative uniquely and ordinary uniqueness continues all derivatives. The explicit slow solution
+Finally the wave turns have differences $o(d)$. Each radial turn has the same limit for both members of a pair on that side. If $L_+-L_-\ne0$, the difference of the two relative radial turns tends to zero while its quotient by $d$ has a nonzero limit. Hence $d\to0$. Taking the quotient of the two complex equalities in (13) and using $\sin z/z\to1$ now gives $L_+-L_-=0$, a contradiction. This avoids any choice of the branch of a terminal angle. We have contradicted (9). The resulting \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/SignedUniqueness.lean}{signed uniqueness theorem} asserts eventual equality of the generator and all center data, followed by equality of the parametrized curves after rotation and shift.
+
+\Needspace{5\baselineskip}\subsection{5. Realization and removal of the signs}
+For the odd labels take the centrally symmetric solutions of Part I. There is one simple zero at their radial center. On both radial legs the sign persists from that center to the first cut, as in Section 2 of Part I. The cut can be moved within the initial unstable tail without crossing a zero. The total of $2m+2$ therefore gives the wave count $2m+1$. These solutions satisfy the absolute excess hypothesis by Part III.
+
+For the even labels we use the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/RadialWave.md}{reflection construction} for the pure equation $a=1$, $b=0$. The closing condition at the second axis requires $k_s=0$. One may therefore prescribe a crest plus any sufficiently large integer number $m$ of \emph{half} periods. The two faces for the phase equation have opposite signs by the positive lower and upper bounds on accumulated phase divided by the sixth power of the shooting scale. The two remaining face conditions are unchanged. The intermediate value argument on the parameter box gives the required solution for each $m$. Reflection at the two axes gives a closed curve of turning number one. Each half-wave from the first cut to the second axis has exactly $m$ simple zeros. The endpoint on the axis is a crest or a trough. Thus the two halves give $2m$ zeros on the open wave. The identification of the first cut, including exclusion of an intervening zero, is proved in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/EvenWaveCount.lean}{the even count}.
+
+\textbf{Length of the pure profiles.}
+We record how to check the absolute error needed before applying uniqueness. Denote the shooting radius parameter by $R$, so the radial distance in arclength is $R^3\sim DA$. Let $L_0$ be the fixed initial scale in that construction and $\beta=\theta((R/2)^3)$. The radial projection estimate is
 \[
-\fitmath{\begin{aligned}
- \alpha^2\mathcal B(\tau)&=h,\qquad L_1=\alpha^2 w_0(\tau)^{3/2},
-   \qquad Y=(1-\gamma\tau)E_j(c),\quad e=-E_j(c),\\
- J_c&=\sigma C_{\rm f}+B\alpha^{2/3}\mathcal M(\tau)
- \end{aligned}}
+             R^3-|X(R^3)|\le5|\beta|+(16+32L_0^4)/R.              \tag{14}
 \]
-satisfies precisely these conditions and so do its derivatives, by differentiation for $h>0$ and $\mathcal B(\tau)\asymp \tau^{3/2}$ near zero. Thus the limiting derivatives are the derivatives of the explicit solution. Since $J_0-J_c=P_1/\ell^{2/3}$ and its derivatives tend to zero at the terminal phase, (10) follows. The proof allows arbitrary converging parameter sequences, so the convergence is uniform on smaller closed neighborhoods.
+For the first interval differentiate the projected length loss plus twice the angular flux, as in \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/RadialFluxLoss.lean}{the projection estimate}. The derivative is nonpositive when $|k|\le1/2$. At the initial point the cost is at most $5|\beta|$ and at the other endpoint the flux reduces to $-kk_s$, giving a further $4/R$. On $R/2\le r\le R$ integrate $3r^2(1-\cos(\theta(r^3)-\beta))$. The two exponential tails and the middle error give $(12+32L_0^4)/R$.
 
-\Needspace{5\baselineskip}\subsection{4. Closing equations and uniqueness}
-
-Evaluate both sides at $\phi=\Phi/2$ and use their own scales $R_j$. Define the four functions
+To estimate $\beta$, the sum of the two position vectors at the cuts of Part III is $O(A^{1/3})$ by the peak comparison. Reflection places the two cuts on the same half without changing their vertical coordinates. Their distances along the radial portions have sum at least $DA$ for large $A$. Each vertical coordinate is the corresponding distance times $\sin\beta$, up to $O(A^{1/3})$, by the radial direction estimate. Hence $|\sin\beta|=O(A^{-2/3})$. The prescribed small-angle interval gives the same estimate for $|\beta|$. The cuts are within $O(A^{-1/3})$ in arclength of the constructed radial ends by the stress bound at departure. Equation (14) and the estimates of Part III now give complementary length $2DA+O(A^{-1/3})$. Adding the central contribution in (13) of Part III gives, for both parities,
 \[
-\fitmath{\begin{aligned}
-  f_1 &= \alpha_+^2 w_+-\alpha_-^2 w_-,\\
-  f_2 &= \alpha_+\eta_+ +\alpha_-\eta_-,\\
-  f_3 &= \alpha_+^{4/3}(I_+/\delta_{R_+})
-                    +\alpha_-^{4/3}(I_-/\delta_{R_-}),\\
-  f_4 &= \arg\big(e_+/(-e_-)\big),
- \end{aligned}} \tag{16}
+       \lim\frac{(L-\Lambda_* A)A^{1/3}}{\log A}=
+                         \frac{2D^{2/3}C_{\rm f}^2}{3\omega}.
 \]
-using the angle near zero. Their simultaneous vanishing gives exactly the matching conditions. The first and fourth say that the two physical stresses are opposite. The second equates the positions along the common axis. Since $I_j/\delta_{R_j}=\sqrt{|S_j|}(X_j\cdot Je_j)/R_j^{4/3}$, the third equates the transverse positions. Also by (3), if the signs agree then $U(\Phi/2)=0$, while if they differ $U'(\Phi/2)=0$. Thus at equal stress amplitudes the two curvatures are opposite and their derivatives equal. The tangent formula $T=ue-vJe$ now gives opposite tangents and (2) of \hyperref[secRotatingRadialWave]{Part I} gives a smooth join by uniqueness, after reversing the negative side. At the original mark (6) already gives the required join.
+In particular both sequences have vanishing physical excess.
 
-By (10), (16) converges in first derivatives and values to the system obtained by the substitutions
-\[
-\fitmath{\begin{aligned}
-   w_j &\mapsto w_0(\tau_{\alpha_j}),&
-   \eta_j&\mapsto\gamma\tau_{\alpha_j}-1,\\
-   I_j/\delta_{R_j}&\mapsto \sigma_j C_{\rm f}
-                       +B\alpha_j^{2/3}\mathcal M(\tau_{\alpha_j}),&
-   f_4&\mapsto 2\Theta(c).
- \end{aligned}}
-\]
-This system has the root (4). The derivatives of the first two rows in $\alpha_+,\alpha_-$ there are
-\[
-\fitmath{\frac{2}{3\gamma}(1,-1),\qquad
-       -\frac{2\gamma\mathcal B_*}{\sqrt{w_0(1/\gamma)}}(1,1).}
-\]
-The first two rows use no other variables. The third has derivative $2M_*$ in $B$, the fourth depends only on $c$ with derivative $2\Theta'(0)>0$. The Jacobian is invertible. On a sufficiently small fixed closed ball about (4), for large $n$, subtracting the function (16) multiplied by the inverse limiting Jacobian at the root is a contraction of the parameter vector into the ball. Indeed its derivative norm is less than $1/2$, and the center displacement tends to zero. This proves existence and uniqueness for each sign choice and each sufficiently large compatible count, with parameters tending to (4). The input cuts of any sequence in (1) lie in these balls by Section 1.
+\textbf{Exhaustion.}
+Choose one sufficiently small section height for the two constructions. Reflection changes both departure signs. For a sequence satisfying (1), extract the signs and compare with the constructed profiles having the very same counts. Those counts tend to infinity by Section 1, so the comparison sequence also satisfies (1). Signed uniqueness applies and the least positive periods agree. Primitivity follows already from $L/A\to\Lambda_*$, since a shorter period would be at most half as long and would contradict the universal leading lower bound.
 
-\Needspace{4\baselineskip}\subsubsection*{Exact symmetries}
+For completeness, the label descends to the unparametrized image. The lift of a similarity between the two images induces an affine arclength change $s\mapsto s_0+rs$. If its orientation sign in the plane is $\delta_0$, the new generator has coefficients $r^4a$ and $r^4\delta_0 b$. This follows by differentiating the curvature equation and recovering the two load components. Unit normalization forces $|r|=1$. To locate the mark without the original choice of maximum, use $G=0$ with $|k|,|k_s|,|F|\le1$. Every such point has bounded position and stress. In the limit it lies in the interior of the radial return at its center, by the stress and position formulas. The uniqueness in Section 1 now applies modulo the period. Both first cuts are preserved under a planar reflection and exchanged under reversal. The open intervals correspond by translation or by reversal followed by a shift of one period. These maps give bijections of the zero sets, proving \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/IntrinsicLabel.lean}{invariance of the count}.
 
-The ball can be chosen invariant under the following transformations, acting on the reconstructed profiles with $T(0)=(1,0)$.
-
-\par\smallskip\noindent\textbullet\quad If the signs agree, $X(s)\mapsto-X(-s)$ exchanges $\alpha_+,\alpha_-$ and sends $c$ to $-c$, keeping $B$ unchanged. It exchanges the two signed cuts and their wave maps. Thus the transformed solution is the same root of (16). In particular $c=0$ and $F(0)=0$, so both marks, at the initial and terminal joins, are at the origin. At the terminal join this also follows directly from the equality of the transformed curve, since central reversal fixes that parameter and $X$ is odd there. Hence the solution is centrally symmetric. The sign pair $(+,+)$ is obtained by the construction of \hyperref[secRotatingRadialWave]{Part I}, whose odd wave count is $2m+1$ for terminal phase $P/4+mP/2$. Indeed those solutions satisfy (1) by \hyperref[secLogarithmicLength]{Part III}, and their radial cut is the first prescribed one by the estimates of Sections 1–2 of their construction, taking the same small $\lambda$. Equivalently the signed cuts can be moved within their positive unstable tails without passing a zero. Uniqueness identifies the solutions, including the exact count on the radial part. Reflection changes the sign pair to $(-,-)$.
-\par\smallskip\noindent\textbullet\quad If the signs differ, take $X(s)\mapsto QX(-s)$, with $Q$ reflection in the vertical axis. It exchanges $\alpha_+,\alpha_-$, keeps $c$ unchanged and sends $B$ to $-B$. The signs are exchanged and negated, hence unchanged as an ordered pair. The phase convention is preserved since each normalized curvature and its normalized derivative are taken with the new branch sign. Thus it also gives the same root of (16). Therefore $b=0$ exactly and the profile has the stated reflection. The two opposite sign pairs are exchanged by a reflection preserving the initial tangent.
-
-In these symmetry arguments the marked initial conditions and the full two radial problems transform as stated, so uniqueness of the small radial solution ensures equality for the given parameters. Rotations, translations of the original similarity center and arclength shifts only change coordinates. For a noncircular closed immersion the similarity generator is unique in a given scale. Indeed two generators differ by an affine infinitesimal similarity tangent along the curve. Its linear dilation coefficient vanishes by integrating the tangent projection of its derivative over arclength, since a tangential field $hT$ gives the integral of $h_s$. A nonzero remaining rotation forces a circle and a nonzero translation forces a line. Thus the unit-generator scale and center used for the count are intrinsic. The unique central radial mark described in Section 1 and its two first cuts give the same wave count under a change of orientation or a reflection.
-
-\Needspace{5\baselineskip}\subsection{5. The constructed periods meet the length hypothesis}
-
-For completeness this last step verifies (1) also for the even counts. Their parameters tend to (4), so $c\to0$ and $R_j/R_*\to1$. The radial arcs have the straight limit on the scale $R_*$ by (7) and the position integral in Section 2, with $S/R_*^2\to0$. By the slow limit in Section 3 each wave half has scaled length tending to $1/\gamma$ and maximum $w$ tending to $1/(3\gamma)$. Hence $A/R_*\to1/D$, $L/A\to\Lambda_*$. Formula (7) of \hyperref[secLogarithmicLength]{Part III} from both ends gives total turning number $(\sigma_+-\sigma_-)/2=\pm1$, since the remaining radial tangent change tends to zero by (7) of the present paper and $c\to0$. This proves primitivity.
-
-Apply Section 3 of \hyperref[secLogarithmicLength]{Part III} to the comparison arc about the stress maximum. Its physical length is $2A/\omega+O(A^{-1/3}\log A)$. The endpoints are within $O(A^{-1/3})$ in arclength of the two constructed cuts. Indeed, exactly as in Section 4 there, $\sqrt{|S|}/A\le C\delta$ on both radial parts by (7), where $\delta=A^{-2/3}$. The comparison endpoints have $\sqrt{|S|}/A$ between $K\delta/3$ and $C_K\delta$ for a sufficiently large fixed $K$, and each half of the comparison arc extends asymptotically to the corresponding end of the slow diameter. The outgoing estimate $w\ge c_1(\tau-\tau_1)$, $\tau_1=O(R_j^{-4/3})$, bounds the remaining distance to each cut.
-
-\Needspace{4\baselineskip}\subsubsection*{Central curvature and the logarithmic coefficient}
-
-The signs differ, so $b=0$. For the radial boundary problem keep $B=0$, allow the other three parameters to vary in the same neighborhood, and set $D_{\min}=\min(D_+,D_-)$. In (7) one can drop $\sqrt{\delta_*}\nu$ from both weights and $\sqrt{\delta_*}$ from the right hand side. This follows by the same inverse estimate with no fixed forcing, and uniqueness in the original small ball. Thus $|y_j(3D_j/4)|\le C e^{-\mu D_j/4}$. Apply the inverse again on the two shorter intervals $[0,3D_j/4]$, retaining the actual terminal data $l(y_j(3D_j/4))$. The linear bound uses only the two endpoint exponentials on each shorter interval. Since the original suprema of $|y_j|^2+|q_j-q_0|$ are small, the perturbations are absorbed as in (7). It follows that
-\[
-\fitmath{|y_j(t)|\le C\big(|c|+e^{-\mu D_{\min}/4}\big)
-        \big(e^{-\mu t}+e^{-\mu(3D_j/4-t)}\big),\qquad 0\le t\le3D_j/4.} \tag{17}
-\]
-Write $\theta_j^0$ for the real tangent angle at $t=D_j/2$ in each outward orientation, using initial angles $0$ and $\pi$. By (17), at $c=0$ the difference $\Delta=\theta_+^0-(\theta_-^0-\pi)$ is $O(e^{-\mu D_{\min}/4})$ for fixed $\alpha_+,\alpha_-$. Its derivative with respect to $c$ tends uniformly to $2\Theta'(c)$ by (9) and its proof. This derivative is bounded below by a positive constant on the small neighborhood. Consequently
-\[
-\fitmath{|c|\le C\big(|\Delta|+e^{-\mu D_{\min}/4}\big).} \tag{18}
-\]
-
-We apply this inequality to the closed solutions. To compare the two radial directions use the position estimate in Section 2 of \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/HighStress/ClosedPeriodRemainders.md}{ClosedPeriodRemainders}. In coordinates where $S/|S|=1$ at the chosen maximum, let $X/(DA)=u_0+iv_0$ there. Both $u_0$ and $v_0$ are $O(\delta)$ by Section 3 of \hyperref[secLogarithmicLength]{Part III}. Since $b=0$, at the endpoints $x=\pm q$ of the comparison arc, $q=\pi/2-K\delta$, we have
-\[
-\fitmath{\frac{X(\pm q)}{DA}=(u_0+iv_0)\cos q\ \pm\sin q+O(\delta^2)
-                           =\pm1+O(\delta^2).} \tag{19}
-\]
-The two radial cuts satisfy these same position estimates with the corresponding signs, since their physical distances to the comparison endpoints are $O(A^{-1/3})$.
-
-Let $E_j^0$ be the unit tangent with angle $\theta_j^0$ in the original coordinates. Then
-\[
-\fitmath{|X_j(R_j)-R_j E_j^0|\le C(|c|+A^{-1/3}).} \tag{20}
-\]
-Indeed $|X(0)|=|F(0)|\le C(|c|+e^{-\mu D_{\min}/4})$ by (17). On the first half in $t$, integrating (17) from $t$ to $D_j/2$ gives
-\[
-\fitmath{|\theta_j(t)-\theta_j^0|\le C(|c|+e^{-\mu D_{\min}/4})
-             (e^{-\mu t}+e^{-\mu D_j/4}),\qquad 0\le t\le D_j/2 .}
-\]
-On the second half the original weight gives $|\theta_j(t)-\theta_j^0|\le C(e^{-\mu D_j/2}+e^{-\mu(D_j-t)})$. With $ds/dt=1/\rho$ this costs $O(A^{-1/3})$ in the integral of the absolute angle difference, whereas the first half costs $O(|c|+e^{-\mu D_{\min}/4})$. These estimates prove (20).
-
-By (19) the directions from the origin to the two cuts are opposite up to $O(\delta^2)$. Using (20), $R_j\asymp A$ and $\Delta\to0$ yields
-\[
-\fitmath{|\Delta|\le C(\delta^2+|c|/A),\qquad |c|\le C\delta^2}
-\]
-by (18) and absorption. Thus each radial arc has projection loss $O(A^{-1/3})$ onto its own constant direction by (20). The two constant directions after reversal differ by $O(\delta^2)$, costing at most $O(A\delta^2)=O(A^{-1/3})$ even by the triangle inequality. The two extra pieces adjoining the comparison endpoints also cost $O(A^{-1/3})$. It follows that the entire complementary arc has length at most its chord length plus $O(A^{-1/3})$. Its chord is $2DA+O(A^{-1/3})$ by (19).
-
-Combining this with (13) of \hyperref[secLogarithmicLength]{Part III} proves (1) and yields for the even family
-\[
-\fitmath{\frac{L-\Lambda_* A}{A^{-1/3}\log A}
-          \longrightarrow \frac{2D^{2/3}C_{\rm f}^2}{3\omega}.}
-\]
-The odd family has the same limit by Section 4 of that paper. This completes the classification.
+Thus one can select the representative with positive first sign and terminal sign determined by parity. Every sufficiently large label is attained, and every sequence in (1) eventually has a unique such representative up to similarity. If a fixed positive window failed, one could take $A\ge j$ and $L-\Lambda_* A\le 1/j$ along counterexamples. Part III makes the excess eventually nonnegative. This gives a sequence in (1), a contradiction. This is the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/NearMinimum/NearMinimumClassification.lean}{classification theorem}. Its hypotheses concern the absolute length excess, and the even label counts only the oscillating arc.
 \end{document}

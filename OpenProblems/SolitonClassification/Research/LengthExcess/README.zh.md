@@ -1,6 +1,6 @@
 # 长度接近下界时的旋转系数与长度余项
 
-[长度首项下界](../Period/README.zh.md) · [达到首项的旋转膨胀解](../RotatingFamily/README.zh.md) · [对数修正研究稿](../HighStress/LogarithmicLength.md) · [近等号分类研究稿](../HighStress/NearMinimumClassification.md)
+[长度首项下界](../Period/README.zh.md) · [达到首项的旋转膨胀解](../RotatingFamily/README.zh.md) · [对数修正研究稿](../HighStress/LogarithmicLength.md) · [近等号分类总定理](../NearMinimum/README.zh.md) · [论文第三、四部分](../HighStress/RotatingExpanders.tex)
 
 最大应力记为 $A^2$，闭合周期的长度记为 $L$。已证明 $A\to\infty$ 时 $L/A$ 的下极限至少为 $\Lambda_*=2\sqrt{3\gamma}(1+1/\gamma)$。达到这个首项时，极限曲线沿同一直径往返。研究稿进一步考察最小长度与 $\Lambda_* A$ 的差，以及旋转系数能取哪些渐近值。
 
