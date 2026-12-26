@@ -15,3 +15,4 @@
 | [任意支撑点的时钟和校正项](../SupportCoordinates/README.zh.md) | 保留正反方向和自由起点，分别估计位置与应力。 |
 | [旋转项投影与区间误差](../AngularWindows/README.zh.md) | 用横向应力控制旋转对两个方向的影响。 |
 | [平方模的二阶比较](../SquareTransport/README.zh.md) | 把位置与应力转到振子坐标，在两个端点分别投影。 |
+| [从最大应力点与大半径点出发](../SupportRadiusBounds/README.zh.md) | 验证两种方向的首次接触论证和峰值处的混合项。 |
