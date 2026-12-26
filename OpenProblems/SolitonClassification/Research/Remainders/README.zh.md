@@ -14,3 +14,4 @@
 | [周期支撑上的横向应力](../TransverseStress/README.zh.md) | 用周期极值原理得到行列式估计，允许应力为零。 |
 | [任意支撑点的时钟和校正项](../SupportCoordinates/README.zh.md) | 保留正反方向和自由起点，分别估计位置与应力。 |
 | [旋转项投影与区间误差](../AngularWindows/README.zh.md) | 用横向应力控制旋转对两个方向的影响。 |
+| [平方模的二阶比较](../SquareTransport/README.zh.md) | 把位置与应力转到振子坐标，在两个端点分别投影。 |
