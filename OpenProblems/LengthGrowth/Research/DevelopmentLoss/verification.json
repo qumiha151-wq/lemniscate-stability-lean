@@ -1,0 +1,61 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "method": "Lean compiler with fixed toolchain and hash-checked project dependencies. Each new module was compiled with no warnings. Existing dependencies reused by source and object SHA-256, including direct import hashes. No independent rebuild of all dependencies is claimed.",
+  "modules": 167,
+  "compiled": [
+    {
+      "module": "LengthGrowth.LongChords.WindowBudget",
+      "source_sha256": "4ad615976642de0e8c71d7c2a2ebf59bb7af70453c415ce974ff59e3b0d489ba",
+      "direct_project_imports": {
+        "LengthGrowth.ActualFlow.GrowthEquivalence": "0c2f6dd131fcdfa4f0cb7689e8f645f82e6c87881ea9add55b5e870b22f1afb9",
+        "LengthGrowth.ActualFlow.AveragedEnergyDecay": "5782297727abf450c006be2b9f077a806dcb36becc6c24042a2f8715abb44e80"
+      },
+      "log": "'LengthGrowth.LongChords.Test.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.select' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.Window.cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.Window.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.Window.total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.scan_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.tent_area' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "f68cd1ec324a8cbf469ab197a99f42b38fb95c32f6c23752016a2bfb6d50ed1a",
+      "seconds": 19.22
+    },
+    {
+      "module": "LengthGrowth.LongChords.ChordIntegral",
+      "source_sha256": "6261b783ec439e601dd79e0f24f1af88b08a191edf80ac0b66ce3b4b05b209ad",
+      "direct_project_imports": {
+        "LengthGrowth.LongChords.WindowBudget": "f68cd1ec324a8cbf469ab197a99f42b38fb95c32f6c23752016a2bfb6d50ed1a"
+      },
+      "log": "'LengthGrowth.LongChords.Test.frame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.axis_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.Window.local_chord' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.Window.by_chord' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "2f7e1ea8bad6dda856ff0715caecb0eeb1577d4ead954d20ecb242db833977f2",
+      "seconds": 18.05
+    },
+    {
+      "module": "LengthGrowth.LongChords.ChordCriterion",
+      "source_sha256": "c236b75a0fa1eb5d712b040e5a6d60dbebea0a9fe43de4c8e3c50177dfe36c27",
+      "direct_project_imports": {
+        "LengthGrowth.LongChords.ChordIntegral": "2f7e1ea8bad6dda856ff0715caecb0eeb1577d4ead954d20ecb242db833977f2",
+        "LengthGrowth.ActualFlow.NashSharp": "782a8d7d0e868fe239e360c9d8f0067c4f6e9fab730baa1c23bac0d71f21ef75"
+      },
+      "log": "'LengthGrowth.LongChords.Trajectory.scaled_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Trajectory.on_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Trajectory.chord_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "c02107c1848368b2761ccba886a5e6009148c9f7cdef25d4f94496e1991769a7",
+      "seconds": 15.24
+    },
+    {
+      "module": "LengthGrowth.LongChords.DevelopmentLoss",
+      "source_sha256": "2667c8928a3c404346e2a43a0354fabbdd492c71ebe2b5fd17769599ead28203",
+      "direct_project_imports": {
+        "LengthGrowth.LongChords.ChordCriterion": "c02107c1848368b2761ccba886a5e6009148c9f7cdef25d4f94496e1991769a7"
+      },
+      "log": "'LengthGrowth.LongChords.Test.Window.angle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Test.Window.by_angle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Trajectory.from_development' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LengthGrowth.LongChords.Trajectory.all_angles' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "olean_sha256": "fd6111fb62c0d6d89d4a2017fcb73a75fdc53a8bff5b1cd8728d34483d82d86b",
+      "seconds": 15.83
+    },
+    {
+      "module": "LengthGrowth.LongChords.DevelopmentLossAudit",
+      "source_sha256": "53c054a576ebacbc7c3b856598555f0658fc3434ae9f01e2be20a317d12eb490",
+      "direct_project_imports": {
+        "LengthGrowth.LongChords.DevelopmentLoss": "fd6111fb62c0d6d89d4a2017fcb73a75fdc53a8bff5b1cd8728d34483d82d86b"
+      },
+      "log": "Checked 122 declarations including 94 theorems in LengthGrowth.LongChords.",
+      "olean_sha256": "36d8208971559c5789173b952026b455cd52a7fcf9cea99eeb069336e67fe954",
+      "seconds": 15.84
+    }
+  ],
+  "exit_code": 0
+}
