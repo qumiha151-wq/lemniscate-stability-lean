@@ -20,7 +20,7 @@
 | 编号 | 原稿及验收目标 | 核对状态 |
 | --- | --- | --- |
 | L1 | [正应力下的相位](LengthGrowth/Research/LongChords/MacroscopicPhase.md) 的子列、实际曲线到极限方程、相位不增和正则切片公式 | [主定理及正则切片公式](LengthGrowth/Research/MacroscopicPhase/README.zh.md)已经编译。初端按原稿的闭时间段光滑解释。 |
-| L2 | [相位坐标](LengthGrowth/Research/LongChords/PhaseCoordinates.md) 的局部等号、停钟区间、物理时间演化、能量恒等式及原稿中的估计 | 已核实[物理时间演化](LengthGrowth/Research/PhaseRealization/README.zh.md)、[能量和长度恒等式、损失测度、四次根界及投影系数](LengthGrowth/Research/OptimalVelocity/README.zh.md)。[小集合上无力集中](LengthGrowth/Research/MarkedConcentration/README.zh.md)已编译。余下核查连续带标记测试的平方误差极限。 |
+| L2 | [相位坐标](LengthGrowth/Research/LongChords/PhaseCoordinates.md) 的局部等号、停钟区间、物理时间演化、能量恒等式及原稿中的估计 | 已完成。已核实[物理时间演化](LengthGrowth/Research/PhaseRealization/README.zh.md)、[能量和长度恒等式、损失测度、四次根界及投影系数](LengthGrowth/Research/OptimalVelocity/README.zh.md)。[小集合上无力集中](LengthGrowth/Research/MarkedConcentration/README.zh.md)已编译。[带标记测度](LengthGrowth/Research/MarkedLimit/README.zh.md)和[平方误差极限](LengthGrowth/Research/MarkedSquare/README.zh.md)已核实，保留内部时间限制。 |
 | L3 | [长度恢复](LengthGrowth/Research/LongChords/LengthRecovery.md) 的内部紧时间区间一致收敛、应力恢复及长度导数 | 核对 L2 到[已有恢复证明](LengthGrowth/Research/LengthFromStress/README.zh.md)的衔接。 |
 | L4 | [允许应力为零的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md) 的原有假设、空间跳跃、相位极限及定量式 | 单独核验。不得加入 L1 的正应力下界，也不要求证明原文未主张的小应力耗散界自动成立。 |
 | M1 | [共同圆盘](Migration/Research/PhaseHulls/StrictPhaseHulls.md) 的初末迹、严格包含与有限频率结论 | 依赖 L1、L2。按迁移问题独立验收。 |
