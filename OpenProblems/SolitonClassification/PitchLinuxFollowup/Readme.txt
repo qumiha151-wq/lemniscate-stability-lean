@@ -1,5 +1,14 @@
 Linux follow-up for the rotating-pitch theorem
 
+Verified runs and the specified interval
+
+The original two 4000-step grids were accepted in run 44650976356. The
+zero-premise density theorem passed in run 44657378217. Branch/Prior.json
+records the checked report and artifact digest. The independent replay
+in Branch/ConcreteDensity.lean now also verifies the specified interval
+and two-sided accumulation. See Branch/Density.json for compiler outputs.
+The pilot and dispatch instructions below describe the earlier workflow.
+
 The input is the completed Q2 run that compiled the original two signed
 4000-step grids. This job reads its proof objects, verifies them against the
 Q2 receipts and compiles three more Lean 4.33.1 sources. It checks the exact
