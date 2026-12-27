@@ -1,4 +1,4 @@
-import SolitonClassification.RotationPitch
+import SolitonClassification.PeriodicRotationPitch
 import SolitonClassification.LowBendingProfileRigidity
 import Mathlib.Analysis.Calculus.MeanValue
 
