@@ -4,6 +4,20 @@
 
 本清单以基准版本已有的论文结论为准。各问题保留独立的 Lean 入口。后续补入的引理只服务于下表中的命题或对基准文字的遗漏核查。新推广、更好的常数、已替代的计算路线、仅供探索的例子和作者明确标为待证的问题都不进入清单。
 
+## 收尾边界
+
+以 [80e9020](https://github.com/qumiha151-wq/lemniscate-stability-lean/commit/80e9020d4c6bd172ec5ca3c61e489835c55794ef) 的清单状态为起点，尚待补证的数学任务只有三项。原稿基准仍为上方链接的版本。
+
+| 编号 | 最后一项需要交付的内容 | 不要求的内容 |
+| --- | --- | --- |
+| L4 | 在原稿规定的小应力耗散条件下，保留空间跳跃，给出相位不增、正则切片的极限和原稿的定量结论 | 不证明附加耗散条件对所有序列自动成立 |
+| M1 | 从原稿的非退化假设出发，证明共同圆盘、两种时间范围内的严格包含，并从极限返回有限频率 | 不推广到应力过零的情形 |
+| M2 | 给出共同圆盘的原半径公式并接回 M1 的实际曲线 | 不优化半径，不求显式频率阈值 |
+
+L1、L2、L3、S1 和下列已补入的原稿结论转入复核。仅修复与基准稿的实质差异、证明依赖缺失或编译错误。中间引理必须能指向表内或已收录结论所需的一步。遗漏审计核对冻结版本中的数学断言，不把研究设想、旧路线、后续推广或文献中的独立结果变成新课题。
+
+三项通过后，按文末四个复选框验收。清单中须有每项对应的原稿、Lean 入口和验证范围，且无未说明的差异。GitHub 回读与最后一版清单一致即结束。未通过的条目保留未完成标记，不用中间引理的数量折算进度。
+
 ## 怎样验收一条结论
 
 1. 标明原稿、假设、结论和对应的 Lean 声明。检查量词、归一化、时间区间、子列与几乎处处的限制。
@@ -27,7 +41,7 @@
 | M2 | [共同圆盘的明确半径](Migration/Research/PhaseHulls/ExplicitPhaseRadius.md) | 只核验原公式，频率阈值仍由紧性给出。 |
 | S1 | [旋转参数的聚点](SolitonClassification/Pitch/PitchAccumulation.txt) | 已完成。从完整网格核实[指定区间、可数稠密性和双侧聚点](SolitonClassification/Research/PitchDensity/README.zh.md)，以及[分支上任意闭合周期的能量代价与有限性](SolitonClassification/Research/BranchCost/README.zh.md)。 |
 
-其他基准研究稿沿用[专题目录](Topics.zh.md)中的结论，统一进入遗漏审计。若发现旧稿遗漏，只补有原文出处、仍有效的既有结论，并在最终清单中写出出处。
+[专题目录](Topics.zh.md)中的基准稿按上面的收尾边界统一审计。以下两条是已核实的原稿遗漏。
 
 - [无理转角的像闭包](SolitonClassification/Research/BranchAnnulus/README.zh.md)已核实。出处为 [CandidatePitchBranchScope](SolitonClassification/Pitch/CandidatePitchBranchScope.txt) 末段。
 - [固定能量上界下的完整参数谱](SolitonClassification/Research/PitchSpectrum/README.zh.md)已核实有限区间结构、解析族和全部能量水平的择一结论。出处为 [EnergyCappedPitchSpectrum](SolitonClassification/Pitch/EnergyCappedPitchSpectrum.txt)。 [统一间隙、最小值和非圆极限子列](SolitonClassification/Research/PitchAttainment/README.zh.md)已编译。 [同一极限处的解析弧](SolitonClassification/Research/ZeroPitchArc/README.zh.md)已完成。
