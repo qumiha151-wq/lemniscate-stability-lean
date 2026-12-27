@@ -19,8 +19,8 @@
 
 | 编号 | 原稿及验收目标 | 核对状态 |
 | --- | --- | --- |
-| L1 | [正应力下的相位](LengthGrowth/Research/LongChords/MacroscopicPhase.md) 的子列、实际曲线到极限方程、相位不增和正则切片公式 | 已有[局部耗散](LengthGrowth/Research/SharpDissipation/README.zh.md)和[位置演化的弱形式](LengthGrowth/Research/ClockMotion/README.zh.md)。待核验含集中损失的相位链式法则与单调性。 |
-| L2 | [相位坐标](LengthGrowth/Research/LongChords/PhaseCoordinates.md) 的局部等号、停钟区间、物理时间演化、能量恒等式及原稿中的估计 | 已有条件性步骤，待核实从 L1 进入这些步骤的全部条件。 |
+| L1 | [正应力下的相位](LengthGrowth/Research/LongChords/MacroscopicPhase.md) 的子列、实际曲线到极限方程、相位不增和正则切片公式 | [主定理及正则切片公式](LengthGrowth/Research/MacroscopicPhase/README.zh.md)已经编译。初端按原稿的闭时间段光滑解释。 |
+| L2 | [相位坐标](LengthGrowth/Research/LongChords/PhaseCoordinates.md) 的局部等号、停钟区间、物理时间演化、能量恒等式及原稿中的估计 | 式 (7) 的内部相位已由 L1 给出。待核实局部守恒、物理时间演化和后续结论的衔接。 |
 | L3 | [长度恢复](LengthGrowth/Research/LongChords/LengthRecovery.md) 的内部紧时间区间一致收敛、应力恢复及长度导数 | 核对 L2 到[已有恢复证明](LengthGrowth/Research/LengthFromStress/README.zh.md)的衔接。 |
 | L4 | [允许应力为零的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md) 的原有假设、空间跳跃、相位极限及定量式 | 单独核验。不得加入 L1 的正应力下界，也不要求证明原文未主张的小应力耗散界自动成立。 |
 | M1 | [共同圆盘](Migration/Research/PhaseHulls/StrictPhaseHulls.md) 的初末迹、严格包含与有限频率结论 | 依赖 L1、L2。按迁移问题独立验收。 |
