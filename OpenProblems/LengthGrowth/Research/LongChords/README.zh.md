@@ -43,3 +43,4 @@
 | [实际流上的三次测试相消](../CubicCancellation/README.zh.md) | 由力和曲率的实际导数、端点连续性和能量损失推出角度测试时间原函数的一致收敛。 |
 | [随应力变化的测试方向](../PeriodicTests/README.zh.md) | 用可测选取、对角收敛和周期平均处理固定测试与应力方向之间的转换。 |
 | [应力权重与一致逼近](../StressWeights/README.zh.md) | 把角度测试落实到曲率标记，核对应力分量并保留时钟速度权重。 |
+| [真实曲线序列的平移投影](../MaterialProjection/README.zh.md) | 用紧覆盖和逐次截断证明原稿式 (9) 的积分相消结论。 |
