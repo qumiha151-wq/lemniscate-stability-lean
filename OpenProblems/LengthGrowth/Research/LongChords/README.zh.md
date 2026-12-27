@@ -46,3 +46,4 @@
 | [真实曲线序列的平移投影](../MaterialProjection/README.zh.md) | 用紧覆盖和逐次截断证明原稿式 (9) 的积分相消结论。 |
 | [局部相位平均和法向二次矩](../NormalMoments/README.zh.md) | 用三个显式周期原函数识别极限长度密度及法向二次矩。 |
 | [局部耗散的对偶下界](../LocalDissipation/README.zh.md) | 从实际曲线的法向投影出发，用可测时间集合识别耗散下界和总损失率。 |
+| [全部连续空间测试的共同损失极限](../SimultaneousTests/README.zh.md) | 用正线性泛函构造局部损失，选取共同子列并统一对偶下界的零测例外集。 |
