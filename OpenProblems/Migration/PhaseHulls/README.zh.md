@@ -8,3 +8,4 @@
 | --- | --- |
 | [一维投影的时间求导](Research/ProjectionTests/README.zh.md) | 在正则切片的满测集上解释积分检验的弱导数。 |
 | [投影的弱比较](Research/WeakComparison/README.zh.md) | 在两个正则时刻之间传递支撑上界。 |
+| [投影的严格比较](Research/StrictComparison/README.zh.md) | 排除支撑值在正则时刻之间保持不变。 |
