@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | 如何给所有自相似解建立一一对应的参数分类 | [全局实解析返回方程](Research/Analytic/README.zh.md) | [总定理](SolitonClassification/ArcConclusion.lean) |
 | 哪些正旋转参数可由非圆闭曲线实现 | [指定区间、稠密性和双侧聚点](Research/PitchDensity/README.zh.md) | [具体证书与总定理](PitchLinuxFollowup/Branch/ConcreteDensity.lean) |
+| 在这个分支上限制能量与长度之积后还有多少旋转参数 | [任意闭合周期与分母下界](Research/BranchCost/README.zh.md) | [固定上限下的有限性](PitchLinuxFollowup/Branch/ConcreteCost.lean) |
 | 闭合解能否用互不重复、可以自由取值的实数坐标表示 | [解析族与可数例外](Research/Families/README.zh.md) | [参数分类和变形](SolitonClassification/Families/Theorem.lean) |
 | 给定长度上界，需要多少个解析参数块 | [有限分块定理](Research/Preparation/README.zh.md) | [三种有限分类](SolitonClassification/Preparation/Theorem.lean) |
 | 指定能量后还剩多少个自由参数 | [三个参数的上界](Research/Moduli/README.zh.md) | [能量谱与分类](SolitonClassification/Moduli/Theorem.lean) |

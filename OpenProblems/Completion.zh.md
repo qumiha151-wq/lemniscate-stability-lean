@@ -25,7 +25,7 @@
 | L4 | [允许应力为零的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md) 的原有假设、空间跳跃、相位极限及定量式 | 单独核验。不得加入 L1 的正应力下界，也不要求证明原文未主张的小应力耗散界自动成立。 |
 | M1 | [共同圆盘](Migration/Research/PhaseHulls/StrictPhaseHulls.md) 的初末迹、严格包含与有限频率结论 | 依赖 L1、L2。按迁移问题独立验收。 |
 | M2 | [共同圆盘的明确半径](Migration/Research/PhaseHulls/ExplicitPhaseRadius.md) | 只核验原公式，频率阈值仍由紧性给出。 |
-| S1 | [旋转参数的聚点](SolitonClassification/Pitch/PitchAccumulation.txt) | 已从完整网格核实[指定区间、可数稠密性和双侧聚点](SolitonClassification/Research/PitchDensity/README.zh.md)。待核查该分支上所有几何闭合周期与固定能量限制。 |
+| S1 | [旋转参数的聚点](SolitonClassification/Pitch/PitchAccumulation.txt) | 已完成。从完整网格核实[指定区间、可数稠密性和双侧聚点](SolitonClassification/Research/PitchDensity/README.zh.md)，以及[分支上任意闭合周期的能量代价与有限性](SolitonClassification/Research/BranchCost/README.zh.md)。 |
 
 其他基准研究稿沿用[专题目录](Topics.zh.md)中的结论，统一进入遗漏审计。若发现旧稿遗漏，只补有原文出处、仍有效的既有结论，并在最终清单中写出出处。
 

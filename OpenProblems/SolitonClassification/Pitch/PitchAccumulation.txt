@@ -19,8 +19,11 @@ The proof below requires the human+Arb certified actual ODE tube, derivative
 and residual bounds on the radius-r cube, with r=10^-32. Its 4000 forward
 and 4000 backward steps were rerun in RootFullReplay. The numerical suffix
 check in check_pitch_accumulation.py verifies rational consequences of those
-archived bounds. A complete corresponding Lean assembly of the concrete
-8000-step hypotheses is a separate task. Differentiability alone at an
+archived bounds. The Lean proof of the theorem uses the independently verified wider cube
+of radius 10^-24 and the actual two signed 4000-step grids. See
+../PitchLinuxFollowup/Branch/ConcreteDensity.lean and ConcreteCost.lean.
+The smaller cube and sharper slopes below describe the original
+analytic certificate. They are not needed for the Lean proof. Differentiability alone at an
 approximate trajectory would be insufficient here.
 
 Let c=(k0,p0,ell,alpha,b). In the fixed phase gauge, F(c) has four physical
