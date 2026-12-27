@@ -1,0 +1,37 @@
+# 形式化范围与验收清单
+
+[六个问题](README.md) · [已有核验记录](Verification.zh.md) · [论文目录](Topics.zh.md) · [范围基准](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/03d6466022b03389640b51e9060cc06cebbb2de6/OpenProblems)
+
+本清单以基准版本已有的论文结论为准。各问题保留独立的 Lean 入口。后续补入的引理只服务于下表中的命题或对基准文字的遗漏核查。新推广、更好的常数、已替代的计算路线、仅供探索的例子和作者明确标为待证的问题都不进入清单。
+
+## 怎样验收一条结论
+
+1. 标明原稿、假设、结论和对应的 Lean 声明。检查量词、归一化、时间区间、子列与几乎处处的限制。
+2. 若证明分为若干步，核实前一步能提供后一步要求的假设。仅在额外假设下成立的引理不能替代原稿的最终结论。
+3. 同一结论只保留一条完整证明作为验收依据。历史版本保留出处和被替代的理由，不重复形式化。
+4. 验收以结论为单位，模块数和定理数只用于复核覆盖范围。
+
+## 六个原问题
+
+[总表](README.md#六个问题)已经列出主定理入口。本轮只复核现有结论及适用条件。稳定性、闭合自相似分类、长度增长、弧长质心逃逸、自由迁移、正长度惩罚迁移分别核查。两个迁移问题不可互相替代。长度问题的对数增长反例与有限尺度下的条件性上界分开记录。
+
+## 需要逐项对照的现有研究稿
+
+| 编号 | 原稿及验收目标 | 核对状态 |
+| --- | --- | --- |
+| L1 | [正应力下的相位](LengthGrowth/Research/LongChords/MacroscopicPhase.md) 的子列、实际曲线到极限方程、相位不增和正则切片公式 | 已有[局部耗散](LengthGrowth/Research/SharpDissipation/README.zh.md)和[有限频率速度分解](LengthGrowth/Research/ProjectedWork/README.zh.md)。待完成极限速度及含集中损失的链式法则。 |
+| L2 | [相位坐标](LengthGrowth/Research/LongChords/PhaseCoordinates.md) 的局部等号、停钟区间、物理时间演化、能量恒等式及原稿中的估计 | 已有条件性步骤，待核实从 L1 进入这些步骤的全部条件。 |
+| L3 | [长度恢复](LengthGrowth/Research/LongChords/LengthRecovery.md) 的内部紧时间区间一致收敛、应力恢复及长度导数 | 核对 L2 到[已有恢复证明](LengthGrowth/Research/LengthFromStress/README.zh.md)的衔接。 |
+| L4 | [允许应力为零的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md) 的原有假设、空间跳跃、相位极限及定量式 | 单独核验。不得加入 L1 的正应力下界，也不要求证明原文未主张的小应力耗散界自动成立。 |
+| M1 | [共同圆盘](Migration/Research/PhaseHulls/StrictPhaseHulls.md) 的初末迹、严格包含与有限频率结论 | 依赖 L1、L2。按迁移问题独立验收。 |
+| M2 | [共同圆盘的明确半径](Migration/Research/PhaseHulls/ExplicitPhaseRadius.md) | 只核验原公式，频率阈值仍由紧性给出。 |
+| S1 | [旋转参数的聚点](SolitonClassification/Pitch/PitchAccumulation.txt) | 核对已验证的稠密性、指定区间、已认证参数与固定能量限制，逐条标注证明范围。 |
+
+其他基准研究稿沿用[专题目录](Topics.zh.md)中的结论，统一进入遗漏审计。若发现旧稿遗漏，只补有原文出处、仍有效的既有结论，并在最终清单中写出出处。
+
+## 全库验收
+
+- [ ] 审核各条论断与 Lean 入口，记录已被替代的版本，列出结论强度或假设上的差别。
+- [ ] 以最终版本的源码和依赖为准，检查全部保留工程、独立审计入口和证书回放。说明哪些依赖按哈希复用。
+- [ ] 检查声明依赖的公理，限于 `propext`、`Classical.choice`、`Quot.sound`。核查占位证明、额外公理及仅在历史辅助程序中出现的原生计算。
+- [ ] 同步总览、论文和最终成果清单，核对 GitHub 分支的文件与提交。上面各项通过后收尾。
