@@ -23,7 +23,7 @@
 | L2 | [相位坐标](LengthGrowth/Research/LongChords/PhaseCoordinates.md) 的局部等号、停钟区间、物理时间演化、能量恒等式及原稿中的估计 | 已完成。已核实[物理时间演化](LengthGrowth/Research/PhaseRealization/README.zh.md)、[能量和长度恒等式、损失测度、四次根界及投影系数](LengthGrowth/Research/OptimalVelocity/README.zh.md)。[小集合上无力集中](LengthGrowth/Research/MarkedConcentration/README.zh.md)已编译。[带标记测度](LengthGrowth/Research/MarkedLimit/README.zh.md)和[平方误差极限](LengthGrowth/Research/MarkedSquare/README.zh.md)已核实，保留内部时间限制。 |
 | L3 | [长度恢复](LengthGrowth/Research/LongChords/LengthRecovery.md) 的内部紧时间区间一致收敛、应力恢复及长度导数 | 已完成。[长度恢复](LengthGrowth/Research/MaterialRecovery/README.zh.md)和[应力及长度导数](LengthGrowth/Research/ActualRecovery/README.zh.md)使用 L1、L2 的同一条子列。 |
 | L4 | [允许应力为零的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md) 的原有假设、空间跳跃、相位极限及定量式 | 单独核验。不得加入 L1 的正应力下界，也不要求证明原文未主张的小应力耗散界自动成立。 |
-| M1 | [共同圆盘](Migration/Research/PhaseHulls/StrictPhaseHulls.md) 的初末迹、严格包含与有限频率结论 | 依赖 L1、L2。按迁移问题独立验收。 |
+| M1 | [共同圆盘](Migration/Research/PhaseHulls/StrictPhaseHulls.md) 的初末迹、严格包含与有限频率结论 | [迁移子项目](Migration/PhaseHulls/README.zh.md)独立核验。已接入 L2 的弱时间求导。 |
 | M2 | [共同圆盘的明确半径](Migration/Research/PhaseHulls/ExplicitPhaseRadius.md) | 只核验原公式，频率阈值仍由紧性给出。 |
 | S1 | [旋转参数的聚点](SolitonClassification/Pitch/PitchAccumulation.txt) | 已完成。从完整网格核实[指定区间、可数稠密性和双侧聚点](SolitonClassification/Research/PitchDensity/README.zh.md)，以及[分支上任意闭合周期的能量代价与有限性](SolitonClassification/Research/BranchCost/README.zh.md)。 |
 

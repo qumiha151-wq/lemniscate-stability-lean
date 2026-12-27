@@ -1,0 +1,9 @@
+# 高应力相位极限下的共同圆盘
+
+[自由流的迁移问题](../../README.md) · [严格包含原稿](../Research/PhaseHulls/StrictPhaseHulls.md) · [半径原稿](../Research/PhaseHulls/ExplicitPhaseRadius.md) · [验收范围](../../Completion.zh.md)
+
+这个子项目用于自由迁移问题的 M1、M2。通过相对路径引用 [Migration](../lakefile.lean) 和 [LengthGrowth](../../LengthGrowth/lakefile.lean)。在本目录运行 `lake build`。
+
+| 证明步骤 | Lean 核验内容 |
+| --- | --- |
+| [一维投影的时间求导](Research/ProjectionTests/README.zh.md) | 在正则切片的满测集上解释积分检验的弱导数。 |
