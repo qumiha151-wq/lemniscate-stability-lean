@@ -10,7 +10,7 @@
 2. [幂次替换](../../SolitonClassification/PitchSet/EndpointPower.lean)按各系数的消失阶选出缩放，使新方程在极限时至少有一个低次系数非零，同时保持次高次系数为零。
 3. [实根的端点延拓](../../SolitonClassification/PitchSet/RootLifting.lean)由中间值定理和极限多项式实根有限性确定新根的极限。若该点的重数等于原次数，中心化便强迫极限多项式是单项式，与上一步矛盾。于是用严格较小的次数归纳。
 
-本组是零旋转端点的证明步骤，尚需把一维根接回射击参数。
+[解析弧定理](../ZeroPitchArc/README.zh.md)把实根换参数接回射击数据与实际闭合解。
 
 ## 复核
 
