@@ -116,7 +116,7 @@ $$
   |J_{h(t_j)}(t_j)-J_H(s_j)|
    \le C\int_{t_j}^{t_j+H^2}d_j(t)\,dt + C/B_0^2.                      \tag{9}
 $$
-The last term follows by integrating $\epsilon^2/h^4$. [Lean time estimates](../../LengthGrowth/ActualFlow/MovingAverage.lean) · [Audit](LengthRecoveryVerification.json). These verify the endpoint estimate and (9) given the differential inequalities. The spatial estimates and limit argument are analytic proofs.
+The last term follows by integrating $\epsilon^2/h^4$. [Lean time estimates](../../LengthGrowth/ActualFlow/MovingAverage.lean) · [Audit](LengthRecoveryVerification.json). The original audit covers the time estimates. The [complete Lean proof of the conclusions](../ActualRecovery/README.zh.md) uses a square-norm argument for the spatial estimates, passes to the limit and returns to the original length and stress.
 
 For fixed $H$ the rescaled positions in the bending coordinate converge uniformly on compact interior intervals in physical time. This follows from the uniform convergence in the common clock and uniform convergence of the inverse clocks proved in [Phase coordinates](PhaseCoordinates.md). Thus $J_H(s_j)$ converges to $\int\Psi(\rho_H*X_y(\cdot,t_*+H^2))\,dy$, now using the limiting bending coordinate.
 
