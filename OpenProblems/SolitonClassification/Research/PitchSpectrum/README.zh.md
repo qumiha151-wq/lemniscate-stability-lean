@@ -16,6 +16,8 @@
 
 历史记录 [RotationPitchVerification.json](../../Pitch/RotationPitchVerification.json) 所列的旧文件 `RotationPitch.lean` 现存为 [PeriodicRotationPitch.lean](../../SolitonClassification/PeriodicRotationPitch.lean)，源文件 SHA-256 与原记录一致。当前同名旧路径用于另一条反射论证。
 
+[能量间隙、最小值与零旋转极限](../PitchAttainment/README.zh.md)说明原稿第 2 节后半段的结论。
+
 ## 复核
 
 在 [SolitonClassification](../../lakefile.lean) 运行 `lake build SolitonClassification.PitchSet.PitchSpectrumAudit`。本组 3 个模块通过 Lean 4.33.1 编译，无警告。依赖图共 396 个模块，未变动的依赖按哈希复用。[公理检查](../../SolitonClassification/PitchSet/PitchSpectrumAudit.lean)覆盖本次导入的 `ClosedSimilarity.Preparation.PitchSet` 中 25 个声明，其中 18 个定理。仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。

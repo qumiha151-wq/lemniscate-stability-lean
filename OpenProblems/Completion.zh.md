@@ -30,7 +30,7 @@
 其他基准研究稿沿用[专题目录](Topics.zh.md)中的结论，统一进入遗漏审计。若发现旧稿遗漏，只补有原文出处、仍有效的既有结论，并在最终清单中写出出处。
 
 - [无理转角的像闭包](SolitonClassification/Research/BranchAnnulus/README.zh.md)已核实。出处为 [CandidatePitchBranchScope](SolitonClassification/Pitch/CandidatePitchBranchScope.txt) 末段。
-- [固定能量上界下的完整参数谱](SolitonClassification/Research/PitchSpectrum/README.zh.md)已核实有限区间结构、解析族和全部能量水平的择一结论。出处为 [EnergyCappedPitchSpectrum](SolitonClassification/Pitch/EnergyCappedPitchSpectrum.txt)。
+- [固定能量上界下的完整参数谱](SolitonClassification/Research/PitchSpectrum/README.zh.md)已核实有限区间结构、解析族和全部能量水平的择一结论。出处为 [EnergyCappedPitchSpectrum](SolitonClassification/Pitch/EnergyCappedPitchSpectrum.txt)。 [统一间隙、最小值和非圆极限子列](SolitonClassification/Research/PitchAttainment/README.zh.md)已编译。
 
 ## 全库验收
 
