@@ -45,3 +45,4 @@
 | [应力权重与一致逼近](../StressWeights/README.zh.md) | 把角度测试落实到曲率标记，核对应力分量并保留时钟速度权重。 |
 | [真实曲线序列的平移投影](../MaterialProjection/README.zh.md) | 用紧覆盖和逐次截断证明原稿式 (9) 的积分相消结论。 |
 | [局部相位平均和法向二次矩](../NormalMoments/README.zh.md) | 用三个显式周期原函数识别极限长度密度及法向二次矩。 |
+| [局部耗散的对偶下界](../LocalDissipation/README.zh.md) | 从实际曲线的法向投影出发，用可测时间集合识别耗散下界和总损失率。 |
