@@ -29,6 +29,8 @@
 
 其他基准研究稿沿用[专题目录](Topics.zh.md)中的结论，统一进入遗漏审计。若发现旧稿遗漏，只补有原文出处、仍有效的既有结论，并在最终清单中写出出处。
 
+- [无理转角的像闭包](SolitonClassification/Research/BranchAnnulus/README.zh.md)已核实。出处为 [CandidatePitchBranchScope](SolitonClassification/Pitch/CandidatePitchBranchScope.txt) 末段。
+
 ## 全库验收
 
 - [ ] 审核各条论断与 Lean 入口，记录已被替代的版本，列出结论强度或假设上的差别。
