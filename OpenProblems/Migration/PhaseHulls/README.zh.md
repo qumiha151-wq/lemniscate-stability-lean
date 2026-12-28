@@ -12,3 +12,4 @@
 | [物理时间下的支撑函数](Research/PhysicalSupport/README.zh.md) | 由实际相位轨迹推出正则时刻之间各方向支撑函数严格递增。 |
 | [初末相位迹](Research/PhaseTraces/README.zh.md) | 将正则切片的严格包含延拓到主时段的两个端点。 |
 | [停钟时段的空间估计](Research/BranchIntegral/README.zh.md) | 在原曲线上比较分支积分和弯曲能量，保留含实际力的误差。 |
+| [停钟时段的时间估计](Research/BranchVariation/README.zh.md) | 直接对光滑曲线的两个加权积分求导并消去力的空间导数。 |
