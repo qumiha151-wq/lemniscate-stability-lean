@@ -27,3 +27,4 @@
 | [角度误差的耗散估计](Research/RelativeIntegral/README.zh.md) | 核对相对误差恒等式，控制系数差和半径导数产生的误差。 |
 | [实际曲线的相对误差](Research/RelativeTrace/README.zh.md) | 从物理时间弱方程验证固定检验的链式法则与逐时比较。 |
 | [时间步的误差合并](Research/ComparisonClock/README.zh.md) | 由物理切向的时间连续性控制角度跳跃误差，再以积分因子累积。 |
+| [实际方向的角度逼近](Research/AngularApproximation/README.zh.md) | 从已有环带和能量控制出发，使早期实际方向与比较角的加权误差任意小。 |
