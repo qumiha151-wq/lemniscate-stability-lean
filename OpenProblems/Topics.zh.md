@@ -1,8 +1,8 @@
 # 专题与论文稿
 
-[六个问题](README.md) · [核验范围](Verification.zh.md) · [历史记录](#历史记录)
+[六个问题](README.md) · [验收清单](Completion.zh.md) · [核验范围](Verification.zh.md) · [历史记录](#历史记录)
 
-每个专题把中文导读、英文稿和 Lean 证明放在同一行。展开补充资料可查看相关引理和早期计算。部分研究稿提出了更强的结论，完整核验范围见上方说明。
+表中列出专题导读、原稿和 Lean 入口。折叠栏保留补充推导及早期计算，部分旧稿只核验了其中的若干步骤。原稿与现行定理的对应以[验收清单](Completion.zh.md)为准。
 
 [双扭线稳定性](#双扭线稳定性) · [自相似解的分类](#自相似解的分类) · [能级和形状刚性](#能级和形状刚性) · [旋转与高应力](#旋转与高应力) · [长度增长](#长度增长) · [质心逃逸](#质心逃逸) · [整体迁移](#整体迁移) · [简单闭曲线迁移的辅助定理](#简单闭曲线迁移的辅助定理)
 
@@ -53,6 +53,8 @@
 | 主题 | 资料 |
 | --- | --- |
 | 全局旋转率 | [中文说明](SolitonClassification/Research/Pitch/README.zh.md) · [六页证明](SolitonClassification/Research/Pitch/Pitch.tex) · [主定理](SolitonClassification/SolitonClassification/Pitch/Theorem.lean) |
+| 指定区间内的旋转参数 | [可数稠密性与双侧聚点](SolitonClassification/Research/PitchDensity/README.zh.md) · [闭合代价](SolitonClassification/Research/BranchCost/README.zh.md) · [无理转角与圆环](SolitonClassification/Research/BranchAnnulus/README.zh.md) |
+| 固定能量上界下的全部旋转参数 | [有限区间与解析族](SolitonClassification/Research/PitchSpectrum/README.zh.md) · [统一间隙与极限](SolitonClassification/Research/PitchAttainment/README.zh.md) · [过同一极限点的解析弧](SolitonClassification/Research/ZeroPitchArc/README.zh.md) |
 | 大应力下的旋转率衰减 | [中文说明](SolitonClassification/Research/Decay/README.zh.md) · [八页证明](SolitonClassification/Research/Decay/Decay.tex) · [主定理](SolitonClassification/SolitonClassification/Decay/Theorem.lean) · [正应力下界与指数衰减](SolitonClassification/Research/PitchLimit/README.zh.md) · [相位平均与任意阶矩](SolitonClassification/Research/MomentBound/README.zh.md) |
 | 曲率、应力与最远距离 | [中文说明](SolitonClassification/Research/Radius/README.zh.md) · [七页证明](SolitonClassification/Research/Radius/Radius.tex) · [主定理](SolitonClassification/SolitonClassification/Radius/Theorem.lean) · [局部应力估计](SolitonClassification/Research/LocalStress/README.zh.md) |
 | 高应力下的极限形状 | [中文说明](SolitonClassification/Research/Limits/README.zh.md) · [径向运动](SolitonClassification/Research/Radial/README.zh.md) · [穿越与拼接](SolitonClassification/Research/Chain/README.zh.md) · [周期求和](SolitonClassification/Research/Duration/README.zh.md) · [奇偶性与变差](SolitonClassification/Research/Cyclic/README.zh.md) |
@@ -82,11 +84,12 @@
 | 双拐点支撑周期 | [完整有向分类](SolitonClassification/Research/AngleClass/README.zh.md) · [实解析分支](SolitonClassification/Research/CycleGraph/README.zh.md) · [有理转角与无自交曲线](SolitonClassification/Research/RealCycle/README.zh.md) · [由拐点数和转数估计应力](SolitonClassification/Research/ShortLaw/README.zh.md) |
 | 拐点数与弧段估计 | [周期极限与双侧界](SolitonClassification/Research/Inflections/README.zh.md) · [任意弧段的三项误差](SolitonClassification/Research/ArcEstimates/README.zh.md) · [完整支撑周期的精确计数](SolitonClassification/Research/PhasePeriod/README.zh.md) |
 | 闭合周期的长度与能量 | [长度下界与取等条件](SolitonClassification/Research/Period/README.zh.md) · [能量与乘积](SolitonClassification/Research/Bending/README.zh.md) · [长度差](SolitonClassification/Research/Deficit/README.zh.md) · [椭圆公式与统一上界](SolitonClassification/Research/Ellipse/README.zh.md) |
-| 镜面对称性研究稿 | [研究稿](SolitonClassification/Research/HighStress/MultiplePass.md) · [中文说明](AnalyticApproach.zh.md) |
+| 自动镜面对称性（研究设想） | [原稿](SolitonClassification/Research/HighStress/MultiplePass.md)只验证了部分估计。[已证的三种形状](SolitonClassification/Research/ThreeShapes/README.zh.md)保留镜面对称假设。 |
 | 旋转膨胀解研究稿 | [构造](SolitonClassification/Research/HighStress/RotatingRadialWave.md) · [长度接近最短的范围](SolitonClassification/Research/HighStress/NearMinimumClassification.md) · [从负无穷远到正无穷远的 Lean 符号定理](SolitonClassification/SolitonClassification/IncomingSign.lean) · [旋转与最短长度合并稿](SolitonClassification/Research/HighStress/RotatingExpanders.tex) · [高应力三种形状合并稿](SolitonClassification/Research/HighStress/HighStressClassification.tex) |
 | 旋转膨胀解的形式化 | [主定理](SolitonClassification/Research/RotatingExpanders/README.zh.md) · [分步证明](SolitonClassification/Research/RotatingFamily/README.zh.md) · [拐点数与渐近公式](SolitonClassification/Research/EvenRotations/README.zh.md) |
 | 长度接近下界 | [核验索引](SolitonClassification/Research/LengthExcess/README.zh.md) · [对数修正](SolitonClassification/Research/HighStress/LogarithmicLength.md) · [近等号分类](SolitonClassification/Research/HighStress/NearMinimumClassification.md) |
 | 近最短闭解的分类 | [分类步骤](SolitonClassification/Research/NearMinimum/README.zh.md) · [转数公式](SolitonClassification/Research/WindingLaw/README.zh.md) |
+| 近最短长度与闭周期余项 | [最优系数](SolitonClassification/Research/SharpLength/README.zh.md) · [两族的最终分类](SolitonClassification/Research/NearMinimumClassification/README.zh.md) · [闭合周期](SolitonClassification/Research/PhysicalPeriodBounds/README.zh.md) · [最大半径](SolitonClassification/Research/UniformRadius/README.zh.md) |
 
 <details>
 <summary>补充资料与早期证明（38 项）</summary>
@@ -154,6 +157,8 @@
 | 单区间剖面 | [中文导读](LengthGrowth/Research/Barrier/README.zh.md) · [英文证明](LengthGrowth/Research/Barrier/Barrier.tex) · [剖面定理](LengthGrowth/LengthGrowth/Barrier/Theorem.lean) · [完整核验](LengthGrowth/LengthGrowth/Barrier/FlowAudit.lean) |
 | 对数因子的几何来源 | [中文导读](LengthGrowth/Research/Winding/README.zh.md) · [英文证明](LengthGrowth/Research/Winding/Winding.tex) · [Lean 主定理](LengthGrowth/LengthGrowth/Winding/Theorem.lean) · [完整核验](LengthGrowth/LengthGrowth/Winding/AxiomAudit.lean) |
 | 能量衰减与长度上界 | [中文导读](LengthGrowth/Research/Scale/README.zh.md) · [英文证明](LengthGrowth/Research/Scale/Scale.tex) · [Lean 结论](LengthGrowth/LengthGrowth/Scale/Intrinsic.lean) |
+| 长弦与高频相位 | [原稿和分步核验](LengthGrowth/Research/LongChords/README.zh.md) · [共同子列](LengthGrowth/Research/MacroscopicPhase/README.zh.md) · [相位坐标](LengthGrowth/Research/OptimalVelocity/README.zh.md) · [长度恢复](LengthGrowth/Research/ActualRecovery/README.zh.md) |
+| 应力穿过零点 | [原稿](LengthGrowth/Research/LongChords/PhaseThroughZeros.md) · [分项证明](LengthGrowth/Research/PhaseThroughZeros/README.zh.md) · [总定理](LengthGrowth/LengthGrowth/LongChords/ZeroConclusion.lean) |
 | 两种极限形状与精确长度增长 | [中文导读](LengthGrowth/Bernoulli/Orientation.zh.md) · [统一定理](LengthGrowth/Bernoulli/BernoulliFlow/TwoShapes.lean) · [低能量入口](LengthGrowth/Bernoulli/Entry.zh.md) · [静态耗散](LengthGrowth/Bernoulli/Contraction.zh.md) · [实际流的收缩](LengthGrowth/Bernoulli/Evolution.zh.md) · [原研究稿与核验范围](LengthGrowth/Research/NashDeficit/README.zh.md) |
 | 趋圆判据 | [中文导读](LengthGrowth/Research/Threshold/README.zh.md) · [英文证明](LengthGrowth/Research/Threshold/Roundness.tex) · [Lean 总定理](LengthGrowth/LengthGrowth/Threshold/Theorem.lean) |
 | 弹性力下界 | [中文导读](LengthGrowth/Research/Turning/README.zh.md) · [五页证明](LengthGrowth/Research/Turning/Turning.tex) · [曲线与流](LengthGrowth/LengthGrowth/Turning/Evolution.lean) |
@@ -224,6 +229,8 @@
 | 初值邻域与缩放 | [中文导读](PenalizedMigration/Research/OpenMigration/README.zh.md) · [英文证明](PenalizedMigration/Research/OpenMigration/MigrationOpen.tex) · [自由流](Migration/KernelReplay/Free.lean) · [带长度惩罚的流](PenalizedMigration/KernelReplay/Penalized.lean) |
 | 给定时间内的位移上界 | [中文导读](Migration/Research/Stress/README.zh.md) · [八页英文短文](Migration/Research/Stress/Stress.tex) · [Lean 证明](Migration/Migration/Stress/Displacement.lean) |
 | 变系数配平方 | [迁移估计的解析简化](Migration/Research/AdaptiveRate/README.zh.md) |
+| 曲率加权中心与共同圆盘 | [原稿与两档范围](Migration/Research/TurnCenter/README.zh.md) · [实际曲线上的证明](Migration/TurnCenter/README.zh.md) |
+| 正应力相位与凸包 | [严格包含的条件](Migration/PhaseHulls/Research/StrictHulls/README.zh.md) · [全程共同圆盘与显式半径](Migration/PhaseHulls/Research/CommonDisk/README.zh.md) · [独立 Lean 工程](Migration/PhaseHulls/README.zh.md) |
 
 <details>
 <summary>补充资料与早期证明（38 项）</summary>

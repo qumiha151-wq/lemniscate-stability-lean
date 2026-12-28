@@ -15,6 +15,7 @@
 | 在这个分支上限制能量与长度之积后还有多少旋转参数 | [任意闭合周期与分母下界](Research/BranchCost/README.zh.md) | [固定上限下的有限性](PitchLinuxFollowup/Branch/ConcreteCost.lean) |
 | 无理转角时这条分支的像怎样分布 | [无理转角的闭圆环与证书回放](Research/BranchAnnulus/README.zh.md) | [轨道闭包](PitchLinuxFollowup/Branch/ConcreteAnnulus.lean) |
 | 允许所有闭合曲线时旋转参数谱有何结构 | [固定能量上界下的谱](Research/PitchSpectrum/README.zh.md) | [有限闭区间和解析曲线族](SolitonClassification/PitchSet/PitchSpectrum.lean) |
+| 旋转参数趋于零时，能否在同一个非圆极限点构造解析弧 | [间隙、最小值与子列](Research/PitchAttainment/README.zh.md) · [端点解析弧](Research/ZeroPitchArc/README.zh.md) | [非圆极限](SolitonClassification/PitchSet/PitchLimit.lean) · [同一极限点的解析弧](SolitonClassification/PitchSet/ZeroPitchArc.lean) |
 | 闭合解能否用互不重复、可以自由取值的实数坐标表示 | [解析族与可数例外](Research/Families/README.zh.md) | [参数分类和变形](SolitonClassification/Families/Theorem.lean) |
 | 给定长度上界，需要多少个解析参数块 | [有限分块定理](Research/Preparation/README.zh.md) | [三种有限分类](SolitonClassification/Preparation/Theorem.lean) |
 | 指定能量后还剩多少个自由参数 | [三个参数的上界](Research/Moduli/README.zh.md) | [能量谱与分类](SolitonClassification/Moduli/Theorem.lean) |

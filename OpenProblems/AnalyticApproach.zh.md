@@ -1,8 +1,8 @@
 # 从曲率和弧长出发的解析证明
 
-[各问题进度](README.md) · [Miura 与 Wheeler 的原问题](https://arxiv.org/html/2404.12619v3#S1.SS2)
+[六个问题](README.md) · [原论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2) · [验收清单](Completion.zh.md) · [各专题核验记录](Verification.zh.md)
 
-本页保留了几条早期推导。各结论的现行 Lean 入口见[核验范围](Verification.zh.md)。其中[镜面对称的三种形状](SolitonClassification/Research/ThreeShapes/README.zh.md)已证明。本文下方的早期讨论可与[近最短闭解的分类](SolitonClassification/Research/NearMinimum/README.zh.md)对照。该分类包含旋转解和纯膨胀解，采用固定的绝对长度误差窗口。自动镜面对称性有不同的假设与证明要求。
+下文介绍证明的思路，并保留几条早期推导。[镜面对称的三种形状](SolitonClassification/Research/ThreeShapes/README.zh.md)和[近最短闭解的两族分类](SolitonClassification/Research/NearMinimumClassification/README.zh.md)都已形式化，适用的应力和长度范围不同。去掉第一项中的镜面对称假设仍是研究设想。
 
 以下用 $s$ 表示弧长，$k$ 表示带符号曲率，$T,N$ 表示单位切向和左法向。令
 
@@ -88,7 +88,7 @@ $$
  \lim_{t\to\infty}\frac{L(t)^4}{t}=2(2\pi n)^4.
 $$
 
-**从实际曲线到这个极限的证明已通过 Lean。** 以该时刻为新的时间起点，令 $T=(2L(0))^4/(36(2\pi n)^4)$，还得到 $\delta(t)\le\delta(0)(T/(T+t))^{1/18000}$。指数与转数和初始尺度无关。光滑形状收敛仍采用书面论证。
+**从实际曲线到这个极限的证明已通过 Lean。** 以该时刻为新的时间起点，令 $T=(2L(0))^4/(36(2\pi n)^4)$，还得到 $\delta(t)\le\delta(0)(T/(T+t))^{1/18000}$。指数与转数和初始尺度无关。相同偏差条件下，`OneTurnFlow.round_limit` 还给出[光滑收敛到固定圆](LengthGrowth/OneTurn/OneTurnFlow/RoundTheorem.lean)。
 
 [定量证明](LengthGrowth/Research/NashSharp/NashSharp.md) · [任一时刻满足条件即可的 Lean 定理](LengthGrowth/LengthGrowth/ActualFlow/NashSharp.lean) · [核验记录](LengthGrowth/Research/NashSharp/NashSharpVerification.json)
 
@@ -141,7 +141,7 @@ $$
 
 ### 能从方程本身推出镜面对称性吗？
 
-**研究稿提出的自动对称性结论。** 以下结论仍有证明步骤待核验。 预先固定任意正整数 $N$。对充分大的应力峰值 $A^2$，如果最低应力至少为 $\delta A^2$，则每条这样的原始闭合自相似解都有镜面对称性，并且只膨胀、不旋转。应力条件还可放宽到 $\min|S|>K A^{2/3}$，其中 $K$ 取决于 $N$ 且足够大。因而每个充分大且与 $N$ 互素的 $M$ 对应的全部形状恰有三种。这个结论不覆盖任意能量、零转数或者应力很低的情形。
+**以下是研究设想，暂未证实。** 固定正整数 $N$。在应力峰值 $A^2$ 充分大、最低应力至少为 $\delta A^2$ 时，能否从方程推出原始闭合解一定镜面对称且没有旋转？原稿还讨论了较弱的条件 $\min|S|>K A^{2/3}$，其中 $K$ 取决于 $N$。若能证明，上一节的三种形状就能覆盖该范围内所有充分大、与 $N$ 互素的 $M$。目前的[三类定理](SolitonClassification/Research/ThreeShapes/README.zh.md)保留镜面对称假设。
 
 困难在于两条曲线可能在所有通常的幂次近似里都相同。先用[同一个实变量](SolitonClassification/Research/HighStress/MirrorDefect.md)标记从哪一段开始绕行。闭合条件剩下一个周期函数，变化量随绕行次数呈指数级缩小。只估计变化量有多小，无法判断函数有多少个零点。
 
@@ -197,7 +197,7 @@ $$
  q\ge(0.1+0.8/h)^2,\qquad h\longrightarrow\infty,\qquad q\longrightarrow-C_{\rm f}.
 $$
 
-[Lean 定理](SolitonClassification/SolitonClassification/IncomingSign.lean)已经证明从[负无穷远的定性条件](SolitonClassification/SolitonClassification/FrozenIncoming.lean)到 $C_{\rm f}\le-1/100$ 的整个推导，包括最初半圈和随后的所有振荡。[核验报告](SolitonClassification/Research/HighStress/IncomingSignVerification.json)记录了新增模块。从原几何问题构造出满足这些条件的极限轨道，再使实际曲线光滑闭合，目前仍用书面证明。另附的[区间计算](SolitonClassification/Research/HighStress/verify_unstable.py)只用于缩小常数范围。
+[Lean 定理](SolitonClassification/SolitonClassification/IncomingSign.lean)已经证明从[负无穷远的定性条件](SolitonClassification/SolitonClassification/FrozenIncoming.lean)到 $C_{\rm f}\le-1/100$ 的整个推导，包括最初半圈和随后的所有振荡。[核验报告](SolitonClassification/Research/HighStress/IncomingSignVerification.json)记录了新增模块。[旋转膨胀解总定理](SolitonClassification/Research/RotatingExpanders/README.zh.md)用四参数射击完成实际曲线的闭合和全时纯法向演化，给出两个旋转方向。另附的[区间计算](SolitonClassification/Research/HighStress/verify_unstable.py)只用于缩小常数范围。
 
 ### 为什么接近最短长度时只剩两族？
 
@@ -209,7 +209,7 @@ $$
 
 若仅有 $L/A\to\Lambda_*$，则 $\pi b A^{2/3}/4$ 与三点集 $\{0,c_*,-c_*\}$ 的距离趋于零。若更有 $L-\Lambda_* A\to0$，则[分类研究稿](SolitonClassification/Research/HighStress/NearMinimumClassification.md)给出了两族解。只数两处指定截面之间振荡段的拐点，奇数对应转数零的旋转膨胀解，偶数对应绝对转数一的镜面对称纯膨胀解。每个充分大的计数对应唯一形状，允许反射、相似变换和重新参数化。两族都达到上式的下界。
 
-唯一性证明把两端的振荡推进到同一相位。这样就可以对闭合方程求参数导数。消去各段输入后，剩下四个实方程，其极限的雅可比矩阵可逆。这一分类和长度修正尚未完整形式化。它们与[三种形状的分类](SolitonClassification/Research/HighStress/HighStressClassification.tex)适用于不同的应力范围。一般闭曲线的全部自相似解仍待分类。
+唯一性证明把两端的振荡推进到同一相位。这样就可以对闭合方程求参数导数。消去各段输入后，剩下四个实方程，其极限的雅可比矩阵可逆。[近最短闭解的分类](SolitonClassification/Research/NearMinimumClassification/README.zh.md)与[对数修正的最优系数](SolitonClassification/Research/SharpLength/README.zh.md)均已通过 Lean。另有[原始单位下的闭周期余项](SolitonClassification/Research/PhysicalPeriodBounds/README.zh.md)和[最大半径余项](SolitonClassification/Research/UniformRadius/README.zh.md)。[全局参数分类](SolitonClassification/Research/Moduli/README.zh.md)适用于所有能量。高能区的具体形状仍未逐一列出。
 
 ## 最低能量的非圆自相似解是哪一条？
 
@@ -387,11 +387,11 @@ $$
 
 极限方程还有一个分类定理。允许任意随时间变化的转速、缩放率和参数变换，绕固定中心保持相似形状的光滑闭合解只有膨胀椭圆，包括圆和多重覆盖。它描述的是平均后的方程。原始曲线可以含有大量振荡，仍需单独分类。上文的旋转轮廓反例不满足这里的统一高频假设。
 
-[相位方程与能量恒等式](LengthGrowth/Research/LongChords/PhaseCoordinates.md) · [每个内部时刻的长度恢复](LengthGrowth/Research/LongChords/LengthRecovery.md) · [极限方程的分类](LengthGrowth/Research/LongChords/PhaseEllipses.md)。Lean 已验证[耗散与时间估计](LengthGrowth/LengthGrowth/ActualFlow/MovingAverage.lean)和[从周期轮廓方程到非退化椭圆](LengthGrowth/LengthGrowth/ActualFlow/PhaseEllipse.lean)。从原始流取极限以及将任意参数的相似运动化到轮廓方程仍是解析证明。[核验记录](LengthGrowth/Research/LongChords/LengthRecoveryVerification.json)
+[L1 的共同子列](LengthGrowth/Research/MacroscopicPhase/README.zh.md)给出相位不增和有界耗散切片的极限。[L2 的物理时间方程与能量恒等式](LengthGrowth/Research/OptimalVelocity/README.zh.md)和[带标记的平方误差极限](LengthGrowth/Research/MarkedSquare/README.zh.md)解释了内部时间为何没有奇异损失。[L3 的长度与应力恢复](LengthGrowth/Research/ActualRecovery/README.zh.md)使用同一条子列。[极限方程的椭圆分类](LengthGrowth/Research/EllipseConverse/README.zh.md)已证明两个方向，允许随时间改变参数。见[原稿和证明索引](LengthGrowth/Research/LongChords/README.zh.md)。
 
 ### 允许应力消失时还能比较相位吗？
 
-[新的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md)取消了应力的正下界。它要求适当缩放下的长度和总弯曲能量有正下界，应力和长度有上界，并有一个小应力区的加权耗散界。先把相位密度 $\sqrt v$ 换成 $\sqrt v/(1+c\sqrt v)$，再让 $c$ 趋于零。即使某些弧段在弯曲能量坐标里缩为跳跃点，极限相位仍不增。若实际时间有推进，每个固定 $c>0$ 下的截断相位都严格下降。Lean 已核验[耗散系数](LengthGrowth/LengthGrowth/ActualFlow/PhaseCap.lean)和[分弦积分](LengthGrowth/LengthGrowth/ActualFlow/PhaseSplit.lean)。极限过程与加权条件的使用见书面证明。
+[新的相位不等式](LengthGrowth/Research/LongChords/PhaseThroughZeros.md)取消了应力的正下界。它要求适当缩放下的长度和总弯曲能量有正下界，应力和长度有上界，并有一个小应力区的加权耗散界。先把相位密度 $\sqrt v$ 换成 $\sqrt v/(1+c\sqrt v)$，再让 $c$ 趋于零。即使某些弧段在弯曲能量坐标里缩为跳跃点，极限相位仍不增。若实际时间有推进，每个固定 $c>0$ 下的截断相位都严格下降。[L4 总定理](LengthGrowth/Research/ZeroConclusion/README.zh.md)和[分步证明](LengthGrowth/Research/PhaseThroughZeros/README.zh.md)覆盖移动时刻的极限、小应力条件、式（19）和去掉截断的过程。式（2）仍是额外条件。若已给定极限，式（9）也足够。
 
 ## 整体迁移与质心逃逸
 
@@ -404,13 +404,13 @@ $$
 
 方程里最棘手的 $q_{xx}^2$ 只出现在积分中。若自由流的 $|q_{xx}|$ 有上界 $R$，那么这项的积分误差至多为 $2R\sqrt{\mathcal E}+\mathcal E$。四阶耗散使小误差满足 $\mathcal E'\le K\mathcal E$。整段时间做一次比较就能保持终点的高度余量。物理时间由每条曲线自己的时钟确定。最后做一次正比例缩放，就能选定任意惩罚系数。
 
-[解析证明](PenalizedMigration/Research/AngleEnergy/PenaltyTransfer.md)和 [Lean 结论](PenalizedMigration/PenalizedMigration/EnergyGlobal.lean)位于独立的惩罚流项目中。能量耗散、时钟可达性和比较均已核验。形式定理仍以严格自由迁移、全局解存在及其光滑等弧长表示为输入。
+[解析证明](PenalizedMigration/Research/AngleEnergy/PenaltyTransfer.md)和 [Lean 结论](PenalizedMigration/PenalizedMigration/EnergyGlobal.lean)位于独立的惩罚流项目中。能量耗散、时钟可达性和比较均已核验。这条早期比较定理以严格自由迁移、全局解存在及其光滑等弧长表示为输入。[整段惩罚系数的存在定理](PenalizedMigration/Research/EmbeddedPenalty/README.zh.md)直接构造共同的初值和观察时刻。
 
 **从具体初值出发的第一段。** [无附加前提的 Lean 定理](Migration/Migration/QuarterFirstPhysical.lean)已由 500 模初值恢复原始标签上的实际运动。物理时长在 $4.5\times10^{-10}$ 至 $6\times10^{-10}$ 之间。整段相对同一基点的位置误差小于 $3.2\times10^{-7}$。这个相对误差不能单独确定平移量。[首段核验说明](Migration/Research/UnforcedFlow/QuarterFirstPhysical.md)列出角度、曲率和时钟的具体界。
 
-**另一个解析限制。** 固定正时间区间，若有大参数 $K$，使长度在 $cK$ 至 $CK$ 之间，且应力向量 $(k^2/2)T+k_sN$ 的模处处在 $cK^2$ 至 $CK^2$ 之间，则 $K$ 足够大时所有时刻的凸包共同包含一个半径至少为 $\rho K$ 的圆盘。因此这种高频情形下，任意两个时刻都不可能整体分离。[$\rho$ 的具体取值](Migration/Research/PhaseHulls/ExplicitPhaseRadius.md)来自[相位极限与共同圆盘证明](Migration/Research/PhaseHulls/StrictPhaseHulls.md)。大参数的阈值通过紧性得到。这部分是书面研究结果，尚未形式化。
+**另一个解析限制。** 固定正时间区间，若有大参数 $K$，使长度在 $cK$ 至 $CK$ 之间，且应力向量 $(k^2/2)T+k_sN$ 的模处处在 $cK^2$ 至 $CK^2$ 之间，则 $K$ 足够大时所有时刻的凸包共同包含一个半径至少为 $\rho K$ 的圆盘。因此这种高频情形下，任意两个时刻都不可能整体分离。[$\rho$ 的具体取值](Migration/Research/PhaseHulls/ExplicitPhaseRadius.md)来自[相位极限与共同圆盘证明](Migration/Research/PhaseHulls/StrictPhaseHulls.md)。大参数的阈值通过紧性得到。[共同圆盘和显式半径](Migration/PhaseHulls/Research/CommonDisk/README.zh.md)已回到实际曲线，包含两个时间端点。对[严格包含](Migration/PhaseHulls/Research/StrictHulls/README.zh.md)，若较早时刻可趋近于零，还需原稿规定的初始力条件。
 
-**排除迁移的新条件。** 转数为 $\pm1$ 且初始 $U\le4\pi^2+12$ 时，所有时刻的凸包包含同一个正半径圆盘。取正向后，用曲率加权中心 $(2\pi)^{-1}\int X k\,ds$ 跟踪位置。与逆能量半径相比，中心移动速度最多为其增长速度的 $52\%$，每个方向的可用半径至少为该半径的 $54\%$。[证明与 Lean 范围](Migration/Research/TurnCenter/TurnCenterProjection.md)。
+**排除迁移的新条件。** 转数为 $\pm1$ 且初始 $U\le4\pi^2+12$ 时，所有时刻的凸包包含同一个正半径圆盘。取正向后，用曲率加权中心 $(2\pi)^{-1}\int X k\,ds$ 跟踪位置。与逆能量半径相比，中心移动速度最多为其增长速度的 $52\%$，每个方向的可用半径至少为该半径的 $54\%$。[原推导](Migration/Research/TurnCenter/TurnCenterProjection.md)和[一圈实际流定理](Migration/TurnCenter/Research/OneTurnDisk/README.zh.md)。
 
 **多重绕行。** 写 $n$ 为转数的绝对值，$d=U-(2\pi n)^2$。下表给出的都是充分条件，满足任一行就能排除之后任意两个时刻间的整体迁移。
 
@@ -420,9 +420,9 @@ $$
 | $n\ge2$ | $4n$ |
 | $n\ge81$ | $8\pi+12\sqrt{1+16n^2}$ |
 
-多重绕行时只要估计曲线宽度和切向投影的均方值，就可以控制带符号的积分。无需跟踪各拐点怎样移动。高转数时这个条件覆盖了上文精确长度定理的整个范围。[宽度论证](Migration/Research/TurnCenter/TurnWidthDisk.md) · [参数检验](Migration/Migration/TurnWidthBounds.lean) · [位移和圆盘包含](Migration/Migration/TurnWidthDisk.lean)。几何输入还没有全部接到 Lean 中的实际流。
+多重绕行时只要估计曲线宽度和切向投影的均方值，就可以控制带符号的积分。无需跟踪各拐点怎样移动。高转数时这个条件覆盖了上文精确长度定理的整个范围。[宽度论证](Migration/Research/TurnCenter/TurnWidthDisk.md) · [参数检验](Migration/Migration/TurnWidthBounds.lean) · [位移和圆盘包含](Migration/Migration/TurnWidthDisk.lean)。[多圈实际流定理](Migration/TurnCenter/Research/ManyTurnDisk/README.zh.md)给出两档阈值，绝对转数至少为 81 时可用上文的完整偏差界。
 
-质心逃逸已有[完整的 Lean 核验](CentroidEscape/FullVerification.txt)。原来的证明对一组具体初值做了 3,750 步核验。现在又有一条[不用数值积分的短证明](CentroidEscape/Research/Analytic/RadialCentroid.md)，对转数为一的无穷多个纯膨胀解都适用。
+[质心逃逸的解析构造](CentroidEscape/Research/Radial/README.zh.md)给出无穷多条互不相似、转数为一的初始曲线。另有[两点法](CentroidEscape/Research/Intrinsic/README.zh.md)和[高精度例子](CentroidEscape/CentroidEscape/ShortSolution.lean)。早期使用 3,750 步的[核验记录](CentroidEscape/FullVerification.txt)独立保留。
 
 令 $A^2$ 是最大应力，$e$ 是在最大值处的应力方向，$Je$ 是它的正交方向。沿径向膨胀解序列，弧长质心 $\bar X$ 满足
 
