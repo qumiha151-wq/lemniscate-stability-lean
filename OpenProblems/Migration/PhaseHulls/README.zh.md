@@ -23,3 +23,4 @@
 | [角度总变差](Research/AngularVariation/README.zh.md) | 在导数可以为零的情况下，给出一步加权总变差估计，同时保留非周期检验的端点项。 |
 | [周期高斯检验](Research/GaussianPairing/README.zh.md) | 向后一步的余项、有限和的端点极限与加权变差的传递。 |
 | [显式半径与初始角度](Research/RadiusConstants/README.zh.md) | 从实际切向构造角度，按原稿的常数控制隐式比较步骤。 |
+| [比较角的局部平均](Research/AngleGuide/README.zh.md) | 用一个随时间变化的参考角替代局部角度的分片，控制其导数和时间增量。 |
