@@ -20,3 +20,4 @@
 | [从投影宽度到共同圆盘](Research/PhaseWidth/README.zh.md) | 用直径和第三个点的重心取得六分之一宽度的圆盘，并核对初端相位的转向估计怎样给出原半径中的因子 12。 |
 | [半径公式的原始参数](Research/AngularData/README.zh.md) | 保留未缩小的应力和长度下界，核实相位周期范围、正则切片上的系数范围和中间三分之一内的角度能量估计。 |
 | [角度比较的隐式时间步](Research/AngularStep/README.zh.md) | 在连续的空间系数下解周期通量方程，保持角度增量，证明每步的能量估计。 |
+| [角度总变差](Research/AngularVariation/README.zh.md) | 在导数可以为零的情况下，给出一步加权总变差估计，同时保留非周期检验的端点项。 |
