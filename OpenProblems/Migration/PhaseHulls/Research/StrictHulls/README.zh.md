@@ -15,7 +15,7 @@ $$
 
 `Disk.initial_identity` 核对原弧长积分与时钟代价的尺度。`Disk.squared_suffices` 在同一条初始曲线上用平方积分推出绝对值积分的条件。`Disk.finite_gap` 先用 L1、L2 抽取共同子列，再用[全时钟的不等式](../HullPassage/README.zh.md)排除反例序列。主定理的假设里无需给出极限轨迹、定向支撑差或瞬时力的一致上界。
 
-这一项完成原稿（3）。共同圆盘（2）还需单独验证初端宽度。
+这一项完成原稿（3）。[共同圆盘（2）及显式半径](../CommonDisk/README.zh.md)另由 `Radius.common_disk` 给出，包含初端宽度的验证。
 
 ## 复核
 
