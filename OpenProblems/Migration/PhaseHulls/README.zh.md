@@ -16,3 +16,4 @@
 | [短时间估计与支撑值检验](Research/SupportTests/README.zh.md) | 将两个加权积分的变化量限制在物理时间差和耗散给出的范围内，并证明能量检验的极限能识别支撑值。 |
 | [停钟区间和全时钟比较](Research/StoppedSupport/README.zh.md) | 证明初端单向包含、小初始力下的等号和末端等号，得到跨越停钟区间的共同支撑下界及严格比较。 |
 | [返回原曲线](Research/HullPassage/README.zh.md) | 在原坐标中定义闭凸包、共同圆盘和严格包含，证明全方向一致收敛以及两种结论从极限传回子列的步骤。 |
+| [实际流的严格包含](Research/StrictHulls/README.zh.md) | 证明原稿（3）和允许第一时刻取零的版本，保留两种初始力条件。 |
