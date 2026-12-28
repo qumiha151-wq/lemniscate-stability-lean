@@ -25,3 +25,4 @@
 | [显式半径与初始角度](Research/RadiusConstants/README.zh.md) | 从实际切向构造角度，按原稿的常数控制隐式比较步骤。 |
 | [比较角的局部平均](Research/AngleGuide/README.zh.md) | 用一个随时间变化的参考角替代局部角度的分片，控制其导数和时间增量。 |
 | [角度误差的耗散估计](Research/RelativeIntegral/README.zh.md) | 核对相对误差恒等式，控制系数差和半径导数产生的误差。 |
+| [实际曲线的相对误差](Research/RelativeTrace/README.zh.md) | 从物理时间弱方程验证固定检验的链式法则与逐时比较。 |
