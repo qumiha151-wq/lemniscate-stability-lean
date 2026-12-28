@@ -13,3 +13,4 @@
 | [初末相位迹](Research/PhaseTraces/README.zh.md) | 将正则切片的严格包含延拓到主时段的两个端点。 |
 | [停钟时段的空间估计](Research/BranchIntegral/README.zh.md) | 在原曲线上比较分支积分和弯曲能量，保留含实际力的误差。 |
 | [停钟时段的时间估计](Research/BranchVariation/README.zh.md) | 直接对光滑曲线的两个加权积分求导并消去力的空间导数。 |
+| [短时间估计与支撑值检验](Research/SupportTests/README.zh.md) | 将两个加权积分的变化量限制在物理时间差和耗散给出的范围内，并证明能量检验的极限能识别支撑值。 |
