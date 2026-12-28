@@ -10,3 +10,4 @@
 | [投影的弱比较](Research/WeakComparison/README.zh.md) | 在两个正则时刻之间传递支撑上界。 |
 | [投影的严格比较](Research/StrictComparison/README.zh.md) | 排除支撑值在正则时刻之间保持不变。 |
 | [物理时间下的支撑函数](Research/PhysicalSupport/README.zh.md) | 由实际相位轨迹推出正则时刻之间各方向支撑函数严格递增。 |
+| [初末相位迹](Research/PhaseTraces/README.zh.md) | 将正则切片的严格包含延拓到主时段的两个端点。 |
