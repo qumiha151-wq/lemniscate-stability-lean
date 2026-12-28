@@ -26,3 +26,4 @@
 | [比较角的局部平均](Research/AngleGuide/README.zh.md) | 用一个随时间变化的参考角替代局部角度的分片，控制其导数和时间增量。 |
 | [角度误差的耗散估计](Research/RelativeIntegral/README.zh.md) | 核对相对误差恒等式，控制系数差和半径导数产生的误差。 |
 | [实际曲线的相对误差](Research/RelativeTrace/README.zh.md) | 从物理时间弱方程验证固定检验的链式法则与逐时比较。 |
+| [时间步的误差合并](Research/ComparisonClock/README.zh.md) | 由物理切向的时间连续性控制角度跳跃误差，再以积分因子累积。 |
