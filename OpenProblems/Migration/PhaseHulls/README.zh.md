@@ -17,3 +17,4 @@
 | [停钟区间和全时钟比较](Research/StoppedSupport/README.zh.md) | 证明初端单向包含、小初始力下的等号和末端等号，得到跨越停钟区间的共同支撑下界及严格比较。 |
 | [返回原曲线](Research/HullPassage/README.zh.md) | 在原坐标中定义闭凸包、共同圆盘和严格包含，证明全方向一致收敛以及两种结论从极限传回子列的步骤。 |
 | [实际流的严格包含](Research/StrictHulls/README.zh.md) | 证明原稿（3）和允许第一时刻取零的版本，保留两种初始力条件。 |
+| [从投影宽度到共同圆盘](Research/PhaseWidth/README.zh.md) | 用直径和第三个点的重心取得六分之一宽度的圆盘，并核对初端相位的转向估计怎样给出原半径中的因子 12。 |
