@@ -137,4 +137,4 @@ $$
     =3b\int \xi_a\cdot(\xi/r)_a\,r^{-2}\,da
     =3b\int |\xi_a|^2 r^{-3}\,da.
 $$
-It is strictly positive almost everywhere, since a spatially constant direction is incompatible with $\int r\xi\,da=0$. This proves (1). All conclusions concern this specific limit regime. The passage through vanishing stress and the unrestricted long-time question remain open.
+It is strictly positive almost everywhere, since a spatially constant direction is incompatible with $\int r\xi\,da=0$. This proves (1). All conclusions concern this specific limit regime. This recovery theorem uses a positive lower stress bound. [The result allowing zeros](PhaseThroughZeros.md) concerns phase monotonicity under a weighted loss hypothesis. See [the global examples](../../LengthGrowth/TwoEnds/AllTurnLimits.lean) for a different regime with logarithmic length growth.

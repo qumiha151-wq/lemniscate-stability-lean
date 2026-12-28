@@ -447,4 +447,4 @@ $$
 
 The extra initial image conclusion of Section 5 now applies even when the first times tend to zero. The same support argument gives the contradiction.
 
-This proves an obstruction for a family of possible constructions of migration. No claim is made here of a Lean verification, or of an obstruction outside (1).
+This proves an obstruction for a family of possible constructions of migration. The [Lean proof](../../PhaseHulls/README.zh.md) gives the [common disk](../../PhaseHulls/Research/CommonDisk/README.zh.md) and [strict inclusion](../../PhaseHulls/Research/StrictHulls/README.zh.md) under (1). The common disk requires no initial force bound. Strict inclusion with the earlier time allowed to approach zero uses one of the stated initial bounds. Smoothness on the closed slab includes a local smooth extension at its initial slice. The evolution equation is required only on the slab. No obstruction outside (1) is asserted.

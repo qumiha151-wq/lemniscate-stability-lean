@@ -179,4 +179,4 @@ $$
 $$
 Integrating the inequality for $M^{-4}$ from a positive time and then sending that time to zero proves (3).
 
-The constant in (3) involves the conserved phase period. The argument does not bound that period across general slabs where stress zeros may occur or where (1) fails. No formal proof in Lean is claimed here.
+The constant in (3) involves the conserved phase period. The argument does not bound that period across general slabs where stress zeros may occur or where (1) fails. The formalization uses the same [limit and local loss distribution](../MacroscopicPhase/README.zh.md) throughout. See the [physical-time equation](../PhaseRealization/README.zh.md), [energy identities and estimates](../OptimalVelocity/README.zh.md) and [marked square-error limit](../MarkedSquare/README.zh.md). The exclusion of a singular part of the loss applies to interior physical times.

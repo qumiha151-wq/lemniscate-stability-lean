@@ -88,4 +88,4 @@ Integrating (3) and applying (1) at the later time gives support at least $0.52R
 
 [Lean scalar bounds](../../Migration/TurnCenterBounds.lean) · [Reflection, mobility and disk](../../Migration/TurnCenterProjection.lean) · [Kernel audit](TurnCenterProjectionVerification.json)
 
-The Lean modules verify the scalar estimates from the stated moment bounds, the Hilbert space reflection and mobility inequality, and disk inclusion from support and drift. The geometric Fourier estimates and the identities for the time derivative of the curvature center still use the written proof here.
+The Lean modules verify the scalar estimates from the stated moment bounds, the Hilbert space reflection and mobility inequality, and disk inclusion from support and drift. The later [one-turn theorem](../../TurnCenter/Research/OneTurnDisk/README.zh.md) derives these inputs from the original flow, including the Fourier estimates and time derivative of the curvature center.

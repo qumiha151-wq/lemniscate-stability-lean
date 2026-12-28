@@ -2,7 +2,18 @@
 
 [长度问题](../../README.md) · [判据原稿](ChordLoss.md) · [长弦估计](VariationalChords.md) · [相位坐标](PhaseCoordinates.md)
 
-以下各行区分已经形式化的命题和适用条件。
+## 先看四个结论
+
+| 原稿 | 结论和条件 |
+| --- | --- |
+| [L1 正应力下的相位](MacroscopicPhase.md) | [共同子列与有界耗散切片](../MacroscopicPhase/README.zh.md)。归一化长度和应力有双侧界。 |
+| [L2 相位坐标](PhaseCoordinates.md) | [物理时间中的能量和长度](../OptimalVelocity/README.zh.md)与[带标记的误差极限](../MarkedSquare/README.zh.md)。内部物理时间没有奇异能量损失。 |
+| [L3 长度恢复](LengthRecovery.md) | [同一子列上的长度与应力](../ActualRecovery/README.zh.md)。一致性限于内部紧时间区间。 |
+| [L4 允许应力为零](PhaseThroughZeros.md) | [总定理](../ZeroConclusion/README.zh.md)与[逐步证明](../PhaseThroughZeros/README.zh.md)。额外假设为式（2），已有极限时可直接使用式（9）。 |
+
+原稿的闭时间段光滑在初端按存在局部光滑延拓理解。延拓在负时间无须满足演化方程。允许应力为零时，极限位置可以有空间跳跃。L4 只对截断相位给出正物理时长上的严格性。
+
+## 正应力情形和长弦估计的证明步骤
 
 | 推导与复核 | Lean 中的结论 |
 | --- | --- |

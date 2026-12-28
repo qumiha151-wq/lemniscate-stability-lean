@@ -70,4 +70,4 @@ The [previous sharp length theorem](../../LengthGrowth/ActualFlow/MulticoverShar
 
 [Physical decay](../../LengthGrowth/ActualFlow/NashPower.lean) · [Restart and limit](../../LengthGrowth/ActualFlow/NashRestart.lean)
 
-The general fourth-root question remains open when the flow never enters the specified range. Smooth shape convergence uses additional analysis described in the [written argument](../NashDeficit/NashDeficit.md). The Lean result here is the quantitative oscillation bound and the limit of $L^4/t$.
+The Lean result here gives the quantitative oscillation bound and the limit of $L^4/t$. The [fixed-circle theorem](../../OneTurn/OneTurnFlow/RoundTheorem.lean) also gives smooth convergence under the deficit condition above. Without an entry condition, [the global counterexamples](../../LengthGrowth/TwoEnds/AllTurnLimits.lean) grow faster than the fourth-root rate.

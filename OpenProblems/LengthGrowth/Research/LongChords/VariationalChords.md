@@ -129,4 +129,4 @@ $$
 $$
 for $cH\ge4$. Indeed, on each arc multiply its fixed unit chord direction by a piecewise linear cutoff rising from $0$ to $1$ in $cHr/4$ and falling to $0$ over the same distance at the far end. Extend by zero elsewhere. The integral against $T$ is at least $c/2$ times the total selected length, while the field has derivative at most $4/(cHr)$. Apply (7) to it with $a=(cH)^{4/3}$.
 
-This proof uses only space integrals and a time-dependent variational maximum. It does not require choosing or differentiating moving inflection points. The estimates above are analytic and have not been formalized in Lean.
+This proof uses only space integrals and a time-dependent variational maximum. It does not require choosing or differentiating moving inflection points. The [formal proof](../CoherentArcs/README.zh.md) obtains all three bounds by a scalar projection argument. The vector-field calculation here explains a different route to the same estimates.

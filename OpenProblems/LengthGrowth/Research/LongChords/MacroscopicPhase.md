@@ -256,4 +256,6 @@ Finally test the time derivative of the averaged $\mathcal P_{h,\kappa}$ against
 
 ## Scope
 
-The new clock allows loss of bending concentrated in physical time. The spatial scale assumptions (1) are essential to this argument as written. The strong recovery (6), the orbit projection (9), and the final chain rule do not yet provide estimates through regions where the stress changes scale without a fixed lower bound. Nor is a summable error for the original flow obtained by taking this subsequential limit. These are gaps between the limiting theorem and a full fourth-root bound.
+The [Lean theorem](../../LengthGrowth/LongChords/MacroscopicPhase.lean) selects a single subsequence and identifies the phase on moving slices of bounded dissipation. [The proof guide](../MacroscopicPhase/README.zh.md) specifies the representatives and the smooth extension at the initial slice. The extension need not solve the equation at negative times.
+
+The clock accommodates bending loss concentrated in physical time. The stress bounds in (1) remain essential here. [The zero-stress theorem](PhaseThroughZeros.md) replaces the lower stress bound by an additional weighted loss condition. Neither result bounds the phase over successive changes of scale. The [global examples](../../LengthGrowth/TwoEnds/AllTurnLimits.lean) rule out an unrestricted fourth-root upper bound.

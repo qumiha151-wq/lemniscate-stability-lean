@@ -70,4 +70,4 @@ The middle inequality uses the Hilbert space reflection estimate there. Integrat
 
 [Lean constants and signed gap](../../Migration/TurnWidthBounds.lean) · [Lean support, speed and disk](../../Migration/TurnWidthDisk.lean) · [Audit](TurnWidthDiskVerification.json)
 
-The Lean statements check the two explicit parameter ranges against (1), the negative-curvature inequality, the fourth-moment square completion, the support estimate from the width and tangent inputs, the reflected force bound and the final geometric inclusion. The passage from the actual flow to all those inputs remains analytical.
+The Lean statements check the two explicit parameter ranges against (1), the negative-curvature inequality, the fourth-moment square completion, the support estimate from the width and tangent inputs, the reflected force bound and the final geometric inclusion. The later [many-turn theorem](../../TurnCenter/Research/ManyTurnDisk/README.zh.md) proves these inputs for the actual flow and establishes both parameter ranges.

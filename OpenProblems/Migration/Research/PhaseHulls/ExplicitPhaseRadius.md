@@ -1,5 +1,7 @@
 # An explicit radius for the common disk
 
+[Lean constants](../../PhaseHulls/Research/RadiusConstants/README.zh.md) · [Common disk on the original flow](../../PhaseHulls/PhaseHullFlow/CommonDisk.lean). The formula for $\rho$ is explicit. Compactness supplies the frequency threshold.
+
 This note gives one explicit constant $\rho$ in (2) of [the common disk theorem](StrictPhaseHulls.md). The threshold $K_0$ still comes from compactness. We use the same notation, in particular $b>0$ is the oscillator mean and $T_0$ is the physical duration. All constants below depend only on $c,C,T_0$ and the fixed oscillator.
 
 Set
