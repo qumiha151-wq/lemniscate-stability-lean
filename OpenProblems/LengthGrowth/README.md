@@ -50,12 +50,17 @@ $$
 
 对于一般转数，[式 (7) 的三行方程](Research/EquationSeven/README.zh.md)已在加权空间中联立求解，长度保持为正，位移趋于有限极限。[正时间光滑性](Research/NeumannSmoothing/README.zh.md)、[重构与换参](Research/MaterialGrowth/README.zh.md)和[拐点计数](Research/SixAllTurns/README.zh.md)共同给出任意转数下的光滑解。
 
+## 有限时间段的相位与长度
+
+[正应力下的相位](Research/MacroscopicPhase/README.zh.md)、[相位坐标与误差极限](Research/MarkedSquare/README.zh.md)和[长度恢复](Research/ActualRecovery/README.zh.md)使用同一条子列。若允许应力为零，[相位定理](Research/ZeroConclusion/README.zh.md)在附加的小应力耗散条件下成立。它允许空间跳跃，原相位在整个时钟区间上不增。这些条件性结论不影响上面的全局反例。
+
 ## 独立核验
 
 本目录与其他公开问题的 Lean 工程相互独立。使用项目的 Lean 4.33.1 和清单固定的依赖，在此目录运行
 
 ```sh
 lake build LengthGrowth.TwoEnds.AllTurnLimitsAudit
+lake build LengthGrowth.LongChords.ZeroConclusionAudit
 lake build LengthGrowth.Inflections.AllTestsAudit
 lake build LengthGrowth.Inflections.EnergyPeaksAudit
 lake build LengthGrowth.Inflections.SixFlowAudit

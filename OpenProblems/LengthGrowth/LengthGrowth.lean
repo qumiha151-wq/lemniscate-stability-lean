@@ -191,9 +191,23 @@ import LengthGrowth.ScalarDissipation
 import LengthGrowth.ElasticStress
 import LengthGrowth.AbsoluteCurvatureCoercivity
 import LengthGrowth.CircleConnectionBacktracking
+import LengthGrowth.TwoEnds.AllTurnLimits
+import LengthGrowth.LongChords.ZeroConclusion
 
 /-!
-Length-growth question: STATIC GEOMETRIC COERCIVITY AND PARTIAL DYNAMICS.
+# Length growth of closed planar free elastic flows
+
+The joint theorem in `TwoEnds.AllTurnLimits` gives a smooth normal flow for
+every integer turning number, with six simple inflections at each time and
+length asymptotic to a positive constant times t^(1/4) log t. This rules
+out the unrestricted fourth-root upper bound.
+
+`LongChords.ZeroConclusion` gives the phase theorem through zero stress
+under a weighted loss hypothesis. Its imports include the positive-stress
+phase, the marked limit and the length recovery theorem. These conditional
+estimates on a time interval are compatible with the example above.
+
+## The earlier estimates and their hypotheses
 
 `FreeElasticScalar.secant_sq_le_energy_drop` derives a finite-interval
 secant bound from scalar derivative and dissipation hypotheses. The new
@@ -244,8 +258,7 @@ and the coarse bound A>=1; it does not prove a uniform-in-time A bound.
 For actual forward normal FEF, NormalizedProduct defines e=E L and proves
 e'=E ell-L D, (e^2)'<=E^4, and
 e(t)^2-e(s)^2<=integral_s^t E(r)^4 dr for 0<=s<=t.
-No energy-clock or ancient-limit theorem is included. The unrestricted
-fourth-root growth question remains open. See ArclengthAndProductScope.txt.
+See ArclengthAndProductScope.txt for the scope of this estimate.
 -/
 
 /-!
@@ -256,7 +269,7 @@ For Z=int D/E and U<e(t)^2 it proves (e(t)^2-U)Z<=2U.
 ConditionalQuarterGrowth separately assumes a UNIFORM bound A(t)<=A0 for
 the actual total absolute curvature. It derives explicit energy decay and
 L(t)+sqrt(t)E(t)<=L(0)+64 A0 sqrt(A0) fourthRoot(t).
-No uniform A bound is proved. Unrestricted quarter-power growth remains open.
+The bound on A is essential for this argument.
 See ProductWindowAndConditionalGrowthScope.txt for precise scope.
 -/
 
@@ -270,7 +283,7 @@ may depend on the entire given flow. The weak virial coefficient is 2^-21.
 RelativeEnergy gives exact Z=log E(s)-log E(t), E(s)/E(t)=exp Z,
 U exp(-4Z)<=E(t)^4(t-s)<=U, and normalized energy loss exp Z-1 on 0<=s<=t.
 This is exact window accounting, not an ancient-window or clock-inverse
-construction. See GrowthEquivalenceScope.txt. General growth remains open.
+construction. See GrowthEquivalenceScope.txt.
 -/
 
 /-!

@@ -2,7 +2,9 @@
 
 [原稿](../LongChords/PhaseThroughZeros.md) · [总清单](../../../Completion.zh.md)
 
-本目录仅跟踪 L4。小应力下的加权耗散界是定理的条件。允许位置极限有空间跳跃。
+L4 已完成。[总定理与核验命令](../ZeroConclusion/README.zh.md) · [Lean 源码](../../LengthGrowth/LongChords/ZeroConclusion.lean) · [审计记录](../ZeroConclusion/verification.json)
+
+小应力下的加权耗散界是定理的条件。允许位置极限有空间跳跃。原相位在所有时钟时刻不增。只对正截断参数和正的物理时长断言严格下降。
 
 | 已核验部分 | 结论 |
 | --- | --- |
