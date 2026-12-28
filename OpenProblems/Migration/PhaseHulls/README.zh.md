@@ -22,3 +22,4 @@
 | [角度比较的隐式时间步](Research/AngularStep/README.zh.md) | 在连续的空间系数下解周期通量方程，保持角度增量，证明每步的能量估计。 |
 | [角度总变差](Research/AngularVariation/README.zh.md) | 在导数可以为零的情况下，给出一步加权总变差估计，同时保留非周期检验的端点项。 |
 | [周期高斯检验](Research/GaussianPairing/README.zh.md) | 向后一步的余项、有限和的端点极限与加权变差的传递。 |
+| [显式半径与初始角度](Research/RadiusConstants/README.zh.md) | 从实际切向构造角度，按原稿的常数控制隐式比较步骤。 |
