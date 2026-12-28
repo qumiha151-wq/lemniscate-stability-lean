@@ -4,6 +4,13 @@
 
 这个子项目用于自由迁移问题的 M1、M2。通过相对路径引用 [Migration](../lakefile.lean) 和 [LengthGrowth](../../LengthGrowth/lakefile.lean)。在本目录运行 `lake build`。
 
+## 两条主定理
+
+- [共同圆盘及原稿的显式半径](Research/CommonDisk/README.zh.md)由 `Radius.common_disk` 给出。圆心对整个闭时间段相同。
+- [严格包含](Research/StrictHulls/README.zh.md)由 `Disk.strict_hulls` 给出。较早时刻与零分离时只需时间间隔条件，允许该时刻取零时给出两种初始力条件。
+
+## 证明顺序
+
 | 证明步骤 | Lean 核验内容 |
 | --- | --- |
 | [一维投影的时间求导](Research/ProjectionTests/README.zh.md) | 在正则切片的满测集上解释积分检验的弱导数。 |
@@ -28,3 +35,4 @@
 | [实际曲线的相对误差](Research/RelativeTrace/README.zh.md) | 从物理时间弱方程验证固定检验的链式法则与逐时比较。 |
 | [时间步的误差合并](Research/ComparisonClock/README.zh.md) | 由物理切向的时间连续性控制角度跳跃误差，再以积分因子累积。 |
 | [实际方向的角度逼近](Research/AngularApproximation/README.zh.md) | 从已有环带和能量控制出发，使早期实际方向与比较角的加权误差任意小。 |
+| [共同圆盘定理](Research/CommonDisk/README.zh.md) | 在实际曲线上证明所有时刻共享一个半径为 $\rho K$ 的闭圆盘，并给出原稿的 $\rho$。 |
