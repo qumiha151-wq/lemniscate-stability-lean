@@ -31,12 +31,12 @@ def build(cwd,name):
 
 def check(d):
     py=sys.executable
-    for name in ('Catalogue','Mirror','ThirdLevel','Transition','Words','Cyclic'):
+    for name in ('Catalogue','Mirror','ThirdLevel','Transition','Words','Cyclic','Tube'):
         src=root/name
         dst=d/name
         dst.mkdir()
         for f in src.iterdir():
-            if f.suffix in ('.c','.h','.py'):
+            if f.suffix in ('.c','.h','.py','.json'):
                 shutil.copyfile(f,dst/f.name)
     execute(d/'Catalogue',py,'-B','catalogue.py')
     execute(d/'Mirror',py,'-B','cone.py')
@@ -54,6 +54,10 @@ def check(d):
     data=execute(sub,build(sub,'cyclic'))
     if data.splitlines()!=lines(root/'Cyclic'/'cyclic.txt'):
         raise ValueError('Cyclic face check differs from reference')
+    sub=d/'Tube'
+    data=execute(sub,py,'-B','verify.py',str(args.jobs))
+    if data.splitlines()!=lines(root/'Tube'/'report.txt'):
+        raise ValueError('Support return check differs from reference')
     sub=d/'ThirdLevel'
     data=execute(sub,py,'-B','replay.py',build(sub,'verify'),str(args.jobs))
     if lines(sub/'cells.txt')!=lines(root/'ThirdLevel'/'cells.txt'):
