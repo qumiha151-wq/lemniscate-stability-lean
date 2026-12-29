@@ -12,7 +12,7 @@
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。新增零转数部分使用计算机辅助证明 | [证明](ThirdLevel/README.zh.md) · [复算摘要](ThirdLevel/report.txt) |
 | 高应力是否迫使镜面对称 | 只要求最小应力任意大仍不能推出镜面。存在转数为零的旋转膨胀解，$\min|S|\asymp A^{2/3}$。固定非零转数、最小应力足够大倍数地超过这一尺度时，解析稿给出反射结论 | [无镜面例子](Transition/README.zh.md) · [有镜面范围](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 在每个有界能量区间给出区分正维分支与孤立图形的极限检验，在若干区域排除连续族。全局存在性未定 | [判别与局限](Catalogue/README.zh.md) · [两个解析分支](Mirror/README.zh.md) |
-| $t^{1/4}\log t$ 是否为所有解的最优上界 | 给出局部耗散不等式。若临界尺度上正负曲率混合量的对数时间平均有界，则达到这一上界。对任意轨道的无条件上界尚未证明 | [空间估计与演化](Length/README.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
+| $t^{1/4}\log t$ 是否为所有解的最优上界 | 给出曲率混合量和直线交点变化两类独立判据，任一累积量随对数时间至多线性增长就足够。对任意轨道的无条件上界尚未证明 | [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
 
@@ -27,7 +27,8 @@
 - [第三能级的区间核验](ThirdLevel/README.zh.md)覆盖 1,008 个初始盒，处理 2,623,222 个节点。两个局部候选都交给同一条伯努利双扭线唯一性引理。
 - [单次过渡](Transition/README.zh.md)和[多次过渡](Words/README.zh.md)分别检查 1,823 个和 5,698 个闭区间。核验只发生在固定的冻结方程上。任意大的物理尺度和字串长度由解析估计处理。
 - [复匹配证明](Mirror/README.zh.md)使用旧稿的局部解析估计，配合[整数程序](Mirror/cone.py)核验所需的非零性。这个程序也给出两篇过渡稿所用的振子常数。
-- [多段闭合的 Lean 核验](Words/Lean/README.md)包括任意维数的配对方程、误差计算和原函数恒等式。定理明确保留解析误差与区间估计为输入。其余新增论证的状态见各篇正文。
+- [多段闭合的 Lean 核验](Words/Lean/README.md)包括任意维数的配对方程、误差计算和原函数恒等式。定理明确保留解析误差与区间估计为输入。
+- [交点配对的 Lean 核验](TangentLines/Lean/README.md)包括单层计数和连续时间比较。其余新增论证的状态见各篇正文。
 
 这些研究稿没有经过独立同行评审。原有 [Lean 完成清单](../OpenProblems/Completion.zh.md)的范围不包含本目录。C 程序的回放依赖文中所述浮点模型、编译器和误差推导。
 
@@ -45,4 +46,4 @@ Windows 上也可用随 Lean 分发的编译器。以下命令与本次第二遍
 python -B replay_all.py --cc leanc.exe --jobs 5 --opt O2
 ~~~
 
-第二遍把编译优化从 O3 改成 O2。全部区间记录和逐盒计数相同。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录在[多段闭合](Words/Lean/README.md)中。
+第二遍把编译优化从 O3 改成 O2。全部区间记录和逐盒计数相同。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录见[多段闭合](Words/Lean/README.md)和[交点配对](TangentLines/Lean/README.md)。
