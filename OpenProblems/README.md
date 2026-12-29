@@ -2,7 +2,7 @@
 
 这里按 [Miura 与 Wheeler 论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2) 的问题整理证明。曲线允许自交。表中每一行都列出对应的 Lean 定理，两个迁移问题分开核验。
 
-[中文总览](Results.zh.md) · [专题与论文稿](Topics.zh.md) · [核验范围](Verification.zh.md) · [验收清单](Completion.zh.md) · [已有文献](Results.zh.md#文献范围)
+[四页总览 PDF](Results.zh.pdf) · [主要结论](Results.zh.md) · [论文目录](Topics.zh.md) · [验收清单](Completion.zh.md) · [Lean 核验](Verification.zh.md)
 
 ## 六个问题
 
@@ -21,8 +21,12 @@
 - **长度和质心**　[反复绕圈](LengthGrowth/Research/Winding/README.zh.md)解释长度为何多出一个对数。[两个位置观测](CentroidEscape/Research/Intrinsic/README.zh.md)就能证明质心偏离膨胀中心。这两个例子可以是不同的曲线。
 - **整体迁移**　[初始简单曲线的解析证明](Migration/Research/EmbeddedMigration/README.zh.md)用同一个周期图解比较上下两条弧。另有零转数的[自由流](Migration/KernelReplay/README.zh.md)和[正惩罚流](PenalizedMigration/KernelReplay/README.zh.md)例子，共用一条经过 454 段核验的参考轨道。
 
+## 相位、凸包与旋转参数
+
+[相位与长度恢复](LengthGrowth/Research/ActualRecovery/README.zh.md)讨论整条曲线快速振荡时的极限。[应力可以为零的情形](LengthGrowth/Research/ZeroConclusion/README.zh.md)另需一个耗散条件。[共同圆盘与严格包含](Migration/PhaseHulls/README.zh.md)给出有限频率的凸包结论。[旋转参数](SolitonClassification/Research/PitchSpectrum/README.zh.md)区分单一分支与全部非圆解。
+
 ## 怎样理解核验范围
 
 分类覆盖全部能量，尚未逐一列出高能形状。两个迁移问题分别核验。自由流可指定任意正初始长度和[非零转数](Migration/Research/FreeMigration/README.zh.md)。固定正惩罚系数时，解析证明允许指定充分小的正初始长度。详见[核验范围](Verification.zh.md)。
 
-[原证明与双扭线文稿的对应](../Lemniscate.lean) · [两页总览的 LaTeX 源码](Results.zh.tex) · [历史记录](Topics.zh.md#历史记录)
+[原证明与双扭线文稿的对应](../Lemniscate.lean) · [总览源码](Results.zh.tex) · [文稿遗漏核查](Audit/Scope.zh.md) · [已有文献](Results.zh.md#文献范围) · [历史记录](Topics.zh.md#历史记录)
