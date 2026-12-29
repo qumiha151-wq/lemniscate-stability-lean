@@ -128,6 +128,12 @@ def counts(clouds,n):
         seen.update(block)
     return c,a,len(pack)
 
+def dimension_estimate(p,n):
+    """Eventually the exact maximal number of parameters under the energy cap."""
+    if p<0 or n<=0:
+        raise ValueError("Expected a nonnegative count and a positive depth")
+    return sum(p*p > 1 << ((2*j+1)*n) for j in range(4))
+
 def prefix(clouds,word,n):
     return any(all(distance2(D,W,n)<=(F(1,2**j)+F(1,2**n))**2
                    for j,W in enumerate(word,1)) for D in clouds)
@@ -146,6 +152,13 @@ def letter(h,j,mask):
     return tuple(result)
 
 def check():
+    for d in range(5):
+        for c in (1,3,19):
+            assert dimension_estimate(c*(1 << (20*d)),20)==d
+    for j in range(4):
+        v=1 << (2*j+1)
+        assert dimension_estimate(v,2)==j
+        assert dimension_estimate(v+1,2)==j+1
     from math import pi
     assert [nearest(j,2) for j in (-3,-2,-1,1,2,3)]==[-2,-1,-1,0,1,1]
     p=(F(1,8),F(9,8),F(-7,9),F(2,3),F(13,8))
@@ -175,7 +188,7 @@ def check():
     L=F(round(2*pi*float(R)*10**12),10**12)
     err,U=residual((0,1/R,0,R,L),2**16)
     assert err<F(1,100) and abs(U-4*pi*pi)<.01
-    print('Integer Euler, orthogonal quotient, components, prefix and circle checks passed.')
+    print('Integer Euler, orthogonal quotient, components, dimension, prefix and circle checks passed.')
 
 if __name__=='__main__':
     if len(sys.argv)==1:
@@ -184,4 +197,6 @@ if __name__=='__main__':
         h,n=map(int,sys.argv[1:])
         records=list(grid(h,n))
         print(len(records),'retained parameters')
-        print('C, A, P =',counts([D for p,D in records],n))
+        c,a,p=counts([D for _,D in records],n)
+        print('C, A, P =',(c,a,p))
+        print('D (finite estimate only) =',dimension_estimate(p,n))
