@@ -28,13 +28,13 @@
  \resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
 \setcounter{tocdepth}{1}
 \begin{document}
-{\sffamily\color{ink}\bfseries\fontsize{23}{28}\selectfont The least-bending noncircular similarity profile of the planar free elastic flow\par}
+{\raggedright\sffamily\color{ink}\bfseries\fontsize{23}{28}\selectfont The least-bending noncircular similarity profile of the planar free elastic flow\par}
 \vspace{3mm}
 {\color{accent}\rule{22mm}{1.2pt}}\par
 \textbf{Abstract.}
 We study smooth closed immersed plane curves evolving by similarity under the negative gradient flow of bending energy. We show that the only profiles with $L\int k^2\,ds\le36\pi$ are the once-covered circle and Bernoulli lemniscate. The key is to force two symmetries by comparing projections of the elastic force. A signed-area identity controls a low frequency that closure alone leaves unconstrained. Turning-angle comparison then identifies a returning arc. The argument uses no shooting or time integration.
 
-\textbf{Scope.} This is a research draft with partial Lean verification. The classification above the energy cap is open. The question appears in Section 1.2 of T.~Miura and G.~Wheeler, \href{https://arxiv.org/abs/2404.12619}{\emph{The free elastic flow for closed planar curves}}. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md}{companion repository} records the proof modules and their verification scope.
+\textbf{Scope.} The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/Minimum/README.zh.md}{first two levels} are classified in Lean. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/Moduli/README.zh.md}{analytic parameterization} covers all energies. An explicit list of high-energy shapes is still unknown. The question appears in Section 1.2 of T.~Miura and G.~Wheeler, \href{https://arxiv.org/abs/2404.12619}{\emph{The free elastic flow for closed planar curves}}. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/LeastNoncircle.md}{companion repository} records the proof modules and their verification scope.
 \tableofcontents
 \medskip
 \textbf{Reading guide.} Section 1 gives the complete route through the proof. Subsequent sections are detailed arguments. Equation numbers and auxiliary notation are local to each section. We use $s$ for arclength in physical coordinates and $t$ on rescaled periods.
@@ -47,7 +47,7 @@ If $U\le36\pi$, then $X$ is a once-covered circle or a once-covered Bernoulli le
 
 The theorem allows an arbitrary infinitesimal similarity at the outset. There is no assumption of symmetry, choice of center on the image, or sign condition on curvature or elastic force. Here noncircular means that the image is not a circle. The result is about similarity profiles. For general immersions of turning number zero the Euler figure-eight elastica has strictly lower bending than the Bernoulli lemniscate.
 
-\textbf{Verification status.} This is a written analytic proof, with detailed estimates in the following sections. It does not invoke a computer-assisted shooting theorem. Parts have been checked in Lean. The full classification is not yet a Lean theorem. This does not classify the higher-energy profiles.
+\textbf{Verification status.} The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/SolitonClassification/Minimum/Theorem.lean}{formal theorem} identifies all profiles with $U\le36\pi$ and gives the minimum among noncircles. The proof below uses analytic estimates and avoids interval shooting.
 
 \subsection*{The only remaining turning number is zero}
 
@@ -106,12 +106,12 @@ For the Bernoulli lemniscate take the normalization $r^2=\cos(2\phi)$. Each of i
 \]
 An $m$-fold traversal multiplies $U$ by $m^2$. This proves both attainment and the claimed uniqueness.
 
-\subsection*{What the Lean checks cover}
+\subsection*{Early checks and the final theorem}
 
 \par\noindent\textcolor{teal}{\textbullet}\enspace The one-turn estimate has \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/SolitonClassification/OneTurnThreshold.lean}{verified scalar inequalities}. Its application at the full threshold above uses written analytic estimates.
 \par\noindent\textcolor{teal}{\textbullet}\enspace \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/CenteredHalfSign.md}{The first-turn obstruction} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/TurnBand.md}{the physical turn interval} have Lean proofs. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/ExactTurn.md}{Exact-turn identification} is separately formalized.
 \par\noindent\textcolor{teal}{\textbullet}\enspace \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/RotationReturn.md}{Return-arc identities} and \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/cab759685ec6e7dc96b2ec7cb8d2252f2f11a38b/OpenProblems/SolitonClassification/Research/BernoulliComparison/RotationOdd.md}{a reduction to two spectral bounds} support an alternative proof for centered profiles with rotation allowed initially. They are not assumptions of the full-period argument.
-\par\noindent\textcolor{teal}{\textbullet}\enspace The Fourier estimates for general zero-turn curves, their application to the two symmetries, and the angular comparison and contraction are not yet completely connected in Lean. The older interval shooting calculations are unnecessary for this proof.
+\par\noindent\textcolor{teal}{\textbullet}\enspace The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/SolitonClassification/Research/Minimum/README.zh.md}{final classification} applies to actual closed profiles without assuming the symmetry reductions in these early checks. Its proof does not require the old interval shooting calculations.
 
 \par\Needspace{.36\textheight}\vspace{8pt}\section{The one-turn exclusion}\label{sec:OneTurnThreshold}
 For signed turning number $+1$ or $-1$, a closed similarity profile with $U\le4\pi^2+74$ has constant curvature. We give the argument in the more general setting of a nondecreasing slice of the flow.

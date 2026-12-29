@@ -1,6 +1,6 @@
 # 专题与论文稿
 
-[六个问题](README.md) · [验收清单](Completion.zh.md) · [核验范围](Verification.zh.md) · [历史记录](#历史记录)
+[六个问题](README.md) · [四页 PDF](Results.zh.pdf) · [验收清单](Completion.zh.md) · [核验范围](Verification.zh.md) · [历史记录](#历史记录)
 
 表中列出专题导读、原稿和 Lean 入口。折叠栏保留补充推导及早期计算，部分旧稿只核验了其中的若干步骤。原稿与现行定理的对应以[验收清单](Completion.zh.md)为准。
 
@@ -159,7 +159,7 @@
 | 能量衰减与长度上界 | [中文导读](LengthGrowth/Research/Scale/README.zh.md) · [英文证明](LengthGrowth/Research/Scale/Scale.tex) · [Lean 结论](LengthGrowth/LengthGrowth/Scale/Intrinsic.lean) |
 | 长弦与高频相位 | [原稿和分步核验](LengthGrowth/Research/LongChords/README.zh.md) · [共同子列](LengthGrowth/Research/MacroscopicPhase/README.zh.md) · [相位坐标](LengthGrowth/Research/OptimalVelocity/README.zh.md) · [长度恢复](LengthGrowth/Research/ActualRecovery/README.zh.md) |
 | 应力穿过零点 | [原稿](LengthGrowth/Research/LongChords/PhaseThroughZeros.md) · [分项证明](LengthGrowth/Research/PhaseThroughZeros/README.zh.md) · [总定理](LengthGrowth/LengthGrowth/LongChords/ZeroConclusion.lean) |
-| 两种极限形状与精确长度增长 | [中文导读](LengthGrowth/Bernoulli/Orientation.zh.md) · [统一定理](LengthGrowth/Bernoulli/BernoulliFlow/TwoShapes.lean) · [低能量入口](LengthGrowth/Bernoulli/Entry.zh.md) · [静态耗散](LengthGrowth/Bernoulli/Contraction.zh.md) · [实际流的收缩](LengthGrowth/Bernoulli/Evolution.zh.md) · [原研究稿与核验范围](LengthGrowth/Research/NashDeficit/README.zh.md) |
+| 两种极限形状与精确长度增长 | [中文导读](LengthGrowth/Bernoulli/Orientation.zh.md) · [合并英文稿](LengthGrowth/Research/NashDeficit/TwoShapes.tex) · [统一定理](LengthGrowth/Bernoulli/BernoulliFlow/TwoShapes.lean) · [低能量入口](LengthGrowth/Bernoulli/Entry.zh.md) · [静态耗散](LengthGrowth/Bernoulli/Contraction.zh.md) · [实际流的收缩](LengthGrowth/Bernoulli/Evolution.zh.md) · [原研究稿与核验范围](LengthGrowth/Research/NashDeficit/README.zh.md) |
 | 趋圆判据 | [中文导读](LengthGrowth/Research/Threshold/README.zh.md) · [英文证明](LengthGrowth/Research/Threshold/Roundness.tex) · [Lean 总定理](LengthGrowth/LengthGrowth/Threshold/Theorem.lean) |
 | 弹性力下界 | [中文导读](LengthGrowth/Research/Turning/README.zh.md) · [五页证明](LengthGrowth/Research/Turning/Turning.tex) · [曲线与流](LengthGrowth/LengthGrowth/Turning/Evolution.lean) |
 
@@ -205,7 +205,7 @@
 
 | 主题 | 资料 |
 | --- | --- |
-| 无穷多条转数一的解 | [解析证明](CentroidEscape/Research/Radial/README.zh.md) · [质心系数与光滑流](CentroidEscape/Research/Radial/RadialCentroid/CentroidTheorem.lean) |
+| 无穷多条转数一的解 | [解析证明](CentroidEscape/Research/Radial/README.zh.md) · [英文稿](CentroidEscape/Research/Analytic/RadialCentroid.tex) · [质心系数与光滑流](CentroidEscape/Research/Radial/RadialCentroid/CentroidTheorem.lean) |
 | 从两个位置到质心下界 | [中文导读](CentroidEscape/Research/Intrinsic/README.zh.md) · [十页英文证明](CentroidEscape/Research/Intrinsic/Intrinsic.tex) · [Lean 定理](CentroidEscape/CentroidEscape/Intrinsic/Solution.lean) · [原高精度证明](CentroidEscape/Research/Chords/README.zh.md) |
 
 <details>

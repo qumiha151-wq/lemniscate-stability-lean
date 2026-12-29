@@ -34,7 +34,7 @@
 \textbf{Abstract.}
 For the free elastic flow of a closed immersed plane curve, we show that a single slice with normalized bending $L\int \kappa^2\,ds\le4\pi^2+74$ determines the asymptotic shape. Zero turning gives the once-covered Bernoulli lemniscate and nonzero turning gives the once-covered circle. We compute the leading coefficient of length growth in both cases. A sign-moment inequality gives a separate explicit basin for every multiply covered circle. For zero turning we estimate the squared curvature distance to the translation orbit of one periodic function. Closure and phase selection remove three low directions. A weighted Fourier estimate then yields a uniform contraction on a ball of explicit radius.
 
-\textbf{Scope.} Research draft with partial Lean verification. General fourth-root growth remains open. The question is posed by T.~Miura and G.~Wheeler in \href{https://arxiv.org/abs/2404.12619}{\emph{The free elastic flow for closed planar curves}}, Section 1.2. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/BernoulliBall.md}{proof directory} includes the two rational arithmetic checks.
+\textbf{Scope.} The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Bernoulli/BernoulliFlow/TwoShapes.lean}{Lean theorem} gives both smooth limits and the exact leading coefficients under the stated energy bound. The question is posed by T.~Miura and G.~Wheeler in \href{https://arxiv.org/abs/2404.12619}{\emph{The free elastic flow for closed planar curves}}, Section 1.2. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/BernoulliBall.md}{proof directory} includes the two rational arithmetic checks.
 
 \tableofcontents
 \medskip
@@ -61,7 +61,7 @@ The proof also gives a basin described directly in curvature. With $x=2\pi s/L$,
 \[
 \fitmath{\min_a\|k(\cdot+a)-K\|_2\le 0.325 .                   \qquad\text{(1)}}
 \]
-This version has no initial bending cap. The theorem addresses a subset of the \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{length question of Miura and Wheeler}. General fourth-root growth remains open. The proof below is a written argument with finite rational checks and partial Lean verification.
+This version has no initial bending cap. The theorem addresses a subset of the \href{https://arxiv.org/html/2404.12619v3#S1.SS2}{length question of Miura and Wheeler}. The unrestricted fourth-root upper bound fails. For every integer turning number, the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/TwoEnds/AllTurnLimits.lean}{global examples} have length asymptotic to $c\,t^{1/4}\log t$ for one common $c>0$.
 
 \subsection*{Normalized equation}
 
@@ -147,7 +147,7 @@ Finally $Z=\langle Y\rangle$ satisfies $Z_\tau=\langle VT\rangle-cZ$, since $FN=
 
 The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/BernoulliCubic.lean}{cubic module} formalizes the cyclic weighting and the scalar combination of the two column bounds. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/BernoulliQuartic.lean}{quartic module} proves the bound $-0.262W$ from the convolution and pointwise estimates. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/BernoulliExpansion.lean}{expansion} checks the six terms, the linear flux identity, and absorption given the stated estimates. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/LengthGrowth/ActualFlow/BernoulliBarrier.lean}{barrier} transfers the upper-contact and bending estimates to a fourth-root bound for a forward immersion. The \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/BernoulliBallVerification.json}{audit} gives the source hashes.
 
-The construction of these estimates on the actual normalized curve, the entry argument, the full Fourier bounds and the final smooth convergence still use written mathematics. The two small arithmetic programs check the fixed numerical inequalities. The complete theorem does not yet have an end-to-end Lean proof.
+For the full result on the moving curve, see the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Bernoulli/Entry.zh.md}{entry estimate}, the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Bernoulli/Evolution.zh.md}{evolution argument} and the \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Bernoulli/Orientation.zh.md}{proof guide}. The proof starts from a global smooth normal flow. The two arithmetic programs document the particular numerical estimates in this manuscript.
 
 \par\Needspace{.32\textheight}\vspace{7pt}\section{An inequality for all nonzero turning numbers}\label{sec:NashDeficit}
 For a smooth closed immersed plane curve let $L$ denote length, $k$ signed curvature, $U=L\int k^2\,ds$, and $n=(2\pi)^{-1}\int k\,ds$. Put
@@ -431,7 +431,7 @@ Q_3&=\left\langle h''(2Kh^2+hP-KR^2/2)
 \qquad |Q_3|\le 2.10RW.                         \qquad\text{(1)}
 \end{aligned}}
 \]
-The estimates use finite algebra on a single profile. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/modes.py}{The reproducible arithmetic} uses integers and rational numbers. Run it with Python 3 without optimization so the assertions are active. No solutions of an evolution or shooting equation are sampled. The computations below are part of the written proof and have not all been translated to Lean.
+The estimates use finite algebra on a single profile. \href{https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/research/remaining-open-problems/OpenProblems/LengthGrowth/Research/BernoulliBall/modes.py}{The reproducible arithmetic} uses integers and rational numbers. Run it with Python 3 without optimization so the assertions are active. No solutions of an evolution or shooting equation are sampled. The Lean theorem uses its own bounds. The arithmetic below documents this particular derivation.
 
 \subsection*{Four harmonics of the reference}
 
