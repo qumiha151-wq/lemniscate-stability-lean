@@ -31,7 +31,7 @@ def build(cwd,name):
 
 def check(d):
     py=sys.executable
-    for name in ('Catalogue','Mirror','ThirdLevel','Transition','Words'):
+    for name in ('Catalogue','Mirror','ThirdLevel','Transition','Words','Cyclic'):
         src=root/name
         dst=d/name
         dst.mkdir()
@@ -49,6 +49,11 @@ def check(d):
     execute(sub,py,'-B','checks.py',build(sub,'words'),str(args.jobs),'words.txt')
     if lines(sub/'words.txt')!=lines(root/'Words'/'words.txt'):
         raise ValueError('Word check differs from reference')
+    sub=d/'Cyclic'
+    execute(sub,py,'-B','jets.py')
+    data=execute(sub,build(sub,'cyclic'))
+    if data.splitlines()!=lines(root/'Cyclic'/'cyclic.txt'):
+        raise ValueError('Cyclic face check differs from reference')
     sub=d/'ThirdLevel'
     data=execute(sub,py,'-B','replay.py',build(sub,'verify'),str(args.jobs))
     if lines(sub/'cells.txt')!=lines(root/'ThirdLevel'/'cells.txt'):

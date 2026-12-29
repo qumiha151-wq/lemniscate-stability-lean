@@ -16,7 +16,7 @@ $$
 
 支撑周期指 $k,k_s,X\cdot T,X\cdot N_{\rm left}$ 同时返回的周期。一个支撑周期总转角为 $\alpha$，整条曲线在这个周期后转过 $\alpha$。于是最短支撑周期在 $\alpha/(2\pi)=p/q$ 为既约有理数时给出最短闭合周期，后者含 $q$ 个支撑周期。若 $\alpha/(2\pi)$ 无理，不会闭合。以下取正的转角，并以相似、镜像、遍历方向与起点为等价。区分最短闭合与重复覆盖。
 
-**结论一，峰值不足。** [旋转膨胀解定理](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/SolitonClassification/Research/RotatingExpanders/README.zh.md)给出原始闭合解，转数为零，$A\to\infty$ 且 $b>0$。若图像有直线反射，反射后的生成元有相反的旋转系数。两者相减得到一个非零转动场在整张图上切向。除转心外，沿曲线到该转心的距离必为常数，连续性排除经过转心的非平凡情形，故只能是圆，矛盾。交点处可从正则单支点延拓这个论证。这一族的最小相对应力趋于零。[过渡区构造](../Transition/README.zh.md)进一步给出最小应力与 $A^{2/3}$ 同阶、处处应力都大且没有镜面的零转数原始解。
+**结论一，峰值不足。** [旋转膨胀解定理](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/SolitonClassification/Research/RotatingExpanders/README.zh.md)给出原始闭合解，转数为零，$A\to\infty$ 且 $b>0$。若图像有直线反射，反射后的生成元有相反的旋转系数。两者相减得到一个非零转动场在整张图上切向。除转心外，沿曲线到该转心的距离必为常数，连续性排除经过转心的非平凡情形，故只能是圆，矛盾。交点处可从正则单支点延拓这个论证。这一族的最小相对应力趋于零。[过渡区构造](../Transition/README.zh.md)进一步给出最小应力与 $A^{2/3}$ 同阶、处处应力都大且没有镜面的零转数原始解。[循环闭合](../Cyclic/README.zh.md)在每个固定非零转数下也给出同阶的无镜面原始解，确定了结论二的临界幂次。
 
 **结论二，固定转数。** 对每个正整数 $N$ 和每个固定 $\delta>0$，转数为 $N$ 的闭合解若 $A$ 充分大且 $\min |S|\ge\delta A^2$，则有镜面对称且 $b=0$。同一断言适用于 $\min |S|>K(N)A^{2/3}$，其中 $K(N)$ 足够大。在 $0<\delta<t_*^2$ 时，对每个充分大且与 $N$ 互素的 $M$，恰有三种原始图形有 $2M$ 个拐点。一种的极限为圆，另外两种的极限为同一轴比 $t_*$ 的椭圆。这里 $t_*\simeq0.38035$ 的精确定义在第 6 节。可重复覆盖原始曲线得到非原始曲线。
 
