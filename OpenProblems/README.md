@@ -2,7 +2,7 @@
 
 这里按 [Miura 与 Wheeler 论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2) 的问题整理证明。曲线允许自交。表中每一行都列出对应的 Lean 定理，两个迁移问题分开核验。
 
-[四页总览 PDF](Results.zh.pdf) · [主要结论](Results.zh.md) · [论文目录](Topics.zh.md) · [验收清单](Completion.zh.md) · [Lean 核验](Verification.zh.md)
+[四页总览 PDF](Results.zh.pdf) · [主要结论](Results.zh.md) · [论文目录](Topics.zh.md) · [最终清单](Completion.zh.md) · [核验目录](Verification.zh.md) · [全库报告](Audit/README.zh.md)
 
 ## 六个问题
 

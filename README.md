@@ -1,6 +1,6 @@
 # 平面闭曲线的自由弹性流
 
-[四页中文总览](OpenProblems/Results.zh.pdf) · [六个问题与 Lean 主定理](OpenProblems/README.md) · [论文目录](OpenProblems/Topics.zh.md) · [验收清单](OpenProblems/Completion.zh.md)
+[四页中文总览](OpenProblems/Results.zh.pdf) · [六个问题与 Lean 主定理](OpenProblems/README.md) · [论文目录](OpenProblems/Topics.zh.md) · [最终清单](OpenProblems/Completion.zh.md) · [全库核验](OpenProblems/Audit/README.zh.md)
 
 本分支整理 Miura 与 Wheeler [论文第 1.2 节](https://arxiv.org/html/2404.12619v3#S1.SS2)中的六个问题。每个问题有独立的证明入口。稳定性原工程保留在仓库根目录，相关专题分别放在 `OpenProblems` 的子工程中。
 
