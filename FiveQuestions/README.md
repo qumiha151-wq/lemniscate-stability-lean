@@ -12,7 +12,7 @@
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有无镜面的原始解 | [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 固定能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。全局存在性未定 | [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
-| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。对任意轨道的无条件上界尚未证明 | [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
+| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，或高能时最小应力与最大应力之比有大于 $4/5$ 的统一下界，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。对任意轨道的无条件上界尚未证明 | [应力判据](Length/Stress.zh.md) · [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
 
@@ -21,6 +21,8 @@
 **有限精度和精确分类。** [逐项生成](Catalogue/Charts.zh.md)会在有限时间内列出任一指定的非退化图形。含退化根的完整参数表可逐项排除无效记录，每个有效记录按自由坐标直接计算图形。能否在有限时间内肯定任意记录的有效性仍待解决。 [编码](Catalogue/README.zh.md)的每条无限路径都产生实际图形，孤立图形全部进入可数稠密表。但有限前缀的表只证明了最终稳定，尚无识别最后一次变化的统一停止准则。[符号构造](Words/README.zh.md)则给出可以直接选择的具体类型，允许任意拼排，每五个字母的目标径向增量和为零。
 
 **转数与应力。** 固定非零转数时，[循环闭合](Cyclic/README.zh.md)和[反射定理](Mirror/README.zh.md)给出临界幂次。若允许转数增长，[新的无镜面构造](Mirror/Unbounded.zh.md)适用于任意预先指定的应力比下界 $d<1$。在每一批里，可以固定转数和拐点数，同时让间隔次序变化。[可区分图形数的对数仍与能量上限的平方根同阶](Mirror/Abundance.zh.md)。每一张都满足普通根和点集孤立的条件。
+
+**应力与时间演化。** [过零时的应力](Length/Stress.zh.md)把趋圆判据和拐点计数联系起来。即使每个拐点都是简单的，也要区分两种情况。高能时若应力足够接近常值，归一化长度有界。能达到对数增长的解则必须反复出现足够大的应力起伏。对于原项目的正应力相位极限，[椭圆刚性](Length/PhaseRigidity.zh.md)给出另一种结论。固定转数、应力起伏足够小、尺度满足文中增长条件时，极限趋向一个椭圆。若从过去端收缩到零，就只能沿同一个椭圆扩张。证明允许弱相位解随时间改变形状。
 
 ## 核验范围
 
@@ -32,7 +34,7 @@
 - [无界转数的证明](Mirror/Unbounded.zh.md)使用一次返回和同宿轨道的解析延拓。[八条 Lean 定理](Mirror/Lean/README.md)核验标准映射的变分比较及反射边处的横截性。
 - [复匹配证明](Mirror/README.zh.md)使用旧稿的局部解析估计，配合[整数程序](Mirror/cone.py)核验所需的非零性。这个程序也给出两篇过渡稿所用的振子常数。
 - [多段闭合的 Lean 核验](Words/Lean/README.md)包括任意维数的配对方程、误差计算和原函数恒等式。定理明确保留解析误差与区间估计为输入。
-- [转角判据的七个 Lean 定理](Length/Lean/README.md)包括八次多项式在无穷区间上的严格正性和任意有限块的估计。转弯数的[最坏瞬时增长](Length/Packets.zh.md)使用解析构造。
+- [转角判据的七个 Lean 定理](Length/Lean/README.md)包括八次多项式在无穷区间上的严格正性和任意有限块的估计。[另七条 Lean 定理](Length/Lean/StressCap.lean)核验过零应力判据中的标量估计。转弯数的[最坏瞬时增长](Length/Packets.zh.md)使用解析构造。
 - [交点配对的 Lean 核验](TangentLines/Lean/README.md)包括单层计数和连续时间比较。其余新增论证的状态见各篇正文。
 
 这些研究稿没有经过独立同行评审。原有 [Lean 完成清单](../OpenProblems/Completion.zh.md)的范围不包含本目录。C 程序的回放依赖文中所述浮点模型、编译器和误差推导。
