@@ -39,6 +39,7 @@ def check(d):
             if f.suffix in ('.c','.h','.py','.json'):
                 shutil.copyfile(f,dst/f.name)
     execute(d/'Catalogue',py,'-B','catalogue.py')
+    execute(d/'Catalogue',py,'-B','window.py')
     execute(d/'Mirror',py,'-B','cone.py')
     sub=d/'Transition'
     data=execute(sub,py,'-B','replay.py',build(sub,'frozen'))
