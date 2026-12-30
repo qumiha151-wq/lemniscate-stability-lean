@@ -12,7 +12,7 @@
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 只要求最小应力任意大仍不能推出镜面。每个指定的整数转数都有旋转膨胀解，$\min\lvert S\rvert\asymp A^{2/3}$。固定非零转数、最小应力足够大倍数地超过这一尺度时，解析稿给出反射结论 | [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [有镜面范围](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 固定能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在六个例子和旋转分支上排除连续族。全局存在性未定 | [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
-| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，长度只有四次根量级。任意能量下给出曲率混合量和直线交点变化两类判据。对任意轨道的无条件上界尚未证明 | [第三能级以内](ThirdLevel/Fourier.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
+| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。对任意轨道的无条件上界尚未证明 | [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
 
@@ -31,6 +31,7 @@
 - [固定非零转数](Cyclic/Verification.zh.md)使用三种尾部校正和 12 个边界面，178 个子面全部通过。[循环配对 Lean 核验](Cyclic/Lean/README.md)包含角度和相位的代数消去、边界符号和对任意循环长度同时求解。
 - [复匹配证明](Mirror/README.zh.md)使用旧稿的局部解析估计，配合[整数程序](Mirror/cone.py)核验所需的非零性。这个程序也给出两篇过渡稿所用的振子常数。
 - [多段闭合的 Lean 核验](Words/Lean/README.md)包括任意维数的配对方程、误差计算和原函数恒等式。定理明确保留解析误差与区间估计为输入。
+- [转角判据的七个 Lean 定理](Length/Lean/README.md)包括八次多项式在无穷区间上的严格正性和任意有限块的估计。转弯数的[最坏瞬时增长](Length/Packets.zh.md)使用解析构造。
 - [交点配对的 Lean 核验](TangentLines/Lean/README.md)包括单层计数和连续时间比较。其余新增论证的状态见各篇正文。
 
 这些研究稿没有经过独立同行评审。原有 [Lean 完成清单](../OpenProblems/Completion.zh.md)的范围不包含本目录。C 程序的回放依赖文中所述浮点模型、编译器和误差推导。
@@ -49,4 +50,4 @@ Windows 上也可用随 Lean 分发的编译器。以下命令与本次第二遍
 python -B replay_all.py --cc leanc.exe --jobs 5 --opt O2
 ~~~
 
-第二遍把编译优化从 O3 改成 O2。全部区间记录和逐盒计数相同。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录见[多段闭合](Words/Lean/README.md)、[循环闭合](Cyclic/Lean/README.md)、[交点配对](TangentLines/Lean/README.md)、[图形孤立](Tube/Lean/README.md)和[第三能级](ThirdLevel/Lean/README.md)。
+第二遍把编译优化从 O3 改成 O2。全部区间记录和逐盒计数相同。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录见[多段闭合](Words/Lean/README.md)、[循环闭合](Cyclic/Lean/README.md)、[交点配对](TangentLines/Lean/README.md)、[图形孤立](Tube/Lean/README.md)、[相邻大转角](Length/Lean/README.md)和[第三能级](ThirdLevel/Lean/README.md)。
