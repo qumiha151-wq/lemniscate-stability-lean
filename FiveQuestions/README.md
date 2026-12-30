@@ -8,7 +8,7 @@
 
 | 问题 | 目前得到的结论 | 复核入口 |
 |---|---|---|
-| 高能量图形如何枚举 | 给出普通根的无重复生成法、覆盖全部退化情形的解析参数表和逐级图形编码。相对应力有正下界时，确定完整高应力图像的极限约束及能量与拐点数之比的精确渐近范围。固定转数绝对值为 $m\ge1$ 时，能量不超过 $B$ 的原始图形至少有 $c_mB^{(m+1)/3}$ 张。按弧长比例行走，在任意充分小的固定位置误差下，可区分图形数的对数与能量上限的平方根同阶 | [整张图的极限](Catalogue/Envelope.zh.md) · [能量与拐点](Catalogue/EnergyWindow.zh.md) · [逐项生成](Catalogue/Charts.zh.md) · [全部图形的编码](Catalogue/README.zh.md) · [固定转数计数](Cyclic/README.zh.md) · [十种排列的构造与计数](Words/README.zh.md) |
+| 高能量图形如何枚举 | 给出普通根的无重复生成法、覆盖全部退化情形的解析参数表和逐级图形编码。相对应力有正下界时，给出整张图所有可能的集合极限，确定方向分布的约束和能量与拐点数之比的精确渐近范围。固定转数绝对值为 $m\ge1$ 时，能量不超过 $B$ 的原始图形至少有 $c_mB^{(m+1)/3}$ 张。按弧长比例行走，在任意充分小的固定位置误差下，可区分图形数的对数与能量上限的平方根同阶 | [整张图的清单](Catalogue/Arcs.zh.md) · [位置分布](Catalogue/PositionLaw.zh.md) · [整张图的极限](Catalogue/Envelope.zh.md) · [能量与拐点](Catalogue/EnergyWindow.zh.md) · [逐项生成](Catalogue/Charts.zh.md) · [全部图形的编码](Catalogue/README.zh.md) · [固定转数计数](Cyclic/README.zh.md) · [十种排列的构造与计数](Words/README.zh.md) |
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有无镜面的原始解 | [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 固定能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。全局存在性未定 | [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
@@ -22,7 +22,7 @@
 
 **转数与应力。** 固定非零转数时，[循环闭合](Cyclic/README.zh.md)和[反射定理](Mirror/README.zh.md)给出临界幂次。若允许转数增长，[新的无镜面构造](Mirror/Unbounded.zh.md)适用于任意预先指定的应力比下界 $d<1$。在每一批里，可以固定转数和拐点数，同时让间隔次序变化。[可区分图形数的对数仍与能量上限的平方根同阶](Mirror/Abundance.zh.md)。每一张都满足普通根和点集孤立的条件。
 
-**从椭圆到圆环。** 记 $2M$ 为拐点数，$A^2=\max|S|$，并把相似生成元归一到模长一。只要 $\min|S|/A^2$ 有固定正下界，整圈上 $|S|+|X|^2/(3\gamma)$ 的振幅有界，界不依赖圈数，$\gamma$ 是单位振子的半平方平均值。把平面坐标除以 $A\sqrt{3\gamma}$ 后，设最小应力与最大应力之比趋于 $t_0^2>0$。除一个选定轴比外，[整张图趋于内外半径为 $t_0,1$ 的圆环](Catalogue/Envelope.zh.md)，允许退化成圆。在选定轴比处，另有椭圆和受限转角的可能性。$U/(16\pi M^2)$ 的[最佳渐近上界](Catalogue/EnergyWindow.zh.md)至多为 $1.085200110645$，对任意周期统一。这些结论都保留了应力比下界。
+**从椭圆到圆环。** 记 $2M$ 为拐点数，$A^2=\max|S|$，并把相似生成元归一到模长一。只要 $\min|S|/A^2$ 有固定正下界，整圈上 $|S|+|X|^2/(3\gamma)$ 的振幅有界，界不依赖圈数，$\gamma$ 是单位振子的半平方平均值。把平面坐标除以 $A\sqrt{3\gamma}$ 后，设最小应力与最大应力之比趋于 $t_0^2>0$。除一个选定轴比外，[整张图趋于内外半径为 $t_0,1$ 的圆环](Catalogue/Envelope.zh.md)，允许退化成圆。在选定轴比处，一张椭圆旋转任意一段闭角区间所得的并集[全部能够实现](Catalogue/Arcs.zh.md)。还有无镜面孤立图形组成的序列，点集趋于整个圆环，按弧长却几乎都落在同一个椭圆附近。对[极限位置概率](Catalogue/PositionLaw.zh.md)，只有选定轴比的部分可以留下不均匀的方向。$U/(16\pi M^2)$ 的[最佳渐近上界](Catalogue/EnergyWindow.zh.md)至多为 $1.085200110645$，对任意周期统一。这些结论都保留了应力比下界。
 
 **应力与时间演化。** [过零时的应力](Length/Stress.zh.md)把趋圆判据和拐点计数联系起来。即使每个拐点都是简单的，也要区分两种情况。高能时若应力足够接近常值，归一化长度有界。能达到对数增长的解则必须反复出现足够大的应力起伏。对于原项目的正应力相位极限，[椭圆刚性](Length/PhaseRigidity.zh.md)给出另一种结论。固定转数、应力起伏足够小、尺度满足文中增长条件时，极限趋向一个椭圆。若从过去端收缩到零，就只能沿同一个椭圆扩张。证明允许弱相位解随时间改变形状。
 
@@ -38,6 +38,7 @@ $
 ## 核验范围
 
 - [不变圆盘](Catalogue/Disks.zh.md)由可逆性和逐次改换坐标构造。[八条 Lean 定理](Catalogue/Lean/README.md)核验单向穿越、振幅、矩不等式等步骤。[有理数程序](Catalogue/window.py)验证最佳系数的数值范围。
+- [长轴方向的十条 Lean 定理](Catalogue/Lean/Axis.lean)检验净偏转的系数、简单极点的例外个数、标记间距与前缀误差。完整的同宿轨道与闭合证明见[解析稿](Catalogue/Excursion.zh.md)。
 - [支撑返回的六组整数证书](Tube/Verification.zh.md)检验闭合、线性秩与横向谱。[四个 Lean 定理](Tube/Lean/README.md)排除了任意长的近邻周期列。
 - [第三能级的傅里叶证明](ThirdLevel/Fourier.zh.md)在两个端点共检查 [1,682 个末端小盒](ThirdLevel/fourier.txt)。[七个 Lean 定理](ThirdLevel/Lean/README.md)核验端点归约和耗散推论等代数步骤。
 - [第三能级的区间核验](ThirdLevel/README.zh.md)覆盖 1,008 个初始盒，处理 2,623,222 个节点。两个局部候选都交给同一条伯努利双扭线唯一性引理。
