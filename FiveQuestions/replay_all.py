@@ -59,6 +59,9 @@ def check(d):
     if data.splitlines()!=lines(root/'Tube'/'report.txt'):
         raise ValueError('Support return check differs from reference')
     sub=d/'ThirdLevel'
+    data=execute(sub,py,'-B','fourier.py')
+    if data.splitlines()!=lines(root/'ThirdLevel'/'fourier.txt'):
+        raise ValueError('Fourier interval tree differs from reference')
     data=execute(sub,py,'-B','replay.py',build(sub,'verify'),str(args.jobs))
     if lines(sub/'cells.txt')!=lines(root/'ThirdLevel'/'cells.txt'):
         raise ValueError('Cell check differs from reference')

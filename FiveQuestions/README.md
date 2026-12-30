@@ -9,10 +9,10 @@
 | 问题 | 目前得到的结论 | 复核入口 |
 |---|---|---|
 | 高能量图形如何枚举 | 给出普通根的无重复生成法、覆盖全部退化情形的解析参数表和逐级图形编码。固定转数绝对值为 $m\ge1$ 时，能量不超过 $B$ 的原始图形至少有 $c_mB^{(m+1)/3}$ 张。按弧长比例行走，在任意充分小的固定位置误差下，可区分图形数的对数与能量上限的平方根同阶 | [逐项生成](Catalogue/Charts.zh.md) · [全部图形的编码](Catalogue/README.zh.md) · [固定转数计数](Cyclic/README.zh.md) · [十种排列的构造与计数](Words/README.zh.md) |
-| 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。新增零转数部分使用计算机辅助证明 | [证明](ThirdLevel/README.zh.md) · [复算摘要](ThirdLevel/report.txt) |
+| 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 只要求最小应力任意大仍不能推出镜面。每个指定的整数转数都有旋转膨胀解，$\min\lvert S\rvert\asymp A^{2/3}$。固定非零转数、最小应力足够大倍数地超过这一尺度时，解析稿给出反射结论 | [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [有镜面范围](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 固定能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在六个例子和旋转分支上排除连续族。全局存在性未定 | [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
-| $t^{1/4}\log t$ 是否为所有解的最优上界 | 给出曲率混合量和直线交点变化两类独立判据，任一累积量随对数时间至多线性增长就足够。对任意轨道的无条件上界尚未证明 | [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
+| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，长度只有四次根量级。任意能量下给出曲率混合量和直线交点变化两类判据。对任意轨道的无条件上界尚未证明 | [第三能级以内](ThirdLevel/Fourier.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
 
@@ -25,6 +25,7 @@
 ## 核验范围
 
 - [支撑返回的六组整数证书](Tube/Verification.zh.md)检验闭合、线性秩与横向谱。[四个 Lean 定理](Tube/Lean/README.md)排除了任意长的近邻周期列。
+- [第三能级的傅里叶证明](ThirdLevel/Fourier.zh.md)在两个端点共检查 [1,682 个末端小盒](ThirdLevel/fourier.txt)。[七个 Lean 定理](ThirdLevel/Lean/README.md)核验端点归约和耗散推论等代数步骤。
 - [第三能级的区间核验](ThirdLevel/README.zh.md)覆盖 1,008 个初始盒，处理 2,623,222 个节点。两个局部候选都交给同一条伯努利双扭线唯一性引理。
 - [单次过渡](Transition/README.zh.md)和[多次过渡](Words/README.zh.md)分别检查 1,823 个和 5,698 个闭区间。核验只发生在固定的冻结方程上。任意大的物理尺度和字串长度由解析估计处理。
 - [固定非零转数](Cyclic/Verification.zh.md)使用三种尾部校正和 12 个边界面，178 个子面全部通过。[循环配对 Lean 核验](Cyclic/Lean/README.md)包含角度和相位的代数消去、边界符号和对任意循环长度同时求解。
@@ -48,4 +49,4 @@ Windows 上也可用随 Lean 分发的编译器。以下命令与本次第二遍
 python -B replay_all.py --cc leanc.exe --jobs 5 --opt O2
 ~~~
 
-第二遍把编译优化从 O3 改成 O2。全部区间记录和逐盒计数相同。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录见[多段闭合](Words/Lean/README.md)、[循环闭合](Cyclic/Lean/README.md)、[交点配对](TangentLines/Lean/README.md)和[图形孤立](Tube/Lean/README.md)。
+第二遍把编译优化从 O3 改成 O2。全部区间记录和逐盒计数相同。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录见[多段闭合](Words/Lean/README.md)、[循环闭合](Cyclic/Lean/README.md)、[交点配对](TangentLines/Lean/README.md)、[图形孤立](Tube/Lean/README.md)和[第三能级](ThirdLevel/Lean/README.md)。

@@ -1,5 +1,7 @@
 # 自由弹性流的第三能级和闭合方程的双向检验
 
+**更短的证明**见[傅里叶耗散定理](Fourier.zh.md)。它只使用三个低频和全体高频的范数，新增的有限检查由[有理数程序](fourier.py)完成，并给出达到这一能量范围时的长度上界。以下保留另一条独立的零转数证明，直接检验相似方程。
+
 本文给出一份计算机辅助证明。旧项目已在 Lean 中证明[非零转数情形](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/SolitonClassification/Research/OneTurn)和[前两个能级](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/SolitonClassification/Research/Minimum)。本文新增的是零转数的全区间排除和双扭线附近的定量唯一性。新增部分依赖随文程序、下述误差分析及标准浮点运算，尚未由 Lean 内核复核。
 
 ## 1　结论
