@@ -31,7 +31,7 @@ def build(cwd,name):
 
 def check(d):
     py=sys.executable
-    for name in ('Length','Catalogue','Mirror','ThirdLevel','Transition','Words','Cyclic','Tube'):
+    for name in ('Length','Catalogue','Mirror','ThirdLevel','Transition','Words','Cyclic','Tube','Bands'):
         src=root/name
         dst=d/name
         dst.mkdir()
@@ -73,6 +73,15 @@ def check(d):
         raise ValueError('Cell check differs from reference')
     if data.splitlines()[:-1]!=lines(root/'ThirdLevel'/'report.txt')[:-1]:
         raise ValueError('Global exclusion summary differs from reference')
+    sub=d/'Bands'
+    data=execute(sub,py,'-B','branches.py',build(sub,'branch'),str(args.jobs))
+    if data.splitlines()!=lines(root/'Bands'/'branches.txt'):
+        raise ValueError('Support branches differ from reference')
+    data=execute(sub,py,'-B','global.py',build(sub,'sector'),str(args.jobs))
+    if lines(sub/'cells.txt')!=lines(root/'Bands'/'cells.txt'):
+        raise ValueError('Support cells differ from reference')
+    if data.splitlines()[:-1]!=lines(root/'Bands'/'global.txt')[:-1]:
+        raise ValueError('Support exclusion differs from reference')
     print('Every finite verification completed and all reference tables agree.')
 
 if __name__=='__main__':
