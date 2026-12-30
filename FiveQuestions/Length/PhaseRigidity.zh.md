@@ -2,6 +2,8 @@
 
 [原有相位方程](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/LongChords/PhaseCoordinates.md) · [原有相似运动分类](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/LongChords/PhaseEllipses.md) · [原曲线的应力判据](Stress.zh.md)
 
+**后续结果。** [平方和的热方程](Heat.zh.md)给出了任意有限应力比下的收敛与两端刚性。[弱解的正则性](Regularity.zh.md)也去掉了提升方向角所需的小量条件。下面保留局部谱分析，便于比较两倍频率的零空间与全局方法。
+
 原来的分类从一个假设出发，即粗尺度曲线只做相似运动。本文在应力起伏小的范围内去掉这个假设。速度沿切线的分量和沿法线的分量缺一不可。前者使相位密度向前扩散，后者使切向角向后扩散。把这两者放在一起，唯一不受衰减估计控制的频率是每转两次，恰好对应椭圆的两个形状参数。
 
 ## 1　陈述

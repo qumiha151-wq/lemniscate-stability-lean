@@ -15,3 +15,9 @@ lean_lib ZeroPhase
 
 @[default_target]
 lean_lib Bending
+
+@[default_target]
+lean_lib Turning
+
+@[default_target]
+lean_lib Heat
