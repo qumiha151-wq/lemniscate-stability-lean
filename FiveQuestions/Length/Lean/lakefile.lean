@@ -24,3 +24,6 @@ lean_lib Heat
 
 @[default_target]
 lean_lib Radius
+
+@[default_target]
+lean_lib Diameter
