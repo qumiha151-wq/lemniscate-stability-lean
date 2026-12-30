@@ -56,6 +56,10 @@ def check(d):
     data=execute(sub,build(sub,'cyclic'))
     if data.splitlines()!=lines(root/'Cyclic'/'cyclic.txt'):
         raise ValueError('Cyclic face check differs from reference')
+    execute(sub,py,'-B','star_tail.py')
+    data=execute(sub,build(sub,'star'))
+    if data.splitlines()!=lines(root/'Cyclic'/'star.txt'):
+        raise ValueError('Frozen derivative check differs from reference')
     sub=d/'Tube'
     data=execute(sub,py,'-B','verify.py',str(args.jobs))
     if data.splitlines()!=lines(root/'Tube'/'report.txt'):

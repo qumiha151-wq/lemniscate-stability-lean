@@ -1,6 +1,6 @@
 # 从局部椭圆到完整的高应力图像
 
-[不变圆盘的构造](Disks.zh.md) · [能量与拐点的精确渐近范围](EnergyWindow.zh.md) · [固定转数的分类](../Mirror/README.zh.md) · [无界转数的无镜面例子](../Mirror/Unbounded.zh.md)
+[最小应力占比趋零时的补充分类](Star.zh.md) · [不变圆盘的构造](Disks.zh.md) · [能量与拐点的精确渐近范围](EnergyWindow.zh.md) · [固定转数的分类](../Mirror/README.zh.md) · [无界转数的无镜面例子](../Mirror/Unbounded.zh.md)
 
 高应力下，曲线的一小段接近椭圆的一小段。走完全部周期后，问题变成许多段椭圆如何组合。先证明一个约束。无论曲线绕多少圈，沿途看到的椭圆两条半轴的平方和始终近似相等，误差不随周期增加。此后只需跟踪轴比和长轴方向。
 

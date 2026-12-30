@@ -9,3 +9,6 @@ lean_lib Disks
 
 @[default_target]
 lean_lib Axis
+
+@[default_target]
+lean_lib Star

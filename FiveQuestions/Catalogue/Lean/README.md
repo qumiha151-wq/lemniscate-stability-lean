@@ -1,4 +1,4 @@
-# 周期轨道与两个矩
+# 从周期轨道到图像极限
 
 [八条 Lean 定理](Disks.lean) · [公理记录](verification.json) · [不变圆盘](../Disks.zh.md) · [形状](../Envelope.zh.md) · [最佳系数](../EnergyWindow.zh.md)
 
@@ -17,3 +17,13 @@
 - `part_visit` 控制有限段截断或补齐后的误差。`arclength_fraction` 把各半周长度的一致估计换成整圈相对弧长的估计，没有步数增长损失。
 
 解析轨道、无限尾的收敛、复延拓、长时间拼接、从真解到点集的极限由正文证明。
+
+## 极限点集和变半径拼接
+
+[Star.lean](Star.lean) 的九条定理对应[零轴比图像极限](../Star.zh.md)和[任意长的开链](../Steering.zh.md)。
+
+- `closed_bundle` 在紧集连续投影下证明，投影及每个非空纤维均连通即可推出原集合连通。`ray_fill` 将它用于射线交点的半径，给出整个闭区间。
+- `energy_shift` 处理相邻尺度的能量换算，保留二阶余项。`compose_steps` 与 `paired_bound` 把相邻两步合为收缩的一步。
+- `chain_bound`、`response`、`solve_chain` 和 `chain_unique` 构造边值递推的解，给出与步数无关的显式上界，以及指定公共参数时的唯一表达式。递推按从链尾到链首编号。
+
+从曲线方程到紧集假设、冻结映射的区间核验、非线性闭合与逼近路径的论证见正文。
