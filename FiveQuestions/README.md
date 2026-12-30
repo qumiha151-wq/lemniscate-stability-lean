@@ -12,7 +12,7 @@
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有无镜面的原始解 | [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 固定能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。全局存在性未定 | [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
-| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，或高能时最小应力与最大应力之比有大于 $4/5$ 的统一下界，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。对任意轨道的无条件上界尚未证明 | [应力判据](Length/Stress.zh.md) · [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
+| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，或高能时最小应力与最大应力之比有大于 $4/5$ 的统一下界，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。高能流的弯曲能减半所需时间至多为 $0.60 L_0^3/E_0$。普遍对数上界仍未决 | [能量衰减](Length/Bending.zh.md) · [应力判据](Length/Stress.zh.md) · [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
 
@@ -26,6 +26,15 @@
 
 **应力与时间演化。** [过零时的应力](Length/Stress.zh.md)把趋圆判据和拐点计数联系起来。即使每个拐点都是简单的，也要区分两种情况。高能时若应力足够接近常值，归一化长度有界。能达到对数增长的解则必须反复出现足够大的应力起伏。对于原项目的正应力相位极限，[椭圆刚性](Length/PhaseRigidity.zh.md)给出另一种结论。固定转数、应力起伏足够小、尺度满足文中增长条件时，极限趋向一个椭圆。若从过去端收缩到零，就只能沿同一个椭圆扩张。证明允许弱相位解随时间改变形状。
 
+**从初始长度估计能量衰减。** 写 $E=\frac12\int k^2ds$。对任意平面闭合流，$L_0 E_0\to\infty$ 时有
+$
+                 E(t)/E_0\le(1+4C_* t E_0/L_0^3)^{-1/4}+o(1),
+      \qquad C_*=(4374/3125)\pi^2\gamma .
+$
+绝对误差对初值和时间一致。这里可以在任意时刻重取初值。它给出高能量下的[半衰期上界](Length/Bending.zh.md)，没有对后续长度或应力作假设。若主项已经很小，绝对误差可能较大，所以它不能直接推出普遍的对数上界。
+
+证明先用[存活路径](Length/ZeroStress.zh.md)、[方向测试](Length/DirectionalTests.zh.md)与[参数收缩](Length/Compression.zh.md)去掉原有小应力加权耗散的假设。然后在[只用时间段长度上界](Length/HighFrequency.zh.md)时排除大应力尖峰的影响。最后把原项目的多尺度估计与[环面上的位置记录](Length/Torus.zh.md)结合，去掉后续长度上界。与[自相似图形的能量](Catalogue/EnergyWindow.zh.md)相同，连接快振子与可见曲线的是应力方向、振子相位和同一个平均常数 $\gamma$。
+
 ## 核验范围
 
 - [不变圆盘](Catalogue/Disks.zh.md)由可逆性和逐次改换坐标构造。[八条 Lean 定理](Catalogue/Lean/README.md)核验单向穿越、振幅、矩不等式等步骤。[有理数程序](Catalogue/window.py)验证最佳系数的数值范围。
@@ -38,6 +47,7 @@
 - [复匹配证明](Mirror/README.zh.md)使用旧稿的局部解析估计，配合[整数程序](Mirror/cone.py)核验所需的非零性。这个程序也给出两篇过渡稿所用的振子常数。
 - [多段闭合的 Lean 核验](Words/Lean/README.md)包括任意维数的配对方程、误差计算和原函数恒等式。定理明确保留解析误差与区间估计为输入。
 - [转角判据的七个 Lean 定理](Length/Lean/README.md)包括八次多项式在无穷区间上的严格正性和任意有限块的估计。[另七条 Lean 定理](Length/Lean/StressCap.lean)核验过零应力判据中的标量估计。转弯数的[最坏瞬时增长](Length/Packets.zh.md)使用解析构造。
+- [相位与弯曲能的十八条 Lean 定理](Length/Lean/README.md)包括收缩与截断的标量不等式、变分常数的计算及几乎处处微分不等式的时间积分。环面紧性、带损失的运输和空间变分证明仍为书面论证。
 - [交点配对的 Lean 核验](TangentLines/Lean/README.md)包括单层计数和连续时间比较。其余新增论证的状态见各篇正文。
 
 这些研究稿没有经过独立同行评审。原有 [Lean 完成清单](../OpenProblems/Completion.zh.md)的范围不包含本目录。C 程序的回放依赖文中所述浮点模型、编译器和误差推导。

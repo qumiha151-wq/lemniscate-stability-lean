@@ -9,3 +9,9 @@ lean_lib AngularBarrier
 
 @[default_target]
 lean_lib StressCap
+
+@[default_target]
+lean_lib ZeroPhase
+
+@[default_target]
+lean_lib Bending

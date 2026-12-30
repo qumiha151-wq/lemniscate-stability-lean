@@ -31,13 +31,14 @@ def build(cwd,name):
 
 def check(d):
     py=sys.executable
-    for name in ('Catalogue','Mirror','ThirdLevel','Transition','Words','Cyclic','Tube'):
+    for name in ('Length','Catalogue','Mirror','ThirdLevel','Transition','Words','Cyclic','Tube'):
         src=root/name
         dst=d/name
         dst.mkdir()
         for f in src.iterdir():
             if f.suffix in ('.c','.h','.py','.json'):
                 shutil.copyfile(f,dst/f.name)
+    execute(d/'Length',py,'-B','oscillator.py')
     execute(d/'Catalogue',py,'-B','catalogue.py')
     execute(d/'Catalogue',py,'-B','window.py')
     execute(d/'Mirror',py,'-B','cone.py')
