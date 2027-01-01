@@ -22,7 +22,7 @@
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [单周期分类证明](Bands/README.zh.md) · [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有无镜面的原始解 | [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 单周期能量至多 $160$ 时排除。固定总能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。全局存在性未定 | [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
-| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，或高能时最小应力与最大应力之比有大于 $4/5$ 的统一下界，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。高能流的弯曲能减半所需时间至多为 $0.60 L_0^3/E_0$。还得到不限制后续长度的三次方应力估计。普遍对数上界仍未决 | [直径比较](Length/FreePeak.zh.md) · [能量衰减](Length/Bending.zh.md) · [应力判据](Length/Stress.zh.md) · [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
+| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，或高能时最小应力与最大应力之比有大于 $4/5$ 的统一下界，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。高能流的弯曲能减半所需时间至多为 $0.60 L_0^3/E_0$。还得到不限制后续长度的三次方应力估计。普遍对数上界仍未决 | [位移上界](Length/Travel.zh.md) · [往返次数与长度](Length/Crossings.zh.md) · [直径比较](Length/FreePeak.zh.md) · [能量衰减](Length/Bending.zh.md) · [应力判据](Length/Stress.zh.md) · [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
 
@@ -44,6 +44,8 @@ $$
            =\frac{\langle r\rangle}{\sqrt{\langle r^2\rangle}}+o(1).
 $$
 [全部可能的极限](Catalogue/AllMoments.zh.md)为 $U/(16\pi M^2)\to K\in[1,+\infty]$。当最小应力占比趋零并满足文中对数条件时，精确范围为 $[32/(3\pi^2),+\infty]$。仅有总能量趋于无穷不足以应用这个公式。
+
+**原曲线进入新区域的代价。** [半平面局部估计](Length/Travel.zh.md)和[直线两侧的往返](Length/Crossings.zh.md)适用于任意时间段。设经过时间为 $h$、弯曲能损失为 $D$、终时总绝对曲率为 $B$。新伸出初始凸包的距离至多 $C(hD)^{1/3}$，原曲线净增的长度至多 $C(hD B^2)^{1/3}$。证明只在原曲线上积分，自动处理应力零点和重复绕行。第一项的量级由[无镜面过渡解](Transition/README.zh.md)达到。第二项仍需控制小折返才能得到普遍的对数上界。
 
 **应力与时间演化。** [过零时的应力](Length/Stress.zh.md)把趋圆判据和拐点计数联系起来。即使每个拐点都是简单的，也要区分两种情况。高能时若应力足够接近常值，归一化长度有界。能达到对数增长的解则必须反复出现足够大的应力起伏。对于原项目的[正应力相位极限](Length/Regularity.zh.md)，应力与位置平方和满足[带负平方项的热方程](Length/Heat.zh.md)。极限直径为 $O(t^{1/4})$。[最远点判据](Length/Radius.zh.md)给出趋于固定非退化椭圆的充要条件。把位置按四次根归一化后，只要沿去向未来的一列单独时刻，相位导数的三次矩保持有界，整条未来就向一张固定椭圆收敛。若在趋零端也有这样的一列时刻，整条有效流必沿同一张椭圆伸缩。证明用[一端给大小、另一端给方向的方程](Length/TwoEnds.zh.md)排除两张良好切片之间的应力塌陷。
 
@@ -80,6 +82,7 @@ $$
 - [相位与弯曲能的十八条 Lean 定理](Length/Lean/README.md)包括收缩与截断的标量不等式、变分常数的计算及几乎处处微分不等式的时间积分。环面紧性、带损失的运输和空间变分证明仍为书面论证。
 - [转向的四条 Lean 定理](Length/Lean/Turning.lean)包含倍增时间段上的积分比较。[平方和的十条 Lean 定理](Length/Lean/Heat.lean)核验移动坐标下的热方程、紧空间上的最大值比较及收敛证明中的定量步骤。[半径判据的八条 Lean 定理](Length/Lean/Radius.lean)核验三次矩积分、对数耗散的系数与两端估计的合并。[直径的七条 Lean 定理](Length/Lean/Diameter.lean)核验接触点、加权对数、相位积分与长度常数。
 - [有序取样的六条 Lean 定理](Length/Lean/OrderedSamples.lean)包括插入一点后的有限求和。[弱比较的七条](Length/Lean/DiameterMass.lean)核对平方根耗散、直径积分及角度如何补偿最弱端的径向亏损。[原曲线的五条](Length/Lean/FreePeak.lean)核对峰值幂次及积分估计。
+- [局部估计的八条 Lean 定理](Length/Lean/Travel.lean)核验应力与弯曲能恒等式、弧长下界和分层迭代。[投影比较的七条](Length/Lean/Crossings.lean)核验无交叉分组、间隙计数与空间积分。
 - [交点配对的 Lean 核验](TangentLines/Lean/README.md)包括单层计数和连续时间比较。其余新增论证的状态见各篇正文。
 
 这些研究稿没有经过独立同行评审。原有 [Lean 完成清单](../OpenProblems/Completion.zh.md)的范围不包含本目录。C 程序的回放依赖文中所述浮点模型、编译器和误差推导。
