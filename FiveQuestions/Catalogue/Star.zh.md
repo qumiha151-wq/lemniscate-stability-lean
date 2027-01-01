@@ -1,6 +1,6 @@
 # 最小应力相对趋零时的全部图像极限
 
-[正轴比的分类](Envelope.zh.md) · [临界过渡如何控制半径和方向](Steering.zh.md) · [过渡映射的导数核验](Differentials.zh.md)
+[弧长、应力、拐点和弯曲能的联合分布](DiameterLaw.zh.md) · [局部定理](LocalEllipse.zh.md) · [正轴比的分类](Envelope.zh.md) · [临界过渡如何控制半径和方向](Steering.zh.md) · [过渡映射的导数核验](Differentials.zh.md)
 
 设中心在原点，膨胀与旋转的复系数 $d=a+ib$ 满足 $a>0,\ |d|=1$。取任意闭合相似解，
 $$

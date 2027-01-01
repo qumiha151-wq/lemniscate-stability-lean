@@ -12,11 +12,13 @@
 - 还有一段从约 $0.602349$ 到 $0.661454$ 的转角，每个有理数对应一张。最低单周期能量在 $156.88227$ 与 $156.88229$ 之间。完整端点、零转数和计数公式见[定理 1 至 3](Bands/README.zh.md)。
 - 本范围内的非圆嵌入图形恰是 $p=1,\ q\ge6$ 的较低能量一张。不存在完全位于本范围内的非平凡连续族。此前的[无镜面构造](Mirror/Unbounded.zh.md)需要更高的单周期能量。
 
+[逐个转角的整数判定](Bands/Count.zh.md)已覆盖 $q\le708888708784840030693414$。在同一能量范围内，$q\le10^9$ 的原始非圆图形共有 160,412,448,248,993,754 张。这个数字无需逐张求解微分方程。分支的三处边界在全部分母间共用。
+
 ## 研究结果
 
 | 问题 | 目前得到的结论 | 复核入口 |
 |---|---|---|
-| 高能量图形如何枚举 | 在 $U/q^2\le160$ 时得到按转角分类的精确张数。一般情形给出普通根的无重复生成法、覆盖全部退化情形的解析参数表和逐级图形编码。峰值应力趋于无穷时，完成全部极限点集分类。相对应力有正下界时还确定方向分布的约束和能量与拐点数之比的精确渐近范围。固定转数绝对值为 $m\ge1$ 时，能量不超过 $B$ 的原始图形至少有 $c_mB^{(m+1)/3}$ 张。按弧长比例行走，在任意充分小的固定位置误差下，可区分图形数的对数与能量上限的平方根同阶 | [两段能谱](Bands/README.zh.md) · [全部极限点集](Catalogue/Star.zh.md) · [椭圆方向](Catalogue/Arcs.zh.md) · [位置分布](Catalogue/PositionLaw.zh.md) · [整张图的极限](Catalogue/Envelope.zh.md) · [能量与拐点](Catalogue/EnergyWindow.zh.md) · [逐项生成](Catalogue/Charts.zh.md) · [全部图形的编码](Catalogue/README.zh.md) · [固定转数计数](Cyclic/README.zh.md) · [十种排列的构造与计数](Words/README.zh.md) |
+| 高能量图形如何枚举 | 在 $U/q^2\le160$ 时得到按转角分类的精确张数。一般情形给出普通根的无重复生成法、覆盖全部退化情形的解析参数表和逐级图形编码。峰值应力趋于无穷时，完成全部极限点集分类。弧长平均曲率平方趋于无穷时，给出能量与拐点数之比的全部极限。固定转数绝对值为 $m\ge1$ 时，能量不超过 $B$ 的原始图形至少有 $c_mB^{(m+1)/3}$ 张。按弧长比例行走，在任意充分小的固定位置误差下，可区分图形数的对数与能量上限的平方根同阶 | [两段能谱](Bands/README.zh.md) · [全部极限点集](Catalogue/Star.zh.md) · [能量比的全部极限](Catalogue/AllMoments.zh.md) · [直径的联合分布](Catalogue/DiameterLaw.zh.md) · [椭圆方向](Catalogue/Arcs.zh.md) · [位置分布](Catalogue/PositionLaw.zh.md) · [整张图的极限](Catalogue/Envelope.zh.md) · [能量与拐点](Catalogue/EnergyWindow.zh.md) · [逐项生成](Catalogue/Charts.zh.md) · [全部图形的编码](Catalogue/README.zh.md) · [固定转数计数](Cyclic/README.zh.md) · [十种排列的构造与计数](Words/README.zh.md) |
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [单周期分类证明](Bands/README.zh.md) · [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有无镜面的原始解 | [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 单周期能量至多 $160$ 时排除。固定总能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。全局存在性未定 | [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
@@ -34,6 +36,15 @@
 
 **直径与星形集。** 若 $t_0=0$，归一化后的极限图像[恰好是中心对称且关于原点星形的全部紧集](Catalogue/Star.zh.md)，最大半径固定为一。沿曲线跟踪位置和应力产生的椭圆族，可证从中心到每一点都没有空缺。反过来，利用[变半径开链](Catalogue/Steering.zh.md)精确闭合，可同时指定许多不同半径和方向的直径及各自承载的弧长比例。这一行与上段合起来给出了 $A\to\infty$ 时的全部点集极限，仍未解决任意有限能量下的精确枚举。
 
+**从一个点和有限个矩读出形状。** [局部椭圆定理](Catalogue/LocalEllipse.zh.md)只要求有一处大尺度运动接近一张非退化椭圆，就能迫使旋转率指数小。若周期不太长，它还能控制整圈。在最小应力占比趋零时，[直径分布定理](Catalogue/DiameterLaw.zh.md)在明确的周期或转速条件和较弱的最小应力条件下，同时分类图像、位置、应力、拐点和弯曲能的联合极限。按弧长看，先随机选一根直径，再在上面均匀取一点。只知道位置分布即可恢复其余几项。
+
+**不要求最小应力的计数。** 在单位生成元下，若弧长平均的曲率平方趋于无穷，令 $2M$ 为曲率变号次数，$r=\sqrt{|S|}$。有
+$$
+      \frac{4\sqrt\pi M}{\sqrt U}
+           =\frac{\langle r\rangle}{\sqrt{\langle r^2\rangle}}+o(1).
+$$
+[全部可能的极限](Catalogue/AllMoments.zh.md)为 $U/(16\pi M^2)\to K\in[1,+\infty]$。当最小应力占比趋零并满足文中对数条件时，精确范围为 $[32/(3\pi^2),+\infty]$。仅有总能量趋于无穷不足以应用这个公式。
+
 **应力与时间演化。** [过零时的应力](Length/Stress.zh.md)把趋圆判据和拐点计数联系起来。即使每个拐点都是简单的，也要区分两种情况。高能时若应力足够接近常值，归一化长度有界。能达到对数增长的解则必须反复出现足够大的应力起伏。对于原项目的[正应力相位极限](Length/Regularity.zh.md)，应力与位置平方和满足[带负平方项的热方程](Length/Heat.zh.md)。极限直径为 $O(t^{1/4})$。[最远点判据](Length/Radius.zh.md)给出趋于固定非退化椭圆的充要条件。把位置按四次根归一化后，只要沿去向未来的一列单独时刻，相位导数的三次矩保持有界，整条未来就向一张固定椭圆收敛。若在趋零端也有这样的一列时刻，整条有效流必沿同一张椭圆伸缩。证明用[一端给大小、另一端给方向的方程](Length/TwoEnds.zh.md)排除两张良好切片之间的应力塌陷。
 
 **从随时间退化的曲线中找直径。** 若不趋于非退化椭圆，设归一化的应力与位置平方和的最大值趋于 $m$。当 $m>0$ 时，[每个充分晚的时刻都能找到逼近一条完整直径的相位段](Length/Diameter.zh.md)。它在直径上的相位密度是 $\sqrt{m-x^2}\,dx$。如果 $m=0$，归一化位置一致趋于原点，归一化长度却趋于无穷。对所有正应力相位解，归一化可见长度的下极限至少为 $4\sqrt{\mathcal P/\pi}$，常数最佳。这个分类还没有判定两种退化行为是否都可发生。
@@ -41,21 +52,22 @@
 **同一条直径给出一般流的上界。** [在弯曲能坐标中保留次序地取样](Length/OrderedSamples.zh.md)，再对[小应力误差](Length/SmallStress.zh.md)按两种尺度求和，可以同时处理空间零应力与时间上的瞬时损失。高频极限中，把相位按应力从高到低排列，任意前段的[应力积分](Length/WeakPeak.zh.md)和[弯曲能](Length/DiameterMass.zh.md)都不超过同相位上界的一条直径从中心向两端的对应值。对[实际闭曲线](Length/FreePeak.zh.md)，在 $L_0 E_0\to\infty$ 时，归一化最大应力超出该剖面峰值的部分在每个正时间起点以后的整个时间轴上趋于零，范数取 $L^3$。该估计不要求后续长度有界。它允许低应力处累积长度，也允许瞬时尖峰。
 
 **从初始长度估计能量衰减。** 写 $E=\frac12\int k^2ds$。对任意平面闭合流，$L_0 E_0\to\infty$ 时有
-$
+$$
                  E(t)/E_0\le(1+4C_* t E_0/L_0^3)^{-1/4}+o(1),
       \qquad C_*=(4374/3125)\pi^2\gamma .
-$
+$$
 绝对误差对初值和时间一致。这里可以在任意时刻重取初值。它给出高能量下的[半衰期上界](Length/Bending.zh.md)，没有对后续长度或应力作假设。若主项已经很小，绝对误差可能较大，所以它不能直接推出普遍的对数上界。
 
 证明先用[存活路径](Length/ZeroStress.zh.md)、[方向测试](Length/DirectionalTests.zh.md)与[参数收缩](Length/Compression.zh.md)去掉原有小应力加权耗散的假设。然后在[只用时间段长度上界](Length/HighFrequency.zh.md)时排除大应力尖峰的影响。最后把原项目的多尺度估计与[环面上的位置记录](Length/Torus.zh.md)结合，去掉后续长度上界。与[自相似图形的能量](Catalogue/EnergyWindow.zh.md)相同，连接快振子与可见曲线的是应力方向、振子相位和同一个平均常数 $\gamma$。
 
 ## 核验范围
 
-- [两段能谱](Bands/Verification.zh.md)覆盖 38,880 个初始盒，处理 21,798,028 个节点。7,355 个参数格的存在性与导数界用整数和有理数检查。[11 条 Lean 定理](Bands/Lean/README.md)核验力与应力的原函数、交换端点、单峰和单调函数的计数等步骤。
+- [两段能谱](Bands/Verification.zh.md)覆盖 38,880 个初始盒，处理 21,798,028 个节点。7,355 个参数格的存在性与导数界用整数和有理数检查。[11 条 Lean 定理](Bands/Lean/README.md)核验力与应力的原函数、交换端点、单峰和单调函数的计数等步骤。[另九条](Bands/Lean/Count.lean)核验有理数区间中首次出现的分母、残差修正和割线估计。
 
 - [不变圆盘](Catalogue/Disks.zh.md)由可逆性和逐次改换坐标构造。[八条 Lean 定理](Catalogue/Lean/README.md)核验单向穿越、振幅、矩不等式等步骤。[有理数程序](Catalogue/window.py)验证最佳系数的数值范围。
 - [长轴方向的十条 Lean 定理](Catalogue/Lean/Axis.lean)检验净偏转的系数、简单极点的例外个数、标记间距与前缀误差。完整的同宿轨道与闭合证明见[解析稿](Catalogue/Excursion.zh.md)。
 - [星形极限的九条 Lean 定理](Catalogue/Lean/Star.lean)验证连通纤维如何填满射线及长链递推的一致逆估计。[三个过渡的导数界](Catalogue/Differentials.zh.md)使用复圆盘上的时间积分和实轴无穷尾估计。
+- [局部椭圆的九条 Lean 定理](Catalogue/Lean/LocalEllipse.lean)检验首项消去、修正商和接触判别。[直径分布的七条](Catalogue/Lean/DiameterLaw.lean)检验端点恢复、矩常数、比值范围及曲率零点的代数界。
 - [支撑返回的六组整数证书](Tube/Verification.zh.md)检验闭合、线性秩与横向谱。[四个 Lean 定理](Tube/Lean/README.md)排除了任意长的近邻周期列。
 - [第三能级的傅里叶证明](ThirdLevel/Fourier.zh.md)在两个端点共检查 [1,682 个末端小盒](ThirdLevel/fourier.txt)。[七个 Lean 定理](ThirdLevel/Lean/README.md)核验端点归约和耗散推论等代数步骤。
 - [第三能级的区间核验](ThirdLevel/README.zh.md)覆盖 1,008 个初始盒，处理 2,623,222 个节点。两个局部候选都交给同一条伯努利双扭线唯一性引理。

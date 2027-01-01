@@ -12,3 +12,9 @@ lean_lib Axis
 
 @[default_target]
 lean_lib Star
+
+@[default_target]
+lean_lib LocalEllipse
+
+@[default_target]
+lean_lib DiameterLaw

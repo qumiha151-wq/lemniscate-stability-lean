@@ -74,9 +74,17 @@ def check(d):
     if data.splitlines()[:-1]!=lines(root/'ThirdLevel'/'report.txt')[:-1]:
         raise ValueError('Global exclusion summary differs from reference')
     sub=d/'Bands'
-    data=execute(sub,py,'-B','branches.py',build(sub,'branch'),str(args.jobs))
+    branch=build(sub,'branch')
+    data=execute(sub,py,'-B','branches.py',branch,str(args.jobs))
     if data.splitlines()!=lines(root/'Bands'/'branches.txt'):
         raise ValueError('Support branches differ from reference')
+    data=execute(sub,py,'-B','endpoints.py',branch)
+    if data.splitlines()!=lines(root/'Bands'/'endpoints.txt'):
+        raise ValueError('Fine endpoint enclosures differ from reference')
+    data=''.join(execute(sub,py,'-B','count.py',*args1)
+                 for args1 in (('--check',),('--gaps',),()))
+    if data.splitlines()!=lines(root/'Bands'/'count.txt'):
+        raise ValueError('Counts differ from reference')
     data=execute(sub,py,'-B','global.py',build(sub,'sector'),str(args.jobs))
     if lines(sub/'cells.txt')!=lines(root/'Bands'/'cells.txt'):
         raise ValueError('Support cells differ from reference')

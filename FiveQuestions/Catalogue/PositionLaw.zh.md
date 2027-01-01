@@ -1,6 +1,6 @@
 # 由弧长看到的椭圆分布，哪些方向会留下
 
-[整张图的极限](Envelope.zh.md) · [所有角度路径与实现](Arcs.zh.md) · [能量常数](EnergyWindow.zh.md) · [原项目的对数增长例子](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/README.md)
+[轴比趋零时的联合分布](DiameterLaw.zh.md) · [整张图的极限](Envelope.zh.md) · [所有角度路径与实现](Arcs.zh.md) · [能量常数](EnergyWindow.zh.md) · [原项目的对数增长例子](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/README.md)
 
 本篇在 $\min|S|/\max|S|\to t_0^2>0$、$A^2=\max |S|\to\infty$ 的条件下工作，允许转数和周期任意增长。没有选定一个特殊的起点。位置 $Z=X_{\rm plane}/(A\sqrt{3\gamma})$，沿弧长均匀取一点，即考虑概率测度 $\lambda_A=Z_*(ds/L)$。
 
