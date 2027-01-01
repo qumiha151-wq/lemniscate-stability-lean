@@ -85,3 +85,9 @@
 [Pressure](Pressure.lean) 的十条定理对应[应力比较](../Pressure.zh.md)与[空洞估计](../Reach.zh.md)。`production`、`divergence` 核对空间导数展开与分部积分后的局部代数。`spatial_square`、`supersolution`、`absorb` 合并速度和损失，控制混合项。`clip_equation` 由一阶微分方程证明截断函数的二阶恒等式，`clip_supersolution` 处理截断后的比较符号。最后三项核验二次函数及从全部正二次比较式得出距离与应力的联合上界。
 
 时变取样测试、过零极限、空球估计的局部积分及由测度收敛回到全曲线的论证见正文。
+
+## 一般流中的椭圆和直径
+
+[Oscillator](Oscillator.lean) 的六条定理用于[一般流的简谐运动极限](../Oscillator.zh.md)。`weighted_flux` 和 `weighted_absorption` 核对加权热不等式中的通量及对数测试的符号。`tilt` 和 `contact` 计算两种年龄比较产生的应力下界。`flat_window` 从总下降量中选出下降较少的一段。`harmonic` 由实际的一阶导数方程在任意包含零的凸区间上证明每个坐标的简谐公式。
+
+相位换元、弱极限、对数估计的积分和几何极限的选取仍见书面证明。

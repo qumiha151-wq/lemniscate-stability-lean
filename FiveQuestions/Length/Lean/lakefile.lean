@@ -45,3 +45,6 @@ lean_lib Crossings
 
 @[default_target]
 lean_lib Pressure
+
+@[default_target]
+lean_lib Oscillator
