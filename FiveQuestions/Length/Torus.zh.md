@@ -2,6 +2,8 @@
 
 [有限长度版本](HighFrequency.zh.md) · [旧稿的多尺度能量估计](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/Scale/Scale.tex) · [对实际流的推论](Bending.zh.md)
 
+[后续取样比较](FreePeak.zh.md)在本文的极限上进一步控制最高应力和任意相位段的弯曲能。
+
 ## 1　为什么需要第二次紧性论证
 
 仍考虑 $[0,T]$ 上的一列光滑平面闭合自由弹性流，$K_j\to\infty$。这次只要求

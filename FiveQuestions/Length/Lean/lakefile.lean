@@ -27,3 +27,13 @@ lean_lib Radius
 
 @[default_target]
 lean_lib Diameter
+
+
+@[default_target]
+lean_lib OrderedSamples
+
+@[default_target]
+lean_lib DiameterMass
+
+@[default_target]
+lean_lib FreePeak
