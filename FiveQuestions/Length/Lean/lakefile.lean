@@ -82,3 +82,6 @@ lean_lib ExponentialWindow
 
 @[default_target]
 lean_lib Passage
+
+@[default_target]
+lean_lib TwoPassages

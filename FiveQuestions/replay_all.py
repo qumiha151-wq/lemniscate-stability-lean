@@ -47,6 +47,10 @@ def check(d):
     execute(sub,py,'-B','rotate.py',build(sub,'rotation'),str(args.jobs))
     if lines(sub/'rotation.txt')!=lines(root/'Circular'/'rotation.txt'):
         raise ValueError('Uniform rotation certificate differs from reference')
+    execute(sub,py,'-B','switches.py',build(sub,'oneflip'),build(sub,'threeflip'),
+            build(sub,'fiveflip'),str(args.jobs),'--reuse')
+    if lines(sub/'switches.txt')!=lines(root/'Circular'/'switches.txt'):
+        raise ValueError('Opposite ends certificate differs from reference')
     execute(d/'Circular',py,'-B','scatter.py')
     execute(d/'Circular',py,'-B','residues.py')
     execute(d/'Length',py,'-B','oscillator.py')

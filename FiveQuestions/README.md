@@ -33,6 +33,8 @@ $$
 $$
 不给定转数，只要求 $\sqrt U\le B,\ Z\le M$。按弧长同步比较，在固定的小位置误差下，[可分辨图形数](Circular/Resolution.zh.md)的对数与 $M\log(2+B/M)$ 同阶，$M_0\le M\le B$。只看点集时，去掉能量限制仍有 $O_\rho(M^{2/3})$ 的对数上界。对于实际随时间运动的曲线，若晚期每圈至多两次大幅换向，长度为 $O(t^{1/4})$。
 
+[正反圆端的分类](Circular/Switches.zh.md)给出长度增长与闭合图形之间的一个差别。只发生一次大幅换向的定形开曲线唯一，它使归一化长度减少。恰有三次换向且增长的定形剖面也唯一，就是原有对数增长构造使用的那条。闭合自相似解必须在同一旋转率下配对，每对异向极限至少需要八次换向。因此一圈至多六次换向时，$\sqrt U-2\pi N$ 有绝对上界。实际曲线流若晚期至多四次变号而仍达到正对数增长，必须产生会改变形状的再现极限。
+
 ## 研究结果
 
 | 问题 | 目前得到的结论 | 复核入口 |
@@ -114,8 +116,9 @@ $$
 
 ## 核验范围
 
-- [同向开弧](Circular/Excursions.zh.md)的解析参数、区间积分和横截导数由[独立程序](Circular/excursions.py)核验。[三阶导数程序](Circular/scatter.py)验证两个首个非零系数。[开链程序](Circular/residues.py)核验旋转率的分离。[射击程序](Circular/height.c)覆盖全部出发相位，核验最低点单调性及首次返回的代价下界。[连续旋转率的核验](Circular/RotationCheck.zh.md)还覆盖无界参数区间。[十二个模块的 106 条 Lean 定理](Circular/Lean/README.md)包括整线开弧的曲率下探、任意双向序列的一致逆界、大应力窗口截断、复乘积守恒、任意有限链消元、二频率方程中交换二次方程根的代数矛盾和曲率半单位处的局部微分排除。
+- [同向开弧](Circular/Excursions.zh.md)的解析参数、区间积分和横截导数由[独立程序](Circular/excursions.py)核验。[三阶导数程序](Circular/scatter.py)验证两个首个非零系数。[开链程序](Circular/residues.py)核验旋转率的分离。[射击程序](Circular/height.c)覆盖全部出发相位，核验最低点单调性及首次返回的代价下界。[连续旋转率的核验](Circular/RotationCheck.zh.md)还覆盖无界参数区间。[十三个模块的 119 条 Lean 定理](Circular/Lean/README.md)包括整线开弧的曲率下探、任意双向序列的一致逆界、大应力窗口截断、复乘积守恒、任意有限链消元、二频率方程中交换二次方程根的代数矛盾和曲率半单位处的局部微分排除。
 
+- [异向连接的核验](Circular/SwitchCheck.zh.md)用 368 组任务检查两种连接的唯一性及另两种速度的排除。可单独复算[区间表](Circular/switches.txt)。[二十条分段估计](Length/Lean/TwoPassages.lean)和[十三条配对定理](Circular/Lean/SwitchMatch.lean)分别覆盖积分、停止条件和从截面符号到匹配的推理。
 - [两段能谱](Bands/Verification.zh.md)覆盖 38,880 个初始盒，处理 21,798,028 个节点。7,355 个参数格的存在性与导数界用整数和有理数检查。[11 条 Lean 定理](Bands/Lean/README.md)核验力与应力的原函数、交换端点、单峰和单调函数的计数等步骤。[另九条](Bands/Lean/Count.lean)核验有理数区间中首次出现的分母、残差修正和割线估计。
 
 - [不变圆盘](Catalogue/Disks.zh.md)由可逆性和逐次改换坐标构造。[八条 Lean 定理](Catalogue/Lean/README.md)核验单向穿越、振幅、矩不等式等步骤。[有理数程序](Catalogue/window.py)验证最佳系数的数值范围。

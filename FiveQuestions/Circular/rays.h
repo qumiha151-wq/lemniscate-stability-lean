@@ -19,7 +19,11 @@ extern void exit(int);
 #error Requires strict floating point
 #endif
 #define M 17
+#ifdef LONG_FLIGHT
+#define WS 3780
+#else
 #define WS 1290
+#endif
 #define FA __builtin_fabs
 #define SQRT __builtin_sqrt
 #define UP (1.+0x1p-43)
@@ -73,11 +77,16 @@ static long long steps,nodes,leaves;
 static int deepest,maxsteps;
 static track path;
 typedef struct{double a[24][24][2][4],aa[4],au[4],uu[4];} seed;
-static seed launch[224];
+static seed launch[352];
 static void readfile(void){
     FILE *f=fopen("rays.bin","rb");
     check(f!=0&&sizeof(seed)==36960&&fread(launch,36960,224,f)==224);
     fclose(f);
+#ifdef EXTRA
+    f=fopen("plus.bin","rb");
+    check(f!=0&&fread(launch+224,36960,128,f)==128);
+    fclose(f);
+#endif
 }
 static inline vec vector4(const double *a){return (vec){a[0],a[1],a[2],a[3]};}
 static void trig(double t,double *c,double *s){
@@ -94,8 +103,8 @@ static void trig(double t,double *c,double *s){
 /* Physical initial argument = phi + offset + rise*p.
    Its diameter is controlled independently of any change of coordinates. */
 static int start(track *p,int m,double x,double y,double rx,double ry){
-    int scale=m>=96;
-    double stem=scale?(2*(m-96)+1)/256.:(2*m-127)/128.;
+    int scale=m>=96&&m<224;
+    double stem=scale?(2*(m-96)+1)/256.:(m>=224?(2*(m-224)+65)/128.:(2*m-127)/128.);
     double A=scale?32.:16.,off=scale?0.:-4.1875,rise=scale?0.:5.5;
     double angle=x+off+rise*y,u=A*(y-stem),ut=A*ry;
     double at=rise*ry,da=UP*(rx+FA(at)+TZ);
@@ -242,8 +251,13 @@ static double chooseH(const track*p){
 /* Re-express the real enclosure along the first column. The old column
    carrying the rate stays in place. Roundoff correction has its own columns. */
 static double norm4(vec z){return mx(mx(FA(z[0]),FA(z[1])),mx(FA(z[2]),FA(z[3])));}
+#ifndef KEEP_COLUMNS
 static inline double form(vec a,vec b){return dot(a,b);}
+#ifdef LONG_FLIGHT
+static track backup[345];
+#else
 static track backup[85];
+#endif
 static long long edges,grows,stalls;
 static int splitmax;
 static int reslice(track *p,int sign){
@@ -278,3 +292,4 @@ static void save(track *dest,const track *src){
    dest->d=src->d;dest->B=src->B;
    __builtin_memcpy(dest->w,src->w,sizeof(vec)*src->n);
 }
+#endif

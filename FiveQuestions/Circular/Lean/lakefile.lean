@@ -39,3 +39,6 @@ lean_lib ShotMatch
 
 @[default_target]
 lean_lib RotationBound
+
+@[default_target]
+lean_lib SwitchMatch

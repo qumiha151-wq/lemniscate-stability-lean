@@ -12,8 +12,9 @@ ctx.prec=192
 ctx.cap=N+1
 
 def patch(m):
-    # m<96: d=1, -1<=B<=1/2.  m>=96: B=-1, 0<=d<=1.
-    assert 0<=m<224
+    # m<96: d=1, -1<=B<=1/2.  96<=m<224: B=-1, 0<=d<=1.  m>=224: d=1, 1/2<=B<=5/2.
+    assert 0<=m<352
+    if m>=224:return (A(1),A(2*(m-224)+65)/128,A(1)/16,0)
     if m<96:return (A(1),A(2*m-127)/128,A(1)/16,0)
     return (A(2*(m-96)+1)/256,A(-1),A(1)/32,1)
 
@@ -24,7 +25,7 @@ def majorant(m):
     zothers=[x for x in roots if abs(x-r)>0]
     assert len(zothers)==3
     D=d+t*R
-    assert D<A('1.04') and abs(B)+(1-t)*R < A('1.07')
+    assert D<A('1.04') and abs(B)+(1-t)*R < A('2.56' if m>=224 else '1.07')
     for a in range(1,81):
         w=A(a)/1000
         gap=w
@@ -34,6 +35,7 @@ def majorant(m):
         if gap>R*(abs(r)+w if not t else A('2.5')*(abs(r)+w)**2+4*d+2*R):break
     else:raise ValueError(m)
     assert r.real-w>A('0.25') and r.imag>w
+    if m>=224:assert (24*(r.real-w)-max(1+3*d/2,abs(B)+R+d))*A('.24')>1
 
     # Bounds on the first N homogeneous parts, component by component.
     rad=A(1)/16
@@ -72,7 +74,7 @@ def majorant(m):
             tab[n][j]=tab[n][n-j]=[k,x*k,p,g]
     for i in range(4):
         h=sum(y[i] for row in tab for y in row)
-        assert h<A('.26'),(m,i,h)
+        assert h<A('.44' if m>=224 else '.26'),(m,i,h)
     return r
 
 def row(m):
@@ -132,15 +134,17 @@ def row(m):
         out.append(y)
     return pack('<%dd'%len(out),*out)
 
-def prepare(dest,jobs=1):
+def prepare(dest,jobs=1,extra=False):
     from multiprocessing import Pool
-    assert ((A(1)/8).exp()/4)**24*A('.4')+(A(1)/4)**24*A('.4')/(1-A(1)/4)<A('5e-14')
+    assert ((A(1)/8).exp()/4)**24*A('.62')+(A(1)/4)**24*A('.62')/(1-A(1)/4)<A('5e-14')
     with Path(dest).open('wb') as f, Pool(jobs) as pool:
-        for m,data in enumerate(pool.imap(row,range(224))):
+        for m,data in enumerate(pool.imap(row,range(224,352) if extra else range(224))):
             f.write(data)
             if m%32==31:print('patches',m+1,flush=True)
 if __name__=='__main__':
     parser=ArgumentParser()
     parser.add_argument('--jobs',type=int,default=1)
+    parser.add_argument('--extra',action='store_true')
     args=parser.parse_args()
-    prepare('rays.bin',args.jobs)
+    if args.extra: prepare('plus.bin',args.jobs,True)
+    else: prepare('rays.bin',args.jobs)
