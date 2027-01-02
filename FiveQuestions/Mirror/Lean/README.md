@@ -28,6 +28,14 @@ $$
 
 [TailTransport.lean](TailTransport.lean) 有五条定理。对 $x_{i+1}=a_i x_i+b_i$，假设 $|a_i-1|\le Dr^i,\ |b_i|\le Er^i,\ 0\le r<1$。若 $|x_0|+B\le M$，$DM+E\le B(1-r)$，$B\ge0$，则 step_bound、tail_bound、tail_limit 从递推本身证明存在极限 $A$，且 $|x_i-A|\le Br^i$。two_limits 证明起点之差超过 $2B$ 时两极限不同。在两尾稿 (13) 对第一条边之后的部分，可取 $r=1/2$，$D=O(\delta^2)$，$E=O(\delta^3)$，$M=O(\delta^2)$，$B=O(\delta^3)$。最后 no_bounded_variation 对任意指标集证明压缩估计排除非零有界变分，用于旋转稿第 2 节。
 
+## 随转数增长的精确分类
+
+[圆盘参数](../DiskReturns.zh.md) · [共振项](../Resonance.zh.md) · [原始图形](../ThreeFamilies.zh.md)
+
+[ResonanceBound.lean](ResonanceBound.lean) 的八条声明核验 [共振稿 (5)](../Resonance.zh.md) 的正系数比较。coef 是 $e^{(1-h)b}/(1-cb)$ 按 $1-cb$ 乘回去后得到的递推。对 $ph\le1$，用 decay、reserve、scaled_recursion 在 geometric_majorant 证明 $p!$ 乘该项系数至多为一。absorption 和 positive_sum 加入首项误差并按非负权重相加。inflation 与 relative_error 则控制第 $n$ 阶的相对误差。
+
+[DiskLabels.lean](DiskLabels.lean) 的七条声明中，amplitude 控制移去圆心后最小的圆盘半径。relation 核对转角偏差的整数式，integer_window 把严格小于一的整数误差消去。label_from_period 和 labels_converse 证明由原始性推出 $M,N$ 互素、$q=\gcd(M,2)$ 及反向恢复。cubic_scale 计算 $n^2\varepsilon$，separation 由商矩阵的行列式符号区分两种迹范围。
+
 ## 构建与范围
 
 在本目录按工具链和 mathlib 固定版本执行
@@ -36,4 +44,4 @@ $$
 lake build
 ~~~
 
-记录来自直接调用 Lean 4.33.1 编译器及已有依赖缓存，21 条声明均检查公理，无警告。实际流到标准映射的极限、同宿交点的解析延拓、冻结问题与真实轨道的匹配、误差界的解析推导、整圈拼接和几何计数保留为书面证明。这里的 Lean 结论只覆盖上面列明的部分。
+记录来自直接调用 Lean 4.33.1 编译器及已有依赖缓存，36 条声明均检查公理，无警告。实际流到标准映射的极限、同宿交点的解析延拓、冻结问题与真实轨道的匹配、误差界的解析推导、圆盘解析平均、周期方程的求解、整圈拼接和几何计数保留为书面证明。这里的 Lean 结论只覆盖上面列明的部分。

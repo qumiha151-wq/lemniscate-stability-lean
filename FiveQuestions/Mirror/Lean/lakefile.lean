@@ -12,3 +12,9 @@ lean_lib CubicPassage
 
 @[default_target]
 lean_lib TailTransport
+
+@[default_target]
+lean_lib ResonanceBound
+
+@[default_target]
+lean_lib DiskLabels
