@@ -22,6 +22,15 @@
 
 圆附近有一个[解析第一积分](Circular/Normal.zh.md)。穿过同向开弧时，第一积分的一个实读数发生三阶变化。这给出[间距和旋转的判据](Circular/Spacing.zh.md)。在两种已核验开弧的拼接邻域内，一次支撑转过 $\Theta$，令 $h=\pi/\beta$。三次离圆时原始图形张数为 $(\Theta/h)^2/3+O(\Theta)$，四次为 $(\Theta/h)^3/18+O(\Theta^2)$，五次为 $463(\Theta/h)^4/71280+O(\Theta^3)$。三种情况都排除非平凡连续族，几乎全部图形的旋转率非零。对极长的间距，[两端频率差](Circular/Detuning.zh.md)和[短链的旋转率](Circular/Residues.zh.md)分别控制局部孤立性和哪些开弧能接起来。
 
+## 从换向次数同时看图形与长度
+
+取膨胀率 $1/2$，把曲率达到 $1/2$ 和 $-1/2$ 的相邻记录按同号分组。闭合自相似解在[固定距离内的两次换向](Length/Passage.zh.md)和全部曲率零点数 $Z$ 具有同一量级。[曲率与位置的统一估计](Circular/Moments.zh.md)给出
+$$
+ Z\asymp \int\big||k|-1\big|\,ds\asymp\int\big||X|-1\big|\,ds,\qquad
+ \frac{U-L^2}{L}\asymp\sum_{k(z)=0}\sqrt{1+|S(z)|+|X(z)|^2}.
+$$
+不给定转数，只要求 $\sqrt U\le B,\ Z\le M$。按弧长同步比较，在固定的小位置误差下，[可分辨图形数](Circular/Resolution.zh.md)的对数与 $M\log(2+B/M)$ 同阶，$M_0\le M\le B$。只看点集时，去掉能量限制仍有 $O_\rho(M^{2/3})$ 的对数上界。对于实际随时间运动的曲线，若晚期每圈至多两次大幅换向，长度为 $O(t^{1/4})$。
+
 ## 研究结果
 
 | 问题 | 目前得到的结论 | 复核入口 |
@@ -103,7 +112,7 @@ $$
 
 ## 核验范围
 
-- [同向开弧](Circular/Excursions.zh.md)的解析参数、区间积分和横截导数由[独立程序](Circular/excursions.py)核验。[三阶导数程序](Circular/scatter.py)验证两个首个非零系数。[开链程序](Circular/residues.py)核验旋转率的分离。[九个模块的 73 条 Lean 定理](Circular/Lean/README.md)包括整线开弧的曲率下探、任意双向序列的一致逆界、大应力窗口截断、复乘积守恒、任意有限链消元与二频率方程中交换二次方程根的代数矛盾。
+- [同向开弧](Circular/Excursions.zh.md)的解析参数、区间积分和横截导数由[独立程序](Circular/excursions.py)核验。[三阶导数程序](Circular/scatter.py)验证两个首个非零系数。[开链程序](Circular/residues.py)核验旋转率的分离。[十个模块的 89 条 Lean 定理](Circular/Lean/README.md)包括整线开弧的曲率下探、任意双向序列的一致逆界、大应力窗口截断、复乘积守恒、任意有限链消元、二频率方程中交换二次方程根的代数矛盾和曲率半单位处的局部微分排除。
 
 - [两段能谱](Bands/Verification.zh.md)覆盖 38,880 个初始盒，处理 21,798,028 个节点。7,355 个参数格的存在性与导数界用整数和有理数检查。[11 条 Lean 定理](Bands/Lean/README.md)核验力与应力的原函数、交换端点、单峰和单调函数的计数等步骤。[另九条](Bands/Lean/Count.lean)核验有理数区间中首次出现的分母、残差修正和割线估计。
 

@@ -1,6 +1,6 @@
 # 只有相邻的两次大幅换向能维持长度增长
 
-[长度问题](README.zh.md) · [开曲线的角速度](Fronts.zh.md) · [离圆的能量](../Circular/Excess.zh.md) · [单侧积分不等式的 Lean 证明](Lean/Passage.lean)
+[长度问题](README.zh.md) · [开曲线的角速度](Fronts.zh.md) · [闭合解的换向、零点与能量](../Circular/Moments.zh.md) · [单侧积分不等式的 Lean 证明](Lean/Passage.lean)
 
 一个分隔两种旋转方向的拐点，两侧都在逐渐接近圆，能否单独产生对数增长？答案是否定的。下面给出一个同时适用于曲线流、闭合自相似解和两端趋圆的开曲线的不等式。小幅摆动的次数完全不受限制。
 

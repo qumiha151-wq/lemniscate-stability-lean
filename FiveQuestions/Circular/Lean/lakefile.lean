@@ -30,3 +30,6 @@ lean_lib DetunedRank
 
 @[default_target]
 lean_lib FiveReturn
+
+@[default_target]
+lean_lib MomentCounts
