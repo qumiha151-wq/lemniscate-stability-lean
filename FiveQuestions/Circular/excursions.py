@@ -126,11 +126,12 @@ def cross(ch,x,box):
 
     if not box:
         assert max(map(abs,Y[0][1::2]))<A('1e-82')
-        return
+        return Y[0]
     k,u,f,g=Y[0]
     def jet(y):
         return [sum(a*b for a,b in zip(y,col)) for col in zip(*Y[1:5])]
     x1,x2=jet(src[1]),jet(src[2])
+    assert all(abs(t)<1000 for t in x1+x2)
     # The two rows of the shooting equation
     a,c=x1[1::2];b,d=x2[1::2]
     det=a*d-b*c

@@ -39,6 +39,7 @@ def check(d):
             if f.suffix in ('.c','.h','.py','.json'):
                 shutil.copyfile(f,dst/f.name)
     execute(d/'Circular',py,'-B','excursions.py')
+    execute(d/'Circular',py,'-B','scatter.py')
     execute(d/'Length',py,'-B','oscillator.py')
     execute(d/'Catalogue',py,'-B','catalogue.py')
     execute(d/'Catalogue',py,'-B','window.py')

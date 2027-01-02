@@ -18,3 +18,9 @@ lean_lib GapPhase
 
 @[default_target]
 lean_lib OrderRank
+
+@[default_target]
+lean_lib CubicTransfer
+
+@[default_target]
+lean_lib GapCuts

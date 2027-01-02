@@ -1,5 +1,7 @@
 # 许多次离圆、近圆和闭合的统一方程
 
+> [精确传递公式](Transfer.zh.md)补充了各间距自己的误差及导数估计。 见[一般间距的孤立性](Four.zh.md)。
+
 [两条开弧及常数](Excursions.zh.md) · [按给定拐点数拼接](Fixed.zh.md) · [任意长的排列](Codes.zh.md) · [图形孤立的判别](../Tube/README.zh.md)
 
 沿用[上篇](Excursions.zh.md)的 $E_b,Y_i,V,r=\alpha+i\beta,R,z_i,c_i,h_i,D_i$，$i=A,B$。在 $b=0$ 两条开弧的左尾主项为 $2\Re(z_i V e^{rs})$，右尾为它的反射。定义实函数
