@@ -2,6 +2,8 @@
 
 [同转数的能谱](README.zh.md) · [两条开曲线](Excursions.zh.md) · [单侧估计](../Length/Passage.zh.md) · [射击核验](height.c) · [无穷端的初值](launch.py)
 
+> [全旋转率分类](Rotation.zh.md)取消了一次反向的旋转率限制，并在任意旋转率下分类到代价 $20$。本篇给出它所用的零旋转证明，代价上限为 $30$。
+
 ## 1　结论
 
 取膨胀率 $1/2$，用[支撑方程](Excursions.zh.md)的记号

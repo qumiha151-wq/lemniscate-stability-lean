@@ -44,6 +44,9 @@ def check(d):
     data=execute(sub,build(sub,'height'))
     if data.splitlines()!=lines(root/'Circular'/'height.txt'):
         raise ValueError('Angular coverage or first return cost differs from reference')
+    execute(sub,py,'-B','rotate.py',build(sub,'rotation'),str(args.jobs))
+    if lines(sub/'rotation.txt')!=lines(root/'Circular'/'rotation.txt'):
+        raise ValueError('Uniform rotation certificate differs from reference')
     execute(d/'Circular',py,'-B','scatter.py')
     execute(d/'Circular',py,'-B','residues.py')
     execute(d/'Length',py,'-B','oscillator.py')

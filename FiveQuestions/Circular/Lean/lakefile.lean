@@ -36,3 +36,6 @@ lean_lib MomentCounts
 
 @[default_target]
 lean_lib ShotMatch
+
+@[default_target]
+lean_lib RotationBound
