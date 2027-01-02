@@ -54,6 +54,11 @@ def check(d):
     execute(d/'Circular',py,'-B','scatter.py')
     execute(d/'Circular',py,'-B','residues.py')
     execute(d/'Length',py,'-B','oscillator.py')
+    sub=d/'Length'
+    shutil.copyfile(root/'Length'/'flux_weights.txt',sub/'flux_weights.txt')
+    execute(sub,py,'-B','flux.py',build(sub,'flux'),str(args.jobs))
+    if lines(sub/'flux.txt')!=lines(root/'Length'/'flux.txt'):
+        raise ValueError('One and three crossing certificates differ from reference')
     execute(d/'Catalogue',py,'-B','catalogue.py')
     execute(d/'Catalogue',py,'-B','window.py')
     execute(d/'Mirror',py,'-B','cone.py')

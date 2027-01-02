@@ -85,3 +85,12 @@ lean_lib Passage
 
 @[default_target]
 lean_lib TwoPassages
+
+@[default_target]
+lean_lib Flux
+
+@[default_target]
+lean_lib Six
+
+@[default_target]
+lean_lib Scales

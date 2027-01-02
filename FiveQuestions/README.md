@@ -31,9 +31,11 @@ $$
  Z\asymp \int\big||k|-1\big|\,ds\asymp\int\big||X|-1\big|\,ds,\qquad
  \frac{U-L^2}{L}\asymp\sum_{k(z)=0}\sqrt{1+|S(z)|+|X(z)|^2}.
 $$
-不给定转数，只要求 $\sqrt U\le B,\ Z\le M$。按弧长同步比较，在固定的小位置误差下，[可分辨图形数](Circular/Resolution.zh.md)的对数与 $M\log(2+B/M)$ 同阶，$M_0\le M\le B$。只看点集时，去掉能量限制仍有 $O_\rho(M^{2/3})$ 的对数上界。对于实际随时间运动的曲线，若晚期每圈至多两次大幅换向，长度为 $O(t^{1/4})$。
+不给定转数，只要求 $\sqrt U\le B,\ Z\le M$。按弧长同步比较，在固定的小位置误差下，[可分辨图形数](Circular/Resolution.zh.md)的对数与 $M\log(2+B/M)$ 同阶，$M_0\le M\le B$。只看点集时，去掉能量限制仍有 $O_\rho(M^{2/3})$ 的对数上界。
 
-[正反圆端的分类](Circular/Switches.zh.md)给出长度增长与闭合图形之间的一个差别。只发生一次大幅换向的定形开曲线唯一，它使归一化长度减少。恰有三次换向且增长的定形剖面也唯一，就是原有对数增长构造使用的那条。闭合自相似解必须在同一旋转率下配对，每对异向极限至少需要八次换向。因此一圈至多六次换向时，$\sqrt U-2\pi N$ 有绝对上界。实际曲线流若晚期至多四次变号而仍达到正对数增长，必须产生会改变形状的再现极限。
+[正反圆端的分类](Circular/Switches.zh.md)给出长度增长与闭合图形之间的一个差别。只发生一次大幅换向的定形开曲线唯一，它使归一化长度减少。恰有三次换向且增长的定形剖面也唯一，就是原有对数增长构造使用的那条。闭合自相似解必须在同一旋转率下配对，每对异向极限至少需要八次换向。因此一圈至多六次换向时，$\sqrt U-2\pi N$ 有绝对上界。
+
+**对实际流，最低次数恰为六。** [长度定理](Length/Six.zh.md)用同样的两个高度 $\pm1/2$，允许小幅反复过零和过渡形状随时间变化。晚期每圈至多四次大幅换向时，$L=O(t^{1/4})$。每个整数转数都有六次换向并达到 $t^{1/4}\log t$ 的例子。证明把[多尺度的角度差](Length/Scales.zh.md)与[带位置的通量](Length/FluxCheck.zh.md)结合，给出适用于任意闭合流的积分估计。只有一圈至少六次换向时，才需要累计短距离内的相邻换向。
 
 ## 研究结果
 
@@ -43,7 +45,7 @@ $$
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [单周期分类证明](Bands/README.zh.md) · [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。应力比有固定正下界且单段转数满足 $\log(2+N/q)\le c_d A^2$ 时仍有镜面。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有旋转率非零的原始解。在固定相对应力下，首次失去镜面所需的单段转数，其对数与峰值应力同阶。每个固定应力要求下，旋转率在零旁的一段区间稠密 | [反射失效的尺度](Mirror/Scale.zh.md) · [长周期的反射](Mirror/LongReturns.zh.md) · [对数估计](Mirror/LongHarmonic.zh.md) · [圆心附近的证明](Mirror/Cartesian.zh.md) · [圆端点的共振](Mirror/CircleEdge.zh.md) · [非零旋转率与闭合](Mirror/Rotating.zh.md) · [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 单周期能量至多 $160$ 时排除。在相对应力有正下界、峰值充分大且 $\log(2+N/q)\le c_d A^2$ 时也排除。固定总能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。三图形定理的三张都不能沿连续族变形，其中两张却有任意近的其他闭合图形。全局存在性未定 | [五次离圆](Circular/Five.zh.md) · [三、四次离圆](Circular/Four.zh.md) · [多次离圆](Circular/AllOrders.zh.md) · [三张图形的孤立与累积](Tube/ThreeTypes.zh.md) · [长周期计数](Tube/Counts.zh.md) · [两个转角与维数](Mirror/DiskReturns.zh.md) · [非零旋转率下的孤立性](Mirror/Rotating.zh.md) · [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
-| $t^{1/4}\log t$ 是否为所有解的最优上界 | 任意转数均有达到此阶的解。若晚期曲率只有两次大幅换向，则去掉对数仍成立。产生增长的旋转开曲线至少需要三次换向，原例恰好达到。若实际变号次数的 $13/9$ 次方在对数时间上长期平均有界，则成立。更弱的条件只看各段累计次数。若出现零应力点时内在偏差有界，则全部零点数有界，并有长度增长公式和圆周分布。无条件上界未决 | [单次换向](Length/Passage.zh.md) · [时间平均](Length/TimeAverage.zh.md) · [指数核](Length/Exponential.zh.md) · [变号阈值](Length/Entries.zh.md) · [增长公式](Length/CircleLaw.zh.md) · [完整目录](Length/README.zh.md) · [达到此阶的解](../OpenProblems/LengthGrowth/README.md) |
+| $t^{1/4}\log t$ 是否为所有解的最优上界 | 每个转数均有六次换向且达到此阶的解，至多四次时可去掉对数。一般估计仅累计每圈至少六组时的短距离换向。若实际变号次数的 $13/9$ 次方在对数时间上长期平均有界，则成立。更弱的条件只看各段累计次数。若出现零应力点时内在偏差有界，则全部零点数有界，并有长度增长公式和圆周分布。无条件上界未决 | [六次分界](Length/Six.zh.md) · [半单位紧性](Length/Scales.zh.md) · [单次换向](Length/Passage.zh.md) · [时间平均](Length/TimeAverage.zh.md) · [指数核](Length/Exponential.zh.md) · [变号阈值](Length/Entries.zh.md) · [增长公式](Length/CircleLaw.zh.md) · [完整目录](Length/README.zh.md) · [达到此阶的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
 
@@ -77,6 +79,8 @@ $$
            =\frac{\langle r\rangle}{\sqrt{\langle r^2\rangle}}+o(1).
 $$
 [全部可能的极限](Catalogue/AllMoments.zh.md)为 $U/(16\pi M^2)\to K\in[1,+\infty]$。当最小应力占比趋零并满足文中对数条件时，精确范围为 $[32/(3\pi^2),+\infty]$。仅有总能量趋于无穷不足以应用这个公式。
+
+**只数半单位换向。** 对 $u=(1+2t)^{1/4}k$，在半单位之间的摆动可以全部忽略。只要每个单位对数时间段上的交替组数的 $3/2$ 次方有一致积分界，[全部零点按重数计都有界](Length/Scales.zh.md)。[六次分界](Length/Six.zh.md)还给出不假设这个条件的时间积分估计。
 
 **先累计变号点。** 用 $Z$ 记一圈曲率实际变号的次数，取 $\tau=\tfrac14\log(1+2t)$。只要
 $$
@@ -141,6 +145,7 @@ $$
 - [带权穿越的六条 Lean 定理](Length/Lean/WeightedTravel.lean)核验关键幂次及从无穷迭代中消去初值。[应力积分的十二条](Length/Lean/Charge.lean)核验局部平衡、平方项和 $5/16$ 的耗散下界。
 - [最佳权重的十一条 Lean 定理](Length/Lean/Average.lean)核验双重周期平均、相邻尺度和应力尖峰的边界项。[终时检验的九条](Length/Lean/Terminal.lean)核验尺度原函数、时间迭代和系数的标量步骤。
 - [变号次数的时间积分](Length/Lean/TimeAverage.lean)和[指数核](Length/Lean/ExponentialWindow.lean)各有十二条 Lean 定理，包括正则化极限、左右两侧系数和下水平弧上的积分比较。
+- [半单位换向的八条 Lean 定理](Length/Lean/Scales.lean)验证二倍频率求和等步骤。[位置通量的十二条](Length/Lean/Flux.lean)和[六次分界的十三条](Length/Lean/Six.lean)验证微分、拼接和圆心变化的误差抵消等步骤。[有限检查](Length/FluxCheck.zh.md)独立覆盖两个紧集，在 O2 与 O3 下逐行比较了 344 条记录。
 - [一次换向的二十五条 Lean 定理](Length/Lean/Passage.lean)证明从曲率零点到圆附近的单侧积分不等式，包含任意大的起点斜率、最后一次到达上界的选取和旋转剖面的原函数。
 - [混合窗口的七条 Lean 定理](Length/Lean/Defect.lean)核验双端点微分、系数抵消及带耗散的时间积分。[圆周极限的十条](Length/Lean/CircleLaw.lean)核验平方曲率方程、变号拐点求和及增长系数等步骤。[开曲线的五条](Length/Lean/Fronts.lean)包括在总质量可能无穷的测度空间上证明同向末端抵消。[过阈值的十四条定理](Length/Lean/Entries.lean)核验局部通量、长弧求和、按计数选择时间区间和能量下界。
 - [椭圆型判据的九条 Lean 定理](Tube/Lean/Elliptic.lean)核对两段转角的漂移、通过有理数读数排除局部连续变形及计数的代数估计。[另五条](Tube/Lean/Pendulum.lean)核验体积行列式、摆方程缩放和扭转符号。
