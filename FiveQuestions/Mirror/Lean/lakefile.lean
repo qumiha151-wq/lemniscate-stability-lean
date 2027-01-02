@@ -27,3 +27,9 @@ lean_lib FiveLabels
 
 @[default_target]
 lean_lib Quadratic
+
+@[default_target]
+lean_lib Shifted
+
+@[default_target]
+lean_lib Multiplicity

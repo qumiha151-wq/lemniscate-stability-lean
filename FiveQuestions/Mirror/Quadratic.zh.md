@@ -1,5 +1,7 @@
 # 转数达到应力尺度时的精确分类
 
+[复相位线的证明](Shifted.zh.md)覆盖全部偏心率，允许支撑整数满足 $m\ge C n^2$。[同一组整数的张数](Multiplicity.zh.md)给出单段转数增大时张数从有界到无界的分界和精确上极限。
+
 [五个问题](../README.md) · [高阶共振证明](Coefficients.zh.md) · [原三图形稿](ThreeFamilies.zh.md) · [圆盘上的角度](DiskReturns.zh.md)
 
 写 $S=(k^2/2)T+k_sN_{\rm left}$，$A^2=\max|S|$，$N$ 为转数绝对值，$2M$ 为拐点总数，$U=L\int k^2\,ds$。使用 $a^2+b^2=1,\ a>0$ 的自相似归一化。计数采用原始闭合遍历，模去相似、镜像、参数方向和起点。令 $t_*$ 为角度漂移函数 $f$ 的唯一正零点，$t_*\simeq0.38035$。

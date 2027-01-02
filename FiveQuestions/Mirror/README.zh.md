@@ -1,5 +1,7 @@
 # 高应力时的反射、两个返回分支和四个闭合图形
 
+[复相位线的证明](Shifted.zh.md)覆盖全部偏心率，允许支撑整数满足 $m\ge C n^2$。[同一组整数的张数](Multiplicity.zh.md)给出单段转数增大时张数从有界到无界的分界和精确上极限。
+
 [二次范围的定理](Quadratic.zh.md)借助[反演和正系数估计](Coefficients.zh.md)将非圆紧区间的条件放宽到 $m\ge C n^2$，三图形计数相应放宽到 $M\ge C N^2$。
 
 [非零旋转率的稠密性](Rotating.zh.md) · [不限制转数时的反例](Unbounded.zh.md) · [孤立图形的数目](Abundance.zh.md) · [标准映射的 Lean 引理](Lean/README.md)

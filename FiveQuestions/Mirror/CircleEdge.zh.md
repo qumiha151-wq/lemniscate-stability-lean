@@ -1,5 +1,7 @@
 # 圆端点处的精确共振阶数
 
+[复相位线的证明](Shifted.zh.md)覆盖全部偏心率，允许支撑整数满足 $m\ge C n^2$。[同一组整数的张数](Multiplicity.zh.md)给出单段转数增大时张数从有界到无界的分界和精确上极限。
+
 [圆盘坐标](DiskReturns.zh.md) · [正系数比较](Resonance.zh.md) · [临界点附近的方程](Passage.zh.md) · [按整圈整数计数](FiveShapes.zh.md)
 
 以 $m$ 记最短支撑内的快周期数，以 $n$ 记移去短周期支后椭圆坐标绕原点的圈数。仍设
