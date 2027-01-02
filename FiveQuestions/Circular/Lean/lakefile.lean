@@ -45,3 +45,6 @@ lean_lib SwitchMatch
 
 @[default_target]
 lean_lib Twist
+
+@[default_target]
+lean_lib Polar
