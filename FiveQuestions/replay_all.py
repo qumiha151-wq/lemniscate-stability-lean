@@ -53,6 +53,7 @@ def check(d):
         raise ValueError('Opposite ends certificate differs from reference')
     execute(d/'Circular',py,'-B','scatter.py')
     execute(d/'Circular',py,'-B','residues.py')
+    execute(d/'Circular',py,'-B','twist.py')
     execute(d/'Length',py,'-B','oscillator.py')
     sub=d/'Length'
     shutil.copyfile(root/'Length'/'flux_weights.txt',sub/'flux_weights.txt')

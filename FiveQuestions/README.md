@@ -22,7 +22,7 @@
 
 在足够小的固定位置误差下，转数 $N$ 且 $d_*\le D$ 的可区分原始图形数的对数与 $D\log(2+N/D)$ 同阶，其中 $D_0\le D\le N$。[上界](Circular/Excess.zh.md)对所有解成立。[下界](Circular/Codes.zh.md)只需旋转率非零、逐张孤立的图形。对两条已核验开弧的[任意排列](Circular/AllOrders.zh.md)，在固定段数和文中间距条件下，得到包括退化根的孤立性与计数首项。[两段](Circular/Two.zh.md)、[三至四段](Circular/Four.zh.md)和[五段](Circular/Five.zh.md)只要求各间距充分长。
 
-圆附近有一个[解析第一积分](Circular/Normal.zh.md)。穿过同向开弧时，第一积分的一个实读数发生三阶变化。这给出[间距和旋转的判据](Circular/Spacing.zh.md)。在两种已核验开弧的拼接邻域内，一次支撑转过 $\Theta$，令 $h=\pi/\beta$。三次离圆时原始图形张数为 $(\Theta/h)^2/3+O(\Theta)$，四次为 $(\Theta/h)^3/18+O(\Theta^2)$，五次为 $463(\Theta/h)^4/71280+O(\Theta^3)$。三种情况都排除非平凡连续族，几乎全部图形的旋转率非零。对极长的间距，[两端频率差](Circular/Detuning.zh.md)和[短链的旋转率](Circular/Residues.zh.md)分别控制局部孤立性和哪些开弧能接起来。
+圆附近有一个[解析第一积分](Circular/Normal.zh.md)。[无旋转时的孤立性](Circular/Twist.zh.md)适用于任意固定次数的两种开弧连接，允许任意间距比。其核心是伸缩频率、振荡频率和切向转角对第一积分有不同的响应，[三个行列式](Circular/twist.py)均严格离开零。穿过同向开弧时，第一积分的一个实读数发生三阶变化。这给出[间距和旋转的判据](Circular/Spacing.zh.md)。在两种已核验开弧的拼接邻域内，一次支撑转过 $\Theta$，令 $h=\pi/\beta$。三次离圆时原始图形张数为 $(\Theta/h)^2/3+O(\Theta)$，四次为 $(\Theta/h)^3/18+O(\Theta^2)$，五次为 $463(\Theta/h)^4/71280+O(\Theta^3)$。三种情况都排除非平凡连续族，几乎全部图形的旋转率非零。对极长的间距，[两端频率差](Circular/Detuning.zh.md)和[短链的旋转率](Circular/Residues.zh.md)分别控制局部孤立性和哪些开弧能接起来。
 
 ## 从换向次数同时看图形与长度
 
@@ -120,7 +120,7 @@ $$
 
 ## 核验范围
 
-- [同向开弧](Circular/Excursions.zh.md)的解析参数、区间积分和横截导数由[独立程序](Circular/excursions.py)核验。[三阶导数程序](Circular/scatter.py)验证两个首个非零系数。[开链程序](Circular/residues.py)核验旋转率的分离。[射击程序](Circular/height.c)覆盖全部出发相位，核验最低点单调性及首次返回的代价下界。[连续旋转率的核验](Circular/RotationCheck.zh.md)还覆盖无界参数区间。[十三个模块的 119 条 Lean 定理](Circular/Lean/README.md)包括整线开弧的曲率下探、任意双向序列的一致逆界、大应力窗口截断、复乘积守恒、任意有限链消元、二频率方程中交换二次方程根的代数矛盾和曲率半单位处的局部微分排除。
+- [同向开弧](Circular/Excursions.zh.md)的解析参数、区间积分和横截导数由[独立程序](Circular/excursions.py)核验。[三阶导数程序](Circular/scatter.py)验证两个首个非零系数。[开链程序](Circular/residues.py)核验旋转率的分离。[射击程序](Circular/height.c)覆盖全部出发相位，核验最低点单调性及首次返回的代价下界。[连续旋转率的核验](Circular/RotationCheck.zh.md)还覆盖无界参数区间。[十四个模块的 128 条 Lean 定理](Circular/Lean/README.md)包括整线开弧的曲率下探、任意双向序列的一致逆界、大应力窗口截断、复乘积守恒、任意有限链消元、二频率方程中交换二次方程根的代数矛盾和曲率半单位处的局部微分排除。
 
 - [异向连接的核验](Circular/SwitchCheck.zh.md)用 368 组任务检查两种连接的唯一性及另两种速度的排除。可单独复算[区间表](Circular/switches.txt)。[二十条分段估计](Length/Lean/TwoPassages.lean)和[十三条配对定理](Circular/Lean/SwitchMatch.lean)分别覆盖积分、停止条件和从截面符号到匹配的推理。
 - [两段能谱](Bands/Verification.zh.md)覆盖 38,880 个初始盒，处理 21,798,028 个节点。7,355 个参数格的存在性与导数界用整数和有理数检查。[11 条 Lean 定理](Bands/Lean/README.md)核验力与应力的原函数、交换端点、单峰和单调函数的计数等步骤。[另九条](Bands/Lean/Count.lean)核验有理数区间中首次出现的分母、残差修正和割线估计。
