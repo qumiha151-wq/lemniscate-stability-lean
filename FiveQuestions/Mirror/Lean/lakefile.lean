@@ -18,3 +18,9 @@ lean_lib ResonanceBound
 
 @[default_target]
 lean_lib DiskLabels
+
+@[default_target]
+lean_lib CircleEdge
+
+@[default_target]
+lean_lib FiveLabels
