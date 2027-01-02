@@ -39,3 +39,6 @@ lean_lib PositiveModes
 
 @[default_target]
 lean_lib Offset
+
+@[default_target]
+lean_lib Scale

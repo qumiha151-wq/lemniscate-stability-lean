@@ -1,5 +1,7 @@
 # 应力几乎恒定时，旋转率的稠密性与图形的孤立性
 
+[反射失效的指数尺度](Scale.zh.md)把最短支撑转数的对数与峰值应力直接比较。[定量延拓](Continuation.zh.md)和[长段的精确首项](BalancedPassage.zh.md)给出同一组转数与拐点数上有镜面、无镜面两类图形的同时构造。
+
 [前一项无镜面定理](Unbounded.zh.md) · [两条同宿轨道](TwoTails.zh.md) · [冻结三阶差](FrozenCubic.zh.md) · [旧的闭合引理](Closing.zh.md)
 
 把生成元归一为 $a+ib$，$a>0,\ a^2+b^2=1$，记 $\chi=b/a$。$\chi$ 是曲线在半径放大到原来的 $\mathrm e$ 倍时所转过的角度。取镜像可使 $\chi>0$。应力和能量记为
