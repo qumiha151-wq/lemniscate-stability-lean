@@ -48,3 +48,6 @@ lean_lib Twist
 
 @[default_target]
 lean_lib Polar
+
+@[default_target]
+lean_lib LogGap
