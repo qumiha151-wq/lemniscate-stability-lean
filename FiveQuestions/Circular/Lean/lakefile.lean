@@ -51,3 +51,6 @@ lean_lib Polar
 
 @[default_target]
 lean_lib LogGap
+
+@[default_target]
+lean_lib Harmonic
