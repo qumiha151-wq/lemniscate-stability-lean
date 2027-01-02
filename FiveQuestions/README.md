@@ -18,6 +18,8 @@
 
 [同向圆端](Circular/README.zh.md)把静态分类和长度研究放在同一个单位中。以 $d_*=\sqrt U-2\pi N$ 衡量能量差。对任意非圆解，曲率零点总重数至多为 $C d_*$。转数 $N$ 充分大时，同转数非圆解的最低能量比 $4\pi^2N^2$ 高出一次量级。在 $d_*$ 有界的极限，全部多出的首阶能量分解成有限条[同向开弧](Circular/Compact.zh.md)的贡献。它们与产生对数增长的反向开弧有不同的作用。
 
+[从圆出发再回到圆](Circular/Exhaustion.zh.md)的零旋转开弧中，代价至多 $30$ 的恰有两条。对充分大的 $N$ 和充分小的旋转率，$U\le (2\pi N)^2+30\cdot2\pi N$ 的全部非圆闭合解恰为两张，均无旋转、镜面对称、各有两个简单拐点。去掉能量条件，改为曲率低于 $-1/2$ 和高于 $1/2$ 的样本各成一组，得到完全相同的两张。
+
 在足够小的固定位置误差下，转数 $N$ 且 $d_*\le D$ 的可区分原始图形数的对数与 $D\log(2+N/D)$ 同阶，其中 $D_0\le D\le N$。[上界](Circular/Excess.zh.md)对所有解成立。[下界](Circular/Codes.zh.md)只需旋转率非零、逐张孤立的图形。对两条已核验开弧的[任意排列](Circular/AllOrders.zh.md)，在固定段数和文中间距条件下，得到包括退化根的孤立性与计数首项。[两段](Circular/Two.zh.md)、[三至四段](Circular/Four.zh.md)和[五段](Circular/Five.zh.md)只要求各间距充分长。
 
 圆附近有一个[解析第一积分](Circular/Normal.zh.md)。穿过同向开弧时，第一积分的一个实读数发生三阶变化。这给出[间距和旋转的判据](Circular/Spacing.zh.md)。在两种已核验开弧的拼接邻域内，一次支撑转过 $\Theta$，令 $h=\pi/\beta$。三次离圆时原始图形张数为 $(\Theta/h)^2/3+O(\Theta)$，四次为 $(\Theta/h)^3/18+O(\Theta^2)$，五次为 $463(\Theta/h)^4/71280+O(\Theta^3)$。三种情况都排除非平凡连续族，几乎全部图形的旋转率非零。对极长的间距，[两端频率差](Circular/Detuning.zh.md)和[短链的旋转率](Circular/Residues.zh.md)分别控制局部孤立性和哪些开弧能接起来。
@@ -112,7 +114,7 @@ $$
 
 ## 核验范围
 
-- [同向开弧](Circular/Excursions.zh.md)的解析参数、区间积分和横截导数由[独立程序](Circular/excursions.py)核验。[三阶导数程序](Circular/scatter.py)验证两个首个非零系数。[开链程序](Circular/residues.py)核验旋转率的分离。[十个模块的 89 条 Lean 定理](Circular/Lean/README.md)包括整线开弧的曲率下探、任意双向序列的一致逆界、大应力窗口截断、复乘积守恒、任意有限链消元、二频率方程中交换二次方程根的代数矛盾和曲率半单位处的局部微分排除。
+- [同向开弧](Circular/Excursions.zh.md)的解析参数、区间积分和横截导数由[独立程序](Circular/excursions.py)核验。[三阶导数程序](Circular/scatter.py)验证两个首个非零系数。[开链程序](Circular/residues.py)核验旋转率的分离。[射击程序](Circular/height.c)覆盖全部出发相位，核验最低点单调性及首次返回的代价下界。[十一个模块的 93 条 Lean 定理](Circular/Lean/README.md)包括整线开弧的曲率下探、任意双向序列的一致逆界、大应力窗口截断、复乘积守恒、任意有限链消元、二频率方程中交换二次方程根的代数矛盾和曲率半单位处的局部微分排除。
 
 - [两段能谱](Bands/Verification.zh.md)覆盖 38,880 个初始盒，处理 21,798,028 个节点。7,355 个参数格的存在性与导数界用整数和有理数检查。[11 条 Lean 定理](Bands/Lean/README.md)核验力与应力的原函数、交换端点、单峰和单调函数的计数等步骤。[另九条](Bands/Lean/Count.lean)核验有理数区间中首次出现的分母、残差修正和割线估计。
 
@@ -136,7 +138,7 @@ $$
 - [带权穿越的六条 Lean 定理](Length/Lean/WeightedTravel.lean)核验关键幂次及从无穷迭代中消去初值。[应力积分的十二条](Length/Lean/Charge.lean)核验局部平衡、平方项和 $5/16$ 的耗散下界。
 - [最佳权重的十一条 Lean 定理](Length/Lean/Average.lean)核验双重周期平均、相邻尺度和应力尖峰的边界项。[终时检验的九条](Length/Lean/Terminal.lean)核验尺度原函数、时间迭代和系数的标量步骤。
 - [变号次数的时间积分](Length/Lean/TimeAverage.lean)和[指数核](Length/Lean/ExponentialWindow.lean)各有十二条 Lean 定理，包括正则化极限、左右两侧系数和下水平弧上的积分比较。
-- [一次换向的十八条 Lean 定理](Length/Lean/Passage.lean)证明从曲率零点到圆附近的单侧积分不等式，包含任意大的起点斜率、最后一次到达上界的选取和旋转剖面的原函数。
+- [一次换向的二十五条 Lean 定理](Length/Lean/Passage.lean)证明从曲率零点到圆附近的单侧积分不等式，包含任意大的起点斜率、最后一次到达上界的选取和旋转剖面的原函数。
 - [混合窗口的七条 Lean 定理](Length/Lean/Defect.lean)核验双端点微分、系数抵消及带耗散的时间积分。[圆周极限的十条](Length/Lean/CircleLaw.lean)核验平方曲率方程、变号拐点求和及增长系数等步骤。[开曲线的五条](Length/Lean/Fronts.lean)包括在总质量可能无穷的测度空间上证明同向末端抵消。[过阈值的十四条定理](Length/Lean/Entries.lean)核验局部通量、长弧求和、按计数选择时间区间和能量下界。
 - [椭圆型判据的九条 Lean 定理](Tube/Lean/Elliptic.lean)核对两段转角的漂移、通过有理数读数排除局部连续变形及计数的代数估计。[另五条](Tube/Lean/Pendulum.lean)核验体积行列式、摆方程缩放和扭转符号。
 - [交点配对的 Lean 核验](TangentLines/Lean/README.md)包括单层计数和连续时间比较。其余新增论证的状态见各篇正文。
@@ -158,4 +160,4 @@ Windows 上也可用随 Lean 分发的编译器。
 python -B replay_all.py --cc leanc.exe --jobs 4 --opt O2
 ~~~
 
-原有检查分别用 O3 和 O2 复算。加入同向开弧、三阶系数和开链旋转率后又用 O3、三个并发任务完整复算，全部检查通过。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录见[同向开弧](Circular/Lean/README.md)、[单周期能谱](Bands/Lean/README.md)、[全周期估计](Catalogue/Lean/README.md)、[多段闭合](Words/Lean/README.md)、[循环闭合](Cyclic/Lean/README.md)、[交点配对](TangentLines/Lean/README.md)、[图形孤立](Tube/Lean/README.md)、[反射边](Mirror/Lean/README.md)、[相邻大转角](Length/Lean/README.md)和[第三能级](ThirdLevel/Lean/README.md)。
+原有检查分别用 O3 和 O2 复算。加入同向开弧、三阶系数和开链旋转率后又用 O3、三个并发任务完整复算，全部检查通过。双向射击的两遍检验分别以 O2 和 O3 复算，覆盖统计一致。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录见[同向开弧](Circular/Lean/README.md)、[单周期能谱](Bands/Lean/README.md)、[全周期估计](Catalogue/Lean/README.md)、[多段闭合](Words/Lean/README.md)、[循环闭合](Cyclic/Lean/README.md)、[交点配对](TangentLines/Lean/README.md)、[图形孤立](Tube/Lean/README.md)、[反射边](Mirror/Lean/README.md)、[相邻大转角](Length/Lean/README.md)和[第三能级](ThirdLevel/Lean/README.md)。

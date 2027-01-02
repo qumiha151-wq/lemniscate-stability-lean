@@ -33,3 +33,6 @@ lean_lib FiveReturn
 
 @[default_target]
 lean_lib MomentCounts
+
+@[default_target]
+lean_lib ShotMatch

@@ -39,6 +39,11 @@ def check(d):
             if f.suffix in ('.c','.h','.py','.json'):
                 shutil.copyfile(f,dst/f.name)
     execute(d/'Circular',py,'-B','excursions.py')
+    sub=d/'Circular'
+    execute(sub,py,'-B','launch.py')
+    data=execute(sub,build(sub,'height'))
+    if data.splitlines()!=lines(root/'Circular'/'height.txt'):
+        raise ValueError('Angular coverage or first return cost differs from reference')
     execute(d/'Circular',py,'-B','scatter.py')
     execute(d/'Circular',py,'-B','residues.py')
     execute(d/'Length',py,'-B','oscillator.py')

@@ -199,17 +199,20 @@ theorem last_level {u : ℝ → ℝ} {s t v : ℝ}
 
 /-- Full one-sided estimate. The path may pass above the chosen level
 arbitrarily often, or dip below zero within the allowed strip. -/
-theorem passage {u p f : ℝ → ℝ} {s t : ℝ} (hst : s ≤ t)
+theorem calibrated {u p f : ℝ → ℝ} {s t : ℝ} (hst : s ≤ t)
     (hu : Continuous u) (hp : Continuous p) (hf : Continuous f)
     (hi : ∀ x ∈ Icc s t, -(1/2) ≤ u x ∧ HasDerivAt u (p x) x ∧
       HasDerivAt p ((f x-u x^3)/2) x)
     (hz : u s = 0)
-    (hut : |u t-1| ≤ 1/100) (hpt : |p t| ≤ 1/100) :
-    2*p s+(1+p s)/100 ≤ ∫ x in s..t, cost (u x) (f x) := by
-  obtain ⟨a,v,ha,hb,hv,hg,hz',hw⟩ := choose (p s)
+    (hut : |u t-1| ≤ 1/100) (hpt : |p t| ≤ 1/100)
+    {C : ℝ}
+    (hChoice : ∃ a v : ℝ, 0 < a ∧ a ≤ 15/8 ∧ 3/2 ≤ v ∧ 0 ≤ margin a v ∧
+      C ≤ psi a 0 (p s) ∧ ∀ y, C ≤ psi a v y) :
+    C-1/100 ≤ ∫ x in s..t, cost (u x) (f x) := by
+  obtain ⟨a,v,ha,hb,hv,hg,hz',hw⟩ := hChoice
   have ht : u t < v := by linarith only [hv,(abs_le.mp hut).2]
   obtain ⟨r,hr,hr',hmax⟩ := last_level hu hst ht
-  have hψ : 2*p s+(1+p s)/100+1/100 ≤ psi a (u r) (p r) := by
+  have hψ : C ≤ psi a (u r) (p r) := by
     rcases hr' with h|h
     · rw [h,hz]
       exact hz'
@@ -247,6 +250,18 @@ theorem passage {u p f : ℝ → ℝ} {s t : ℝ} (hst : s ≤ t)
       (hc.intervalIntegrable r t)]
   linarith only [h₁,h₂,hψ,finish ha hb hut hpt]
 
+/-- Full one-sided estimate. The path may pass above the chosen level
+arbitrarily often, or dip below zero within the allowed strip. -/
+theorem passage {u p f : ℝ → ℝ} {s t : ℝ} (hst : s ≤ t)
+    (hu : Continuous u) (hp : Continuous p) (hf : Continuous f)
+    (hi : ∀ x ∈ Icc s t, -(1/2) ≤ u x ∧ HasDerivAt u (p x) x ∧
+      HasDerivAt p ((f x-u x^3)/2) x)
+    (hz : u s = 0)
+    (hut : |u t-1| ≤ 1/100) (hpt : |p t| ≤ 1/100) :
+    2*p s+(1+p s)/100 ≤ ∫ x in s..t, cost (u x) (f x) := by
+  have h := calibrated hst hu hp hf hi hz hut hpt (choose (p s))
+  linarith only [h]
+
 theorem combine {q p w : ℝ} (h : 2*p+(w+p)/100 ≤ q) :
     q/201 + 2*w/201 ≤ q-2*p := by linarith only [h]
 
@@ -261,6 +276,93 @@ theorem soliton {u p f g : ℝ → ℝ} {x b : ℝ}
   convert ((((hp.const_mul 2).mul hf).sub ((hu.pow 2).mul hg)).add
     (hu.const_mul (4*b))).add hg using 1
   <;> first | rfl | (simp only [Pi.pow_apply]; ring)
+
+/-! The same proof with a larger target controls the opposite current. -/
+
+def lower (p : ℝ) := 4*p + (if 7/2 ≤ p then 3 else (-3)) + 1/50
+
+theorem low (p : ℝ) (hp : p ≤ 4) :
+    lower p ≤ psi (3/2) 0 p ∧ ∀ y, lower p ≤ psi (3/2) 3 y := by
+  constructor
+  · unfold lower psi coeff
+    split
+    · rename_i h
+      linarith only [h,sq_nonneg (p-7/2)]
+    · linarith only [sq_nonneg (p-73/48)]
+  · intro y
+    rw [wall]
+    unfold lower coeff
+    split <;> linarith only [hp,sq_nonneg (y+3/2*(3-1)/8)]
+
+theorem high_margin {a p : ℝ} (hp : 4 ≤ p) (ha : 0 < a) (hb : a ≤ 5/4)
+    (he : a*p = 5) : 0 ≤ margin a p := by
+  have h₁ : coeff a*p^2 = 25/4 := by
+    unfold coeff
+    linarith only [congrArg (fun x : ℝ => (a*p+5)*x) he]
+  have h₂ : coeff a*p ≤ 25/16 := by
+    unfold coeff
+    linarith only [congrArg (fun x : ℝ => a*x) he,hb]
+  have h₃ : coeff a ≤ 25/64 := by unfold coeff; nlinarith
+  have h₄ : 0 ≤ coeff a := by unfold coeff; positivity
+  unfold margin
+  nlinarith only [h₁,h₂,h₃,h₄,hp]
+
+theorem high {a p : ℝ} (hp : 4 ≤ p) (ha : 0 < a) (hb : a ≤ 5/4)
+    (he : a*p = 5) :
+    lower p ≤ psi a 0 p ∧ ∀ y, lower p ≤ psi a p y := by
+  have h : 7/2 ≤ p := by linarith only [hp]
+  unfold lower
+  rw [if_pos h]
+  constructor
+  · unfold psi coeff
+    linarith only [hp,ha,hb,congrArg (fun x : ℝ => x*p) he,
+       congrArg (fun x : ℝ => a*x) he,mul_nonneg ha.le (sq_nonneg a)]
+  · intro y
+    rw [wall]
+    have hc : 0 ≤ coeff a := by unfold coeff; positivity
+    have hx : 9 ≤ (p-1)^2 := by nlinarith
+    have hy : p^2/4 ≤ (p^2+2*p+2)/4 + coeff a/16 := by linarith only [hp,hc]
+    have hz := mul_le_mul_of_nonneg_left
+      (mul_le_mul hx hy (by positivity) (sq_nonneg _)) ha.le
+    linarith only [hz,congrArg (fun x : ℝ => x*p) he,
+      mul_nonneg ha.le (sq_nonneg (y+a*(p-1)/8)),hp]
+
+theorem select_barrier (p : ℝ) :
+    ∃ a v : ℝ, 0 < a ∧ a ≤ 15/8 ∧ 3 ≤ v ∧ 0 ≤ margin a v ∧
+      lower p ≤ psi a 0 p ∧ ∀ y, lower p ≤ psi a v y := by
+  rcases le_or_gt p 4 with h|h
+  · refine ⟨3/2,3,by norm_num,by norm_num,le_rfl,?_,low p h⟩
+    norm_num [margin,coeff]
+  · have hp : 0 < p := by linarith only [h]
+    let a := 5/p
+    have ha : 0 < a := by unfold a; positivity
+    have hb : a ≤ 5/4 := (div_le_iff₀ hp).mpr (by linarith only [h])
+    have he : a*p = 5 := div_mul_cancel₀ _ hp.ne'
+    refine ⟨a,p,ha,by linarith,by linarith,high_margin h.le ha hb he,high h.le ha hb he⟩
+
+/-- Full one-sided estimate. The path may pass above the chosen level
+arbitrarily often, or dip below zero within the allowed strip. -/
+theorem entrance {u p f : ℝ → ℝ} {s t : ℝ} (hst : s ≤ t)
+    (hu : Continuous u) (hp : Continuous p) (hf : Continuous f)
+    (hi : ∀ x ∈ Icc s t, -(1/2) ≤ u x ∧ HasDerivAt u (p x) x ∧
+      HasDerivAt p ((f x-u x^3)/2) x)
+    (hz : u s = 0)
+    (hut : |u t-1| ≤ 1/100) (hpt : |p t| ≤ 1/100) :
+    lower (p s)-1/100 ≤ ∫ x in s..t, cost (u x) (f x) := by
+  apply calibrated hst hu hp hf hi hz hut hpt
+  obtain ⟨a,v,ha,hb,hv,hg,hz',hw⟩ := select_barrier (p s)
+  exact ⟨a,v,ha,hb,by linarith,hg,hz',hw⟩
+
+/-- Transfer a lower bound for the positive flux to the negative flux.
+Only the relation between the fluxes at a crossing is needed. -/
+theorem transfer {p J K : ℝ} (hd : J - K = 2*p)
+    (hj : lower p - 1/100 ≤ 2*J) :
+    -(3/2) < K ∧ (7/2 ≤ p → 3/2 < K) ∧ (17/2 < J → 3/2 < K) := by
+  unfold lower at hj
+  split at hj
+  · refine ⟨by linarith,fun _ => by linarith,fun _ => by linarith⟩
+  · rename_i h
+    refine ⟨by linarith,fun h' => (h h').elim,fun h' => by linarith⟩
 
 #print axioms sign
 #print axioms control
@@ -277,7 +379,14 @@ theorem soliton {u p f g : ℝ → ℝ} {x b : ℝ}
 #print axioms finish
 #print axioms derivative
 #print axioms last_level
+#print axioms calibrated
 #print axioms passage
 #print axioms combine
 #print axioms soliton
+#print axioms low
+#print axioms high_margin
+#print axioms high
+#print axioms select_barrier
+#print axioms entrance
+#print axioms transfer
 end FiveQuestions.Passage
