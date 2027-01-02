@@ -69,3 +69,7 @@ lean_lib CircleLaw
 
 @[default_target]
 lean_lib Fronts
+
+
+@[default_target]
+lean_lib Entries
