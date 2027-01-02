@@ -66,3 +66,6 @@ lean_lib Defect
 
 @[default_target]
 lean_lib CircleLaw
+
+@[default_target]
+lean_lib Fronts

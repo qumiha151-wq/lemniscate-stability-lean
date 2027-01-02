@@ -1,6 +1,6 @@
 # 长度增长从哪里来
 
-[零点等价定理](Defect.zh.md) · [应力求和](ChargeProfiles.zh.md) · [任意转数的达到例](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/AllTurnLimits)
+[由闭合流提取开曲线](Fronts.zh.md) · [零点等价定理](Defect.zh.md) · [应力求和](ChargeProfiles.zh.md) · [任意转数的达到例](https://github.com/qumiha151-wq/lemniscate-stability-lean/tree/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/AllTurnLimits)
 
 沿用[上篇](Defect.zh.md)的记号
 $$
