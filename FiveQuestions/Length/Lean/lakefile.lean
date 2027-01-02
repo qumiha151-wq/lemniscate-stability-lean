@@ -73,3 +73,9 @@ lean_lib Fronts
 
 @[default_target]
 lean_lib Entries
+
+@[default_target]
+lean_lib TimeAverage
+
+@[default_target]
+lean_lib ExponentialWindow
