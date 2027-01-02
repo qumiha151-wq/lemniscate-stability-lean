@@ -22,7 +22,7 @@
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [单周期分类证明](Bands/README.zh.md) · [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
 | 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。应力比有固定正下界且单段转数 $N/q\le c A$ 时仍有镜面。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有旋转率非零的原始解。每个固定应力要求下，旋转率在零旁的一段区间稠密 | [圆端点的共振](Mirror/CircleEdge.zh.md) · [非零旋转率与闭合](Mirror/Rotating.zh.md) · [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
 | 是否存在真正的连续族 | 单周期能量至多 $160$ 时排除。在高应力且单段转数至多 $cA$ 时也排除。在一定的指数周期范围内，高应力闭合方程可降至一个相位，一个角度下局部自由参数最多一个。固定总能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。全局存在性未定 | [两个转角与维数](Mirror/DiskReturns.zh.md) · [非零旋转率下的孤立性](Mirror/Rotating.zh.md) · [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
-| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，或高能时最小应力与最大应力之比有大于 $4/5$ 的统一下界，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。高能流的弯曲能减半所需时间至多为 $0.60 L_0^3/E_0$。新的长度判据只要求控制一个有符号的应力积分。它在已知对数增长的轨道上有界。普遍对数上界仍未决 | [新的长度判据](Length/Charge.zh.md) · [拐点求和及对数系数](Length/ChargeProfiles.zh.md) · [带权穿越](Length/WeightedTravel.zh.md) · [一般流中的椭圆和直径](Length/Oscillator.zh.md) · [应力与位置](Length/Pressure.zh.md) · [距离与空洞](Length/Reach.zh.md) · [空球定理](Length/EmptyBall.zh.md) · [凸包外的位移](Length/Travel.zh.md) · [往返次数与长度](Length/Crossings.zh.md) · [直径比较](Length/FreePeak.zh.md) · [能量衰减](Length/Bending.zh.md) · [应力判据](Length/Stress.zh.md) · [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
+| $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，或高能时最小应力与最大应力之比有大于 $4/5$ 的统一下界，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。高能流的弯曲能减半所需时间至多为 $0.60 L_0^3/E_0$。得到只含起始长度和带权耗散的全长估计。大应力处的权重达到最佳阶，已知的嵌入自相似解给出最佳性。普遍对数上界仍未决 | [最佳权重](Length/Average.zh.md) · [终时检验](Length/Terminal.zh.md) · [早期判据](Length/Charge.zh.md) · [拐点求和及对数系数](Length/ChargeProfiles.zh.md) · [带权穿越](Length/WeightedTravel.zh.md) · [一般流中的椭圆和直径](Length/Oscillator.zh.md) · [应力与位置](Length/Pressure.zh.md) · [距离与空洞](Length/Reach.zh.md) · [空球定理](Length/EmptyBall.zh.md) · [凸包外的位移](Length/Travel.zh.md) · [往返次数与长度](Length/Crossings.zh.md) · [直径比较](Length/FreePeak.zh.md) · [能量衰减](Length/Bending.zh.md) · [应力判据](Length/Stress.zh.md) · [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
 
@@ -50,6 +50,13 @@ $$
            =\frac{\langle r\rangle}{\sqrt{\langle r^2\rangle}}+o(1).
 $$
 [全部可能的极限](Catalogue/AllMoments.zh.md)为 $U/(16\pi M^2)\to K\in[1,+\infty]$。当最小应力占比趋零并满足文中对数条件时，精确范围为 $[32/(3\pi^2),+\infty]$。仅有总能量趋于无穷不足以应用这个公式。
+
+**什么样的耗散能控制整条曲线。** 在长度为 $r^4$ 的任意时间段 $I$ 上，[全长估计](Length/Average.zh.md)给出
+$$
+ \max_I L\le C\left(L(\min I)+
+           \iint_I\frac{F^2}{\sqrt{r^{-4}+R^2}}\,ds\,dt\right),
+$$
+其中 $R$ 为应力大小。统一常数下不能将权重换成高应力处的 $o(1/R)$，即使只考虑转数一的嵌入图形。达到这一量级的是[前两段能谱](Bands/README.zh.md)中的小周期嵌入解。把 $I$ 取为相邻的时间加倍区间，[终时检验](Length/Terminal.zh.md)只需上式的积分为 $O(r\log r)$。原项目任意转数的例子恰好达到这个阶，并可从耗散读出对数系数。对所有解的统一时间阶数仍待证明。
 
 **原曲线进入新区域的代价。** [半平面局部估计](Length/Travel.zh.md)和[直线两侧的往返](Length/Crossings.zh.md)适用于任意时间段。设经过时间为 $h$、弯曲能损失为 $D$、终时总绝对曲率为 $B$。新伸出初始凸包的距离至多 $C(hD)^{1/3}$，原曲线净增的长度至多 $C(hD B^2)^{1/3}$。证明只在原曲线上积分，自动处理应力零点和重复绕行。第一项的量级由[无镜面过渡解](Transition/README.zh.md)达到。第二项仍需控制小折返才能得到普遍的对数上界。
 
@@ -90,6 +97,7 @@ $$
 - [有序取样的六条 Lean 定理](Length/Lean/OrderedSamples.lean)包括插入一点后的有限求和。[弱比较的七条](Length/Lean/DiameterMass.lean)核对平方根耗散、直径积分及角度如何补偿最弱端的径向亏损。[原曲线的五条](Length/Lean/FreePeak.lean)核对峰值幂次及积分估计。
 - [局部估计的八条 Lean 定理](Length/Lean/Travel.lean)核验应力与弯曲能恒等式、弧长下界和分层迭代。[投影比较的七条](Length/Lean/Crossings.lean)核验无交叉分组、间隙计数与空间积分。
 - [带权穿越的六条 Lean 定理](Length/Lean/WeightedTravel.lean)核验关键幂次及从无穷迭代中消去初值。[应力积分的十二条](Length/Lean/Charge.lean)核验局部平衡、平方项和 $5/16$ 的耗散下界。
+- [最佳权重的十一条 Lean 定理](Length/Lean/Average.lean)核验双重周期平均、相邻尺度和应力尖峰的边界项。[终时检验的九条](Length/Lean/Terminal.lean)核验尺度原函数、时间迭代和系数的标量步骤。
 - [交点配对的 Lean 核验](TangentLines/Lean/README.md)包括单层计数和连续时间比较。其余新增论证的状态见各篇正文。
 
 这些研究稿没有经过独立同行评审。原有 [Lean 完成清单](../OpenProblems/Completion.zh.md)的范围不包含本目录。C 程序的回放依赖文中所述浮点模型、编译器和误差推导。

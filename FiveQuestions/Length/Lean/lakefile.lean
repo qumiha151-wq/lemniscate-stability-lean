@@ -54,3 +54,9 @@ lean_lib WeightedTravel
 
 @[default_target]
 lean_lib Charge
+
+@[default_target]
+lean_lib Average
+
+@[default_target]
+lean_lib Terminal

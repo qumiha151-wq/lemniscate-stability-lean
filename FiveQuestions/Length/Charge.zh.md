@@ -1,6 +1,6 @@
 # 自由弹性流的应力积分与一个有符号的长度判据
 
-[从局部到全长](WeightedTravel.zh.md) · [拐点和自相似解](ChargeProfiles.zh.md) · [此前的正则化长度](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/SaturationGeometry/StressScaleLength.md)
+[只读终时的改进](Terminal.zh.md) · [从局部到全长](WeightedTravel.zh.md) · [拐点和自相似解](ChargeProfiles.zh.md) · [此前的正则化长度](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/SaturationGeometry/StressScaleLength.md)
 
 取光滑闭合平面自由弹性流 $X_t=-FN$，令
 $$
