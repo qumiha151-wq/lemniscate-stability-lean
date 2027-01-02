@@ -20,8 +20,8 @@
 |---|---|---|
 | 高能量图形如何枚举 | 在 $U/q^2\le160$ 时得到按转角分类的精确张数。一般情形给出普通根的无重复生成法、覆盖全部退化情形的解析参数表和逐级图形编码。峰值应力趋于无穷时，完成全部极限点集分类。弧长平均曲率平方趋于无穷时，给出能量与拐点数之比的全部极限。固定转数绝对值为 $m\ge1$ 时，能量不超过 $B$ 的原始图形至少有 $c_mB^{(m+1)/3}$ 张。按弧长比例行走，在任意充分小的固定位置误差下，可区分图形数的对数与能量上限的平方根同阶 | [两段能谱](Bands/README.zh.md) · [全部极限点集](Catalogue/Star.zh.md) · [能量比的全部极限](Catalogue/AllMoments.zh.md) · [直径的联合分布](Catalogue/DiameterLaw.zh.md) · [椭圆方向](Catalogue/Arcs.zh.md) · [位置分布](Catalogue/PositionLaw.zh.md) · [整张图的极限](Catalogue/Envelope.zh.md) · [能量与拐点](Catalogue/EnergyWindow.zh.md) · [逐项生成](Catalogue/Charts.zh.md) · [全部图形的编码](Catalogue/README.zh.md) · [固定转数计数](Cyclic/README.zh.md) · [十种排列的构造与计数](Words/README.zh.md) |
 | 第三个不同的能级 | $U_3=16\pi^2$，只由二重圆达到。零转数有两种证明，新证明用三个低频和全体高频的整体估计，省去轨道积分 | [单周期分类证明](Bands/README.zh.md) · [傅里叶证明](ThirdLevel/Fourier.zh.md) · [独立的双向积分证明](ThirdLevel/README.zh.md) |
-| 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有无镜面的原始解 | [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
-| 是否存在真正的连续族 | 单周期能量至多 $160$ 时排除。固定总能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。全局存在性未定 | [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
+| 高应力是否迫使镜面对称 | 固定非零转数时有尖锐的临界幂次 $A^{2/3}$。转数不受限时，即使最小应力与最大应力之比趋于 $1$，仍有旋转率非零的原始解。每个固定应力要求下，旋转率在零旁的一段区间稠密 | [非零旋转率与闭合](Mirror/Rotating.zh.md) · [无界转数](Mirror/Unbounded.zh.md) · [固定非零转数](Cyclic/README.zh.md) · [零转数](Transition/README.zh.md) · [反射定理](Mirror/README.zh.md) |
+| 是否存在真正的连续族 | 单周期能量至多 $160$ 时排除。固定总能量上限后，证明图形数随位置精度增长的幂次恰为自由参数维数。提出只凭点集判断孤立性的一般条件，并在高相对应力下构造指数多张分别孤立的图形。全局存在性未定 | [非零旋转率下的孤立性](Mirror/Rotating.zh.md) · [高应力计数](Mirror/Abundance.zh.md) · [图形孤立与局部连续族](Tube/README.zh.md) · [从点云读取维数](Catalogue/Dimension.zh.md) · [两个解析分支](Mirror/README.zh.md) |
 | $t^{1/4}\log t$ 是否为所有解的最优上界 | 若某时刻 $U\le16\pi^2$，或高能时最小应力与最大应力之比有大于 $4/5$ 的统一下界，长度只有四次根量级。任意能量下，只需限制两侧都转过大角度的拐点的加权平均次数。高能流的弯曲能减半所需时间至多为 $0.60 L_0^3/E_0$。还得到不限制后续长度的三次方应力估计。普遍对数上界仍未决 | [一般流中的椭圆和直径](Length/Oscillator.zh.md) · [应力与位置](Length/Pressure.zh.md) · [距离与空洞](Length/Reach.zh.md) · [空球定理](Length/EmptyBall.zh.md) · [凸包外的位移](Length/Travel.zh.md) · [往返次数与长度](Length/Crossings.zh.md) · [直径比较](Length/FreePeak.zh.md) · [能量衰减](Length/Bending.zh.md) · [应力判据](Length/Stress.zh.md) · [第三能级以内](ThirdLevel/Fourier.zh.md) · [相邻大转角](Length/Angular.zh.md) · [曲率混合量](Length/README.zh.md) · [有向切线](TangentLines/README.zh.md) · [交点配对](TangentLines/Pairs.zh.md) · [已知达到此速度的解](../OpenProblems/LengthGrowth/README.md) |
 
 ## 如何阅读
@@ -31,6 +31,8 @@
 **有限精度和精确分类。** [逐项生成](Catalogue/Charts.zh.md)会在有限时间内列出任一指定的非退化图形。含退化根的完整参数表可逐项排除无效记录，每个有效记录按自由坐标直接计算图形。能否在有限时间内肯定任意记录的有效性仍待解决。 [编码](Catalogue/README.zh.md)的每条无限路径都产生实际图形，孤立图形全部进入可数稠密表。但有限前缀的表只证明了最终稳定，尚无识别最后一次变化的统一停止准则。[符号构造](Words/README.zh.md)则给出可以直接选择的具体类型，允许任意拼排，每五个字母的目标径向增量和为零。
 
 **转数与应力。** 固定非零转数时，[循环闭合](Cyclic/README.zh.md)和[反射定理](Mirror/README.zh.md)给出临界幂次。若允许转数增长，[新的无镜面构造](Mirror/Unbounded.zh.md)适用于任意预先指定的应力比下界 $d<1$。在每一批里，可以固定转数和拐点数，同时让间隔次序变化。[可区分图形数的对数仍与能量上限的平方根同阶](Mirror/Abundance.zh.md)。每一张都满足普通根和点集孤立的条件。
+
+**同一条短弧怎样影响高能图形。** [固定转数构造](Cyclic/README.zh.md)用短弧接合两段高频振荡。[冻结读数的三阶差](Mirror/FrozenCubic.zh.md)说明，径向位移一般不能写成横向参数两端的函数值之差。把这个量沿[两条同宿轨道](Mirror/TwoTails.zh.md)延拓，得到真实的鞍点参数位移。用非零旋转项抵消位移，便得到[新的高应力图形](Mirror/Rotating.zh.md)。给定 $d<1$ 和峰值下限，在足够小的正旋转率范围里任意指定一个开区间，都能找到最小应力超过峰值 $d$ 倍、旋转率落在该区间的闭合解。支撑周期是整圈，且固定精度下仍有指数多张彼此可分的孤立图形。没有证明可以指定单个精确旋转率。
 
 **从椭圆到圆环。** 记 $2M$ 为拐点数，$A^2=\max|S|$，并把相似生成元归一到模长一。只要 $\min|S|/A^2$ 有固定正下界，整圈上 $|S|+|X|^2/(3\gamma)$ 的振幅有界，界不依赖圈数，$\gamma$ 是单位振子的半平方平均值。把平面坐标除以 $A\sqrt{3\gamma}$ 后，设最小应力与最大应力之比趋于 $t_0^2>0$。除一个选定轴比外，[整张图趋于内外半径为 $t_0,1$ 的圆环](Catalogue/Envelope.zh.md)，允许退化成圆。在选定轴比处，一张椭圆旋转任意一段闭角区间所得的并集[全部能够实现](Catalogue/Arcs.zh.md)。还有无镜面孤立图形组成的序列，点集趋于整个圆环，按弧长却几乎都落在同一个椭圆附近。对[极限位置概率](Catalogue/PositionLaw.zh.md)，只有选定轴比的部分可以留下不均匀的方向。$U/(16\pi M^2)$ 的[最佳渐近上界](Catalogue/EnergyWindow.zh.md)至多为 $1.085200110645$，对任意周期统一。这些结论都保留了应力比下界。
 
@@ -75,7 +77,7 @@ $$
 - [第三能级的区间核验](ThirdLevel/README.zh.md)覆盖 1,008 个初始盒，处理 2,623,222 个节点。两个局部候选都交给同一条伯努利双扭线唯一性引理。
 - [单次过渡](Transition/README.zh.md)和[多次过渡](Words/README.zh.md)分别检查 1,823 个和 5,698 个闭区间。核验只发生在固定的冻结方程上。任意大的物理尺度和字串长度由解析估计处理。
 - [固定非零转数](Cyclic/Verification.zh.md)使用三种尾部校正和 12 个边界面，178 个子面全部通过。[循环配对 Lean 核验](Cyclic/Lean/README.md)包含角度和相位的代数消去、边界符号和对任意循环长度同时求解。
-- [无界转数的证明](Mirror/Unbounded.zh.md)使用一次返回和同宿轨道的解析延拓。[八条 Lean 定理](Mirror/Lean/README.md)核验标准映射的变分比较及反射边处的横截性。
+- [无界转数的证明](Mirror/Unbounded.zh.md)使用一次返回和同宿轨道的解析延拓。[21 条 Lean 定理](Mirror/Lean/README.md)核验标准映射的变分、冻结方程的三阶消元、两端导数的收敛与分离等步骤。[区间程序](Mirror/frozen_cubic.py)核对一处三阶量的严格符号。
 - [复匹配证明](Mirror/README.zh.md)使用旧稿的局部解析估计，配合[整数程序](Mirror/cone.py)核验所需的非零性。这个程序也给出两篇过渡稿所用的振子常数。
 - [多段闭合的 Lean 核验](Words/Lean/README.md)包括任意维数的配对方程、误差计算和原函数恒等式。定理明确保留解析误差与区间估计为输入。
 - [转角判据的七个 Lean 定理](Length/Lean/README.md)包括八次多项式在无穷区间上的严格正性和任意有限块的估计。[另七条 Lean 定理](Length/Lean/StressCap.lean)核验过零应力判据中的标量估计。转弯数的[最坏瞬时增长](Length/Packets.zh.md)使用解析构造。
@@ -89,16 +91,17 @@ $$
 
 ## 在一个临时目录复算全部有限检查
 
-[复算入口](replay_all.py)使用 Python 3 标准库和支持向量扩展的 C 编译器。按本目录中的相对路径调用脚本，程序会自行创建临时目录，逐一比较参考表。需要支持 x86-64-v3 的处理器。
+[复算入口](replay_all.py)使用 Python 3、python-flint 0.9.0 和支持向量扩展的 C 编译器。按本目录中的相对路径调用脚本，程序会自行创建临时目录，逐一比较参考表。需要支持 x86-64-v3 的处理器。
 
 ~~~sh
+python -m pip install python-flint==0.9.0
 python -B replay_all.py --cc clang --jobs 4
 ~~~
 
 Windows 上也可用随 Lean 分发的编译器。以下命令与本次第二遍复算相同。
 
 ~~~powershell
-python -B replay_all.py --cc leanc.exe --jobs 5 --opt O2
+python -B replay_all.py --cc leanc.exe --jobs 4 --opt O2
 ~~~
 
 第二遍把编译优化从 O3 改成 O2。全部区间记录和逐盒计数相同。计算时间不参与比较。该脚本不调用 Lean，Lean 项目与编译记录见[单周期能谱](Bands/Lean/README.md)、[全周期估计](Catalogue/Lean/README.md)、[多段闭合](Words/Lean/README.md)、[循环闭合](Cyclic/Lean/README.md)、[交点配对](TangentLines/Lean/README.md)、[图形孤立](Tube/Lean/README.md)、[反射边](Mirror/Lean/README.md)、[相邻大转角](Length/Lean/README.md)和[第三能级](ThirdLevel/Lean/README.md)。

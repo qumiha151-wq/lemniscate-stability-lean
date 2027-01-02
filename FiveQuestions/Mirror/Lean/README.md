@@ -1,4 +1,4 @@
-# 反射边处的离散变分证明
+# 反射边、短弧的三阶差和两条无穷尾部
 
 [书面证明](../Crossing.zh.md) · [Lean 源码](ReflectedEdge.lean) · [内核输出摘要](verification.json)
 
@@ -16,10 +16,24 @@ $$
 - wr_limit 和 half_positive 验证 Wronskian 极限和 $Z_i>0$ 一直到 $i=1$。
 - edge_transverse 给出 $(Z_0+Z_1)/2>0$。edge_slope 在 $a=16$ 时给出 $Z_1-Z_0>0$。
 
-在本目录按工具链和 mathlib 固定版本执行下列命令即可构建。
+## 两次往返的位移
+
+[冻结稿](../FrozenCubic.zh.md) · [两条同宿轨道](../TwoTails.zh.md) · [非零旋转率的闭合](../Rotating.zh.md)
+
+[CubicPassage.lean](CubicPassage.lean) 有八条定理。
+
+* coefficient_test、no_potential 证明三阶 Taylor 系数的消元等价，并以严格的负上界排除势函数表示。数值的区间输入另由 [Python 程序](../frozen_cubic.py)和复尾部推导给出。
+* transport_axes 从可逆性与对角单调性得到三条线上准确为零。gauge_change、triangle_nonzero 计算坐标变换后的三次项并检验非零。
+* tail_coordinate_change、conormal_step、pair_transfer 核对两个横向导数之差的坐标不变性、线性泛函的一步递推和两次往返所贡献的端点项。
+
+[TailTransport.lean](TailTransport.lean) 有五条定理。对 $x_{i+1}=a_i x_i+b_i$，假设 $|a_i-1|\le Dr^i,\ |b_i|\le Er^i,\ 0\le r<1$。若 $|x_0|+B\le M$，$DM+E\le B(1-r)$，$B\ge0$，则 step_bound、tail_bound、tail_limit 从递推本身证明存在极限 $A$，且 $|x_i-A|\le Br^i$。two_limits 证明起点之差超过 $2B$ 时两极限不同。在两尾稿 (13) 对第一条边之后的部分，可取 $r=1/2$，$D=O(\delta^2)$，$E=O(\delta^3)$，$M=O(\delta^2)$，$B=O(\delta^3)$。最后 no_bounded_variation 对任意指标集证明压缩估计排除非零有界变分，用于旋转稿第 2 节。
+
+## 构建与范围
+
+在本目录按工具链和 mathlib 固定版本执行
 
 ~~~sh
-lake build ReflectedEdge
+lake build
 ~~~
 
-本次记录来自直接调用 Lean 4.33.1 编译器及已有依赖缓存，八条声明均检查公理，无警告。实际流到标准映射的极限、同宿交点的解析延拓、任意长拼接和点集计数保留为书面证明。
+记录来自直接调用 Lean 4.33.1 编译器及已有依赖缓存，21 条声明均检查公理，无警告。实际流到标准映射的极限、同宿交点的解析延拓、冻结问题与真实轨道的匹配、误差界的解析推导、整圈拼接和几何计数保留为书面证明。这里的 Lean 结论只覆盖上面列明的部分。

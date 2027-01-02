@@ -1,6 +1,6 @@
 """Compile and replay the finite checks in an isolated temporary directory.
 
-Use standard Python 3, Clang with vector extensions, and a CPU supporting
+Use Python 3 with python-flint 0.9.0, Clang with vector extensions, and a CPU supporting
 x86-64-v3. Neither sources nor saved reference outputs are overwritten.
 """
 from argparse import ArgumentParser
@@ -42,6 +42,7 @@ def check(d):
     execute(d/'Catalogue',py,'-B','catalogue.py')
     execute(d/'Catalogue',py,'-B','window.py')
     execute(d/'Mirror',py,'-B','cone.py')
+    execute(d/'Mirror',py,'-B','frozen_cubic.py')
     sub=d/'Transition'
     data=execute(sub,py,'-B','replay.py',build(sub,'frozen'))
     if data.splitlines()[1:]!=lines(root/'Transition'/'frozen.txt'):
