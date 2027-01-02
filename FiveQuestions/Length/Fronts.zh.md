@@ -1,6 +1,6 @@
 # 从对数增长的闭合流反推出两端趋圆的开曲线
 
-[圆周极限与角速度](CircleLaw.zh.md) · [零点等价条件](Defect.zh.md) · [原来的旋转剖面构造](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)
+[后续的单次换向排除定理](Passage.zh.md) · [圆周极限与角速度](CircleLaw.zh.md) · [零点等价条件](Defect.zh.md) · [原来的旋转剖面构造](https://github.com/qumiha151-wq/lemniscate-stability-lean/blob/adfbed91e99124b83e352867f91a20624209198d/OpenProblems/LengthGrowth/Research/RotatingFront/LogarithmicGrowth.tex)
 
 原构造从一条严格旋转的开曲线出发，把两份过渡弧接成闭合流。本文从相反的方向出发。开曲线由闭合流自身的局部极限给出，提取时允许过渡弧分开、合并、造出或失去零点。
 
@@ -25,7 +25,7 @@ $$
                        \ \ge\ \frac{c}{2Z}>0 .}                       \tag{1}
 $$
 过去的时间平均给出同一个 $a$。特别地，单靠闭合自相似解或两端同向的开曲线，无法解释这种增长。
-* 当 $Z=2$ 时，所取的曲线在**每个时刻**恰有一个真正变号的曲率零点。原项目中的开剖面有三个。因此若存在最终只有两个变号点且达到这种长度增长的闭合流，它一定需要不同的开曲线。
+* 当 $Z=2$ 时，所取的曲线在**每个时刻**恰有一个真正变号的曲率零点。原项目中的开剖面有三个。这个必要条件与[单侧积分不等式](Passage.zh.md)第 5 节矛盾，因而后续研究已排除这种闭合流。
 
 结论是平均旋转和再现性，不要求形状随时间严格不变。用一个定量公式可以说明各类局部极限的作用。设 $[a_j,b_j]$ 是任意晚期长区间，长度趋于无穷，$\min_{[a_j,b_j]}q\to\infty$，且
 $$

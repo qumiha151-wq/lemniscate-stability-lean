@@ -79,3 +79,6 @@ lean_lib TimeAverage
 
 @[default_target]
 lean_lib ExponentialWindow
+
+@[default_target]
+lean_lib Passage
