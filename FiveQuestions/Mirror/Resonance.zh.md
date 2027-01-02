@@ -1,5 +1,7 @@
 # 共振阶数增加时，首个允许的谐波仍然不消失
 
+[二次范围的定理](Quadratic.zh.md)借助[反演和正系数估计](Coefficients.zh.md)将非圆紧区间的条件放宽到 $m\ge C n^2$，三图形计数相应放宽到 $M\ge C N^2$。
+
 [统一的两个转角](DiskReturns.zh.md) · [一次通过与固定阶数证明](README.zh.md) · [计数结论](ThreeFamilies.zh.md)
 
 设 $m,n$ 互素，$m$ 为一个支撑周期内快振子周期数，$n$ 为[圆盘转数](DiskReturns.zh.md)。这里使用平均轴比 $t$ 在 $(0,1)$ 的紧子区间中的情形。令

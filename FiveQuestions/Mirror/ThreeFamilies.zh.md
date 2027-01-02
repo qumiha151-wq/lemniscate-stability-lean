@@ -1,5 +1,7 @@
 # 转数可以增长的三图形定理
 
+[二次范围的定理](Quadratic.zh.md)借助[反演和正系数估计](Coefficients.zh.md)将非圆紧区间的条件放宽到 $m\ge C n^2$，三图形计数相应放宽到 $M\ge C N^2$。
+
 [圆盘上两个角的公式](DiskReturns.zh.md) · [一致共振估计](Resonance.zh.md) · [允许极长周期时的反例](Rotating.zh.md) · [固定转数时的结论](README.zh.md)
 
 取原始的闭合自相似平面浸入，按相似、镜像、重参数取商。生成元归一化为 $a+ib,\ a^2+b^2=1,\ a>0$。记 $A^2=\max|S|$，$N$ 为转数绝对值，$2M$ 为拐点数，$U=L\int k^2\,ds$。本篇的高应力条件为

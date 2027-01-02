@@ -1,5 +1,7 @@
 # 在整个椭圆圆盘上统一记录两种转角
 
+[二次范围的定理](Quadratic.zh.md)借助[反演和正系数估计](Coefficients.zh.md)将非圆紧区间的条件放宽到 $m\ge C n^2$，三图形计数相应放宽到 $M\ge C N^2$。
+
 [原有的全周期界](../Catalogue/Envelope.zh.md) · [共振系数](Resonance.zh.md) · [高应力下的计数](ThreeFamilies.zh.md)
 
 这里考虑 $\min |S|\ge d A^2,\ A^2=\max |S|\to\infty$，$0<d<1$ 固定，生成元 $a+ib$ 满足 $a^2+b^2=1,\ a>0$。用转数为正的方向。将周期理解为最短支撑周期，除非特别说明。令 $2m$ 是这个周期的拐点数，$\alpha$ 是实际转角，保留完整的实值。支撑返回可先不要求 $\alpha/(2\pi)$ 有理。

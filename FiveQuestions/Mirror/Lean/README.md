@@ -36,6 +36,8 @@ $$
 
 [DiskLabels.lean](DiskLabels.lean) 的七条声明中，amplitude 控制移去圆心后最小的圆盘半径。relation 核对转角偏差的整数式，integer_window 把严格小于一的整数误差消去。label_from_period 和 labels_converse 证明由原始性推出 $M,N$ 互素、$q=\gcd(M,2)$ 及反向恢复。cubic_scale 计算 $n^2\varepsilon$，separation 由商矩阵的行列式符号区分两种迹范围。
 
+[Quadratic.lean](Quadratic.lean) 的五条声明核验[新共振估计 (2)](../Coefficients.zh.md)和[二次范围](../Quadratic.zh.md)的尺度换算。reflected 反转求和次序。positive_product、action_product 和 mixed_product 由逐项下界、导数递推和有限和的柯西不等式推出卷积估计。最后一条 quadratic_scale 计算 $n\epsilon$。混合项的树展开及反演的应用保留为解析证明。
+
 ## 圆端点和同一组整数的图形数
 
 [CircleEdge.lean](CircleEdge.lean) 的六条声明从复圆周上的相对误差界推出圆盘内的非零性、全部相位零点和一次导数非零。这里使用 mathlib 的最大模原理。输入是除去模型振幅和正弦后的全纯误差及其圆周界，出处为[圆端点稿第 3、4 节](../CircleEdge.zh.md)。在正弦零点用导数的比值连续延拓。
@@ -50,4 +52,4 @@ $$
 lake build
 ~~~
 
-记录来自直接调用 Lean 4.33.1 编译器及已有依赖缓存，51 条声明均检查公理，无警告。实际流到标准映射的极限、同宿交点的解析延拓、冻结问题与真实轨道的匹配、误差界的解析推导、圆盘解析平均、周期方程的求解、整圈拼接和几何计数保留为书面证明。这里的 Lean 结论只覆盖上面列明的部分。
+记录来自直接调用 Lean 4.33.1 编译器及已有依赖缓存，56 条声明均检查公理，无警告。实际流到标准映射的极限、同宿交点的解析延拓、冻结问题与真实轨道的匹配、误差界的解析推导、圆盘解析平均、周期方程的求解、整圈拼接和几何计数保留为书面证明。这里的 Lean 结论只覆盖上面列明的部分。

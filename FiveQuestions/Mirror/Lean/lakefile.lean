@@ -24,3 +24,6 @@ lean_lib CircleEdge
 
 @[default_target]
 lean_lib FiveLabels
+
+@[default_target]
+lean_lib Quadratic

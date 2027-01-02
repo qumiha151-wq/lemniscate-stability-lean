@@ -1,5 +1,7 @@
 # 高应力时的反射、两个返回分支和四个闭合图形
 
+[二次范围的定理](Quadratic.zh.md)借助[反演和正系数估计](Coefficients.zh.md)将非圆紧区间的条件放宽到 $m\ge C n^2$，三图形计数相应放宽到 $M\ge C N^2$。
+
 [非零旋转率的稠密性](Rotating.zh.md) · [不限制转数时的反例](Unbounded.zh.md) · [孤立图形的数目](Abundance.zh.md) · [标准映射的 Lean 引理](Lean/README.md)
 
 **后续的统一结果。** [整个椭圆圆盘的两个角](DiskReturns.zh.md)允许指数长的支撑周期，覆盖圆极限，给出一个实解析相位方程。[一致的共振估计](Resonance.zh.md)在 $m\ge C n^3$ 时控制首个谐波。合起来得到[转数可以增长的三图形定理](ThreeFamilies.zh.md)，包括两张椭圆支的不同谱型和计数渐近式。[圆端点的精确共振阶数](CircleEdge.zh.md)把结论延伸到任意接近圆心的情形，给出[图形数恰为零至五的无穷多组整数](FiveShapes.zh.md)。下面保留所需的单次通过与固定阶数证明。
