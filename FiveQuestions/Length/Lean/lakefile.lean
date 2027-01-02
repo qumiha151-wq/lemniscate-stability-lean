@@ -60,3 +60,9 @@ lean_lib Average
 
 @[default_target]
 lean_lib Terminal
+
+@[default_target]
+lean_lib Defect
+
+@[default_target]
+lean_lib CircleLaw
