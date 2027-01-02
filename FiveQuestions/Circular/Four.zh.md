@@ -1,6 +1,6 @@
 # 三次与四次离圆的计数，不限任何间距比
 
-[格点规则](Spacing.zh.md) · [单边导数](Transfer.zh.md) · [复孤立根](AllOrders.zh.md) · [总览](README.zh.md)
+[五次离圆与一般条件](Five.zh.md) · [格点规则](Spacing.zh.md) · [单边导数](Transfer.zh.md) · [复孤立根](AllOrders.zh.md) · [总览](README.zh.md)
 
 取固定的充分大 $H_*$，只要求每个间距 $T_j\ge H_*$。离圆弧允许是 $A,B$ 的任意排列。计数限定在[连接定理](Matching.zh.md)的邻域内。仍然以 $m$ 表示一次最短支撑中离圆的次数，$h=\pi/\beta$。
 

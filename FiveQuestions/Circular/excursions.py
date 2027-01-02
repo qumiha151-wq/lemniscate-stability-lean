@@ -94,7 +94,7 @@ CENTERS=[
   ]
 ]
 ZERR=A('1e-77')
-def cross(ch,x,box):
+def cross(ch,x,box,with_normal=False):
     if box:x=[t+A(0,ZERR) for t in x]
     src=start(ch,x,tail=A(0,A('1e-132')))
     Y=([src[0]]+[[A(i==j) for j in range(4)] for i in range(4)]+[src[3]]) if box else [src[0]]
@@ -152,7 +152,8 @@ def cross(ch,x,box):
     coeff=(w[0]+C(A(0,A('.003')),A(0,A('.003'))))/sig
     defect=2*dsum+A(0,A('.000001'))
     angle=2*hsum+A(0,A('.00003'))
-    return z,k,f,sig,coeff,defect,angle
+    result=z,k,f,sig,coeff,defect,angle
+    return result+(W,) if with_normal else result
 def prove():
     ch=chart(44);rows=[]
     for label,center in zip("AB",CENTERS):

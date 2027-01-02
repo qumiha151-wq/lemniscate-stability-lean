@@ -61,7 +61,7 @@ def advance(Y,h,m,bound):
 
 def initial(center,ch):
     z=list(map(A,center))
-    cross(ch,z,True)
+    row=cross(ch,z,True,with_normal=True)
     k,u,f,g=cross(ch,z,False)
     # The exact zero is in the box of radius 10^(-77), each derivative < 1000.
     e=A(0,A('1e-72'))
@@ -69,7 +69,7 @@ def initial(center,ch):
     out[zero]=[k+e,A(0),f+e,A(0)]
     for j,p in enumerate([0,2,3]):
         out[tuple(int(j==l) for l in range(3))][p]=A(1)/unit
-    return out
+    return out,row
 def go(Y,m=180,verbose=False):
     bound=[5**j for j in range(m+1)]
     t0=time.time()
@@ -214,13 +214,21 @@ def prove():
     for label,center,lo,hi in zip("AB",CENTERS,
                 ('0.66987378','0.17736248'),('0.66987379','0.17736249')):
         z0=[A(t)+A(0,A('1e-77')) for t in center]
-        Y=go(initial(center,ch))
+        jet,row=initial(center,ch)
+        Y=go(jet)
         G=chart3(U,z0)
         assert all((C(y)-x).contains(0) for y,x in
                    zip(Y[zero], [g+e for g,e in zip(G[(0,0,0,0)],[1,0,A('.5'),0])]))
         g=invariant(U,z0,Y)
         assert abs(g[0,0,1])>A('0.2')
         val=scattering(g)
+        z,k,f,sig,coarse,defect,angle,W=row
+        gamma=g[0,0,1]
+        omega=W[0]/sig/(g[1,0,0]/gamma).imag
+        c=C(0,-1)*omega*z/(2*gamma)
+        assert coarse.contains(c)
+        from residues import data
+        assert all(err.contains(x) for err,x in zip(data[label],(z,c,gamma,omega,val)))
         assert A(lo)<val<A(hi)
         print(label+': cubic coefficient in ('+lo+', '+hi+')',flush=True)
 if __name__=='__main__': prove()

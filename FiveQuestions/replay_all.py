@@ -40,6 +40,7 @@ def check(d):
                 shutil.copyfile(f,dst/f.name)
     execute(d/'Circular',py,'-B','excursions.py')
     execute(d/'Circular',py,'-B','scatter.py')
+    execute(d/'Circular',py,'-B','residues.py')
     execute(d/'Length',py,'-B','oscillator.py')
     execute(d/'Catalogue',py,'-B','catalogue.py')
     execute(d/'Catalogue',py,'-B','window.py')

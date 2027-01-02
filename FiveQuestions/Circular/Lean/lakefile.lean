@@ -24,3 +24,9 @@ lean_lib CubicTransfer
 
 @[default_target]
 lean_lib GapCuts
+
+@[default_target]
+lean_lib DetunedRank
+
+@[default_target]
+lean_lib FiveReturn
