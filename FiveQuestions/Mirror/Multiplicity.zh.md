@@ -1,5 +1,7 @@
 # 同一组转数与拐点数可以对应多少张镜面图形
 
+[长周期反射与精确张数](LongReturns.zh.md)将条件放宽到 $\epsilon\log(2n)$ 充分小。它用[非负系数与实投影](LongHarmonic.zh.md)和[圆心处的直角坐标](Cartesian.zh.md)统一控制所有正半径。整数 $j=qn-2N$ 同时决定[整张图趋于椭圆还是圆环](ShiftGeometry.zh.md)。
+
 [二次范围的分类](Quadratic.zh.md) · [任意偏心率](Shifted.zh.md) · [原来至多五张的范围](FiveShapes.zh.md)
 
 固定 $0<d<1$。仍数原始闭合图形，按相似、镜像及重参数取商。用 $N$ 表示转数绝对值、$2M$ 表示拐点数、$q$ 表示最短支撑在整圈中的重复数。令

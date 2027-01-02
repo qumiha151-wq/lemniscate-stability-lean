@@ -1,5 +1,7 @@
 # 高应力时的反射、两个返回分支和四个闭合图形
 
+[长周期反射与精确张数](LongReturns.zh.md)将条件放宽到 $\epsilon\log(2n)$ 充分小。它用[非负系数与实投影](LongHarmonic.zh.md)和[圆心处的直角坐标](Cartesian.zh.md)统一控制所有正半径。整数 $j=qn-2N$ 同时决定[整张图趋于椭圆还是圆环](ShiftGeometry.zh.md)。
+
 [复相位线的证明](Shifted.zh.md)覆盖全部偏心率，允许支撑整数满足 $m\ge C n^2$。[同一组整数的张数](Multiplicity.zh.md)给出单段转数增大时张数从有界到无界的分界和精确上极限。
 
 [二次范围的定理](Quadratic.zh.md)借助[反演和正系数估计](Coefficients.zh.md)将非圆紧区间的条件放宽到 $m\ge C n^2$，三图形计数相应放宽到 $M\ge C N^2$。

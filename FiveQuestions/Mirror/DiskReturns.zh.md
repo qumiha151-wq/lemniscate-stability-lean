@@ -1,5 +1,7 @@
 # 在整个椭圆圆盘上统一记录两种转角
 
+[长周期反射与精确张数](LongReturns.zh.md)将条件放宽到 $\epsilon\log(2n)$ 充分小。它用[非负系数与实投影](LongHarmonic.zh.md)和[圆心处的直角坐标](Cartesian.zh.md)统一控制所有正半径。整数 $j=qn-2N$ 同时决定[整张图趋于椭圆还是圆环](ShiftGeometry.zh.md)。
+
 [二次范围的定理](Quadratic.zh.md)借助[反演和正系数估计](Coefficients.zh.md)将非圆紧区间的条件放宽到 $m\ge C n^2$，三图形计数相应放宽到 $M\ge C N^2$。
 
 [原有的全周期界](../Catalogue/Envelope.zh.md) · [共振系数](Resonance.zh.md) · [高应力下的计数](ThreeFamilies.zh.md)

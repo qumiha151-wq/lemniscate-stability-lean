@@ -48,6 +48,12 @@ $$
 
 [Multiplicity.lean](Multiplicity.lean) 的七条声明中，all_moduli 对任意实目标值、精度及公倍数，构造同时满足互素、整除和逼近的整数对。其余声明检查[同组整数计数](../Multiplicity.zh.md)的两列分数、角度方程、间距和端点积分比较所用的数值不等式。Riemann 和及分布论证为书面证明。
 
+## 指数长的支撑周期
+
+[PositiveModes.lean](PositiveModes.lean) 的七条声明对应[长周期稿 (3)、(4)、(10)、(11)](../LongHarmonic.zh.md)。从 $H=t e^B$ 的求导递推出发，split_moment 和 adjacent 用强归纳证明 $H_{h+1}\le Kh H_h$，square_shift 给出末阶移位卷积的界。pointwise 和 logarithmic 对任意有限非负权重给出从指数矩估计一阶矩的对数界。phase_projection 和 real_box 核对相位换元与长方体中主分量的上下界。解析输入、加权高次估计、Brouwer 定理的应用及[圆心附近的延拓](../Cartesian.zh.md)由正文证明。
+
+[Offset.lean](Offset.lean) 的九条声明对应[偏移整数的计数](../LongReturns.zh.md)和[整幅图的分布](../ShiftGeometry.zh.md)。前三条给出有符号偏移与原始遍历的等价条件。exact_angle 和 turn_scale 计算角度方程与尺度。small_interval 排除小区间内的非零整数。vanishing_multiple、two_angles 和 ellipses 证明两列角度在频率方框内的共振条件。核逼近、点集误差及能量渐近为书面推导。
+
 ## 构建与范围
 
 在本目录按工具链和 mathlib 固定版本执行
@@ -56,4 +62,4 @@ $$
 lake build
 ~~~
 
-记录来自直接调用 Lean 4.33.1 编译器及已有依赖缓存，68 条声明均检查公理，无警告。实际流到标准映射的极限、同宿交点的解析延拓、冻结问题与真实轨道的匹配、误差界的解析推导、圆盘解析平均、周期方程的求解、整圈拼接和几何计数保留为书面证明。这里的 Lean 结论只覆盖上面列明的部分。
+记录来自直接调用 Lean 4.33.1 编译器及已有依赖缓存，84 条声明均检查公理，无警告。实际流到标准映射的极限、同宿交点的解析延拓、冻结问题与真实轨道的匹配、误差界的解析推导、圆盘解析平均、周期方程的求解、整圈拼接和几何计数保留为书面证明。这里的 Lean 结论只覆盖上面列明的部分。

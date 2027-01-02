@@ -33,3 +33,9 @@ lean_lib Shifted
 
 @[default_target]
 lean_lib Multiplicity
+
+@[default_target]
+lean_lib PositiveModes
+
+@[default_target]
+lean_lib Offset

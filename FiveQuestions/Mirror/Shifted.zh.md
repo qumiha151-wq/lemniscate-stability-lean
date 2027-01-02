@@ -1,5 +1,7 @@
 # 用一条复相位线处理全部偏心率
 
+[长周期反射与精确张数](LongReturns.zh.md)将条件放宽到 $\epsilon\log(2n)$ 充分小。它用[非负系数与实投影](LongHarmonic.zh.md)和[圆心处的直角坐标](Cartesian.zh.md)统一控制所有正半径。整数 $j=qn-2N$ 同时决定[整张图趋于椭圆还是圆环](ShiftGeometry.zh.md)。
+
 [二次范围的三图形定理](Quadratic.zh.md) · [正系数估计](Coefficients.zh.md) · [圆盘坐标](DiskReturns.zh.md) · [原圆端点证明](CircleEdge.zh.md)
 
 设最短支撑中有 $2m$ 个拐点，圆盘转数为 $n$，$\gcd(m,n)=1$。写
